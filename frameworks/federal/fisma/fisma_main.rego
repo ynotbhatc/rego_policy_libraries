@@ -386,8 +386,30 @@ authorization_decision_documented if {
 default authorization_granted := false
 
 authorization_granted if {
-	input.fisma.authorize.decision.authorizing_official_decision in ["authorize", "interim_authorize"]
+	input.fisma.authorize.decision.authorizing_official_decision == "authorize"
+	_authorization_date_current
 }
+
+authorization_granted if {
+	input.fisma.authorize.decision.authorizing_official_decision == "interim_authorize"
+	not _authorization_expired
+}
+
+# ── authorization expiry (2026-12-25 validation) ────────────────────────────────────────────────────────
+# authorization_expiration_date (YYYY-MM-DD) is compared with input.fisma.assessment_date (YYYY-MM-DD) when it is
+# given, else with the evaluation time. A date before that day is an expired authorization whatever the self-reported
+# authorization_current says; a date that cannot be read is not a current authorization.
+_auth_expiration_ns := time.parse_ns("2006-01-02", input.fisma.authorize.decision.authorization_expiration_date) if {
+	is_string(input.fisma.authorize.decision.authorization_expiration_date)
+}
+
+_assessment_day_ns := time.parse_ns("2006-01-02", input.fisma.assessment_date) if {
+	is_string(input.fisma.assessment_date)
+} else := time.now_ns()
+
+_authorization_expired if _auth_expiration_ns < _assessment_day_ns
+
+_authorization_date_current if _auth_expiration_ns >= _assessment_day_ns
 
 terms_conditions_established if {
 	input.fisma.authorize.terms_conditions.authorization_boundary_defined == true
@@ -580,8 +602,7 @@ fisma_compliance_level := "NON_COMPLIANT" if {
 authorization_status := "AUTHORIZED" if {
 	input.fisma.authorize.decision.authorizing_official_decision == "authorize"
 	_stated(input.fisma.authorize.decision.authorization_expiration_date)
-
-	# Check if authorization is not expired (simplified check)
+	_authorization_date_current
 	input.fisma.authorize.decision.authorization_current == true
 }
 
@@ -601,6 +622,11 @@ authorization_status := "NOT_AUTHORIZED" if {
 authorization_status := "EXPIRED" if {
 	input.fisma.authorize.decision.authorizing_official_decision == "authorize"
 	input.fisma.authorize.decision.authorization_current == false
+}
+
+authorization_status := "EXPIRED" if {
+	input.fisma.authorize.decision.authorizing_official_decision == "authorize"
+	_authorization_expired
 }
 
 # FISMA Assessment Report

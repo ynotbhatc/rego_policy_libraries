@@ -97,8 +97,25 @@ finding_r_wn11_00_000165 := {
 	"status": status_r_wn11_00_000165,
 }
 
-status_r_wn11_00_000165 := "Not_a_Finding" if r_wn11_00_000165
-status_r_wn11_00_000165 := "Open" if not r_wn11_00_000165
+# Check text: the rule is NA for systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured). Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_00_000165 := false
+
+na_r_wn11_00_000165 if {
+	input.system_info.smb1_feature_removed == true
+}
+
+status_r_wn11_00_000165 := "Not_Applicable" if na_r_wn11_00_000165
+
+status_r_wn11_00_000165 := "Not_a_Finding" if {
+	not na_r_wn11_00_000165
+	r_wn11_00_000165
+}
+
+status_r_wn11_00_000165 := "Open" if {
+	not na_r_wn11_00_000165
+	not r_wn11_00_000165
+}
 
 # WN11-00-000170 | V-253288 | CAT II
 default r_wn11_00_000170 := false
@@ -115,8 +132,25 @@ finding_r_wn11_00_000170 := {
 	"status": status_r_wn11_00_000170,
 }
 
-status_r_wn11_00_000170 := "Not_a_Finding" if r_wn11_00_000170
-status_r_wn11_00_000170 := "Open" if not r_wn11_00_000170
+# Check text: the rule is NA for systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured). Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_00_000170 := false
+
+na_r_wn11_00_000170 if {
+	input.system_info.smb1_feature_removed == true
+}
+
+status_r_wn11_00_000170 := "Not_Applicable" if na_r_wn11_00_000170
+
+status_r_wn11_00_000170 := "Not_a_Finding" if {
+	not na_r_wn11_00_000170
+	r_wn11_00_000170
+}
+
+status_r_wn11_00_000170 := "Open" if {
+	not na_r_wn11_00_000170
+	not r_wn11_00_000170
+}
 
 # WN11-00-000210 | V-253291 | CAT II
 default r_wn11_00_000210 := false
@@ -152,8 +186,25 @@ finding_r_wn11_au_000500 := {
 	"status": status_r_wn11_au_000500,
 }
 
-status_r_wn11_au_000500 := "Not_a_Finding" if r_wn11_au_000500
-status_r_wn11_au_000500 := "Open" if not r_wn11_au_000500
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_au_000500 := false
+
+na_r_wn11_au_000500 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn11_au_000500 := "Not_Applicable" if na_r_wn11_au_000500
+
+status_r_wn11_au_000500 := "Not_a_Finding" if {
+	not na_r_wn11_au_000500
+	r_wn11_au_000500
+}
+
+status_r_wn11_au_000500 := "Open" if {
+	not na_r_wn11_au_000500
+	not r_wn11_au_000500
+}
 
 # WN11-AU-000505 | V-253338 | CAT II
 default r_wn11_au_000505 := false
@@ -171,8 +222,25 @@ finding_r_wn11_au_000505 := {
 	"status": status_r_wn11_au_000505,
 }
 
-status_r_wn11_au_000505 := "Not_a_Finding" if r_wn11_au_000505
-status_r_wn11_au_000505 := "Open" if not r_wn11_au_000505
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_au_000505 := false
+
+na_r_wn11_au_000505 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn11_au_000505 := "Not_Applicable" if na_r_wn11_au_000505
+
+status_r_wn11_au_000505 := "Not_a_Finding" if {
+	not na_r_wn11_au_000505
+	r_wn11_au_000505
+}
+
+status_r_wn11_au_000505 := "Open" if {
+	not na_r_wn11_au_000505
+	not r_wn11_au_000505
+}
 
 # WN11-AU-000510 | V-253339 | CAT II
 default r_wn11_au_000510 := false
@@ -190,8 +258,25 @@ finding_r_wn11_au_000510 := {
 	"status": status_r_wn11_au_000510,
 }
 
-status_r_wn11_au_000510 := "Not_a_Finding" if r_wn11_au_000510
-status_r_wn11_au_000510 := "Open" if not r_wn11_au_000510
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_au_000510 := false
+
+na_r_wn11_au_000510 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn11_au_000510 := "Not_Applicable" if na_r_wn11_au_000510
+
+status_r_wn11_au_000510 := "Not_a_Finding" if {
+	not na_r_wn11_au_000510
+	r_wn11_au_000510
+}
+
+status_r_wn11_au_000510 := "Open" if {
+	not na_r_wn11_au_000510
+	not r_wn11_au_000510
+}
 
 # WN11-EP-000310 | V-253426 | CAT II
 default r_wn11_ep_000310 := false

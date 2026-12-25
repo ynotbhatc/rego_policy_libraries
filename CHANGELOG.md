@@ -8,6 +8,58 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: STIG and NIST fixes from the 2026-12-25 validation (stored scores will fall)
+
+- **STIG reports on partial coverage (decision 1):** the STIG `compliance_report` of Windows 11 and Server 2016/2019/2022/2025,
+  Ubuntu 22.04/24.04, Amazon Linux 2023, SLES 15, RHEL 8/9/10, Oracle Linux 8/9, AlmaLinux 9, OpenShift 4, PostgreSQL 16,
+  MS SQL 2016, Apache 2.4 UNIX, Cisco IOS XE router and vSphere 8 ESXi carries `assessed_controls` and `standard_total` (the
+  rules of the STIG release), and `compliant` is true only when every rule of the release is assessed and none is open. A
+  host that passes every implemented rule of a partial module is no longer compliant; stored scores that relied on it fall.
+  RHEL 9 implements all 445 rules (the header and README said 104).
+- **Windows STIGs: the check text's Not Applicable clauses** (domain controller, member or standalone role, Exchange,
+  SharePoint, Server Core, events written to an audit server, classified systems, SMBv1 feature removed) give
+  `Not_Applicable` on a typed fact; without the fact the registry logic decides. 27 rules on Server 2022, 24-26 on the other
+  servers, 9 on Windows 11. `not_applicable_controls` is in the report.
+- **SLES 15:** SLES-15-010220 reads firewalld enabled and active plus the PPSM CLSA review (it read PermitRootLogin, now under
+  its own SLES-15-020040); SLES-15-010280 needs ClientAliveInterval 600 (it read X11Forwarding, now SLES-15-040290);
+  SLES-15-040440 also needs PermitUserEnvironment no; SLES-15-010045 and AZLX-23-001270 read the CURRENT.pol hash list
+  and min_rsa_size.
+- **Ubuntu 22.04/24.04:** the telnet rules look for the telnet server (telnetd, inetutils-telnetd, telnetd-ssl, any
+  `:arch` suffix), not the client; UBTU-22-255015 needs ssh enabled and active; kdump passes when not installed, inactive
+  or documented; the Ciphers rules accept a subset of DISA's list. **Amazon Linux 2023:** RekeyLimit accepts any non-zero
+  data amount and time.
+- **RHEL 8:** RHEL-08-010291 and -010290 read `/etc/crypto-policies/back-ends/opensshserver.config` with DISA's V2R9 cipher
+  list (aes192-ctr is a finding, the GCM ciphers pass); RHEL-08-040259 reads net.ipv4.conf.all.forwarding; rp_filter 2 is a
+  finding; Bluetooth needs the blacklist (a stopped service no longer counts).
+- **PostgreSQL 16 / MS SQL 2016 / vSphere 8:** CD16-00-003800 also needs no stored non-SCRAM password; CD16-00-004400,
+  SQL6-D0-016200, SQL6-D0-008300, ESXI-80-000035 and -000068 read the value the check queries. The other rules of these five
+  modules are caller attestations, now listed as such in each header.
+- **OpenShift CNTR-OS-000400 (decision 8):** ClientAliveCountMax 0 is checked as the STIG writes it; the rule text notes that
+  on OpenSSH 8.2 and later 0 stops idle sessions from being ended and that the RHEL 9 STIG uses 1.
+- **Juniper SNMP and VPN (decision 9):** Not_Applicable only when the collected configuration shows the feature absent or
+  deactivated. An snmp stanza that is there but empty, null or without users, or a tree without an interface list for the
+  lo0 rule, is Open. The 23 pending bad-input lines are resolved (18 now Open, 5 accepted with the decision).
+- **NIST 800-53 IA-5(1)** reads all eight Rev 5 elements (a) to (h); `encrypted_at_rest` no longer satisfies (d).
+- **PQC (nss profile):** P-521 and IKE group 21 are not CNSA 1.0 suite algorithms (CNSS Policy 15 names P-384).
+- **FISMA:** an authorization whose expiration date is before the assessment date is EXPIRED and not granted.
+- **FedRAMP SC-13:** disallowed algorithms are matched by family and size ("3DES-CBC", "RC4-128", "RSA-512", ...).
+
+What callers must send now:
+
+| Module | New or changed input |
+|---|---|
+| STIG SLES 15 | `services.firewalld.{enabled,active}`, `firewall.ppsm_clsa_matched`, `sshd_config.{ClientAliveInterval,PermitRootLogin,X11Forwarding,PermitUserEnvironment}`, `crypto_policy_state.{hash,min_rsa_size}` |
+| STIG Amazon Linux 2023 | `crypto_policy_state.{hash,min_rsa_size}` |
+| STIG Ubuntu 22.04 | `services.ssh.enabled`; optional `services.kdump-tools.use_documented` |
+| STIG RHEL 8 | `opensshserver_config.{Ciphers,MACs}` (was `ssh_config.*`), `kernel_params["net.ipv4.conf.all.forwarding"]`, `kernel_modules.bluetooth.blacklisted` |
+| STIG Windows | optional `system_info.{domain_role,exchange_server,sharepoint_server,installation_type,events_written_to_audit_server,classification,smb1_feature_removed}` |
+| STIG PostgreSQL 16 | `pg.non_scram_roles` (the pg_shadow query, `[]` when none), `os.fips_enabled`, `openssl.fips_provider_active` |
+| STIG MS SQL 2016 | `sql.sa_login.is_disabled`; the SCHANNEL protocol keys under `registry` |
+| STIG vSphere 8 | `esxi.advanced_settings["Security.PasswordQualityControl"]`, `["UserVars.ESXiShellInteractiveTimeOut"]`, `esxi.vmotion_vlan_isolated` |
+| NIST 800-53 IA | `ia_controls.authenticator_management.{compromised_password_list_maintained, new_passwords_checked_against_list, passwords_stored_salted_kdf, new_password_on_account_recovery, long_passphrases_allowed, strength_tools_provided, composition_rules_enforced}` |
+| FISMA | `fisma.authorize.decision.authorization_expiration_date` (YYYY-MM-DD) for an authorize decision; optional `fisma.assessment_date` |
+
+
 ### Changed — read first: CIS fixes from the 2026-12-25 validation against the published benchmarks
 
 - **CIS PostgreSQL 13, 14, 15:** 3.6 `log_truncate_on_rotation` must be `on` (the rule passed only `off`); 3.7

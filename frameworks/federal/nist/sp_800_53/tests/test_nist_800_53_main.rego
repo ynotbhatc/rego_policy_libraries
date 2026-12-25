@@ -66,7 +66,7 @@ _original_families_input := {
 		"user_id_auth": {"uniquely_identified": true, "mfa_for_privileged": true, "mfa_for_non_privileged": true},
 		"device_identification": {"implemented": true},
 		"identifier_management": {"unique_per_user": true},
-		"authenticator_management": {"complexity_enforced": true, "encrypted_in_transit": true, "encrypted_at_rest": true},
+		"authenticator_management": {"complexity_enforced": true, "compromised_password_list_maintained": true, "new_passwords_checked_against_list": true, "encrypted_in_transit": true, "passwords_stored_salted_kdf": true, "new_password_on_account_recovery": true, "long_passphrases_allowed": true, "strength_tools_provided": true, "composition_rules_enforced": true},
 		"authenticator_feedback": {"obscured": true},
 		"cryptographic_module_auth": {"odp": {"required_standards": ["FIPS 140-3"]}, "standards_met": ["FIPS 140-3"]},
 		"non_organizational_users": {"identified": true},

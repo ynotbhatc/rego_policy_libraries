@@ -42,8 +42,25 @@ finding_r_wn25_00_000390 := {
 	"status": status_r_wn25_00_000390,
 }
 
-status_r_wn25_00_000390 := "Not_a_Finding" if r_wn25_00_000390
-status_r_wn25_00_000390 := "Open" if not r_wn25_00_000390
+# Check text: the rule is NA for systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured). Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_00_000390 := false
+
+na_r_wn25_00_000390 if {
+	input.system_info.smb1_feature_removed == true
+}
+
+status_r_wn25_00_000390 := "Not_Applicable" if na_r_wn25_00_000390
+
+status_r_wn25_00_000390 := "Not_a_Finding" if {
+	not na_r_wn25_00_000390
+	r_wn25_00_000390
+}
+
+status_r_wn25_00_000390 := "Open" if {
+	not na_r_wn25_00_000390
+	not r_wn25_00_000390
+}
 
 # WN25-00-000400 | V-278025 | CAT II
 default r_wn25_00_000400 := false
@@ -60,8 +77,25 @@ finding_r_wn25_00_000400 := {
 	"status": status_r_wn25_00_000400,
 }
 
-status_r_wn25_00_000400 := "Not_a_Finding" if r_wn25_00_000400
-status_r_wn25_00_000400 := "Open" if not r_wn25_00_000400
+# Check text: the rule is NA for systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured). Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_00_000400 := false
+
+na_r_wn25_00_000400 if {
+	input.system_info.smb1_feature_removed == true
+}
+
+status_r_wn25_00_000400 := "Not_Applicable" if na_r_wn25_00_000400
+
+status_r_wn25_00_000400 := "Not_a_Finding" if {
+	not na_r_wn25_00_000400
+	r_wn25_00_000400
+}
+
+status_r_wn25_00_000400 := "Open" if {
+	not na_r_wn25_00_000400
+	not r_wn25_00_000400
+}
 
 # WN25-DC-000320 | V-278163 | CAT II
 default r_wn25_dc_000320 := false
@@ -78,8 +112,25 @@ finding_r_wn25_dc_000320 := {
 	"status": status_r_wn25_dc_000320,
 }
 
-status_r_wn25_dc_000320 := "Not_a_Finding" if r_wn25_dc_000320
-status_r_wn25_dc_000320 := "Open" if not r_wn25_dc_000320
+# Check text: the rule is NA for systems that are not domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_dc_000320 := false
+
+na_r_wn25_dc_000320 if {
+	input.system_info.domain_role in {"member", "standalone"}
+}
+
+status_r_wn25_dc_000320 := "Not_Applicable" if na_r_wn25_dc_000320
+
+status_r_wn25_dc_000320 := "Not_a_Finding" if {
+	not na_r_wn25_dc_000320
+	r_wn25_dc_000320
+}
+
+status_r_wn25_dc_000320 := "Open" if {
+	not na_r_wn25_dc_000320
+	not r_wn25_dc_000320
+}
 
 # WN25-DC-000330 | V-278164 | CAT II
 default r_wn25_dc_000330 := false
@@ -96,8 +147,25 @@ finding_r_wn25_dc_000330 := {
 	"status": status_r_wn25_dc_000330,
 }
 
-status_r_wn25_dc_000330 := "Not_a_Finding" if r_wn25_dc_000330
-status_r_wn25_dc_000330 := "Open" if not r_wn25_dc_000330
+# Check text: the rule is NA for systems that are not domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_dc_000330 := false
+
+na_r_wn25_dc_000330 if {
+	input.system_info.domain_role in {"member", "standalone"}
+}
+
+status_r_wn25_dc_000330 := "Not_Applicable" if na_r_wn25_dc_000330
+
+status_r_wn25_dc_000330 := "Not_a_Finding" if {
+	not na_r_wn25_dc_000330
+	r_wn25_dc_000330
+}
+
+status_r_wn25_dc_000330 := "Open" if {
+	not na_r_wn25_dc_000330
+	not r_wn25_dc_000330
+}
 
 # WN25-MS-000030 | V-278179 | CAT II
 default r_wn25_ms_000030 := false
@@ -114,8 +182,25 @@ finding_r_wn25_ms_000030 := {
 	"status": status_r_wn25_ms_000030,
 }
 
-status_r_wn25_ms_000030 := "Not_a_Finding" if r_wn25_ms_000030
-status_r_wn25_ms_000030 := "Open" if not r_wn25_ms_000030
+# Check text: the rule is NA for domain controllers and standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_ms_000030 := false
+
+na_r_wn25_ms_000030 if {
+	input.system_info.domain_role in {"domain_controller", "standalone"}
+}
+
+status_r_wn25_ms_000030 := "Not_Applicable" if na_r_wn25_ms_000030
+
+status_r_wn25_ms_000030 := "Not_a_Finding" if {
+	not na_r_wn25_ms_000030
+	r_wn25_ms_000030
+}
+
+status_r_wn25_ms_000030 := "Open" if {
+	not na_r_wn25_ms_000030
+	not r_wn25_ms_000030
+}
 
 # WN25-MS-000060 | V-278182 | CAT II
 default r_wn25_ms_000060 := false
@@ -132,8 +217,25 @@ finding_r_wn25_ms_000060 := {
 	"status": status_r_wn25_ms_000060,
 }
 
-status_r_wn25_ms_000060 := "Not_a_Finding" if r_wn25_ms_000060
-status_r_wn25_ms_000060 := "Open" if not r_wn25_ms_000060
+# Check text: the rule is NA for domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_ms_000060 := false
+
+na_r_wn25_ms_000060 if {
+	input.system_info.domain_role == "domain_controller"
+}
+
+status_r_wn25_ms_000060 := "Not_Applicable" if na_r_wn25_ms_000060
+
+status_r_wn25_ms_000060 := "Not_a_Finding" if {
+	not na_r_wn25_ms_000060
+	r_wn25_ms_000060
+}
+
+status_r_wn25_ms_000060 := "Open" if {
+	not na_r_wn25_ms_000060
+	not r_wn25_ms_000060
+}
 
 # WN25-MS-000140 | V-278190 | CAT I
 default r_wn25_ms_000140 := false
@@ -154,8 +256,29 @@ finding_r_wn25_ms_000140 := {
 	"status": status_r_wn25_ms_000140,
 }
 
-status_r_wn25_ms_000140 := "Not_a_Finding" if r_wn25_ms_000140
-status_r_wn25_ms_000140 := "Open" if not r_wn25_ms_000140
+# Check text: the rule is NA for domain controllers and standalone or nondomain-joined systems; for Exchange servers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_ms_000140 := false
+
+na_r_wn25_ms_000140 if {
+	input.system_info.domain_role in {"domain_controller", "standalone"}
+}
+
+na_r_wn25_ms_000140 if {
+	input.system_info.exchange_server == true
+}
+
+status_r_wn25_ms_000140 := "Not_Applicable" if na_r_wn25_ms_000140
+
+status_r_wn25_ms_000140 := "Not_a_Finding" if {
+	not na_r_wn25_ms_000140
+	r_wn25_ms_000140
+}
+
+status_r_wn25_ms_000140 := "Open" if {
+	not na_r_wn25_ms_000140
+	not r_wn25_ms_000140
+}
 
 # WN25-UC-000010 | V-278240 | CAT II
 default r_wn25_uc_000010 := false

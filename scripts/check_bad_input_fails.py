@@ -732,6 +732,8 @@ def passes(r):
         return False
     if r.get("compliant") is True:
         return True
+    if partial_coverage_pass(r):
+        return True
     s = score(r)
     if s is not None and s >= 100:
         return True
@@ -740,6 +742,19 @@ def passes(r):
     v = r.get("violations")
     n = len(v) if isinstance(v, (list, dict)) else r.get("violation_count", 1)
     return n == 0 and r.get("failed_controls", 0) in (0, None)
+
+
+def partial_coverage_pass(r):
+    """The best verdict of a report that assesses part of its standard (2026-12-25 decision 1): `compliant` stays
+    false while assessed_controls < standard_total, so the pass a damaged document must not reach is "nothing failed"."""
+    a, t = r.get("assessed_controls"), r.get("standard_total")
+    if not (isinstance(a, int) and isinstance(t, int) and not isinstance(a, bool) and 0 < a < t):
+        return False
+    if r.get("compliant") is not False:
+        return False
+    v = r.get("violations", r.get("open_findings"))
+    n = len(v) if isinstance(v, (list, dict)) else r.get("violation_count", 1)
+    return n == 0 and r.get("failed_controls") == 0
 
 
 def unassessed_passes(r):

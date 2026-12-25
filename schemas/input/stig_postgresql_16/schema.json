@@ -13,6 +13,34 @@
  "x-fixture": "data.stig.postgresql_16_test.green_fixture",
  "type": "object",
  "properties": {
+  "openssl": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "fips_provider_active": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "os": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "fips_enabled": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
   "pg": {
    "description": "Read in core.rego.",
    "type": "object",
@@ -57,7 +85,7 @@
       true
      ]
     },
-    "fips_modules_in_use": {
+    "install_account_restricted": {
      "description": "Read in core.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -65,12 +93,15 @@
       true
      ]
     },
-    "install_account_restricted": {
+    "non_scram_roles": {
      "description": "Read in core.rego.",
-     "type": "boolean",
+     "type": "array",
      "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
      "examples": [
-      true
+      []
      ]
     },
     "nsa_crypto_for_classified": {
@@ -141,14 +172,18 @@
  },
  "additionalProperties": true,
  "x-known-paths": [
+  "openssl",
+  "openssl.fips_provider_active",
+  "os",
+  "os.fips_enabled",
   "pg",
   "pg.audit_successful_object_access",
   "pg.audit_unsuccessful_object_access",
   "pg.authorizations_enforced",
   "pg.crypto_integrity_mechanisms",
   "pg.data_at_rest_protected",
-  "pg.fips_modules_in_use",
   "pg.install_account_restricted",
+  "pg.non_scram_roles",
   "pg.nsa_crypto_for_classified",
   "pg.org_level_auth_integrated",
   "pg.pki_keys_access_enforced",

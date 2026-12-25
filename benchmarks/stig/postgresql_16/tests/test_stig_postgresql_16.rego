@@ -14,8 +14,8 @@ green_fixture := {
 		"org_level_auth_integrated": true,
 		"authorizations_enforced": true,
 		"install_account_restricted": true,
+		"non_scram_roles": [],
 		"pki_keys_access_enforced": true,
-		"fips_modules_in_use": true,
 		"data_at_rest_protected": true,
 		"nsa_crypto_for_classified": true,
 		"crypto_integrity_mechanisms": true,
@@ -26,6 +26,12 @@ green_fixture := {
 	"pg_settings": {
 		"password_encryption": "scram-sha-256",
 		"ssl": "on",
+	},
+	"os": {
+		"fips_enabled": true,
+	},
+	"openssl": {
+		"fips_provider_active": true,
 	},
 }
 

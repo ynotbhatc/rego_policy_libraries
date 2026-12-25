@@ -19,10 +19,16 @@ package stig.apache_2_4_unix.core
 # DISA STIG — Apache Server 2.4 UNIX Server Security Technical Implementation Guide
 # V3R3 | Release: 3 Benchmark Date: 01 Jul 2026
 # 10 rules (all CAT I + selected CAT II); IDs/severities/titles
-# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03.
+# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03; re-stamped from the
+# October 2026 SRG-STIG library XCCDF on 2026-12-25.
 # Organizational rules are explicit attestation booleans — named for what
 # a human verified, never silently passed. Input contract:
 #   input.apache.*                     : parsed httpd facts + attestations
+# CALLER ATTESTATIONS (2026-12-25 validation, finding 46): the rules below read one boolean the caller
+# sets after its own review; the module does not evaluate the check's query, registry value or setting
+# for them, so a pass is the caller's judgment, not evidence. Rules that read the value the check
+# queries: none.
+#   AS24-U1-000030, AS24-U1-000180, AS24-U1-000230, AS24-U1-000270, AS24-U1-000310, AS24-U1-000440, AS24-U1-000520, AS24-U1-000650, AS24-U1-000940, AS24-U1-000960
 
 import rego.v1
 

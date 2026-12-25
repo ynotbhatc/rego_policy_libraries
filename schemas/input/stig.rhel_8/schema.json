@@ -238,7 +238,12 @@
      "type": "object",
      "properties": {
       "blacklisted": {
-       "description": "Read in network.rego."
+       "description": "Read in network.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
@@ -297,6 +302,14 @@
       "0"
      ]
     },
+    "net.ipv4.conf.all.forwarding": {
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
+    },
     "net.ipv4.conf.all.rp_filter": {
      "description": "Read in network.rego.",
      "type": "string",
@@ -314,14 +327,6 @@
      ]
     },
     "net.ipv4.conf.default.accept_redirects": {
-     "description": "Read in network.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "0"
-     ]
-    },
-    "net.ipv4.ip_forward": {
      "description": "Read in network.rego.",
      "type": "string",
      "x-type-source": "fixture",
@@ -350,6 +355,28 @@
      "description": "Read in configuration_management.rego.",
      "type": "string",
      "x-type-source": "fixture"
+    }
+   }
+  },
+  "opensshserver_config": {
+   "description": "Read in ssh_config.rego.",
+   "type": "object",
+   "properties": {
+    "Ciphers": {
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr"
+     ]
+    },
+    "MACs": {
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256"
+     ]
     }
    }
   },
@@ -544,14 +571,6 @@
       "inactive"
      ]
     },
-    "bluetooth": {
-     "description": "Read in network.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "inactive"
-     ]
-    },
     "ctrl-alt-del.target": {
      "description": "Read in configuration_management.rego.",
      "type": "string",
@@ -586,28 +605,12 @@
       "/etc/issue"
      ]
     },
-    "Ciphers": {
-     "description": "Read in ssh_config.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "aes256-ctr,aes192-ctr,aes128-ctr"
-     ]
-    },
     "ClientAliveInterval": {
      "description": "Read in ssh_config.rego.",
      "type": "number",
      "x-type-source": "fixture",
      "examples": [
       600
-     ]
-    },
-    "MACs": {
-     "description": "Read in ssh_config.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "hmac-sha2-512,hmac-sha2-256"
      ]
     },
     "PermitEmptyPasswords": {
@@ -720,13 +723,16 @@
   "kernel_params[\"kernel.randomize_va_space\"]",
   "kernel_params[\"net.ipv4.conf.all.accept_redirects\"]",
   "kernel_params[\"net.ipv4.conf.all.accept_source_route\"]",
+  "kernel_params[\"net.ipv4.conf.all.forwarding\"]",
   "kernel_params[\"net.ipv4.conf.all.rp_filter\"]",
   "kernel_params[\"net.ipv4.conf.all.send_redirects\"]",
   "kernel_params[\"net.ipv4.conf.default.accept_redirects\"]",
-  "kernel_params[\"net.ipv4.ip_forward\"]",
   "local_accounts_with_empty_passwords",
   "login_banner",
   "login_banner.issue",
+  "opensshserver_config",
+  "opensshserver_config.Ciphers",
+  "opensshserver_config.MACs",
   "openssl_cnf",
   "openssl_cnf.lines",
   "os_release",
@@ -753,14 +759,11 @@
   "services",
   "services.auditd",
   "services.autofs",
-  "services.bluetooth",
   "services.firewalld",
   "services[\"ctrl-alt-del.target\"]",
   "ssh_config",
   "ssh_config.Banner",
-  "ssh_config.Ciphers",
   "ssh_config.ClientAliveInterval",
-  "ssh_config.MACs",
   "ssh_config.PermitEmptyPasswords",
   "ssh_config.PermitRootLogin",
   "ssh_config.banner_text",

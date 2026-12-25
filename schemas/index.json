@@ -866,7 +866,7 @@
   "fisma": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/fisma/schema.json",
-   "known_paths": 540,
+   "known_paths": 541,
    "required_paths": 0,
    "source": [
     "frameworks/federal/fisma/"
@@ -902,7 +902,7 @@
   "govramp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/govramp/schema.json",
-   "known_paths": 2024,
+   "known_paths": 2030,
    "required_paths": 0,
    "source": [
     "frameworks/federal/govramp/"
@@ -1199,7 +1199,7 @@
   "nist.sp800_53": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist.sp800_53/schema.json",
-   "known_paths": 2336,
+   "known_paths": 2342,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_53/"
@@ -1217,7 +1217,7 @@
   "nist_800_53": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist_800_53/schema.json",
-   "known_paths": 2336,
+   "known_paths": 2342,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_53/"
@@ -1461,7 +1461,7 @@
   "stig.amazon_linux_2023": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.amazon_linux_2023/schema.json",
-   "known_paths": 33,
+   "known_paths": 36,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/amazon_linux_2023/"
@@ -1785,7 +1785,7 @@
   "stig.ms_sql_2016": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.ms_sql_2016/schema.json",
-   "known_paths": 16,
+   "known_paths": 47,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/ms_sql_2016/"
@@ -1850,7 +1850,7 @@
   "stig.postgresql_16": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.postgresql_16/schema.json",
-   "known_paths": 17,
+   "known_paths": 21,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/postgresql_16/"
@@ -1897,7 +1897,7 @@
   "stig.sles_15": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.sles_15/schema.json",
-   "known_paths": 43,
+   "known_paths": 53,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/sles_15/"
@@ -1906,7 +1906,7 @@
   "stig.ubuntu_22_04": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.ubuntu_22_04/schema.json",
-   "known_paths": 37,
+   "known_paths": 40,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/ubuntu_22_04/"
@@ -1915,7 +1915,7 @@
   "stig.ubuntu_24_04": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.ubuntu_24_04/schema.json",
-   "known_paths": 37,
+   "known_paths": 39,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/ubuntu_24_04/"
@@ -1924,7 +1924,7 @@
   "stig.vmware_vsphere_8": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.vmware_vsphere_8/schema.json",
-   "known_paths": 13,
+   "known_paths": 14,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/vmware_vsphere_8/"
@@ -1933,7 +1933,7 @@
   "stig.windows_11": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_11/schema.json",
-   "known_paths": 365,
+   "known_paths": 369,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_11/"
@@ -1942,7 +1942,7 @@
   "stig.windows_server_2016": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2016/schema.json",
-   "known_paths": 317,
+   "known_paths": 322,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2016/"
@@ -1951,7 +1951,7 @@
   "stig.windows_server_2019": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2019/schema.json",
-   "known_paths": 319,
+   "known_paths": 325,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2019/"
@@ -1960,7 +1960,7 @@
   "stig.windows_server_2022": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2022/schema.json",
-   "known_paths": 317,
+   "known_paths": 324,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2022/"
@@ -1969,7 +1969,7 @@
   "stig.windows_server_2025": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2025/schema.json",
-   "known_paths": 289,
+   "known_paths": 295,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2025/"
@@ -2005,7 +2005,7 @@
   "stig_amazon_linux_2023": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_amazon_linux_2023/schema.json",
-   "known_paths": 33,
+   "known_paths": 36,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/amazon_linux_2023/"
@@ -2329,7 +2329,7 @@
   "stig_ms_sql_2016": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_ms_sql_2016/schema.json",
-   "known_paths": 16,
+   "known_paths": 47,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/ms_sql_2016/"
@@ -2356,7 +2356,7 @@
   "stig_postgresql_16": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_postgresql_16/schema.json",
-   "known_paths": 17,
+   "known_paths": 21,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/postgresql_16/"
@@ -2393,7 +2393,7 @@
   "stig_sles_15": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_sles_15/schema.json",
-   "known_paths": 43,
+   "known_paths": 53,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/sles_15/"
@@ -2402,7 +2402,7 @@
   "stig_ubuntu_2204": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_ubuntu_2204/schema.json",
-   "known_paths": 37,
+   "known_paths": 40,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/ubuntu_22_04/"
@@ -2411,7 +2411,7 @@
   "stig_vsphere_8_esxi": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_vsphere_8_esxi/schema.json",
-   "known_paths": 13,
+   "known_paths": 14,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/vmware_vsphere_8/"
@@ -2420,7 +2420,7 @@
   "stig_windows_11": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_windows_11/schema.json",
-   "known_paths": 365,
+   "known_paths": 369,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_11/"
@@ -2429,7 +2429,7 @@
   "stig_windows_server_2022": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_windows_server_2022/schema.json",
-   "known_paths": 317,
+   "known_paths": 324,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2022/"
@@ -2438,7 +2438,7 @@
   "stig_windows_server_2025": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_windows_server_2025/schema.json",
-   "known_paths": 289,
+   "known_paths": 295,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2025/"
@@ -2483,7 +2483,7 @@
   "txramp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/txramp/schema.json",
-   "known_paths": 2311,
+   "known_paths": 2317,
    "required_paths": 0,
    "source": [
     "frameworks/federal/txramp/"

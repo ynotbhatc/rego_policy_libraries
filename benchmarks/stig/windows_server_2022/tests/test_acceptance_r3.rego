@@ -49,14 +49,16 @@ open_ids(inp) := {f.stig_id |
 	some f in r.open_findings
 }
 
-compliant(inp) := c if {
+# nothing open on the registry rules this module implements. The report's compliant stays false while the
+# registry subset is not the whole STIG (2026-12-25 decision 1: assessed_controls < standard_total).
+clean(inp) := c if {
 	r := data.stig.windows_server_2022.main.compliance_report with input as inp
-	c := r.compliant
+	c := r.failed_controls == 0
 }
 
 # Requirement: the fixture with the exact banner is compliant with nothing open (regression guard).
 test_baseline_with_the_exact_banner_passes if {
-	compliant(base) == true
+	clean(base) == true
 	count(open_ids(base)) == 0
 }
 
@@ -78,7 +80,7 @@ test_exact_banner_passes_with_any_line_endings_and_spacing if {
 	every _, text in same_words {
 		inp := json.patch(base, [{"op": "replace", "path": ["registry", sys_key, "LegalNoticeText"], "value": text}])
 		not text_rule in open_ids(inp)
-		compliant(inp) == true
+		clean(inp) == true
 	}
 }
 
@@ -103,7 +105,7 @@ test_text_that_is_not_the_banner_opens_the_rule if {
 		text != banner
 		inp := json.patch(base, [{"op": "replace", "path": ["registry", sys_key, "LegalNoticeText"], "value": text}])
 		text_rule in open_ids(inp)
-		compliant(inp) == false
+		clean(inp) == false
 	}
 }
 

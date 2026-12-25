@@ -356,9 +356,23 @@ _sha1_names := {"SHA1", "SHA-1"}
 
 _sha1_allowed_usages := {"signature_verification", "hmac", "kdf", "rng", "non_signature"}
 
+# 2026-12-25 validation: names are compared by family and size, not by exact spelling. "3DES-CBC", "RC4-128",
+# "TripleDES", "DES-CBC", "MD2" and RSA / DSA / DH below 2048 bits or an elliptic curve below 224 bits (SP 800-131A
+# Rev. 2: less than 112 bits of security strength is disallowed) are all disallowed.
+_algo_norm(a) := upper(regex.replace(trim_space(_algo_name(a)), `[\s_]+`, "-"))
+
+_algo_disallowed(a) if _algo_norm(a) in _disallowed_algorithms
+
+_algo_disallowed(a) if regex.match(`^(DES|3DES|2TDEA|3TDEA|TDEA|TDES|TRIPLE-?DES|SKIPJACK|RC2|RC4|ARCFOUR|MD2|MD4|MD5)([^A-Z0-9]|[0-9]|$)`, _algo_norm(a))
+
+# sizes are matched by the pattern itself: 1 to 2047 bits for RSA / DSA / DH, 1 to 223 bits for a curve
+_algo_disallowed(a) if regex.match(`^(RSA|DSA|DH|DHE|FFDHE)-?([0-9]{1,3}|1[0-9]{3}|20[0-3][0-9]|204[0-7])$`, _algo_norm(a))
+
+_algo_disallowed(a) if regex.match(`^(EC|ECDSA|ECDH|ECDHE)-?(P-?|SECP)?([0-9]{1,2}|1[0-9]{2}|2[01][0-9]|22[0-3])(R1)?$`, _algo_norm(a))
+
 violation_crypto contains msg if {
 	some algo in _algorithms
-	upper(_algo_name(algo)) in _disallowed_algorithms
+	_algo_disallowed(algo)
 	msg := sprintf(
 		"FedRAMP SC-13: Cryptographic algorithm '%v' is not approved or is disallowed for applying protection (NIST SP 800-131A Rev. 2). Use NIST-approved algorithms in FIPS-validated modules, or NSA-approved cryptography.",
 		[_algo_name(algo)],

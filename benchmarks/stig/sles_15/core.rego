@@ -6,23 +6,39 @@
 #   source: disa
 #   domains: [linux, sles]
 #   coverage:
-#     checks: 27
-#     cited: 27
+#     checks: 29
+#     cited: 29
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.sles_15.core
 
 # DISA STIG — SUSE Linux Enterprise Server 15 Security Technical Implementation Guide
 # V2R9 | Release: 9 Benchmark Date: 30 Sep 2026
-# 27 rules (all CAT I + selected CAT II). Rule IDs, severities and
+# 29 rules (all CAT I + selected CAT II). Rule IDs, severities and
 # titles verified against the October 2026 SRG-STIG library XCCDF on 2026-11-10.
 # Input contract: see gen_linux.py header / tests fixture.
 
 import rego.v1
+
+# the eight FIPS 140-3 hashes CURRENT.pol must list (crypto-policy check text)
+_fips_policy_hashes := {"SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224", "SHA3-256", "SHA3-384", "SHA3-512", "SHAKE-256"}
+
+# a hash the check accepts: a string with no SHA1 or MD5 and no digest size below 224
+_hash_ok(h) if {
+	is_string(h)
+	not contains(upper(h), "SHA1")
+	not contains(upper(h), "MD5")
+	not _short_digest(h)
+}
+
+_short_digest(h) if {
+	m := regex.find_all_string_submatch_n(`-([0-9]+)$`, h, 1)
+	to_number(m[0][1]) < 224
+}
 
 # SLES-15-010000 | V-234800 | CAT I
 default r_sles_15_010000 := false
@@ -49,7 +65,7 @@ r_sles_15_010030 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "vsftpd" in input.packages
+	every n in input.packages { not split(trim_space(n), ":")[0] in {"vsftpd"} }
 }
 
 finding_r_sles_15_010030 := {
@@ -86,6 +102,11 @@ default r_sles_15_010045 := false
 
 r_sles_15_010045 if {
 	input.crypto_policy.policy == "FIPS"
+	is_array(input.crypto_policy_state.hash)
+	every h in _fips_policy_hashes { h in input.crypto_policy_state.hash }
+	every h in input.crypto_policy_state.hash { _hash_ok(h) }
+	is_number(input.crypto_policy_state.min_rsa_size)
+	input.crypto_policy_state.min_rsa_size >= 2048
 }
 
 finding_r_sles_15_010045 := {
@@ -142,7 +163,7 @@ r_sles_15_010180 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "telnet-server" in input.packages
+	every n in input.packages { not split(trim_space(n), ":")[0] in {"telnet-server"} }
 }
 
 finding_r_sles_15_010180 := {
@@ -196,7 +217,9 @@ status_r_sles_15_010200 := "Open" if not r_sles_15_010200
 default r_sles_15_010220 := false
 
 r_sles_15_010220 if {
-	input.sshd_config.PermitRootLogin == "no"
+	input.services.firewalld.enabled == true
+	input.services.firewalld.active == true
+	input.firewall.ppsm_clsa_matched == true
 }
 
 finding_r_sles_15_010220 := {
@@ -232,7 +255,8 @@ status_r_sles_15_010270 := "Open" if not r_sles_15_010270
 default r_sles_15_010280 := false
 
 r_sles_15_010280 if {
-	input.sshd_config.X11Forwarding == "no"
+	is_number(input.sshd_config.ClientAliveInterval)
+	input.sshd_config.ClientAliveInterval == 600
 }
 
 finding_r_sles_15_010280 := {
@@ -335,6 +359,24 @@ finding_r_sles_15_010530 := {
 
 status_r_sles_15_010530 := "Not_a_Finding" if r_sles_15_010530
 status_r_sles_15_010530 := "Open" if not r_sles_15_010530
+
+# SLES-15-020040 | V-234870 | CAT II
+default r_sles_15_020040 := false
+
+r_sles_15_020040 if {
+	input.sshd_config.PermitRootLogin == "no"
+}
+
+finding_r_sles_15_020040 := {
+	"vuln_id": "V-234870",
+	"stig_id": "SLES-15-020040",
+	"severity": "CAT II",
+	"rule_title": "The SUSE operating system must deny direct logons to the root account using remote access via SSH.",
+	"status": status_r_sles_15_020040,
+}
+
+status_r_sles_15_020040 := "Not_a_Finding" if r_sles_15_020040
+status_r_sles_15_020040 := "Open" if not r_sles_15_020040
 
 # SLES-15-020100 | V-234876 | CAT I
 default r_sles_15_020100 := false
@@ -480,6 +522,24 @@ finding_r_sles_15_040062 := {
 status_r_sles_15_040062 := "Not_a_Finding" if r_sles_15_040062
 status_r_sles_15_040062 := "Open" if not r_sles_15_040062
 
+# SLES-15-040290 | V-235013 | CAT II
+default r_sles_15_040290 := false
+
+r_sles_15_040290 if {
+	input.sshd_config.X11Forwarding == "no"
+}
+
+finding_r_sles_15_040290 := {
+	"vuln_id": "V-235013",
+	"stig_id": "SLES-15-040290",
+	"severity": "CAT II",
+	"rule_title": "The SUSE operating system SSH daemon must disable forwarded remote X connections for interactive users, unless to fulfill documented and validated mission requirements.",
+	"status": status_r_sles_15_040290,
+}
+
+status_r_sles_15_040290 := "Not_a_Finding" if r_sles_15_040290
+status_r_sles_15_040290 := "Open" if not r_sles_15_040290
+
 # SLES-15-040430 | V-235031 | CAT I
 default r_sles_15_040430 := false
 
@@ -503,6 +563,7 @@ default r_sles_15_040440 := false
 
 r_sles_15_040440 if {
 	input.sshd_config.PermitEmptyPasswords == "no"
+	input.sshd_config.PermitUserEnvironment == "no"
 }
 
 finding_r_sles_15_040440 := {
@@ -519,6 +580,11 @@ status_r_sles_15_040440 := "Open" if not r_sles_15_040440
 # ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
 # Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
 # reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "crypto_policy_state.hash[]" if {
+	some v1 in input.crypto_policy_state.hash
+	trim_space(v1) == ""
+}
 
 _unreadable contains "packages" if {
 	v := input.packages
@@ -545,6 +611,7 @@ _unreadable contains "packages[]" if {
 
 # the rules that read each of those places
 _readers := {
+	"crypto_policy_state.hash[]": {"SLES-15-010045"},
 	"packages": {"SLES-15-010030", "SLES-15-010035", "SLES-15-010180"},
 	"packages[]": {"SLES-15-010030", "SLES-15-010035", "SLES-15-010180"},
 }
@@ -581,6 +648,7 @@ findings := [_judged(f) |
 		finding_r_sles_15_010450,
 		finding_r_sles_15_010510,
 		finding_r_sles_15_010530,
+		finding_r_sles_15_020040,
 		finding_r_sles_15_020100,
 		finding_r_sles_15_020181,
 		finding_r_sles_15_020300,
@@ -589,6 +657,7 @@ findings := [_judged(f) |
 		finding_r_sles_15_040060,
 		finding_r_sles_15_040061,
 		finding_r_sles_15_040062,
+		finding_r_sles_15_040290,
 		finding_r_sles_15_040430,
 		finding_r_sles_15_040440,
 	]

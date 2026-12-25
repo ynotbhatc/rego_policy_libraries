@@ -158,3 +158,23 @@ class RuleReachTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PartialCoveragePassTest(unittest.TestCase):
+    """2026-12-25 decision 1: a report on part of its standard is never compliant; "nothing failed" is its pass."""
+
+    def test_nothing_failed_on_a_partial_report_passes(self):
+        r = {"compliant": False, "assessed_controls": 103, "standard_total": 277, "failed_controls": 0, "open_findings": []}
+        self.assertTrue(bad.passes(r))
+
+    def test_a_failed_control_on_a_partial_report_does_not_pass(self):
+        r = {"compliant": False, "assessed_controls": 103, "standard_total": 277, "failed_controls": 1, "open_findings": [{}]}
+        self.assertFalse(bad.passes(r))
+
+    def test_a_whole_standard_report_needs_compliant(self):
+        r = {"compliant": False, "assessed_controls": 277, "standard_total": 277, "failed_controls": 0, "open_findings": []}
+        self.assertFalse(bad.passes(r))
+
+    def test_coverage_counts_must_be_integers(self):
+        r = {"compliant": False, "assessed_controls": "103", "standard_total": 277, "failed_controls": 0, "open_findings": []}
+        self.assertFalse(bad.passes(r))

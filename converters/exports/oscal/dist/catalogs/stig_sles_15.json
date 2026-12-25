@@ -627,6 +627,39 @@
       "class": "security"
      },
      {
+      "id": "stig_sles_15-SLES-15-020040",
+      "title": "The SUSE operating system must deny direct logons to the root account using remote access via SSH.",
+      "props": [
+       {
+        "name": "label",
+        "value": "SLES-15-020040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SLES-15-020040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.sles_15.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4bc63b3a-0b8b-52ed-904d-96a718e380a9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_sles_15-SLES-15-020040_stmt",
+        "name": "statement",
+        "prose": "The SUSE operating system must deny direct logons to the root account using remote access via SSH."
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "stig_sles_15-SLES-15-020100",
       "title": "The SUSE operating system root account must be the only account with unrestricted access to the system.",
       "props": [
@@ -886,6 +919,39 @@
         "id": "stig_sles_15-SLES-15-040062_stmt",
         "name": "statement",
         "prose": "The SUSE operating system must disable the systemd Ctrl-Alt-Delete burst key sequence."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_sles_15-SLES-15-040290",
+      "title": "The SUSE operating system SSH daemon must disable forwarded remote X connections for interactive users, unless to fulfill documented and validated mission requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "SLES-15-040290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SLES-15-040290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.sles_15.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4bc63b3a-0b8b-52ed-904d-96a718e380a9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_sles_15-SLES-15-040290_stmt",
+        "name": "statement",
+        "prose": "The SUSE operating system SSH daemon must disable forwarded remote X connections for interactive users, unless to fulfill documented and validated mission requirements."
        }
       ],
       "class": "security"

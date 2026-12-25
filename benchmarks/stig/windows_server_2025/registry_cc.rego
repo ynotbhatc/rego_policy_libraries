@@ -133,8 +133,25 @@ finding_r_wn25_cc_000080 := {
 	"status": status_r_wn25_cc_000080,
 }
 
-status_r_wn25_cc_000080 := "Not_a_Finding" if r_wn25_cc_000080
-status_r_wn25_cc_000080 := "Open" if not r_wn25_cc_000080
+# Check text: the rule is NA for standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_cc_000080 := false
+
+na_r_wn25_cc_000080 if {
+	input.system_info.domain_role == "standalone"
+}
+
+status_r_wn25_cc_000080 := "Not_Applicable" if na_r_wn25_cc_000080
+
+status_r_wn25_cc_000080 := "Not_a_Finding" if {
+	not na_r_wn25_cc_000080
+	r_wn25_cc_000080
+}
+
+status_r_wn25_cc_000080 := "Open" if {
+	not na_r_wn25_cc_000080
+	not r_wn25_cc_000080
+}
 
 # WN25-CC-000090 | V-278088 | CAT II
 default r_wn25_cc_000090 := false
@@ -192,8 +209,25 @@ finding_r_wn25_cc_000110 := {
 	"status": status_r_wn25_cc_000110,
 }
 
-status_r_wn25_cc_000110 := "Not_a_Finding" if r_wn25_cc_000110
-status_r_wn25_cc_000110 := "Open" if not r_wn25_cc_000110
+# Check text: the rule is NA for standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_cc_000110 := false
+
+na_r_wn25_cc_000110 if {
+	input.system_info.domain_role == "standalone"
+}
+
+status_r_wn25_cc_000110 := "Not_Applicable" if na_r_wn25_cc_000110
+
+status_r_wn25_cc_000110 := "Not_a_Finding" if {
+	not na_r_wn25_cc_000110
+	r_wn25_cc_000110
+}
+
+status_r_wn25_cc_000110 := "Open" if {
+	not na_r_wn25_cc_000110
+	not r_wn25_cc_000110
+}
 
 # WN25-CC-000130 | V-278091 | CAT II
 default r_wn25_cc_000130 := false
@@ -247,8 +281,25 @@ finding_r_wn25_cc_000140 := {
 	"status": status_r_wn25_cc_000140,
 }
 
-status_r_wn25_cc_000140 := "Not_a_Finding" if r_wn25_cc_000140
-status_r_wn25_cc_000140 := "Open" if not r_wn25_cc_000140
+# Check text: the rule is NA for domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_cc_000140 := false
+
+na_r_wn25_cc_000140 if {
+	input.system_info.domain_role == "domain_controller"
+}
+
+status_r_wn25_cc_000140 := "Not_Applicable" if na_r_wn25_cc_000140
+
+status_r_wn25_cc_000140 := "Not_a_Finding" if {
+	not na_r_wn25_cc_000140
+	r_wn25_cc_000140
+}
+
+status_r_wn25_cc_000140 := "Open" if {
+	not na_r_wn25_cc_000140
+	not r_wn25_cc_000140
+}
 
 # WN25-CC-000150 | V-278093 | CAT II
 default r_wn25_cc_000150 := false
@@ -446,8 +497,25 @@ finding_r_wn25_cc_000270 := {
 	"status": status_r_wn25_cc_000270,
 }
 
-status_r_wn25_cc_000270 := "Not_a_Finding" if r_wn25_cc_000270
-status_r_wn25_cc_000270 := "Open" if not r_wn25_cc_000270
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_cc_000270 := false
+
+na_r_wn25_cc_000270 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn25_cc_000270 := "Not_Applicable" if na_r_wn25_cc_000270
+
+status_r_wn25_cc_000270 := "Not_a_Finding" if {
+	not na_r_wn25_cc_000270
+	r_wn25_cc_000270
+}
+
+status_r_wn25_cc_000270 := "Open" if {
+	not na_r_wn25_cc_000270
+	not r_wn25_cc_000270
+}
 
 # WN25-CC-000280 | V-278106 | CAT II
 default r_wn25_cc_000280 := false
@@ -465,8 +533,25 @@ finding_r_wn25_cc_000280 := {
 	"status": status_r_wn25_cc_000280,
 }
 
-status_r_wn25_cc_000280 := "Not_a_Finding" if r_wn25_cc_000280
-status_r_wn25_cc_000280 := "Open" if not r_wn25_cc_000280
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_cc_000280 := false
+
+na_r_wn25_cc_000280 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn25_cc_000280 := "Not_Applicable" if na_r_wn25_cc_000280
+
+status_r_wn25_cc_000280 := "Not_a_Finding" if {
+	not na_r_wn25_cc_000280
+	r_wn25_cc_000280
+}
+
+status_r_wn25_cc_000280 := "Open" if {
+	not na_r_wn25_cc_000280
+	not r_wn25_cc_000280
+}
 
 # WN25-CC-000290 | V-278107 | CAT II
 default r_wn25_cc_000290 := false
@@ -484,8 +569,25 @@ finding_r_wn25_cc_000290 := {
 	"status": status_r_wn25_cc_000290,
 }
 
-status_r_wn25_cc_000290 := "Not_a_Finding" if r_wn25_cc_000290
-status_r_wn25_cc_000290 := "Open" if not r_wn25_cc_000290
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_cc_000290 := false
+
+na_r_wn25_cc_000290 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn25_cc_000290 := "Not_Applicable" if na_r_wn25_cc_000290
+
+status_r_wn25_cc_000290 := "Not_a_Finding" if {
+	not na_r_wn25_cc_000290
+	r_wn25_cc_000290
+}
+
+status_r_wn25_cc_000290 := "Open" if {
+	not na_r_wn25_cc_000290
+	not r_wn25_cc_000290
+}
 
 # WN25-CC-000300 | V-278108 | CAT II
 default r_wn25_cc_000300 := false
@@ -502,8 +604,26 @@ finding_r_wn25_cc_000300 := {
 	"status": status_r_wn25_cc_000300,
 }
 
-status_r_wn25_cc_000300 := "Not_a_Finding" if r_wn25_cc_000300
-status_r_wn25_cc_000300 := "Open" if not r_wn25_cc_000300
+# Check text: the rule is NA for classified systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_cc_000300 := false
+
+na_r_wn25_cc_000300 if {
+	is_string(input.system_info.classification)
+	lower(trim_space(input.system_info.classification)) in {"confidential", "secret", "top secret"}
+}
+
+status_r_wn25_cc_000300 := "Not_Applicable" if na_r_wn25_cc_000300
+
+status_r_wn25_cc_000300 := "Not_a_Finding" if {
+	not na_r_wn25_cc_000300
+	r_wn25_cc_000300
+}
+
+status_r_wn25_cc_000300 := "Open" if {
+	not na_r_wn25_cc_000300
+	not r_wn25_cc_000300
+}
 
 # WN25-CC-000310 | V-278109 | CAT II
 default r_wn25_cc_000310 := false

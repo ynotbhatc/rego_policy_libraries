@@ -479,7 +479,12 @@ def generate(plat):
         t += ["}", "",
              "test_main_compliant_on_green_fixture if {",
              f"\tr := data.stig.{plat}.main.compliance_report with input as green_fixture",
-             "\tr.compliant == true", "\tr.violation_count == 0", "}"]
+             ]
+        # 2026-12-25 decision 1: compliant only when every rule of the release is implemented
+        t += (["\tr.compliant == true", "\tr.violation_count == 0", "}"] if len(RULES) == len(cat["rules"]) else
+              ["\tr.violation_count == 0", "\tr.failed_controls == 0",
+               f"\t# {len(RULES)} of the {len(cat['rules'])} rules are implemented: not compliant until the whole release is assessed",
+               "\tr.compliant == false", f"\tr.standard_total == {len(cat['rules'])}", "}"])
         open(gpath, "w").write("\n".join(t) + "\n")
     elif os.path.exists(gpath):
         os.remove(gpath)
@@ -510,6 +515,10 @@ def complete_note(plat, cat, n, table):
     text = re.sub(r"(?m)^# Implemented: [^\n]*\n(?:# [^\n]*not silent absence\.\n)?", note, text, count=1)
     text = re.sub(r"(?m)^# STIG Version: .*$", f"# STIG Version: {cat['version']} | Released: {cat['release_date']}", text, count=1)
     text = re.sub(r'"version": "V\d+R\d+"', f'"version": "{cat["version"]}"', text)
+    # 2026-12-25 decision 1: compliant only when the whole release is assessed (standard_total = catalog rules)
+    text = re.sub(r"(?m)^# \S+ \([^)]*\) holds \d+ rules; the rules no module implements are not assessed$",
+                  f"# {cat['version']} ({cat['release_date']}) holds {len(cat['rules'])} rules; the rules no module implements are not assessed", text)
+    text = re.sub(r"(?m)^standard_total := \d+$", f"standard_total := {len(cat['rules'])}", text)
     open(path, "w").write(text)
 
 

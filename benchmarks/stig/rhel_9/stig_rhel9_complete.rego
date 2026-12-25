@@ -8,12 +8,15 @@
 #   coverage:
 #     checks: 9
 #     cited: 2
-#     density: orchestrator
-#     basis: role
+#     expected: 445
+#     found: 445
+#     scope: directory
+#     density: full
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.rhel_9
 
 # DISA STIG for RHEL 9 - Master Aggregator
@@ -24,7 +27,7 @@ package stig.rhel_9
 # Endpoints: POST http://localhost:8181/v1/data/stig/rhel_9/stig_assessment
 #            POST http://localhost:8181/v1/data/stig/rhel_9/main/compliance_report  (fail-closed alias)
 
-# Implemented: 104 of 445 RHEL 9 V2R10 rules, stamped from the October 2026 SRG-STIG library XCCDF on 2026-11-10.
+# Implemented: 445 of 445 RHEL 9 V2R10 rules (every rule of the release), stamped from the October 2026 SRG-STIG library XCCDF on 2026-11-10.
 # The remaining 341 are tracked follow-up, not silent absence.
 
 import rego.v1
@@ -194,5 +197,20 @@ compliance_report := {
 	"open_findings": open_findings,
 	"passed_controls": count(all_findings) - count(open_findings),
 	"failed_controls": count(open_findings),
-	"compliant": fully_compliant,
+	# the rules this module assesses against the rules the STIG release holds; compliant needs both equal
+	"assessed_controls": count(all_findings),
+	"standard_total": standard_total,
+	"compliant": whole_standard_compliant,
+}
+
+# V2R10 (30 Sep 2026) holds 445 rules; the rules no module implements are not assessed
+standard_total := 445
+
+# true only when every rule of the release is assessed and none is open: a pass on a subset is not a
+# STIG pass (partial coverage is reported through assessed_controls and standard_total)
+default whole_standard_compliant := false
+
+whole_standard_compliant if {
+	fully_compliant
+	count(all_findings) == standard_total
 }

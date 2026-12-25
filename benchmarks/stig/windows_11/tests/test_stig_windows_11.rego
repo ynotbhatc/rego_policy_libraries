@@ -321,3 +321,11 @@ registry_rule_ids := {
 
 # rules that read input.device_guard and not the registry
 device_guard_rule_ids := {"WN11-CC-000070", "WN11-CC-000075", "WN11-CC-000080"}
+
+# rules with a Not Applicable clause in the check text (Not_Applicable only on the typed fact)
+na_rule_ids := {"WN11-CC-000050", "WN11-CC-000115", "WN11-CC-000130", "WN11-CC-000210", "WN11-00-000165", "WN11-00-000170", "WN11-AU-000500", "WN11-AU-000505", "WN11-AU-000510"}
+
+test_no_rule_is_not_applicable_without_the_fact if {
+	report := windows_11.stig_assessment with input as green_fixture
+	count([f | some f in report.findings; f.status == "Not_Applicable"]) == 0
+}

@@ -16,6 +16,8 @@ expected_keys := {
 	"violations",
 	"violation_count",
 	"facts_supplied",
+	"assessed_controls",
+	"standard_total",
 }
 
 # Phase 1 contract smoke test: the live orchestrator endpoint

@@ -293,9 +293,11 @@
 #
 # Open points, to revisit as the standards settle (recorded 2026-12-10; the
 # behaviour named is the current one and was left as it is):
-#   - P-521 under CNSA 1.0: the suite check accepts P-384 and P-521 while its
-#     message names P-384 only; the NSA advisory this rests on could not be
-#     opened. Settle from a readable NSA or CNSS source.
+#   - P-521 under CNSA 1.0 (settled 2026-12-25): CNSS Policy 15 (October 2016)
+#     Table II names curve P-384 only for ECDH and ECDSA, so P-521 (and IKE
+#     group 21) is not a CNSA 1.0 suite algorithm and is reported under nss. The
+#     advisory's inventory wording that also names P-521 could not be opened and
+#     does not add a curve to the suite.
 #   - CNSA 2.0 dates: 2031-12-31 is applied to every nss row; the 2022
 #     advisory's per-category dates (some at 2033) are not modelled. Which
 #     FAQ version first carried which date was not established.
@@ -1223,11 +1225,12 @@ _cnsa_token(tok) if {
 	not regex.match(`^(?:DSA|ELGAMAL)`, tok)
 }
 
-# CNSA 1.0 curves: P-384, and P-521 as the advisory accepts it.
-_cnsa_curve(tok) if regex.match(`^(?:SECP(?:384|521)R1|(?:NIST)?P(?:384|521)|ECP(?:384|521))$`, tok)
+# CNSA 1.0 curve: P-384 only (CNSS Policy 15, Table II: "ECDH ... Curve P-384", "ECDSA ... Curve P-384").
+# P-521 is not in the suite (2026-12-25 validation).
+_cnsa_curve(tok) if regex.match(`^(?:SECP384R1|(?:NIST)?P384|ECP384)$`, tok)
 
-# IKE groups 20 and 21 are the 384- and 521-bit random ECP groups (IANA registry, see _dh_group above).
-_cnsa_curve(tok) if _dh_group(tok) in {"20", "21"}
+# IKE group 20 is the 384-bit random ECP group (IANA registry, see _dh_group above); group 21 (521-bit) is not CNSA.
+_cnsa_curve(tok) if _dh_group(tok) == "20"
 
 _cnsa_token(tok) if _cnsa_curve(tok)
 
@@ -1400,6 +1403,9 @@ _findings contains {"control": "data.deadline_passed", "msg": msg} if {
 }
 
 # CNSSP 15 as reported in the NSA CNSA 2.0 FAQ Ver. 2.2: CNSA 2.0 algorithms mandated for use by 2031-12-31.
+# A generic outer bound for every nss row (2026-12-25 validation): NSA's CNSA 2.0 timeline sets earlier exclusive-use
+# dates by category (software and firmware signing, traditional networking equipment: 2030) and later ones (web
+# browsers and servers, cloud services, operating systems: 2033). Those are not modelled: a row carries no category.
 _findings contains {"control": "data.deadline_passed", "msg": msg} if {
 	_nss_profile
 	_after("2031-12-31")

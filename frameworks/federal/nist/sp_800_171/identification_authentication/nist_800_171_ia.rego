@@ -74,8 +74,10 @@ replay_resistant_authentication if {
 	input.nist_800_171.identification_authentication.replay_resistant.covers_non_privileged == true
 }
 
-# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.5.5; 03.05.05 is decided by identifier_assignment_management below;
-#         disabling inactive accounts is Rev 3 03.01.01.f): Employ identifier management including disabling identifiers after 35 days of inactivity
+# SUPERSEDED, decides no Rev 3 requirement (03.05.05 is decided by identifier_assignment_management below; disabling
+#         inactive accounts is Rev 3 03.01.01.f). Kept under its old report key rev2_3.5.5: Rev 2 3.5.5 is "Prevent reuse of
+#         identifiers for a defined period" and 3.5.6 is "Disable identifiers after a defined period of inactivity". This
+#         legacy rule tests the inactivity period of 3.5.6 against 35 days, a DoD / CMMC value, not an SP 800-171 figure.
 default identifier_management := false
 
 identifier_management if {

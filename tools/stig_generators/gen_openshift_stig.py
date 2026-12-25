@@ -225,10 +225,14 @@ nodes_rule("CNTR-OS-000400", "root_ssh_disabled_and_timeouts",
             {"sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "900"}},
             {"sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "0"}}],
            "on every node /etc/ssh/sshd_config must set PermitRootLogin no, ClientAliveCountMax 0 and ClientAliveInterval 1 to 600; "
-           "with OpenShift Virtualization before 4.18 the hyperconverged featureGates.nonRoot must be true",
+           "with OpenShift Virtualization before 4.18 the hyperconverged featureGates.nonRoot must be true. ClientAliveCountMax 0 "
+           "is checked as the STIG writes it; note that on OpenSSH 8.2 and later 0 stops idle sessions from being ended "
+           "(it disables the client-alive termination), and the RHEL 9 STIG uses 1",
            "Set the sshd options with a MachineConfig; enable the nonRoot feature gate",
            "per-node sshd_config values; input.openshift.virtualization_enabled, cluster_version, hyperconverged; DISA's"
-           " \"600 or less\" admits ClientAliveInterval 0, but sshd_config(5) says 0 turns the check off, so 1 to 600",
+           " \"600 or less\" admits ClientAliveInterval 0, but sshd_config(5) says 0 turns the check off, so 1 to 600."
+           " ClientAliveCountMax 0 follows the STIG as written (2026-12-25 decision 8); on OpenSSH 8.2 and later 0 stops idle"
+           " sessions from being ended, and the RHEL 9 STIG (RHEL-09-255095) uses 1",
            extra_ev=[("openshift", "virtualization_enabled")],
            extra_alt=["_virt_nonroot_ok"], green_extra={"openshift": {"virtualization_enabled": False}},
            bad_extra=[{"openshift": {"virtualization_enabled": True, "cluster_version": "4.17.2",
