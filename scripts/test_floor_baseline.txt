@@ -547,7 +547,7 @@ coppa.main 20
 corporate.access.control 71
 corporate.backup 33
 corporate.environment.controls 18
-corporate.git_approval 8
+corporate.git_approval 17
 corporate.password 28
 cra.authorised_representative 31
 cra.conformity_assessment 10
@@ -616,7 +616,7 @@ dora.rts_ict_risk 3
 dora.rts_subcontracting 3
 dora.rts_tlpt 3
 dpdp.main 14
-enforcement.terraform.plan 85
+enforcement.terraform.plan 89
 ens.main 75
 eo_14028.main 21
 essential_eight.application_control 8

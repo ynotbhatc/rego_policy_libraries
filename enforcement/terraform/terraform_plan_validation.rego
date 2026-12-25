@@ -47,7 +47,7 @@
 #   source: aac
 #   domains: [iac, terraform]
 #   coverage:
-#     checks: 29
+#     checks: 30
 #     cited: 0
 #     density: gate
 #     basis: role

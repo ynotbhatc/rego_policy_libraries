@@ -376126,7 +376126,7 @@
      {
       "uuid": "8cf1b7f0-b911-589c-9f3b-dbd94a4b0939",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_terraform.json",
-      "description": "Controls of enforcement_terraform evaluated by the Rego Policy Libraries (35 controls, 2 Rego modules).",
+      "description": "Controls of enforcement_terraform evaluated by the Rego Policy Libraries (36 controls, 2 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -376993,6 +376993,31 @@
          {
           "name": "label",
           "value": "enforcement.terraform.plan#29"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8f0bfc20-f342-521e-b011-b4bd8321e677",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-30",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#30"
          },
          {
           "name": "rego-package",
