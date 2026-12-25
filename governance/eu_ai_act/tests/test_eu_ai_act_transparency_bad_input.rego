@@ -45,8 +45,8 @@ test_assessment_null_or_not_an_object_is_not_provided if {
 
 test_section_that_is_not_an_object_is_not_declared if {
 	articles := {
-		"chatbot": "Article 50.1", "emotion_recognition": "Article 50.2", "biometric_categorization": "Article 50.2",
-		"deep_fake": "Article 50.3", "public_interest_text": "Article 50.4", "deployment": "Article 50.5",
+		"chatbot": "Article 50.1", "emotion_recognition": "Article 50.3", "biometric_categorization": "Article 50.3",
+		"deep_fake": "Article 50.4", "public_interest_text": "Article 50.4", "deployment": "Article 50.5",
 	}
 	every name, article in articles {
 		every bad in ["true", "false", "not applicable", 7, true, false, null, ["x"]] {
