@@ -1,6 +1,5 @@
 package stig.sles_15_test
 
-import data.stig.sles_15
 import data.stig.sles_15.core
 import rego.v1
 

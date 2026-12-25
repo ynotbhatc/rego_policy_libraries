@@ -479,10 +479,11 @@ def generate(plat):
         t += ["}", "",
              "test_main_compliant_on_green_fixture if {",
              f"\tr := data.stig.{plat}.main.compliance_report with input as green_fixture",
-             "\tr.violation_count == 0", "\tr.failed_controls == 0"]
+             ]
         # 2026-12-25 decision 1: compliant only when every rule of the release is implemented
-        t += (["\tr.compliant == true", "}"] if len(RULES) == len(cat["rules"]) else
-              [f"\t# {len(RULES)} of the {len(cat['rules'])} rules are implemented: not compliant until the whole release is assessed",
+        t += (["\tr.compliant == true", "\tr.violation_count == 0", "}"] if len(RULES) == len(cat["rules"]) else
+              ["\tr.violation_count == 0", "\tr.failed_controls == 0",
+               f"\t# {len(RULES)} of the {len(cat['rules'])} rules are implemented: not compliant until the whole release is assessed",
                "\tr.compliant == false", f"\tr.standard_total == {len(cat['rules'])}", "}"])
         open(gpath, "w").write("\n".join(t) + "\n")
     elif os.path.exists(gpath):

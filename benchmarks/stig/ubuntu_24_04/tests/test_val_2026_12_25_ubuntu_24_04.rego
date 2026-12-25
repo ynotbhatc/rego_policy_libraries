@@ -1,6 +1,5 @@
 package stig.ubuntu_24_04_test
 
-import data.stig.ubuntu_24_04
 import data.stig.ubuntu_24_04.core
 import rego.v1
 

@@ -1,6 +1,5 @@
 package stig.windows_11_na_test
 
-import data.stig.windows_11
 import rego.v1
 
 # 2026-12-25 validation (finding 44): the check text's Not Applicable clauses, each tested both ways on the

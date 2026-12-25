@@ -1,6 +1,5 @@
 package stig.amazon_linux_2023_test
 
-import data.stig.amazon_linux_2023
 import data.stig.amazon_linux_2023.core
 import rego.v1
 

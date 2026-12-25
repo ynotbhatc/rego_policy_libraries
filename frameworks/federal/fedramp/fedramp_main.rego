@@ -365,15 +365,10 @@ _algo_disallowed(a) if _algo_norm(a) in _disallowed_algorithms
 
 _algo_disallowed(a) if regex.match(`^(DES|3DES|2TDEA|3TDEA|TDEA|TDES|TRIPLE-?DES|SKIPJACK|RC2|RC4|ARCFOUR|MD2|MD4|MD5)([^A-Z0-9]|[0-9]|$)`, _algo_norm(a))
 
-_algo_disallowed(a) if {
-	m := regex.find_all_string_submatch_n(`^(RSA|DSA|DH|DHE|FFDHE)-?([0-9]+)$`, _algo_norm(a), 1)
-	to_number(m[0][2]) < 2048
-}
+# sizes are matched by the pattern itself: 1 to 2047 bits for RSA / DSA / DH, 1 to 223 bits for a curve
+_algo_disallowed(a) if regex.match(`^(RSA|DSA|DH|DHE|FFDHE)-?([0-9]{1,3}|1[0-9]{3}|20[0-3][0-9]|204[0-7])$`, _algo_norm(a))
 
-_algo_disallowed(a) if {
-	m := regex.find_all_string_submatch_n(`^(EC|ECDSA|ECDH|ECDHE)-?(P-?|SECP)?([0-9]+)(R1)?$`, _algo_norm(a), 1)
-	to_number(m[0][3]) < 224
-}
+_algo_disallowed(a) if regex.match(`^(EC|ECDSA|ECDH|ECDHE)-?(P-?|SECP)?([0-9]{1,2}|1[0-9]{2}|2[01][0-9]|22[0-3])(R1)?$`, _algo_norm(a))
 
 violation_crypto contains msg if {
 	some algo in _algorithms
