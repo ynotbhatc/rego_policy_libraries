@@ -320,7 +320,9 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `system_access_controls[system_id].shared_accounts` | list | IAM / AD | AD query for shared accounts on system | **Stubbed** |
 | `system_access_controls[system_id].default_accounts_disabled` | bool | Ansible facts | Check `/etc/passwd` or Windows local users | **Partial** |
 | `user_accounts` | list (required) | IAM / AD | Declared list: `[]` = no accounts; absent or not a list = evidence missing (R5.3). `user_accounts[].shared`: only `false` is an unshared account | **Stubbed** |
-| `password_policy.lockout_threshold` | number 1-5 | IAM / AD | R5.5/R5.7: 0 or less (never lock out) fails | **Stubbed** |
+| `system_access_controls[system_id].account_lockout_configured` | bool | AD GPO / PAM | R5.7: limits unsuccessful login attempts on this system; only `true` counts | **Stubbed** |
+| `system_access_controls[system_id].unsuccessful_attempt_alerting` | bool | SIEM | R5.7: alerts after a threshold of unsuccessful attempts; either this or `account_lockout_configured` passes R5.7 | **Stubbed** |
+| `password_policy.lockout_threshold` | number | IAM / AD | Reported only; CIP-007-6 sets no number, and R5.5 does not read it | **Stubbed** |
 | `user_accounts[].account_id` | string | IAM / AD | AD user query scoped to BES systems | **Stubbed** |
 | `user_accounts[].has_access_to_bes_systems` | bool | IAM / PAM | AD group or PAM vault entitlement | **Stubbed** |
 | `password_policy.minimum_length` | int | AD Group Policy / system config | `community.windows.win_security_policy` or `ansible_facts` pam config | **Stubbed** |
