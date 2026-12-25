@@ -8,12 +8,15 @@
 #   coverage:
 #     checks: 9
 #     cited: 2
-#     density: orchestrator
-#     basis: role
+#     expected: 445
+#     found: 445
+#     scope: directory
+#     density: full
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.rhel_9
 
 # DISA STIG for RHEL 9 - Master Aggregator

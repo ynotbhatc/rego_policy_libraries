@@ -17,6 +17,28 @@
    "description": "Read in core.rego.",
    "type": "object",
    "properties": {
+    "advanced_settings": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Security.PasswordQualityControl": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "similar=deny retry=3 min=disabled,disabled,disabled,disabled,15"
+       ]
+      },
+      "UserVars.ESXiShellInteractiveTimeOut": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        900
+       ]
+      }
+     }
+    },
     "audit_storage_one_week_allocated": {
      "description": "Read in core.rego.",
      "type": "boolean",
@@ -33,14 +55,6 @@
       true
      ]
     },
-    "mgmt_traffic_isolated_or_encrypted": {
-     "description": "Read in core.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
     "ntp_authoritative_source_configured": {
      "description": "Read in core.rego.",
      "type": "boolean",
@@ -49,23 +63,7 @@
       true
      ]
     },
-    "password_quality_policy_configured": {
-     "description": "Read in core.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
     "patches_current": {
-     "description": "Read in core.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
-    "shell_idle_timeout_15min": {
      "description": "Read in core.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -82,6 +80,14 @@
      ]
     },
     "vib_acceptance_partner_or_stricter": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "vmotion_vlan_isolated": {
      "description": "Read in core.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -112,15 +118,16 @@
  "additionalProperties": true,
  "x-known-paths": [
   "esxi",
+  "esxi.advanced_settings",
+  "esxi.advanced_settings[\"Security.PasswordQualityControl\"]",
+  "esxi.advanced_settings[\"UserVars.ESXiShellInteractiveTimeOut\"]",
   "esxi.audit_storage_one_week_allocated",
   "esxi.lockdown_mode_enabled",
-  "esxi.mgmt_traffic_isolated_or_encrypted",
   "esxi.ntp_authoritative_source_configured",
-  "esxi.password_quality_policy_configured",
   "esxi.patches_current",
-  "esxi.shell_idle_timeout_15min",
   "esxi.ssh_fips_140_2_enabled",
   "esxi.vib_acceptance_partner_or_stricter",
+  "esxi.vmotion_vlan_isolated",
   "esxi.vswitch_mac_changes_rejected",
   "system_info",
   "system_info.hostname"

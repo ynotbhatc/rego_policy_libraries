@@ -123,16 +123,27 @@
    "type": "object",
    "properties": {
     "kdump-tools": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "object",
      "properties": {
-      "masked": {
+      "active": {
        "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "masked": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
         true
        ]
+      },
+      "use_documented": {
+       "description": "Read in core.rego."
       }
      }
     },
@@ -141,6 +152,14 @@
      "type": "object",
      "properties": {
       "active": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "enabled": {
        "description": "Read in core.rego.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -306,8 +325,11 @@
   "services",
   "services.ssh",
   "services.ssh.active",
+  "services.ssh.enabled",
   "services[\"kdump-tools\"]",
+  "services[\"kdump-tools\"].active",
   "services[\"kdump-tools\"].masked",
+  "services[\"kdump-tools\"].use_documented",
   "sshd_config",
   "sshd_config.Ciphers",
   "sshd_config.ClientAliveCountMax",

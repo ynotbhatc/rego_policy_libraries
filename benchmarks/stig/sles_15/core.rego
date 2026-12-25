@@ -5,6 +5,15 @@
 #   framework: stig_sles_15
 #   source: disa
 #   domains: [linux, sles]
+#   coverage:
+#     checks: 29
+#     cited: 29
+#     density: sized
+#     basis: size
+#     tested: true
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.8.0
 package stig.sles_15.core
 
 # DISA STIG — SUSE Linux Enterprise Server 15 Security Technical Implementation Guide

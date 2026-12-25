@@ -33,6 +33,10 @@ Shared input contract (documented in each module header):
   input.sudo.only_required_members : bool (attestation)
   input.sssd.pki_mapping_configured : bool
   input.x11.forwarding_disabled — via sshd_config X11Forwarding
+  input.crypto_policy_state.hash  : list (CURRENT.pol hash line); .min_rsa_size : number
+  input.firewall.ppsm_clsa_matched : bool (attestation: firewall-cmd --list-all matches the PPSM CLSA)
+  input.services[name].use_documented : bool (attestation: an active kdump-tools is documented with the ISSO)
+Package names are compared without a ":<arch>" suffix.
 """
 import json, os, re, subprocess, sys
 

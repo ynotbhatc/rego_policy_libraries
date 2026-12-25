@@ -8,12 +8,15 @@
 #   coverage:
 #     checks: 2
 #     cited: 2
-#     density: orchestrator
-#     basis: role
+#     expected: 45
+#     found: 10
+#     scope: directory
+#     density: sparse
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.apache_2_4_unix
 
 # DISA STIG — Apache Server 2.4 UNIX Server Security Technical Implementation Guide — Master Aggregator

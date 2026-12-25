@@ -13,14 +13,14 @@
 
 | density | modules |
 |---|---|
-| full | 53 |
+| full | 54 |
 | over | 40 |
-| partial | 6 |
-| sparse | 16 |
+| partial | 7 |
+| sparse | 26 |
 | stub | 1 |
 | sized | 634 |
 | section | 162 |
-| orchestrator | 270 |
+| orchestrator | 258 |
 | overlay | 13 |
 | gate | 28 |
 | unrecognised | 31 |
@@ -52,11 +52,11 @@
 | `benchmarks/cis/windows_10_modular` | 11 | 504 | 501 (1) | 11/11 |
 | `frameworks/critical_infrastructure/nerc_cip` | 17 | 491 | — (0) | 16/17 |
 | `benchmarks/cis/oracle` | 3 | 467 | 359 (3) | 3/3 |
-| `benchmarks/stig/rhel_9` | 12 | 463 | — (0) | 11/12 |
+| `benchmarks/stig/rhel_9` | 12 | 463 | 445 (1) | 11/12 |
 | `benchmarks/cis/windows_server_2025_modular` | 11 | 429 | 428 (1) | 11/11 |
 | `benchmarks/cis/windows_server_2016_modular` | 11 | 423 | 422 (1) | 11/11 |
 | `frameworks/financial/dora` | 5 | 421 | 64 (3) | 5/5 |
-| `benchmarks/stig/almalinux_9` | 11 | 411 | — (0) | 2/11 |
+| `benchmarks/stig/almalinux_9` | 11 | 411 | 439 (1) | 2/11 |
 | `benchmarks/cis/windows_server_2022_modular` | 12 | 408 | 408 (1) | 11/12 |
 | `benchmarks/cis/windows_server_2019_modular` | 12 | 401 | 400 (1) | 11/12 |
 | `frameworks/privacy/hipaa` | 11 | 361 | 246 (5) | 11/11 |
@@ -90,7 +90,7 @@
 | `benchmarks/stig/office_365_proplus` | 10 | 141 | — (0) | 7/10 |
 | `benchmarks/cis/mobile_devices` | 3 | 136 | 105 (1) | 2/3 |
 | `benchmarks/scuba/m365` | 9 | 134 | 109 (1) | 9/9 |
-| `benchmarks/stig/oracle_linux_9` | 11 | 132 | — (0) | 11/11 |
+| `benchmarks/stig/oracle_linux_9` | 11 | 132 | 450 (1) | 11/11 |
 | `benchmarks/cis/azure` | 3 | 130 | 128 (1) | 3/3 |
 | `frameworks/privacy/nist_privacy_framework` | 1 | 129 | 100 (1) | 1/1 |
 | `benchmarks/cis/docker` | 2 | 126 | 117 (1) | 1/2 |
@@ -99,8 +99,8 @@
 | `frameworks/financial/sox` | 4 | 121 | — (0) | 4/4 |
 | `frameworks/federal/cisa_tic3` | 1 | 120 | — (0) | 1/1 |
 | `benchmarks/stig/windows_11` | 6 | 119 | 257 (1) | 5/6 |
-| `benchmarks/stig/rhel_10` | 11 | 118 | — (0) | 11/11 |
-| `benchmarks/stig/oracle_linux_8` | 11 | 113 | — (0) | 11/11 |
+| `benchmarks/stig/rhel_10` | 11 | 118 | 435 (1) | 11/11 |
+| `benchmarks/stig/oracle_linux_8` | 11 | 113 | 378 (1) | 11/11 |
 | `frameworks/federal/pqc` | 3 | 112 | — (0) | 3/3 |
 | `frameworks/federal/cjis` | 14 | 111 | — (0) | 14/14 |
 | `frameworks/privacy/iso27701` | 6 | 110 | 108 (1) | 5/6 |
@@ -142,7 +142,7 @@
 | `benchmarks/cis/eks` | 1 | 70 | — (0) | 1/1 |
 | `benchmarks/stig/juniper_srx_sg_ndm` | 4 | 70 | — (0) | 1/4 |
 | `benchmarks/stig/jboss_eap_6_3` | 4 | 69 | — (0) | 1/4 |
-| `benchmarks/stig/rhel_8` | 10 | 69 | — (0) | 9/10 |
+| `benchmarks/stig/rhel_8` | 10 | 69 | 371 (1) | 9/10 |
 | `frameworks/federal/irs_1075` | 9 | 66 | — (0) | 9/9 |
 | `frameworks/critical_infrastructure/ami` | 12 | 65 | — (0) | 12/12 |
 | `benchmarks/stig/microsoft_edge` | 5 | 63 | — (0) | 2/5 |
@@ -224,19 +224,19 @@
 | `frameworks/management/cobit` | 1 | 18 | — (0) | 1/1 |
 | `frameworks/regulatory/itar` | 1 | 17 | 17 (1) | 1/1 |
 | `benchmarks/stig/f5_big_ip_tmos_fw` | 4 | 16 | — (0) | 1/4 |
-| `benchmarks/stig/openshift_4` | 4 | 16 | — (0) | 3/4 |
+| `benchmarks/stig/openshift_4` | 4 | 16 | 83 (1) | 3/4 |
 | `frameworks/financial/ftc_red_flags` | 1 | 16 | 12 (1) | 1/1 |
-| `benchmarks/stig/ms_sql_2016` | 4 | 15 | — (0) | 3/4 |
-| `benchmarks/stig/postgresql_16` | 4 | 15 | — (0) | 3/4 |
+| `benchmarks/stig/ms_sql_2016` | 4 | 15 | 84 (1) | 3/4 |
+| `benchmarks/stig/postgresql_16` | 4 | 15 | 111 (1) | 3/4 |
 | `governance/ai` | 5 | 15 | — (0) | 4/5 |
 | `benchmarks/stig/f5_big_ip_tmos_dns` | 4 | 14 | — (0) | 1/4 |
 | `benchmarks/stig/f5_big_ip_tmos_vpn` | 4 | 14 | — (0) | 1/4 |
 | `benchmarks/supply_chain/_substrate` | 1 | 14 | — (0) | 1/1 |
 | `frameworks/federal/txramp` | 2 | 14 | — (0) | 1/2 |
 | `governance/owasp_top10` | 1 | 13 | 10 (1) | 1/1 |
-| `benchmarks/stig/apache_2_4_unix` | 4 | 12 | — (0) | 3/4 |
-| `benchmarks/stig/cisco_ios_xe_router` | 4 | 12 | — (0) | 3/4 |
-| `benchmarks/stig/vmware_vsphere_8` | 4 | 12 | — (0) | 3/4 |
+| `benchmarks/stig/apache_2_4_unix` | 4 | 12 | 45 (1) | 3/4 |
+| `benchmarks/stig/cisco_ios_xe_router` | 4 | 12 | 42 (1) | 3/4 |
+| `benchmarks/stig/vmware_vsphere_8` | 4 | 12 | 76 (1) | 3/4 |
 | `benchmarks/cis/windows_server_2022` | 1 | 10 | — (0) | 1/1 |
 | `benchmarks/stig/active_directory_forest` | 4 | 9 | — (0) | 1/4 |
 | `enforcement/repo` | 1 | 9 | — (0) | 1/1 |
@@ -263,12 +263,16 @@
 | `frameworks/privacy/iso_27018_2025` | 2 | 0 | — (0) | 1/2 |
 | `governance/owasp_asvs` | 2 | 0 | — (0) | 1/2 |
 
-## Modules below their own declared total (15)
+## Modules below their own declared total (26)
 
 The module says how many controls the standard has; the parser finds fewer, by any amount. Each is either a real gap or a shape the counter does not read; the reason is recorded in `KNOWN_GAPS` (`scripts/coverage_stamp.py`), and CI fails on one that is not.
 
 | module | declared | found | scope | gap | density | reason |
 |---|---|---|---|---|---|---|
+| `benchmarks/stig/oracle_linux_9/stig_oracle_linux_9_complete.rego` | 450 | 114 | directory | 336 | sparse | not recorded |
+| `benchmarks/stig/rhel_10/stig_rhel_10_complete.rego` | 435 | 100 | directory | 335 | sparse | not recorded |
+| `benchmarks/stig/rhel_8/stig_rhel8_complete.rego` | 371 | 59 | directory | 312 | sparse | not recorded |
+| `benchmarks/stig/oracle_linux_8/stig_oracle_linux_8_complete.rego` | 378 | 95 | directory | 283 | sparse | not recorded |
 | `benchmarks/stig/windows_server_2025/stig_windows_server_2025_complete.rego` | 291 | 94 | directory | 197 | sparse | not recorded |
 | `benchmarks/stig/sles_15/stig_sles_15_complete.rego` | 220 | 29 | directory | 191 | sparse | not recorded |
 | `benchmarks/stig/windows_server_2019/stig_windows_server_2019_complete.rego` | 282 | 104 | directory | 178 | sparse | not recorded |
@@ -278,6 +282,13 @@ The module says how many controls the standard has; the parser finds fewer, by a
 | `benchmarks/stig/ubuntu_22_04/stig_ubuntu_22_04_complete.rego` | 191 | 22 | directory | 169 | sparse | not recorded |
 | `benchmarks/stig/amazon_linux_2023/stig_amazon_linux_2023_complete.rego` | 187 | 23 | directory | 164 | sparse | not recorded |
 | `benchmarks/stig/windows_11/stig_windows_11_complete.rego` | 257 | 117 | directory | 140 | sparse | not recorded |
+| `benchmarks/stig/postgresql_16/stig_postgresql_16_complete.rego` | 111 | 13 | directory | 98 | sparse | not recorded |
+| `benchmarks/stig/ms_sql_2016/stig_ms_sql_2016_complete.rego` | 84 | 13 | directory | 71 | sparse | not recorded |
+| `benchmarks/stig/openshift_4/stig_openshift_4_complete.rego` | 83 | 14 | directory | 69 | sparse | not recorded |
+| `benchmarks/stig/vmware_vsphere_8/stig_vmware_vsphere_8_complete.rego` | 76 | 10 | directory | 66 | sparse | not recorded |
+| `benchmarks/stig/almalinux_9/stig_almalinux_9_complete.rego` | 439 | 393 | directory | 46 | partial | not recorded |
+| `benchmarks/stig/apache_2_4_unix/stig_apache_2_4_unix_complete.rego` | 45 | 10 | directory | 35 | sparse | not recorded |
+| `benchmarks/stig/cisco_ios_xe_router/stig_cisco_ios_xe_router_complete.rego` | 42 | 10 | directory | 32 | sparse | not recorded |
 | `benchmarks/cis/windows_10_modular/cis_windows_10_main.rego` | 501 | 499 | directory | 2 | partial | the two Manual recommendations are decided by attestation (attestation_validation.rego, REQUIRES_ATTESTATION), a table shape the counter does not read as control ids; the module's own CONTROL_INDEX lists every recommendation |
 | `benchmarks/cis/windows_11_modular/cis_windows_11_main.rego` | 535 | 533 | directory | 2 | partial | the two Manual recommendations are decided by attestation (attestation_validation.rego, REQUIRES_ATTESTATION), a table shape the counter does not read as control ids; the module's own CONTROL_INDEX lists every recommendation |
 | `benchmarks/cis/windows_server_2016_modular/cis_windows_2016_main.rego` | 422 | 420 | directory | 2 | partial | the two Manual recommendations are decided by attestation (attestation_validation.rego, REQUIRES_ATTESTATION), a table shape the counter does not read as control ids; the module's own CONTROL_INDEX lists every recommendation |

@@ -8,12 +8,15 @@
 #   coverage:
 #     checks: 2
 #     cited: 2
-#     density: orchestrator
-#     basis: role
+#     expected: 111
+#     found: 13
+#     scope: directory
+#     density: sparse
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.postgresql_16
 
 # DISA STIG — Crunchy Data Postgres 16 Security Technical Implementation Guide — Master Aggregator

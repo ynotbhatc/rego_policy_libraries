@@ -8,12 +8,15 @@
 #   coverage:
 #     checks: 9
 #     cited: 2
-#     density: orchestrator
-#     basis: role
+#     expected: 378
+#     found: 95
+#     scope: directory
+#     density: sparse
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.oracle_linux_8
 
 # DISA STIG for Oracle Linux 8 - Master Aggregator

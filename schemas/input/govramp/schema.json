@@ -6519,6 +6519,22 @@
         true
        ]
       },
+      "composition_rules_enforced": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "compromised_password_list_maintained": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "embedded_authenticators": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -6533,7 +6549,7 @@
         }
        }
       },
-      "encrypted_at_rest": {
+      "encrypted_in_transit": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -6541,7 +6557,7 @@
         true
        ]
       },
-      "encrypted_in_transit": {
+      "long_passphrases_allowed": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -6598,6 +6614,30 @@
         }
        }
       },
+      "new_password_on_account_recovery": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "new_passwords_checked_against_list": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "passwords_stored_salted_kdf": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "public_key": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -6651,6 +6691,14 @@
          ]
         }
        }
+      },
+      "strength_tools_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
@@ -16533,14 +16581,19 @@
   "ia_controls.authenticator_management.cached_authenticators.odp",
   "ia_controls.authenticator_management.cached_authenticators.odp.max_hours",
   "ia_controls.authenticator_management.complexity_enforced",
+  "ia_controls.authenticator_management.composition_rules_enforced",
+  "ia_controls.authenticator_management.compromised_password_list_maintained",
   "ia_controls.authenticator_management.embedded_authenticators",
   "ia_controls.authenticator_management.embedded_authenticators.unencrypted_static_found",
-  "ia_controls.authenticator_management.encrypted_at_rest",
   "ia_controls.authenticator_management.encrypted_in_transit",
+  "ia_controls.authenticator_management.long_passphrases_allowed",
   "ia_controls.authenticator_management.multiple_system_accounts",
   "ia_controls.authenticator_management.multiple_system_accounts.controls_implemented",
   "ia_controls.authenticator_management.multiple_system_accounts.odp",
   "ia_controls.authenticator_management.multiple_system_accounts.odp.controls",
+  "ia_controls.authenticator_management.new_password_on_account_recovery",
+  "ia_controls.authenticator_management.new_passwords_checked_against_list",
+  "ia_controls.authenticator_management.passwords_stored_salted_kdf",
   "ia_controls.authenticator_management.public_key",
   "ia_controls.authenticator_management.public_key.certification_path_validated",
   "ia_controls.authenticator_management.public_key.identity_mapped_to_account",
@@ -16548,6 +16601,7 @@
   "ia_controls.authenticator_management.public_key.pki_used",
   "ia_controls.authenticator_management.public_key.private_key_access_enforced",
   "ia_controls.authenticator_management.public_key.revocation_status_checked",
+  "ia_controls.authenticator_management.strength_tools_provided",
   "ia_controls.cryptographic_module_auth",
   "ia_controls.cryptographic_module_auth.odp",
   "ia_controls.cryptographic_module_auth.odp.required_standards",

@@ -8,12 +8,15 @@
 #   coverage:
 #     checks: 9
 #     cited: 2
-#     density: orchestrator
-#     basis: role
+#     expected: 439
+#     found: 393
+#     scope: directory
+#     density: partial
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.almalinux_9
 
 # DISA STIG for AlmaLinux OS 9 - Master Aggregator
