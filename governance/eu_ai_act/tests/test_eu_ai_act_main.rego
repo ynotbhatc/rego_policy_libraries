@@ -18,7 +18,7 @@ clean_minimal := {"eu_ai_act": {
 	"prohibited": {
 		"subliminal_manipulation": {"uses_subliminal_techniques": false},
 		"vulnerability_exploitation": {"distorts_behavior": false},
-		"social_scoring": {"deployed_by_public_authority": false},
+		"social_scoring": {"evaluates_persons_based_on_social_behavior": false},
 		"realtime_biometric_id": {"deployed_in_public_spaces": false},
 		"biometric_categorization": {"infers_race": false},
 		"emotion_recognition": {"deployed_in_workplace": false},

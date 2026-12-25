@@ -26,7 +26,7 @@ test_wrapped_practice_is_not_assessed if {
 # a true fact whose counterpart is left out cannot be read as "not prohibited"
 test_combined_facts_are_stated if {
 	every section, facts in {
-		"social_scoring": {"deployed_by_public_authority": true},
+		"social_scoring": {"evaluates_persons_based_on_social_behavior": true},
 		"realtime_biometric_id": {"deployed_in_public_spaces": true},
 		"predictive_policing": {"assesses_individual_criminal_risk": true},
 		"vulnerability_exploitation": {"targets_age_vulnerability": true},
@@ -59,7 +59,10 @@ test_a_lone_true_counterpart_is_not_assessed if {
 			_prohibited(section, {key: true}).compliant == false
 		}
 	}
-	_prohibited("social_scoring", {"treatment_is_unjustified": true, "deployed_by_public_authority": false}).compliant == true
+
+	# Art. 5(1)(c) applies to any actor (validation 2026-12-25): a private deployer is not excused
+	_prohibited("social_scoring", {"treatment_is_unjustified": true, "deployed_by_public_authority": false}).compliant == false
+	_prohibited("social_scoring", {"evaluates_persons_based_on_social_behavior": false, "deployed_by_public_authority": true}).compliant == true
 }
 
 test_unknown_keys_are_reported if {
