@@ -1017,7 +1017,7 @@
   "frameworks/federal/cisa_ssdaf/cisa_ssdaf_main.rego": [
    {
     "root": "_attested",
-    "variant": "attested__cisa_ssdaf_main"
+    "variant": "attested__cisa_ssdaf_main_2dacd9"
    }
   ],
   "frameworks/federal/cmmc/cmmc_access_control.rego": [
@@ -2042,6 +2042,11 @@
    "description": "first registered from frameworks/federal/cisa_ssdaf/cisa_ssdaf_main.rego",
    "root": "_attested",
    "template": "attested__cisa_ssdaf_main.rego.tmpl"
+  },
+  "attested__cisa_ssdaf_main_2dacd9": {
+   "description": "first registered from frameworks/federal/cisa_ssdaf/cisa_ssdaf_main.rego",
+   "root": "_attested",
+   "template": "attested__cisa_ssdaf_main_2dacd9.rego.tmpl"
   },
   "attested__core": {
    "description": "attestation reader: input.attest[key] == true, so only the boolean true attests (STIG and CIS key modules)",

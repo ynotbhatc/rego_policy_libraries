@@ -89,11 +89,11 @@ _au1_bools := ["policy.documented", "procedures.documented", "policy.official_de
 
 _au1_missing := (_au_bool_missing(_au1_bools) | _au_freq_missing("policy.review")) | _au_freq_missing("procedures.review")
 
-_au1_unmet := (_au_bool_false(_au1_bools) | _au_overdue("policy.review", "audit and accountability policy last reviewed")) | _au_overdue("procedures.review", "audit and accountability procedures last reviewed")
+_au1_failed := (_au_bool_false(_au1_bools) | _au_overdue("policy.review", "audit and accountability policy last reviewed")) | _au_overdue("procedures.review", "audit and accountability procedures last reviewed")
 
 violation contains msg if {
-	count(_au1_missing | _au1_unmet) > 0
-	msg := sprintf("NIST AU-1: %s", [_au_one(_au1_missing, _au1_unmet)])
+	count(_au1_missing | _au1_failed) > 0
+	msg := sprintf("NIST AU-1: %s", [_au_one(_au1_missing, _au1_failed)])
 }
 
 # AU-2 Event Logging: a/c/d. the event types are identified and logging is enabled for them (event_logging.enabled);
@@ -101,11 +101,11 @@ violation contains msg if {
 # (event_logging.review.days_since_last + event_logging.review.odp.frequency_days).
 _au2_missing := _au_bool_missing(["event_logging.enabled"]) | _au_freq_missing("event_logging.review")
 
-_au2_unmet := {"Event types for logging not identified or event logging not enabled (input.au_controls.event_logging.enabled is false)" | _au_get("event_logging.enabled") == false} | _au_overdue("event_logging.review", "event types selected for logging last reviewed")
+_au2_failed := {"Event types for logging not identified or event logging not enabled (input.au_controls.event_logging.enabled is false)" | _au_get("event_logging.enabled") == false} | _au_overdue("event_logging.review", "event types selected for logging last reviewed")
 
 violation contains msg if {
-	count(_au2_missing | _au2_unmet) > 0
-	msg := sprintf("NIST AU-2: %s", [_au_one(_au2_missing, _au2_unmet)])
+	count(_au2_missing | _au2_failed) > 0
+	msg := sprintf("NIST AU-2: %s", [_au_one(_au2_missing, _au2_failed)])
 }
 
 violation contains msg if {
@@ -129,11 +129,11 @@ violation contains msg if {
 # The old review_and_analysis.regular flag named no period and is no longer read.
 _au6_missing := _au_freq_missing("review_and_analysis") | _au_bool_missing(["review_and_analysis.findings_reported"])
 
-_au6_unmet := _au_overdue("review_and_analysis", "audit records last reviewed and analyzed") | {"audit review findings not reported to the organization-defined personnel or roles (input.au_controls.review_and_analysis.findings_reported is false)" | _au_get("review_and_analysis.findings_reported") == false}
+_au6_failed := _au_overdue("review_and_analysis", "audit records last reviewed and analyzed") | {"audit review findings not reported to the organization-defined personnel or roles (input.au_controls.review_and_analysis.findings_reported is false)" | _au_get("review_and_analysis.findings_reported") == false}
 
 violation contains msg if {
-	count(_au6_missing | _au6_unmet) > 0
-	msg := sprintf("NIST AU-6: %s", [_au_one(_au6_missing, _au6_unmet)])
+	count(_au6_missing | _au6_failed) > 0
+	msg := sprintf("NIST AU-6: %s", [_au_one(_au6_missing, _au6_failed)])
 }
 
 violation contains msg if {
@@ -149,9 +149,9 @@ violation contains msg if {
 # time_stamps.odp.granularity_ms.
 _au8_missing := (_au_bool_missing(["time_stamps.utc_or_offset_recorded"]) | {_au_path("time_stamps.granularity_ms") | not _measured(_au_get("time_stamps.granularity_ms"))}) | {_au_path("time_stamps.odp.granularity_ms") | not _quantity("odp.granularity_ms", _au_get("time_stamps.odp.granularity_ms"))}
 
-_au8_unmet contains "Audit record time stamps not evidenced as UTC, fixed UTC offset, or recorded offset (input.au_controls.time_stamps.utc_or_offset_recorded is false)" if _au_get("time_stamps.utc_or_offset_recorded") == false
+_au8_failed contains "Audit record time stamps not evidenced as UTC, fixed UTC offset, or recorded offset (input.au_controls.time_stamps.utc_or_offset_recorded is false)" if _au_get("time_stamps.utc_or_offset_recorded") == false
 
-_au8_unmet contains sprintf("time stamps are recorded at %v ms granularity; the organization-defined granularity is %v ms", [g, odp]) if {
+_au8_failed contains sprintf("time stamps are recorded at %v ms granularity; the organization-defined granularity is %v ms", [g, odp]) if {
 	g := _au_get("time_stamps.granularity_ms")
 	odp := _au_get("time_stamps.odp.granularity_ms")
 	is_number(g)
@@ -160,8 +160,8 @@ _au8_unmet contains sprintf("time stamps are recorded at %v ms granularity; the 
 }
 
 violation contains msg if {
-	count(_au8_missing | _au8_unmet) > 0
-	msg := sprintf("NIST AU-8: %s", [_au_one(_au8_missing, _au8_unmet)])
+	count(_au8_missing | _au8_failed) > 0
+	msg := sprintf("NIST AU-8: %s", [_au_one(_au8_missing, _au8_failed)])
 }
 
 violation contains msg if {

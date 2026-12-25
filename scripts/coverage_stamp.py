@@ -65,6 +65,9 @@ _STIG_PARTIAL = ("a real gap: since 2026-12-25 (validation decision 1) the STIG 
                  "of the release, and is compliant only when assessed_controls reaches it; the rules the module does "
                  "not implement are tracked follow-up")
 KNOWN_GAPS = {
+    "frameworks/management/cobit/cobit_main.rego": ("a real gap: since 2026-12-25 (validation decision 1) the report declares "
+        "standard_total 40 (COBIT 2019 governance and management objectives) and attests 18; objectives_not_assessed "
+        "lists the other 22 and compliant is false"),
     "benchmarks/stig/oracle_linux_8/stig_oracle_linux_8_complete.rego": _STIG_PARTIAL,
     "benchmarks/stig/almalinux_9/stig_almalinux_9_complete.rego": _STIG_PARTIAL,
     "benchmarks/stig/amazon_linux_2023/stig_amazon_linux_2023_complete.rego": _STIG_PARTIAL,

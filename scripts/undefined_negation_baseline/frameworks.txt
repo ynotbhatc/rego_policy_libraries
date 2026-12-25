@@ -45,7 +45,6 @@ frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_incident_respons
 frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego	backup_communication_protected	get-default	count(object.get(input, ["communication_contingency", "backup_links"], [])) == 0
 frameworks/federal/nist/sp_800_53/identification_authentication/ia_controls.rego	_ia12_5_item_failed	cmp	_ia12_5_obj.delivered_item != _ia12_5_obj.odp.delivered_item
 frameworks/federal/nist/sp_800_53/identification_authentication/ia_controls.rego	_ia5_1_missing	neg-call	not is_boolean(_fact(["authenticator_management", c[0]]))
-frameworks/federal/nist/sp_800_53/incident_response/ir_controls.rego	violation	cmp	_ir2.days_since_last > _ir2.odp.frequency_days
 frameworks/federal/nist/sp_800_53/incident_response/ir_controls.rego	violation	cmp	_ir3.days_since_last > _ir3.odp.frequency_days
 frameworks/management/as9100d/as9100d_operation.rego	_gaps	neg-call	not is_array(object.get(input.as9100d.configuration_management, "drift_records", null))
 frameworks/management/as9100d/as9100d_operation.rego	_gaps	neg-call	not is_array(object.get(input.as9100d.counterfeit_prevention, "approved_sources", null))
