@@ -72,3 +72,11 @@ test_report_carries_numeric_total_controls if {
 	r.total_controls > 0
 	r.total_controls == r.total_requirements
 }
+
+# Validation 2026-12-25: the report names the edition layout it checks and that v6.0 is not modelled.
+test_val_report_names_the_edition if {
+	r := main.compliance_report with input as {}
+	contains(r.edition, "v5.9.x")
+	contains(r.edition_note, "v6.0")
+	contains(r.edition_note, "not modelled")
+}

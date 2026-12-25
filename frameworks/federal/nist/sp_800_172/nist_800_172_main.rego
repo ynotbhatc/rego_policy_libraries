@@ -55,6 +55,13 @@
 # Input contract — input.nist_sp_800_172.*
 #   requirements   — object {"<ES- statement id>": true}, e.g. {"ES-03.01.08E-a": true}
 #   determinations — object {"<DS- determination id>": true}, e.g. {"DS-A.03.01.08E.a": true}
+#   selected_requirements — optional list of active requirement ids ("03.01.08E"). SP 800-172 requirements are
+#                    selected by the agency or the contract, not applied as a whole. When the list is supplied, the
+#                    statements of the requirements it does not name are not applicable: they produce no finding and
+#                    are counted under not_applicable_controls (passed + failed + not applicable = total). A list that
+#                    is empty, not a list, or names an id that is not an active requirement is an input-contract
+#                    finding, and every requirement stays in scope (fail closed). Without the key the module checks
+#                    the full set (scope "full").
 #
 # Query: POST /v1/data/nist/sp800_172/main/compliance_report
 
@@ -977,11 +984,44 @@ violations contains msg if {
 	msg := "NIST SP 800-172 Rev 3: FAIL-CLOSED - facts 'input.nist_sp_800_172' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant"
 }
 
+# Selection (see the input contract). _in_scope is every statement unless a valid selection is supplied.
+_sel_key if {
+	_supplied
+	"selected_requirements" in object.keys(_in)
+}
+
+_sel_valid if {
+	_sel_key
+	is_array(_in.selected_requirements)
+	count(_in.selected_requirements) > 0
+	every r in _in.selected_requirements {
+		is_string(r)
+		titles[r]
+	}
+}
+
+_selected := {r | some r in _in.selected_requirements} if _sel_valid
+
+else := {r | some r, _ in titles}
+
+_in_scope := {id | some id, s in statements; s.requirement in _selected}
+
+not_applicable_statements := {id | some id, _ in statements; not id in _in_scope}
+
 violations contains msg if {
+	_sel_key
+	not _sel_valid
+	msg := sprintf("NIST SP 800-172 Rev 3 Input Contract: input.nist_sp_800_172.selected_requirements must be a non-empty list of active requirement ids (\"03.01.08E\"); not applied, every requirement stays in scope (got %v)", [object.get(_in, "selected_requirements", null)])
+}
+
+_statement_violations contains msg if {
 	some id, s in statements
+	id in _in_scope
 	not id in satisfied
 	msg := sprintf("NIST SP 800-172 Rev 3 %v (%v %v, %v): %v — %v", [id, s.requirement, titles[s.requirement], _family_name(s.family), _full_text(s), _why(id)])
 }
+
+violations contains msg if some msg in _statement_violations
 
 _withdrawn_statement(id) if {
 	startswith(id, "ES-")
@@ -1068,17 +1108,31 @@ family_reports[f] := rep if {
 		"statements_satisfied": count({id | some id in ids; id in satisfied}),
 		"determinations": count(dets),
 		"determinations_satisfied": count({d | some d in dets; _det_true(d)}),
-		"gaps": sort([id | some id in ids; not id in satisfied]),
+		"not_applicable": count({id | some id in ids; not id in _in_scope}),
+		"gaps": sort([id | some id in ids; id in _in_scope; not id in satisfied]),
 	}
 }
 
 # A finding that names no control (unknown id, input-contract error, fail-closed line) still makes the report non-compliant, so at
-# least one control is then failed and passed is what remains.
+# least one control is then failed and passed is what remains (the library-wide rule). Such findings are counted
+# on their own in input_contract_findings, so statements_satisfied can be read beside failed_controls.
 _failed_floor := min([1, count(violations)])
 
-failed_controls := max([count({id | some id; _ = statements[id]; not id in satisfied}), _failed_floor])
+failed_controls := max([count({id | some id in _in_scope; not id in satisfied}), _failed_floor])
 
-passed_controls := count(statements) - failed_controls
+not_applicable_controls := count(not_applicable_statements)
+
+passed_controls := (count(statements) - not_applicable_controls) - failed_controls
+
+input_contract_findings := count(violations) - count(_statement_violations)
+
+_scope := "selected" if _sel_valid
+
+else := "full"
+
+_selected_list := sort([r | some r in _selected]) if _sel_valid
+
+else := null
 
 compliance_report := {
 	"framework": "NIST SP 800-172 Revision 3 with SP 800-172A Revision 3 determinations",
@@ -1088,6 +1142,12 @@ compliance_report := {
 	"total_controls": count(statements),
 	"passed_controls": passed_controls,
 	"failed_controls": failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"assessed_controls": count(statements) - not_applicable_controls,
+	"standard_total": 137, # leaf statements of the 103 active requirements (CPRT export, tested)
+	"scope": _scope,
+	"selected_requirements": _selected_list,
+	"input_contract_findings": input_contract_findings,
 	"requirements_total": count(titles),
 	"requirements_attested": count({r | some r; _ = titles[r]; every id in _req_statements(r) { _attested(id) }}),
 	"requirements_satisfied": count(requirements_satisfied),
