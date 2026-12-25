@@ -53,6 +53,31 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **CCPA data practices:** the invented "72-hour report to the CPPA" check is removed; citations corrected (1798.100(e),
   Civil Code 1798.82(a), 11 CCR 7155(a)(2)). BREAKING: `data_protection_assessments.reviewed_annually` is now
   `reviewed_at_least_every_three_years`; automated deletion is an advisory.
+- **HIPAA:** 164.514(b) safe harbor checks all 18 identifiers (fax, e-mail and vehicle identifiers added; every element of
+  dates but the year, `safe_harbor.dates.elements_except_year_removed`) and accepts expert determination
+  (`de_identification.expert_determination.{performed,methods_and_results_documented}`). 164.308(a)(4)(ii)(A) applies
+  only to a health care clearinghouse.
+- **DORA (digital sovereignty):** the TLPT cycle is at most three years (Art.26(1)); a longer declared
+  `tlpt_frequency_years` is read as three. The concentration threshold is the entity's own (DORA sets no percentage).
+- **OIDC (`governance.oidc`)** (decision #5): every claim, roles included, is read only from the verified token.
+  **What callers must send:** `token.jwt` and `token.jwks` (JWKS or PEM) on every request, with `issuer` and
+  `client_id`; `token.claims` is no longer read. A request without key material is denied. `summary.user` falls back
+  to `sub` when `preferred_username` is absent.
+- **EU AI Act:** deployer-becomes-provider cites Article 25(1) (was 28); Article 50 paragraphs renumbered (emotion
+  recognition and biometric categorisation 50(3), deep fakes 50(4), machine-readable marking 50(2)); Article 55(1)
+  letters corrected, energy consumption cited to Article 53 and Annex XI; input-data relevance is 26(4); the
+  post-market plan follows the Article 72(3) template. Article 26(8) registration binds public authorities only:
+  callers send `governance.deployer.public_authority_or_union_body` when `annex_iii_use_case` is true.
+- **GEISA manifest validation** follows the schema on main: `manifest-version` must be "0.9.0" (was "1.0.0"), and the
+  manifest and artifact `signature` is a signatureBlock (`signatureType` ECDSA or MLDSA, `signatureLength`,
+  `signatureHex` of at least 128 hex characters) instead of a SHA-256 string.
+- **Corporate access control:** users are looked up by id when `input.users` is a list as well as when it is keyed;
+  privileged sessions were never judged and every managed account was reported orphaned. A session naming an unknown
+  user is judged like a privileged one. **Password policy:** the organisation's name is the company term (the
+  substrings "inc", "corp", "llc" rejected ordinary passwords, and a missing name switched the check off); the history
+  must hold 12 entries or `user.password_changes_total` of them. **Backup policy:** GDPR sets no minimum retention.
+- **21 CFR Part 11:** a hybrid system (electronic records, handwritten signatures) declares
+  `electronic_signatures.in_use` false; 11.50, 11.70, 11.100, 11.200 and 11.300 are then not applicable (22 controls).
 
 ### Changed — read first: STIG and CIS product modules report evidence they cannot read
 

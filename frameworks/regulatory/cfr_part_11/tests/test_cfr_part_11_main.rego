@@ -362,3 +362,24 @@ test_identification_code_applicability if {
 	count(r.not_applicable) == 1
 	count(_report(json.patch(all_pass, [{"op": "replace", "path": "/identification_codes", "value": {"in_use": "false"}}])).section_summary.s11_300_id_codes) == 8
 }
+
+# Validation 2026-12-25: a hybrid system (electronic records, handwritten signatures) declares
+# electronic_signatures.in_use false; 11.50, 11.70, 11.100, 11.200 and 11.300 are then not applicable.
+_hybrid := json.patch(all_pass, [{"op": "replace", "path": "/electronic_signatures", "value": {"in_use": false}}, {"op": "remove", "path": "/identification_codes"}])
+
+test_hybrid_system_can_be_compliant if {
+	r := _report(_hybrid)
+	r.compliant == true
+	r.not_applicable_controls == 22 + _report(all_pass).not_applicable_controls
+	r.passed_controls + r.not_applicable_controls == r.total_controls
+}
+
+test_signature_sections_apply_when_esig_in_use_is_not_false if {
+	every v in [true, "false", null] {
+		inp := json.patch(_hybrid, [{"op": "replace", "path": "/electronic_signatures/in_use", "value": v}])
+		r := _report(inp)
+		r.compliant == false
+		some m in r.violations
+		startswith(m, "21 CFR 11.50(a)(1)")
+	}
+}

@@ -249,22 +249,31 @@ violations contains msg if {
 
 # ── §11.50 Signature manifestations ─────────────────────────────────────────────
 
+# §11.50, §11.70, §11.100 and §11.200 apply to electronic signatures. A system that keeps electronic records and
+# signs them by hand (hybrid; §11.1(c) makes electronic signatures an option) declares
+# electronic_signatures.in_use false: those sections and §11.300 are then not applicable. Absent or not a boolean,
+# they apply as before (validation 2026-12-25: such a system could never be compliant).
+
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.manifestation.printed_name == true
 	msg := "21 CFR 11.50(a)(1): Signed electronic records do not contain the printed name of the signer"
 }
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.manifestation.date_time == true
 	msg := "21 CFR 11.50(a)(2): Signed electronic records do not contain the date and time when the signature was executed"
 }
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.manifestation.meaning == true
 	msg := "21 CFR 11.50(a)(3): Signed electronic records do not contain the meaning (such as review, approval, responsibility, or authorship) associated with the signature"
 }
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.manifestation.human_readable == true
 	msg := "21 CFR 11.50(b): Signer name, date and time, and meaning are not included in every human readable form of the electronic record (display or printout)"
 }
@@ -272,11 +281,13 @@ violations contains msg if {
 # ── §11.70 Signature/record linking ─────────────────────────────────────────────
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.record_linking.cryptographically_bound == true
 	msg := "21 CFR 11.70: Signatures are not linked to their respective electronic records"
 }
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.record_linking.tamper_evident == true
 	msg := "21 CFR 11.70: Signatures can be excised, copied, or otherwise transferred to falsify an electronic record by ordinary means"
 }
@@ -284,16 +295,19 @@ violations contains msg if {
 # ── §11.100 General requirements for electronic signatures ──────────────────────
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.uniqueness.guaranteed == true
 	msg := "21 CFR 11.100(a): Electronic signatures are not unique to one individual, or are reused by or reassigned to someone else"
 }
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.identity_verification.before_assignment == true
 	msg := "21 CFR 11.100(b): Identity of the individual not verified before the electronic signature is established, assigned, certified, or otherwise sanctioned"
 }
 
 violations contains msg if {
+	not _esig_na
 	not input.electronic_signatures.fda_certification.filed == true
 	msg := "21 CFR 11.100(c): No certification to the agency that the electronic signatures are intended to be the legally binding equivalent of traditional handwritten signatures"
 }
@@ -305,6 +319,7 @@ violations contains msg if {
 # non_biometric.in_use is the boolean false AND biometric.in_use is true, so declaring neither kind exempts nothing.
 
 violations contains msg if {
+	not _esig_na
 	not _declared_electronic_signatures_non_biometric
 	msg := "21 CFR 11.200(a): evidence missing or invalid: electronic_signatures.non_biometric.in_use must be true or false; the 11.200(a) controls apply until it is false and biometric.in_use is true"
 }
@@ -340,6 +355,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
+	not _esig_na
 	not _declared_electronic_signatures_biometric
 	msg := "21 CFR 11.200(b): evidence missing or invalid: electronic_signatures.biometric.in_use must be true or false (biometrics: 11.3(b)(3)); the control applies until it is false"
 }
@@ -357,6 +373,7 @@ violations contains msg if {
 # devices that bear or generate code or password information: also not applicable when devices.in_use is false.
 
 violations contains msg if {
+	not _esig_na
 	not _declared_identification_codes
 	msg := "21 CFR 11.300: evidence missing or invalid: identification_codes.in_use must be true or false (signatures based on identification codes with passwords); the controls apply until it is false"
 }
@@ -407,14 +424,22 @@ violations contains msg if {
 
 _open_systems_na if input.open_systems.in_use == false
 
+_esig_na if input.electronic_signatures.in_use == false
+
 _biometric_na if input.electronic_signatures.biometric.in_use == false
+
+_biometric_na if _esig_na
 
 _non_biometric_na if {
 	input.electronic_signatures.non_biometric.in_use == false
 	input.electronic_signatures.biometric.in_use == true
 }
 
+_non_biometric_na if _esig_na
+
 _id_codes_na if input.identification_codes.in_use == false
+
+_id_codes_na if _esig_na
 
 _id_devices_na if _id_codes_na
 
@@ -445,6 +470,8 @@ advisories contains msg if {
 
 not_applicable contains "21 CFR 11.30 (open systems): input.open_systems.in_use is false" if _open_systems_na
 
+not_applicable contains "21 CFR 11.50, 11.70, 11.100, 11.200 and 11.300 (electronic signatures): input.electronic_signatures.in_use is false" if _esig_na
+
 not_applicable contains "21 CFR 11.200(a) (non-biometric signatures): non_biometric.in_use is false and biometric.in_use is true" if _non_biometric_na
 
 not_applicable contains "21 CFR 11.200(b) (biometric signatures): input.electronic_signatures.biometric.in_use is false" if _biometric_na
@@ -473,6 +500,10 @@ default _na_non_biometric_checks := 0
 
 _na_non_biometric_checks := 5 if _non_biometric_na
 
+default _na_esig_checks := 0
+
+_na_esig_checks := 9 if _esig_na
+
 default _na_biometric_checks := 0
 
 _na_biometric_checks := 1 if _biometric_na
@@ -486,7 +517,7 @@ _na_id_checks := 2 if {
 
 _na_id_checks := 7 if _id_codes_na
 
-not_applicable_controls := ((_na_open_checks + _na_non_biometric_checks) + _na_biometric_checks) + _na_id_checks
+not_applicable_controls := (((_na_open_checks + _na_esig_checks) + _na_non_biometric_checks) + _na_biometric_checks) + _na_id_checks
 
 passed_controls := (_total_checks - count(violations)) - not_applicable_controls
 
