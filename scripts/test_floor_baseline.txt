@@ -79,9 +79,9 @@ cis.network.cisco 7
 cis.oracle_19c 70
 cis.oracle_23ai 20
 cis.oracle_26ai 317
-cis.postgresql_13 23
-cis.postgresql_14 26
-cis.postgresql_15 26
+cis.postgresql_13 24
+cis.postgresql_14 27
+cis.postgresql_15 27
 cis.postgresql_16 302
 cis.postgresql_17 308
 cis.postgresql_18 313
@@ -496,7 +496,7 @@ cis_windows_server_2022.lib 35
 cis_windows_server_2022.local_policies 117
 cis_windows_server_2022.main 41
 cis_windows_server_2022.system_services 2
-cis_windows_server_2022_legacy 9
+cis_windows_server_2022_legacy 10
 cis_windows_server_2025 11
 cis_windows_server_2025.account_policies 32
 cis_windows_server_2025.admin_templates_computer 907

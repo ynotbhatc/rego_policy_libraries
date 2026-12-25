@@ -269,7 +269,7 @@ The module says how many controls the standard has; the parser finds fewer, by a
 
 | module | declared | found | scope | gap | density | reason |
 |---|---|---|---|---|---|---|
-| `benchmarks/cis/ubuntu_20_04/cis_ubuntu_2004_main.rego` | 304 | 157 | directory | 147 | partial | not recorded |
+| `benchmarks/cis/ubuntu_20_04/cis_ubuntu_2004_main.rego` | 304 | 157 | directory | 147 | partial | a real gap, stated since 2026-12-25 (validation): the report now carries standard_total 304, the number of recommendations in CIS Ubuntu 20.04 v3.0.0, and the directory evaluates its own earlier layout (numbering: module). Open: rebuild from the v3.0.0 workbook as ubuntu_22_04 and 24_04 were |
 | `benchmarks/cis/windows_10_modular/cis_windows_10_main.rego` | 501 | 499 | directory | 2 | partial | the two Manual recommendations are decided by attestation (attestation_validation.rego, REQUIRES_ATTESTATION), a table shape the counter does not read as control ids; the module's own CONTROL_INDEX lists every recommendation |
 | `benchmarks/cis/windows_11_modular/cis_windows_11_main.rego` | 535 | 533 | directory | 2 | partial | the two Manual recommendations are decided by attestation (attestation_validation.rego, REQUIRES_ATTESTATION), a table shape the counter does not read as control ids; the module's own CONTROL_INDEX lists every recommendation |
 | `benchmarks/cis/windows_server_2016_modular/cis_windows_2016_main.rego` | 422 | 420 | directory | 2 | partial | the two Manual recommendations are decided by attestation (attestation_validation.rego, REQUIRES_ATTESTATION), a table shape the counter does not read as control ids; the module's own CONTROL_INDEX lists every recommendation |

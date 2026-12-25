@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS PostgreSQL 15 Benchmark v1.2.0"
+# title: "CIS PostgreSQL 15 Benchmark v1.2.0 (module numbering)"
 # custom:
 #   class: security
 #   framework: cis_postgresql
@@ -21,7 +21,9 @@ package cis.postgresql_15
 
 import rego.v1
 
-# CIS PostgreSQL 15 Benchmark v1.2.0
+# CIS PostgreSQL 15 Benchmark v1.2.0 (module numbering)
+# Numbering (validation 2026-12-25): the ids and the section totals in this module are its own layout, not the
+# numbering of the benchmark named; no workbook for this version was used. The report says so (numbering: module).
 # This policy implements the CIS benchmarks for PostgreSQL 15 Database Server
 # Reference: https://www.cisecurity.org/benchmark/postgresql
 
@@ -49,7 +51,9 @@ violations := [v |
 
 # Generate compliance report
 compliance_report := {
-	"benchmark": "CIS PostgreSQL 15 Benchmark v1.2.0",
+	"benchmark": "CIS PostgreSQL 15 Benchmark v1.2.0 (module numbering)",
+	"numbering": "module",
+	"numbering_note": "The recommendation ids and the totals are this module's own layout, not the numbering of the CIS benchmark named; the PostgreSQL 16 to 18 modules are built from the CIS workbooks.",
 	"timestamp": time.now_ns(),
 	"total_controls": 172,
 	"compliant": compliant,

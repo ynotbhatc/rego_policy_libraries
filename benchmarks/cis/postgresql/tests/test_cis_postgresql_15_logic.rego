@@ -129,3 +129,9 @@ test_log_line_prefix_timestamp_m_or_t if {
 	not pkg.log_line_prefix_correct with input as {"postgresql": {"logging": {"log_line_prefix": "[%p] %u@%d "}}}
 	not pkg.log_line_prefix_correct with input as {"postgresql": {"logging": {"log_line_prefix": "%m [%p] %d "}}}
 }
+
+test_report_states_module_numbering if {
+	r := pkg.compliance_report with input as {}
+	r.numbering == "module"
+	endswith(r.benchmark, "(module numbering)")
+}

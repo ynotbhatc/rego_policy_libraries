@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "b0be8f52-aac5-531c-8013-b25a2dc434ed",
   "metadata": {
-   "title": "Rego Policy Libraries — cis_postgresql (CIS PostgreSQL 13 Benchmark v1.3.0)",
+   "title": "Rego Policy Libraries — cis_postgresql (CIS PostgreSQL 13 Benchmark v1.3.0 (module numbering))",
    "last-modified": "2026-12-16T00:00:00Z",
    "version": "2.8.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cis_postgresql-cis_postgresql_13",
     "class": "rego-module",
-    "title": "CIS PostgreSQL 13 Benchmark v1.3.0",
+    "title": "CIS PostgreSQL 13 Benchmark v1.3.0 (module numbering)",
     "props": [
      {
       "name": "rego-package",
@@ -9586,7 +9586,7 @@
    {
     "id": "cis_postgresql-cis_postgresql_14",
     "class": "rego-module",
-    "title": "CIS PostgreSQL 14 Benchmark v1.3.0",
+    "title": "CIS PostgreSQL 14 Benchmark v1.3.0 (module numbering)",
     "props": [
      {
       "name": "rego-package",
@@ -9946,7 +9946,7 @@
    {
     "id": "cis_postgresql-cis_postgresql_15",
     "class": "rego-module",
-    "title": "CIS PostgreSQL 15 Benchmark v1.2.0",
+    "title": "CIS PostgreSQL 15 Benchmark v1.2.0 (module numbering)",
     "props": [
      {
       "name": "rego-package",
@@ -11943,7 +11943,7 @@
    "resources": [
     {
      "uuid": "b3a01cfe-b7c3-5b18-a5ad-72a9f5645d56",
-     "title": "CIS PostgreSQL 13 Benchmark v1.3.0",
+     "title": "CIS PostgreSQL 13 Benchmark v1.3.0 (module numbering)",
      "props": [
       {
        "name": "rego-package",
@@ -11960,7 +11960,7 @@
     },
     {
      "uuid": "051f8c2f-88db-51fb-9ae6-819ece4ac060",
-     "title": "CIS PostgreSQL 14 Benchmark v1.3.0",
+     "title": "CIS PostgreSQL 14 Benchmark v1.3.0 (module numbering)",
      "props": [
       {
        "name": "rego-package",
@@ -11977,7 +11977,7 @@
     },
     {
      "uuid": "66ef41a9-c253-54ee-aab8-f9f46fe62773",
-     "title": "CIS PostgreSQL 15 Benchmark v1.2.0",
+     "title": "CIS PostgreSQL 15 Benchmark v1.2.0 (module numbering)",
      "props": [
       {
        "name": "rego-package",
