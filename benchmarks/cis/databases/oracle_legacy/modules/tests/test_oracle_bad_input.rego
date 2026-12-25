@@ -177,7 +177,7 @@ test_uam_profile_limits_typed_and_required if {
 
 # CIS 3.6: a granted privilege that names nothing could be a dangerous one; a list sent as null is not left out
 test_uam_unreadable_public_privilege_entries if {
-	every bad in [null, "", {}] {
+	every bad in [null, "", {}, "create any table", "false", " CREATE SESSION"] {
 		some v in uam.violations with input as uam_set("/public_privileges/granted_privileges/0", bad)
 		startswith(v, "CIS 3.6: evidence invalid — public_privileges.granted_privileges[0]")
 	}

@@ -439,6 +439,16 @@ _record_problems contains ["access_entries", sprintf("access_entries[%d].accessP
 	not _policy_arn(p)
 }
 
+# both lists are optional (an entry is scoped by either), but one that is sent must be a list: null or a text is not
+# "no groups"
+_record_problems contains ["access_entries", sprintf("access_entries[%d].%s is not a list (got %s)", [i, k, type_name(v)])] if {
+	some i, e in eks.access_entries
+	some k in ["accessPolicies", "kubernetesGroups"]
+	k in object.keys(_object(e))
+	v := e[k]
+	not is_array(v)
+}
+
 _record_problems contains ["access_entries", sprintf("access_entries[%d].kubernetesGroups[%d] is not a group name", [i, j])] if {
 	some i, e in eks.access_entries
 	is_array(object.get(_object(e), "kubernetesGroups", null))
