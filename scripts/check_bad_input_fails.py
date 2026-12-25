@@ -1684,12 +1684,14 @@ def hides(left, spec, by_label, evaluate, beside, together=None):
                    one access point
     At most PARTS facts beside each damaged one are tried, those first that stand in one rule with it (`together`)."""
     found, near = {}, {}
-    rows = [k for k in left if isinstance(spec[k][3][-1], int)]
-    docs = []
-    for k in rows:
+    docs, rows = [], []
+    for k in (k for k in left if isinstance(spec[k][3][-1], int)):
         e, label, family, path = spec[k]
         fx = by_label[e][label][2]
         bad_row = get(mutate(fx, family, path, get(fx, path)), path)
+        if bad_row is get.MISSING:                   # a dropped row leaves no row to count: [bad] would be []
+            continue
+        rows.append(k)
         docs += [(e, shapes.put(fx, path[:-1], [])), (e, shapes.put(fx, path[:-1], [bad_row]))]
     res = refused_flags(evaluate, docs)
     found.update({k: "an unreadable row counts as a row: the empty list is refused, the list of this row alone is not"

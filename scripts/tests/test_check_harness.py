@@ -7,7 +7,7 @@ scripts/check_standard_releases.py.
 
 The scan tests parse Rego with OPA ($OPA, else `opa` on PATH) and are skipped when there is none.
 """
-import os, pathlib, shutil, sys, unittest
+import json, os, pathlib, shutil, sys, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -266,3 +266,19 @@ class DeclaredTotalTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DroppedRowTest(unittest.TestCase):
+    """hides() sends only JSON documents to OPA: a dropped row has no value to put alone in a list (#468 shard 3)."""
+
+    def test_a_dropped_row_is_not_tried_as_the_only_row(self):
+        fx = {"items": [{"a": 1}, {"a": 2}]}
+        spec = {"c": ("e", "f", "drop", ("items", 1))}
+
+        def evaluate(docs):
+            for _, d in docs:
+                json.dumps(d)                        # the crash was here: the MISSING sentinel is not JSON
+            return [("ok", {"compliant": False}) for _ in docs]
+
+        found = bad.hides(["c"], spec, {"e": {"f": (None, None, fx)}}, evaluate, lambda e, q: ())
+        self.assertEqual(found, {})
