@@ -42,8 +42,25 @@ finding_r_wn22_00_000390 := {
 	"status": status_r_wn22_00_000390,
 }
 
-status_r_wn22_00_000390 := "Not_a_Finding" if r_wn22_00_000390
-status_r_wn22_00_000390 := "Open" if not r_wn22_00_000390
+# Check text: the rule is NA for systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured). Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_00_000390 := false
+
+na_r_wn22_00_000390 if {
+	input.system_info.smb1_feature_removed == true
+}
+
+status_r_wn22_00_000390 := "Not_Applicable" if na_r_wn22_00_000390
+
+status_r_wn22_00_000390 := "Not_a_Finding" if {
+	not na_r_wn22_00_000390
+	r_wn22_00_000390
+}
+
+status_r_wn22_00_000390 := "Open" if {
+	not na_r_wn22_00_000390
+	not r_wn22_00_000390
+}
 
 # WN22-00-000400 | V-254277 | CAT II
 default r_wn22_00_000400 := false
@@ -60,8 +77,25 @@ finding_r_wn22_00_000400 := {
 	"status": status_r_wn22_00_000400,
 }
 
-status_r_wn22_00_000400 := "Not_a_Finding" if r_wn22_00_000400
-status_r_wn22_00_000400 := "Open" if not r_wn22_00_000400
+# Check text: the rule is NA for systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured). Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_00_000400 := false
+
+na_r_wn22_00_000400 if {
+	input.system_info.smb1_feature_removed == true
+}
+
+status_r_wn22_00_000400 := "Not_Applicable" if na_r_wn22_00_000400
+
+status_r_wn22_00_000400 := "Not_a_Finding" if {
+	not na_r_wn22_00_000400
+	r_wn22_00_000400
+}
+
+status_r_wn22_00_000400 := "Open" if {
+	not na_r_wn22_00_000400
+	not r_wn22_00_000400
+}
 
 # WN22-DC-000320 | V-254416 | CAT II
 default r_wn22_dc_000320 := false
@@ -78,8 +112,25 @@ finding_r_wn22_dc_000320 := {
 	"status": status_r_wn22_dc_000320,
 }
 
-status_r_wn22_dc_000320 := "Not_a_Finding" if r_wn22_dc_000320
-status_r_wn22_dc_000320 := "Open" if not r_wn22_dc_000320
+# Check text: the rule is NA for systems that are not domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_dc_000320 := false
+
+na_r_wn22_dc_000320 if {
+	input.system_info.domain_role in {"member", "standalone"}
+}
+
+status_r_wn22_dc_000320 := "Not_Applicable" if na_r_wn22_dc_000320
+
+status_r_wn22_dc_000320 := "Not_a_Finding" if {
+	not na_r_wn22_dc_000320
+	r_wn22_dc_000320
+}
+
+status_r_wn22_dc_000320 := "Open" if {
+	not na_r_wn22_dc_000320
+	not r_wn22_dc_000320
+}
 
 # WN22-DC-000330 | V-254417 | CAT II
 default r_wn22_dc_000330 := false
@@ -96,8 +147,25 @@ finding_r_wn22_dc_000330 := {
 	"status": status_r_wn22_dc_000330,
 }
 
-status_r_wn22_dc_000330 := "Not_a_Finding" if r_wn22_dc_000330
-status_r_wn22_dc_000330 := "Open" if not r_wn22_dc_000330
+# Check text: the rule is NA for systems that are not domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_dc_000330 := false
+
+na_r_wn22_dc_000330 if {
+	input.system_info.domain_role in {"member", "standalone"}
+}
+
+status_r_wn22_dc_000330 := "Not_Applicable" if na_r_wn22_dc_000330
+
+status_r_wn22_dc_000330 := "Not_a_Finding" if {
+	not na_r_wn22_dc_000330
+	r_wn22_dc_000330
+}
+
+status_r_wn22_dc_000330 := "Open" if {
+	not na_r_wn22_dc_000330
+	not r_wn22_dc_000330
+}
 
 # WN22-MS-000020 | V-254429 | CAT II
 default r_wn22_ms_000020 := false
@@ -114,8 +182,25 @@ finding_r_wn22_ms_000020 := {
 	"status": status_r_wn22_ms_000020,
 }
 
-status_r_wn22_ms_000020 := "Not_a_Finding" if r_wn22_ms_000020
-status_r_wn22_ms_000020 := "Open" if not r_wn22_ms_000020
+# Check text: the rule is NA for domain controllers and standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_ms_000020 := false
+
+na_r_wn22_ms_000020 if {
+	input.system_info.domain_role in {"domain_controller", "standalone"}
+}
+
+status_r_wn22_ms_000020 := "Not_Applicable" if na_r_wn22_ms_000020
+
+status_r_wn22_ms_000020 := "Not_a_Finding" if {
+	not na_r_wn22_ms_000020
+	r_wn22_ms_000020
+}
+
+status_r_wn22_ms_000020 := "Open" if {
+	not na_r_wn22_ms_000020
+	not r_wn22_ms_000020
+}
 
 # WN22-MS-000030 | V-254430 | CAT II
 default r_wn22_ms_000030 := false
@@ -132,8 +217,25 @@ finding_r_wn22_ms_000030 := {
 	"status": status_r_wn22_ms_000030,
 }
 
-status_r_wn22_ms_000030 := "Not_a_Finding" if r_wn22_ms_000030
-status_r_wn22_ms_000030 := "Open" if not r_wn22_ms_000030
+# Check text: the rule is NA for domain controllers and standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_ms_000030 := false
+
+na_r_wn22_ms_000030 if {
+	input.system_info.domain_role in {"domain_controller", "standalone"}
+}
+
+status_r_wn22_ms_000030 := "Not_Applicable" if na_r_wn22_ms_000030
+
+status_r_wn22_ms_000030 := "Not_a_Finding" if {
+	not na_r_wn22_ms_000030
+	r_wn22_ms_000030
+}
+
+status_r_wn22_ms_000030 := "Open" if {
+	not na_r_wn22_ms_000030
+	not r_wn22_ms_000030
+}
 
 # WN22-MS-000040 | V-254431 | CAT II
 default r_wn22_ms_000040 := false
@@ -150,8 +252,25 @@ finding_r_wn22_ms_000040 := {
 	"status": status_r_wn22_ms_000040,
 }
 
-status_r_wn22_ms_000040 := "Not_a_Finding" if r_wn22_ms_000040
-status_r_wn22_ms_000040 := "Open" if not r_wn22_ms_000040
+# Check text: the rule is NA for domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_ms_000040 := false
+
+na_r_wn22_ms_000040 if {
+	input.system_info.domain_role == "domain_controller"
+}
+
+status_r_wn22_ms_000040 := "Not_Applicable" if na_r_wn22_ms_000040
+
+status_r_wn22_ms_000040 := "Not_a_Finding" if {
+	not na_r_wn22_ms_000040
+	r_wn22_ms_000040
+}
+
+status_r_wn22_ms_000040 := "Open" if {
+	not na_r_wn22_ms_000040
+	not r_wn22_ms_000040
+}
 
 # WN22-MS-000050 | V-254432 | CAT II
 default r_wn22_ms_000050 := false
@@ -170,8 +289,25 @@ finding_r_wn22_ms_000050 := {
 	"status": status_r_wn22_ms_000050,
 }
 
-status_r_wn22_ms_000050 := "Not_a_Finding" if r_wn22_ms_000050
-status_r_wn22_ms_000050 := "Open" if not r_wn22_ms_000050
+# Check text: the rule is NA for domain controllers and standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_ms_000050 := false
+
+na_r_wn22_ms_000050 if {
+	input.system_info.domain_role in {"domain_controller", "standalone"}
+}
+
+status_r_wn22_ms_000050 := "Not_Applicable" if na_r_wn22_ms_000050
+
+status_r_wn22_ms_000050 := "Not_a_Finding" if {
+	not na_r_wn22_ms_000050
+	r_wn22_ms_000050
+}
+
+status_r_wn22_ms_000050 := "Open" if {
+	not na_r_wn22_ms_000050
+	not r_wn22_ms_000050
+}
 
 # WN22-MS-000060 | V-254433 | CAT II
 default r_wn22_ms_000060 := false
@@ -188,8 +324,25 @@ finding_r_wn22_ms_000060 := {
 	"status": status_r_wn22_ms_000060,
 }
 
-status_r_wn22_ms_000060 := "Not_a_Finding" if r_wn22_ms_000060
-status_r_wn22_ms_000060 := "Open" if not r_wn22_ms_000060
+# Check text: the rule is NA for domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_ms_000060 := false
+
+na_r_wn22_ms_000060 if {
+	input.system_info.domain_role == "domain_controller"
+}
+
+status_r_wn22_ms_000060 := "Not_Applicable" if na_r_wn22_ms_000060
+
+status_r_wn22_ms_000060 := "Not_a_Finding" if {
+	not na_r_wn22_ms_000060
+	r_wn22_ms_000060
+}
+
+status_r_wn22_ms_000060 := "Open" if {
+	not na_r_wn22_ms_000060
+	not r_wn22_ms_000060
+}
 
 # WN22-MS-000140 | V-254441 | CAT I
 default r_wn22_ms_000140 := false
@@ -210,8 +363,29 @@ finding_r_wn22_ms_000140 := {
 	"status": status_r_wn22_ms_000140,
 }
 
-status_r_wn22_ms_000140 := "Not_a_Finding" if r_wn22_ms_000140
-status_r_wn22_ms_000140 := "Open" if not r_wn22_ms_000140
+# Check text: the rule is NA for domain controllers and standalone or nondomain-joined systems; for Exchange servers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn22_ms_000140 := false
+
+na_r_wn22_ms_000140 if {
+	input.system_info.domain_role in {"domain_controller", "standalone"}
+}
+
+na_r_wn22_ms_000140 if {
+	input.system_info.exchange_server == true
+}
+
+status_r_wn22_ms_000140 := "Not_Applicable" if na_r_wn22_ms_000140
+
+status_r_wn22_ms_000140 := "Not_a_Finding" if {
+	not na_r_wn22_ms_000140
+	r_wn22_ms_000140
+}
+
+status_r_wn22_ms_000140 := "Open" if {
+	not na_r_wn22_ms_000140
+	not r_wn22_ms_000140
+}
 
 # WN22-UC-000010 | V-254490 | CAT II
 default r_wn22_uc_000010 := false

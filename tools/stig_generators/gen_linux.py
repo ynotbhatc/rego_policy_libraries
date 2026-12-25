@@ -78,6 +78,49 @@ def sshd_max(k, n):
     return ([f'is_number(input.sshd_config.{k})', f'input.sshd_config.{k} <= {n}', f'input.sshd_config.{k} > 0'], ("sshd_config", k, n))
 def cp_ossh(field, val):
     return ([f'input.crypto_policy.{field} == "{val}"'], ("BOOL2", f"crypto_policy.{field}", val))
+def crypto_policy_fips_full():
+    # update-crypto-policies --show is FIPS, CURRENT.pol hash lists the eight FIPS 140-3 hashes and nothing with
+    # SHA1/MD5 or a digest below 224 bits, min_rsa_size >= 2048 (AZLX-23-001270, SLES-15-010045 check text)
+    return (['input.crypto_policy.policy == "FIPS"',
+             'is_array(input.crypto_policy_state.hash)',
+             'every h in _fips_policy_hashes { h in input.crypto_policy_state.hash }',
+             'every h in input.crypto_policy_state.hash { _hash_ok(h) }',
+             'is_number(input.crypto_policy_state.min_rsa_size)',
+             'input.crypto_policy_state.min_rsa_size >= 2048'],
+            ("MULTI", [("BOOL2", "crypto_policy.policy", "FIPS"),
+                       ("BOOL2", "crypto_policy_state.hash", ["SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224",
+                                                              "SHA3-256", "SHA3-384", "SHA3-512", "SHAKE-256"]),
+                       ("BOOL2", "crypto_policy_state.min_rsa_size", 2048)]))
+def sshd_eq_num(k, n):
+    return ([f'is_number(input.sshd_config.{k})', f'input.sshd_config.{k} == {n}'], ("sshd_config", k, n))
+def sshd_list_subset(k, allowed):
+    # "contain only" / "any ... other than": every listed value is one of DISA's, at least one listed
+    return ([f'is_string(input.sshd_config.{k})',
+             f'vals := [trim_space(v) | some v in split(input.sshd_config.{k}, ",")]',
+             'count(vals) > 0',
+             f'every v in vals {{ v in {{{", ".join(chr(34)+a+chr(34) for a in allowed.split(","))}}} }}'],
+            ("sshd_config", k, allowed))
+def sshd_rekeylimit():
+    # a maximum data amount AND a maximum time (sshd_config(5): RekeyLimit <size>[K|M|G] <time>)
+    return (['is_string(input.sshd_config.RekeyLimit)',
+             r'regex.match(`^\s*[0-9]+[KMGkmg]?\s+[0-9]+[sSmMhHdDwW]?\s*$`, input.sshd_config.RekeyLimit)'],
+            ("sshd_config", "RekeyLimit", "1G 1h"))
+def svc_enabled_active(name):
+    return ([f'input.services["{name}"].enabled == true', f'input.services["{name}"].active == true'],
+            ("services", name, {"enabled": True, "active": True}))
+def kdump_disabled(name):
+    # not a finding unless the service is active and its use is undocumented (check text): not installed
+    # (inventory collected, package absent), or inactive, or the documented-use attestation
+    return ([[ 'is_array(input.packages)', 'count(input.packages) > 0', 'every n in input.packages { is_string(n) }',
+               f'not "{name}" in input.packages'],
+             [f'input.services["{name}"].active == false'],
+             [f'input.services["{name}"].use_documented == true']],
+            ("services", name, {"masked": True, "active": False}))
+def firewalld_ppsm():
+    return (['input.services["firewalld"].enabled == true', 'input.services["firewalld"].active == true',
+             'input.firewall.ppsm_clsa_matched == true'],
+            ("MULTI", [("services", "firewalld", {"enabled": True, "active": True}),
+                       ("BOOL", "firewall.ppsm_clsa_matched", True)]))
 def crypto_not_overridden():
     return (["input.crypto_policy.overridden == false"], ("BOOL", "crypto_policy.overridden", False))
 
@@ -89,9 +132,9 @@ PLATFORMS = {
       "UBTU-22-211015": boolfact("systemd.ctrl_alt_del_masked"),
       "UBTU-22-212010": boolfact("grub.password_required"),
       "UBTU-22-215030": pkg_absent("rsh-server"),
-      "UBTU-22-215035": pkg_absent("telnet"),
+      "UBTU-22-215035": pkg_absent("telnetd"),
       "UBTU-22-255010": pkg_present("openssh-server"),
-      "UBTU-22-255015": svc_active("ssh"),
+      "UBTU-22-255015": svc_enabled_active("ssh"),
       "UBTU-22-255025": (['input.sshd_config.PermitEmptyPasswords == "no"',
                           'input.sshd_config.PermitUserEnvironment == "no"'],
                          ("sshd_config2", {"PermitEmptyPasswords": "no", "PermitUserEnvironment": "no"})),
@@ -104,11 +147,11 @@ PLATFORMS = {
       "UBTU-22-671010": boolfact("fips.enabled"),
       # High-value CAT II config checks (values verified against check text)
       "UBTU-22-213010": sysctl("kernel.dmesg_restrict", 1),
-      "UBTU-22-213015": svc_masked("kdump-tools"),
+      "UBTU-22-213015": kdump_disabled("kdump-tools"),
       "UBTU-22-255030": sshd("ClientAliveCountMax", 1),
       "UBTU-22-255035": sshd_max("ClientAliveInterval", 600),
       "UBTU-22-255045": sshd("X11UseLocalhost", "yes"),
-      "UBTU-22-255050": sshd("Ciphers", "aes256-ctr,aes256-gcm@openssh.com,aes128-ctr,aes128-gcm@openssh.com"),
+      "UBTU-22-255050": sshd_list_subset("Ciphers", "aes256-ctr,aes256-gcm@openssh.com,aes128-ctr,aes128-gcm@openssh.com"),
       "UBTU-22-255055": sshd("MACs", "hmac-sha2-512,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-256-etm@openssh.com"),
     },
   },
@@ -127,9 +170,9 @@ PLATFORMS = {
       "AZLX-23-001195": pkg_present("crypto-policies"),
       "AZLX-23-001205": cp_ossh("opensshserver_ciphers", "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr"),
       "AZLX-23-001210": cp_ossh("opensshserver_macs", "hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512"),
-      "AZLX-23-001225": sshd("RekeyLimit", "1G 1h"),
+      "AZLX-23-001225": sshd_rekeylimit(),
       "AZLX-23-001255": sshd("UsePAM", "yes"),
-      "AZLX-23-001270": crypto_policy_fips(),
+      "AZLX-23-001270": crypto_policy_fips_full(),
       "AZLX-23-001285": crypto_not_overridden(),
       "AZLX-23-002450": boolfact("selinux.enforcing"),
       "AZLX-23-001206": cp_ossh("openssh_client_ciphers", "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr"),
@@ -147,7 +190,7 @@ PLATFORMS = {
       "SLES-15-010000": boolfact("os.vendor_supported"),
       "SLES-15-010030": pkg_absent("vsftpd"),
       "SLES-15-010035": pkg_present("crypto-policies"),
-      "SLES-15-010045": crypto_policy_fips(),
+      "SLES-15-010045": crypto_policy_fips_full(),
       "SLES-15-010046": crypto_not_overridden(),
       "SLES-15-010160": cp_ossh("opensshserver_ciphers", "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr"),
       "SLES-15-010180": pkg_absent("telnet-server"),
@@ -168,10 +211,14 @@ PLATFORMS = {
       "SLES-15-040061": boolfact("gdm.ctrl_alt_del_disabled"),
       "SLES-15-040062": boolfact("systemd.ctrl_alt_del_burst_disabled"),
       "SLES-15-040430": boolfact("gdm.automatic_login_enabled", False),
-      "SLES-15-040440": sshd("PermitEmptyPasswords", "no"),
+      "SLES-15-040440": (['input.sshd_config.PermitEmptyPasswords == "no"',
+                          'input.sshd_config.PermitUserEnvironment == "no"'],
+                         ("sshd_config2", {"PermitEmptyPasswords": "no", "PermitUserEnvironment": "no"})),
       # CAT II derivable set
-      "SLES-15-010220": sshd("PermitRootLogin", "no"),
-      "SLES-15-010280": sshd("X11Forwarding", "no"),
+      "SLES-15-010220": firewalld_ppsm(),
+      "SLES-15-010280": sshd_eq_num("ClientAliveInterval", 600),
+      "SLES-15-020040": sshd("PermitRootLogin", "no"),
+      "SLES-15-040290": sshd("X11Forwarding", "no"),
     },
   },
 }
@@ -193,7 +240,9 @@ PLATFORMS["ubuntu_24_04"] = {
     "pkg": "ubuntu_24_04", "platform": "Canonical Ubuntu 24.04 LTS", "domains": "[linux, ubuntu]",
     "rules": {new: PLATFORMS["ubuntu_22_04"]["rules"][old] for old, new in UBTU_22_TO_24.items()},
 }
-PLATFORMS["ubuntu_24_04"]["rules"]["UBTU-24-100820"] = sshd("Ciphers", "aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr")
+PLATFORMS["ubuntu_24_04"]["rules"]["UBTU-24-100820"] = sshd_list_subset("Ciphers", "aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr")
+# UBTU-24-100810: "If ssh.service is not active or loaded, this is a finding" (22.04 asks enabled and active)
+PLATFORMS["ubuntu_24_04"]["rules"]["UBTU-24-100810"] = svc_active("ssh")
 PLATFORMS["ubuntu_24_04"]["rules"]["UBTU-24-100830"] = sshd("MACs", "hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256")
 
 
@@ -230,6 +279,14 @@ def build_fixture(entries):
             set_deep(fx, e[1], e[2])
         elif kind == "BOOL2":
             set_deep(fx, e[1], e[2])
+        elif kind == "MULTI":
+            fx2 = build_fixture(e[1])
+            for k2, v2 in fx2.items():
+                if isinstance(v2, dict) and isinstance(fx.get(k2), dict):
+                    for k3, v3 in v2.items():
+                        if isinstance(v3, dict) and isinstance(fx[k2].get(k3), dict): fx[k2][k3].update(v3)
+                        else: fx[k2][k3] = v3
+                else: fx[k2] = v2
         elif kind == "EMPTYLIST":
             set_deep(fx, e[1], [])
     return fx
@@ -301,6 +358,7 @@ default _compliant := false
 _compliant if {{
 \t_facts_supplied
 \tcount(_open_findings) == 0
+\t_upstream.compliant == true
 }}
 
 compliance_report := object.union(_upstream, {{
@@ -347,6 +405,14 @@ def main():
                  f"# titles verified against the {LIBRARY} XCCDF on {VERIFIED}.",
                  "# Input contract: see gen_linux.py header / tests fixture.",
                  "", "import rego.v1", ""]
+        if any("_hash_ok" in b for v in cfg["rules"].values() for bd in (v[0] if isinstance(v[0][0], list) else [v[0]]) for b in bd):
+            lines += ["# the eight FIPS 140-3 hashes CURRENT.pol must list (crypto-policy check text)",
+                      '_fips_policy_hashes := {"SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224", "SHA3-256", "SHA3-384", "SHA3-512", "SHAKE-256"}', "",
+                      "# a hash the check accepts: a string with no SHA1 or MD5 and no digest size below 224",
+                      "_hash_ok(h) if {", "\tis_string(h)", '\tnot contains(upper(h), "SHA1")', '\tnot contains(upper(h), "MD5")',
+                      "\tnot _short_digest(h)", "}", "",
+                      "_short_digest(h) if {", "\tm := regex.find_all_string_submatch_n(`-([0-9]+)$`, h, 1)",
+                      "\tto_number(m[0][1]) < 224", "}", ""]
         finds, fixture_entries = [], []
         cat1 = 0
         for sid in sorted(cfg["rules"]):
@@ -356,11 +422,13 @@ def main():
             ident = rego_ident(sid)
             lines.append(f"# {sid} | {r['vuln_id']} | {r['severity']}")
             lines.append(f"default {ident} := false")
-            lines.append(ident + " if {")
-            for b in body:
-                lines.append("\t" + b)
-            lines.append("}")
-            lines.append("")
+            bodies = body if body and isinstance(body[0], list) else [body]   # a list of bodies: any one passes
+            for bd in bodies:
+                lines.append(ident + " if {")
+                for b in bd:
+                    lines.append("\t" + b)
+                lines.append("}")
+                lines.append("")
             title = esc(" ".join(r["title"].split())[:220])
             lines += [f"finding_{ident} := {{",
                       f'\t"vuln_id": "{r["vuln_id"]}",',
@@ -417,11 +485,26 @@ def main():
              "# Uniform library entrypoint contract (consumed by the .main alias's",
              "# fail-closed gate): total_controls + open_findings are required.",
              "compliance_report := {",
+             "\t# every rule's DISA status (Not_a_Finding, Open, Not_Applicable, Not_Reviewed), for rollups such as",
+             "\t# crosswalk.correlation; violations stay the open findings",
+             '\t"rule_results": [{"rule": f.stig_id, "status": f.status} | some f in all_findings],',
              '\t"total_controls": count(all_findings),',
              '\t"open_findings": open_findings,',
              '\t"passed_controls": count(all_findings) - count(open_findings),',
              '\t"failed_controls": count(open_findings),',
-             '\t"compliant": fully_compliant,',
+             "\t# the rules this module assesses against the rules the STIG release holds; compliant needs both equal",
+             '\t"assessed_controls": count(all_findings),',
+             '\t"standard_total": standard_total,',
+             '\t"compliant": whole_standard_compliant,',
+             "}", "",
+             f"# {ver} holds {total} rules ({sum(1 for r in cat['rules'] if r['severity']=='high')} CAT I); the rules not in core.rego are not assessed",
+             f"standard_total := {total}", "",
+             "# true only when every rule of the release is assessed and none is open: a pass on a subset is not a",
+             "# STIG pass (partial coverage is reported through assessed_controls and standard_total)",
+             "default whole_standard_compliant := false", "",
+             "whole_standard_compliant if {",
+             "\tfully_compliant",
+             "\tcount(all_findings) == standard_total",
              "}"]
         open(os.path.join(outdir, f"stig_{key}_complete.rego"), "w").write("\n".join(o) + "\n")
 

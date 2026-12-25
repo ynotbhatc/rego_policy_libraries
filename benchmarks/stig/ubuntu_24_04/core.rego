@@ -13,7 +13,7 @@
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.ubuntu_24_04.core
 
 # DISA STIG — Canonical Ubuntu 24.04 LTS Security Technical Implementation Guide
@@ -31,7 +31,7 @@ r_ubtu_24_100030 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "telnet" in input.packages
+	not "telnetd" in input.packages
 }
 
 finding_r_ubtu_24_100030 := {
@@ -106,7 +106,10 @@ status_r_ubtu_24_100810 := "Open" if not r_ubtu_24_100810
 default r_ubtu_24_100820 := false
 
 r_ubtu_24_100820 if {
-	input.sshd_config.Ciphers == "aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr"
+	is_string(input.sshd_config.Ciphers)
+	vals := [trim_space(v) | some v in split(input.sshd_config.Ciphers, ",")]
+	count(vals) > 0
+	every v in vals { v in {"aes256-gcm@openssh.com", "aes128-gcm@openssh.com", "aes256-ctr", "aes128-ctr"} }
 }
 
 finding_r_ubtu_24_100820 := {
@@ -361,7 +364,18 @@ status_r_ubtu_24_600030 := "Open" if not r_ubtu_24_600030
 default r_ubtu_24_600070 := false
 
 r_ubtu_24_600070 if {
-	input.services["kdump-tools"].masked == true
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
+	not "kdump-tools" in input.packages
+}
+
+r_ubtu_24_600070 if {
+	input.services["kdump-tools"].active == false
+}
+
+r_ubtu_24_600070 if {
+	input.services["kdump-tools"].use_documented == true
 }
 
 finding_r_ubtu_24_600070 := {
@@ -456,10 +470,28 @@ _unreadable contains "packages[]" if {
 	}
 }
 
+_unreadable contains "services" if {
+	v := input.services
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "services.kdump-tools" if {
+	v := input.services["kdump-tools"]
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "services.kdump-tools.active" if {
+	v := input.services["kdump-tools"].active
+	not type_name(v) in {"boolean"}
+}
+
 # the rules that read each of those places
 _readers := {
-	"packages": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800"},
-	"packages[]": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800"},
+	"packages": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800", "UBTU-24-600070"},
+	"packages[]": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800", "UBTU-24-600070"},
+	"services": {"UBTU-24-100810", "UBTU-24-600070"},
+	"services.kdump-tools": {"UBTU-24-600070"},
+	"services.kdump-tools.active": {"UBTU-24-600070"},
 }
 
 _judged(f) := object.union(f, {

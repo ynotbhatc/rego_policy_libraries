@@ -16,8 +16,14 @@ green_fixture := {
 	"grub": {"password_required": true},
 	"sysctl": {"kernel.dmesg_restrict": 1},
 	"services": {
-		"kdump-tools": {"masked": true},
-		"ssh": {"active": true},
+		"kdump-tools": {
+			"masked": true,
+			"active": false,
+		},
+		"ssh": {
+			"enabled": true,
+			"active": true,
+		},
 	},
 	"packages": ["openssh-server"],
 	"sshd_config": {

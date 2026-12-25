@@ -42,6 +42,19 @@ green_fixture := {
 		"PermitRootLogin": "no",
 		"UsePAM": "yes",
 	},
+	"crypto_policy_state": {
+		"hash": [
+			"SHA2-256",
+			"SHA2-384",
+			"SHA2-512",
+			"SHA2-224",
+			"SHA3-256",
+			"SHA3-384",
+			"SHA3-512",
+			"SHAKE-256",
+		],
+		"min_rsa_size": 2048,
+	},
 	"selinux": {"enforcing": true},
 }
 

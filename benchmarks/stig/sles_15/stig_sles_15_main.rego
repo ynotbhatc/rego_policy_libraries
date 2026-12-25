@@ -17,7 +17,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.sles_15.main
 
 import data.stig.sles_15
@@ -72,6 +72,7 @@ default _compliant := false
 _compliant if {
 	_facts_supplied
 	count(_open_findings) == 0
+	_upstream.compliant == true
 }
 
 compliance_report := object.union(_upstream, {

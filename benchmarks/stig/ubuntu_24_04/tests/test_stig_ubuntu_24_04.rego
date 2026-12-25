@@ -14,7 +14,10 @@ green_fixture := {
 	"packages": ["openssh-server"],
 	"services": {
 		"ssh": {"active": true},
-		"kdump-tools": {"masked": true},
+		"kdump-tools": {
+			"masked": true,
+			"active": false,
+		},
 	},
 	"sshd_config": {
 		"Ciphers": "aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr",

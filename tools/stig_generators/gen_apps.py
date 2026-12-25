@@ -37,10 +37,18 @@ PLATFORMS = {
       "CD16-00-000200": boolfact("pg.org_level_auth_integrated"),
       "CD16-00-000300": boolfact("pg.authorizations_enforced"),
       "CD16-00-002700": boolfact("pg.install_account_restricted"),
-      "CD16-00-003800": pg("password_encryption", "scram-sha-256"),
+      # SHOW password_encryption, and the pg_shadow query of the check: no role whose stored password is
+      # plaintext or not SCRAM-SHA-256 (sent as the list of those role names; collected, so [] when none)
+      "CD16-00-003800": (['input.pg_settings.password_encryption == "scram-sha-256"',
+                          'is_array(input.pg.non_scram_roles)', 'count(input.pg.non_scram_roles) == 0'],
+                         ("MULTI", [("MAP", "pg_settings", "password_encryption", "scram-sha-256"),
+                                    ("BOOL", "pg.non_scram_roles", [])])),
       "CD16-00-003900": pg("ssl", "on"),
       "CD16-00-004100": boolfact("pg.pki_keys_access_enforced"),
-      "CD16-00-004400": boolfact("pg.fips_modules_in_use"),
+      # the check's commands: OS FIPS mode (sysctl crypto.fips_enabled / fips-mode-setup --check) and an active
+      # OpenSSL FIPS provider (openssl list -providers; for OpenSSL 1.x a FIPS build)
+      "CD16-00-004400": (['input.os.fips_enabled == true', 'input.openssl.fips_provider_active == true'],
+                         ("MULTI", [("BOOL", "os.fips_enabled", True), ("BOOL", "openssl.fips_provider_active", True)])),
       "CD16-00-005200": boolfact("pg.data_at_rest_protected"),
       "CD16-00-008300": boolfact("pg.nsa_crypto_for_classified"),
       "CD16-00-008500": boolfact("pg.crypto_integrity_mechanisms"),
@@ -61,11 +69,15 @@ PLATFORMS = {
       "SQL6-D0-006700": boolfact("sql.install_account_restricted"),
       "SQL6-D0-007900": boolfact("sql.password_standards_enforced"),
       "SQL6-D0-008200": boolfact("sql.encrypted_password_transmission"),
-      "SQL6-D0-008300": boolfact("sql.tls_for_transmission"),
+      # the five SCHANNEL protocol keys of the check, Client and Server subkeys, read from input.registry
+      "SQL6-D0-008300": ([f'_schannel_ok("TLS 1.2", 0, 1)'] + [f'_schannel_ok("{p}", 1, 0)' for p in ("TLS 1.0", "TLS 1.1", "SSL 2.0", "SSL 3.0")],
+                         ("MULTI", [("SCHANNEL", p, side, dbd, en) for p, dbd, en in (("TLS 1.2", 0, 1), ("TLS 1.0", 1, 0), ("TLS 1.1", 1, 0), ("SSL 2.0", 1, 0), ("SSL 3.0", 1, 0)) for side in ("Client", "Server")])),
       "SQL6-D0-008400": boolfact("sql.pki_keys_access_enforced"),
       "SQL6-D0-008700": boolfact("sql.fips_modules_in_use"),
       "SQL6-D0-009500": boolfact("sql.data_at_rest_protected"),
-      "SQL6-D0-016200": boolfact("sql.sa_account_disabled"),
+      # SELECT name, is_disabled FROM sys.sql_logins WHERE principal_id = 1: is_disabled must be 1
+      "SQL6-D0-016200": ([['input.sql.sa_login.is_disabled == 1'], ['input.sql.sa_login.is_disabled == true']],
+                         ("BOOL", "sql.sa_login.is_disabled", 1)),
       "SQL6-D0-018100": boolfact("sql.sqlcmd_no_cleartext_credentials"),
       "SQL6-D0-018200": boolfact("sql.auth_feedback_obscured"),
       "SQL6-D0-018300": boolfact("sql.vendor_supported_version"),
@@ -122,14 +134,42 @@ PLATFORMS = {
       "ESXI-80-000221": boolfact("esxi.patches_current"),
       # CAT II (semantics matched to verified rule titles)
       "ESXI-80-000008": boolfact("esxi.lockdown_mode_enabled"),
-      "ESXI-80-000035": boolfact("esxi.password_quality_policy_configured"),
-      "ESXI-80-000068": boolfact("esxi.shell_idle_timeout_15min"),
+      "ESXI-80-000035": esxi("Security.PasswordQualityControl", "similar=deny retry=3 min=disabled,disabled,disabled,disabled,15"),
+      # "set to 900 or less and not 0"
+      "ESXI-80-000068": (['is_number(input.esxi.advanced_settings["UserVars.ESXiShellInteractiveTimeOut"])',
+                          'input.esxi.advanced_settings["UserVars.ESXiShellInteractiveTimeOut"] <= 900',
+                          'input.esxi.advanced_settings["UserVars.ESXiShellInteractiveTimeOut"] > 0'],
+                         ("MAP2", "esxi.advanced_settings", "UserVars.ESXiShellInteractiveTimeOut", 900)),
       "ESXI-80-000113": boolfact("esxi.audit_storage_one_week_allocated"),
       "ESXI-80-000124": boolfact("esxi.ntp_authoritative_source_configured"),
-      "ESXI-80-000160": boolfact("esxi.mgmt_traffic_isolated_or_encrypted"),
+      # vMotion VMkernel VLAN review (the check's requirement; was read from a management-traffic fact)
+      "ESXI-80-000160": boolfact("esxi.vmotion_vlan_isolated"),
     },
   },
 }
+
+LIBRARY = "October 2026 SRG-STIG library"
+VERIFIED = "2026-12-25"
+SEV = {"high": "CAT I", "medium": "CAT II", "low": "CAT III"}
+
+
+def _is_attestation(rule):
+    """a rule that reads one caller-set boolean of the module's own namespace (not a collected setting)"""
+    body = rule[0]
+    return (not isinstance(body[0], list) and len(body) == 1 and body[0].endswith("== true")
+            and not body[0].startswith(("input.pg_settings", "input.esxi.advanced_settings", "input.registry")))
+
+
+def _write(path, text):
+    """write a module, carrying over the METADATA block (written by scripts/backfill_metadata.py and `make
+    coverage`) of the file on disk: it sits directly above the package line"""
+    if os.path.exists(path):
+        old = open(path).read()
+        m = re.search(r"(?ms)^# METADATA\n(?:#.*\n)*?(?=package )", old)
+        if m and "# METADATA" not in text:
+            text = text.replace("package ", m.group(0) + "package ", 1)
+    open(path, "w").write(text)
+
 
 def rego_ident(sid): return "r_" + re.sub(r"[^a-z0-9]+", "_", sid.lower()).strip("_")
 def esc(s): return s.replace("\\", "\\\\").replace('"', '\\"')
@@ -146,6 +186,16 @@ def build_fixture(entries):
             set_deep(fx, e[1], e[2])
         elif e[0] == "MAP":
             fx.setdefault(e[1], {})[e[2]] = e[3]
+        elif e[0] == "MULTI":
+            for k2, v2 in build_fixture(e[1]).items():
+                if isinstance(v2, dict) and isinstance(fx.get(k2), dict):
+                    for k3, v3 in v2.items():
+                        if isinstance(v3, dict) and isinstance(fx[k2].get(k3), dict): fx[k2][k3].update(v3)
+                        else: fx[k2][k3] = v3
+                else: fx[k2] = v2
+        elif e[0] == "SCHANNEL":
+            key = "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\" + e[1] + "\\" + e[2]
+            fx.setdefault("registry", {})[key] = {"DisabledByDefault": e[3], "Enabled": e[4]}
         elif e[0] == "MAP2":
             base, sub = e[1].split(".")
             fx.setdefault(base, {}).setdefault(sub, {})[e[2]] = e[3]
@@ -158,8 +208,11 @@ def main():
         missing = [sid for sid in cfg["rules"] if sid not in by]
         if missing:
             raise SystemExit(f"{key}: rule IDs not in current XCCDF: {missing}")
-        bench, release = cat["benchmark"], cat["release"]
-        ver = f"V{cat['version']}R{release.split('Release:')[1].split()[0]}" if "Release:" in release else f"V{cat['version']}"
+        # catalogs as tools/stig_generators/parse_xccdf.py writes them (severity high/medium/low)
+        for r in cat["rules"]:
+            r["severity"] = SEV.get(r["severity"], r["severity"])
+        bench, ver = cat["benchmark"], cat["version"]
+        release = f"Release: {cat['release']} Benchmark Date: {cat['release_date']}"
         outdir = os.path.join(REPO, key)
         os.makedirs(os.path.join(outdir, "tests"), exist_ok=True)
         cat1 = sum(1 for sid in cfg["rules"] if by[sid]["severity"] == "CAT I")
@@ -169,11 +222,25 @@ def main():
                  f"# DISA STIG — {bench}",
                  f"# {ver} | {release}",
                  f"# {len(cfg['rules'])} rules (all CAT I + selected CAT II); IDs/severities/titles",
-                 "# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03.",
+                 "# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03; re-stamped from the",
+                 f"# {LIBRARY} XCCDF on {VERIFIED}.",
                  "# Organizational rules are explicit attestation booleans — named for what",
                  "# a human verified, never silently passed. Input contract:",
                  hdr_contract.rstrip(),
+                 "# CALLER ATTESTATIONS (2026-12-25 validation, finding 46): the rules below read one boolean the caller",
+                 "# sets after its own review; the module does not evaluate the check's query, registry value or setting",
+                 "# for them, so a pass is the caller's judgment, not evidence. Rules that read the value the check",
+                 "# queries: " + (", ".join(sorted(sid for sid, v in cfg["rules"].items() if not _is_attestation(v))) or "none") + ".",
+                 "#   " + ", ".join(sorted(sid for sid, v in cfg["rules"].items() if _is_attestation(v))),
                  "", "import rego.v1", ""]
+        if any("_schannel_ok" in str(v[0]) for v in cfg["rules"].values()):
+            lines += ["# a SCHANNEL protocol key holds the check's DisabledByDefault and Enabled DWORDs under both its",
+                      "# Client and Server subkeys (an absent key or value is a finding)",
+                      "_schannel_ok(proto, disabled_by_default, enabled) if {",
+                      "\tevery side in [\"Client\", \"Server\"] {",
+                      '\t\tk := input.registry[concat("\\\\", ["HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\SecurityProviders\\\\SCHANNEL\\\\Protocols", proto, side])]',
+                      "\t\tk.DisabledByDefault == disabled_by_default",
+                      "\t\tk.Enabled == enabled", "\t}", "}", ""]
         finds, fixture_entries = [], []
         for sid in sorted(cfg["rules"]):
             body, fx = cfg["rules"][sid]
@@ -181,10 +248,11 @@ def main():
             ident = rego_ident(sid)
             lines.append(f"# {sid} | {r['vuln_id']} | {r['severity']}")
             lines.append(f"default {ident} := false")
-            lines.append(ident + " if {")
-            for b in body: lines.append("\t" + b)
-            lines.append("}")
-            lines.append("")
+            for bd in (body if body and isinstance(body[0], list) else [body]):   # a list of bodies: any one passes
+                lines.append(ident + " if {")
+                for b in bd: lines.append("\t" + b)
+                lines.append("}")
+                lines.append("")
             title = esc(" ".join(r["title"].split())[:220])
             lines += [f"finding_{ident} := {{",
                       f'\t"vuln_id": "{r["vuln_id"]}",',
@@ -200,14 +268,14 @@ def main():
         lines += [f"\t{f}," for f in finds]
         lines += ["]", "", "default compliant := false", "",
                   'compliant if count([f | some f in findings; f.status == "Open"]) == 0']
-        open(os.path.join(outdir, "core.rego"), "w").write("\n".join(lines) + "\n")
+        _write(os.path.join(outdir, "core.rego"), "\n".join(lines) + "\n")
 
         total = len(cat["rules"])
         o = [f"package stig.{cfg['pkg']}", "",
              f"# DISA STIG — {bench} — Master Aggregator",
              f"# {ver} | {release}",
              f"# Coverage: {len(cfg['rules'])} of {total} rules ({cat1} of {total_cat1} CAT I).",
-             "# Rule IDs verified against the July 2026 SRG-STIG library on 2026-09-03.",
+             f"# Rule IDs verified against the July 2026 SRG-STIG library on 2026-09-03; re-stamped from the {LIBRARY} on {VERIFIED}.",
              "", "import rego.v1", "", f"import data.stig.{cfg['pkg']}.core", "",
              "all_findings := core.findings", "",
              'open_findings := [f | some f in all_findings; f.status == "Open"]',
@@ -236,13 +304,28 @@ def main():
              "}", "",
              "# Uniform library entrypoint contract.",
              "compliance_report := {",
+             "\t# every rule's DISA status (Not_a_Finding, Open, Not_Applicable, Not_Reviewed), for rollups such as",
+             "\t# crosswalk.correlation; violations stay the open findings",
+             '\t"rule_results": [{"rule": f.stig_id, "status": f.status} | some f in all_findings],',
              '\t"total_controls": count(all_findings),',
              '\t"open_findings": open_findings,',
              '\t"passed_controls": count(all_findings) - count(open_findings),',
              '\t"failed_controls": count(open_findings),',
-             '\t"compliant": fully_compliant,',
+             "\t# the rules this module assesses against the rules the STIG release holds; compliant needs both equal",
+             '\t"assessed_controls": count(all_findings),',
+             '\t"standard_total": standard_total,',
+             '\t"compliant": whole_standard_compliant,',
+             "}", "",
+             f"# {ver} holds {total} rules ({total_cat1} CAT I); the rules not in core.rego are not assessed",
+             f"standard_total := {total}", "",
+             "# true only when every rule of the release is assessed and none is open: a pass on a subset is not a",
+             "# STIG pass (partial coverage is reported through assessed_controls and standard_total)",
+             "default whole_standard_compliant := false", "",
+             "whole_standard_compliant if {",
+             "\tfully_compliant",
+             "\tcount(all_findings) == standard_total",
              "}"]
-        open(os.path.join(outdir, f"stig_{key}_complete.rego"), "w").write("\n".join(o) + "\n")
+        _write(os.path.join(outdir, f"stig_{key}_complete.rego"), "\n".join(o) + "\n")
 
         fx = build_fixture(fixture_entries)
         fxs = json.dumps(fx, indent=1).replace("\n", "\n\t")
@@ -263,7 +346,10 @@ def main():
              "\trep.facts_supplied == false",
              "}"]
         open(os.path.join(outdir, "tests", f"test_stig_{key}.rego"), "w").write("\n".join(t) + "\n")
-        open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(ALIAS_TMPL.format(pkg=cfg["pkg"]))
+        # compliant also needs the upstream report's compliant: false while the module is a subset of the STIG
+        alias = ALIAS_TMPL.format(pkg=cfg["pkg"]).replace("\tcount(_open_findings) == 0\n}", "\tcount(_open_findings) == 0\n\t_upstream.compliant == true\n}", 1)
+        assert "_upstream.compliant == true" in alias
+        _write(os.path.join(outdir, f"stig_{key}_main.rego"), alias)
         subprocess.run(["opa", "fmt", "-w", outdir], check=True)
         guard_evidence(outdir)
         print(f"{key}: {len(cfg['rules'])} rules ({cat1}/{total_cat1} CAT I) of {total}")

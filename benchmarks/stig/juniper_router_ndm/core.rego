@@ -283,7 +283,7 @@ _read_shapes := {
 	"security/pki/ca-profile": {"empty array", "array"},
 	"security/pki/ca-profile/0": {"object"},
 	"security/pki/ca-profile/0/name": {"number", "string"},
-	"snmp": {"empty object", "flag", "object"},
+	"snmp": {"empty object", "flag", "object", "string"},
 	"snmp/community": {"empty array", "array"},
 	"snmp/community/0": {"object"},
 	"snmp/community/0/name": {"number", "string"},
@@ -318,8 +318,6 @@ _read_shapes := {
 	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/local-engine/user/0/privacy-aes128/0": {"number", "object", "string"},
 	"snmp/v3/usm/local-engine/user/0/privacy-aes128": {"empty object", "flag", "object", "true"},
-	"snmp/v3/usm/remote-engine/0": {"number", "object", "string"},
-	"snmp/v3/usm/remote-engine": {"array", "number", "object", "string"},
 	"system": {"empty object", "flag", "object"},
 	"system/archival": {"empty object", "flag", "object"},
 	"system/archival/configuration": {"empty object", "flag", "object"},
@@ -967,6 +965,13 @@ _snmp_ok_if_used if {
 	_full
 	not _snmp_used
 }
+
+# SNMP is absent as the configuration shows it (2026-12-25 decision 9): the whole tree has no snmp statement, or the
+# snmp stanza is deactivated. An snmp stanza that is there (even empty, null, or without its users or v3 part) does
+# not show SNMP absent: the rule then reads it, and an unreadable or incomplete stanza is Open.
+_snmp_absent if object.get(_cfg, "snmp", "-absent-") == "-absent-"
+
+_snmp_absent if _inactive_step(_cfg, [], "snmp")
 
 _snmp_ok_if_used if _snmp_v3_sha
 
@@ -2510,7 +2515,7 @@ missing_r_juni_nd_001120 := [concat(".", p) | some p in [["config"], ["collectio
 default r_juni_nd_001120 := false
 
 # what an applied configuration group must not say anything about for this rule to pass or not apply
-groups_r_juni_nd_001120 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+groups_r_juni_nd_001120 := _hidden_in_groups({"snmp", "snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user"})
 
 r_juni_nd_001120 if {
 	count(missing_r_juni_nd_001120) == 0
@@ -2523,7 +2528,7 @@ default fna_r_juni_nd_001120 := false
 
 fna_r_juni_nd_001120 if {
 	_na_evidence
-	not _snmp_used
+	_snmp_absent
 	count(groups_r_juni_nd_001120) == 0
 }
 
@@ -2567,7 +2572,7 @@ missing_r_juni_nd_001130 := [concat(".", p) | some p in [["config"], ["collectio
 default r_juni_nd_001130 := false
 
 # what an applied configuration group must not say anything about for this rule to pass or not apply
-groups_r_juni_nd_001130 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+groups_r_juni_nd_001130 := _hidden_in_groups({"snmp", "snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user"})
 
 r_juni_nd_001130 if {
 	count(missing_r_juni_nd_001130) == 0
@@ -2580,7 +2585,7 @@ default fna_r_juni_nd_001130 := false
 
 fna_r_juni_nd_001130 if {
 	_na_evidence
-	not _snmp_used
+	_snmp_absent
 	count(groups_r_juni_nd_001130) == 0
 }
 

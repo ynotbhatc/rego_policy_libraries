@@ -13,7 +13,7 @@
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.amazon_linux_2023.core
 
 # DISA STIG — Amazon Linux 2023 Security Technical Implementation Guide
@@ -23,6 +23,22 @@ package stig.amazon_linux_2023.core
 # Input contract: see gen_linux.py header / tests fixture.
 
 import rego.v1
+
+# the eight FIPS 140-3 hashes CURRENT.pol must list (crypto-policy check text)
+_fips_policy_hashes := {"SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224", "SHA3-256", "SHA3-384", "SHA3-512", "SHAKE-256"}
+
+# a hash the check accepts: a string with no SHA1 or MD5 and no digest size below 224
+_hash_ok(h) if {
+	is_string(h)
+	not contains(upper(h), "SHA1")
+	not contains(upper(h), "MD5")
+	not _short_digest(h)
+}
+
+_short_digest(h) if {
+	m := regex.find_all_string_submatch_n(`-([0-9]+)$`, h, 1)
+	to_number(m[0][1]) < 224
+}
 
 # AZLX-23-000050 | V-283441 | CAT I
 default r_azlx_23_000050 := false
@@ -319,7 +335,8 @@ status_r_azlx_23_001211 := "Open" if not r_azlx_23_001211
 default r_azlx_23_001225 := false
 
 r_azlx_23_001225 if {
-	input.sshd_config.RekeyLimit == "1G 1h"
+	is_string(input.sshd_config.RekeyLimit)
+	regex.match(`^\s*[0-9]+[KMGkmg]?\s+[0-9]+[sSmMhHdDwW]?\s*$`, input.sshd_config.RekeyLimit)
 }
 
 finding_r_azlx_23_001225 := {
@@ -392,6 +409,11 @@ default r_azlx_23_001270 := false
 
 r_azlx_23_001270 if {
 	input.crypto_policy.policy == "FIPS"
+	is_array(input.crypto_policy_state.hash)
+	every h in _fips_policy_hashes { h in input.crypto_policy_state.hash }
+	every h in input.crypto_policy_state.hash { _hash_ok(h) }
+	is_number(input.crypto_policy_state.min_rsa_size)
+	input.crypto_policy_state.min_rsa_size >= 2048
 }
 
 finding_r_azlx_23_001270 := {
@@ -445,6 +467,11 @@ status_r_azlx_23_002450 := "Open" if not r_azlx_23_002450
 # Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
 # reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
 
+_unreadable contains "crypto_policy_state.hash[]" if {
+	some v1 in input.crypto_policy_state.hash
+	trim_space(v1) == ""
+}
+
 _unreadable contains "packages" if {
 	v := input.packages
 	not type_name(v) in {"array"}
@@ -470,6 +497,7 @@ _unreadable contains "packages[]" if {
 
 # the rules that read each of those places
 _readers := {
+	"crypto_policy_state.hash[]": {"AZLX-23-001270"},
 	"packages": {"AZLX-23-000300", "AZLX-23-001180", "AZLX-23-001195"},
 	"packages[]": {"AZLX-23-000300", "AZLX-23-001180", "AZLX-23-001195"},
 }

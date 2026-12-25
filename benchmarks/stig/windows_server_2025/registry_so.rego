@@ -152,8 +152,25 @@ finding_r_wn25_so_000100 := {
 	"status": status_r_wn25_so_000100,
 }
 
-status_r_wn25_so_000100 := "Not_a_Finding" if r_wn25_so_000100
-status_r_wn25_so_000100 := "Open" if not r_wn25_so_000100
+# Check text: the rule is NA for domain controllers. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000100 := false
+
+na_r_wn25_so_000100 if {
+	input.system_info.domain_role == "domain_controller"
+}
+
+status_r_wn25_so_000100 := "Not_Applicable" if na_r_wn25_so_000100
+
+status_r_wn25_so_000100 := "Not_a_Finding" if {
+	not na_r_wn25_so_000100
+	r_wn25_so_000100
+}
+
+status_r_wn25_so_000100 := "Open" if {
+	not na_r_wn25_so_000100
+	not r_wn25_so_000100
+}
 
 # WN25-SO-000110 | V-278205 | CAT II
 default r_wn25_so_000110 := false
@@ -594,8 +611,25 @@ finding_r_wn25_so_000380 := {
 	"status": status_r_wn25_so_000380,
 }
 
-status_r_wn25_so_000380 := "Not_a_Finding" if r_wn25_so_000380
-status_r_wn25_so_000380 := "Open" if not r_wn25_so_000380
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000380 := false
+
+na_r_wn25_so_000380 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000380 := "Not_Applicable" if na_r_wn25_so_000380
+
+status_r_wn25_so_000380 := "Not_a_Finding" if {
+	not na_r_wn25_so_000380
+	r_wn25_so_000380
+}
+
+status_r_wn25_so_000380 := "Open" if {
+	not na_r_wn25_so_000380
+	not r_wn25_so_000380
+}
 
 # WN25-SO-000390 | V-278233 | CAT II
 default r_wn25_so_000390 := false
@@ -612,8 +646,25 @@ finding_r_wn25_so_000390 := {
 	"status": status_r_wn25_so_000390,
 }
 
-status_r_wn25_so_000390 := "Not_a_Finding" if r_wn25_so_000390
-status_r_wn25_so_000390 := "Open" if not r_wn25_so_000390
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000390 := false
+
+na_r_wn25_so_000390 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000390 := "Not_Applicable" if na_r_wn25_so_000390
+
+status_r_wn25_so_000390 := "Not_a_Finding" if {
+	not na_r_wn25_so_000390
+	r_wn25_so_000390
+}
+
+status_r_wn25_so_000390 := "Open" if {
+	not na_r_wn25_so_000390
+	not r_wn25_so_000390
+}
 
 # WN25-SO-000400 | V-278234 | CAT II
 default r_wn25_so_000400 := false
@@ -630,8 +681,25 @@ finding_r_wn25_so_000400 := {
 	"status": status_r_wn25_so_000400,
 }
 
-status_r_wn25_so_000400 := "Not_a_Finding" if r_wn25_so_000400
-status_r_wn25_so_000400 := "Open" if not r_wn25_so_000400
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000400 := false
+
+na_r_wn25_so_000400 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000400 := "Not_Applicable" if na_r_wn25_so_000400
+
+status_r_wn25_so_000400 := "Not_a_Finding" if {
+	not na_r_wn25_so_000400
+	r_wn25_so_000400
+}
+
+status_r_wn25_so_000400 := "Open" if {
+	not na_r_wn25_so_000400
+	not r_wn25_so_000400
+}
 
 # WN25-SO-000410 | V-278235 | CAT II
 default r_wn25_so_000410 := false
@@ -648,8 +716,25 @@ finding_r_wn25_so_000410 := {
 	"status": status_r_wn25_so_000410,
 }
 
-status_r_wn25_so_000410 := "Not_a_Finding" if r_wn25_so_000410
-status_r_wn25_so_000410 := "Open" if not r_wn25_so_000410
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000410 := false
+
+na_r_wn25_so_000410 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000410 := "Not_Applicable" if na_r_wn25_so_000410
+
+status_r_wn25_so_000410 := "Not_a_Finding" if {
+	not na_r_wn25_so_000410
+	r_wn25_so_000410
+}
+
+status_r_wn25_so_000410 := "Open" if {
+	not na_r_wn25_so_000410
+	not r_wn25_so_000410
+}
 
 # WN25-SO-000420 | V-278236 | CAT II
 default r_wn25_so_000420 := false
@@ -666,8 +751,25 @@ finding_r_wn25_so_000420 := {
 	"status": status_r_wn25_so_000420,
 }
 
-status_r_wn25_so_000420 := "Not_a_Finding" if r_wn25_so_000420
-status_r_wn25_so_000420 := "Open" if not r_wn25_so_000420
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000420 := false
+
+na_r_wn25_so_000420 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000420 := "Not_Applicable" if na_r_wn25_so_000420
+
+status_r_wn25_so_000420 := "Not_a_Finding" if {
+	not na_r_wn25_so_000420
+	r_wn25_so_000420
+}
+
+status_r_wn25_so_000420 := "Open" if {
+	not na_r_wn25_so_000420
+	not r_wn25_so_000420
+}
 
 # WN25-SO-000430 | V-278237 | CAT II
 default r_wn25_so_000430 := false
@@ -684,8 +786,25 @@ finding_r_wn25_so_000430 := {
 	"status": status_r_wn25_so_000430,
 }
 
-status_r_wn25_so_000430 := "Not_a_Finding" if r_wn25_so_000430
-status_r_wn25_so_000430 := "Open" if not r_wn25_so_000430
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000430 := false
+
+na_r_wn25_so_000430 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000430 := "Not_Applicable" if na_r_wn25_so_000430
+
+status_r_wn25_so_000430 := "Not_a_Finding" if {
+	not na_r_wn25_so_000430
+	r_wn25_so_000430
+}
+
+status_r_wn25_so_000430 := "Open" if {
+	not na_r_wn25_so_000430
+	not r_wn25_so_000430
+}
 
 # WN25-SO-000440 | V-278238 | CAT II
 default r_wn25_so_000440 := false
@@ -702,8 +821,25 @@ finding_r_wn25_so_000440 := {
 	"status": status_r_wn25_so_000440,
 }
 
-status_r_wn25_so_000440 := "Not_a_Finding" if r_wn25_so_000440
-status_r_wn25_so_000440 := "Open" if not r_wn25_so_000440
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000440 := false
+
+na_r_wn25_so_000440 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000440 := "Not_Applicable" if na_r_wn25_so_000440
+
+status_r_wn25_so_000440 := "Not_a_Finding" if {
+	not na_r_wn25_so_000440
+	r_wn25_so_000440
+}
+
+status_r_wn25_so_000440 := "Open" if {
+	not na_r_wn25_so_000440
+	not r_wn25_so_000440
+}
 
 # WN25-SO-000450 | V-278239 | CAT II
 default r_wn25_so_000450 := false
@@ -720,8 +856,25 @@ finding_r_wn25_so_000450 := {
 	"status": status_r_wn25_so_000450,
 }
 
-status_r_wn25_so_000450 := "Not_a_Finding" if r_wn25_so_000450
-status_r_wn25_so_000450 := "Open" if not r_wn25_so_000450
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn25_so_000450 := false
+
+na_r_wn25_so_000450 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn25_so_000450 := "Not_Applicable" if na_r_wn25_so_000450
+
+status_r_wn25_so_000450 := "Not_a_Finding" if {
+	not na_r_wn25_so_000450
+	r_wn25_so_000450
+}
+
+status_r_wn25_so_000450 := "Open" if {
+	not na_r_wn25_so_000450
+	not r_wn25_so_000450
+}
 
 # Every run of ASCII white space (space, tab, line feed, form feed, carriage return) becomes one
 # space; leading and trailing spaces are removed. Nothing else is changed.

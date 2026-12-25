@@ -284,3 +284,11 @@ registry_rule_ids := {
 
 # rules that read input.device_guard and not the registry
 device_guard_rule_ids := {"WN19-CC-000110", "WN19-MS-000140"}
+
+# rules with a Not Applicable clause in the check text (Not_Applicable only on the typed fact)
+na_rule_ids := {"WN19-CC-000080", "WN19-CC-000110", "WN19-CC-000140", "WN19-CC-000270", "WN19-CC-000280", "WN19-CC-000290", "WN19-CC-000300", "WN19-00-000390", "WN19-00-000400", "WN19-DC-000320", "WN19-DC-000330", "WN19-MS-000020", "WN19-MS-000030", "WN19-MS-000040", "WN19-MS-000050", "WN19-MS-000060", "WN19-MS-000140", "WN19-SO-000360", "WN19-SO-000380", "WN19-SO-000390", "WN19-SO-000400", "WN19-SO-000410", "WN19-SO-000420", "WN19-SO-000430", "WN19-SO-000440", "WN19-SO-000450"}
+
+test_no_rule_is_not_applicable_without_the_fact if {
+	report := windows_server_2019.stig_assessment with input as green_fixture
+	count([f | some f in report.findings; f.status == "Not_Applicable"]) == 0
+}

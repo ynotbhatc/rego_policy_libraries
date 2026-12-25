@@ -142,7 +142,7 @@ def snmp_sha_na(expect="SNMP must be SNMPv3 only with every USM user on authenti
     """the rule governs SNMP alone: with SNMP not configured it is Not_Applicable (library reading), not a pass"""
     s = M([["_snmp_v3_sha"]], expect, list(SNMP_BADS), full=True,
           reads="snmp.community, snmp.trap-group, snmp.v3.usm.local-engine.user[].authentication-*")
-    return NA_FEATURE(s, "SNMP", ["not _snmp_used"], [D("snmp")])
+    return NA_FEATURE(s, "SNMP", ["_snmp_absent"], [D("snmp")])
 
 
 def logging(fac, expect):
@@ -756,7 +756,7 @@ def router_rules():
                             list(SNMP_BADS) + [D("snmp.v3.usm.local-engine.user.nms.privacy-aes128"),
                                                S("snmp.v3.target-parameters", [{"name": "TP1", "parameters": {"security-level": "authentication"}}])],
                             full=True, reads="snmp.community, snmp.v3.usm.local-engine.user[], snmp.v3.target-parameters[]"),
-                            "SNMP", ["not _snmp_used"], [D("snmp")]),
+                            "SNMP", ["_snmp_absent"], [D("snmp")]),
         "JUNI-ND-001140": ntp_auth(["md5", "sha1", "sha256"]),
         "JUNI-ND-001190": macs(),
         "JUNI-ND-001200": AND(ssh_v2(), subset(f"{SSH}.ciphers", R_SSH_CIPHERS, "ssh ciphers must be FIPS-approved AES modes only", ["3des-cbc"])),
@@ -939,8 +939,12 @@ _lo0_dual_filtered if {
 	}
 }
 
+# lo0 is absent as the configuration shows it (decision 9): a readable, non-empty interface list without lo0. A tree
+# without an interface list (dropped, null or empty) does not show the loopback absent: it is Open.
 _lo0_absent if {
 	_na_evidence
+	is_array(_at(["interfaces", "interface"]))
+	count(_ifaces) > 0
 	count([i | some i in _ifaces; _name(i) == "lo0"]) == 0
 }
 
@@ -1195,14 +1199,14 @@ def srx_rules():
                             [S("snmp.v3.usm.local-engine.user.nms", {"name": "nms", "authentication-sha": {"authentication-key": "x"}}),
                              S("snmp.community", [{"name": "public"}])], extra_ev=[FULL],
                             green={"collection_status": {"config": "ok"}}, reads="snmp.v3.usm.local-engine.user[]"),
-                            "SNMP", ["not _snmp_used"], [D("snmp")]),
+                            "SNMP", ["_snmp_absent"], [D("snmp")]),
         "JUSX-DM-000147": AND(ssh_v2(), subset(f"{SSH}.macs", FIPS_MACS, f"ssh macs must be only {', '.join(FIPS_MACS)}", ["hmac-sha1"])),
         "JUSX-DM-000149": NA_FEATURE(M([["_full", "_snmp_v3_aes"]],
                             "SNMP must be SNMPv3 with every USM user on privacy-aes128",
                             [D("snmp.v3.usm.local-engine.user.nms.privacy-aes128"), S("snmp.community", [{"name": "public"}])],
                             extra_ev=[FULL], green={"collection_status": {"config": "ok"}},
                             reads="snmp.v3.usm.local-engine.user[].privacy-*"),
-                            "SNMP", ["not _snmp_used"], [D("snmp")]),
+                            "SNMP", ["_snmp_absent"], [D("snmp")]),
         "JUSX-DM-000150": AND(ssh_v2(), subset(f"{SSH}.ciphers", R_SSH_CIPHERS, "ssh ciphers must be AES only", ["3des-cbc"]),
                               subset(f"{SSH}.key-exchange", FIPS_KEX, f"ssh key-exchange must be set to {', '.join(FIPS_KEX)} only",
                                      ["dh-group1-sha1"])),

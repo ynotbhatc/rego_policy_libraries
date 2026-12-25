@@ -205,8 +205,25 @@ finding_r_wn11_cc_000050 := {
 	"status": status_r_wn11_cc_000050,
 }
 
-status_r_wn11_cc_000050 := "Not_a_Finding" if r_wn11_cc_000050
-status_r_wn11_cc_000050 := "Open" if not r_wn11_cc_000050
+# Check text: the rule is NA for standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_cc_000050 := false
+
+na_r_wn11_cc_000050 if {
+	input.system_info.domain_role == "standalone"
+}
+
+status_r_wn11_cc_000050 := "Not_Applicable" if na_r_wn11_cc_000050
+
+status_r_wn11_cc_000050 := "Not_a_Finding" if {
+	not na_r_wn11_cc_000050
+	r_wn11_cc_000050
+}
+
+status_r_wn11_cc_000050 := "Open" if {
+	not na_r_wn11_cc_000050
+	not r_wn11_cc_000050
+}
 
 # WN11-CC-000055 | V-253364 | CAT II
 default r_wn11_cc_000055 := false
@@ -490,8 +507,25 @@ finding_r_wn11_cc_000115 := {
 	"status": status_r_wn11_cc_000115,
 }
 
-status_r_wn11_cc_000115 := "Not_a_Finding" if r_wn11_cc_000115
-status_r_wn11_cc_000115 := "Open" if not r_wn11_cc_000115
+# Check text: the rule is NA for standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_cc_000115 := false
+
+na_r_wn11_cc_000115 if {
+	input.system_info.domain_role == "standalone"
+}
+
+status_r_wn11_cc_000115 := "Not_Applicable" if na_r_wn11_cc_000115
+
+status_r_wn11_cc_000115 := "Not_a_Finding" if {
+	not na_r_wn11_cc_000115
+	r_wn11_cc_000115
+}
+
+status_r_wn11_cc_000115 := "Open" if {
+	not na_r_wn11_cc_000115
+	not r_wn11_cc_000115
+}
 
 # WN11-CC-000120 | V-253378 | CAT II
 default r_wn11_cc_000120 := false
@@ -526,8 +560,25 @@ finding_r_wn11_cc_000130 := {
 	"status": status_r_wn11_cc_000130,
 }
 
-status_r_wn11_cc_000130 := "Not_a_Finding" if r_wn11_cc_000130
-status_r_wn11_cc_000130 := "Open" if not r_wn11_cc_000130
+# Check text: the rule is NA for standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_cc_000130 := false
+
+na_r_wn11_cc_000130 if {
+	input.system_info.domain_role == "standalone"
+}
+
+status_r_wn11_cc_000130 := "Not_Applicable" if na_r_wn11_cc_000130
+
+status_r_wn11_cc_000130 := "Not_a_Finding" if {
+	not na_r_wn11_cc_000130
+	r_wn11_cc_000130
+}
+
+status_r_wn11_cc_000130 := "Open" if {
+	not na_r_wn11_cc_000130
+	not r_wn11_cc_000130
+}
 
 # WN11-CC-000145 | V-253380 | CAT II
 default r_wn11_cc_000145 := false
@@ -779,8 +830,26 @@ finding_r_wn11_cc_000210 := {
 	"status": status_r_wn11_cc_000210,
 }
 
-status_r_wn11_cc_000210 := "Not_a_Finding" if r_wn11_cc_000210
-status_r_wn11_cc_000210 := "Open" if not r_wn11_cc_000210
+# Check text: the rule is NA for systems that are not unclassified. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn11_cc_000210 := false
+
+na_r_wn11_cc_000210 if {
+	is_string(input.system_info.classification)
+	lower(input.system_info.classification) != "unclassified"
+}
+
+status_r_wn11_cc_000210 := "Not_Applicable" if na_r_wn11_cc_000210
+
+status_r_wn11_cc_000210 := "Not_a_Finding" if {
+	not na_r_wn11_cc_000210
+	r_wn11_cc_000210
+}
+
+status_r_wn11_cc_000210 := "Open" if {
+	not na_r_wn11_cc_000210
+	not r_wn11_cc_000210
+}
 
 # WN11-CC-000215 | V-253396 | CAT II
 default r_wn11_cc_000215 := false
