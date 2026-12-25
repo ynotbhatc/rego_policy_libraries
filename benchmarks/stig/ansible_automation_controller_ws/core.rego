@@ -1426,6 +1426,16 @@ _unreadable contains "nginx.servers[].listen[][]" if {
 	trim_space(v3) == ""
 }
 
+_unreadable contains "nginx.servers[].listen[][]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.listen
+	count(v2) > 0
+	every x in v2 {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "nginx.servers[].rewrite" if {
 	some v1 in input.nginx.servers
 	v := v1.rewrite

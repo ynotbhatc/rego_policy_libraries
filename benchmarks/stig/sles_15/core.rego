@@ -535,6 +535,14 @@ _unreadable contains "packages[]" if {
 	trim_space(v1) == ""
 }
 
+_unreadable contains "packages[]" if {
+	count(input.packages) > 0
+	every x in input.packages {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 # the rules that read each of those places
 _readers := {
 	"packages": {"SLES-15-010030", "SLES-15-010035", "SLES-15-010180"},

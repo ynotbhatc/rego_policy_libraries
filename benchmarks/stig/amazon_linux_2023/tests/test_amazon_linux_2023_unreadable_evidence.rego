@@ -10,6 +10,7 @@ _core_base := {"crypto_policy": {"openssh_client_ciphers": "aes256-gcm@openssh.c
 _core_cases := [
 	{"at": "packages", "damage": "as an object", "rule": "AZLX-23-001180", "finding": "finding_r_azlx_23_001180", "patch": [{"op": "replace", "path": "/packages", "value": {"0": "openssh-server"}}]},
 	{"at": "packages[]", "damage": "blank", "rule": "AZLX-23-000300", "finding": "finding_r_azlx_23_000300", "patch": [{"op": "add", "path": "/packages/-", "value": ""}]},
+	{"at": "packages[]", "damage": "blank rows", "rule": "AZLX-23-000300", "finding": "finding_r_azlx_23_000300", "patch": [{"op": "replace", "path": "/packages", "value": [""]}]},
 	{"at": "packages[]", "damage": "empty object", "rule": "AZLX-23-001180", "finding": "finding_r_azlx_23_001180", "patch": [{"op": "add", "path": "/packages/-", "value": {}}]},
 	{"at": "packages[]", "damage": "null", "rule": "AZLX-23-001180", "finding": "finding_r_azlx_23_001180", "patch": [{"op": "add", "path": "/packages/-", "value": null}]},
 	{"at": "packages[]", "damage": "number", "rule": "AZLX-23-001180", "finding": "finding_r_azlx_23_001180", "patch": [{"op": "add", "path": "/packages/-", "value": 7}]},

@@ -4503,6 +4503,14 @@ _unreadable contains "fstab[].fs_type" if {
 	trim_space(v1.fs_type) == ""
 }
 
+_unreadable contains "grub.kernel_args[]" if {
+	count(input.grub.kernel_args) > 0
+	every x in input.grub.kernel_args {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "grub.superusers" if {
 	v := input.grub.superusers
 	not type_name(v) in {"string"}
@@ -4591,6 +4599,14 @@ _unreadable contains "usbguard_rules[]" if {
 	not type_name(v1) in {"string"}
 }
 
+_unreadable contains "usbguard_rules[]" if {
+	count(input.usbguard_rules) > 0
+	every x in input.usbguard_rules {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "virtual_machine" if {
 	v := input.virtual_machine
 	not type_name(v) in {"boolean"}
@@ -4610,6 +4626,7 @@ _readers := {
 	"filesystem_mounts[].options": {"RHEL-09-231045", "RHEL-09-231050", "RHEL-09-231055", "RHEL-09-231095", "RHEL-09-231100", "RHEL-09-231105", "RHEL-09-231110", "RHEL-09-231115", "RHEL-09-231120", "RHEL-09-231125", "RHEL-09-231130", "RHEL-09-231135", "RHEL-09-231140", "RHEL-09-231145", "RHEL-09-231150", "RHEL-09-231155", "RHEL-09-231160", "RHEL-09-231165", "RHEL-09-231170", "RHEL-09-231175", "RHEL-09-231180", "RHEL-09-231185", "RHEL-09-231200"},
 	"filesystem_mounts[].options[]": {"RHEL-09-231045", "RHEL-09-231050", "RHEL-09-231055", "RHEL-09-231095", "RHEL-09-231100", "RHEL-09-231105", "RHEL-09-231110", "RHEL-09-231115", "RHEL-09-231120", "RHEL-09-231125", "RHEL-09-231130", "RHEL-09-231135", "RHEL-09-231140", "RHEL-09-231145", "RHEL-09-231150", "RHEL-09-231155", "RHEL-09-231160", "RHEL-09-231165", "RHEL-09-231170", "RHEL-09-231175", "RHEL-09-231180", "RHEL-09-231185", "RHEL-09-231200"},
 	"fstab[].fs_type": {"RHEL-09-231065", "RHEL-09-231070", "RHEL-09-231075"},
+	"grub.kernel_args[]": {"RHEL-09-212015", "RHEL-09-212035", "RHEL-09-212040", "RHEL-09-212050", "RHEL-09-212055", "RHEL-09-213110"},
 	"grub.superusers": {"RHEL-09-212020"},
 	"gui_installed": {"RHEL-09-271010", "RHEL-09-271011", "RHEL-09-271015", "RHEL-09-271020", "RHEL-09-271025", "RHEL-09-271030", "RHEL-09-271035", "RHEL-09-271040", "RHEL-09-271055", "RHEL-09-271060", "RHEL-09-271065", "RHEL-09-271070", "RHEL-09-271075", "RHEL-09-271080", "RHEL-09-271085", "RHEL-09-271090", "RHEL-09-271095", "RHEL-09-271100", "RHEL-09-271105", "RHEL-09-271110", "RHEL-09-271115"},
 	"limits_conf.core[].value": {"RHEL-09-213095"},

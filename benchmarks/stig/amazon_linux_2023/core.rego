@@ -460,6 +460,14 @@ _unreadable contains "packages[]" if {
 	trim_space(v1) == ""
 }
 
+_unreadable contains "packages[]" if {
+	count(input.packages) > 0
+	every x in input.packages {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 # the rules that read each of those places
 _readers := {
 	"packages": {"AZLX-23-000300", "AZLX-23-001180", "AZLX-23-001195"},

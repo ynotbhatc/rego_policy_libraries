@@ -2017,6 +2017,16 @@ _unreadable contains "firepower.file_policies[].rules[].protocols[]" if {
 	trim_space(v3) == ""
 }
 
+_unreadable contains "firepower.file_policies[].rules[].protocols[]" if {
+	some v1 in input.firepower.file_policies
+	some v2 in v1.rules
+	count(v2.protocols) > 0
+	every x in v2.protocols {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "firepower.intrusion_policies[]" if {
 	some v1 in input.firepower.intrusion_policies
 	not type_name(v1) in {"object"}

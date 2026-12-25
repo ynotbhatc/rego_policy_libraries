@@ -2472,6 +2472,10 @@ _unreadable contains "ad.domain.dns_root" if {
 	not type_name(v) in {"string"}
 }
 
+_unreadable contains "ad.domain.dns_root" if {
+	trim_space(input.ad.domain.dns_root) == ""
+}
+
 _unreadable contains "ad.domain.domain_mode" if {
 	v := input.ad.domain.domain_mode
 	not type_name(v) in {"string"}
@@ -2591,6 +2595,13 @@ _unreadable contains "ad.groups[\"Backup Operators\"][].object_class" if {
 	trim_space(v1.object_class) == ""
 }
 
+_unreadable contains "ad.groups[\"Backup Operators\"][].object_class" if {
+	some v1 in input.ad.groups["Backup Operators"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
+}
+
 _unreadable contains "ad.groups[\"Backup Operators\"][].sam_account_name" if {
 	some v1 in input.ad.groups["Backup Operators"]
 	v := v1.sam_account_name
@@ -2617,6 +2628,13 @@ _unreadable contains "ad.groups[\"Domain Admins\"][].object_class" if {
 	some v1 in input.ad.groups["Domain Admins"]
 	v := v1.object_class
 	not type_name(v) in {"string"}
+}
+
+_unreadable contains "ad.groups[\"Domain Admins\"][].object_class" if {
+	some v1 in input.ad.groups["Domain Admins"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
 }
 
 _unreadable contains "ad.groups[\"Domain Admins\"][].object_class" if {
@@ -2676,6 +2694,13 @@ _unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
 _unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
 	some v1 in input.ad.groups["Enterprise Admins"]
 	trim_space(v1.object_class) == ""
+}
+
+_unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
+	some v1 in input.ad.groups["Enterprise Admins"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
 }
 
 _unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
@@ -2767,6 +2792,14 @@ _unreadable contains "ad.groups[][].object_class" if {
 _unreadable contains "ad.groups[][].object_class" if {
 	some v1 in input.ad.groups
 	some v2 in v1
+	v := v2.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
+}
+
+_unreadable contains "ad.groups[][].object_class" if {
+	some v1 in input.ad.groups
+	some v2 in v1
 	not "object_class" in object.keys(v2)
 }
 
@@ -2827,6 +2860,13 @@ _unreadable contains "ad.trusts[].direction" if {
 
 _unreadable contains "ad.trusts[].direction" if {
 	some v1 in input.ad.trusts
+	v := v1.direction
+	is_string(v)
+	not v in {"BiDirectional", "Disabled", "Inbound", "Outbound"}
+}
+
+_unreadable contains "ad.trusts[].direction" if {
+	some v1 in input.ad.trusts
 	not "direction" in object.keys(v1)
 }
 
@@ -2850,6 +2890,13 @@ _unreadable contains "ad.trusts[].trust_type" if {
 _unreadable contains "ad.trusts[].trust_type" if {
 	some v1 in input.ad.trusts
 	trim_space(v1.trust_type) == ""
+}
+
+_unreadable contains "ad.trusts[].trust_type" if {
+	some v1 in input.ad.trusts
+	v := v1.trust_type
+	is_string(v)
+	not v in {"CrossLink", "External", "Forest", "Kerberos", "ParentChild", "Realm", "Shortcut", "TreeRoot"}
 }
 
 _unreadable contains "ad.trusts[].trust_type" if {

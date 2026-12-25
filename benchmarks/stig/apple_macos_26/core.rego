@@ -6858,6 +6858,14 @@ _unreadable contains "macos.files.policy_banner_paths[]" if {
 	not type_name(v1) in {"string"}
 }
 
+_unreadable contains "macos.files.policy_banner_paths[]" if {
+	count(input.macos.files.policy_banner_paths) > 0
+	every x in input.macos.files.policy_banner_paths {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "macos.files_text.audit_warn_lines[]" if {
 	some v1 in input.macos.files_text.audit_warn_lines
 	not type_name(v1) in {"string"}
@@ -6877,6 +6885,12 @@ _unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]"
 }
 
 _unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.screensharing"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]" if {
 	not "com.apple.screensharing" in object.keys(input.macos.launchd.print_disabled)
 }
 
@@ -6892,6 +6906,12 @@ _unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
 
 _unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
 	trim_space(input.macos.launchd.print_disabled["com.apple.uucp"]) == ""
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.uucp"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
 }
 
 _unreadable contains "macos.launchd.print_disabled[\"org.apache.httpd\"]" if {

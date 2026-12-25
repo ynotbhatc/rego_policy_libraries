@@ -77,6 +77,7 @@ _core_cases := [
 	{"at": "nginx.servers[].listen[]", "damage": "object", "rule": "APWS-AT-000850", "finding": "finding_r_apws_at_000850", "patch": [{"op": "add", "path": "/nginx/servers/0/listen/-", "value": {"name": "zz_unreadable"}}]},
 	{"at": "nginx.servers[].listen[]", "damage": "text", "rule": "APWS-AT-000850", "finding": "finding_r_apws_at_000850", "patch": [{"op": "add", "path": "/nginx/servers/0/listen/-", "value": "unreadable"}]},
 	{"at": "nginx.servers[].listen[][]", "damage": "blank", "rule": "APWS-AT-000850", "finding": "finding_r_apws_at_000850", "patch": [{"op": "add", "path": "/nginx/servers/0/listen/0/-", "value": ""}]},
+	{"at": "nginx.servers[].listen[][]", "damage": "blank rows", "rule": "APWS-AT-000850", "finding": "finding_r_apws_at_000850", "patch": [{"op": "replace", "path": "/nginx/servers/0/listen/0/0", "value": ""}]},
 	{"at": "nginx.servers[].listen[][]", "damage": "in a list", "rule": "APWS-AT-000850", "finding": "finding_r_apws_at_000850", "patch": [{"op": "replace", "path": "/nginx/servers/0/listen/0/0", "value": ["192.0.2.10:80"]}]},
 	{"at": "nginx.servers[].listen[][]", "damage": "number", "rule": "APWS-AT-000850", "finding": "finding_r_apws_at_000850", "patch": [{"op": "add", "path": "/nginx/servers/0/listen/0/-", "value": 7}]},
 	{"at": "nginx.servers[].listen[][]", "damage": "object", "rule": "APWS-AT-000850", "finding": "finding_r_apws_at_000850", "patch": [{"op": "add", "path": "/nginx/servers/0/listen/0/-", "value": {"name": "zz_unreadable"}}]},

@@ -57,6 +57,7 @@ _configuration_management_cases := [
 	{"at": "fstab[].options", "damage": "null", "rule": "OL08-00-010570", "finding": "finding_ol08_00_010570", "patch": [{"op": "replace", "path": "/fstab/0/options", "value": null}]},
 	{"at": "fstab[].options", "damage": "number", "rule": "OL08-00-010570", "finding": "finding_ol08_00_010570", "patch": [{"op": "replace", "path": "/fstab/0/options", "value": 7}]},
 	{"at": "fstab[].options", "damage": "removed", "rule": "OL08-00-010570", "finding": "finding_ol08_00_010570", "patch": [{"op": "remove", "path": "/fstab/0/options"}]},
+	{"at": "sshd_config_lines.Banner[]", "damage": "blank rows", "rule": "OL08-00-010040", "finding": "finding_ol08_00_010040", "patch": [{"op": "replace", "path": "/sshd_config_lines/Banner/0", "value": ""}]},
 ]
 
 test_configuration_management_unreadable_evidence_is_open_1 if {

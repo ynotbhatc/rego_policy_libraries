@@ -1358,6 +1358,14 @@ _unreadable contains "firewalld.active_zones[]" if {
 	not type_name(v1) in {"string"}
 }
 
+_unreadable contains "firewalld.active_zones[]" if {
+	count(input.firewalld.active_zones) > 0
+	every x in input.firewalld.active_zones {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "firewalld.zone_services[]" if {
 	some v1 in input.firewalld.zone_services
 	not type_name(v1) in {"string"}

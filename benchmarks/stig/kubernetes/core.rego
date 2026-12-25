@@ -3841,6 +3841,15 @@ _unreadable contains "api_server.encryption_config.resources[].providers[]" if {
 	trim_space(v2) == ""
 }
 
+_unreadable contains "api_server.encryption_config.resources[].providers[]" if {
+	some v1 in input.api_server.encryption_config.resources
+	count(v1.providers) > 0
+	every x in v1.providers {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "api_server.encryption_config.resources[].resources" if {
 	some v1 in input.api_server.encryption_config.resources
 	v := v1.resources
@@ -3903,6 +3912,14 @@ _unreadable contains "cluster.images[]" if {
 _unreadable contains "cluster.images[]" if {
 	some v1 in input.cluster.images
 	trim_space(v1) == ""
+}
+
+_unreadable contains "cluster.images[]" if {
+	count(input.cluster.images) > 0
+	every x in input.cluster.images {
+		is_string(x)
+		trim_space(x) == ""
+	}
 }
 
 _unreadable contains "cluster.version" if {

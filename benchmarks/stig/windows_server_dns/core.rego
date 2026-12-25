@@ -6852,6 +6852,14 @@ _unreadable contains "dns.server.forwarders[]" if {
 	trim_space(v1) == ""
 }
 
+_unreadable contains "dns.server.forwarders[]" if {
+	count(input.dns.server.forwarders) > 0
+	every x in input.dns.server.forwarders {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "dns.server.root_hints" if {
 	v := input.dns.server.root_hints
 	not type_name(v) in {"array"}
@@ -7048,6 +7056,15 @@ _unreadable contains "network.adapters[].gateways[]" if {
 	trim_space(v2) == ""
 }
 
+_unreadable contains "network.adapters[].gateways[]" if {
+	some v1 in input.network.adapters
+	count(v1.gateways) > 0
+	every x in v1.gateways {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "network.adapters[].ip_addresses" if {
 	some v1 in input.network.adapters
 	v := v1.ip_addresses
@@ -7064,6 +7081,15 @@ _unreadable contains "network.adapters[].ip_addresses[]" if {
 	some v1 in input.network.adapters
 	some v2 in v1.ip_addresses
 	trim_space(v2) == ""
+}
+
+_unreadable contains "network.adapters[].ip_addresses[]" if {
+	some v1 in input.network.adapters
+	count(v1.ip_addresses) > 0
+	every x in v1.ip_addresses {
+		is_string(x)
+		trim_space(x) == ""
+	}
 }
 
 _unreadable contains "user_rights.SeDenyInteractiveLogonRight[]" if {
