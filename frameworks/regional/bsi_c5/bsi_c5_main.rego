@@ -2,9 +2,13 @@
 #
 # Source of truth: BSI, "Cloud Computing Compliance Criteria Catalogue (C5:2026)", English edition,
 #   https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/ComplianceControlsCatalogue/2026/C5_2026.pdf
-#   sha256 b48f7ccdd6844b2a0bb5055edf5ce109dfb186b1680c49a52c5b92cb16537163, 222 pages, retrieved 2026-10-13.
-# Version: the cover reads "Version 1.0.1"; the document history table (p. 2) lists only "1.0.0, 07.04.2026,
-# Initial Publication". Both are recorded in `source`. License: CC BY-ND 4.0 (p. 2). Criterion ids and titles
+#   sha256 09c1a4911a69e9e77669036b613a5dc12e0b767b8fc6b4243cbd185e654ebf07, 228 pages, retrieved 2026-12-25.
+# Version: the cover reads "Version 1.0.2"; the document history table (p. 2) lists only "1.0.0, 07.04.2026,
+# Initial Publication". Both are recorded in `source`. The module was first written against the 1.0.1 PDF (sha256
+# b48f7ccdd6844b2a0bb5055edf5ce109dfb186b1680c49a52c5b92cb16537163, 222 pages, retrieved 2026-10-13). BSI versions
+# the catalogue x.y.z and keeps spelling and formatting changes (z) out of the document history; the 168 criterion
+# ids and 162 single-line titles were matched against the 1.0.2 text on 2026-12-25 (the six titles that wrap
+# across lines in the PDF were checked by hand in the validation). License: CC BY-ND 4.0 (p. 2). Criterion ids and titles
 # are BSI's, copied from the catalogue; each `summary` is AAC's one-line paraphrase of the basic subcriteria,
 # not catalogue text.
 #
@@ -96,13 +100,13 @@ import data.bsi_c5.system_development
 source := {
 	"publication": "BSI Cloud Computing Compliance Criteria Catalogue (C5:2026)",
 	"edition": "English",
-	"version_cover": "1.0.1",
+	"version_cover": "1.0.2",
 	"document_history": "1.0.0, 07.04.2026, Initial Publication (the only row in Table 1, p. 2)",
 	"license": "CC BY-ND 4.0",
 	"url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/ComplianceControlsCatalogue/2026/C5_2026.pdf",
-	"sha256": "b48f7ccdd6844b2a0bb5055edf5ce109dfb186b1680c49a52c5b92cb16537163",
-	"pages": 222,
-	"retrieved": "2026-10-13",
+	"sha256": "09c1a4911a69e9e77669036b613a5dc12e0b767b8fc6b4243cbd185e654ebf07",
+	"pages": 228,
+	"retrieved": "2026-12-25",
 }
 
 # Subject areas in catalogue order (section 5.x), code -> name.

@@ -47,13 +47,18 @@ import rego.v1
 #   evidence.<area>.<fact>
 #       System facts for the 13 technical controls, aggregated across the hosts in scope by the collector
 #       (worst value wins). The facts and limits are listed in evidence_spec below; the limits are this
-#       library's defaults, not catalogue values. A fact that is absent or of the wrong type is
+#       library's defaults, not catalogue values (the ISA requirements set no number for them). A fact that is absent or of the wrong type is
 #       evidence_missing, never a pass. A pass covers the technical facts only: the organisational side of
 #       these controls is outside what a host can show.
 #   attestations["<control id>"] = {attested: true, by: "<name>", date: "<date>", maturity_level: <0-5>}
 #       The only accepted evidence for an organisational control. Absent = evidence_missing; present but not
 #       attested or without by/date = not_attested; maturity_level is optional, and when given it must be a
 #       number of at least 3 (the target maturity level of a TISAX assessment), otherwise the control fails.
+#   org_defined["<fact>"] = <number>
+#       Optional: the assessed organisation's own limit for a numeric fact of evidence_spec (for example
+#       org_defined["authentication.session_idle_timeout_minutes"] = 480, backed by its risk assessment). It
+#       replaces the library default for that fact; the report lists every limit used and its source under
+#       `limits`. A value that is not a number above zero is evidence_invalid for the control, never a pass.
 #   assessment_level, entity_name, company_scope, assessment_date (top level of input) are echoed in the report.
 #
 # Report contract: total_controls = controls in scope; failed_controls = controls in scope that do not pass;
@@ -317,32 +322,66 @@ _meets(f) if {
 	v == 0
 }
 
+# The organisation's own limit (input.tisax.org_defined) replaces the library default when it is a number above
+# zero; a value of any other kind keeps the default out of the decision and the control fails (_bad_limits).
+_org_defined := _obj(object.get(_in, "org_defined", {}))
+
+_org_limit_ok(x) if {
+	is_number(x)
+	x > 0
+}
+
+_limit(f) := v if {
+	v := _org_defined[f.fact]
+	_org_limit_ok(v)
+} else := f.limit
+
+_limit_source(f) := "organisation" if {
+	_org_limit_ok(object.get(_org_defined, f.fact, null))
+} else := "library default"
+
+_bad_limits(id) := sort([sprintf("input.tisax.org_defined[%q] (not a number above zero)", [f.fact]) |
+	some f in evidence_spec[id]
+	f.test in {"max", "min"}
+	f.fact in object.keys(_org_defined)
+	not _org_limit_ok(_org_defined[f.fact])
+])
+
+limits := {f.fact: {"control": id, "test": f.test, "limit": _limit(f), "source": _limit_source(f)} |
+	some id, fs in evidence_spec
+	some f in fs
+	f.test in {"max", "min"}
+}
+
 _meets(f) if {
 	f.test == "max"
 	v := _fact(f)
 	is_number(v)
-	v <= f.limit
+	v <= _limit(f)
 }
 
 _meets(f) if {
 	f.test == "min"
 	v := _fact(f)
 	is_number(v)
-	v >= f.limit
+	v >= _limit(f)
 }
 
 _want := {"true": "true", "false": "false", "zero": "0"}
 
 _wanted(f) := _want[f.test]
 
-_wanted(f) := sprintf("at most %v", [f.limit]) if f.test == "max"
+_wanted(f) := sprintf("at most %v (%s)", [_limit(f), _limit_source(f)]) if f.test == "max"
 
-_wanted(f) := sprintf("at least %v", [f.limit]) if f.test == "min"
+_wanted(f) := sprintf("at least %v (%s)", [_limit(f), _limit_source(f)]) if f.test == "min"
 
-_missing_facts(id) := sort([concat("", ["input.tisax.evidence.", f.fact]) |
-	some f in evidence_spec[id]
-	not _typed(f)
-])
+_missing_facts(id) := array.concat(
+	sort([concat("", ["input.tisax.evidence.", f.fact]) |
+		some f in evidence_spec[id]
+		not _typed(f)
+	]),
+	_bad_limits(id),
+)
 
 _failed_facts(id) := sort([sprintf("input.tisax.evidence.%v is %v, required %v", [f.fact, _fact(f), _wanted(f)]) |
 	some f in evidence_spec[id]
@@ -513,6 +552,7 @@ compliance_report := {
 	"parts_not_in_scope": parts_not_in_scope,
 	"part_results": part_results,
 	"not_assessed": not_assessed,
+	"limits": limits,
 	"compliant": compliant,
 	"total_controls": count(applicable),
 	"failed_controls": failed_controls,
