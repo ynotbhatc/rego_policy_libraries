@@ -231,4 +231,8 @@ Modules for CIP-002 through CIP-015 (14 standards, one module each, plus an orch
 
 **OPA endpoint:** `POST /v1/data/nerc_cip_main`
 
+The entrypoint takes each standard's verdict from its section module (since 2026-12-25); a standard whose facts were not
+sent is reported as not assessed and counts as failed. The statuses and the keys each standard owns are in
+[`DATA_SOURCES.md`](../frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md#product-entrypoint-contract-nerc_cip_main-framework-key-nerc_cip).
+
 **Data sources:** Every `input.*` field used by the 14 CIP policies is documented in [`frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md`](../frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md) — each entry lists the real-world source system (GRC, CMDB, LMS, PACS, SIEM, INSM platform, vulnerability scanner, etc.), the collection method (Ansible module or REST endpoint), and whether the integration is currently live or stubbed.
