@@ -78,3 +78,21 @@ test_hitrust_old_csf_form_falls_to_default if {
 	some item in items
 	item.effort_hours == 8
 }
+
+# Validation 2026-12-25: ISO findings as the iso27001 module writes them are keyed to their 2022 theme.
+test_val_iso_2022_finding_keyed_to_theme if {
+	e := data.technical_debt.scoring.get_estimate("iso27001", "ISO/IEC 27001:2022 A.8.24 Use of cryptography: fact check failed")
+	e == data.technical_debt.scoring.effort_catalog.iso27001["A.8"]
+	p := data.technical_debt.scoring.get_estimate("iso27001", "ISO/IEC 27001:2022 A.7.4 Physical security monitoring (physical): not attested")
+	p.hours == 12.0
+}
+
+test_val_iso_unparsed_finding_falls_to_default if {
+	e := data.technical_debt.scoring.get_estimate("iso27001", "ISO 27001: FAIL-CLOSED - facts not supplied")
+	e == data.technical_debt.scoring.effort_catalog.iso27001._default
+}
+
+test_val_iso_2013_groups_are_not_keys if {
+	keys := object.keys(data.technical_debt.scoring.effort_catalog.iso27001)
+	keys == {"A.5", "A.6", "A.7", "A.8", "_default"}
+}
