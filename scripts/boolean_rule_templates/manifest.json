@@ -137,7 +137,7 @@
   "benchmarks/cis/saas/m365_v7/defender_validation.rego": [
    {
     "root": "_alert_readable",
-    "variant": "alert_readable__defender_validation"
+    "variant": "alert_readable__defender_validation_1c98a8"
    },
    {
     "root": "_application_readable",
@@ -2022,6 +2022,11 @@
    "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
    "root": "_alert_readable",
    "template": "alert_readable__defender_validation.rego.tmpl"
+  },
+  "alert_readable__defender_validation_1c98a8": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_alert_readable",
+   "template": "alert_readable__defender_validation_1c98a8.rego.tmpl"
   },
   "application_readable__defender_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
