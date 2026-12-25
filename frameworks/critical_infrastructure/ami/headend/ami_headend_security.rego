@@ -154,9 +154,13 @@ network_ot_it_segmented if {
 	input.mdms.network.firewall_between_zones == true
 }
 
-# AMI head-end not directly reachable from internet
+# AMI head-end not directly reachable from internet: either it is not internet-facing, or the internet reaches it only
+# through a DMZ. A DMZ is asked for only when the head-end is internet-facing (validation 2026-12-25: a head-end that
+# is not internet-facing and has no DMZ was failed as "internet-facing without DMZ").
+headend_not_internet_facing if input.mdms.network.internet_facing == false
+
 headend_not_internet_facing if {
-	input.mdms.network.internet_facing == false
+	input.mdms.network.internet_facing == true
 	input.mdms.network.dmz_used == true
 }
 
@@ -278,7 +282,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not headend_not_internet_facing
-	msg := "HEADEND-NET-2: AMI head-end is internet-facing without DMZ protection"
+	msg := "HEADEND-NET-2: AMI head-end is internet-facing without DMZ protection, or mdms.network.internet_facing / dmz_used not stated as booleans"
 }
 
 violations contains msg if {

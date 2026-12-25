@@ -1,5 +1,5 @@
 # METADATA
-# title: "Official CIS Controls v8.1 safeguards for Control 8: Audit Log Management. Official IDs, titles, and IG levels"
+# title: "Official CIS Controls v8.1 safeguards for Control 8: Audit Log Management. Official IDs and IG levels"
 # custom:
 #   class: compliance
 #   framework: cis_controls_v8
@@ -19,7 +19,9 @@ package cis_controls_v8.c08
 import rego.v1
 
 # Official CIS Controls v8.1 safeguards for Control 8:
-# Audit Log Management. Official IDs, titles, and IG levels.
+# Audit Log Management.
+# IDs and IG levels are those of CIS Controls v8.1. The title of 8.3 is a paraphrase, not the official
+# safeguard title: verbatim CIS text was replaced in #269, and the paraphrase says what the check tests (validation 2026-12-25).
 safeguards := {
 	"8.1": {"ig": 1, "title": "Establish and Maintain an Audit Log Management Process"},
 	"8.2": {"ig": 1, "title": "Collect Audit Logs"},

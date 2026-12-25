@@ -32,7 +32,7 @@
 #   input.coppa.retention.{limited_to_necessary, written_policy_public,
 #     no_indefinite_retention}
 #   input.coppa.scope.{pi_inventory_includes_new_categories,
-#     audience_determination_documented}
+#     audience_determination_documented}  (library practices, not scored)
 #   input.coppa.safe_harbor.{participates, program_requirements_met}
 #     (conditional — §312.11 applies only to participants)
 #
@@ -48,10 +48,10 @@
 #   source: ftc
 #   domains: [privacy, children]
 #   coverage:
-#     checks: 21
+#     checks: 19
 #     cited: 11
-#     expected: 21
-#     found: 21
+#     expected: 19
+#     found: 19
 #     scope: directory
 #     density: full
 #     basis: declared-total
@@ -162,7 +162,7 @@ violations contains msg if {
 violations contains msg if {
 	facts := [["coppa", "parental_rights", "review_mechanism"]]
 	_unmet(facts)
-	msg := sprintf("COPPA §312.6(a)(2): No mechanism for a parent to review the personal information collected from their child%s", [_evidence(facts)])
+	msg := sprintf("COPPA §312.6(a)(3): No mechanism for a parent to review the personal information collected from their child%s", [_evidence(facts)])
 }
 
 violations contains msg if {
@@ -174,7 +174,7 @@ violations contains msg if {
 violations contains msg if {
 	facts := [["coppa", "parental_rights", "refusal_mechanism"]]
 	_unmet(facts)
-	msg := sprintf("COPPA §312.6(a)(1): No mechanism for a parent to refuse further collection or use of their child's personal information%s", [_evidence(facts)])
+	msg := sprintf("COPPA §312.6(a)(2): No mechanism for a parent to refuse further collection or use of their child's personal information%s", [_evidence(facts)])
 }
 
 # ── §312.7 — Conditioning participation ──────────────────────────────────────
@@ -231,18 +231,22 @@ violations contains msg if {
 	msg := sprintf("COPPA §312.10 [2025]: Retention practices permit indefinite retention of children's personal information%s", [_evidence(facts)])
 }
 
-# ── §312.2 — Definition scope (2025 expansions) ──────────────────────────────
+# ── Library practices tied to §312.2 (2025 definitions) ──────────────────────
+# §312.2 holds definitions; it imposes no duty to keep a personal-information inventory or to document an audience
+# determination. Both checks are kept as library practices: reported in `library_practices`, not in `violations`
+# or the control counts (validation 2026-12-25; text of 16 CFR 312.6(a): (1) description of the types of
+# information collected, (2) refuse further use or collection and direct deletion, (3) a means of review).
 
-violations contains msg if {
+library_practices contains msg if {
 	facts := [["coppa", "scope", "pi_inventory_includes_new_categories"]]
 	_unmet(facts)
-	msg := sprintf("COPPA §312.2 [2025]: Personal-information inventory does not cover the expanded definition — biometric identifiers and government-issued identifiers%s", [_evidence(facts)])
+	msg := sprintf("Library practice (definitions of §312.2 as amended 2025): personal-information inventory does not cover biometric identifiers and government-issued identifiers%s", [_evidence(facts)])
 }
 
-violations contains msg if {
+library_practices contains msg if {
 	facts := [["coppa", "scope", "audience_determination_documented"]]
 	_unmet(facts)
-	msg := sprintf("COPPA §312.2 [2025]: No documented audience determination (child-directed / mixed audience / general audience) supporting the compliance posture%s", [_evidence(facts)])
+	msg := sprintf("Library practice (definitions of §312.2 as amended 2025): no documented audience determination (child-directed / mixed audience / general audience)%s", [_evidence(facts)])
 }
 
 # ── §312.11 — Safe harbor (conditional: participants only) ───────────────────
@@ -290,7 +294,6 @@ area_summary := {
 	"conditioning": count([v | some v in violations; startswith(v, "COPPA §312.7")]),
 	"security": count([v | some v in violations; startswith(v, "COPPA §312.8")]),
 	"retention": count([v | some v in violations; startswith(v, "COPPA §312.10")]),
-	"definition_scope": count([v | some v in violations; startswith(v, "COPPA §312.2")]),
 	"safe_harbor": count([v | some v in violations; startswith(v, "COPPA §312.11")]),
 }
 
@@ -305,12 +308,12 @@ default entity_name := "unknown"
 entity_name := input.entity_name
 
 # ── Control counts ───────────────────────────────────────────────────────────
-# Each of the 21 controls is one rule that yields exactly one distinct finding
+# Each of the 19 controls is one rule that yields exactly one distinct finding
 # when the control is not met, which includes missing or mistyped evidence. A
 # control counts as passed only when its fact was collected and met, so on empty
 # input passed is 0 and failed is the total.
 
-_total_controls := 21
+_total_controls := 19
 
 failed_controls := min([_total_controls, count(violations)])
 
@@ -328,5 +331,6 @@ compliance_report := {
 	"failed_controls": failed_controls,
 	"passed_controls": passed_controls,
 	"area_summary": area_summary,
+	"library_practices": library_practices,
 	"scope_note": "Applies to operators of child-directed sites/services or with actual knowledge of collecting children's personal information. Program-level assessment over attestation/GRC facts; wire an authoritative source before treating results as evidence. Controls marked [2025] encode the 90 FR 16918 amendments.",
 }

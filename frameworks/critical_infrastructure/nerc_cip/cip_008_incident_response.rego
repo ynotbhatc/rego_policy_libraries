@@ -649,7 +649,18 @@ failed_controls := max([_requirements_not_met, 1]) if {
 	not compliant
 }
 
+# Requirement parts this module does not evaluate (validation 2026-12-25, decision 1): listed in the report and in
+# nerc_cip.main, which is not compliant while an applicable standard has a part here. Empty when every part is
+# evaluated.
+not_implemented := [
+	"R2 Part 2.2 (use the plan in response to a Reportable Cyber Security Incident)",
+	"R3 Part 3.2 (update the plan within 60 days of a change in roles, groups or technology)",
+	"R4 Part 4.1 (attributes of the initial notification)",
+	"R4 Part 4.3 (updates to the notification)",
+]
+
 compliance_report := object.union(report, {
+	"not_implemented": not_implemented,
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
 	"not_applicable_controls": not_applicable_controls,

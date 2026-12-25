@@ -93,7 +93,12 @@ addressed_by_alternative contains id if {
 # ---------------------------------------------------------------------------
 
 # Plaintext protocols carry ePHI unencrypted (164.312(e)(2)(ii)); old SSL/TLS versions are encryption the
-# library considers weak, which the regulation does not grade (advisory).
+# library considers weak, which the regulation does not grade (advisory). Why advisory and not a violation
+# (validation 2026-12-25): 164.312(e)(2)(ii) is an addressable specification with no algorithm or version in it. The
+# HHS Guidance to Render Unsecured PHI (74 FR 19006, 2009) names NIST SP 800-52 for data in motion, but that
+# guidance decides whether PHI is "secured" for the breach-notification rule (164.402), not whether 164.312(e) is
+# met. The advisory says so: ePHI sent over SSL or TLS 1.0/1.1 is not secured PHI under that guidance, so its
+# disclosure is a breach of unsecured PHI.
 # The names are compared without letter case, blanks and punctuation, and with the version off where it says nothing
 # about encryption: "ftp", "TELNET" and "http/1.1" are the plaintext protocols.
 plaintext_protocols := {"HTTP", "FTP", "TFTP", "Telnet", "SMTP_plaintext", "rlogin", "rsh"}
@@ -145,7 +150,7 @@ advisories contains msg if {
 	some protocol in phi_system.protocols_in_use
 	_deprecated(protocol)
 	msg := sprintf(
-		"Advisory (library practice, not a 45 CFR requirement): system '%v' uses '%v'; the library suggests TLS 1.2 or higher.",
+		"Advisory (library practice, not a 45 CFR requirement): system '%v' uses '%v'; the library suggests TLS 1.2 or higher. ePHI sent this way is not secured PHI under the HHS guidance (74 FR 19006, NIST SP 800-52), so a disclosure of it is a breach of unsecured PHI (164.402).",
 		[phi_system.name, protocol],
 	)
 }

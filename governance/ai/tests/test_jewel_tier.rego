@@ -41,7 +41,7 @@ test_ordinary_action_is_not_jewel if {
 test_jewel_constraints_met_with_dual_control if {
 	inp := object.union(_base, {
 		"action": "modify_governance_policy",
-		"approval": {"obtained": true, "approvers_count": 3, "approved_at": 1000},
+		"approval": {"obtained": true, "approvers_count": 3, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"], "approved_at": 1000},
 		"justification": "change record CHG-1234 approved by review board",
 	})
 	authorization.jewel_constraints_met with input as inp with time.now_ns as 2000
@@ -50,7 +50,7 @@ test_jewel_constraints_met_with_dual_control if {
 test_jewel_constraints_not_met_single_approver if {
 	inp := object.union(_base, {
 		"action": "modify_governance_policy",
-		"approval": {"obtained": true, "approvers_count": 1},
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"]},
 		"justification": "change record CHG-1234 approved by review board",
 	})
 	not authorization.jewel_constraints_met with input as inp
@@ -77,7 +77,7 @@ test_jewel_with_multi_approval_allows_with_logging if {
 	inp := object.union(_base, {
 		"action": "modify_governance_policy",
 		"ai_system": object.union(_base.ai_system, {"emergency_granted_at": 1000}),
-		"approval": {"obtained": true, "approvers_count": 3, "approved_at": 1500},
+		"approval": {"obtained": true, "approvers_count": 3, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"], "approved_at": 1500},
 		"justification": "change record CHG-1234 approved by review board",
 	})
 	d := ai_governance.decision with input as inp with time.now_ns as 2000
@@ -134,7 +134,7 @@ test_future_dated_approval_invalid if {
 	inp := object.union(_base, {
 		"action": "modify_governance_policy",
 		"ai_system": object.union(_base.ai_system, {"emergency_granted_at": 1000}),
-		"approval": {"obtained": true, "approvers_count": 3, "approved_at": 9000},
+		"approval": {"obtained": true, "approvers_count": 3, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"], "approved_at": 9000},
 		"justification": "change record CHG-1234 approved by review board",
 	})
 	d := ai_governance.decision with input as inp with time.now_ns as 2000
@@ -147,7 +147,7 @@ test_expired_approval_denied if {
 	inp := object.union(_base, {
 		"action": "remediate_low_severity",
 		"ai_system": {"id": "agent-2", "role": "ai_operator", "enabled": true},
-		"approval": {"obtained": true, "approvers_count": 1, "approved_at": 0},
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"], "approved_at": 0},
 		"justification": "",
 	})
 
@@ -160,7 +160,7 @@ test_fresh_approval_still_allows if {
 	inp := object.union(_base, {
 		"action": "remediate_low_severity",
 		"ai_system": {"id": "agent-2", "role": "ai_operator", "enabled": true},
-		"approval": {"obtained": true, "approvers_count": 1, "approved_at": 1000},
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"], "approved_at": 1000},
 		"justification": "",
 	})
 	d := ai_governance.decision with input as inp with time.now_ns as 2000

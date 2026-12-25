@@ -52,10 +52,6 @@ compliant_input := {
 			"written_policy_public": true,
 			"no_indefinite_retention": true,
 		},
-		"scope": {
-			"pi_inventory_includes_new_categories": true,
-			"audience_determination_documented": true,
-		},
 		"safe_harbor": {"participates": false},
 	},
 }

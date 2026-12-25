@@ -5,7 +5,7 @@ import rego.v1
 # An age or a response time below 0 is no measurement; it was under every maximum.
 _fx := data.ncsc_caf.all_pass_test.caf_all_pass
 
-_compliant(path, value) if data.ncsc_caf.main.compliance_report.compliant == true with input as json.patch(_fx, [{"op": "replace", "path": path, "value": value}])
+_compliant(path, value) if data.ncsc_caf.main.compliance_report.assessed_outcomes_compliant == true with input as json.patch(_fx, [{"op": "replace", "path": path, "value": value}])
 
 test_negative_values_do_not_pass if {
 	every path in [

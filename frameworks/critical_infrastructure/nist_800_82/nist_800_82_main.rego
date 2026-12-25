@@ -48,11 +48,16 @@ import rego.v1
 #
 # OPA endpoint: POST http://<host>:8183/v1/data/nist_800_82/main/compliance_report
 #
+# SP 800-53 Rev. 5 ids on the checks (validation 2026-12-25): wireless access is AC-18 (it was SC-8, transmission
+# confidentiality and integrity), continuous and protocol-aware monitoring SI-4 (it was AU-2, event logging), and
+# counterfeit hardware SR-11 component authenticity (it was SR-4, provenance).
+#
 # OT overlay profile gate (Appendix F) — input.nist_800_82.target_impact:
 #   "low" | "moderate" | "high". Absent evaluates "high" (the largest baseline).
 #   Any other value is itself a violation and evaluates "high". The gate selects
 #   which overlay baseline the report summarises (ot_overlay_selected); the 35
-#   checks above are evaluated unchanged at every impact level.
+#   checks above are evaluated unchanged at every impact level: the impact level does not change the verdict, and a
+#   low-impact system is judged on all 35.
 #   The full overlay table is exposed as data.nist_800_82.main.ot_overlay for the
 #   orchestrator's coverage bridge (transcription notes above the table).
 #
@@ -138,7 +143,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	finding := "NIST 800-82 SC-8(OT): Wireless access to OT networks not restricted and controlled"
+	finding := "NIST 800-82 AC-18(OT): Wireless access to OT networks not restricted and controlled"
 	_not_true(["network", "wireless", "ot_wireless_restricted"])
 	msg := _finding(finding, ["network", "wireless", "ot_wireless_restricted"])
 }
@@ -262,13 +267,13 @@ violations contains msg if {
 # ── Audit and Monitoring ──────────────────────────────────────────────────────
 
 violations contains msg if {
-	finding := "NIST 800-82 AU-2(OT): Continuous monitoring not implemented for OT network traffic"
+	finding := "NIST 800-82 SI-4(OT): Continuous monitoring not implemented for OT network traffic"
 	_not_true(["monitoring", "ot_network", "continuous"])
 	msg := _finding(finding, ["monitoring", "ot_network", "continuous"])
 }
 
 violations contains msg if {
-	finding := "NIST 800-82 AU-2(OT): OT network monitoring not protocol-aware (Modbus, DNP3, IEC 61850, etc.)"
+	finding := "NIST 800-82 SI-4(OT): OT network monitoring not protocol-aware (Modbus, DNP3, IEC 61850, etc.)"
 	_not_true(["monitoring", "ot_network", "protocol_aware"])
 	msg := _finding(finding, ["monitoring", "ot_network", "protocol_aware"])
 }
@@ -322,7 +327,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	finding := "NIST 800-82 SR-4(OT): Process not established to detect counterfeit OT hardware components"
+	finding := "NIST 800-82 SR-11(OT): Process not established to detect counterfeit OT hardware components"
 	_not_true(["supply_chain", "ot_equipment", "counterfeit_protection"])
 	msg := _finding(finding, ["supply_chain", "ot_equipment", "counterfeit_protection"])
 }
@@ -386,12 +391,12 @@ compliance_report := {
 	},
 	"control_family_summary": {
 		"risk_assessment": [v | some v in violations; contains(v, "RA-")],
-		"network_architecture": array.concat([v | some v in violations; contains(v, "SC-7")], [v | some v in violations; contains(v, "SC-8")]),
-		"access_control": array.concat([v | some v in violations; contains(v, "AC-")], [v | some v in violations; contains(v, "PE-")]),
+		"network_architecture": array.concat([v | some v in violations; contains(v, "SC-7")], [v | some v in violations; contains(v, "AC-18")]),
+		"access_control": array.concat([v | some v in violations; contains(v, "AC-"); not contains(v, "AC-18")], [v | some v in violations; contains(v, "PE-")]),
 		"configuration_mgmt": array.concat([v | some v in violations; contains(v, "CM-")], [v | some v in violations; contains(v, "MP-")]),
 		"patch_management": [v | some v in violations; contains(v, "SI-2")],
 		"incident_response": [v | some v in violations; contains(v, "IR-")],
-		"monitoring": [v | some v in violations; contains(v, "AU-")],
+		"monitoring": array.concat([v | some v in violations; contains(v, "AU-")], [v | some v in violations; contains(v, "SI-4")]),
 		"system_integrity": array.concat([v | some v in violations; contains(v, "SI-3")], [v | some v in violations; contains(v, "SI-7")]),
 		"contingency_planning": [v | some v in violations; contains(v, "CP-")],
 		"supply_chain": [v | some v in violations; contains(v, "SR-")],

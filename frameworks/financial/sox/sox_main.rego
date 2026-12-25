@@ -42,6 +42,15 @@ import rego.v1
 #   409  disclosure "on a rapid and current basis" (78m(l)), which the SEC implemented through Form 8-K: a report
 #        is due within four business days after the event (General Instruction B.1).
 #
+# Separate modules (validation 2026-12-25): sox.itgc (frameworks/financial/sox/itgc) and sox.application_controls
+# (frameworks/financial/sox/application_controls) are detailed modules with their own input paths
+# (itgc.logical_access.* and others). This report does not read them: its IT general control and application
+# control checks read input.sox.itgc.* and input.sox.application_controls.* booleans. sox_compliant can therefore be
+# true while sox.itgc reports itgc_compliant false; run both when ITGC evidence matters.
+#
+# The section 409 "Quarterly Review" check reads its own fact but has the same basis as the section 302 quarterly
+# evaluation (17 CFR 240.13a-15(b)); section 409 itself asks only for rapid and current disclosure (Form 8-K).
+#
 # Not implemented here: Section 802 (record retention, 18 U.S.C. 1519 and 1520) and Section 906 (criminal
 # certification, 18 U.S.C. 1350). No check in this module speaks for them.
 #
@@ -256,7 +265,7 @@ _checks := [
 		"state": _state(_fact("section_409.disclosure_controls.reviewed_quarterly")),
 		"risk_level": "MEDIUM",
 		"remediation": "Establish quarterly disclosure control review process",
-		"basis": "17 CFR 240.13a-15(b)",
+		"basis": "17 CFR 240.13a-15(b) (the same rule as the section 302 quarterly evaluation; filed here under 409)",
 		"evidence": _ref("section_409.disclosure_controls.reviewed_quarterly"),
 		"path": "section_409.disclosure_controls.reviewed_quarterly",
 	},

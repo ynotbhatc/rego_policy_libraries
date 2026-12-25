@@ -64,7 +64,9 @@ miner_process_detected contains process if {
 	contains(lower(process.cmdline), miner)
 }
 
-# High CPU usage processes (potential mining indicator)
+# High CPU usage processes (potential mining indicator). Reported in findings.high_cpu_processes and kept out of the
+# verdict on purpose: a build, a database or a batch job runs above 80% for 30 minutes as often as a miner does, so
+# it is a lead for an analyst, not evidence of mining.
 high_cpu_processes contains process if {
 	some process in input.running_processes
 	is_number(process.cpu_percent)
@@ -105,16 +107,16 @@ suspicious_port_connection contains conn if {
 	not state in {"LISTEN", "LISTENING", "CLOSE", "CLOSED", "TIME_WAIT", "TIME-WAIT"}
 }
 
-# Stratum protocol detection (common mining protocol)
+# Stratum protocol (the mining protocol): a remote host named after it ("stratum.pool.example", "stratum+tcp://...")
+# is a pool connection whatever its port, and the letter case of the name does not matter. Port 3333 is already one
+# of suspicious_ports. Until 2026-12-25 stratum_connection was computed and fed no finding (validation 2026-12-25).
 stratum_connection contains conn if {
 	some conn in input.network_connections
-	conn.remote_port == 3333
+	is_string(conn.remote_host)
+	contains(lower(conn.remote_host), "stratum")
 }
 
-stratum_connection contains conn if {
-	some conn in input.network_connections
-	contains(conn.remote_host, "stratum")
-}
+mining_pool_connection contains conn if some conn in stratum_connection
 
 # =============================================================================
 # FILE SYSTEM DETECTION

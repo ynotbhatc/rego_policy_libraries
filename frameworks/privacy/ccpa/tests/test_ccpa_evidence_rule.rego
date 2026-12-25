@@ -79,6 +79,7 @@ fixtures := {
 				"record_keeping": {
 					"annual_metrics_reported": true,
 					"requests_retained_24_months": true,
+					"ten_million_consumers_threshold_met": true,
 				},
 				"service_provider_contracts": {
 					"prohibition_on_selling": true,
@@ -292,45 +293,14 @@ fixtures := {
 	"sensitive_data": {
 		"ccpa": {
 			"sensitive_data": {
-				"account_credentials": {
-					"not_stored_in_plaintext": true,
-				},
 				"automated_decisions": {
 					"logic_explanation_available": true,
 					"opt_out_available": true,
 				},
-				"biometric_data": {
-					"consent_obtained": true,
-					"retention_limited": true,
-				},
-				"genetic_data": {
-					"access_controls_implemented": true,
-					"not_sold": true,
-				},
-				"government_ids": {
-					"access_limited_and_encrypted": true,
-				},
-				"health_information": {
-					"hipaa_aligned_controls": true,
-				},
-				"mail_email_text": {
-					"not_accessed_except_for_delivery": true,
-				},
-				"precise_geolocation": {
-					"explicit_purpose_limitation": true,
-				},
-				"racial_ethnic_origin": {
-					"dpias_conducted": true,
-				},
-				"religious_beliefs": {
-					"collection_minimized": true,
-				},
-				"sex_life_orientation": {
-					"not_collected_unless_necessary": true,
-				},
-				"union_membership": {
-					"collection_minimized": true,
-				},
+				"collected": true,
+				"notice_at_collection": {"spi_categories_and_purposes_listed": true},
+				"right_to_limit": {"link_or_alternative_provided": true, "requests_honored": true},
+				"use_limited_to_permitted_purposes": false,
 			},
 		},
 	},
@@ -404,6 +374,7 @@ all_pass_input := {
 			"record_keeping": {
 				"annual_metrics_reported": true,
 				"requests_retained_24_months": true,
+				"ten_million_consumers_threshold_met": true,
 			},
 			"service_provider_contracts": {
 				"prohibition_on_selling": true,
@@ -597,45 +568,14 @@ all_pass_input := {
 			},
 		},
 		"sensitive_data": {
-			"account_credentials": {
-				"not_stored_in_plaintext": true,
-			},
 			"automated_decisions": {
 				"logic_explanation_available": true,
 				"opt_out_available": true,
 			},
-			"biometric_data": {
-				"consent_obtained": true,
-				"retention_limited": true,
-			},
-			"genetic_data": {
-				"access_controls_implemented": true,
-				"not_sold": true,
-			},
-			"government_ids": {
-				"access_limited_and_encrypted": true,
-			},
-			"health_information": {
-				"hipaa_aligned_controls": true,
-			},
-			"mail_email_text": {
-				"not_accessed_except_for_delivery": true,
-			},
-			"precise_geolocation": {
-				"explicit_purpose_limitation": true,
-			},
-			"racial_ethnic_origin": {
-				"dpias_conducted": true,
-			},
-			"religious_beliefs": {
-				"collection_minimized": true,
-			},
-			"sex_life_orientation": {
-				"not_collected_unless_necessary": true,
-			},
-			"union_membership": {
-				"collection_minimized": true,
-			},
+			"collected": true,
+			"notice_at_collection": {"spi_categories_and_purposes_listed": true},
+			"right_to_limit": {"link_or_alternative_provided": true, "requests_honored": true},
+			"use_limited_to_permitted_purposes": false,
 		},
 	},
 }
@@ -822,7 +762,7 @@ test_main_passes_the_all_pass_input if {
 }
 
 test_main_one_failing_module_is_one_violation if {
-	inp := json.patch(all_pass_input, [{"op": "replace", "path": ["ccpa", "sensitive_data", "account_credentials", "not_stored_in_plaintext"], "value": "true"}])
+	inp := json.patch(all_pass_input, [{"op": "replace", "path": ["ccpa", "sensitive_data", "right_to_limit", "requests_honored"], "value": "true"}])
 	r := data.ccpa.main.compliance_report with input as inp
 	r.compliant == false
 	_consistent(r)

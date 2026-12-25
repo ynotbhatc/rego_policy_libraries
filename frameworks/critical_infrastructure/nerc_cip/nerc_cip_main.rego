@@ -522,12 +522,45 @@ standards_not_applicable := sort([std | some std, st in _status; st == "not_appl
 
 standards_not_assessed := sort([std | some std, st in _status; st == "not_assessed"])
 
-default nerc_cip_compliant := false
+# Requirement parts the section modules do not evaluate (decision 1, validation 2026-12-25). A standard that is not
+# applicable has none to report. While an applicable standard has one, the entry point is not compliant:
+# assessed_parts_compliant is the verdict for the parts that are evaluated.
+_not_implemented := {
+	"CIP-002": _s002.not_implemented,
+	"CIP-003": _s003.not_implemented,
+	"CIP-004": _s004.not_implemented,
+	"CIP-005": _s005.not_implemented,
+	"CIP-006": _s006.not_implemented,
+	"CIP-007": _s007.not_implemented,
+	"CIP-008": _s008.not_implemented,
+	"CIP-009": _s009.not_implemented,
+	"CIP-010": _s010.not_implemented,
+	"CIP-011": _s011.not_implemented,
+	"CIP-012": _s012.not_implemented,
+	"CIP-013": _s013.not_implemented,
+	"CIP-014": _s014.not_implemented,
+	"CIP-015": [],
+}
 
-nerc_cip_compliant if {
+requirement_parts_not_assessed := {std: parts |
+	some std, parts in _not_implemented
+	_status[std] != "not_applicable"
+	count(parts) > 0
+}
+
+default assessed_parts_compliant := false
+
+assessed_parts_compliant if {
 	every _, st in _status {
 		st in {"compliant", "not_applicable"}
 	}
+}
+
+default nerc_cip_compliant := false
+
+nerc_cip_compliant if {
+	assessed_parts_compliant
+	count(requirement_parts_not_assessed) == 0
 }
 
 # =============================================================================
@@ -619,6 +652,8 @@ report := {
 	"standard": "NERC CIP — Critical Infrastructure Protection",
 	"standards_covered": "CIP-002 through CIP-015",
 	"overall_compliant": nerc_cip_compliant,
+	"assessed_parts_compliant": assessed_parts_compliant,
+	"requirement_parts_not_assessed": requirement_parts_not_assessed,
 	"compliance_score": nerc_cip_compliance_score,
 	"compliance_level": nerc_cip_compliance_level,
 	"standards_passing": standards_passing,
@@ -632,6 +667,7 @@ report := {
 		"status": st,
 		"compliant": st in {"compliant", "not_applicable"},
 		"finding_count": _findings_count[std],
+		"parts_not_assessed": object.get(requirement_parts_not_assessed, std, []),
 	} |
 		some std, st in _status
 	},

@@ -109,7 +109,7 @@ test_emergency_access_valid_false_expired if {
 test_approval_obtained_true_medium if {
 	authorization.approval_obtained with input as {
 		"action": "update_inventory",
-		"approval": {"obtained": true, "approvers_count": 1},
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"]},
 	}
 }
 
@@ -117,7 +117,7 @@ test_approval_obtained_true_medium if {
 test_approval_obtained_false_insufficient if {
 	not authorization.approval_obtained with input as {
 		"action": "update_inventory",
-		"approval": {"obtained": true, "approvers_count": 0},
+		"approval": {"obtained": true, "approvers_count": 0, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"]},
 	}
 }
 
@@ -129,7 +129,7 @@ test_approval_valid_true_medium if {
 		"action": "update_inventory",
 		"approval": {
 			"obtained": true,
-			"approvers_count": 1,
+			"approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"],
 			"approved_at": 1000,
 		},
 	}
@@ -142,7 +142,7 @@ test_approval_invalid_future_dated if {
 		"action": "update_inventory",
 		"approval": {
 			"obtained": true,
-			"approvers_count": 1,
+			"approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"],
 			"approved_at": 99999999999999999999,
 		},
 	}
@@ -176,7 +176,7 @@ test_fully_authorized_scenario if {
 	req := {
 		"ai_system": {"id": "ai-op-7", "role": "ai_operator", "enabled": true},
 		"action": "update_inventory",
-		"approval": {"obtained": true, "approvers_count": 1},
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"]},
 	}
 	authorization.authorized with input as req
 	authorization.ai_system_valid with input as req
@@ -189,7 +189,7 @@ test_fully_authorized_scenario if {
 test_authorization_report_populated_on_empty_input if {
 	report := authorization.authorization_report with input as {}
 	is_object(report)
-	count(report) == 9
+	count(report) == 10
 	report.emergency_ok == true
 	report.jewel_constraints_met == true
 	report.ai_system_id == "unknown"
@@ -199,4 +199,30 @@ test_authorization_report_populated_on_empty_input if {
 	report.approval_obtained == false
 	report.justification_valid == false
 	is_object(report.approval_requirements)
+}
+
+# Validation 2026-12-25: an approval counts only when its approver holds a role allowed for the risk level.
+test_approval_without_roles_is_not_obtained if {
+	not authorization.approval_obtained with input as {
+		"action": "update_inventory",
+		"approval": {"obtained": true, "approvers_count": 1},
+	}
+}
+
+test_approval_by_an_unlisted_role_is_not_obtained if {
+	not authorization.approval_obtained with input as {
+		"action": "update_inventory",
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["developer"]},
+	}
+}
+
+test_approval_by_a_listed_role_is_obtained if {
+	authorization.approval_obtained with input as {
+		"action": "update_inventory",
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["it_manager"]},
+	}
+	authorization.qualified_approvals == 1 with input as {
+		"action": "update_inventory",
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["it_manager", "developer", 7]},
+	}
 }

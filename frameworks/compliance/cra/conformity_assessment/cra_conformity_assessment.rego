@@ -37,7 +37,8 @@ import rego.v1
 #   important_class_2  module B+C, module H, or a certification scheme (Art.32(3))
 #   critical           a certification scheme under Art.8(1), or, where the conditions of Art.8(1) are not
 #                      met, the procedures of Art.32(3) (Art.32(4)). This module asks for the scheme
-#                      (Art.32(4)(a)); the alternative in Art.32(4)(b) is not modelled.
+#                      (Art.32(4)(a)) when conformity_assessment.art8_1_certification_mandatory is true;
+#                      when it is false, the procedures of Art.32(3) (Art.32(4)(b)).
 
 default compliant := false
 
@@ -59,12 +60,29 @@ violation contains msg if {
 	msg := "CRA Art.32(3): Important Class II products require Module B+C, Module H, or a European cybersecurity certification scheme — Module A is insufficient"
 }
 
-# Article 32(4)(a) / Article 8(1) — critical products
+# Article 32(4) — critical products: (a) a European cybersecurity certification scheme pursuant to Article 8(1),
+# or (b) where the conditions in Article 8(1) are not fulfilled, any procedure of Article 32(3) (module B+C,
+# module H or a certification scheme). Whether an Article 8(1) delegated act makes certification mandatory for
+# the product is stated as a boolean (conformity_assessment.art8_1_certification_mandatory); a missing value is a
+# finding, never read as "not mandatory" (validation 2026-12-25: a critical product assessed by B+C or H failed).
 violation contains msg if {
 	_fact(_root, ["conformity_assessment", "product_class"]) == "critical"
+	msg := sprintf("CRA Art.32(4): applicability not determined — %s", [_problem(_root, ["conformity_assessment", "art8_1_certification_mandatory"])])
+}
+
+violation contains msg if {
+	_fact(_root, ["conformity_assessment", "product_class"]) == "critical"
+	_fact(_root, ["conformity_assessment", "art8_1_certification_mandatory"]) == true
 	note := _unmet(_root, ["conformity_assessment", "european_cyber_cert_scheme_used"])
-	text := "CRA Art.32(4) / Art.8(1): Critical products require certification under a European cybersecurity certification scheme"
+	text := "CRA Art.32(4)(a) / Art.8(1): Critical products require certification under the European cybersecurity certification scheme the Article 8(1) act makes mandatory"
 	msg := concat("", [text, note])
+}
+
+violation contains msg if {
+	_fact(_root, ["conformity_assessment", "product_class"]) == "critical"
+	_fact(_root, ["conformity_assessment", "art8_1_certification_mandatory"]) == false
+	not _fact(_root, ["conformity_assessment", "procedure_used"]) in {"module_b_c", "module_h", "european_cybersecurity_certification_scheme"}
+	msg := sprintf("CRA Art.32(4)(b): with no Article 8(1) certification in force, a critical product needs module B+C, module H or a European cybersecurity certification scheme (procedure_used: %v)", [_fact(_root, ["conformity_assessment", "procedure_used"])])
 }
 
 # Annex VIII Parts II and IV — a notified body examines the type (module B) or assesses the quality system (module H)

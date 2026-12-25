@@ -21,7 +21,7 @@ import rego.v1
 # EU Cyber Resilience Act (CRA) — Article 31 + Annex VII
 # Technical documentation requirements. Manufacturers must prepare and
 # maintain technical documentation for every product before placing it
-# on the market, and keep it available for 10 years (Art.13(13)).
+# on the market, and keep it available for at least 10 years or the support period, whichever is longer (Art.13(13)).
 
 default compliant := false
 
@@ -113,10 +113,28 @@ violation contains msg if {
 
 # Article 13(13) — Retention
 violation contains msg if {
-	note := _unmet(_root, ["technical_documentation", "retention", "maintained_10_years"])
-	text := "CRA Art.13(13): Technical documentation not retained for 10 years after product placed on market"
-	msg := concat("", [text, note])
+	years := _fact(_root, ["technical_documentation", "retention", "years"])
+	support := _fact(_root, ["technical_documentation", "retention", "support_period_years"])
+	not _retention_ok(years, support)
+	notes := concat("", [_years_note(["technical_documentation", "retention", "years"]), _years_note(["technical_documentation", "retention", "support_period_years"])])
+	msg := sprintf("CRA Art.13(13): Technical documentation not kept for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s", [years, support, notes])
 }
+
+# Retention: "for at least 10 years after the product with digital elements has been placed on the market or for
+# the support period, whichever is longer" (Art.13(13); the same in Art.18(3)(a) and Art.19(6)). Both periods are
+# numbers of years; a fixed 10-year flag passed a product with a longer support period (validation 2026-12-25).
+_retention_ok(years, support) if {
+	is_number(years)
+	is_number(support)
+	support >= 0
+	years >= max([10, support])
+}
+
+_years_note(path) := "" if {
+	is_number(_fact(_root, path))
+} else := sprintf(" — evidence missing: %s not collected", [concat(".", path)]) if {
+	_fact(_root, path) == null
+} else := sprintf(" — evidence invalid: %s is not a number (got %s)", [concat(".", path), type_name(_fact(_root, path))])
 
 # Article 13(13) — Availability to authorities
 violation contains msg if {

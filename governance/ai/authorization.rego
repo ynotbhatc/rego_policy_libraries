@@ -108,6 +108,7 @@ jewel_constraints_met if {
 	# is_number: "1" sorts above every number in Rego, so an unguarded >= passes on a string
 	is_number(input.approval.approvers_count)
 	input.approval.approvers_count >= 2
+	qualified_approvals >= 2
 	justification_valid
 }
 
@@ -161,7 +162,22 @@ approval_obtained if {
 	input.approval.obtained == true
 	is_number(input.approval.approvers_count)
 	input.approval.approvers_count >= approval_requirements.approvers
+	qualified_approvals >= approval_requirements.approvers
 }
+
+# Each approval counts only when its approver holds a role allowed for the action's risk level
+# (approval_config[level].approval_roles): input.approval.approver_roles lists the role of each approver, one entry
+# per approver. Until 2026-12-25 the role list was defined and never read, so any approver count passed (validation
+# 2026-12-25). A level without approval_roles needs no approver.
+_allowed_roles := {r | some r in object.get(approval_requirements, "approval_roles", [])}
+
+default qualified_approvals := 0
+
+qualified_approvals := count([r |
+	some r in input.approval.approver_roles
+	is_string(r)
+	r in _allowed_roles
+]) if is_array(input.approval.approver_roles)
 
 # Check if approval is still valid (not expired). Same future-clamp as the
 # emergency box: a future-dated approved_at must not pass. `default` because
@@ -201,5 +217,6 @@ authorization_report := {
 	"jewel_constraints_met": jewel_constraints_met,
 	"approval_requirements": approval_requirements,
 	"approval_obtained": approval_obtained,
+	"qualified_approvals": qualified_approvals,
 	"justification_valid": justification_valid,
 }

@@ -6,7 +6,7 @@ import rego.v1
 # not shown to be an allowed one.
 _compliant(path, value) if {
 	doc := json.patch(data.ami_nist_ir7628.all_pass_test.all_pass_ami, [{"op": "replace", "path": path, "value": value}])
-	data.ami_nist_ir7628.main.compliance_report.compliant == true with input as doc
+	data.ami_nist_ir7628.main.compliance_report.assessed_controls_compliant == true with input as doc
 }
 
 test_lists if {

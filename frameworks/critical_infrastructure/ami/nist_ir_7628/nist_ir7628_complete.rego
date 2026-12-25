@@ -28,6 +28,13 @@ import data.ami.nist_ir7628.system_comms
 # NIST IR 7628 Rev 1 - Smart Grid Cybersecurity
 # Master Orchestrator — aggregates all control family assessments
 # OPA endpoint: /v1/data/ami/nist_ir7628/complete
+#
+# Partial coverage (decision 1, validation 2026-12-25): six of the 19 Rev 1 families are assessed (SG.AC, SG.AU,
+# SG.IA, SG.SC, SG.CM, SG.IR; 32 requirements). SG.AT, SG.CA, SG.CP, SG.ID, SG.MA, SG.MP, SG.PE, SG.PL, SG.PM,
+# SG.PS, SG.RA, SG.SA and SG.SI have no check. `compliant` is therefore false and compliance_level never says
+# "compliant"; assessed_families_compliant is the result for the six families. The numeric limits in the family
+# modules (session timeouts, key-rotation days, reporting hours) are organisation-defined parameters chosen by
+# this library; Rev 1 does not set them.
 
 # Aggregate violations from all control families using nested concat
 # (Rego v1: array.concat takes exactly 2 arrays)
@@ -50,11 +57,21 @@ violations_first_half := array.concat(violations_ac_au, violations_ia_sc)
 
 all_violations := array.concat(violations_first_half, violations_cm_ir)
 
-# Overall compliance
+families_not_assessed := ["SG.AT", "SG.CA", "SG.CP", "SG.ID", "SG.MA", "SG.MP", "SG.PE", "SG.PL", "SG.PM", "SG.PS", "SG.RA", "SG.SA", "SG.SI"]
+
+# Result for the six families assessed
+default assessed_families_compliant := false
+
+assessed_families_compliant if {
+	count(all_violations) == 0
+}
+
+# Overall compliance: never true while a Rev 1 family is not assessed
 default compliant := false
 
 compliant if {
-	count(all_violations) == 0
+	assessed_families_compliant
+	count(families_not_assessed) == 0
 }
 
 # Compliance score (percentage of control families passing)
@@ -75,7 +92,7 @@ control_families_passing := count([1 |
 compliance_score := (control_families_passing * 100) / control_families_total
 
 # Compliance level
-compliance_level := "compliant" if {
+compliance_level := "compliant_for_assessed_families" if {
 	compliance_score == 100
 }
 
@@ -102,6 +119,10 @@ compliance_assessment := {
 	"framework_name": "Guidelines for Smart Grid Cybersecurity",
 	"scope": "AMI 2.0 - Advanced Metering Infrastructure",
 	"compliance_level": compliance_level,
+	"compliant": compliant,
+	"assessed_families_compliant": assessed_families_compliant,
+	"families_not_assessed": families_not_assessed,
+	"scope_note": "Partial: six of the 19 NISTIR 7628 Rev 1 families (32 requirements)",
 	"compliance_score": compliance_score,
 	"total_violations": count(all_violations),
 	"all_violations": all_violations,

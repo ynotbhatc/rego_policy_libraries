@@ -20,6 +20,6 @@ test_null_approvers_count_not_obtained if {
 test_numeric_approvers_count_still_obtained if {
 	data.ai_governance.authorization.approval_obtained with input as {
 		"action": "update_inventory",
-		"approval": {"obtained": true, "approvers_count": 1},
+		"approval": {"obtained": true, "approvers_count": 1, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"]},
 	}
 }

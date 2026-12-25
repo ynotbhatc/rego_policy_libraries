@@ -98,10 +98,28 @@ violation contains msg if {
 
 # Art.19(6) — keep a copy of the declaration for at least 10 years; Art.19(7) — provide information and cooperate
 violation contains msg if {
-	note := _unmet(_root, ["importer", "cooperation", "documentation_available_10_years"])
-	text := "CRA Art.19(6): Importer does not retain a copy of the Declaration of Conformity for 10 years"
-	msg := concat("", [text, note])
+	years := _fact(_root, ["importer", "cooperation", "declaration_retention_years"])
+	support := _fact(_root, ["importer", "cooperation", "support_period_years"])
+	not _retention_ok(years, support)
+	notes := concat("", [_years_note(["importer", "cooperation", "declaration_retention_years"]), _years_note(["importer", "cooperation", "support_period_years"])])
+	msg := sprintf("CRA Art.19(6): Importer does not keep a copy of the EU declaration of conformity for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s", [years, support, notes])
 }
+
+# Retention: "for at least 10 years after the product with digital elements has been placed on the market or for
+# the support period, whichever is longer" (Art.13(13); the same in Art.18(3)(a) and Art.19(6)). Both periods are
+# numbers of years; a fixed 10-year flag passed a product with a longer support period (validation 2026-12-25).
+_retention_ok(years, support) if {
+	is_number(years)
+	is_number(support)
+	support >= 0
+	years >= max([10, support])
+}
+
+_years_note(path) := "" if {
+	is_number(_fact(_root, path))
+} else := sprintf(" — evidence missing: %s not collected", [concat(".", path)]) if {
+	_fact(_root, path) == null
+} else := sprintf(" — evidence invalid: %s is not a number (got %s)", [concat(".", path), type_name(_fact(_root, path))])
 
 violation contains msg if {
 	note := _unmet(_root, ["importer", "cooperation", "cooperate_with_authorities"])

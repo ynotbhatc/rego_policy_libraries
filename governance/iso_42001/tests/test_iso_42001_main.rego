@@ -12,6 +12,7 @@ test_report_wellformed_on_empty_input if {
 	count(report) > 0
 	is_boolean(report.compliant)
 	report.compliant == false
+	report.assessed_checks_compliant == false
 	report.violation_count > 0
 }
 
@@ -85,7 +86,13 @@ conformant_input := {
 
 test_fully_conformant if {
 	report := main.compliance_report with input as conformant_input
-	report.compliant == true
+	report.assessed_checks_compliant == true
+
+	# 2026-12-25 decision 1: a partial cover of ISO/IEC 42001 is not shown compliant with the standard
+	report.compliant == false
+	report.scope == "partial"
+	report.assessed_controls == 38
+	report.standard_total == null
 	report.violation_count == 0
 }
 
@@ -94,7 +101,7 @@ test_fully_conformant if {
 test_missing_impact_assessment_process_violates if {
 	inp := json.remove(conformant_input, ["planning/ai_impact_assessment_process"])
 	report := main.compliance_report with input as inp
-	report.compliant == false
+	report.assessed_checks_compliant == false
 	some v in report.violations
 	contains(v, "6.1.4")
 }
@@ -102,7 +109,7 @@ test_missing_impact_assessment_process_violates if {
 test_missing_event_logging_violates if {
 	inp := json.remove(conformant_input, ["annex_a/lifecycle/event_logging"])
 	report := main.compliance_report with input as inp
-	report.compliant == false
+	report.assessed_checks_compliant == false
 	some v in report.violations
 	contains(v, "A.6.2.8")
 }
@@ -110,7 +117,7 @@ test_missing_event_logging_violates if {
 test_missing_data_provenance_violates if {
 	inp := json.remove(conformant_input, ["annex_a/data/provenance_recorded"])
 	report := main.compliance_report with input as inp
-	report.compliant == false
+	report.assessed_checks_compliant == false
 	some v in report.violations
 	contains(v, "A.7.5")
 }
@@ -118,7 +125,7 @@ test_missing_data_provenance_violates if {
 test_missing_management_review_violates if {
 	inp := json.remove(conformant_input, ["performance/management_review"])
 	report := main.compliance_report with input as inp
-	report.compliant == false
+	report.assessed_checks_compliant == false
 	some v in report.violations
 	contains(v, "9.3")
 }
@@ -149,7 +156,7 @@ test_evidence_wrong_type_or_null_never_passes if {
 	every p in _evidence_bool_paths {
 		every bad in _evidence_bad_values {
 			report := main.compliance_report with input as json.patch(conformant_input, [{"op": "replace", "path": p, "value": bad}])
-			report.compliant == false
+			report.assessed_checks_compliant == false
 			report.violation_count == 1
 			some v in report.violations
 			contains(v, "[evidence ")
@@ -169,7 +176,7 @@ test_evidence_string_names_the_type if {
 test_evidence_removed_fact_never_passes if {
 	every p in _evidence_bool_paths {
 		report := main.compliance_report with input as json.remove(conformant_input, [p])
-		report.compliant == false
+		report.assessed_checks_compliant == false
 		report.violation_count == 1
 		some v in report.violations
 		contains(v, "evidence missing")
@@ -180,7 +187,7 @@ test_evidence_removed_fact_never_passes if {
 test_evidence_boolean_false_is_a_plain_finding if {
 	every p in _evidence_bool_paths {
 		report := main.compliance_report with input as json.patch(conformant_input, [{"op": "replace", "path": p, "value": false}])
-		report.compliant == false
+		report.assessed_checks_compliant == false
 		report.violation_count == 1
 		some v in report.violations
 		not contains(v, "[evidence ")
@@ -191,7 +198,7 @@ test_evidence_null_or_string_sections_never_pass if {
 	every k in {k | some k, section in conformant_input; is_object(section)} {
 		every bad in [null, "true", "1", 1, true] {
 			report := main.compliance_report with input as object.union(conformant_input, {k: bad})
-			report.compliant == false
+			report.assessed_checks_compliant == false
 		}
 	}
 }
@@ -199,7 +206,7 @@ test_evidence_null_or_string_sections_never_pass if {
 test_evidence_non_object_input_never_passes if {
 	every bad in [null, "true", 1, true, []] {
 		report := main.compliance_report with input as bad
-		report.compliant == false
+		report.assessed_checks_compliant == false
 		report.violation_count >= report.total_controls
 	}
 }
@@ -207,11 +214,11 @@ test_evidence_non_object_input_never_passes if {
 test_evidence_organization_role_required if {
 	every bad in [null, "", "  ", 1, true, ["deployer"]] {
 		report := main.compliance_report with input as object.union(conformant_input, {"organization_role": bad})
-		report.compliant == false
+		report.assessed_checks_compliant == false
 		some v in report.violations
 		contains(v, "input.organization_role")
 	}
 	report := main.compliance_report with input as object.remove(conformant_input, ["organization_role"])
-	report.compliant == false
+	report.assessed_checks_compliant == false
 	"ISO 42001 4.1: The organization's AI role (input.organization_role) is not stated [evidence missing — input.organization_role not collected]" in report.violations
 }

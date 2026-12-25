@@ -49,6 +49,8 @@ import rego.v1
 #   days_since_corrective_measure_available  (number — the 14(2)(c) clock)
 #   days_since_incident_notification         (number — the 14(4)(c) clock)
 #   incident_notification_date               ("YYYY-MM-DD", optional — sets the length of the 14(4)(c) month)
+#   *_hours_after_awareness / *_days_after_*  (number — when a sent report was submitted; needed once the clock
+#                                              is past its deadline, see "Late submission" below)
 #   plus the boolean facts referenced below.
 
 default compliant := false
@@ -187,6 +189,79 @@ violation contains "CRA Art.14(4)(c): evidence missing — days_since_incident_n
 	input.incident_reporting.severe_incident_occurred == true
 	input.incident_reporting.incident_notification_sent == true
 	not is_number(object.get(_root, ["incident_reporting", "days_since_incident_notification"], null))
+}
+
+# ── Late submission: a report that was sent, but after its deadline ─────────
+# The sent flags say a report was made, not when. Once the clock is past a deadline, a sent report must also state
+# how long after its trigger it was submitted, and that time must be within the limit; a missing or non-numeric
+# submission time is a finding (validation 2026-12-25: a late early warning passed).
+#   early_warning_hours_after_awareness, vulnerability_notification_hours_after_awareness (14(2)(a)/(b), hours)
+#   final_vuln_report_days_after_measure_available (14(2)(c), days)
+#   incident_early_warning_hours_after_awareness, incident_notification_hours_after_awareness (14(4)(a)/(b), hours)
+#   incident_final_report_days_after_notification (14(4)(c), days)
+
+_late(path, limit) := sprintf(" (submitted %v after its trigger)", [v]) if {
+	v := _fact(_root, path)
+	is_number(v)
+	v > limit
+} else := sprintf(" — evidence missing: %s not collected as a number", [concat(".", path)]) if {
+	not is_number(_fact(_root, path))
+}
+
+violation contains msg if {
+	input.incident_reporting.actively_exploited_vuln_known == true
+	input.incident_reporting.early_warning_sent == true
+	is_number(input.incident_reporting.hours_since_aware_of_vuln)
+	input.incident_reporting.hours_since_aware_of_vuln > 24
+	note := _late(["incident_reporting", "early_warning_hours_after_awareness"], 24)
+	msg := concat("", ["CRA Art.14(2)(a): early warning not shown to be submitted within 24h of awareness", note])
+}
+
+violation contains msg if {
+	input.incident_reporting.actively_exploited_vuln_known == true
+	input.incident_reporting.vulnerability_notification_sent == true
+	is_number(input.incident_reporting.hours_since_aware_of_vuln)
+	input.incident_reporting.hours_since_aware_of_vuln > 72
+	note := _late(["incident_reporting", "vulnerability_notification_hours_after_awareness"], 72)
+	msg := concat("", ["CRA Art.14(2)(b): vulnerability notification not shown to be submitted within 72h of awareness", note])
+}
+
+violation contains msg if {
+	input.incident_reporting.actively_exploited_vuln_known == true
+	input.incident_reporting.corrective_measure_available == true
+	input.incident_reporting.final_vuln_report_sent == true
+	is_number(input.incident_reporting.days_since_corrective_measure_available)
+	input.incident_reporting.days_since_corrective_measure_available > 14
+	note := _late(["incident_reporting", "final_vuln_report_days_after_measure_available"], 14)
+	msg := concat("", ["CRA Art.14(2)(c): final vulnerability report not shown to be submitted within 14 days of a corrective or mitigating measure becoming available", note])
+}
+
+violation contains msg if {
+	input.incident_reporting.severe_incident_occurred == true
+	input.incident_reporting.incident_early_warning_sent == true
+	is_number(input.incident_reporting.hours_since_aware_of_incident)
+	input.incident_reporting.hours_since_aware_of_incident > 24
+	note := _late(["incident_reporting", "incident_early_warning_hours_after_awareness"], 24)
+	msg := concat("", ["CRA Art.14(4)(a): severe incident early warning not shown to be submitted within 24h of awareness", note])
+}
+
+violation contains msg if {
+	input.incident_reporting.severe_incident_occurred == true
+	input.incident_reporting.incident_notification_sent == true
+	is_number(input.incident_reporting.hours_since_aware_of_incident)
+	input.incident_reporting.hours_since_aware_of_incident > 72
+	note := _late(["incident_reporting", "incident_notification_hours_after_awareness"], 72)
+	msg := concat("", ["CRA Art.14(4)(b): severe incident notification not shown to be submitted within 72h of awareness", note])
+}
+
+violation contains msg if {
+	input.incident_reporting.severe_incident_occurred == true
+	input.incident_reporting.incident_notification_sent == true
+	input.incident_reporting.incident_final_report_sent == true
+	is_number(input.incident_reporting.days_since_incident_notification)
+	input.incident_reporting.days_since_incident_notification > _one_month_days
+	note := _late(["incident_reporting", "incident_final_report_days_after_notification"], _one_month_days)
+	msg := concat("", ["CRA Art.14(4)(c): final incident report not shown to be submitted within one month of the incident notification", note])
 }
 
 # ── Art. 14(8) — informing impacted users ──────────────────────────────────

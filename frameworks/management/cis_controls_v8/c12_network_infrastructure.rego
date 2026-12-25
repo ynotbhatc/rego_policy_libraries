@@ -20,6 +20,8 @@ import rego.v1
 
 # Official CIS Controls v8.1 safeguards for Control 12:
 # Network Infrastructure Management.
+# IDs and IG levels are those of CIS Controls v8.1. The title of 12.1 and 12.7 is a paraphrase, not the official
+# safeguard title: verbatim CIS text was replaced in #269, and the paraphrase says what the check tests (validation 2026-12-25).
 safeguards := {
 	"12.1": {"ig": 1, "title": "Network infrastructure must be kept current"},
 	"12.2": {"ig": 2, "title": "Establish and Maintain a Secure Network Architecture"},

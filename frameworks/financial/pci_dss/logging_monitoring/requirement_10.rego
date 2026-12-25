@@ -83,17 +83,35 @@ audit_log_data_elements if {
 # 10.3 - Audit logs protected from destruction and unauthorized modifications
 # =================================================================
 
+# 10.3.1 / 10.3.2 access to the logs limited and the logs protected from modification; 10.3.3 promptly backed up
+# to a secure central internal log server or to other media that is difficult to modify; 10.3.4 file-integrity
+# monitoring or change-detection on the logs. Immutable (WORM) storage is one way to meet 10.3.3, not a
+# requirement of its own, and checksums or hashing are one form of change detection (validation 2026-12-25:
+# immutable storage and a write-only transport were demanded of every entity).
 audit_log_protection if {
 	input.pci.audit_logs.protection.write_access_limited == true
 	input.pci.audit_logs.protection.backup.promptly_backed_up == true
-	input.pci.audit_logs.protection.centralized.implemented == true
-	input.pci.audit_logs.protection.immutable_storage.enabled == true
-	input.pci.audit_logs.protection.integrity.checksums_or_hashing == true
+	_log_backup_target_hard_to_modify
+	_log_change_detection
 }
 
-# External log server (separate from CDE)
+_log_backup_target_hard_to_modify if input.pci.audit_logs.protection.centralized.implemented == true
+
+_log_backup_target_hard_to_modify if input.pci.audit_logs.protection.immutable_storage.enabled == true
+
+_log_change_detection if input.pci.audit_logs.protection.integrity.checksums_or_hashing == true
+
+_log_change_detection if input.pci.audit_logs.protection.integrity.fim_or_change_detection == true
+
+# Central log server outside the systems whose logs it holds (10.3.3). Its separation from the CDE and a write-only
+# path are good designs, not requirements: they are reported in `log_server_design_informational`.
 external_log_server if {
 	input.pci.audit_logs.external_server.implemented == true
+}
+
+default log_server_design_informational := false
+
+log_server_design_informational if {
 	input.pci.audit_logs.external_server.separate_from_cde == true
 	input.pci.audit_logs.external_server.write_only_from_cde == true
 }
@@ -307,6 +325,7 @@ pci_requirement_10_findings := {
 		"failure_response": security_failure_response,
 	},
 	"siem": siem_deployed,
+	"informational_not_required": {"log_server_separate_and_write_only": log_server_design_informational},
 	"overall_score": pci_requirement_10_score,
 	"overall_compliant": pci_requirement_10_compliant,
 }
@@ -343,13 +362,16 @@ evidence_spec := {
 	"audit_log_protection": {
 		"passed": audit_log_protection,
 		"alternatives": [
-			[["pci.audit_logs.protection.write_access_limited", "true"], ["pci.audit_logs.protection.backup.promptly_backed_up", "true"], ["pci.audit_logs.protection.centralized.implemented", "true"], ["pci.audit_logs.protection.immutable_storage.enabled", "true"], ["pci.audit_logs.protection.integrity.checksums_or_hashing", "true"]],
+			[["pci.audit_logs.protection.write_access_limited", "true"], ["pci.audit_logs.protection.backup.promptly_backed_up", "true"], ["pci.audit_logs.protection.centralized.implemented", "true"], ["pci.audit_logs.protection.integrity.checksums_or_hashing", "true"]],
+			[["pci.audit_logs.protection.write_access_limited", "true"], ["pci.audit_logs.protection.backup.promptly_backed_up", "true"], ["pci.audit_logs.protection.centralized.implemented", "true"], ["pci.audit_logs.protection.integrity.fim_or_change_detection", "true"]],
+			[["pci.audit_logs.protection.write_access_limited", "true"], ["pci.audit_logs.protection.backup.promptly_backed_up", "true"], ["pci.audit_logs.protection.immutable_storage.enabled", "true"], ["pci.audit_logs.protection.integrity.checksums_or_hashing", "true"]],
+			[["pci.audit_logs.protection.write_access_limited", "true"], ["pci.audit_logs.protection.backup.promptly_backed_up", "true"], ["pci.audit_logs.protection.immutable_storage.enabled", "true"], ["pci.audit_logs.protection.integrity.fim_or_change_detection", "true"]],
 		],
 	},
 	"external_log_server": {
 		"passed": external_log_server,
 		"alternatives": [
-			[["pci.audit_logs.external_server.implemented", "true"], ["pci.audit_logs.external_server.separate_from_cde", "true"], ["pci.audit_logs.external_server.write_only_from_cde", "true"]],
+			[["pci.audit_logs.external_server.implemented", "true"]],
 		],
 	},
 	"daily_log_review": {

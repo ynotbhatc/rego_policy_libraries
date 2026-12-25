@@ -51,7 +51,6 @@ _lock := [
 	{"cite": "CRA Art.18(3)", "module": "authorised_representative", "fact": "authorised_representative.mandate_enables_required_tasks", "when": {"authorised_representative": {"appointed": true}}},
 	{"cite": "CRA Art.18(3)(a)", "module": "authorised_representative", "fact": "authorised_representative.tasks.keeps_declaration_of_conformity", "when": {"authorised_representative": {"appointed": true}}},
 	{"cite": "CRA Art.18(3)(a)", "module": "authorised_representative", "fact": "authorised_representative.tasks.keeps_technical_documentation", "when": {"authorised_representative": {"appointed": true}}},
-	{"cite": "CRA Art.18(3)(a)", "module": "authorised_representative", "fact": "authorised_representative.tasks.retention_10_years", "when": {"authorised_representative": {"appointed": true}}},
 	{"cite": "CRA Art.18(3)(b)", "module": "authorised_representative", "fact": "authorised_representative.tasks.provide_info_on_request", "when": {"authorised_representative": {"appointed": true}}},
 	{"cite": "CRA Art.18(3)(c)", "module": "authorised_representative", "fact": "authorised_representative.tasks.cooperate_on_cyber_risk_action", "when": {"authorised_representative": {"appointed": true}}},
 	# not in Article 18: reporting a manufacturer breach, ending the mandate, contact details in user information
@@ -75,7 +74,6 @@ _lock := [
 	# 19(5) immediate corrective measures, or withdrawal or recall, for a product placed on the market
 	{"cite": "CRA Art.19(5)", "module": "importer_obligations", "fact": "importer.corrective_action.taken_immediately", "when": {"importer": {"non_conformity_known": true}}},
 	# 19(6) a copy of the declaration kept for at least 10 years; 19(7) information and cooperation
-	{"cite": "CRA Art.19(6)", "module": "importer_obligations", "fact": "importer.cooperation.documentation_available_10_years"},
 	{"cite": "CRA Art.19(7)", "module": "importer_obligations", "fact": "importer.cooperation.cooperate_with_authorities"},
 	# Article 19 has no storage or transport sentence
 	{"cite": _p("CRA Art.19"), "module": "importer_obligations", "fact": "importer.handling.storage_transport_preserves_compliance"},
@@ -126,7 +124,6 @@ _lock := [
 	# 32(3) class II and 32(4) critical products use a procedure with a notified body or a certification scheme
 	{"cite": "CRA Art.32(3) / Art.32(4)", "module": "technical_documentation", "fact": "technical_documentation.testing.third_party_assessment", "when": {"technical_documentation": {"product": {"classification": "important_class_2"}}}},
 	# 13(13) technical documentation at the disposal of the authorities for at least 10 years
-	{"cite": "CRA Art.13(13)", "module": "technical_documentation", "fact": "technical_documentation.retention.maintained_10_years"},
 	# ── Annex I Part I, point (2): (d) access control, (f) integrity (Annex I has no point 4, 6 or 6(b)) ──
 	{"cite": _p("CRA Annex I Part I (2)(f)"), "module": "crypto_evidence", "fact": "cryptography.signing.anti_rollback_enforced"},
 	{"cite": _p("CRA Annex I Part I (2)(f) (interaction with (2)(d))"), "module": "crypto_evidence", "fact": "cryptography.signing.hardware_backed_key_storage", "when": {"cryptography": {"signing": {"in_use": true}}}},

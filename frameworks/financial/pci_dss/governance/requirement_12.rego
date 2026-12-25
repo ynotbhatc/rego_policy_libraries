@@ -46,11 +46,13 @@ security_roles_defined if {
 # 12.2 - Acceptable use policies established for all end users
 # =================================================================
 
+# 12.2.1 asks for explicit approval, the acceptable uses and the list of approved products; it sets no review
+# interval (the annual policy review is 12.1.2). `aup.updated_annually` is no longer read (validation 2026-12-25).
+
 acceptable_use_policy if {
 	input.pci.aup.documented == true
 	input.pci.aup.approved == true
 	input.pci.aup.explicit_approval_required == true
-	input.pci.aup.updated_annually == true
 	input.pci.aup.covers.technologies == true
 	input.pci.aup.covers.cardholder_data == true
 	input.pci.aup.covers.internet_usage == true
@@ -146,7 +148,13 @@ technology_review if {
 # 12.4 - PCI DSS compliance is managed
 # =================================================================
 
+# 12.4.1 (executive responsibility and charter) and 12.4.2 / 12.4.2.1 (reviews at least once every three months)
+# are additional requirements for service providers only: a merchant (input.pci.entity.service_provider == false)
+# passes; an absent entity type fails closed (validation 2026-12-25).
+pci_compliance_management if input.pci.entity.service_provider == false
+
 pci_compliance_management if {
+	input.pci.entity.service_provider == true
 	input.pci.compliance_management.executive_responsibility.established == true
 	input.pci.compliance_management.charter.defined == true
 	input.pci.compliance_management.quarterly_review.performed == true
@@ -173,6 +181,16 @@ pci_scope_documented if {
 	input.pci.scope.data_flow_diagrams.current == true
 	input.pci.scope.validation.annual == true
 	input.pci.scope.validation.after_significant_changes == true
+}
+
+# 12.5.2.1 (service providers only): scope confirmed at least once every six months and after a significant change
+# to the organizational structure.
+service_provider_scope_semiannual if input.pci.entity.service_provider == false
+
+service_provider_scope_semiannual if {
+	input.pci.entity.service_provider == true
+	input.pci.scope.validation.every_six_months == true
+	input.pci.scope.validation.after_organizational_changes == true
 }
 
 # PAN stored, processed, or transmitted — locations identified
@@ -234,15 +252,27 @@ third_party_acknowledgment if {
 	input.pci.third_party.acknowledgment.documented == true
 }
 
-# =================================================================
-# 12.9 - Third-party service providers acknowledge responsibility
-# =================================================================
-
+# 12.8.1 list of TPSPs, 12.8.4 their compliance status monitored at least annually, 12.8.5 which requirements
+# each TPSP and the entity manage. These apply to every entity that uses TPSPs (this check was labelled 12.9).
 tpsp_accountability if {
 	input.pci.tpsp.list.maintained == true
 	input.pci.tpsp.compliance.pci_dss_compliant == true
 	input.pci.tpsp.responsibilities.documented == true
 	input.pci.tpsp.aoc.obtained == true
+}
+
+# =================================================================
+# 12.9 - Third-party service providers support their customers' PCI DSS compliance (service providers only)
+# =================================================================
+
+# 12.9.1 written acknowledgment to customers of responsibility for the account data the TPSP handles; 12.9.2
+# information supporting customers' 12.8.4 and 12.8.5 requests. A merchant passes.
+tpsp_customer_support if input.pci.entity.service_provider == false
+
+tpsp_customer_support if {
+	input.pci.entity.service_provider == true
+	input.pci.tpsp_customer_support.written_acknowledgment_to_customers == true
+	input.pci.tpsp_customer_support.information_provided_on_request == true
 }
 
 # =================================================================
@@ -319,6 +349,10 @@ default third_party_acknowledgment := false
 
 default tpsp_accountability := false
 
+default tpsp_customer_support := false
+
+default service_provider_scope_semiannual := false
+
 default incident_response_plan := false
 
 default incident_response_scope := false
@@ -344,6 +378,7 @@ pci_requirement_12_compliant if {
 	pci_compliance_management
 	pci_responsibilities_assigned
 	pci_scope_documented
+	service_provider_scope_semiannual
 	pan_data_locations
 	security_awareness_program
 	targeted_security_training
@@ -351,6 +386,7 @@ pci_requirement_12_compliant if {
 	third_party_risk_management
 	third_party_acknowledgment
 	tpsp_accountability
+	tpsp_customer_support
 	incident_response_plan
 	incident_response_scope
 	incident_response_communication
@@ -373,6 +409,7 @@ pci_requirement_12_score := score if {
 		pci_compliance_management,
 		pci_responsibilities_assigned,
 		pci_scope_documented,
+		service_provider_scope_semiannual,
 		pan_data_locations,
 		security_awareness_program,
 		targeted_security_training,
@@ -380,6 +417,7 @@ pci_requirement_12_score := score if {
 		third_party_risk_management,
 		third_party_acknowledgment,
 		tpsp_accountability,
+		tpsp_customer_support,
 		incident_response_plan,
 		incident_response_scope,
 		incident_response_communication,
@@ -408,6 +446,7 @@ pci_requirement_12_findings := {
 	},
 	"requirement_12_5": {
 		"scope_documented": pci_scope_documented,
+		"service_provider_scope_semiannual": service_provider_scope_semiannual,
 		"pan_locations": pan_data_locations,
 	},
 	"requirement_12_6": {
@@ -419,6 +458,7 @@ pci_requirement_12_findings := {
 		"third_party_risk": third_party_risk_management,
 		"third_party_acknowledgment": third_party_acknowledgment,
 		"tpsp_accountability": tpsp_accountability,
+		"tpsp_customer_support_12_9": tpsp_customer_support,
 	},
 	"requirement_12_10": {
 		"incident_response_plan": incident_response_plan,
@@ -450,7 +490,7 @@ evidence_spec := {
 	"acceptable_use_policy": {
 		"passed": acceptable_use_policy,
 		"alternatives": [
-			[["pci.aup.documented", "true"], ["pci.aup.approved", "true"], ["pci.aup.explicit_approval_required", "true"], ["pci.aup.updated_annually", "true"], ["pci.aup.covers.technologies", "true"], ["pci.aup.covers.cardholder_data", "true"], ["pci.aup.covers.internet_usage", "true"], ["pci.aup.covers.removable_media", "true"]],
+			[["pci.aup.documented", "true"], ["pci.aup.approved", "true"], ["pci.aup.explicit_approval_required", "true"], ["pci.aup.covers.technologies", "true"], ["pci.aup.covers.cardholder_data", "true"], ["pci.aup.covers.internet_usage", "true"], ["pci.aup.covers.removable_media", "true"]],
 		],
 	},
 	"risk_management_program": {
@@ -480,7 +520,8 @@ evidence_spec := {
 	"pci_compliance_management": {
 		"passed": pci_compliance_management,
 		"alternatives": [
-			[["pci.compliance_management.executive_responsibility.established", "true"], ["pci.compliance_management.charter.defined", "true"], ["pci.compliance_management.quarterly_review.performed", "true"], ["pci.compliance_management.review.operational_security_controls", "true"], ["pci.compliance_management.review.failures_reviewed", "true"]],
+			[["pci.entity.service_provider", "false"]],
+			[["pci.entity.service_provider", "true"], ["pci.compliance_management.executive_responsibility.established", "true"], ["pci.compliance_management.charter.defined", "true"], ["pci.compliance_management.quarterly_review.performed", "true"], ["pci.compliance_management.review.operational_security_controls", "true"], ["pci.compliance_management.review.failures_reviewed", "true"]],
 		],
 	},
 	"pci_responsibilities_assigned": {
@@ -493,6 +534,13 @@ evidence_spec := {
 		"passed": pci_scope_documented,
 		"alternatives": [
 			[["pci.scope.cde.documented", "true"], ["pci.scope.all_system_components.identified", "true"], ["pci.scope.connected_systems.identified", "true"], ["pci.scope.network_diagrams.current", "true"], ["pci.scope.data_flow_diagrams.current", "true"], ["pci.scope.validation.annual", "true"], ["pci.scope.validation.after_significant_changes", "true"]],
+		],
+	},
+	"service_provider_scope_semiannual": {
+		"passed": service_provider_scope_semiannual,
+		"alternatives": [
+			[["pci.entity.service_provider", "false"]],
+			[["pci.entity.service_provider", "true"], ["pci.scope.validation.every_six_months", "true"], ["pci.scope.validation.after_organizational_changes", "true"]],
 		],
 	},
 	"pan_data_locations": {
@@ -535,6 +583,13 @@ evidence_spec := {
 		"passed": tpsp_accountability,
 		"alternatives": [
 			[["pci.tpsp.list.maintained", "true"], ["pci.tpsp.compliance.pci_dss_compliant", "true"], ["pci.tpsp.responsibilities.documented", "true"], ["pci.tpsp.aoc.obtained", "true"]],
+		],
+	},
+	"tpsp_customer_support": {
+		"passed": tpsp_customer_support,
+		"alternatives": [
+			[["pci.entity.service_provider", "false"]],
+			[["pci.entity.service_provider", "true"], ["pci.tpsp_customer_support.written_acknowledgment_to_customers", "true"], ["pci.tpsp_customer_support.information_provided_on_request", "true"]],
 		],
 	},
 	"incident_response_plan": {

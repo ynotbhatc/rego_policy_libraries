@@ -92,13 +92,22 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["ccpa", "business_obligations", "record_keeping", "requests_retained_24_months"])
-	text := "CPRA §1798.185(a)(3): Records of privacy requests and responses not retained for 24 months"
+	text := "11 CCR §7101(a): Records of consumer requests and how the business responded not retained for at least 24 months"
 	msg := concat("", [text, note])
 }
 
+# 11 CCR §7102(a) binds only a business that knows or reasonably should know that it buys, receives for a commercial
+# purpose, sells or shares the personal information of 10,000,000 or more consumers in a calendar year: it compiles
+# the request metrics of §7102(a)(1) and discloses them by July 1 (§7102(a)(2)). The threshold is stated, never
+# inferred from a missing field (validation 2026-12-25).
 violations contains msg if {
+	msg := sprintf("11 CCR §7102(a): applicability not determined — %s", [_problem(_root, ["ccpa", "business_obligations", "record_keeping", "ten_million_consumers_threshold_met"])])
+}
+
+violations contains msg if {
+	_fact(_root, ["ccpa", "business_obligations", "record_keeping", "ten_million_consumers_threshold_met"]) == true
 	note := _unmet(_root, ["ccpa", "business_obligations", "record_keeping", "annual_metrics_reported"])
-	text := "CPRA §1798.185(a)(3): Annual metrics on rights requests not reported (required for large businesses)"
+	text := "11 CCR §7102(a): request metrics for the previous calendar year not compiled and disclosed (a business handling the personal information of 10,000,000 or more consumers)"
 	msg := concat("", [text, note])
 }
 

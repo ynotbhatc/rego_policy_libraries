@@ -27,7 +27,7 @@ fixtures := {
 			"mandate_termination_considered": true,
 			"notified_competent_authority": true,
 			"provide_info_on_request": true,
-			"retention_10_years": true,
+			"retention_years": 10, "support_period_years": 5,
 		},
 		"written_mandate_in_place": true,
 	}},
@@ -195,7 +195,7 @@ fixtures := {
 		"assumed_manufacturer_obligations": true,
 		"cooperation": {
 			"cooperate_with_authorities": true,
-			"documentation_available_10_years": true,
+			"declaration_retention_years": 10, "support_period_years": 5,
 		},
 		"corrective_action": {
 			"severity": "high",
@@ -232,6 +232,12 @@ fixtures := {
 		"early_warning_sent": true,
 		"final_vuln_report_sent": true,
 		"hours_since_aware_of_incident": 80,
+		"early_warning_hours_after_awareness": 20,
+		"final_vuln_report_days_after_measure_available": 10,
+		"incident_early_warning_hours_after_awareness": 20,
+		"incident_final_report_days_after_notification": 25,
+		"incident_notification_hours_after_awareness": 60,
+		"vulnerability_notification_hours_after_awareness": 60,
 		"hours_since_aware_of_vuln": 80,
 		"incident_early_warning_sent": true,
 		"incident_final_report_sent": true,
@@ -365,7 +371,7 @@ fixtures := {
 		},
 		"retention": {
 			"available_on_request": true,
-			"maintained_10_years": true,
+			"years": 10, "support_period_years": 5,
 		},
 		"risk_assessment": {
 			"documented": true,
@@ -461,7 +467,7 @@ all_pass_input := {
 			"mandate_termination_considered": true,
 			"notified_competent_authority": true,
 			"provide_info_on_request": true,
-			"retention_10_years": true,
+			"retention_years": 10, "support_period_years": 5,
 		},
 		"written_mandate_in_place": true,
 	},
@@ -630,7 +636,7 @@ all_pass_input := {
 		"assumed_manufacturer_obligations": true,
 		"cooperation": {
 			"cooperate_with_authorities": true,
-			"documentation_available_10_years": true,
+			"declaration_retention_years": 10, "support_period_years": 5,
 		},
 		"corrective_action": {
 			"severity": "high",
@@ -667,6 +673,12 @@ all_pass_input := {
 		"early_warning_sent": true,
 		"final_vuln_report_sent": true,
 		"hours_since_aware_of_incident": 80,
+		"early_warning_hours_after_awareness": 20,
+		"final_vuln_report_days_after_measure_available": 10,
+		"incident_early_warning_hours_after_awareness": 20,
+		"incident_final_report_days_after_notification": 25,
+		"incident_notification_hours_after_awareness": 60,
+		"vulnerability_notification_hours_after_awareness": 60,
 		"hours_since_aware_of_vuln": 80,
 		"incident_early_warning_sent": true,
 		"incident_final_report_sent": true,
@@ -808,7 +820,7 @@ all_pass_input := {
 		},
 		"retention": {
 			"available_on_request": true,
-			"maintained_10_years": true,
+			"years": 10, "support_period_years": 5,
 		},
 		"risk_assessment": {
 			"documented": true,
@@ -1081,11 +1093,13 @@ test_main_string_false_everywhere_fails_like_missing_evidence if {
 	# substantial_modification.changes.security_relevant, authorised_representative.manufacturer_breaching_cra
 	# and tasks.conformity_assessment_delegated share one module, online_marketplace is off once
 	# is_marketplace_provider is unreadable) are reported as notes, outside the count.
-	r.violation_count == 135
+	# 2026-12-25: 133 — the three 10-year retention flags became numbers of years (Art.13(13), 18(3)(a), 19(6)), which
+	# the string replacement leaves untouched.
+	r.violation_count == 133
 
 	# 135 findings; the checks a finding stands for are failed too. The 13 left are the 12 that the mocked upstream
 	# modules (SLSA, ISO 27001 cryptography) judge as met, and one vulnerability-handling check
-	r.failed_controls == 181
+	r.failed_controls == 180
 	r.good_practice_count == 16
 	r.good_practice_count <= r.good_practice_total
 	r.good_practice_met == false

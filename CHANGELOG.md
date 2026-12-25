@@ -8,6 +8,64 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: partial-coverage reports and applicability gates in the other frameworks, governance and privacy modules (validation 2026-12-25)
+
+- **Reports on partial coverage (decision 1).** These reports are compliant only when the whole standard is assessed,
+  and say how much was: **NERC CIP** (`nerc_cip.main`; each section module lists `not_implemented` requirement parts,
+  24 in all, and the entry point reports `requirement_parts_not_assessed`, `standards[].parts_not_assessed` and
+  `assessed_parts_compliant`), **CSA CCM** (`assessed_controls` 126, `standard_total` 197, `assessed_controls_compliant`;
+  `overall_compliant` follows `compliant`), **NCSC CAF** (`contributing_outcomes_not_assessed`,
+  `assessed_outcomes_compliant`, `standard_total` null, no CAF profile), **ISO/IEC 42001** (`scope` partial,
+  `assessed_checks_compliant`; the 38 checks are 21 clause themes and 17 Annex A items, not the 38 Annex A controls)
+  and **NISTIR 7628** (`ami_nist_ir7628.main` and `ami.nist_ir7628.complete`: six of 19 families, `families_not_assessed`,
+  `assessed_controls_compliant`; `compliance_level` at 100 % is `compliant_for_assessed_families`). **Stored
+  scores and verdicts of these frameworks fall to not compliant.** The `assessed_*_compliant` field carries the
+  former verdict.
+- **CRA:** Art.13(13), 18(3)(a) and 19(6) retention is "at least 10 years or the support period, whichever is
+  longer". BREAKING: the booleans `technical_documentation.retention.maintained_10_years`,
+  `authorised_representative.tasks.retention_10_years` and `importer.cooperation.documentation_available_10_years`
+  are replaced by numbers of years. Art.32(4)(b): a critical product may use module B+C, H or a scheme when no
+  Art.8(1) certification is mandatory. Art.14: a report sent after its deadline is a finding.
+- **NIS2 Art.23(4):** the three reporting checks apply only when a significant incident occurred (3 controls not
+  applicable otherwise). **DORA:** RTS 2025/1190 (TLPT, 31 rows) and RTS 2025/532 (subcontracting, 30 rows) are not
+  applicable on an explicit `false` gate; `dora.main` counts them in `not_applicable_controls`.
+- **PCI DSS:** 10.3 accepts a central log server or media that is difficult to modify, and FIM or change detection
+  (immutable storage and a write-only path are no longer required); 12.2.1 no longer needs an annual AUP update;
+  12.4.1 / 12.4.2 are service-provider requirements; new checks 12.5.2.1 and 12.9.1-12.9.2 (service providers) and
+  6.4.3 (payment page scripts). The check labelled 12.9 is 12.8.1 / 12.8.4 / 12.8.5 and still applies to everyone.
+- **CCPA:** sensitive personal information is judged on §1798.100(a)(2) notice, the §1798.121 right to limit, the
+  §1798.135(a)(2) link and 11 CCR §7027; the per-category safeguards are `library_practices` (not scored); the
+  precise-geolocation radius is 1,850 feet. 11 CCR §7102 metrics apply only at the 10,000,000-consumer threshold;
+  record retention cites §7101. **COPPA:** review is §312.6(a)(3) and refusal (a)(2); the two §312.2 checks are
+  library practices (19 controls).
+- **Governance:** AI authorization reads `approval.approver_roles` and counts only approvers whose role is allowed for
+  the risk level (`qualified_approvals`). A waiver for `AC-2` no longer waives `AC-2(1)`. S3 bucket names may start
+  with a digit; GCE names follow RFC 1035. A host named after the stratum protocol is a mining-pool finding.
+- **Citations:** NIST 800-82 wireless AC-18 (was SC-8), monitoring SI-4 (was AU-2), counterfeit hardware SR-11 (was
+  SR-4); EU AI Act registration Art.49(1), post-market monitoring Art.72(1), serious incidents Art.73(1), biometric
+  log retention Art.19(1); digital-sovereignty AI checks cite AI Act Art.9 and 10(2)(f)-(g). AMI HEADEND-NET-2 asks for
+  a DMZ only when the head-end is internet-facing. HIPAA weak TLS stays advisory and says why. SOX, CAF B3 and CIS
+  Controls headers corrected.
+- **What callers must send now:**
+  `nerc_cip`, `csa_ccm`, `ncsc_caf`, `iso_42001`, `ami_nist_ir7628`: nothing new; read `assessed_*_compliant` for the
+  assessed-part verdict.
+  CRA: `technical_documentation.retention.{years,support_period_years}`, `authorised_representative.tasks.{retention_years,support_period_years}`,
+  `importer.cooperation.{declaration_retention_years,support_period_years}` (numbers); for a critical product
+  `conformity_assessment.art8_1_certification_mandatory` (boolean); once a clock is past its deadline and the report
+  was sent, `incident_reporting.{early_warning_hours_after_awareness, vulnerability_notification_hours_after_awareness,
+  final_vuln_report_days_after_measure_available, incident_early_warning_hours_after_awareness,
+  incident_notification_hours_after_awareness, incident_final_report_days_after_notification}` (numbers).
+  NIS2: `incident_handling.significant_incident_occurred` (boolean). DORA (optional gates):
+  `resilience_testing.tlpt.designated`, `third_party_risk.subcontracting.cif_services_subcontracted`.
+  PCI DSS: `pci.entity.service_provider` (boolean; absent fails 12.4, 12.5.2.1 and 12.9 closed), `pci.audit_logs.protection.integrity.fim_or_change_detection`
+  (alternative), `pci.scope.validation.{every_six_months,after_organizational_changes}` and
+  `pci.tpsp_customer_support.{written_acknowledgment_to_customers,information_provided_on_request}` (service
+  providers), `pci.ecommerce.payment_pages.scripts.{authorized,integrity_assured,inventory_with_justification}`.
+  CCPA: `ccpa.sensitive_data.{collected,use_limited_to_permitted_purposes}`, `ccpa.sensitive_data.notice_at_collection.spi_categories_and_purposes_listed`,
+  `ccpa.sensitive_data.right_to_limit.{link_or_alternative_provided,requests_honored}`,
+  `ccpa.business_obligations.record_keeping.ten_million_consumers_threshold_met`. AI governance:
+  `approval.approver_roles` (one role per approver).
+
 ### Changed — read first: NERC CIP entry point takes the section verdicts; OT, TSA and EU AI Act corrections (validation 2026-12-25)
 
 - **`nerc_cip.main` / `nerc_cip_main` judges every standard with its section module** (decision 2): CIP-002 to CIP-014

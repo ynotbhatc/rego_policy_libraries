@@ -47,12 +47,21 @@ _violations := array.concat(_target_violations, [_no_facts_finding]) if not _fac
 
 _violations := _target_violations if _facts_supplied
 
-default _compliant := false
+default _assessed_compliant := false
 
-_compliant if {
+_assessed_compliant if {
 	_facts_supplied
 	_target_compliant
 	count(_violations) == 0
+}
+
+# Decision 1 (validation 2026-12-25): compliant only when the whole of Rev 1 is assessed, which it is not (see
+# ami.nist_ir7628.complete.families_not_assessed).
+default _compliant := false
+
+_compliant if {
+	_assessed_compliant
+	_t.compliant
 }
 
 default _upstream := {}
@@ -122,6 +131,10 @@ passed_controls := total_controls - failed_controls
 compliance_report := object.union(_upstream, {
 	"framework_key": "ami_nist_ir7628",
 	"compliant": _compliant,
+	"assessed_controls_compliant": _assessed_compliant,
+	"assessed_controls": total_controls,
+	"standard_total": null,
+	"standard_total_source": "not known: the Rev 1 requirements were not counted from the NIST text in this change",
 	"violations": _violations,
 	"violation_count": count(_violations),
 	"failed_controls": failed_controls,
