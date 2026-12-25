@@ -863,6 +863,13 @@ _snmp_ok_if_used if {
 	not _snmp_used
 }
 
+# SNMP is absent as the configuration shows it (2026-12-25 decision 9): the whole tree has no snmp statement, or the
+# snmp stanza is deactivated. An snmp stanza that is there (even empty, null, or without its users or v3 part) does
+# not show SNMP absent: the rule then reads it, and an unreadable or incomplete stanza is Open.
+_snmp_absent if object.get(_cfg, "snmp", "-absent-") == "-absent-"
+
+_snmp_absent if _inactive_step(_cfg, [], "snmp")
+
 _snmp_ok_if_used if _snmp_v3_sha
 
 _ntp_servers := _entries(["system", "ntp", "server"])
