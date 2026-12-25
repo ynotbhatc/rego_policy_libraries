@@ -10,7 +10,8 @@ aac.aap.policy/maintenance_window 2
 aac.aap.policy/naming_standard 1
 aac.aap.policy/required_labels 2
 aac.aap.policy/team_extra_vars 1
-ai_governance.authorization/authorization_report 6
+ai_governance.authorization/authorization_report 8
+ami_headend.main 1
 as9100d.performance 1
 ccpa.main 2
 cis.oracle_23ai 1
@@ -94,7 +95,7 @@ cis_windows_server_2025.main 1
 cmmc.access_control 2
 corporate.environment.controls/sox_environment_controls_compliant 6
 corporate.git_approval/decision 2
-cra.main 22
+cra.main 21
 cra.oss_steward 2
 digital_sovereignty.main 6
 estate_continuity.main 1
@@ -113,7 +114,6 @@ iso27001 33
 iso27001.communications_security 6
 k8s_pss.main 1
 mas_trm.main 1
-ncsc_caf.main 1
 nerc_cip.cip_003 1
 nerc_cip.cip_005 1
 nerc_cip.cip_007 1
@@ -129,7 +129,7 @@ nist_800_171.main 24
 nist_ssdf.main 1
 pci_dss.access_control.requirement_8/pci_requirement_8_compliant 2
 pci_dss.data_protection.requirement_3/pci_requirement_3_compliant 3
-pci_dss.main 169
+pci_dss.main 173
 provider_change.main 7
 security.crypto_miner_detection 3
 sox.simplified/sox_compliant 3
