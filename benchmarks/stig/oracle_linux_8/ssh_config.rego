@@ -495,7 +495,7 @@ finding_ol08_00_040340 := {
 }
 
 # OL08-00-010201 | V-248553 | CAT II
-# ClientAliveInterval lines sshd reads
+# ClientAliveInterval lines sshd reads; DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600
 missing_ol08_00_010201 := [concat(".", p) | some p in [["sshd_config_lines", "ClientAliveInterval"]]; not _collected(p)]
 
 default ssh_client_alive_interval_ok := false
@@ -506,6 +506,7 @@ ssh_client_alive_interval_ok if {
 	count(vals) == count(input.sshd_config_lines.ClientAliveInterval)
 	count(vals) > 0
 	every v in vals {
+		_ol8_whole(v) >= 1
 		_ol8_whole(v) <= 600
 	}
 	count({v | some v in vals}) <= 1
@@ -521,7 +522,7 @@ else := sprintf("%s: evidence missing — %s not collected", ["OL08-00-010201", 
 
 else := sprintf("%s: evidence invalid — ClientAliveInterval is not a whole number (digits only) on every line sshd reads", ["OL08-00-010201"]) if _ol8_alive_interval_invalid
 
-else := "OL08-00-010201: check failed — ClientAliveInterval must be 600 or less on every line sshd reads, none conflicting"
+else := "OL08-00-010201: check failed — ClientAliveInterval must be 1 to 600 on every line sshd reads (0 turns the check off), none conflicting"
 
 finding_ol08_00_010201 := {
 	"vuln_id": "V-248553",
@@ -574,25 +575,98 @@ finding_ol08_00_010200 := {
 	"fix_text": "Set ClientAliveCountMax 1 in /etc/ssh/sshd_config",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "sshd_config_lines.ClientAliveCountMax" if {
+	v := input.sshd_config_lines.ClientAliveCountMax
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sshd_config_lines.ClientAliveInterval" if {
+	v := input.sshd_config_lines.ClientAliveInterval
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sshd_config_lines.IgnoreUserKnownHosts" if {
+	v := input.sshd_config_lines.IgnoreUserKnownHosts
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sshd_config_lines.PermitEmptyPasswords" if {
+	v := input.sshd_config_lines.PermitEmptyPasswords
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sshd_config_lines.PermitRootLogin" if {
+	v := input.sshd_config_lines.PermitRootLogin
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sshd_config_lines.PrintLastLog" if {
+	v := input.sshd_config_lines.PrintLastLog
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sshd_config_lines.StrictModes" if {
+	v := input.sshd_config_lines.StrictModes
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sshd_config_lines.X11Forwarding" if {
+	v := input.sshd_config_lines.X11Forwarding
+	not type_name(v) in {"array"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"sshd_config_lines.ClientAliveCountMax": {"OL08-00-010200"},
+	"sshd_config_lines.ClientAliveInterval": {"OL08-00-010201"},
+	"sshd_config_lines.IgnoreUserKnownHosts": {"OL08-00-010520"},
+	"sshd_config_lines.PermitEmptyPasswords": {"OL08-00-020330"},
+	"sshd_config_lines.PermitRootLogin": {"OL08-00-010550"},
+	"sshd_config_lines.PrintLastLog": {"OL08-00-020350"},
+	"sshd_config_lines.StrictModes": {"OL08-00-010500"},
+	"sshd_config_lines.X11Forwarding": {"OL08-00-040340"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_ol08_00_010291,
-	finding_ol08_00_010290,
-	finding_ol08_00_020330,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_010291,
+		finding_ol08_00_010290,
+		finding_ol08_00_020330,
+	]
 ]
 
-cat_ii_findings := [
-	finding_ol08_00_040160,
-	finding_ol08_00_010550,
-	finding_ol08_00_010500,
-	finding_ol08_00_010520,
-	finding_ol08_00_020350,
-	finding_ol08_00_040340,
-	finding_ol08_00_010201,
-	finding_ol08_00_010200,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_040160,
+		finding_ol08_00_010550,
+		finding_ol08_00_010500,
+		finding_ol08_00_010520,
+		finding_ol08_00_020350,
+		finding_ol08_00_040340,
+		finding_ol08_00_010201,
+		finding_ol08_00_010200,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

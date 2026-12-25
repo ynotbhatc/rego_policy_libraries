@@ -27,7 +27,7 @@ import rego.v1
 baseline_config_exists if {
 	input.config_management.baseline.documented == true
 	input.config_management.baseline.version_controlled == true
-	count(input.config_management.baseline.components_covered) > 0
+	_listed(input.config_management.baseline.components_covered)
 }
 
 # SG.CM-2: Baseline must be current (reviewed within 1 year)
@@ -69,7 +69,7 @@ least_functionality_enforced if {
 # SG.CM-8: Information System Component Inventory
 # A current inventory of all AMI devices and components must be maintained
 component_inventory_current if {
-	count(input.config_management.inventory.components) > 0
+	_listed(input.config_management.inventory.components)
 	last_update_ns := time.parse_rfc3339_ns(input.config_management.inventory.last_updated)
 
 	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
@@ -124,4 +124,15 @@ compliance_report := {
 	"total_violations": count(violations),
 	"compliant": compliant,
 	"violations": violations,
+}
+
+# An evidence list: an array with at least one entry, and each entry states something. count() is also above 0 for a
+# text, an object and [null].
+_listed(value) if {
+	is_array(value)
+	count(value) > 0
+	every entry in value {
+		not entry in {null, ""}
+		not entry in [[], {}]
+	}
 }

@@ -372,18 +372,71 @@ finding_rhel_08_020240 := {
 
 cat_i_findings := [finding_rhel_08_010121]
 
-cat_ii_findings := [
-	finding_rhel_08_020250,
-	finding_rhel_08_020010,
-	finding_rhel_08_010110,
-	finding_rhel_08_020230,
-	finding_rhel_08_020200,
-	finding_rhel_08_020012,
-	finding_rhel_08_020013,
-	finding_rhel_08_020014,
-	finding_rhel_08_020015,
-	finding_rhel_08_020260,
-	finding_rhel_08_020240,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "os_release" if {
+	v := input.os_release
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "os_release.version_id" if {
+	v := input.os_release.version_id
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "pam_config" if {
+	v := input.pam_config
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "pam_config.fail_interval" if {
+	v := input.pam_config.fail_interval
+	not type_name(v) in {"number"}
+}
+
+_unreadable contains "pam_config.lockout_time" if {
+	v := input.pam_config.lockout_time
+	not type_name(v) in {"number"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"os_release": {"RHEL-08-020012", "RHEL-08-020013", "RHEL-08-020014", "RHEL-08-020015"},
+	"os_release.version_id": {"RHEL-08-020012", "RHEL-08-020013", "RHEL-08-020014", "RHEL-08-020015"},
+	"pam_config": {"RHEL-08-010110", "RHEL-08-020010", "RHEL-08-020012", "RHEL-08-020013", "RHEL-08-020014", "RHEL-08-020015", "RHEL-08-020250"},
+	"pam_config.fail_interval": {"RHEL-08-020012", "RHEL-08-020013"},
+	"pam_config.lockout_time": {"RHEL-08-020014", "RHEL-08-020015"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_08_020250,
+		finding_rhel_08_020010,
+		finding_rhel_08_010110,
+		finding_rhel_08_020230,
+		finding_rhel_08_020200,
+		finding_rhel_08_020012,
+		finding_rhel_08_020013,
+		finding_rhel_08_020014,
+		finding_rhel_08_020015,
+		finding_rhel_08_020260,
+		finding_rhel_08_020240,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

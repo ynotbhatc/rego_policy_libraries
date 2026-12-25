@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [assurance, it-governance]
 #   coverage:
-#     checks: 7
+#     checks: 9
 #     cited: 0
 #     density: sparse
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package estate_continuity.main
 
 import rego.v1
@@ -127,13 +127,52 @@ valid_host(h) if {
 	is_string(h.name)
 	h.name != ""
 	is_boolean(h.in_inventory)
+	_state_readable(h)
+	_attempt_readable(h)
+	_age_readable(h, "hours_since_evaluated")
+	_age_readable(h, "hours_since_first_seen")
 }
 
-known_provider_states := {"running", "stopped", "terminated", "absent", "unknown"}
+# provider_state and last_attempt may be left out (no provider, never tried). What is there must be readable: null or
+# another type read as "unknown" and "never tried", which hid a host that cannot be reached. The words are compared
+# without letter case and punctuation. An outcome nobody knows makes the record invalid; a provider state nobody knows
+# ("rebooting") is "unknown", which excuses the host from nothing, and is listed as an advisory.
+_state_readable(h) if not "provider_state" in object.keys(h)
 
-provider_state(h) := s if {
-	s := h.provider_state
-	s in known_provider_states
+_state_readable(h) if _compact(h.provider_state) != ""
+
+_attempt_readable(h) if not "last_attempt" in object.keys(h)
+
+_attempt_readable(h) if _outcome(h) in {"ok", "unreachable", "failed"}
+
+_outcome(h) := lower(trim_space(h.last_attempt.outcome)) if is_string(h.last_attempt.outcome)
+
+_compact(v) := regex.replace(lower(v), `[^a-z]`, "") if is_string(v)
+
+# What the providers say (EC2 instance states, vSphere power states, Azure) in the five words of this module. A state
+# on the way to another one does not say whether the machine exists: "unknown".
+_provider_words := {
+	"running": "running", "poweredon": "running",
+	"stopped": "stopped", "poweredoff": "stopped", "suspended": "stopped", "deallocated": "stopped",
+	"terminated": "terminated", "deleted": "terminated",
+	"absent": "absent",
+	"unknown": "unknown", "pending": "unknown", "starting": "unknown", "stopping": "unknown", "shuttingdown": "unknown",
+	"deallocating": "unknown",
+}
+
+# An age in hours: a number, null or left out when it was never measured. The collector subtracts clocks, so a few minutes below
+# zero are a clock difference; more than that is no age. (An age of -1 read as "just evaluated".)
+_age_readable(h, key) if not key in object.keys(h)
+
+_age_readable(h, key) if h[key] == null
+
+_age_readable(h, key) if {
+	is_number(h[key])
+	h[key] > -0.25
+}
+
+provider_state(h) := _provider_words[_compact(h.provider_state)] if {
+	_provider_words[_compact(h.provider_state)]
 } else := "unknown"
 
 evaluated_hours(h) := n if {
@@ -147,7 +186,7 @@ first_seen_hours(h) := n if {
 }
 
 outcome(h) := o if {
-	o := h.last_attempt.outcome
+	o := _outcome(h)
 	o in {"ok", "unreachable", "failed"}
 } else := "none"
 
@@ -258,7 +297,7 @@ age(h) := sprintf("%v h ago", [evaluated_hours(h)]) if evaluated_hours(h)
 else := "never"
 
 reason(_, label, "invalid_record") := sprintf(
-	"AAC estate continuity: %s is malformed (needs a non-empty name, a boolean in_inventory and, on a retired host whose last attempt succeeded, a numeric last_attempt.hours_ago) — it cannot be classified, so it is a finding",
+	"AAC estate continuity: %s is malformed (needs a non-empty name, a boolean in_inventory, a text as provider_state, a known last_attempt.outcome and hours that are not negative, when they are sent and, on a retired host whose last attempt succeeded, a numeric last_attempt.hours_ago) — it cannot be classified, so it is a finding",
 	[label],
 )
 
@@ -372,6 +411,25 @@ violation contains msg if {
 	msg := "AAC estate continuity: no hosts supplied — the collector returned nothing to classify, which is never a clean estate"
 }
 
+# A limit that is sent but is no positive number may be stricter than the default that is used instead (null is "not
+# set").
+violation contains msg if {
+	some key, v in supplied_config
+	key in ["freshness_hours", "stale_after_hours"]
+	v != null
+	not positive_number(v)
+	msg := sprintf("AAC estate continuity: config.%s must be a positive number, got %v — the estate's own limit cannot be applied", [key, json.marshal(v)])
+}
+
+# A configuration that cannot be read at all may hold stricter limits than the defaults.
+violation contains msg if {
+	some field, c in input
+	field == "config"
+	c != null # null is "not set", like a key that is left out
+	not is_object(c)
+	msg := sprintf("AAC estate continuity: config must be an object, got %s — the estate's own limits cannot be applied", [type_name(c)])
+}
+
 violation contains msg if {
 	some n in duplicate_names
 	msg := sprintf("AAC estate continuity: %s appears more than once in the input — each asset must be one record", [n])
@@ -383,6 +441,13 @@ advisory contains r.reason if {
 }
 
 advisory contains msg if some msg in config_problem
+
+advisory contains msg if {
+	some i, h in hosts
+	_compact(h.provider_state) != ""
+	not _provider_words[_compact(h.provider_state)]
+	msg := sprintf("AAC estate continuity: provider_state %s of %s is not a state this module knows; it is read as unknown", [json.marshal(h.provider_state), host_label(h, i)])
+}
 
 default compliant := false
 
@@ -402,11 +467,16 @@ _failed_row(r) if r.finding
 _failed_row(r) if r.name in duplicate_names
 
 # A finding that belongs to no host row (no hosts supplied, hosts not an array) still fails one control.
-failed_controls := max([count([1 | some r in host_results; _failed_row(r)]), min([1, count(violation)])])
+failed_controls := max([_failed_hosts, min([1, count(violation)])])
 
-total_controls := max([count(hosts), failed_controls])
+_failed_hosts := count([1 | some r in host_results; _failed_row(r)])
 
-passed_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"active", "late"}])
+total_controls := ((passed_controls + failed_controls) + not_applicable_controls) + pending_controls
+
+_judged_hosts := count([1 | some r in host_results; not _failed_row(r); r.state in {"active", "late"}])
+
+# The control failed for a finding that belongs to no host row is taken from the hosts that passed.
+passed_controls := max([0, _judged_hosts - (failed_controls - _failed_hosts)])
 
 not_applicable_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"retired", "stopped_out_of_scope"}])
 

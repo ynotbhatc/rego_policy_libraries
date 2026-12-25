@@ -490,33 +490,96 @@ finding_rhel_08_010542 := {
 	"fix_text": "Configure /var/log/audit as a separate partition",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "crypto_policy_state.hash[]" if {
+	some v1 in input.crypto_policy_state.hash
+	trim_space(v1) == ""
+}
+
+_unreadable contains "filesystem_mounts" if {
+	v := input.filesystem_mounts
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "filesystem_mounts[]" if {
+	some v1 in input.filesystem_mounts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	v := v1.mount
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	not "mount" in object.keys(v1)
+}
+
+_unreadable contains "openssl_cnf.lines[]" if {
+	some v1 in input.openssl_cnf.lines
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"crypto_policy_state.hash[]": {"RHEL-08-010020"},
+	"filesystem_mounts": {"RHEL-08-010541", "RHEL-08-010542", "RHEL-08-010543"},
+	"filesystem_mounts[]": {"RHEL-08-010541", "RHEL-08-010542", "RHEL-08-010543"},
+	"filesystem_mounts[].mount": {"RHEL-08-010541", "RHEL-08-010542", "RHEL-08-010543"},
+	"openssl_cnf.lines[]": {"RHEL-08-010293"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_08_010020,
-	finding_rhel_08_010293,
-	finding_rhel_08_010150,
-	finding_rhel_08_040170,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_08_010020,
+		finding_rhel_08_010293,
+		finding_rhel_08_010150,
+		finding_rhel_08_040170,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_08_010170,
-	finding_rhel_08_010450,
-	finding_rhel_08_010090,
-	finding_rhel_08_010060,
-	finding_rhel_08_010430,
-	finding_rhel_08_040080,
-	finding_rhel_08_010359,
-	finding_rhel_08_010360,
-	finding_rhel_08_010543,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_08_010170,
+		finding_rhel_08_010450,
+		finding_rhel_08_010090,
+		finding_rhel_08_010060,
+		finding_rhel_08_010430,
+		finding_rhel_08_040080,
+		finding_rhel_08_010359,
+		finding_rhel_08_010360,
+		finding_rhel_08_010543,
+	]
 ]
 
-cat_iii_findings := [
-	finding_rhel_08_010375,
-	finding_rhel_08_010541,
-	finding_rhel_08_010542,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_08_010375,
+		finding_rhel_08_010541,
+		finding_rhel_08_010542,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

@@ -6,9 +6,9 @@ good := {
 	"autofs": {"installed": false},
 	"time_synchronization": {"has_active_service": true, "compliant": true, "active_service": "systemd-timesyncd"},
 	"timesyncd": {"service_active": true},
-	"unnecessary_services": {"non_compliant": [], "analysis": []},
+	"unnecessary_services": {"non_compliant": [], "analysis": [{"service": "telnet", "active": false}, {"service": "avahi-daemon", "active": false}, {"service": "cups", "active": false}]},
 	"webserver": {"any_installed": false, "packages": []},
-	"client_packages": {"any_installed": false, "installed_packages": [], "analysis": []},
+	"client_packages": {"any_installed": false, "installed_packages": [], "analysis": [{"package": "telnet", "installed": false}]},
 	"x11": {"any_installed": false, "packages": []},
 }
 

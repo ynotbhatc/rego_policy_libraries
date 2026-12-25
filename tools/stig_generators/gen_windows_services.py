@@ -29,6 +29,7 @@ The rule tables live in wsvc_ad.py, wsvc_dns.py and wsvc_iis.py (each with its p
 import copy, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from evidence_guard import guard as guard_evidence  # noqa: E402
 from gen_k8s import MAIN_TMPL as _K8S_MAIN, SEV, deep_merge, esc, key_main, key_main_tests, rego_ident, rego_lines  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -272,6 +273,10 @@ def emit(key, cfg):
         evs = ", ".join(json.dumps(list(e)) for e in ev)
         miss = (f"missing_{i} := [concat(\".\", p) | some p in [{evs}]; not _collected(p)]" if ev
                 else f"missing_{i} := []")
+        if spec.get("ev_unless"):                      # evidence that no single path names: [(what is missing, helper that finds it)]
+            extra = ", ".join(f'{json.dumps(label)} | not {helper}' for label, helper in spec["ev_unless"])
+            assert len(spec["ev_unless"]) == 1, sid
+            miss = miss.replace(f"missing_{i} := ", f"missing_{i} := array.concat(", 1) + f", [{extra}])"
         lines += [f"# {sid} | {r['vuln_id']} | {sev} | {spec['kind']}", miss, ""]
         sel_paths = []
         items = spec.get("typed_items", [])   # (list path, field): a yes/no field of every listed object
@@ -464,6 +469,7 @@ def emit(key, cfg):
     kf = os.path.join(outdir, f"stig_{cfg['dir']}_key_main.rego")
     open(kf, "w").write(key_main(meta, cfg["dir"], pkg, "gen_windows_services.py"))
     subprocess.run(["opa", "fmt", "-w", core, comp, tf, mf, kf], check=True)
+    guard_evidence(outdir)
     print(f"{key} -> {cfg['dir']}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, "
           f"{n_mix} machine+attestation, {n_att} attestation-only, {n_na} with N/A; {ver} {cat['release_date']}")
 

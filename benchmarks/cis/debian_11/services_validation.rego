@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 38
+#     checks: 43
 #     cited: 11
 #     density: sized
 #     basis: size
@@ -77,28 +77,48 @@ time_sync_violations contains violation if {
 	violation := "CIS 2.1.1: Time synchronization not properly configured"
 }
 
+# The selected service under one name. Debian and Ubuntu call the unit chrony, other systems chronyd; a collector may
+# send the unit name with or without its suffix.
+time_service := object.get({"chrony": "chronyd"}, name, name) if {
+	name := trim_suffix(lower(trim_space(input.time_synchronization.active_service)), ".service")
+}
+
+# the services 2.1.1 names; ntp has no facts of its own here and is judged by has_active_service and compliant
+known_time_services := {"chronyd", "systemd-timesyncd", "ntp", "ntpd", "ntpsec"}
+
+time_sync_violations contains violation if {
+	time_service != ""
+	not time_service in known_time_services
+	violation := sprintf("CIS 2.1.1: time_synchronization.active_service '%s' is not a time service this check knows (systemd-timesyncd, chrony or ntp)", [input.time_synchronization.active_service])
+}
+
 # systemd-timesyncd (Ubuntu default) or chrony
 time_sync_violations contains violation if {
-	input.time_synchronization.active_service == "systemd-timesyncd"
+	time_service == "systemd-timesyncd"
 	input.timesyncd.service_active == false
 	violation := "CIS 2.1.1: systemd-timesyncd is selected but not active"
 }
 
 time_sync_violations contains violation if {
-	input.time_synchronization.active_service == "chronyd"
+	time_service == "chronyd"
 	input.chronyd.service_active == false
 	violation := "CIS 2.1.1: chronyd is selected but not active"
 }
 
 time_sync_violations contains violation if {
-	input.time_synchronization.active_service == "chronyd"
+	time_service == "chronyd"
 	input.chronyd.has_time_sources == false
 	violation := "CIS 2.1.1: chronyd has no time sources configured"
 }
 
-# CIS 2.2.x: Unnecessary services
+# CIS 2.2.x: Unnecessary services. non_compliant is the collector's selection from analysis; a service that is active or
+# enabled is a finding in either list.
+unnecessary_service_rows contains row if some row in input.unnecessary_services.non_compliant
+
+unnecessary_service_rows contains row if some row in input.unnecessary_services.analysis
+
 unnecessary_service_violations contains violation if {
-	some service in input.unnecessary_services.non_compliant
+	some service in unnecessary_service_rows
 	service.active == true
 	violation := sprintf("CIS 2.2.x: Unnecessary service '%s' is active (risk: %s)", [
 		object.get(service, "service", "not collected"),
@@ -107,7 +127,7 @@ unnecessary_service_violations contains violation if {
 }
 
 unnecessary_service_violations contains violation if {
-	some service in input.unnecessary_services.non_compliant
+	some service in unnecessary_service_rows
 	service.enabled == true
 	service.active == false
 	violation := sprintf("CIS 2.2.x: Unnecessary service '%s' is enabled (risk: %s)", [
@@ -146,21 +166,19 @@ unnecessary_service_violations contains violation if {
 
 # CIS 2.2.x: Web server packages
 package_violations contains violation if {
-	input.webserver.any_installed == true
 	some pkg in input.webserver.packages
 	pkg.installed == true
 	violation := sprintf("CIS 2.2.12: Web server package installed: %s (%s)", [
-		pkg["package"],
+		object.get(pkg, "package", "not collected"),
 		object.get(pkg, "version", "unknown"),
 	])
 }
 
 # CIS 2.3.x: Client packages (Ubuntu uses apt names)
 package_violations contains violation if {
-	input.client_packages.any_installed == true
-	some pkg in input.client_packages.installed_packages
+	some pkg in package_rows.client_packages
 	violation := sprintf("CIS 2.3.x: Unnecessary client package installed: %s (%s, severity: %s)", [
-		pkg["package"],
+		object.get(pkg, "package", "not collected"),
 		object.get(pkg, "version", "unknown"),
 		object.get(pkg, "severity", "unknown"),
 	])
@@ -189,11 +207,10 @@ package_violations contains violation if {
 
 # CIS 2.2.1: X Window System
 package_violations contains violation if {
-	input.x11.any_installed == true
 	some pkg in input.x11.packages
 	pkg.installed == true
 	violation := sprintf("CIS 2.2.1: X Window System package installed on server: %s (%s)", [
-		pkg["package"],
+		object.get(pkg, "package", "not collected"),
 		object.get(pkg, "version", "unknown"),
 	])
 }
@@ -250,8 +267,24 @@ time_service_flags := {
 }
 
 time_sync_violations contains msg if {
-	some path in time_service_flags[input.time_synchronization.active_service]
+	some path in time_service_flags[time_service]
 	msg := flag_evidence("CIS 2.1.1", path)
+}
+
+# any_installed and the package rows are two statements of one fact: an installed row is a finding whatever the summary
+# says, and a summary that says yes is a finding when no row names the package. For the client packages the rows are
+# those of installed_packages and the installed ones of analysis.
+package_rows := {
+	"webserver": [row | some row in input.webserver.packages; row.installed == true],
+	"client_packages": ({row | some row in input.client_packages.installed_packages} | {row | some row in input.client_packages.analysis; row.installed == true}),
+	"x11": [row | some row in input.x11.packages; row.installed == true],
+}
+
+package_violations contains msg if {
+	some section, ctl in package_summaries
+	input[section].any_installed == true
+	not count(object.get(package_rows, section, [])) > 0
+	msg := sprintf("CIS %s: %s.any_installed is true (the installed packages were not collected)", [ctl, section])
 }
 
 # package summaries: any_installed must be an answer
@@ -264,6 +297,7 @@ package_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 unnecessary_service_violations contains msg if {
+	is_array(input.unnecessary_services.non_compliant)
 	some i, row in input.unnecessary_services.non_compliant
 	some key in ["active", "enabled"]
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.non_compliant[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -271,6 +305,7 @@ unnecessary_service_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 unnecessary_service_violations contains msg if {
+	is_array(input.unnecessary_services.analysis)
 	some i, row in input.unnecessary_services.analysis
 	some key in ["active"]
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -278,6 +313,7 @@ unnecessary_service_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 package_violations contains msg if {
+	is_array(input.webserver.packages)
 	some i, row in input.webserver.packages
 	some key in ["installed"]
 	msg := sprintf("CIS 2.2.12: evidence missing — webserver.packages[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -285,6 +321,7 @@ package_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 package_violations contains msg if {
+	is_array(input.client_packages.analysis)
 	some i, row in input.client_packages.analysis
 	some key in ["installed"]
 	msg := sprintf("CIS 2.3.x: evidence missing — client_packages.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -292,16 +329,10 @@ package_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 package_violations contains msg if {
+	is_array(input.x11.packages)
 	some i, row in input.x11.packages
 	some key in ["installed"]
 	msg := sprintf("CIS 2.2.1: evidence missing — x11.packages[%d].%s %s", [i, key, row_flag_problem(row, key)])
-}
-
-# the service lists and the name of the selected time service are what 2.2.x and 2.1.1 judge
-unnecessary_service_violations contains msg if {
-	some key in ["analysis", "non_compliant"]
-	not is_array(object.get(input_doc, ["unnecessary_services", key], null))
-	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.%s not collected", [key])
 }
 
 time_sync_violations contains msg if {
@@ -325,35 +356,58 @@ text_problem(obj, key) := sprintf("is not a string (got %s)", [type_name(v)]) if
 text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) == ""
 
 unnecessary_service_violations contains msg if {
+	is_array(input.unnecessary_services.analysis)
 	some i, row in input.unnecessary_services.analysis
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.analysis[%d].service %s", [i, text_problem(row, "service")])
+}
+
+package_violations contains msg if {
+	is_array(input.client_packages.analysis)
+	some i, row in input.client_packages.analysis
+	msg := sprintf("CIS 2.3.x: evidence missing — client_packages.analysis[%d].package %s", [i, text_problem(row, "package")])
 }
 
 # Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
 # value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
 # (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
 control_facts_violations contains "CIS 2.2.2: evidence missing — unnecessary_services.analysis not collected" if {
-	_unusable(object.get(input_doc, ["unnecessary_services", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["unnecessary_services", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 2.2.4: evidence missing — unnecessary_services.analysis not collected" if {
-	_unusable(object.get(input_doc, ["unnecessary_services", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["unnecessary_services", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 2.3.4: evidence missing — unnecessary_services.analysis not collected" if {
-	_unusable(object.get(input_doc, ["unnecessary_services", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["unnecessary_services", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 2.3.4: evidence missing — client_packages.analysis not collected" if {
-	_unusable(object.get(input_doc, ["client_packages", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["client_packages", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 2.3.1: evidence missing — client_packages.analysis not collected" if {
-	_unusable(object.get(input_doc, ["client_packages", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["client_packages", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 2.3.2: evidence missing — client_packages.analysis not collected" if {
-	_unusable(object.get(input_doc, ["client_packages", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["client_packages", "analysis"], null))
+}
+
+# the same for a list of rows: anything that is not a list of objects
+_unusable_rows(v) if _unusable(v)
+
+_unusable_rows([])
+
+_unusable_rows(v) if {
+	not is_null(v)
+	not is_array(v)
+}
+
+_unusable_rows(v) if {
+	is_array(v)
+	some row in v
+	not is_object(row)
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
@@ -362,6 +416,76 @@ _unusable(v) if is_null(v)
 _unusable(v) if {
 	[_, x] := walk(v)
 	is_null(x)
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 2.2.x", ["unnecessary_services", "analysis"], {"object"}, "entries"],
+	["CIS 2.2.x", ["unnecessary_services", "non_compliant"], {"object"}, "sent"],
+	["CIS 2.2.12", ["webserver", "packages"], {"object"}, "optional"],
+	["CIS 2.3.x", ["client_packages", "analysis"], {"object"}, "entries"],
+	["CIS 2.3.x", ["client_packages", "installed_packages"], {"object"}, "optional"],
+	["CIS 2.2.1", ["x11", "packages"], {"object"}, "optional"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
+}
+
+unnecessary_service_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 2.2.x: ")
+}
+
+package_violations contains msg if {
+	some msg in list_violations
+	some prefix in ["CIS 2.2.12: ", "CIS 2.3.x: ", "CIS 2.2.1: "]
+	startswith(msg, prefix)
 }
 
 report := {

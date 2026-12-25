@@ -40,7 +40,10 @@ package cis_fortinet_fortigate
 #   system.{dns,ntp,auto_install,password_policy,ha,csf,fortiguard} : the matching `config system ...` objects
 #   system.autoupdate.schedule      : `config system autoupdate schedule`
 #   system.interface[]              : {name, role, allowaccess} (allowaccess a space-separated string or a list)
-#   system.zone[]                   : {name, intrazone}
+#   system.zone[]                   : {name, intrazone, interface[]} (interface: the zone's members, names or the REST API's
+#                                     [{"interface-name": ...}])
+#   system.sdwan                    : {zone[] {name}, members[] {interface, zone}}, when SD-WAN is used: a policy that names
+#                                     a zone or an SD-WAN zone is judged by its member interfaces (4.1.1, 4.3.3)
 #   system.admin[]                  : {name, trusthosts[]} (trusthost1..10 values, "0.0.0.0 0.0.0.0" = any)
 #   system.snmp.{sysinfo, community[], user[]} : user {name, notify_hosts[], queries}
 #   system.automation_stitch[]      : {name, status, trigger, actions[]}
@@ -49,6 +52,7 @@ package cis_fortinet_fortigate
 #   firewall.local_in_policy[]      : {policyid, action, virtual_patch}
 #   ips.sensor[]                    : {name, scan_botnet_connections}
 #   antivirus.settings / antivirus.profile[] : profile {name, feature_set, fortisandbox_mode, <protocol>: {outbreak_prevention, content_disarm}}
+#                                     (every protocol: {http, ftp, imap, pop3, smtp, mapi, nntp, cifs, ssh}; one not sent is judged disabled)
 #   dnsfilter.profile[]             : {name, block_botnet, log_all_domain}
 #   webfilter.profile[]             : {name, ftgd_wf.filters[] {category (FortiGuard id), action}}
 #   application.list[]              : {name, enforce_default_app_port, entries[] {category[] (FortiGuard ids), action}}
@@ -123,11 +127,24 @@ _global_collected if {
 }
 
 # a FortiOS multi-value field: a list, or a space-separated string
-_names(v) := {sprintf("%v", [x]) | some x in v} if is_array(v)
+# (undefined when it cannot be read: null, an object, or a list with a member that is blank, null or an object)
+_names(v) := {sprintf("%v", [x]) | some x in v} if {
+	is_array(v)
+	every x in v { _name_ok(x) }
+}
+
+_name_ok(x) if is_number(x)
+
+_name_ok(x) if {
+	is_string(x)
+	trim_space(x) != ""
+}
 
 _names(v) := {t | some t in regex.split(`\s+`, trim_space(v)); t != ""} if is_string(v)
 
-_words(v) := {lower(t) | some t in _names(v)}
+_words(v) := {lower(t) | some t in ns} if {
+	ns := _names(v)
+}
 
 _access(i) := _words(object.get(i, "allowaccess", ""))
 
@@ -142,30 +159,137 @@ _wan_interfaces := [i | some i in input.fortigate_config.system.interface; lower
 _wan_names := {i.name | some i in _wan_interfaces}
 
 # The effective action of a firewall policy. FortiOS leaves default values out of `show`, and the default action of a
-# policy is deny, so a policy without an action is a deny policy; null and anything that is not a string are unreadable.
+# policy is deny, so a policy without an action is a deny policy; null, anything that is not a string and a word that
+# is not a FortiOS policy action (accept, deny, ipsec) are unreadable: such a policy is neither an accept nor a deny one.
 _policy_action(p) := a if {
 	a := object.get(p, "action", "deny")
 	is_string(a)
+	lower(a) in {"accept", "deny", "ipsec"}
 }
 
-# The action of an application-list entry. FortiOS leaves default values out of `show`, and the default is block (FortiOS
-# 7.4.6 CLI reference, config application list, config entries: "action ... option - block"); null and anything that
-# is not a string are unreadable.
-_app_entry_action(e) := a if {
-	a := object.get(e, "action", "block")
-	is_string(a)
+# The action of an application-list entry, as the configuration states it. No default is assumed: the FortiOS 7.4
+# CLI reference could not be confirmed to give one, so an entry without its action (collect it with
+# `show full-configuration`), null, or anything that is not a string is unreadable.
+_app_entry_action(e) := e.action if is_string(e.action)
+
+# A policy the checks can judge: its action, and at least one incoming and one outgoing interface (FortiOS requires
+# both). A policy whose outgoing interface cannot be read would otherwise drop out of the policies that face the WAN.
+_policy_readable(p) if {
+	_policy_action(p)
+	count(_names(p.srcintf)) > 0
+	count(_names(p.dstintf)) > 0
+}
+
+# Every accept policy names its services, or the Internet Service Database object that stands in for them. A service
+# list that is missing or cannot be read does not show that the policy avoids ALL.
+_services_not_all(p) if {
+	svcs := _words(p.service)
+	count(svcs) > 0
+	not "all" in svcs
+}
+
+_services_not_all(p) if {
+	not "service" in object.keys(p)
+	count(_names(object.get(p, "internet_service_name", ""))) > 0
 }
 
 _accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "accept"]
 
-# accept policies whose destination includes a WAN-role interface (traffic outbound to the Internet)
-_wan_accept_policies := [p |
-	some p in _accept_policies
-	count(_names(object.get(p, "dstintf", [])) & _wan_names) > 0
+# Where a policy's outgoing interface leads. FortiOS takes the name of an interface, of a zone (config system zone,
+# whose `interface` lists the members), of an SD-WAN zone (config system sdwan: `zone` holds the names, each of
+# `members` its interface and its zone, virtual-wan-link unless set) or "any".
+_interface_names := {i.name | some i in input.fortigate_config.system.interface}
+
+_sdwan := object.get(input.fortigate_config.system, "sdwan", {})
+
+_sdwan_zone_names := {z.name | some z in object.get(_sdwan, "zone", []); is_string(z.name)} | {"virtual-wan-link"}
+
+_sdwan_members := [{"interface": m.interface, "zone": object.get(m, "zone", "virtual-wan-link")} |
+	some m in object.get(_sdwan, "members", [])
 ]
 
+# the interfaces behind a name; undefined for a name that cannot be resolved: an unknown one, a zone sent without
+# its members, or a zone with a member that is no collected interface
+_egress(name) := {name} if name in _interface_names
+
+# a zone's members: names (the CLI `set interface "port1" "port2"`, as text or a list) or the REST API's objects
+# [{"interface-name": "port1"}] (interface_name once flattened); an object with neither key, or with both, is unreadable
+_zone_members(v) := _names(v) if is_string(v)
+
+_zone_members(v) := {n | some x in v; n := _zone_member(x)} if {
+	is_array(v)
+	every x in v { _zone_member(x) }
+}
+
+_zone_member(x) := sprintf("%v", [x]) if _name_ok(x)
+
+_zone_member(x) := x[k] if {
+	is_object(x)
+	ks := {k | some k in ["interface-name", "interface_name"]; k in object.keys(x)}
+	count(ks) == 1
+	some k in ks
+	_name_ok(x[k])
+}
+
+_egress(name) := members if {
+	not name in _interface_names
+	some z in input.fortigate_config.system.zone
+	z.name == name
+	members := _zone_members(z.interface)
+	count(members - _interface_names) == 0
+}
+
+_egress(name) := members if {
+	not name in _interface_names
+	name in _sdwan_zone_names
+	members := {m.interface | some m in _sdwan_members; m.zone == name}
+	count(members) > 0
+	count(members - _interface_names) == 0
+}
+
+_egress("any") := _wan_names
+
+_wan_facing(p) if {
+	some n in _names(p.dstintf)
+	count(_egress(n) & _wan_names) > 0
+}
+
+# the outgoing interface names of accept policies that nothing collected resolves: the policy cannot be judged
+_unresolved_egress contains {"policy": object.get(p, "policyid", i), "name": n} if {
+	some i, p in input.fortigate_config.firewall.policy
+	lower(_policy_action(p)) == "accept"
+	some n in _names(p.dstintf)
+	not _egress_known(n)
+}
+
+_egress_known(n) if count(_egress(n)) >= 0
+
+_v_security_profiles contains sprintf("%s: evidence missing — firewall policy %v was not judged: its outgoing interface %q is no collected interface, zone with its members (system.zone[].interface) or SD-WAN zone with its members (system.sdwan.members[])", [id, u.policy, u.name]) if {
+	some u in _unresolved_egress
+	some id in ["4.1.1", "4.3.3"]
+}
+
+# accept policies that lead to a WAN-role interface (traffic outbound to the Internet)
+_wan_accept_policies := [p |
+	some p in _accept_policies
+	_wan_facing(p)
+]
+
+# a reserved management interface: its name, or the CLI object that holds it
+_mgmt_interface_ok(m) if {
+	is_string(m)
+	trim_space(m) != ""
+}
+
+_mgmt_interface_ok(m) if {
+	is_string(m.interface)
+	trim_space(m.interface) != ""
+}
+
 _restricted_trusthosts(a) if {
-	hs := {h | some h in object.get(a, "trusthosts", []); not h in {"0.0.0.0 0.0.0.0", "0.0.0.0/0"}}
+	is_array(a.trusthosts)
+	every h in a.trusthosts { _name_ok(h) }
+	hs := {h | some h in a.trusthosts; not h in {"0.0.0.0 0.0.0.0", "0.0.0.0/0"}}
 	count(hs) > 0
 }
 
@@ -209,10 +333,11 @@ _botnet_block_sensors := {s.name | some s in input.fortigate_config.ips.sensor; 
 
 _av_protocols := {"http", "ftp", "imap", "pop3", "smtp", "mapi", "nntp", "cifs", "ssh"}
 
+# CIS 4.2.3: "for each traffic protocol, set outbreak-prevention block". FortiOS leaves a protocol block out of `show`
+# when every value in it is the default, and the default of outbreak-prevention is disable, so a protocol the profile
+# does not send is judged as not blocked.
 _outbreak_blocked(prof) if {
-	protos := [v | some k, v in prof; k in _av_protocols]
-	count(protos) > 0
-	every v in protos { object.get(v, "outbreak_prevention", "") == "block" }
+	every k in _av_protocols { object.get(object.get(prof, k, {}), "outbreak_prevention", "") == "block" }
 }
 
 _proxy_cdr(prof) if {
@@ -977,7 +1102,9 @@ default r_2_5_3 := false
 
 r_2_5_3 if {
 	input.fortigate_config.system.ha.ha_mgmt_status == "enable"
-	count(object.get(input.fortigate_config.system.ha, "ha_mgmt_interfaces", [])) > 0
+	is_array(input.fortigate_config.system.ha.ha_mgmt_interfaces)
+	count(input.fortigate_config.system.ha.ha_mgmt_interfaces) > 0
+	every m in input.fortigate_config.system.ha.ha_mgmt_interfaces { _mgmt_interface_ok(m) }
 }
 
 r_2_5_3 if {
@@ -1038,7 +1165,7 @@ _v_firewall contains "3.1: unused policies must be reviewed regularly (manual re
 default r_3_2 := false
 
 r_3_2 if {
-	every p in _accept_policies { not "all" in {lower(s) | some s in _names(object.get(p, "service", []))} }
+	every p in _accept_policies { _services_not_all(p) }
 }
 
 default e_3_2 := false
@@ -1046,7 +1173,7 @@ default e_3_2 := false
 e_3_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_firewall contains "3.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1071,7 +1198,7 @@ default e_3_3 := false
 e_3_3 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_firewall contains "3.3: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1095,7 +1222,7 @@ default e_3_4 := false
 e_3_4 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_firewall contains "3.4: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1120,7 +1247,7 @@ default e_4_1_1 := false
 e_4_1_1 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 	is_array(input.fortigate_config.system.interface)
 	count(_wan_interfaces) > 0
 	is_array(input.fortigate_config.ips.sensor)
@@ -1147,7 +1274,7 @@ default e_4_1_2 := false
 e_4_1_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_security_profiles contains "4.1.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1193,7 +1320,7 @@ default e_4_2_2 := false
 e_4_2_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_security_profiles contains "4.2.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1379,7 +1506,7 @@ default e_4_3_3 := false
 e_4_3_3 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 	is_array(input.fortigate_config.system.interface)
 	count(_wan_interfaces) > 0
 }
@@ -1505,7 +1632,7 @@ default e_4_5_4 := false
 e_4_5_4 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_security_profiles contains "4.5.4: evidence missing — fortigate_config.firewall.policy not collected" if {

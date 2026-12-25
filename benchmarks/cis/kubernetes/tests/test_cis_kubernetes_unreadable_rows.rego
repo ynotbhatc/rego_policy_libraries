@@ -58,3 +58,15 @@ test_kubelet_authorization_mode if {
 		startswith(m, "4.2.2: ")
 	}
 }
+
+# 3.2.1: a rule that is not an object with a level records nothing; it used to count as a rule
+test_audit_policy_rule_must_name_a_level if {
+	every rule in [null, "unreadable", {}, {"level": "banana"}] {
+		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/api_server/audit_policy/rules/0", "value": rule}])
+		"3.2.1: kube-apiserver --audit-policy-file must be given and the file must hold a Policy with rules" in vs
+	}
+	every level in ["None", "Metadata", "Request", "RequestResponse"] {
+		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/api_server/audit_policy/rules/0", "value": {"level": level}}])
+		not "3.2.1: kube-apiserver --audit-policy-file must be given and the file must hold a Policy with rules" in vs
+	}
+}

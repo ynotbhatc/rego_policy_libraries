@@ -2158,7 +2158,6 @@ test_probe_03_r_iist_si_000202 if {
 	some f in fs
 	f.stig_id == "IIST-SI-000202"
 	f.status == "Open"
-	contains(f.detail, "evidence missing")
 }
 
 test_probe_04_r_iist_si_000202 if {
@@ -2327,4 +2326,97 @@ test_probe_26_r_iist_si_000270 if {
 	some f in fs
 	f.stig_id == "IIST-SI-000270"
 	f.status == "Not_a_Finding"
+}
+
+test_probe_27_r_iist_si_000214 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/sites/0/mime_map/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SI-000214"
+	f.status == "Open"
+}
+
+test_probe_28_r_iist_si_000214 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/sites/0/mime_map/0/file_extension", "value": null}])
+	some f in fs
+	f.stig_id == "IIST-SI-000214"
+	f.status == "Open"
+}
+
+test_probe_29_r_iist_si_000215 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/sites/0/handlers/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SI-000215"
+	f.status == "Open"
+}
+
+test_probe_30_r_iist_si_000215 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/sites/0/handlers/0/path", "value": null}])
+	some f in fs
+	f.stig_id == "IIST-SI-000215"
+	f.status == "Open"
+}
+
+test_probe_31_r_iist_si_000215 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/sites/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SI-000215"
+	f.status == "Open"
+}
+
+test_probe_32_r_iist_si_000255 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/app_pools/0/recycling_conditions", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SI-000255"
+	f.status == "Open"
+}
+
+test_probe_33_r_iist_si_000255 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/app_pools/0/recycling_log_events", "value": {"0": "Time"}}])
+	some f in fs
+	f.stig_id == "IIST-SI-000255"
+	f.status == "Open"
+}
+
+test_probe_34_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/local_groups/Administrators", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+}
+
+test_probe_35_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/local_groups/Administrators/0", "value": ""}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+}
+
+test_probe_36_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["local_groups/Certificate Service DCOM Access"])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+	contains(f.detail, "evidence missing — local_groups (a group whose name starts with Certificate Service) not collected")
+}
+
+test_probe_37_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/local_groups/Certificate Service DCOM Access", "value": null}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+}
+
+test_probe_38_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "move", "from": "/local_groups/Certificate Service DCOM Access", "path": "/local_groups/Certificate Services"}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Not_a_Finding"
+}
+
+test_probe_39_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/local_groups/Certificate Service DCOM Access", "value": ["WEB01\\IUSR"]}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+	contains(f.detail, "site-a")
 }

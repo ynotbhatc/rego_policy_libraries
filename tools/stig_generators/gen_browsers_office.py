@@ -44,6 +44,7 @@ import copy, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_windows import rego_ident, esc, write_module, opa_fmt  # noqa: E402
+from evidence_guard import guard as guard_evidence  # noqa: E402
 from gen_k8s import ALIAS_TMPL  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1028,8 +1029,21 @@ programs_valid if {
 		nonempty_string(p.application)
 		is_string(p.executable)
 		endswith(lower(p.executable), ".exe")
+		app_matches_executable(p)
 	}
 }
+
+# The executable of an Office application names it: an entry whose executable is one of these and whose application
+# is another name is mislabelled, and the per-application keys would be looked up under the wrong name (2026-12-25).
+office_executables := {
+	"msaccess.exe": "access", "excel.exe": "excel", "infopath.exe": "infopath", "outlook.exe": "outlook",
+	"powerpnt.exe": "powerpoint", "winproj.exe": "project", "mspub.exe": "publisher", "visio.exe": "visio",
+	"winword.exe": "word", "onenote.exe": "onenote",
+}
+
+app_matches_executable(p) if not lower(p.executable) in object.keys(office_executables)
+
+app_matches_executable(p) if lower(trim_space(p.application)) == office_executables[lower(p.executable)]
 
 # "Disable UI extending from documents and templates" names nine applications; each writes its own subkey
 toolbar_apps := {@APPS@}
@@ -1541,6 +1555,7 @@ def emit(cat_key):
               "\treport.summary.fully_compliant == true", "}", ""]
     written.append(write_module(os.path.join(outdir, "tests", f"test_stig_{d}.rego"), t))
     opa_fmt(written)
+    guard_evidence(outdir)
     print(f"{cat_key} -> {d}: {ver} ({cat['release_date']}): {n} of {len(cat['rules'])} rules ({cat1} CAT I): "
           f"{kinds['machine']} machine, {kinds['machine+attestation']} machine+attestation, {kinds['attestation']} attestation; "
           f"{derived} extractor-derived, {hand} hand entries")

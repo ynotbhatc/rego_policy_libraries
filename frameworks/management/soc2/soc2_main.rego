@@ -544,6 +544,20 @@ _common_criteria_checks := {
 _commitment(key) := v if {
 	v := input.soc2.commitments[key]
 	is_number(v)
+	_commitment_made(key, v)
+}
+
+# A retention, an interval or an idle limit of 0 commits to nothing.
+_commitment_made(key, v) if {
+	regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v > 0
+}
+
+_commitment_made(key, v) if {
+	not regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v >= 0
 }
 
 _observed(path) := v if {
@@ -561,7 +575,10 @@ backup_recovery_infrastructure if {
 
 default recovery_plan_tested := false
 
-recovery_plan_tested if _observed(["backup", "recovery_testing", "frequency_days"]) <= _commitment("recovery_test_interval_days")
+recovery_plan_tested if {
+	_observed(["backup", "recovery_testing", "frequency_days"]) > 0 # 0 or less: no interval
+	_observed(["backup", "recovery_testing", "frequency_days"]) <= _commitment("recovery_test_interval_days")
+}
 
 default capacity_managed := false
 
@@ -654,6 +671,8 @@ default breach_notification_within_commitments := false
 
 breach_notification_within_commitments if {
 	input.privacy.breach_notification.procedures_documented == true
+	_observed(["privacy", "breach_notification", "timeline_compliance", "authorities"]) >= 0
+	_observed(["privacy", "breach_notification", "timeline_compliance", "individuals"]) >= 0
 	_observed(["privacy", "breach_notification", "timeline_compliance", "authorities"]) <= _commitment("breach_notice_hours_authorities")
 	_observed(["privacy", "breach_notification", "timeline_compliance", "individuals"]) <= _commitment("breach_notice_hours_individuals")
 }

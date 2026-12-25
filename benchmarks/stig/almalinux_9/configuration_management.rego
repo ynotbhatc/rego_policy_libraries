@@ -3678,109 +3678,360 @@ finding_alma_09_051940 := {
 	"fix_text": "Create a separate file system for the audit data path (e.g. /var/log/audit) and mount it in /etc/fstab",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "aide.check_output" if {
+	v := input.aide.check_output
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "aide.check_output" if {
+	trim_space(input.aide.check_output) == ""
+}
+
+_unreadable contains "aide.schedule[]" if {
+	some v1 in input.aide.schedule
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "dconf_locks.automount_open[]" if {
+	some v1 in input.dconf_locks.automount_open
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "disk_encryption.filesystems[].mount" if {
+	some v1 in input.disk_encryption.filesystems
+	v := v1.mount
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "disk_encryption.filesystems[].mount" if {
+	some v1 in input.disk_encryption.filesystems
+	not "mount" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[]" if {
+	some v1 in input.filesystem_mounts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "filesystem_mounts[].device" if {
+	some v1 in input.filesystem_mounts
+	v := v1.device
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].device" if {
+	some v1 in input.filesystem_mounts
+	trim_space(v1.device) == ""
+}
+
+_unreadable contains "filesystem_mounts[].device" if {
+	some v1 in input.filesystem_mounts
+	not "device" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].fstype" if {
+	some v1 in input.filesystem_mounts
+	v := v1.fstype
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].fstype" if {
+	some v1 in input.filesystem_mounts
+	not "fstype" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	v := v1.mount
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	trim_space(v1.mount) == ""
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	not "mount" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].options" if {
+	some v1 in input.filesystem_mounts
+	v := v1.options
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "filesystem_mounts[].options" if {
+	some v1 in input.filesystem_mounts
+	not "options" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].options[]" if {
+	some v1 in input.filesystem_mounts
+	some v2 in v1.options
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "fstab[].fs_type" if {
+	some v1 in input.fstab
+	trim_space(v1.fs_type) == ""
+}
+
+_unreadable contains "grub.kernel_args[]" if {
+	count(input.grub.kernel_args) > 0
+	every x in input.grub.kernel_args {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "grub.superusers" if {
+	v := input.grub.superusers
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "gui_installed" if {
+	v := input.gui_installed
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "limits_conf.core[].value" if {
+	some v1 in input.limits_conf.core
+	not "value" in object.keys(v1)
+}
+
+_unreadable contains "pam_d" if {
+	v := input.pam_d
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "pam_d.password-auth" if {
+	v := input.pam_d["password-auth"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "pam_d.password-auth[]" if {
+	some v1 in input.pam_d["password-auth"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "pam_d.system-auth" if {
+	v := input.pam_d["system-auth"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "pam_d.system-auth[]" if {
+	some v1 in input.pam_d["system-auth"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "selinux" if {
+	v := input.selinux
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "selinux.getenforce" if {
+	v := input.selinux.getenforce
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "selinux.policy" if {
+	v := input.selinux.policy
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "selinux.policy" if {
+	trim_space(input.selinux.policy) == ""
+}
+
+_unreadable contains "usb_peripherals" if {
+	v := input.usb_peripherals
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "usb_peripherals[]" if {
+	some v1 in input.usb_peripherals
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "usbguard_rules[]" if {
+	some v1 in input.usbguard_rules
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "usbguard_rules[]" if {
+	count(input.usbguard_rules) > 0
+	every x in input.usbguard_rules {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "virtual_machine" if {
+	v := input.virtual_machine
+	not type_name(v) in {"boolean"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"aide.check_output": {"ALMA-09-045340"},
+	"aide.schedule[]": {"ALMA-09-045450"},
+	"dconf_locks.automount_open[]": {"ALMA-09-035000"},
+	"disk_encryption.filesystems[].mount": {"ALMA-09-041600"},
+	"filesystem_mounts": {"ALMA-09-014870", "ALMA-09-014980", "ALMA-09-023780", "ALMA-09-025100", "ALMA-09-025320", "ALMA-09-025430", "ALMA-09-025540", "ALMA-09-025980", "ALMA-09-026090", "ALMA-09-026200", "ALMA-09-026310", "ALMA-09-026420", "ALMA-09-026530", "ALMA-09-026640", "ALMA-09-026750", "ALMA-09-026860", "ALMA-09-026970", "ALMA-09-027080", "ALMA-09-027190", "ALMA-09-027300", "ALMA-09-027410", "ALMA-09-027520", "ALMA-09-027630", "ALMA-09-027740", "ALMA-09-027850", "ALMA-09-027960", "ALMA-09-028070", "ALMA-09-028180", "ALMA-09-051940"},
+	"filesystem_mounts[]": {"ALMA-09-014870", "ALMA-09-014980", "ALMA-09-023780", "ALMA-09-025100", "ALMA-09-025320", "ALMA-09-025430", "ALMA-09-025540", "ALMA-09-025980", "ALMA-09-026090", "ALMA-09-026200", "ALMA-09-026310", "ALMA-09-026420", "ALMA-09-026530", "ALMA-09-026640", "ALMA-09-026750", "ALMA-09-026860", "ALMA-09-026970", "ALMA-09-027080", "ALMA-09-027190", "ALMA-09-027300", "ALMA-09-027410", "ALMA-09-027520", "ALMA-09-027630", "ALMA-09-027740", "ALMA-09-027850", "ALMA-09-027960", "ALMA-09-028070", "ALMA-09-028180", "ALMA-09-051940"},
+	"filesystem_mounts[].device": {"ALMA-09-023780"},
+	"filesystem_mounts[].fstype": {"ALMA-09-026200"},
+	"filesystem_mounts[].mount": {"ALMA-09-014870", "ALMA-09-014980", "ALMA-09-023780", "ALMA-09-025100", "ALMA-09-025320", "ALMA-09-025430", "ALMA-09-025540", "ALMA-09-025980", "ALMA-09-026090", "ALMA-09-026200", "ALMA-09-026310", "ALMA-09-026420", "ALMA-09-026530", "ALMA-09-026640", "ALMA-09-026750", "ALMA-09-026860", "ALMA-09-026970", "ALMA-09-027080", "ALMA-09-027190", "ALMA-09-027300", "ALMA-09-027410", "ALMA-09-027520", "ALMA-09-027630", "ALMA-09-027740", "ALMA-09-027850", "ALMA-09-027960", "ALMA-09-028070", "ALMA-09-028180", "ALMA-09-051940"},
+	"filesystem_mounts[].options": {"ALMA-09-014870", "ALMA-09-023780", "ALMA-09-025980", "ALMA-09-026090", "ALMA-09-026200", "ALMA-09-026310", "ALMA-09-026420", "ALMA-09-026530", "ALMA-09-026640", "ALMA-09-026750", "ALMA-09-026860", "ALMA-09-026970", "ALMA-09-027080", "ALMA-09-027190", "ALMA-09-027300", "ALMA-09-027410", "ALMA-09-027520", "ALMA-09-027630", "ALMA-09-027740", "ALMA-09-027850", "ALMA-09-027960", "ALMA-09-028070", "ALMA-09-028180"},
+	"filesystem_mounts[].options[]": {"ALMA-09-014870", "ALMA-09-023780", "ALMA-09-025980", "ALMA-09-026090", "ALMA-09-026200", "ALMA-09-026310", "ALMA-09-026420", "ALMA-09-026530", "ALMA-09-026640", "ALMA-09-026750", "ALMA-09-026860", "ALMA-09-026970", "ALMA-09-027080", "ALMA-09-027190", "ALMA-09-027300", "ALMA-09-027410", "ALMA-09-027520", "ALMA-09-027630", "ALMA-09-027740", "ALMA-09-027850", "ALMA-09-027960", "ALMA-09-028070", "ALMA-09-028180"},
+	"fstab[].fs_type": {"ALMA-09-023120", "ALMA-09-023230", "ALMA-09-023450"},
+	"grub.kernel_args[]": {"ALMA-09-013550", "ALMA-09-024110", "ALMA-09-025650", "ALMA-09-044680", "ALMA-09-047980"},
+	"grub.superusers": {"ALMA-09-006400"},
+	"gui_installed": {"ALMA-09-001120", "ALMA-09-001450", "ALMA-09-012230", "ALMA-09-014430", "ALMA-09-015420", "ALMA-09-021910", "ALMA-09-034890", "ALMA-09-035000"},
+	"limits_conf.core[].value": {"ALMA-09-011240"},
+	"pam_d": {"ALMA-09-008380"},
+	"pam_d.password-auth": {"ALMA-09-008380"},
+	"pam_d.password-auth[]": {"ALMA-09-008380"},
+	"pam_d.system-auth": {"ALMA-09-008380"},
+	"pam_d.system-auth[]": {"ALMA-09-008380"},
+	"selinux": {"ALMA-09-008380", "ALMA-09-045230"},
+	"selinux.getenforce": {"ALMA-09-008380"},
+	"selinux.policy": {"ALMA-09-008380", "ALMA-09-045230"},
+	"usb_peripherals": {"ALMA-09-035210", "ALMA-09-035220", "ALMA-09-035440"},
+	"usb_peripherals[]": {"ALMA-09-035210", "ALMA-09-035220", "ALMA-09-035440"},
+	"usbguard_rules": {"ALMA-09-035440"},
+	"usbguard_rules[]": {"ALMA-09-035440"},
+	"virtual_machine": {"ALMA-09-035210", "ALMA-09-035220", "ALMA-09-035440"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_alma_09_006620,
-	finding_alma_09_006730,
-	finding_alma_09_015420,
-	finding_alma_09_041600,
-	finding_alma_09_040060,
-	finding_alma_09_004420,
-	finding_alma_09_045125,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_006620,
+		finding_alma_09_006730,
+		finding_alma_09_015420,
+		finding_alma_09_041600,
+		finding_alma_09_040060,
+		finding_alma_09_004420,
+		finding_alma_09_045125,
+	]
 ]
 
-cat_ii_findings := [
-	finding_alma_09_001120,
-	finding_alma_09_001450,
-	finding_alma_09_006400,
-	finding_alma_09_006950,
-	finding_alma_09_008380,
-	finding_alma_09_008710,
-	finding_alma_09_012230,
-	finding_alma_09_013550,
-	finding_alma_09_014320,
-	finding_alma_09_014430,
-	finding_alma_09_014870,
-	finding_alma_09_014980,
-	finding_alma_09_021910,
-	finding_alma_09_022680,
-	finding_alma_09_022790,
-	finding_alma_09_022900,
-	finding_alma_09_023120,
-	finding_alma_09_023230,
-	finding_alma_09_023450,
-	finding_alma_09_023780,
-	finding_alma_09_024110,
-	finding_alma_09_024440,
-	finding_alma_09_025100,
-	finding_alma_09_025320,
-	finding_alma_09_025430,
-	finding_alma_09_025540,
-	finding_alma_09_025650,
-	finding_alma_09_025980,
-	finding_alma_09_026090,
-	finding_alma_09_026200,
-	finding_alma_09_026310,
-	finding_alma_09_026420,
-	finding_alma_09_026530,
-	finding_alma_09_026640,
-	finding_alma_09_026750,
-	finding_alma_09_026860,
-	finding_alma_09_026970,
-	finding_alma_09_027080,
-	finding_alma_09_027190,
-	finding_alma_09_027300,
-	finding_alma_09_027410,
-	finding_alma_09_027520,
-	finding_alma_09_027630,
-	finding_alma_09_027740,
-	finding_alma_09_027850,
-	finding_alma_09_027960,
-	finding_alma_09_028070,
-	finding_alma_09_028180,
-	finding_alma_09_029610,
-	finding_alma_09_029830,
-	finding_alma_09_030050,
-	finding_alma_09_030270,
-	finding_alma_09_031370,
-	finding_alma_09_034890,
-	finding_alma_09_035000,
-	finding_alma_09_035210,
-	finding_alma_09_035220,
-	finding_alma_09_035440,
-	finding_alma_09_042040,
-	finding_alma_09_044680,
-	finding_alma_09_044790,
-	finding_alma_09_045230,
-	finding_alma_09_045450,
-	finding_alma_09_047980,
-	finding_alma_09_011350,
-	finding_alma_09_011460,
-	finding_alma_09_011570,
-	finding_alma_09_045340,
-	finding_alma_09_006290,
-	finding_alma_09_011240,
-	finding_alma_09_007060,
-	finding_alma_09_007170,
-	finding_alma_09_011680,
-	finding_alma_09_021800,
-	finding_alma_09_023010,
-	finding_alma_09_040720,
-	finding_alma_09_040830,
-	finding_alma_09_040940,
-	finding_alma_09_041050,
-	finding_alma_09_041160,
-	finding_alma_09_044900,
-	finding_alma_09_029940,
-	finding_alma_09_030160,
-	finding_alma_09_030380,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_001120,
+		finding_alma_09_001450,
+		finding_alma_09_006400,
+		finding_alma_09_006950,
+		finding_alma_09_008380,
+		finding_alma_09_008710,
+		finding_alma_09_012230,
+		finding_alma_09_013550,
+		finding_alma_09_014320,
+		finding_alma_09_014430,
+		finding_alma_09_014870,
+		finding_alma_09_014980,
+		finding_alma_09_021910,
+		finding_alma_09_022680,
+		finding_alma_09_022790,
+		finding_alma_09_022900,
+		finding_alma_09_023120,
+		finding_alma_09_023230,
+		finding_alma_09_023450,
+		finding_alma_09_023780,
+		finding_alma_09_024110,
+		finding_alma_09_024440,
+		finding_alma_09_025100,
+		finding_alma_09_025320,
+		finding_alma_09_025430,
+		finding_alma_09_025540,
+		finding_alma_09_025650,
+		finding_alma_09_025980,
+		finding_alma_09_026090,
+		finding_alma_09_026200,
+		finding_alma_09_026310,
+		finding_alma_09_026420,
+		finding_alma_09_026530,
+		finding_alma_09_026640,
+		finding_alma_09_026750,
+		finding_alma_09_026860,
+		finding_alma_09_026970,
+		finding_alma_09_027080,
+		finding_alma_09_027190,
+		finding_alma_09_027300,
+		finding_alma_09_027410,
+		finding_alma_09_027520,
+		finding_alma_09_027630,
+		finding_alma_09_027740,
+		finding_alma_09_027850,
+		finding_alma_09_027960,
+		finding_alma_09_028070,
+		finding_alma_09_028180,
+		finding_alma_09_029610,
+		finding_alma_09_029830,
+		finding_alma_09_030050,
+		finding_alma_09_030270,
+		finding_alma_09_031370,
+		finding_alma_09_034890,
+		finding_alma_09_035000,
+		finding_alma_09_035210,
+		finding_alma_09_035220,
+		finding_alma_09_035440,
+		finding_alma_09_042040,
+		finding_alma_09_044680,
+		finding_alma_09_044790,
+		finding_alma_09_045230,
+		finding_alma_09_045450,
+		finding_alma_09_047980,
+		finding_alma_09_011350,
+		finding_alma_09_011460,
+		finding_alma_09_011570,
+		finding_alma_09_045340,
+		finding_alma_09_006290,
+		finding_alma_09_011240,
+		finding_alma_09_007060,
+		finding_alma_09_007170,
+		finding_alma_09_011680,
+		finding_alma_09_021800,
+		finding_alma_09_023010,
+		finding_alma_09_040720,
+		finding_alma_09_040830,
+		finding_alma_09_040940,
+		finding_alma_09_041050,
+		finding_alma_09_041160,
+		finding_alma_09_044900,
+		finding_alma_09_029940,
+		finding_alma_09_030160,
+		finding_alma_09_030380,
+	]
 ]
 
-cat_iii_findings := [
-	finding_alma_09_051940,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_051940,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

@@ -53,13 +53,21 @@ compliant_means_nothing_failed(r) if {
 	r.control_result_counts.not_attested == 0
 }
 
+# no recommendation failed and the report is not compliant, because no profile was selected: that finding is the one
+# failed control, beside the recommendations
+profile_finding(r) := 1 if {
+	r.profile == "unrecognised"
+	c := r.control_result_counts
+	(c.fail + c.evidence_missing) + c.not_attested == 0
+} else := 0
+
 # passed + failed + not applicable == total, in the report's own fields
 counts_add_up(r) if {
 	c := r.control_result_counts
 	r.passed_controls + r.failed_controls == r.total_controls
-	r.total_controls + c.not_applicable == r.standard_total
+	(r.total_controls - profile_finding(r)) + c.not_applicable == r.standard_total
 	r.passed_controls == c.pass
-	r.failed_controls == (c.fail + c.evidence_missing) + c.not_attested
+	r.failed_controls - profile_finding(r) == (c.fail + c.evidence_missing) + c.not_attested
 	sum([n | some _, n in c]) == r.standard_total
 	count(r.control_results) == r.standard_total
 	r.failed_controls <= r.total_controls

@@ -72,15 +72,15 @@ length_requirements_met if {
 }
 
 minimum_length_for_role := 14 if {
-	input.user.role in ["admin", "privileged", "service_account", "database_admin"]
+	_word(input.user.role) in ["admin", "privileged", "service_account", "database_admin"]
 }
 
 minimum_length_for_role := 12 if {
-	input.user.role in ["standard", "contractor", "guest"]
+	_word(input.user.role) in ["standard", "contractor", "guest"]
 }
 
 minimum_length_for_role := 16 if {
-	input.user.role in ["system_admin", "security_admin", "compliance_officer"]
+	_word(input.user.role) in ["system_admin", "security_admin", "compliance_officer"]
 }
 
 # Password Complexity Requirements
@@ -119,6 +119,9 @@ character_class_present(password, "special") if {
 history_requirements_met if {
 	is_string(input.password.value_hash)
 	is_array(input.user.password_history)
+	every entry in input.user.password_history {
+		is_string(entry.hash) # an entry without its hash could be the candidate
+	}
 	not password_in_history
 }
 
@@ -157,11 +160,11 @@ days_since_last_change := (time.now_ns() - date_ns(input.user.last_password_chan
 default maximum_password_age := 90
 
 maximum_password_age := 60 if {
-	input.user.role in ["admin", "privileged", "service_account"]
+	_word(input.user.role) in ["admin", "privileged", "service_account"]
 }
 
 maximum_password_age := 45 if {
-	input.user.role in ["system_admin", "security_admin", "compliance_officer"]
+	_word(input.user.role) in ["system_admin", "security_admin", "compliance_officer"]
 }
 
 changed_too_recently if {
@@ -239,11 +242,13 @@ common_passwords := {
 # Service Account Specific Rules
 # Corporate Policy: "Service accounts have additional restrictions"
 service_account_compliant if {
-	input.user.role != "service_account"
+	# the role must be stated: null, or a boolean written as text, does not say that the account is no service account
+	is_string(input.user.role)
+	not _word(input.user.role) in {"service_account", "", "true", "false", "yes", "no", "null"}
 }
 
 service_account_compliant if {
-	input.user.role == "service_account"
+	_word(input.user.role) == "service_account"
 	service_account_length_met
 	service_account_entropy_met
 	not contains_predictable_patterns
@@ -341,7 +346,7 @@ password_strength_score := score if {
 # Map password policy to compliance frameworks
 pci_dss_password_compliant if {
 	password_compliant
-	input.user.access_level in ["cardholder_data", "payment_processing"]
+	_word(input.user.access_level) in ["cardholder_data", "payment_processing"]
 	is_number(input.password.length)
 	input.password.length >= 12
 	is_number(character_classes_used)
@@ -350,7 +355,7 @@ pci_dss_password_compliant if {
 
 sox_password_compliant if {
 	password_compliant
-	input.user.access_level in ["financial_reporting", "sox_relevant"]
+	_word(input.user.access_level) in ["financial_reporting", "sox_relevant"]
 	is_number(input.password.length)
 	input.password.length >= 14
 	is_number(maximum_password_age)
@@ -432,3 +437,8 @@ policy_metadata := {
 # hashes; the fake would never match). Removed. The reuse check now expects the
 # caller to pre-hash `input.password.value` using the same algorithm as the
 # password history and pass it in as `input.password.value_hash`.
+
+# A word as it is compared: without letter case, blanks and hyphens. "Production" is production, "Terminated" terminated.
+_word(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if {
+	is_string(v)
+} else := null

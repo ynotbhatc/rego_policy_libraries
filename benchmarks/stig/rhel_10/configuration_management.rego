@@ -1038,41 +1038,128 @@ finding_rhel_10_000520 := {
 	"fix_text": "Create a separate file system for the audit data path (e.g. /var/log/audit) and mount it in /etc/fstab",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "aide.check_output" if {
+	v := input.aide.check_output
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "aide.check_output" if {
+	trim_space(input.aide.check_output) == ""
+}
+
+_unreadable contains "aide.rule_lines[]" if {
+	some v1 in input.aide.rule_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "aide.schedule[]" if {
+	some v1 in input.aide.schedule
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[]" if {
+	some v1 in input.filesystem_mounts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	v := v1.mount
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	not "mount" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].options" if {
+	some v1 in input.filesystem_mounts
+	v := v1.options
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "filesystem_mounts[].options[]" if {
+	some v1 in input.filesystem_mounts
+	some v2 in v1.options
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "ssh_config.Banner" if {
+	v := input.ssh_config.Banner
+	not type_name(v) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"aide.check_output": {"RHEL-10-200630"},
+	"aide.rule_lines[]": {"RHEL-10-200632"},
+	"aide.schedule[]": {"RHEL-10-200633"},
+	"filesystem_mounts[]": {"RHEL-10-000520", "RHEL-10-000540", "RHEL-10-000560", "RHEL-10-400355", "RHEL-10-400360", "RHEL-10-400365"},
+	"filesystem_mounts[].mount": {"RHEL-10-000520", "RHEL-10-000540", "RHEL-10-000560", "RHEL-10-400355", "RHEL-10-400360", "RHEL-10-400365"},
+	"filesystem_mounts[].options": {"RHEL-10-400355", "RHEL-10-400360", "RHEL-10-400365"},
+	"filesystem_mounts[].options[]": {"RHEL-10-400355", "RHEL-10-400360", "RHEL-10-400365"},
+	"ssh_config.Banner": {"RHEL-10-700010"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_10_700960,
-	finding_rhel_10_000500,
-	finding_rhel_10_300010,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_700960,
+		finding_rhel_10_000500,
+		finding_rhel_10_300010,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_10_700040,
-	finding_rhel_10_701030,
-	finding_rhel_10_701040,
-	finding_rhel_10_800030,
-	finding_rhel_10_800050,
-	finding_rhel_10_200633,
-	finding_rhel_10_400355,
-	finding_rhel_10_400360,
-	finding_rhel_10_400365,
-	finding_rhel_10_700400,
-	finding_rhel_10_701130,
-	finding_rhel_10_700850,
-	finding_rhel_10_000560,
-	finding_rhel_10_700420,
-	finding_rhel_10_700830,
-	finding_rhel_10_000540,
-	finding_rhel_10_700010,
-	finding_rhel_10_200630,
-	finding_rhel_10_600000,
-	finding_rhel_10_200632,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_700040,
+		finding_rhel_10_701030,
+		finding_rhel_10_701040,
+		finding_rhel_10_800030,
+		finding_rhel_10_800050,
+		finding_rhel_10_200633,
+		finding_rhel_10_400355,
+		finding_rhel_10_400360,
+		finding_rhel_10_400365,
+		finding_rhel_10_700400,
+		finding_rhel_10_701130,
+		finding_rhel_10_700850,
+		finding_rhel_10_000560,
+		finding_rhel_10_700420,
+		finding_rhel_10_700830,
+		finding_rhel_10_000540,
+		finding_rhel_10_700010,
+		finding_rhel_10_200630,
+		finding_rhel_10_600000,
+		finding_rhel_10_200632,
+	]
 ]
 
-cat_iii_findings := [
-	finding_rhel_10_000520,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_000520,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

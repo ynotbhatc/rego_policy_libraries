@@ -1961,49 +1961,107 @@ finding_r_cisc_nd_001470 := {
 	"detail": detail_r_cisc_nd_001470,
 }
 
-findings := [
-	finding_r_cisc_nd_000010,
-	finding_r_cisc_nd_000090,
-	finding_r_cisc_nd_000100,
-	finding_r_cisc_nd_000110,
-	finding_r_cisc_nd_000120,
-	finding_r_cisc_nd_000140,
-	finding_r_cisc_nd_000150,
-	finding_r_cisc_nd_000160,
-	finding_r_cisc_nd_000210,
-	finding_r_cisc_nd_000290,
-	finding_r_cisc_nd_000330,
-	finding_r_cisc_nd_000470,
-	finding_r_cisc_nd_000490,
-	finding_r_cisc_nd_000530,
-	finding_r_cisc_nd_000570,
-	finding_r_cisc_nd_000580,
-	finding_r_cisc_nd_000590,
-	finding_r_cisc_nd_000600,
-	finding_r_cisc_nd_000720,
-	finding_r_cisc_nd_000880,
-	finding_r_cisc_nd_000940,
-	finding_r_cisc_nd_000980,
-	finding_r_cisc_nd_001000,
-	finding_r_cisc_nd_001030,
-	finding_r_cisc_nd_001050,
-	finding_r_cisc_nd_001130,
-	finding_r_cisc_nd_001140,
-	finding_r_cisc_nd_001150,
-	finding_r_cisc_nd_001200,
-	finding_r_cisc_nd_001210,
-	finding_r_cisc_nd_001220,
-	finding_r_cisc_nd_001240,
-	finding_r_cisc_nd_001250,
-	finding_r_cisc_nd_001260,
-	finding_r_cisc_nd_001270,
-	finding_r_cisc_nd_001280,
-	finding_r_cisc_nd_001310,
-	finding_r_cisc_nd_001370,
-	finding_r_cisc_nd_001410,
-	finding_r_cisc_nd_001440,
-	finding_r_cisc_nd_001450,
-	finding_r_cisc_nd_001470,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "declared.approved_ca_organizations[]" if {
+	some v1 in input.declared.approved_ca_organizations
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.management_networks[]" if {
+	some v1 in input.declared.management_networks
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.required_features[]" if {
+	some v1 in input.declared.required_features
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.supported_releases[]" if {
+	some v1 in input.declared.supported_releases
+	trim_space(v1) == ""
+}
+
+_unreadable contains "facts.aaa_servers_online[]" if {
+	some v1 in input.facts.aaa_servers_online
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "facts.aaa_servers_online[]" if {
+	some v1 in input.facts.aaa_servers_online
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"declared.approved_ca_organizations[]": {"CISC-ND-001440"},
+	"declared.management_networks[]": {"CISC-ND-000140"},
+	"declared.required_features[]": {"CISC-ND-000470"},
+	"declared.supported_releases[]": {"CISC-ND-001470"},
+	"facts.aaa_servers_online[]": {"CISC-ND-000090", "CISC-ND-000100", "CISC-ND-000110", "CISC-ND-000120", "CISC-ND-000210", "CISC-ND-000330", "CISC-ND-000880", "CISC-ND-000940", "CISC-ND-001240", "CISC-ND-001250", "CISC-ND-001270"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_cisc_nd_000010,
+		finding_r_cisc_nd_000090,
+		finding_r_cisc_nd_000100,
+		finding_r_cisc_nd_000110,
+		finding_r_cisc_nd_000120,
+		finding_r_cisc_nd_000140,
+		finding_r_cisc_nd_000150,
+		finding_r_cisc_nd_000160,
+		finding_r_cisc_nd_000210,
+		finding_r_cisc_nd_000290,
+		finding_r_cisc_nd_000330,
+		finding_r_cisc_nd_000470,
+		finding_r_cisc_nd_000490,
+		finding_r_cisc_nd_000530,
+		finding_r_cisc_nd_000570,
+		finding_r_cisc_nd_000580,
+		finding_r_cisc_nd_000590,
+		finding_r_cisc_nd_000600,
+		finding_r_cisc_nd_000720,
+		finding_r_cisc_nd_000880,
+		finding_r_cisc_nd_000940,
+		finding_r_cisc_nd_000980,
+		finding_r_cisc_nd_001000,
+		finding_r_cisc_nd_001030,
+		finding_r_cisc_nd_001050,
+		finding_r_cisc_nd_001130,
+		finding_r_cisc_nd_001140,
+		finding_r_cisc_nd_001150,
+		finding_r_cisc_nd_001200,
+		finding_r_cisc_nd_001210,
+		finding_r_cisc_nd_001220,
+		finding_r_cisc_nd_001240,
+		finding_r_cisc_nd_001250,
+		finding_r_cisc_nd_001260,
+		finding_r_cisc_nd_001270,
+		finding_r_cisc_nd_001280,
+		finding_r_cisc_nd_001310,
+		finding_r_cisc_nd_001370,
+		finding_r_cisc_nd_001410,
+		finding_r_cisc_nd_001440,
+		finding_r_cisc_nd_001450,
+		finding_r_cisc_nd_001470,
+	]
 ]
 
 default compliant := false

@@ -37,6 +37,12 @@ import rego.v1
 
 default valid := false
 
+# The input document, or {} when there is none: without one no rule below fired and
+# the manifest was valid.
+default _input := {}
+
+_input := input if is_object(input)
+
 # ─── Convenience aliases ──────────────────────────────────────────────────────
 
 _top := input["geisa-application-manifest"]
@@ -113,7 +119,7 @@ _valid_int_range(val, min, max) if {
 
 # 1.1 Root key must exist
 violations contains "Missing required top-level key: 'geisa-application-manifest'" if {
-	not _has_key(input, "geisa-application-manifest")
+	not _has_key(_input, "geisa-application-manifest")
 }
 
 # 1.2 geisa-application-manifest must be an object

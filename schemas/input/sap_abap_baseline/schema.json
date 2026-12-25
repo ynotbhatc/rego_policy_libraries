@@ -10,7 +10,7 @@
   "benchmarks/sap/abap/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.sap_abap_baseline.all_pass_test.all_pass_extended",
+ "x-fixture": "data.sap_abap_baseline.acl_lines_test._green",
  "type": "object",
  "properties": {
   "sap": {

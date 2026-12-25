@@ -75,12 +75,14 @@ class StaleKnownEntryTest(unittest.TestCase):
 
     def run_main(self, known, failures, argv=("--check",)):
         r = bad.Run(eps=["a/main/compliance_report", "a/s1/report"], fixtures={}, failures=failures, stats={
-            "entrypoints": 2, "sections": 1, "with_fixture": 0, "fixtures": 0, "with_refs": 0, "leaves": 0,
-            "cases": 2, "seconds": 0, "fixture_seconds": 0, "scan_seconds": 0, "case_seconds": 0,
+            "entrypoints": 2, "sections": 1, "gates": 0, "with_fixture": 0, "fixtures": 0, "with_refs": 0, "leaves": 0,
+            "cases": 2, "seconds": 0, "fixture_seconds": 0, "scan_seconds": 0, "build_seconds": 0, "case_seconds": 0,
             "probe_seconds": 0}, refs={}, cases={("a.main", "empty"), ("a.s1", "empty")}, excused={},
             section_pkgs={"a.s1"})
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.object(bad, "ACCEPTED", pathlib.Path(d) / "none.txt"), \
+                mock.patch.object(bad, "PENDING", pathlib.Path(d) / "none.txt"), \
+                mock.patch.object(bad, "UNSCORED_CEILING", pathlib.Path(d) / "none.txt"), \
                 mock.patch.object(bad, "run", return_value=r), \
                 mock.patch.object(bad, "load_known", return_value=known), \
                 mock.patch.object(bad, "MIN_ENTRYPOINTS", 0), mock.patch.object(bad, "MIN_CASES", 0), \

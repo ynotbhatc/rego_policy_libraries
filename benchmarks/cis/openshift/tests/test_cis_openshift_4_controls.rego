@@ -583,7 +583,10 @@ test_1_2_1_extra_unauthenticated_binding_needs_attestation if {
 }
 
 test_1_2_7_absent_gate_passes if {
-	not _has_id(b.violations, "1.2.7") with input as _patched([{"op": "remove", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates"}])
+	not _has_id(b.violations, "1.2.7") with input as _patched([
+		{"op": "remove", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates"},
+		{"op": "add", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/api-audiences", "value": ["https://kubernetes.default.svc"]},
+	])
 	_has_id(b.violations, "1.2.7") with input as _patched([{"op": "add", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates", "value": ["APIPriorityAndFairness=maybe"]}])
 	_has_id(b.violations, "1.2.14") with input as _patched([{"op": "add", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates", "value": ["InsecureBindAddress=true"]}])
 }

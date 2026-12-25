@@ -143,6 +143,11 @@
        {
         "id": "enforcement_terraform-SENTINEL-TF-000_obj.10",
         "name": "assessment-objective",
+        "prose": "Malformed plan: %s"
+       },
+       {
+        "id": "enforcement_terraform-SENTINEL-TF-000_obj.11",
+        "name": "assessment-objective",
         "prose": "Malformed plan: '%v' %v"
        }
       ],
@@ -1298,6 +1303,39 @@
       "parts": [
        {
         "id": "enforcement_terraform-enforcement.terraform.plan-29_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_terraform-enforcement.terraform.plan-30",
+      "title": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "enforcement.terraform.plan#30"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "enforcement.terraform.plan#30"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "enforcement.terraform.plan"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4b9641a8-14de-5a7a-9ac6-748c39422ca2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_terraform-enforcement.terraform.plan-30_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body."
        }

@@ -1406,75 +1406,110 @@ finding_r_wn11_cc_000390 := {
 status_r_wn11_cc_000390 := "Not_a_Finding" if r_wn11_cc_000390
 status_r_wn11_cc_000390 := "Open" if not r_wn11_cc_000390
 
-findings := [
-	finding_r_wn11_cc_000005,
-	finding_r_wn11_cc_000010,
-	finding_r_wn11_cc_000020,
-	finding_r_wn11_cc_000025,
-	finding_r_wn11_cc_000030,
-	finding_r_wn11_cc_000035,
-	finding_r_wn11_cc_000038,
-	finding_r_wn11_cc_000040,
-	finding_r_wn11_cc_000044,
-	finding_r_wn11_cc_000050,
-	finding_r_wn11_cc_000055,
-	finding_r_wn11_cc_000060,
-	finding_r_wn11_cc_000066,
-	finding_r_wn11_cc_000068,
-	finding_r_wn11_cc_000070,
-	finding_r_wn11_cc_000075,
-	finding_r_wn11_cc_000080,
-	finding_r_wn11_cc_000085,
-	finding_r_wn11_cc_000090,
-	finding_r_wn11_cc_000100,
-	finding_r_wn11_cc_000105,
-	finding_r_wn11_cc_000110,
-	finding_r_wn11_cc_000115,
-	finding_r_wn11_cc_000120,
-	finding_r_wn11_cc_000130,
-	finding_r_wn11_cc_000145,
-	finding_r_wn11_cc_000150,
-	finding_r_wn11_cc_000155,
-	finding_r_wn11_cc_000165,
-	finding_r_wn11_cc_000170,
-	finding_r_wn11_cc_000175,
-	finding_r_wn11_cc_000180,
-	finding_r_wn11_cc_000185,
-	finding_r_wn11_cc_000190,
-	finding_r_wn11_cc_000200,
-	finding_r_wn11_cc_000204,
-	finding_r_wn11_cc_000205,
-	finding_r_wn11_cc_000206,
-	finding_r_wn11_cc_000210,
-	finding_r_wn11_cc_000215,
-	finding_r_wn11_cc_000220,
-	finding_r_wn11_cc_000225,
-	finding_r_wn11_cc_000252,
-	finding_r_wn11_cc_000255,
-	finding_r_wn11_cc_000260,
-	finding_r_wn11_cc_000270,
-	finding_r_wn11_cc_000275,
-	finding_r_wn11_cc_000280,
-	finding_r_wn11_cc_000285,
-	finding_r_wn11_cc_000290,
-	finding_r_wn11_cc_000295,
-	finding_r_wn11_cc_000300,
-	finding_r_wn11_cc_000305,
-	finding_r_wn11_cc_000310,
-	finding_r_wn11_cc_000315,
-	finding_r_wn11_cc_000320,
-	finding_r_wn11_cc_000325,
-	finding_r_wn11_cc_000326,
-	finding_r_wn11_cc_000327,
-	finding_r_wn11_cc_000330,
-	finding_r_wn11_cc_000335,
-	finding_r_wn11_cc_000345,
-	finding_r_wn11_cc_000350,
-	finding_r_wn11_cc_000355,
-	finding_r_wn11_cc_000360,
-	finding_r_wn11_cc_000365,
-	finding_r_wn11_cc_000366,
-	finding_r_wn11_cc_000390,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "device_guard.RequiredSecurityProperties[]" if {
+	some v1 in input.device_guard.RequiredSecurityProperties
+	not type_name(v1) in {"number"}
+}
+
+_unreadable contains "device_guard.SecurityServicesRunning[]" if {
+	some v1 in input.device_guard.SecurityServicesRunning
+	not type_name(v1) in {"number"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"device_guard.RequiredSecurityProperties[]": {"WN11-CC-000070"},
+	"device_guard.SecurityServicesRunning[]": {"WN11-CC-000075", "WN11-CC-000080"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_wn11_cc_000005,
+		finding_r_wn11_cc_000010,
+		finding_r_wn11_cc_000020,
+		finding_r_wn11_cc_000025,
+		finding_r_wn11_cc_000030,
+		finding_r_wn11_cc_000035,
+		finding_r_wn11_cc_000038,
+		finding_r_wn11_cc_000040,
+		finding_r_wn11_cc_000044,
+		finding_r_wn11_cc_000050,
+		finding_r_wn11_cc_000055,
+		finding_r_wn11_cc_000060,
+		finding_r_wn11_cc_000066,
+		finding_r_wn11_cc_000068,
+		finding_r_wn11_cc_000070,
+		finding_r_wn11_cc_000075,
+		finding_r_wn11_cc_000080,
+		finding_r_wn11_cc_000085,
+		finding_r_wn11_cc_000090,
+		finding_r_wn11_cc_000100,
+		finding_r_wn11_cc_000105,
+		finding_r_wn11_cc_000110,
+		finding_r_wn11_cc_000115,
+		finding_r_wn11_cc_000120,
+		finding_r_wn11_cc_000130,
+		finding_r_wn11_cc_000145,
+		finding_r_wn11_cc_000150,
+		finding_r_wn11_cc_000155,
+		finding_r_wn11_cc_000165,
+		finding_r_wn11_cc_000170,
+		finding_r_wn11_cc_000175,
+		finding_r_wn11_cc_000180,
+		finding_r_wn11_cc_000185,
+		finding_r_wn11_cc_000190,
+		finding_r_wn11_cc_000200,
+		finding_r_wn11_cc_000204,
+		finding_r_wn11_cc_000205,
+		finding_r_wn11_cc_000206,
+		finding_r_wn11_cc_000210,
+		finding_r_wn11_cc_000215,
+		finding_r_wn11_cc_000220,
+		finding_r_wn11_cc_000225,
+		finding_r_wn11_cc_000252,
+		finding_r_wn11_cc_000255,
+		finding_r_wn11_cc_000260,
+		finding_r_wn11_cc_000270,
+		finding_r_wn11_cc_000275,
+		finding_r_wn11_cc_000280,
+		finding_r_wn11_cc_000285,
+		finding_r_wn11_cc_000290,
+		finding_r_wn11_cc_000295,
+		finding_r_wn11_cc_000300,
+		finding_r_wn11_cc_000305,
+		finding_r_wn11_cc_000310,
+		finding_r_wn11_cc_000315,
+		finding_r_wn11_cc_000320,
+		finding_r_wn11_cc_000325,
+		finding_r_wn11_cc_000326,
+		finding_r_wn11_cc_000327,
+		finding_r_wn11_cc_000330,
+		finding_r_wn11_cc_000335,
+		finding_r_wn11_cc_000345,
+		finding_r_wn11_cc_000350,
+		finding_r_wn11_cc_000355,
+		finding_r_wn11_cc_000360,
+		finding_r_wn11_cc_000365,
+		finding_r_wn11_cc_000366,
+		finding_r_wn11_cc_000390,
+	]
 ]
 
 default compliant := false

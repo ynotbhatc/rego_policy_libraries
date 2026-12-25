@@ -277,7 +277,9 @@ fact("2.4", "acceptance level", [f"is_string({P}.software.acceptance_level)"], "
 fact("2.5", "signed vib", [f"is_object({P}.kernel_settings)", f"{P}.kernel_settings.execInstalledOnly != null"],
      "kernel_settings.execInstalledOnly", [f"_istrue({P}.kernel_settings.execInstalledOnly)"],
      add("/kernel_settings/execInstalledOnly", "FALSE"), rm("/kernel_settings"))
-NTP_EV = [f'is_object({P}.services.ntpd)', f"is_array({P}.ntp.servers)"]
+# every NTP server is named: a null, {} or "" entry is no server and must not stand as the one configured
+NTP_EV = [f'is_object({P}.services.ntpd)', f"is_array({P}.ntp.servers)",
+          f'every s in {P}.ntp.servers {{ is_string(s); trim_space(s) != "" }}']
 NTP_OK = [f"{P}.services.ntpd.running == true", f'lower({P}.services.ntpd.policy) in {{"on", "automatic"}}',
           f"count({P}.ntp.servers) > 0"]
 fact("2.6", "time synchronization", NTP_EV, "{services.ntpd,ntp.servers}", NTP_OK, add("/services/ntpd/running", False), rm("/ntp"))
@@ -672,15 +674,11 @@ _vm_adv_ev if {
 	}
 }
 
-# a VM that has settings has at least one that is not null; the empty object is a VM with none
-_settings_filled(s) if count(s) == 0
+# a setting a VM does not have is absent from the object (the empty object is a VM with none); a setting that is
+# there with null has no readable value, and the checks that accept an unset parameter must not read it as unset
+_settings_filled(s) if every v in s { v != null }
 
-_settings_filled(s) if {
-	some v in s
-	v != null
-}
-
-_vhas(vm, k) if vm.advanced_settings[k] != null
+_vhas(vm, k) if k in object.keys(vm.advanced_settings)
 
 _vtrue(vm, k) if _istrue(vm.advanced_settings[k])
 

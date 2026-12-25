@@ -97,13 +97,19 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
-# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a JSON number
-# only. num() above is for numbers parsed out of collected text (a config line, an sshd value); a string in a
-# numeric field is not evidence, so "365" or "900" there never passes. These facts are whole numbers; a fraction
-# (30.5 days) is not a value the source can hold, so it is not evidence either.
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
 fnum(v) := v if {
 	is_number(v)
 	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
 }
 
 # ── packages / services ──
@@ -235,6 +241,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # helper rules: `not is_boolean(input.missing)` is undefined and never fires
 rescue_auth_required_collected if is_boolean(input.boot_security.rescue_auth_required)
 
@@ -243,8 +258,12 @@ emergency_auth_required_collected if is_boolean(input.boot_security.emergency_au
 kernel_args_collected if {
 	is_array(input.boot_security.kernel_args)
 	count(input.boot_security.kernel_args) > 0
-	every a in input.boot_security.kernel_args { is_string(a) }
+	every a in input.boot_security.kernel_args { text_collected(a) }
 }
+
+# The GRUB configuration stands in only when the boot entries were not sent at all (absent or null). A list that was
+# sent and cannot be read is no reason to look elsewhere.
+kernel_args_absent if object.get(input, ["boot_security", "kernel_args"], null) == null
 
 grub_max(p) := "0700" if startswith(p, "/boot/efi/")
 
@@ -405,7 +424,12 @@ e_1_4_5 if {
 }
 
 e_1_4_5 if {
+	kernel_args_absent
 	text_collected(input.bootloader.grub_config)
+}
+
+e_1_4_5 if {
+	regex_in_text(input.bootloader.grub_config, `systemd\.confirm_spawn`)
 }
 
 default p_1_4_5 := false
@@ -416,7 +440,7 @@ p_1_4_5 if {
 }
 
 p_1_4_5 if {
-	not kernel_args_collected
+	kernel_args_absent
 	not regex_in_text(input.bootloader.grub_config, `systemd\.confirm_spawn`)
 }
 
@@ -432,6 +456,7 @@ violations contains "1.4.5: not met — systemd ability to spawn an interactive 
 default e_1_5_1 := false
 
 e_1_5_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("fs.protected_hardlinks")) > 0
 	input.sysctl_parameters.persisted["fs.protected_hardlinks"] != null
 }
@@ -456,6 +481,7 @@ violations contains "1.5.1: not met — fs.protected_hardlinks must be explicitl
 default e_1_5_2 := false
 
 e_1_5_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("fs.protected_symlinks")) > 0
 	input.sysctl_parameters.persisted["fs.protected_symlinks"] != null
 }
@@ -480,11 +506,13 @@ violations contains "1.5.2: not met — fs.protected_symlinks must be explicitly
 default e_1_5_3 := false
 
 e_1_5_3 if {
+	sysctl_rows_readable
 	count(sysctl_running("fs.suid_dumpable")) > 0
 	input.sysctl_parameters.persisted["fs.suid_dumpable"] != null
 }
 
 e_1_5_3 if {
+	sysctl_rows_readable
 	input.boot_security.core_dumps_disabled_sysctl != null
 	input.sysctl_parameters.persisted["fs.suid_dumpable"] != null
 }
@@ -515,11 +543,13 @@ violations contains "1.5.3: not met — fs.suid_dumpable must be explicitly conf
 default e_1_5_4 := false
 
 e_1_5_4 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.dmesg_restrict")) > 0
 	input.sysctl_parameters.persisted["kernel.dmesg_restrict"] != null
 }
 
 e_1_5_4 if {
+	sysctl_rows_readable
 	input.boot_security.kernel_dmesg_restrict != null
 	input.sysctl_parameters.persisted["kernel.dmesg_restrict"] != null
 }
@@ -550,11 +580,13 @@ violations contains "1.5.4: not met — kernel.dmesg_restrict must be explicitly
 default e_1_5_5 := false
 
 e_1_5_5 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.kptr_restrict")) > 0
 	input.sysctl_parameters.persisted["kernel.kptr_restrict"] != null
 }
 
 e_1_5_5 if {
+	sysctl_rows_readable
 	input.boot_security.kernel_kptr_restrict != null
 	input.sysctl_parameters.persisted["kernel.kptr_restrict"] != null
 }
@@ -585,11 +617,13 @@ violations contains "1.5.5: not met — kernel.kptr_restrict must be explicitly 
 default e_1_5_6 := false
 
 e_1_5_6 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.randomize_va_space")) > 0
 	input.sysctl_parameters.persisted["kernel.randomize_va_space"] != null
 }
 
 e_1_5_6 if {
+	sysctl_rows_readable
 	input.boot_security.aslr_value != null
 	input.sysctl_parameters.persisted["kernel.randomize_va_space"] != null
 }
@@ -620,6 +654,7 @@ violations contains "1.5.6: not met — kernel.randomize_va_space must be explic
 default e_1_5_7 := false
 
 e_1_5_7 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.yama.ptrace_scope")) > 0
 	input.sysctl_parameters.persisted["kernel.yama.ptrace_scope"] != null
 }

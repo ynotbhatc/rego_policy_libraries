@@ -61,7 +61,7 @@ test_missing_faillock_deny_violates if {
 
 # #300 type traps: a non-number faillock_deny is evidence missing; real numbers keep their behaviour.
 test_faillock_deny_number_type_traps if {
-	"CIS 5.4.2: evidence missing — pam.faillock_deny is not a number" in data.cis_debian_11.pam.faillock_violations with input as {"pam": {"faillock_configured": true, "faillock_deny": "1"}}
+	"CIS 5.4.2: evidence missing — pam.faillock_deny is not a number" in data.cis_debian_11.pam.faillock_violations with input as {"pam": {"faillock_configured": true, "faillock_deny": "01"}}
 	"CIS 5.4.2: evidence missing — pam.faillock_deny is not a number" in data.cis_debian_11.pam.faillock_violations with input as {"pam": {"faillock_configured": true, "faillock_deny": null}}
 	"CIS 5.4.2: evidence missing — pam.faillock_deny is not a number" in data.cis_debian_11.pam.faillock_violations with input as {"pam": {"faillock_configured": true, "faillock_deny": "not-a-number"}}
 	not "CIS 5.4.2: evidence missing — pam.faillock_deny is not a number" in data.cis_debian_11.pam.faillock_violations with input as {"pam": {"faillock_configured": true, "faillock_deny": 5}}

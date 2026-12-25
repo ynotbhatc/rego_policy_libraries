@@ -27,19 +27,19 @@ import rego.v1
 # Confidentiality Impact Assessment
 confidentiality_impact_low if {
 	input.system_categorization.confidentiality.impact_level == "low"
-	input.system_categorization.confidentiality.rationale != ""
+	_stated(input.system_categorization.confidentiality.rationale)
 	input.system_categorization.confidentiality.loss_scenario_documented == true
 }
 
 confidentiality_impact_moderate if {
 	input.system_categorization.confidentiality.impact_level == "moderate"
-	input.system_categorization.confidentiality.rationale != ""
+	_stated(input.system_categorization.confidentiality.rationale)
 	input.system_categorization.confidentiality.loss_scenario_documented == true
 }
 
 confidentiality_impact_high if {
 	input.system_categorization.confidentiality.impact_level == "high"
-	input.system_categorization.confidentiality.rationale != ""
+	_stated(input.system_categorization.confidentiality.rationale)
 	input.system_categorization.confidentiality.loss_scenario_documented == true
 }
 
@@ -60,19 +60,19 @@ confidentiality_properly_categorized if {
 # Integrity Impact Assessment
 integrity_impact_low if {
 	input.system_categorization.integrity.impact_level == "low"
-	input.system_categorization.integrity.rationale != ""
+	_stated(input.system_categorization.integrity.rationale)
 	input.system_categorization.integrity.loss_scenario_documented == true
 }
 
 integrity_impact_moderate if {
 	input.system_categorization.integrity.impact_level == "moderate"
-	input.system_categorization.integrity.rationale != ""
+	_stated(input.system_categorization.integrity.rationale)
 	input.system_categorization.integrity.loss_scenario_documented == true
 }
 
 integrity_impact_high if {
 	input.system_categorization.integrity.impact_level == "high"
-	input.system_categorization.integrity.rationale != ""
+	_stated(input.system_categorization.integrity.rationale)
 	input.system_categorization.integrity.loss_scenario_documented == true
 }
 
@@ -93,19 +93,19 @@ integrity_properly_categorized if {
 # Availability Impact Assessment
 availability_impact_low if {
 	input.system_categorization.availability.impact_level == "low"
-	input.system_categorization.availability.rationale != ""
+	_stated(input.system_categorization.availability.rationale)
 	input.system_categorization.availability.loss_scenario_documented == true
 }
 
 availability_impact_moderate if {
 	input.system_categorization.availability.impact_level == "moderate"
-	input.system_categorization.availability.rationale != ""
+	_stated(input.system_categorization.availability.rationale)
 	input.system_categorization.availability.loss_scenario_documented == true
 }
 
 availability_impact_high if {
 	input.system_categorization.availability.impact_level == "high"
-	input.system_categorization.availability.rationale != ""
+	_stated(input.system_categorization.availability.rationale)
 	input.system_categorization.availability.loss_scenario_documented == true
 }
 
@@ -179,12 +179,19 @@ high_water_mark_properly_applied if {
 default information_types_identified := false
 
 information_types_identified if {
-	count(input.system_categorization.information_types) > 0
+	_listed(input.system_categorization.information_types)
 	every info_type in input.system_categorization.information_types {
-		info_type.confidentiality_impact != ""
-		info_type.integrity_impact != ""
-		info_type.availability_impact != ""
+		_impact(info_type.confidentiality_impact, {"low", "moderate", "high", "not_applicable", "n/a"})
+		_impact(info_type.integrity_impact, {"low", "moderate", "high"})
+		_impact(info_type.availability_impact, {"low", "moderate", "high"})
 	}
+}
+
+# FIPS 199: the impact values are LOW, MODERATE and HIGH; NOT APPLICABLE is allowed only for the confidentiality of an
+# information type.
+_impact(value, allowed) if {
+	is_string(value)
+	replace(lower(trim_space(value)), " ", "_") in allowed
 }
 
 # System Boundary Definition
@@ -203,7 +210,7 @@ categorization_documentation_complete if {
 	input.system_categorization.documentation.categorization_results_documented == true
 	input.system_categorization.documentation.rationale_provided == true
 	input.system_categorization.documentation.stakeholder_approval == true
-	input.system_categorization.documentation.review_date != ""
+	_stated(input.system_categorization.documentation.review_date)
 }
 
 # Information System Owner Responsibilities
@@ -221,7 +228,7 @@ default saiso_review_completed := false
 saiso_review_completed if {
 	input.system_categorization.saiso_review.completed == true
 	input.system_categorization.saiso_review.approval_documented == true
-	input.system_categorization.saiso_review.date != ""
+	_stated(input.system_categorization.saiso_review.date)
 }
 
 # Provisional Authorization Consideration
@@ -256,9 +263,8 @@ external_dependencies_identified if {
 # evidence). Empty passes only when system_categorization.has_external_dependencies is the boolean false; a non-empty
 # list with that fact false is a contradiction.
 _external_dependencies_evidence if {
-	is_array(input.system_categorization.external_dependencies)
-	count(input.system_categorization.external_dependencies) > 0
-	not _no_external_dependencies_declared
+	_listed(input.system_categorization.external_dependencies)
+	object.get(input.system_categorization, "has_external_dependencies", true) == true
 }
 
 _external_dependencies_evidence if {
@@ -308,4 +314,29 @@ rmf_categorization_compliance := {
 	"external_dependencies_identified": data.nist.rmf.categorize.external_dependencies_identified,
 	"overall_compliant": data.nist.rmf.categorize.rmf_categorization_compliant,
 	"system_impact_level": object.get(input, ["system_categorization", "overall_impact_level"], null),
+}
+
+# A fact that states something: a text that is not blank, a number, or a list or object that holds at least one such
+# value. `x != ""` was true for null, true and [null].
+_stated(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_stated(value) if is_number(value)
+
+_stated(value) if {
+	some entry in value
+	not entry in {null, ""}
+	not entry in [[], {}]
+}
+
+# An evidence list: an array with at least one entry, each entry a text, a number or an object that states something.
+# count() alone also accepts a text, an object and [null].
+_listed(value) if {
+	is_array(value)
+	count(value) > 0
+	every entry in value {
+		_stated(entry)
+	}
 }

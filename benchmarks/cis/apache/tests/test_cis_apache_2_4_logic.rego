@@ -174,11 +174,11 @@ test_access_log_format_resolution if {
 # 9.5 / 9.6: RequestReadTimeout ranges take their upper bound
 test_request_read_timeout_parsing if {
 	inp := {"apache": {"directives": {"RequestReadTimeout": ["header=20-40,MinRate=500 body=20,MinRate=500"]}}}
-	p._rrt_max("header") == {40} with input as inp
-	p._rrt_max("body") == {20} with input as inp
+	p._rrt_settings("header") == [["header=20-40,minrate=500", "header", "20", "40", "500"]] with input as inp
+	p._rrt_settings("body") == [["body=20,minrate=500", "body", "20", "", "500"]] with input as inp
 	inp2 := {"apache": {"directives": {"RequestReadTimeout": ["header=60"]}}}
-	p._rrt_max("header") == {60} with input as inp2
-	count(p._rrt_max("body")) == 0 with input as inp2
+	p._rrt_settings("header") == [["header=60", "header", "60", "", ""]] with input as inp2
+	p._rrt_settings("body") == [] with input as inp2
 }
 
 # 7.5 / 7.8 / 7.12: cipher-suite strings

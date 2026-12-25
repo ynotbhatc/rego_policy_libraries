@@ -4871,85 +4871,256 @@ finding_r_cisc_rt_000950 := {
 	"detail": detail_r_cisc_rt_000950,
 }
 
-findings := [
-	finding_r_cisc_rt_000010,
-	finding_r_cisc_rt_000020,
-	finding_r_cisc_rt_000030,
-	finding_r_cisc_rt_000040,
-	finding_r_cisc_rt_000050,
-	finding_r_cisc_rt_000060,
-	finding_r_cisc_rt_000080,
-	finding_r_cisc_rt_000120,
-	finding_r_cisc_rt_000140,
-	finding_r_cisc_rt_000150,
-	finding_r_cisc_rt_000160,
-	finding_r_cisc_rt_000170,
-	finding_r_cisc_rt_000190,
-	finding_r_cisc_rt_000200,
-	finding_r_cisc_rt_000236,
-	finding_r_cisc_rt_000237,
-	finding_r_cisc_rt_000240,
-	finding_r_cisc_rt_000250,
-	finding_r_cisc_rt_000260,
-	finding_r_cisc_rt_000270,
-	finding_r_cisc_rt_000310,
-	finding_r_cisc_rt_000320,
-	finding_r_cisc_rt_000330,
-	finding_r_cisc_rt_000340,
-	finding_r_cisc_rt_000350,
-	finding_r_cisc_rt_000360,
-	finding_r_cisc_rt_000370,
-	finding_r_cisc_rt_000380,
-	finding_r_cisc_rt_000390,
-	finding_r_cisc_rt_000391,
-	finding_r_cisc_rt_000450,
-	finding_r_cisc_rt_000470,
-	finding_r_cisc_rt_000480,
-	finding_r_cisc_rt_000490,
-	finding_r_cisc_rt_000500,
-	finding_r_cisc_rt_000510,
-	finding_r_cisc_rt_000520,
-	finding_r_cisc_rt_000530,
-	finding_r_cisc_rt_000540,
-	finding_r_cisc_rt_000550,
-	finding_r_cisc_rt_000560,
-	finding_r_cisc_rt_000570,
-	finding_r_cisc_rt_000580,
-	finding_r_cisc_rt_000590,
-	finding_r_cisc_rt_000600,
-	finding_r_cisc_rt_000610,
-	finding_r_cisc_rt_000620,
-	finding_r_cisc_rt_000630,
-	finding_r_cisc_rt_000640,
-	finding_r_cisc_rt_000650,
-	finding_r_cisc_rt_000660,
-	finding_r_cisc_rt_000670,
-	finding_r_cisc_rt_000680,
-	finding_r_cisc_rt_000700,
-	finding_r_cisc_rt_000710,
-	finding_r_cisc_rt_000720,
-	finding_r_cisc_rt_000730,
-	finding_r_cisc_rt_000740,
-	finding_r_cisc_rt_000750,
-	finding_r_cisc_rt_000760,
-	finding_r_cisc_rt_000770,
-	finding_r_cisc_rt_000780,
-	finding_r_cisc_rt_000790,
-	finding_r_cisc_rt_000800,
-	finding_r_cisc_rt_000810,
-	finding_r_cisc_rt_000820,
-	finding_r_cisc_rt_000830,
-	finding_r_cisc_rt_000840,
-	finding_r_cisc_rt_000860,
-	finding_r_cisc_rt_000870,
-	finding_r_cisc_rt_000880,
-	finding_r_cisc_rt_000890,
-	finding_r_cisc_rt_000900,
-	finding_r_cisc_rt_000910,
-	finding_r_cisc_rt_000920,
-	finding_r_cisc_rt_000930,
-	finding_r_cisc_rt_000940,
-	finding_r_cisc_rt_000950,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "config" if {
+	v := input.config
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "config.lines" if {
+	v := input.config.lines
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "config.lines[]" if {
+	some v1 in input.config.lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "config.sections" if {
+	v := input.config.sections
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "config.sections[]" if {
+	some v1 in input.config.sections
+	not type_name(v1) in {"array"}
+}
+
+_unreadable contains "config.sections[][]" if {
+	some v1 in input.config.sections
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "declared" if {
+	v := input.declared
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "declared.external_interfaces[]" if {
+	some v1 in input.declared.external_interfaces
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.multicast_host_interfaces" if {
+	v := input.declared.multicast_host_interfaces
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "declared.multicast_host_interfaces[]" if {
+	some v1 in input.declared.multicast_host_interfaces
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "declared.multicast_host_interfaces[]" if {
+	some v1 in input.declared.multicast_host_interfaces
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.pim_interfaces[]" if {
+	some v1 in input.declared.pim_interfaces
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.vpls_vpn_ids" if {
+	v := input.declared.vpls_vpn_ids
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "declared.vpls_vpn_ids[]" if {
+	some v1 in input.declared.vpls_vpn_ids
+	not type_name(v1) in {"number"}
+}
+
+_unreadable contains "declared.vpws_vcids" if {
+	v := input.declared.vpws_vcids
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "declared.vpws_vcids[]" if {
+	some v1 in input.declared.vpws_vcids
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "declared.vpws_vcids[]" if {
+	some v1 in input.declared.vpws_vcids
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.vrf_ngfw_segmentation" if {
+	v := input.declared.vrf_ngfw_segmentation
+	not type_name(v) in {"boolean", "string"}
+}
+
+_unreadable contains "declared.vrf_route_distinguishers[]" if {
+	some v1 in input.declared.vrf_route_distinguishers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "declared.vrf_route_distinguishers[]" if {
+	some v1 in input.declared.vrf_route_distinguishers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.vrf_route_targets[]" if {
+	some v1 in input.declared.vrf_route_targets
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "declared.vrf_route_targets[].export" if {
+	some v1 in input.declared.vrf_route_targets
+	v := v1.export
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "declared.vrf_route_targets[].export" if {
+	some v1 in input.declared.vrf_route_targets
+	not "export" in object.keys(v1)
+}
+
+_unreadable contains "declared.vrf_route_targets[].import" if {
+	some v1 in input.declared.vrf_route_targets
+	v := v1["import"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "declared.vrf_route_targets[].import" if {
+	some v1 in input.declared.vrf_route_targets
+	not "import" in object.keys(v1)
+}
+
+# the rules that read each of those places
+_readers := {
+	"config": {"CISC-RT-000010", "CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000350", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000450", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000750", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880", "CISC-RT-000890", "CISC-RT-000900", "CISC-RT-000910", "CISC-RT-000920", "CISC-RT-000930", "CISC-RT-000940", "CISC-RT-000950"},
+	"config.lines": {"CISC-RT-000010", "CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000350", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000450", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000750", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880", "CISC-RT-000890", "CISC-RT-000900", "CISC-RT-000910", "CISC-RT-000920", "CISC-RT-000930", "CISC-RT-000940", "CISC-RT-000950"},
+	"config.lines[]": {"CISC-RT-000010", "CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000350", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000450", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000750", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880", "CISC-RT-000890", "CISC-RT-000900", "CISC-RT-000910", "CISC-RT-000920", "CISC-RT-000930", "CISC-RT-000940", "CISC-RT-000950"},
+	"config.sections": {"CISC-RT-000010", "CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000450", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880", "CISC-RT-000900", "CISC-RT-000950"},
+	"config.sections[]": {"CISC-RT-000010", "CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000450", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880", "CISC-RT-000900", "CISC-RT-000950"},
+	"config.sections[][]": {"CISC-RT-000010", "CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000450", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880", "CISC-RT-000900", "CISC-RT-000950"},
+	"declared": {"CISC-RT-000010", "CISC-RT-000060", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000450", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000550", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880", "CISC-RT-000900"},
+	"declared.external_interfaces[]": {"CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391"},
+	"declared.multicast_host_interfaces": {"CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880"},
+	"declared.multicast_host_interfaces[]": {"CISC-RT-000860", "CISC-RT-000870", "CISC-RT-000880"},
+	"declared.pim_interfaces[]": {"CISC-RT-000790"},
+	"declared.vpls_vpn_ids": {"CISC-RT-000680"},
+	"declared.vpls_vpn_ids[]": {"CISC-RT-000680"},
+	"declared.vpws_vcids": {"CISC-RT-000670"},
+	"declared.vpws_vcids[]": {"CISC-RT-000670"},
+	"declared.vrf_ngfw_segmentation": {"CISC-RT-000010"},
+	"declared.vrf_route_distinguishers[]": {"CISC-RT-000650"},
+	"declared.vrf_route_targets[]": {"CISC-RT-000640"},
+	"declared.vrf_route_targets[].export": {"CISC-RT-000640"},
+	"declared.vrf_route_targets[].import": {"CISC-RT-000640"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_cisc_rt_000010,
+		finding_r_cisc_rt_000020,
+		finding_r_cisc_rt_000030,
+		finding_r_cisc_rt_000040,
+		finding_r_cisc_rt_000050,
+		finding_r_cisc_rt_000060,
+		finding_r_cisc_rt_000080,
+		finding_r_cisc_rt_000120,
+		finding_r_cisc_rt_000140,
+		finding_r_cisc_rt_000150,
+		finding_r_cisc_rt_000160,
+		finding_r_cisc_rt_000170,
+		finding_r_cisc_rt_000190,
+		finding_r_cisc_rt_000200,
+		finding_r_cisc_rt_000236,
+		finding_r_cisc_rt_000237,
+		finding_r_cisc_rt_000240,
+		finding_r_cisc_rt_000250,
+		finding_r_cisc_rt_000260,
+		finding_r_cisc_rt_000270,
+		finding_r_cisc_rt_000310,
+		finding_r_cisc_rt_000320,
+		finding_r_cisc_rt_000330,
+		finding_r_cisc_rt_000340,
+		finding_r_cisc_rt_000350,
+		finding_r_cisc_rt_000360,
+		finding_r_cisc_rt_000370,
+		finding_r_cisc_rt_000380,
+		finding_r_cisc_rt_000390,
+		finding_r_cisc_rt_000391,
+		finding_r_cisc_rt_000450,
+		finding_r_cisc_rt_000470,
+		finding_r_cisc_rt_000480,
+		finding_r_cisc_rt_000490,
+		finding_r_cisc_rt_000500,
+		finding_r_cisc_rt_000510,
+		finding_r_cisc_rt_000520,
+		finding_r_cisc_rt_000530,
+		finding_r_cisc_rt_000540,
+		finding_r_cisc_rt_000550,
+		finding_r_cisc_rt_000560,
+		finding_r_cisc_rt_000570,
+		finding_r_cisc_rt_000580,
+		finding_r_cisc_rt_000590,
+		finding_r_cisc_rt_000600,
+		finding_r_cisc_rt_000610,
+		finding_r_cisc_rt_000620,
+		finding_r_cisc_rt_000630,
+		finding_r_cisc_rt_000640,
+		finding_r_cisc_rt_000650,
+		finding_r_cisc_rt_000660,
+		finding_r_cisc_rt_000670,
+		finding_r_cisc_rt_000680,
+		finding_r_cisc_rt_000700,
+		finding_r_cisc_rt_000710,
+		finding_r_cisc_rt_000720,
+		finding_r_cisc_rt_000730,
+		finding_r_cisc_rt_000740,
+		finding_r_cisc_rt_000750,
+		finding_r_cisc_rt_000760,
+		finding_r_cisc_rt_000770,
+		finding_r_cisc_rt_000780,
+		finding_r_cisc_rt_000790,
+		finding_r_cisc_rt_000800,
+		finding_r_cisc_rt_000810,
+		finding_r_cisc_rt_000820,
+		finding_r_cisc_rt_000830,
+		finding_r_cisc_rt_000840,
+		finding_r_cisc_rt_000860,
+		finding_r_cisc_rt_000870,
+		finding_r_cisc_rt_000880,
+		finding_r_cisc_rt_000890,
+		finding_r_cisc_rt_000900,
+		finding_r_cisc_rt_000910,
+		finding_r_cisc_rt_000920,
+		finding_r_cisc_rt_000930,
+		finding_r_cisc_rt_000940,
+		finding_r_cisc_rt_000950,
+	]
 ]
 
 default compliant := false

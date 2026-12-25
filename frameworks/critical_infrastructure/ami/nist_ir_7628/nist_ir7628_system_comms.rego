@@ -67,6 +67,12 @@ no_prohibited_ciphers_enabled if {
 
 has_enabled_ciphers_evidence if {
 	is_array(input.system_comms.encryption.enabled_ciphers)
+
+	# an entry that is not the name of a cipher suite could be a prohibited one
+	every cipher in input.system_comms.encryption.enabled_ciphers {
+		is_string(cipher)
+		not lower(trim_space(cipher)) in {"", "true", "false", "yes", "no", "null"}
+	}
 }
 
 # SG.SC-8: RF mesh network encryption
@@ -81,6 +87,7 @@ key_management_secure if {
 	input.system_comms.key_management.hsm_used == true
 	input.system_comms.key_management.key_escrow_policy_defined == true
 	is_number(input.system_comms.key_management.master_key_rotation_days)
+	input.system_comms.key_management.master_key_rotation_days > 0 # 0 or less: no rotation
 	input.system_comms.key_management.master_key_rotation_days <= 365
 }
 

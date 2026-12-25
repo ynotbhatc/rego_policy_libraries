@@ -6,7 +6,7 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 25
+#     checks: 27
 #     cited: 5
 #     density: sized
 #     basis: size
@@ -46,7 +46,9 @@ _input := input if is_object(input)
 #     .name                                     - string
 #     .security_level_defined                   - bool
 #     .security_level                           - int
-#     .type                                     - optional "it" | "ot" (else inferred from the name)
+#     .type                                     - "it" | "ot" | "dmz" | "external", or a common name of one
+#                                                 ("enterprise", "control"); optional when the zone name is such
+#                                                 a word (then it is inferred from the name)
 #     .assets_inventoried                       - bool
 #   input.conduits[]
 #     .source_zone                              - string
@@ -65,23 +67,107 @@ _input := input if is_object(input)
 
 default compliant := false
 
-# Zone class for the IT/OT boundary check. An explicit zones[].type wins; else the
-# name is normalised (lower case, spaces/hyphens to underscores) and matched
-# against common IT and OT zone names, so "Corporate-IT" / "OT" / "scada" work.
-it_zone_names := {"corporate_it", "it", "enterprise", "corporate", "business"}
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
 
-ot_zone_names := {"ics_control", "ot", "ics", "control", "scada", "process", "ot_control"}
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
 
-_norm(name) := replace(replace(lower(sprintf("%v", [name])), " ", "_"), "-", "_")
+_row(i, r, label) := r if {
+	is_object(r)
+	object.get(r, label, null) != null
+} else := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
 
-zone_class(name) := z.type if {
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
+# Only a stated "medium" ("moderate") or "low", in any letter case, takes a row out of the high-criticality requirements:
+# null or another word is judged as high. (The same rule in FR 5, FR 7 and part 3-2.)
+_high_criticality(row) if {
+	"criticality" in object.keys(row)
+	not _lower_criticality(row.criticality)
+}
+
+_lower_criticality(v) if {
+	is_string(v)
+	lower(trim_space(v)) in {"medium", "moderate", "low"}
+}
+
+# A system that does not state it is judged as high as well: it is part of the documented input.
+_high_criticality(row) if not "criticality" in object.keys(row)
+
+_zones_rows := _rows(input.zones, "name")
+
+_conduits_rows := [object.union({"dest_zone": "<no dest_zone>"}, c) | some c in _rows(input.conduits, "source_zone")]
+
+# Zone classes for the IT/OT boundary check. The words are matched without letter case, blanks and hyphens, so
+# "Corporate-IT", "OT" and "scada" work. A zone's type decides; when it states none, its name does.
+dmz_zone_names := {"dmz", "industrial_dmz", "ot_dmz", "it_ot_dmz", "idmz"}
+
+it_zone_names := {"corporate_it", "it", "enterprise", "corporate", "business", "office"}
+
+ot_zone_names := {
+	"ics_control", "ot", "ics", "iacs", "control", "scada", "process", "ot_control", "control_system", "dcs", "plc",
+	"field", "supervisory", "manufacturing", "production", "substation", "safety", "sis",
+}
+
+external_zone_names := {"external", "internet", "vendor", "remote", "third_party", "cloud"}
+
+_norm(name) := replace(replace(lower(trim_space(name)), " ", "_"), "-", "_") if is_string(name)
+
+_word_class(word) := "it" if _norm(word) in it_zone_names
+
+_word_class(word) := "ot" if _norm(word) in ot_zone_names
+
+_word_class(word) := "dmz" if _norm(word) in dmz_zone_names
+
+_word_class(word) := "external" if _norm(word) in external_zone_names
+
+# The listed zones that state a type, by their real name. Two zones may share a name: both are judged.
+_typed_zones := [z |
 	some z in input.zones
-	z.name == name
-	z.type in {"it", "ot"}
-} else := "it" if {
-	_norm(name) in it_zone_names
-} else := "ot" if {
-	_norm(name) in ot_zone_names
+	is_object(z)
+	_norm(z.name) != ""
+	"type" in object.keys(z)
+]
+
+# Every class the end of a conduit can have: the types of the zones of that name, else the class of the name itself. An
+# end without a name, and a type that is no word of the lists above, give "unknown".
+zone_classes(name) := {"unknown"} if {
+	not _named(name)
+} else := {_type_class(z) | some z in _typed_zones; _norm(z.name) == _norm(name)} if {
+	some z in _typed_zones
+	_norm(z.name) == _norm(name)
+} else := {_word_class(name)} if {
+	_word_class(name)
+} else := {"unknown"}
+
+_named(name) if {
+	is_string(name)
+	_norm(name) != ""
+}
+
+_type_class(z) := _word_class(z.type) if {
+	_word_class(z.type)
+} else := "unknown"
+
+# The type may be left out when the name is a common one. A type that is sent must be one of the words above: "another
+# word" was no IT and no OT zone, and a boundary to it was never judged.
+violations contains msg if {
+	some zone in _zones_rows
+	some field, value in zone
+	field == "type"
+	not _word_class(value)
+	msg := sprintf("IEC 62443 SR 5.2 (RDF): evidence invalid - type of zone '%v' is %s, not a zone type this module knows (it, ot, dmz, external or a common name of one), so the boundaries of the zone cannot be decided.", [object.get(zone, "name", "<unnamed>"), json.marshal(value)])
 }
 
 # ---------------------------------------------------------------------------
@@ -128,7 +214,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	not zone.security_level_defined == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 (RDF): Zone '%v' does not have a defined security level. Every zone must have an assigned Security Level (SL) target and capability documented.",
@@ -138,7 +224,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some conduit in input.conduits
+	some conduit in _conduits_rows
 	not conduit.firewall_or_dmz == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 (RDF): Conduit between zones '%v' and '%v' has no firewall or DMZ. Every zone boundary must be protected by a firewall or equivalent boundary control.",
@@ -148,7 +234,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some conduit in input.conduits
+	some conduit in _conduits_rows
 	not conduit.traffic_filtered == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 (RDF): Conduit between zones '%v' and '%v' does not filter traffic. Only explicitly authorized traffic flows must be permitted across zone boundaries.",
@@ -157,13 +243,32 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_item(conduit, "traffic_filtered")])
 }
 
-# IT/OT boundary requires unidirectional gateway at SL 3+
+# IT/OT boundary requires unidirectional gateway at SL 3+, whichever end is the source. A conduit is not an IT/OT boundary
+# only when the class of both ends is known: an end nobody can class could be one, so without the gateway it is a
+# finding.
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
 	some conduit in input.conduits
-	zone_class(conduit.source_zone) == "it"
-	zone_class(conduit.dest_zone) == "ot"
+	is_object(conduit)
+	not conduit.unidirectional_gateway == true
+	some end in ["source_zone", "dest_zone"]
+	zone := object.get(conduit, end, null)
+	"unknown" in zone_classes(zone)
+	msg := sprintf(
+		"IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s %s of the conduit between '%v' and '%v' is not a common IT, OT, DMZ or external zone name and input.zones states no readable type for it, so an IT/OT boundary without a unidirectional gateway cannot be ruled out.",
+		[input.target_sl, end, json.marshal(zone), object.get(conduit, "source_zone", "<unnamed>"), object.get(conduit, "dest_zone", "<no dest_zone>")],
+	)
+}
+
+violations contains msg if {
+	is_number(input.target_sl)
+	input.target_sl >= 3
+	some conduit in input.conduits
+	is_object(conduit)
+	source := zone_classes(object.get(conduit, "source_zone", null))
+	dest := zone_classes(object.get(conduit, "dest_zone", null))
+	_it_ot_boundary(source, dest)
 	not conduit.unidirectional_gateway == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure.",
@@ -178,11 +283,21 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_input("network.dmz_implemented")])
 }
 
+_it_ot_boundary(a, b) if {
+	"it" in a
+	"ot" in b
+}
+
+_it_ot_boundary(a, b) if {
+	"ot" in a
+	"it" in b
+}
+
 # SR 5.2 RE 2 (SL 3+): Encrypted zone-to-zone communications
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some conduit in input.conduits
+	some conduit in _conduits_rows
 	not conduit.encrypted == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 RE 2 SL%v (RDF): Conduit between zones '%v' and '%v' is not encrypted. All inter-zone IACS communications must be encrypted at Security Level 3+.",
@@ -197,7 +312,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	is_number(zone.security_level)
 	zone.security_level >= 2
 	zone.general_purpose_comms_unrestricted == true
@@ -208,11 +323,11 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	zone.general_purpose_comms_unrestricted == true
-	not is_number(object.get(zone, "security_level", null))
+	not object.get(zone, "security_level", null) in {1, 2, 3, 4}
 	msg := sprintf(
-		"IEC 62443 SR 5.3 (RDF): evidence missing - zone '%v' permits unrestricted general-purpose communications and has no numeric security_level, so the restriction cannot be evaluated.",
+		"IEC 62443 SR 5.3 (RDF): evidence missing - zone '%v' permits unrestricted general-purpose communications and has no numeric security_level from 1 to 4, so the restriction cannot be evaluated.",
 		[object.get(zone, "name", "<unnamed>")],
 	)
 }
@@ -234,7 +349,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.application_partitioning == true
 	finding := sprintf(
 		"IEC 62443 SR 5.4 (RDF): ICS system '%v' does not partition IACS applications from general-purpose applications. Business applications must not run on the same platform as control applications.",
@@ -246,7 +361,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.virtualization_isolation == true
 	system.uses_shared_platform == true
 	finding := sprintf(
@@ -259,9 +374,9 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.dedicated_hardware == true
-	system.criticality == "high"
+	_high_criticality(system)
 	finding := sprintf(
 		"IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at SL 3+.",
 		[input.target_sl, system.name],
@@ -288,13 +403,9 @@ violations contains "IEC 62443 SR 5.3 (RDF): evidence missing — input.network 
 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443 FR 5 (RDF): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 FR 5 (RDF): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
-violations contains "IEC 62443 SR 5.3 (RDF): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 SR 5.3 (RDF): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 compliant if count(violations) == 0
 
@@ -340,7 +451,7 @@ _sl_at_least(n) if {
 violations contains msg if {
 	some [fact, requirement, min_sl] in _stated_system_facts
 	_sl_at_least(min_sl)
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not is_boolean(object.get(system, fact, null))
 	msg := sprintf(
 		"IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",
@@ -349,7 +460,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	not is_boolean(object.get(zone, "general_purpose_comms_unrestricted", null))
 	msg := sprintf(
 		"IEC 62443 SR 5.3 (RDF): zone '%v' does not state general_purpose_comms_unrestricted as true or false, so the requirement cannot be decided.%s",

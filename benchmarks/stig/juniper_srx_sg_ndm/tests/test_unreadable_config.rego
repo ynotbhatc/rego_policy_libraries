@@ -89,6 +89,27 @@ _valueless(p, null) if {
 	count(object.get(green_fixture.config, array.slice(p, 0, count(p) - 1), [])) == 1
 }
 
+# ── entries written as an object ({"0": entry}: a list, or a statement without a value, as an object) are named ──
+_numbered(depth) := [[p, {"0": v[0]}] |
+	some [p, _] in _read_paths
+	count(p) == depth
+	v := object.get(green_fixture.config, p, null)
+	is_array(v)
+	count(v) > 0
+]
+
+_numbered_named(depth) if {
+	damage := _numbered(depth)
+	paths := data.stig.juniper_srx_sg_ndm.core._unreadable_paths with input as _damaged(damage)
+	every d in damage { concat(".", [_name(d[0]), "0"]) in paths }
+}
+
+# here the depth of the pass fixture with the most lists; every depth: scripts/tests/test_juniper_shapes.py
+test_entries_written_as_an_object_are_named if {
+	count(_numbered(3)) > 0
+	_numbered_named(3)
+}
+
 # ── a finding stays a finding when a container around it is wrong ────────────────────────────────
 # the findings of the 2026-12-20 review: Open as configured, every rule Open once wrapped in a list
 _hidden := [

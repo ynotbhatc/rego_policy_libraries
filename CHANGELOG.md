@@ -8,6 +8,48 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: STIG and CIS product modules report evidence they cannot read
+
+- **49 DISA STIG modules derive their guard from their rules** (`tools/stig_generators/evidence_guard.py`): a rule whose
+  evidence cannot be read is Open, "evidence invalid — <fact> cannot be read". A hand-kept list of guarded facts missed
+  some; the tool stops the build when it cannot settle one.
+- **STIG RHEL 9, RHEL 10, Oracle Linux 8 and 9, OpenShift: `ClientAliveInterval` must be 1 to 600.** DISA writes "600 or
+  less", which admits 0, but 0 switches the check off (sshd_config(5)); AlmaLinux 9 already required 1 to 600.
+- **STIG IIS 10.0 Site IIST-SI-000221** needs every privileged group it lists in `local_groups`, the Certificate Service
+  group included (`[]` for a group the server lacks). No collector sends `local_groups` yet, so the rule is evidence missing.
+- **STIG JBoss:** a service account whose primary group is root or wheel is a finding; interfaces and security realms
+  that cannot be read are findings. **STIG Tomcat:** `examples.war` and `docs.war` are findings.
+- **CIS FortiGate:** policies are judged through zones and SD-WAN zones; a name nothing resolves is missing evidence. An
+  antivirus profile without a protocol block has outbreak prevention off there. **CIS PAN-OS:** a rule needs a recognised
+  action and its zones.
+- **CIS Apache, nginx, Oracle 23ai and 26ai, PostgreSQL 13 to 15:** limits of 0 or -1 that switch a setting off fail; Oracle
+  parameter names are read in any case; nginx judges `proxy_pass` and `grpc_pass` TLS separately.
+- **SAP ABAP baseline:** ACL lines that cannot be read are findings, and `total_controls` counts the not applicable checks
+  (138).
+
+### Changed — read first: the frameworks report evidence they cannot read, and NERC CIP follows its applicability sections
+
+- **NERC CIP** (`nerc_cip_main`, `nerc_cip`, the CIP sections):
+  - **The low impact exemption (section 4.2.3.5)** in CIP-004, 005, 006, 007, 008, 009, 010, 011 and 013: when every system of a
+    readable inventory is rated low, those standards are not applicable and are listed in `standards_not_applicable`. They
+    were failed. CIP-002, 003, 012, 014 and 015 are still judged. No exemption when another record rates a system higher.
+  - **`nerc_cip_main` ties records to the inventory:** a high or medium system without a `system_id`, or without its CIP-007,
+    CIP-009 or CIP-010 records, fails those standards and is named. It passed.
+  - Ratings are read in any letter case under `impact_categorization` or `impact_level`; two different ratings, or one that
+    cannot be read, count as possibly high or medium. An empty inventory is missing evidence in CIP-007, 009 and 010. A row
+    that names no system fails the per-system requirements. CIP-010 R2.1 applies to high impact only. CIP-004 and CIP-006
+    read access and employment words in any spelling; an unknown word is a finding.
+- **An unreadable row of an evidence list fails each requirement that reads the list** (IEC 62443, CMMC, FISMA, RMF, TSA,
+  AMI, HIPAA, corporate, NIST 800-53); the other controls are judged as before. TSA: the evidence lists are required, `[]`
+  when there are none.
+- **Words are compared in any spelling, and an unknown word is a finding,** in IEC 62443, CRA, CMMC, HIPAA, corporate,
+  estate continuity and the EU AI Act.
+- **A period, count or retention of 0 is no limit** (NIST 800-53, ISO 27001, SOC 2, TSA, NERC CIP-005); SC-7(3) keeps 0.
+- **OIDC:** OT framework names are refused for other roles in any spelling; a request without a framework is allowed for
+  auditor and admin only. **AI governance:** an action that is missing, unreadable or unknown is judged as critical.
+- **A report that is not compliant states at least one failed control** (ENS, GLBA, ISO 27017, ISO 27018, OWASP ASVS,
+  GovRAMP, TX-RAMP).
+
 ### Changed — read first: the CIS cloud, container and SaaS modules report evidence they cannot read
 
 Modules: AWS, Azure, Google Cloud, OCI, EKS, AKS, Docker, Kubernetes, OpenShift, Microsoft 365, the Pod Security Standards and
@@ -52,6 +94,14 @@ the supply-chain substrate.
   - A plan that lost a source, protocol, port, ACL or its list of changes is denied. A resource without `region` is judged by
     the region of its provider configuration; a region taken from the environment is in no plan and gives no finding.
   - `advisory_notes` lists each policy judged by its data document: a plan does not show a function wrapped around it.
+  - **Newly denied (AAC-TF-000, SENTINEL-TF-000):** a `configuration` that does not have the shape Terraform writes (not an
+    object, no `root_module` object, `resources` that is not a list of resources with an address, `module_calls` whose
+    calls hold no `module` object), and a created or updated resource that a sent `configuration` does not hold. Such a
+    configuration read as one that sets nothing. Send `terraform show -json` output whole: a hand-trimmed `configuration`
+    is denied, and a plan without one still has its unknown values denied.
+  - A resource change whose `after` and `after_unknown` are both empty no longer shows that its type has no tags: the tag
+    rules judge it. (A resource whose every argument is unknown, an empty `after` with marks, is still judged by its marks.)
+  - `enforcement.terraform.plan` refuses an action Terraform does not write (`""`, `"banana"`), as `sentinel.terraform` did.
 - **Provider gate 1.2.0** (`provider_change`): delete and replace need `prior_state`; create, update and replace need
   `unknown_paths` (an empty list when everything is known). Masked, mistyped or missing governing values are denied, and so
   are rules without a source. `config` no longer fills in a value the plan lost. An unknown attribute that neither `config`
@@ -129,6 +179,19 @@ the supply-chain substrate.
   is not a finding; the key must be sent.
 - **CIS FortiGate 4.5.x:** an application entry without `action` is read with FortiOS' default, block.
 - CIS Azure 5.4 and 7.2.2, CIS OPNsense rules without an action, CIS MCP Server 7.2.2, CIS VyOS SSH settings, CIS RHEL 9 1.4.5.
+- **CRA supply chain (Annex VII(2)(c)):** a provenance whose source URI or the expected prefix (`policy.expected_source_uri_prefix`)
+  is missing or unusable is a finding. Only a URI that did not match was reported.
+- **CIS AWS 2.14, 2.16, 6.7, 7.2.4:** an instance whose `State` cannot be read is judged, not skipped. A policy `Resource` must
+  be `*` or an ARN. A guardrail filter type outside the Bedrock list is a finding.
+- **CIS Kubernetes 3.2.1:** every audit policy rule needs a `level` (None, Metadata, Request, RequestResponse). A null or
+  text row counted as a rule.
+- **CMMC 3.3.2 and 3.3.7:** a null, object or blank row in `audit.privileged_command_rules` or `audit.ntp_servers` is a finding.
+- **ISO/IEC 27001 operations security:** A.12.6.2 (`software_restriction`) and A.12.7.1 (`audit_controls`) now count in
+  `compliant`. Callers must send both. Before, they were only reported.
+- **STIG Juniper router and EX RTR:** a PIM neighbor-policy needs a policy that accepts with some term. A routing key
+  chain counts only when every key has a secret. **SRX NDM JUSX-DM-000115:** the attestation needs at least one local account.
+- **STIG Office 365 ProPlus:** an installed program whose Office executable names another application (`winword.exe`
+  labelled `banana`) is unreadable evidence.
 
 - **Exports:** no control id is gone. The numbered ids of generic evidence messages in `cis_oci`, `cis_opnsense` and `cis_vyos`
   (`cis_oci.main#4` and later) moved by one or two places. The check count is 34,586.

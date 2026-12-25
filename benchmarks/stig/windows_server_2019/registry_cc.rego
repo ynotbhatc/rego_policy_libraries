@@ -1086,59 +1086,88 @@ finding_r_wn19_cc_000530 := {
 status_r_wn19_cc_000530 := "Not_a_Finding" if r_wn19_cc_000530
 status_r_wn19_cc_000530 := "Open" if not r_wn19_cc_000530
 
-findings := [
-	finding_r_wn19_cc_000010,
-	finding_r_wn19_cc_000020,
-	finding_r_wn19_cc_000030,
-	finding_r_wn19_cc_000040,
-	finding_r_wn19_cc_000050,
-	finding_r_wn19_cc_000060,
-	finding_r_wn19_cc_000070,
-	finding_r_wn19_cc_000080,
-	finding_r_wn19_cc_000090,
-	finding_r_wn19_cc_000100,
-	finding_r_wn19_cc_000110,
-	finding_r_wn19_cc_000130,
-	finding_r_wn19_cc_000140,
-	finding_r_wn19_cc_000150,
-	finding_r_wn19_cc_000160,
-	finding_r_wn19_cc_000170,
-	finding_r_wn19_cc_000180,
-	finding_r_wn19_cc_000190,
-	finding_r_wn19_cc_000200,
-	finding_r_wn19_cc_000210,
-	finding_r_wn19_cc_000220,
-	finding_r_wn19_cc_000230,
-	finding_r_wn19_cc_000240,
-	finding_r_wn19_cc_000250,
-	finding_r_wn19_cc_000260,
-	finding_r_wn19_cc_000270,
-	finding_r_wn19_cc_000280,
-	finding_r_wn19_cc_000290,
-	finding_r_wn19_cc_000300,
-	finding_r_wn19_cc_000310,
-	finding_r_wn19_cc_000320,
-	finding_r_wn19_cc_000330,
-	finding_r_wn19_cc_000340,
-	finding_r_wn19_cc_000350,
-	finding_r_wn19_cc_000360,
-	finding_r_wn19_cc_000370,
-	finding_r_wn19_cc_000380,
-	finding_r_wn19_cc_000390,
-	finding_r_wn19_cc_000400,
-	finding_r_wn19_cc_000410,
-	finding_r_wn19_cc_000420,
-	finding_r_wn19_cc_000430,
-	finding_r_wn19_cc_000440,
-	finding_r_wn19_cc_000450,
-	finding_r_wn19_cc_000460,
-	finding_r_wn19_cc_000470,
-	finding_r_wn19_cc_000480,
-	finding_r_wn19_cc_000490,
-	finding_r_wn19_cc_000500,
-	finding_r_wn19_cc_000510,
-	finding_r_wn19_cc_000520,
-	finding_r_wn19_cc_000530,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "device_guard.RequiredSecurityProperties[]" if {
+	some v1 in input.device_guard.RequiredSecurityProperties
+	not type_name(v1) in {"number"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"device_guard.RequiredSecurityProperties[]": {"WN19-CC-000110"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_wn19_cc_000010,
+		finding_r_wn19_cc_000020,
+		finding_r_wn19_cc_000030,
+		finding_r_wn19_cc_000040,
+		finding_r_wn19_cc_000050,
+		finding_r_wn19_cc_000060,
+		finding_r_wn19_cc_000070,
+		finding_r_wn19_cc_000080,
+		finding_r_wn19_cc_000090,
+		finding_r_wn19_cc_000100,
+		finding_r_wn19_cc_000110,
+		finding_r_wn19_cc_000130,
+		finding_r_wn19_cc_000140,
+		finding_r_wn19_cc_000150,
+		finding_r_wn19_cc_000160,
+		finding_r_wn19_cc_000170,
+		finding_r_wn19_cc_000180,
+		finding_r_wn19_cc_000190,
+		finding_r_wn19_cc_000200,
+		finding_r_wn19_cc_000210,
+		finding_r_wn19_cc_000220,
+		finding_r_wn19_cc_000230,
+		finding_r_wn19_cc_000240,
+		finding_r_wn19_cc_000250,
+		finding_r_wn19_cc_000260,
+		finding_r_wn19_cc_000270,
+		finding_r_wn19_cc_000280,
+		finding_r_wn19_cc_000290,
+		finding_r_wn19_cc_000300,
+		finding_r_wn19_cc_000310,
+		finding_r_wn19_cc_000320,
+		finding_r_wn19_cc_000330,
+		finding_r_wn19_cc_000340,
+		finding_r_wn19_cc_000350,
+		finding_r_wn19_cc_000360,
+		finding_r_wn19_cc_000370,
+		finding_r_wn19_cc_000380,
+		finding_r_wn19_cc_000390,
+		finding_r_wn19_cc_000400,
+		finding_r_wn19_cc_000410,
+		finding_r_wn19_cc_000420,
+		finding_r_wn19_cc_000430,
+		finding_r_wn19_cc_000440,
+		finding_r_wn19_cc_000450,
+		finding_r_wn19_cc_000460,
+		finding_r_wn19_cc_000470,
+		finding_r_wn19_cc_000480,
+		finding_r_wn19_cc_000490,
+		finding_r_wn19_cc_000500,
+		finding_r_wn19_cc_000510,
+		finding_r_wn19_cc_000520,
+		finding_r_wn19_cc_000530,
+	]
 ]
 
 default compliant := false

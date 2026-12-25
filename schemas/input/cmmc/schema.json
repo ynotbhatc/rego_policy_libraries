@@ -10,7 +10,7 @@
   "frameworks/federal/cmmc/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.cmmc_acceptance_r3.fx",
+ "x-fixture": "data.cmmc.unreadable_rows_test._fx",
  "type": "object",
  "properties": {
   "access_controls": {

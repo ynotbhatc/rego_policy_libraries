@@ -153,7 +153,16 @@ _counts_add_up(report) if {
 	report.failed_controls <= report.total_controls
 	report.passed_controls >= 0
 	(report.passed_controls + report.failed_controls) + report.not_applicable_controls == report.total_controls
-	report.violation_count == report.failed_controls + report.input_contract_findings
+	_findings_match(report)
+}
+
+_findings_match(report) if report.violation_count == report.failed_controls + report.input_contract_findings
+
+# the applicability finding alone: not compliant, so one control counts as failed
+_findings_match(report) if {
+	report.violation_count == report.input_contract_findings
+	report.compliant == false
+	report.failed_controls == 1
 }
 
 test_declared_total_matches_rule_set_on_empty_input if {

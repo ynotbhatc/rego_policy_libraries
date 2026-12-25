@@ -645,7 +645,7 @@ finding_rhel_09_255155 := {
 }
 
 # RHEL-09-255100 | V-257996 | CAT II
-# effective sshd ClientAliveInterval (sshd -T)
+# effective sshd ClientAliveInterval (sshd -T); DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600
 missing_rhel_09_255100 := [concat(".", p) | some p in [["ssh_config", "ClientAliveInterval"]]; not _collected(p)]
 
 invalid_rhel_09_255100 := [m | some p in [["ssh_config", "ClientAliveInterval"]]; m := _not_a_number(concat(".", p), object.get(input, p, null))]
@@ -656,7 +656,7 @@ ssh_client_alive_interval_ok if {
 	count(missing_rhel_09_255100) == 0
 	n := _num(["ssh_config", "ClientAliveInterval"])
 	is_number(n)
-	n >= 0
+	n >= 1
 	is_number(n)
 	n <= 600
 }
@@ -671,7 +671,7 @@ else := sprintf("%s: evidence missing — %s not collected", ["RHEL-09-255100", 
 
 else := sprintf("%s: evidence invalid — %s", ["RHEL-09-255100", concat(", ", invalid_rhel_09_255100)]) if count(invalid_rhel_09_255100) > 0
 
-else := "RHEL-09-255100: check failed — sshd ClientAliveInterval must be set to 600 or less"
+else := "RHEL-09-255100: check failed — sshd ClientAliveInterval must be set from 1 to 600 (0 turns the check off)"
 
 finding_rhel_09_255100 := {
 	"vuln_id": "V-257996",

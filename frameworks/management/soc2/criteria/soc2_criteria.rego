@@ -414,6 +414,20 @@ _attestations := a if {
 _commitment(key) := v if {
 	v := _soc2.commitments[key]
 	is_number(v)
+	_commitment_made(key, v)
+}
+
+# A retention, an interval or an idle limit of 0 commits to nothing.
+_commitment_made(key, v) if {
+	regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v > 0
+}
+
+_commitment_made(key, v) if {
+	not regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v >= 0
 }
 
 _path(f) := split(f.path, ".")
@@ -457,7 +471,7 @@ _meets(f) if {
 
 _meets(f) if {
 	f.test == "min_count"
-	count(_val(f)) >= f.limit
+	count([i | some i in _val(f); _stated(i)]) >= f.limit
 }
 
 _meets(f) if {
@@ -469,13 +483,33 @@ _meets(f) if {
 
 _meets(f) if {
 	f.test == "max_commitment"
+	_not_off(f.commitment, _val(f))
 	_val(f) <= _commitment(f.commitment)
 }
+
+# 0 is below every maximum: for an idle limit or an interval it means "never" or "off", and a negative number is no
+# measurement of anything.
+_not_off(commitment, value) if {
+	_interval(commitment)
+	is_number(value)
+	value > 0
+}
+
+_not_off(commitment, value) if {
+	not _interval(commitment)
+	is_number(value)
+	value >= 0
+}
+
+_interval(commitment) if regex.match(`(^|_)(interval|idle)_`, commitment)
 
 _meets(f) if {
 	f.test == "min_commitment"
 	_val(f) >= _commitment(f.commitment)
 }
+
+# an entry that names or describes something
+_stated(i) if not i in [null, "", true, false, [], {}]
 
 _nonempty_ok(f, _) if object.get(f, "nonempty", false) != true
 

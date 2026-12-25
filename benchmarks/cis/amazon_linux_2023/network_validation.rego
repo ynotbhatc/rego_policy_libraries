@@ -97,6 +97,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -115,9 +130,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -221,6 +240,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.parameter == p
 	e.current_value != null
 ]
+
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
 
 # reported and not enabled (disabled, masked, static, not-found ... all count as not enabled)
 unit_not_enabled(u) if {
@@ -420,6 +448,7 @@ violations contains "3.1.5: not met — TIPC must be turned off" if {
 default e_3_2_1 := false
 
 e_3_2_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.ip_forward")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.ip_forward"] != null
 	count(sysctl_running("net.ipv6.conf.all.forwarding")) > 0
@@ -427,6 +456,7 @@ e_3_2_1 if {
 }
 
 e_3_2_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.ip_forward")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.ip_forward"] != null
 	input.ipv6.disabled == true
@@ -462,6 +492,7 @@ violations contains "3.2.1: not met — IP forwarding must be turned off" if {
 default e_3_2_2 := false
 
 e_3_2_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.send_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.send_redirects"] != null
 	count(sysctl_running("net.ipv4.conf.default.send_redirects")) > 0
@@ -491,6 +522,7 @@ violations contains "3.2.2: not met — packet redirect sending must be turned o
 default e_3_3_1 := false
 
 e_3_3_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_source_route"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_source_route")) > 0
@@ -502,6 +534,7 @@ e_3_3_1 if {
 }
 
 e_3_3_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_source_route"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_source_route")) > 0
@@ -512,6 +545,7 @@ e_3_3_1 if {
 }
 
 e_3_3_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_source_route"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_source_route")) > 0
@@ -522,6 +556,7 @@ e_3_3_1 if {
 }
 
 e_3_3_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_source_route"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_source_route")) > 0
@@ -594,6 +629,7 @@ violations contains "3.3.1: not met — source routed packets must be not accept
 default e_3_3_2 := false
 
 e_3_3_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_redirects"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_redirects")) > 0
@@ -605,6 +641,7 @@ e_3_3_2 if {
 }
 
 e_3_3_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_redirects"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_redirects")) > 0
@@ -615,6 +652,7 @@ e_3_3_2 if {
 }
 
 e_3_3_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_redirects"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_redirects")) > 0
@@ -625,6 +663,7 @@ e_3_3_2 if {
 }
 
 e_3_3_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_redirects"] != null
 	count(sysctl_running("net.ipv4.conf.default.accept_redirects")) > 0
@@ -697,6 +736,7 @@ violations contains "3.3.2: not met — ICMP redirects must be not accepted" if 
 default e_3_3_3 := false
 
 e_3_3_3 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.secure_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.secure_redirects"] != null
 	count(sysctl_running("net.ipv4.conf.default.secure_redirects")) > 0
@@ -726,6 +766,7 @@ violations contains "3.3.3: not met — secure ICMP redirects must be not accept
 default e_3_3_4 := false
 
 e_3_3_4 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.log_martians")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.log_martians"] != null
 	count(sysctl_running("net.ipv4.conf.default.log_martians")) > 0
@@ -755,6 +796,7 @@ violations contains "3.3.4: not met — suspicious packets must be logged" if {
 default e_3_3_5 := false
 
 e_3_3_5 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.icmp_echo_ignore_broadcasts")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.icmp_echo_ignore_broadcasts"] != null
 }
@@ -779,6 +821,7 @@ violations contains "3.3.5: not met — broadcast ICMP requests must be ignored"
 default e_3_3_6 := false
 
 e_3_3_6 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.icmp_ignore_bogus_error_responses")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.icmp_ignore_bogus_error_responses"] != null
 }
@@ -803,6 +846,7 @@ violations contains "3.3.6: not met — bogus ICMP responses must be ignored" if
 default e_3_3_7 := false
 
 e_3_3_7 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.rp_filter")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.rp_filter"] != null
 	count(sysctl_running("net.ipv4.conf.default.rp_filter")) > 0
@@ -832,6 +876,7 @@ violations contains "3.3.7: not met — Reverse Path Filtering must be turned on
 default e_3_3_8 := false
 
 e_3_3_8 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.tcp_syncookies")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.tcp_syncookies"] != null
 }
@@ -856,6 +901,7 @@ violations contains "3.3.8: not met — TCP SYN Cookies must be turned on" if {
 default e_3_3_9 := false
 
 e_3_3_9 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.all.accept_ra")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.all.accept_ra"] != null
 	count(sysctl_running("net.ipv6.conf.default.accept_ra")) > 0
@@ -863,6 +909,7 @@ e_3_3_9 if {
 }
 
 e_3_3_9 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.all.accept_ra")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.all.accept_ra"] != null
 	input.ipv6.disabled == true
@@ -870,6 +917,7 @@ e_3_3_9 if {
 
 e_3_3_9 if {
 	input.ipv6.disabled == true
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.default.accept_ra")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.default.accept_ra"] != null
 }

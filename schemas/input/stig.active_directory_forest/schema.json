@@ -49,7 +49,7 @@
        ]
       },
       "dsHeuristics": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "string",
        "x-type-source": "fixture",
        "examples": [

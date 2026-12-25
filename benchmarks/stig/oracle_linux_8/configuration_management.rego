@@ -179,6 +179,7 @@ ol8_fips_policy_hashes := {"SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224", "SHA3
 _fstab_entry(mp) := e if {
 	entries := input.fstab
 	is_array(entries)
+	every x in entries { trim_space(x.mount_point) != "" } # an entry that cannot be read may be the one that counts
 	some e in entries
 	e.mount_point == mp
 }
@@ -761,6 +762,8 @@ default ssh_banner_set := false
 
 ssh_banner_set if {
 	count(missing_ol08_00_010040) == 0
+	is_array(input.sshd_config_lines.Banner)
+	every v in input.sshd_config_lines.Banner { is_string(v) }
 	vals := [trim_space(v) | some v in input.sshd_config_lines.Banner; is_string(v)]
 	count(vals) > 0
 	count({v | some v in vals}) == 1
@@ -1072,41 +1075,101 @@ finding_ol08_00_010542 := {
 	"fix_text": "Create a separate file system for the audit data path and add it to /etc/fstab",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "aide.schedule[]" if {
+	some v1 in input.aide.schedule
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "boot_firmware" if {
+	v := input.boot_firmware
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "fstab[].options" if {
+	some v1 in input.fstab
+	v := v1.options
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "fstab[].options" if {
+	some v1 in input.fstab
+	not "options" in object.keys(v1)
+}
+
+_unreadable contains "sshd_config_lines.Banner[]" if {
+	count(input.sshd_config_lines.Banner) > 0
+	every x in input.sshd_config_lines.Banner {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+# the rules that read each of those places
+_readers := {
+	"aide.schedule[]": {"OL08-00-010360"},
+	"boot_firmware": {"OL08-00-010140", "OL08-00-010150"},
+	"fstab[].options": {"OL08-00-010570", "OL08-00-010590"},
+	"sshd_config_lines.Banner[]": {"OL08-00-010040"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_ol08_00_040170,
-	finding_ol08_00_010150,
-	finding_ol08_00_010020,
-	finding_ol08_00_010182,
-	finding_ol08_00_010140,
-	finding_ol08_00_040171,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_040170,
+		finding_ol08_00_010150,
+		finding_ol08_00_010020,
+		finding_ol08_00_010182,
+		finding_ol08_00_010140,
+		finding_ol08_00_040171,
+	]
 ]
 
-cat_ii_findings := [
-	finding_ol08_00_010060,
-	finding_ol08_00_010430,
-	finding_ol08_00_040286,
-	finding_ol08_00_040281,
-	finding_ol08_00_040080,
-	finding_ol08_00_010360,
-	finding_ol08_00_040282,
-	finding_ol08_00_010170,
-	finding_ol08_00_010450,
-	finding_ol08_00_010040,
-	finding_ol08_00_010543,
-	finding_ol08_00_010570,
-	finding_ol08_00_010590,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_010060,
+		finding_ol08_00_010430,
+		finding_ol08_00_040286,
+		finding_ol08_00_040281,
+		finding_ol08_00_040080,
+		finding_ol08_00_010360,
+		finding_ol08_00_040282,
+		finding_ol08_00_010170,
+		finding_ol08_00_010450,
+		finding_ol08_00_010040,
+		finding_ol08_00_010543,
+		finding_ol08_00_010570,
+		finding_ol08_00_010590,
+	]
 ]
 
-cat_iii_findings := [
-	finding_ol08_00_010375,
-	finding_ol08_00_010376,
-	finding_ol08_00_040026,
-	finding_ol08_00_010541,
-	finding_ol08_00_010542,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_010375,
+		finding_ol08_00_010376,
+		finding_ol08_00_040026,
+		finding_ol08_00_010541,
+		finding_ol08_00_010542,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

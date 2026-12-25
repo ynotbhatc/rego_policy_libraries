@@ -1275,3 +1275,52 @@ test_probe_21_r_ds00_6140_ad if {
 	f.stig_id == "DS00.6140_AD"
 	f.status == "Open"
 }
+
+test_probe_22_r_ad_0001 if {
+	fs := active_directory_domain.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/ad/groups/Enterprise Admins/0/sid", "value": null}])
+	some f in fs
+	f.stig_id == "AD.0001"
+	f.status == "Open"
+}
+
+test_probe_23_r_ad_0003 if {
+	fs := active_directory_domain.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/ad/groups/Administrators/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "AD.0003"
+	f.status == "Open"
+}
+
+test_probe_24_r_ad_0220 if {
+	fs := active_directory_domain.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/ad/groups/Pre-Windows 2000 Compatible Access/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "AD.0220"
+	f.status == "Open"
+}
+
+test_probe_25_r_ad_0190 if {
+	fs := active_directory_domain.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/ad/trusts/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "AD.0190"
+	f.status == "Open"
+}
+
+test_probe_26_r_ds00_6140_ad if {
+	fs := active_directory_domain.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/ad/domain_controllers/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "DS00.6140_AD"
+	f.status == "Open"
+}
+
+test_probe_27_r_ds00_3230_ad if {
+	fs := active_directory_domain.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/ad/sites", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "DS00.3230_AD"
+	f.status == "Open"
+}
+
+test_probe_28_r_ds00_3230_ad if {
+	fs := active_directory_domain.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/ad/sites/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "DS00.3230_AD"
+	f.status == "Open"
+}

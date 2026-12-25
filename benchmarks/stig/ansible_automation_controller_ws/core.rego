@@ -1285,35 +1285,271 @@ finding_r_apws_at_000950 := {
 	"detail": detail_r_apws_at_000950,
 }
 
-findings := [
-	finding_r_apws_at_000020,
-	finding_r_apws_at_000030,
-	finding_r_apws_at_000040,
-	finding_r_apws_at_000090,
-	finding_r_apws_at_000230,
-	finding_r_apws_at_000240,
-	finding_r_apws_at_000250,
-	finding_r_apws_at_000270,
-	finding_r_apws_at_000290,
-	finding_r_apws_at_000310,
-	finding_r_apws_at_000340,
-	finding_r_apws_at_000350,
-	finding_r_apws_at_000370,
-	finding_r_apws_at_000400,
-	finding_r_apws_at_000440,
-	finding_r_apws_at_000480,
-	finding_r_apws_at_000590,
-	finding_r_apws_at_000610,
-	finding_r_apws_at_000620,
-	finding_r_apws_at_000640,
-	finding_r_apws_at_000700,
-	finding_r_apws_at_000780,
-	finding_r_apws_at_000830,
-	finding_r_apws_at_000850,
-	finding_r_apws_at_000900,
-	finding_r_apws_at_000920,
-	finding_r_apws_at_000940,
-	finding_r_apws_at_000950,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "controller.authenticators" if {
+	v := input.controller.authenticators
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "controller.authenticators[]" if {
+	some v1 in input.controller.authenticators
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "controller.authenticators[].type" if {
+	some v1 in input.controller.authenticators
+	trim_space(v1.type) == ""
+}
+
+_unreadable contains "controller.databases[]" if {
+	some v1 in input.controller.databases
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "controller.databases[].HOST" if {
+	some v1 in input.controller.databases
+	v := v1.HOST
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "host.fstab[]" if {
+	some v1 in input.host.fstab
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "host.fstab[].mountpoint" if {
+	some v1 in input.host.fstab
+	v := v1.mountpoint
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "host.fstab[].mountpoint" if {
+	some v1 in input.host.fstab
+	not "mountpoint" in object.keys(v1)
+}
+
+_unreadable contains "host.fstab[].src" if {
+	some v1 in input.host.fstab
+	v := v1.src
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "host.fstab[].src" if {
+	some v1 in input.host.fstab
+	not "src" in object.keys(v1)
+}
+
+_unreadable contains "host.getent_passwd.nginx[]" if {
+	some v1 in input.host.getent_passwd.nginx
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "host.getent_passwd[]" if {
+	some v1 in input.host.getent_passwd
+	not type_name(v1) in {"array"}
+}
+
+_unreadable contains "host.getent_passwd[][]" if {
+	some v1 in input.host.getent_passwd
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "nginx.build_module_args[]" if {
+	some v1 in input.nginx.build_module_args
+	trim_space(v1) == ""
+}
+
+_unreadable contains "nginx.directives" if {
+	v := input.nginx.directives
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "nginx.directives[]" if {
+	some v1 in input.nginx.directives
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "nginx.directives[].directive" if {
+	some v1 in input.nginx.directives
+	v := v1.directive
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "nginx.directives[].directive" if {
+	some v1 in input.nginx.directives
+	trim_space(v1.directive) == ""
+}
+
+_unreadable contains "nginx.directives[].directive" if {
+	some v1 in input.nginx.directives
+	not "directive" in object.keys(v1)
+}
+
+_unreadable contains "nginx.mime_types[].extensions[]" if {
+	some v1 in input.nginx.mime_types
+	some v2 in v1.extensions
+	trim_space(v2) == ""
+}
+
+_unreadable contains "nginx.mime_types[].type" if {
+	some v1 in input.nginx.mime_types
+	trim_space(v1.type) == ""
+}
+
+_unreadable contains "nginx.servers[].listen" if {
+	some v1 in input.nginx.servers
+	v := v1.listen
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "nginx.servers[].listen[]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.listen
+	not type_name(v2) in {"array"}
+}
+
+_unreadable contains "nginx.servers[].listen[][]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.listen
+	some v3 in v2
+	not type_name(v3) in {"string"}
+}
+
+_unreadable contains "nginx.servers[].listen[][]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.listen
+	some v3 in v2
+	trim_space(v3) == ""
+}
+
+_unreadable contains "nginx.servers[].listen[][]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.listen
+	count(v2) > 0
+	every x in v2 {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "nginx.servers[].rewrite" if {
+	some v1 in input.nginx.servers
+	v := v1.rewrite
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "nginx.servers[].rewrite[]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.rewrite
+	not type_name(v2) in {"array"}
+}
+
+_unreadable contains "nginx.servers[].rewrite[][]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.rewrite
+	some v3 in v2
+	not type_name(v3) in {"string"}
+}
+
+_unreadable contains "nginx.servers[].rewrite[][]" if {
+	some v1 in input.nginx.servers
+	some v2 in v1.rewrite
+	some v3 in v2
+	trim_space(v3) == ""
+}
+
+_unreadable contains "nginx.upstreams" if {
+	count(input.nginx.upstreams) == 0
+}
+
+_unreadable contains "nginx.upstreams.daphne" if {
+	v := input.nginx.upstreams.daphne
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "nginx.upstreams.uwsgi" if {
+	v := input.nginx.upstreams.uwsgi
+	not type_name(v) in {"array"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"controller.authenticators": {"APWS-AT-000250"},
+	"controller.authenticators[]": {"APWS-AT-000250"},
+	"controller.authenticators[].type": {"APWS-AT-000250"},
+	"controller.databases[]": {"APWS-AT-000030"},
+	"controller.databases[].HOST": {"APWS-AT-000030"},
+	"host.fstab[]": {"APWS-AT-000590"},
+	"host.fstab[].mountpoint": {"APWS-AT-000590"},
+	"host.fstab[].src": {"APWS-AT-000590"},
+	"host.getent_passwd.nginx[]": {"APWS-AT-000950"},
+	"host.getent_passwd[]": {"APWS-AT-000290"},
+	"host.getent_passwd[][]": {"APWS-AT-000290"},
+	"nginx.build_module_args[]": {"APWS-AT-000340", "APWS-AT-000920"},
+	"nginx.directives": {"APWS-AT-000030", "APWS-AT-000240", "APWS-AT-000270", "APWS-AT-000340", "APWS-AT-000370", "APWS-AT-000400", "APWS-AT-000610", "APWS-AT-000620", "APWS-AT-000640", "APWS-AT-000900", "APWS-AT-000920"},
+	"nginx.directives[]": {"APWS-AT-000030", "APWS-AT-000240", "APWS-AT-000270", "APWS-AT-000340", "APWS-AT-000370", "APWS-AT-000400", "APWS-AT-000610", "APWS-AT-000620", "APWS-AT-000640", "APWS-AT-000900", "APWS-AT-000920"},
+	"nginx.directives[].directive": {"APWS-AT-000030", "APWS-AT-000240", "APWS-AT-000270", "APWS-AT-000340", "APWS-AT-000370", "APWS-AT-000400", "APWS-AT-000610", "APWS-AT-000620", "APWS-AT-000640", "APWS-AT-000900", "APWS-AT-000920"},
+	"nginx.mime_types[].extensions[]": {"APWS-AT-000310"},
+	"nginx.mime_types[].type": {"APWS-AT-000310"},
+	"nginx.servers[].listen": {"APWS-AT-000850"},
+	"nginx.servers[].listen[]": {"APWS-AT-000850"},
+	"nginx.servers[].listen[][]": {"APWS-AT-000850"},
+	"nginx.servers[].rewrite": {"APWS-AT-000850"},
+	"nginx.servers[].rewrite[]": {"APWS-AT-000850"},
+	"nginx.servers[].rewrite[][]": {"APWS-AT-000850"},
+	"nginx.upstreams": {"APWS-AT-000270"},
+	"nginx.upstreams.daphne": {"APWS-AT-000270"},
+	"nginx.upstreams.uwsgi": {"APWS-AT-000270"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_apws_at_000020,
+		finding_r_apws_at_000030,
+		finding_r_apws_at_000040,
+		finding_r_apws_at_000090,
+		finding_r_apws_at_000230,
+		finding_r_apws_at_000240,
+		finding_r_apws_at_000250,
+		finding_r_apws_at_000270,
+		finding_r_apws_at_000290,
+		finding_r_apws_at_000310,
+		finding_r_apws_at_000340,
+		finding_r_apws_at_000350,
+		finding_r_apws_at_000370,
+		finding_r_apws_at_000400,
+		finding_r_apws_at_000440,
+		finding_r_apws_at_000480,
+		finding_r_apws_at_000590,
+		finding_r_apws_at_000610,
+		finding_r_apws_at_000620,
+		finding_r_apws_at_000640,
+		finding_r_apws_at_000700,
+		finding_r_apws_at_000780,
+		finding_r_apws_at_000830,
+		finding_r_apws_at_000850,
+		finding_r_apws_at_000900,
+		finding_r_apws_at_000920,
+		finding_r_apws_at_000940,
+		finding_r_apws_at_000950,
+	]
 ]
 
 default compliant := false

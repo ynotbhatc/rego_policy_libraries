@@ -3,6 +3,7 @@
 Every entry was written against the rule's own check text in catalogs/active_directory_{domain,forest}.json.
 """
 from gen_windows_services import R, attest, or_attest, with_attest, setv, mutate, U
+from evidence_guard import P
 
 # ════════════════════════════════════ FOREST ════════════════════════════════════════════════════
 FOREST_CONTRACT = """
@@ -317,8 +318,17 @@ _mode_rank := {
 
 _dfl := _mode_rank[input.ad.domain.domain_mode]
 
-# user account SIDs in a group (recursive membership as collected); undefined when the group was not collected
-_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class == "user"} if is_array(input.ad.groups[g])
+# the object classes of a personnel user account: user, and inetOrgPerson, a subclass of user ([MS-ADSC]); AD.0017
+# (Protected Users) is about these only, service accounts excluded
+_user_classes := {"user", "inetOrgPerson"}
+
+# every account a privileged group can hold besides computers (AD.0018) and foreign principals: the user classes and the
+# managed service accounts. AD.0001-AD.0005 judge "accounts" and "all privileged accounts", so a gMSA counts. A member
+# of any other class is evidence that cannot be read (the object_class enumeration in the evidence guard)
+_account_classes := _user_classes | {"msDS-ManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-DelegatedManagedServiceAccount"}
+
+# account SIDs in a group (recursive membership as collected); undefined when the group was not collected
+_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class in _account_classes} if is_array(input.ad.groups[g])
 
 _all_sids(g) := {m.sid | some m in input.ad.groups[g]} if is_array(input.ad.groups[g])
 
@@ -350,7 +360,7 @@ _disjoint(a, b) if count(a & b) == 0
 _privileged_groups := {"Enterprise Admins", "Domain Admins", "Schema Admins", "Administrators", "Account Operators",
 	"Backup Operators", "Server Operators", "Print Operators"} | _srv_groups | _wks_groups
 
-_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class == "user"]
+_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class in _account_classes]
 
 _protected_scope := {"Enterprise Admins", "Domain Admins", "Schema Admins", "Administrators", "Account Operators", "Backup Operators"}
 
@@ -361,7 +371,7 @@ _protected_sids := _all_sids("Protected Users")
 _needs_protected := {m.sid |
 	some g in _protected_scope
 	some m in input.ad.groups[g]
-	m.object_class == "user"
+	m.object_class in _user_classes
 	lower(m.domain) == lower(input.ad.domain.dns_root)
 	not lower(m.sam_account_name) in {lower(s) | some s in input.ad.designations.service_accounts}
 	not lower(m.sam_account_name) in {lower(s) | some s in input.ad.designations.availability_exclusion}
@@ -601,6 +611,18 @@ DOMAIN_PROBES = [
 # AD.0270 is Not Applicable when no domain controller is read-only: every is_read_only must be a boolean, so a
 # badly typed flag leaves the rule Open instead of quietly requiring the attestation
 DOMAIN["AD.0270"]["typed_items"] = [("ad.domain_controllers", "is_read_only")]
+
+
+DOMAIN_PROBES += [
+    # evidence that cannot be read
+    ("AD.0001", P(("ad", "groups", "Enterprise Admins", 0, "sid"), None), "Open"),
+    ("AD.0003", P(("ad", "groups", "Administrators", 0), "unreadable"), "Open"),
+    ("AD.0220", P(("ad", "groups", "Pre-Windows 2000 Compatible Access", 0), "unreadable"), "Open"),
+    ("AD.0190", P(("ad", "trusts", 0), "unreadable"), "Open"),
+    ("DS00.6140_AD", P(("ad", "domain_controllers", 0), "unreadable"), "Open"),
+    ("DS00.3230_AD", P(("ad", "sites"), "unreadable"), "Open"),
+    ("DS00.3230_AD", P(("ad", "sites", 0), "unreadable"), "Open"),
+]
 
 PLATFORMS = {
     "active_directory_domain": {"pkg": "active_directory_domain", "dir": "active_directory_domain",

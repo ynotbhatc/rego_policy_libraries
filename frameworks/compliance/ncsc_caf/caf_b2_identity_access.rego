@@ -62,6 +62,7 @@ default _b2a_access_review_current := false
 
 _b2a_access_review_current if {
 	is_number(input.identity_access.account_review.last_review_days)
+	input.identity_access.account_review.last_review_days >= 0
 	input.identity_access.account_review.last_review_days <= 180
 }
 

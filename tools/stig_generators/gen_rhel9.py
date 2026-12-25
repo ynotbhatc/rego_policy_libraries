@@ -37,6 +37,7 @@ block `make coverage` writes) and the aggregation tail after the lists are carri
 The input contract is documented per rule (evidence paths) in rhel9_rules.py.
 """
 import copy, importlib, json, os, re, shutil, subprocess, sys
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -49,12 +50,12 @@ CATS = os.path.join(HERE, "catalogs")
 # text is the same check, see reuse() in linux_stig_table.py); `forbid` are tokens that must not survive in a
 # generated non-RHEL 9 module (a RHEL 9 id or attestation key left in a reused spec).
 PLATFORMS = {
-    "rhel_9": dict(table="rhel9_rules", green="test_rhel9_green.rego", green_pkg="green_test", forbid=()),
-    "oracle_linux_9": dict(table="ol9_rules", green="test_ol9_green.rego", green_pkg="green_test",
+    "rhel_9": dict(table="rhel9_rules", typed_orderings=True, green="test_rhel9_green.rego", green_pkg="green_test", forbid=()),
+    "oracle_linux_9": dict(table="ol9_rules", typed_orderings=True, green="test_ol9_green.rego", green_pkg="green_test",
                            forbid=("rhel_09", "RHEL-09", "Red Hat")),
-    "oracle_linux_8": dict(table="ol8_rules", green="test_ol8_green.rego", green_pkg="green_test",
+    "oracle_linux_8": dict(table="ol8_rules", typed_orderings=True, green="test_ol8_green.rego", green_pkg="green_test",
                            forbid=("rhel_09", "RHEL-09", "ol09", "OL09", "Red Hat")),
-    "rhel_10": dict(table="rhel10_rules", green="test_rhel10_green.rego", green_pkg="green_test",
+    "rhel_10": dict(table="rhel10_rules", typed_orderings=True, green="test_rhel10_green.rego", green_pkg="green_test",
                     forbid=("rhel_09", "RHEL-09", "RHEL 9")),
     # `catalog`: the catalog key where it differs from the directory (parse_xccdf.py names it after DISA's file)
     "almalinux_9": dict(table="almalinux9_rules", green="test_almalinux9_green.rego", green_pkg="green_test",
@@ -178,6 +179,32 @@ def indent(lines):
     for b in lines:
         first, *rest = b.split("\n")
         out += ["\t" + first] + rest
+    return typed_orderings(out) if TYPED_ORDERINGS else out
+
+
+TYPED_ORDERINGS = False      # set per platform from PLATFORMS[...]["typed_orderings"] by generate()
+ORDERING = re.compile(r"^(\t+)([A-Za-z_]\w*) (>=|<=|<|>) ")
+
+# the pooled helpers that compare a parameter: _whole_number(x) already holds, the guard is restated for the lint
+HELPER_GUARDS = [("_p4_int_at_most(v, max) if {\n\t_whole_number(v)\n", "\tis_number(v)\n"),
+                 ("_system_group(e) if {\n\t_whole_number(e.gid)\n", "\tis_number(e.gid)\n"),
+                 ("_maxpoll_ok(p) if {\n\t_whole_number(p)\n", "\tis_number(p)\n")]
+
+
+def typed_orderings(lines):
+    """`is_number(n)` before each ordering comparison of a value bound from _num, _gs_uint or _p4_percent: Rego
+    orders values of different types (null < booleans < numbers < strings), so an unguarded `n <= 600` would hold
+    for null or false. The readers return numbers only today; the body states it for scripts/check_numeric_guards.py,
+    which reads one rule body at a time (audit 2026-11-24, #361; the AlmaLinux table guards its own specs)."""
+    bound, out = set(), []
+    for line in lines:
+        m = re.match(r"^\t+(\w+) := (?:_num|_gs_uint|_p4_percent)\(", line)
+        if m:
+            bound.add(m.group(1))
+        m = ORDERING.match(line)
+        if m and m.group(2) in bound and not (out and out[-1].strip() == f"is_number({m.group(2)})"):
+            out.append(f"{m.group(1)}is_number({m.group(2)})")
+        out.append(line)
     return out
 
 
@@ -245,8 +272,8 @@ def bad_detail(sid, spec, bad):
     """the detail a fail mutation must produce: "evidence invalid" when it leaves a numeric fact collected but not a
     whole JSON number, else "check failed". A mutation given as ("invalid", patch, "<fact> is not a number (got
     <type>)") names the entry of a numeric record field (num_items), which this function cannot evaluate."""
-    if isinstance(bad, tuple):
-        return bad[1], f"{sid}: evidence invalid — {bad[2]}"
+    if isinstance(bad, tuple):          # ("invalid", patch, None): the detail is checked up to "evidence invalid"
+        return bad[1], f"{sid}: evidence invalid" + (f" — {bad[2]}" if bad[2] else "")
     merged = py_union(spec["green"], bad)
     msgs = []
     for p in numeric_paths(spec):
@@ -293,6 +320,9 @@ def block(sid, r, spec):
           ""]
     if has_invalid(spec):
         o += [f'else := sprintf("%s: evidence invalid — %s", ["{sid}", concat(", ", invalid_{i})]) if count(invalid_{i}) > 0', ""]
+    # invalid_when: [(rule, message)], a helper rule that holds when the evidence is collected but cannot be read
+    for cond, msg in spec.get("invalid_when", []):
+        o += [f'else := sprintf("%s: evidence invalid — {esc(msg)}", ["{sid}"]) if {cond}', ""]
     if spec.get("manual"):
         # a documentation / organizational review the facts cannot decide: Not_Reviewed until attested
         o += [f'else := "{sid}: Not_Reviewed — {esc(spec["expect"])}"', ""]
@@ -346,9 +376,16 @@ def tests_for(plat, sec, sid, spec, green_name):
 
 
 def generate(plat):
+    global TYPED_ORDERINGS
     cfg = PLATFORMS[plat]
     tbl = importlib.import_module(cfg["table"])
-    RULES, SECTION_HELPERS = tbl.RULES, tbl.SECTION_HELPERS
+    RULES, SECTION_HELPERS = tbl.RULES, dict(tbl.SECTION_HELPERS)
+    TYPED_ORDERINGS = cfg.get("typed_orderings", False)
+    if TYPED_ORDERINGS:
+        for old, add in HELPER_GUARDS:
+            for s, text in SECTION_HELPERS.items():
+                if old in text and old + add not in text:
+                    SECTION_HELPERS[s] = text.replace(old, old + add)
     OUT = os.path.join(STIG, plat)
     cat = json.load(open(os.path.join(CATS, f"{cfg.get('catalog', plat)}.json")))
     by = {r["stig_id"]: r for r in cat["rules"]}
@@ -460,6 +497,7 @@ def generate(plat):
     if plat != "rhel_9":
         complete_note(plat, cat, len(RULES), cfg["table"])
         subprocess.run([opa, "fmt", "-w", os.path.join(OUT, f"stig_{plat}_complete.rego")], check=True)
+    guard_evidence(OUT)
     print(f"{plat}: {len(RULES)} of {len(cat['rules'])} {cat['version']} rules {sev}; {n_reviewed} with tests")
 
 

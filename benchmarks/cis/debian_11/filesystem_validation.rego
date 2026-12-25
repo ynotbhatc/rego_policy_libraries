@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 13
+#     checks: 18
 #     cited: 4
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_11.filesystem
 
 # Debian 11, derived from the CIS Ubuntu Linux 20.04 LTS Benchmark (provenance: see README) - Section 1.1: Filesystem Configuration
@@ -44,11 +44,6 @@ input_doc := input
 # =============================================================================
 # FILESYSTEM MODULE VIOLATIONS (CIS 1.1.1.x)
 # =============================================================================
-
-filesystem_module_violations contains violation if {
-	not input.disabled_filesystem_modules.modules
-	violation := "CIS 1.1.1.x: evidence missing — disabled_filesystem_modules.modules not collected"
-}
 
 filesystem_module_violations contains violation if {
 	some module in input.disabled_filesystem_modules.modules
@@ -84,6 +79,7 @@ filesystem_module_violations contains violation if {
 }
 
 filesystem_module_violations contains msg if {
+	is_array(input.disabled_filesystem_modules.modules)
 	some i, row in input.disabled_filesystem_modules.modules
 	some key in ["loaded", "disabled"]
 	v := object.get(row, key, null)
@@ -95,11 +91,6 @@ filesystem_module_violations contains msg if {
 # =============================================================================
 # PARTITION VIOLATIONS (CIS 1.1.2 - 1.1.10)
 # =============================================================================
-
-partition_violations contains violation if {
-	not input.required_partitions.partitions
-	violation := "CIS 1.1.2: evidence missing — required_partitions.partitions not collected"
-}
 
 partition_violations contains violation if {
 	some partition in input.required_partitions.partitions
@@ -115,29 +106,24 @@ partition_violations contains violation if {
 # =============================================================================
 
 mount_option_violations contains violation if {
-	not input.mount_options.mounts
-	violation := "CIS 1.1.x: evidence missing — mount_options.mounts not collected"
-}
-
-mount_option_violations contains violation if {
 	some mount in input.mount_options.mounts
 	mount.compliant == false
-	missing_opts := concat(", ", object.get(mount, "missing_options", []))
 	violation := sprintf("CIS %s: %s is missing mount options: %s", [
 		object.get(mount, "cis_id", "not collected"),
 		object.get(mount, "mount_point", "not collected"),
-		missing_opts,
+		option_names(object.get(mount, "missing_options", [])),
 	])
 }
+
+# the names for the finding only: a list that cannot be read must not take the finding away
+option_names(v) := concat(", ", v) if {
+	is_array(v)
+	every name in v { is_string(name) }
+} else := "not collected"
 
 # =============================================================================
 # STICKY BIT VIOLATIONS (CIS 1.1.22)
 # =============================================================================
-
-sticky_bit_violations contains violation if {
-	not input.sticky_bit_check.world_writable_dirs
-	violation := "CIS 1.1.22: evidence missing — sticky_bit_check.world_writable_dirs not collected"
-}
 
 sticky_bit_violations contains violation if {
 	some dir in input.sticky_bit_check.world_writable_dirs
@@ -166,6 +152,7 @@ usb_storage_violation contains violation if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 filesystem_module_violations contains msg if {
+	is_array(input.disabled_filesystem_modules.modules)
 	some i, row in input.disabled_filesystem_modules.modules
 	some key in ["compliant"]
 	msg := sprintf("CIS 1.1.1.x: evidence missing — disabled_filesystem_modules.modules[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -173,6 +160,7 @@ filesystem_module_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 partition_violations contains msg if {
+	is_array(input.required_partitions.partitions)
 	some i, row in input.required_partitions.partitions
 	some key in ["exists"]
 	msg := sprintf("CIS 1.1.2: evidence missing — required_partitions.partitions[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -180,6 +168,7 @@ partition_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 mount_option_violations contains msg if {
+	is_array(input.mount_options.mounts)
 	some i, row in input.mount_options.mounts
 	some key in ["compliant"]
 	msg := sprintf("CIS 1.1.x: evidence missing — mount_options.mounts[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -187,6 +176,7 @@ mount_option_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 sticky_bit_violations contains msg if {
+	is_array(input.sticky_bit_check.world_writable_dirs)
 	some i, row in input.sticky_bit_check.world_writable_dirs
 	some key in ["has_sticky_bit"]
 	msg := sprintf("CIS 1.1.22: evidence missing — sticky_bit_check.world_writable_dirs[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -197,6 +187,48 @@ usb_storage_violation contains msg if {
 	is_object(input.usb_storage_disabled)
 	some key in ["loaded", "disabled"]
 	msg := flag_evidence("CIS 1.1.24", ["usb_storage_disabled", key])
+}
+
+# a row says something about the module, mount point or directory it names: without the name it says nothing
+row_names := {
+	"CIS 1.1.1.x": ["disabled_filesystem_modules", "modules", "module"],
+	"CIS 1.1.2": ["required_partitions", "partitions", "mount_point"],
+	"CIS 1.1.x": ["mount_options", "mounts", "mount_point"],
+	"CIS 1.1.22": ["sticky_bit_check", "world_writable_dirs", "path"],
+}
+
+unnamed_rows contains msg if {
+	some prefix, [section, list, key] in row_names
+	is_array(input[section][list])
+	some i, row in input[section][list]
+	is_object(row)
+	not name_given(object.get(row, key, null))
+	msg := sprintf("%s: evidence missing — %s.%s[%d].%s is not a name (got %s)", [prefix, section, list, i, key, type_name(object.get(row, key, null))])
+}
+
+name_given(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+filesystem_module_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.1.x: ")
+}
+
+partition_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.2: ")
+}
+
+mount_option_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.x: ")
+}
+
+sticky_bit_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.22: ")
 }
 
 # =============================================================================
@@ -236,6 +268,83 @@ row_flag_problem(row, key) := sprintf("is not a boolean (got %s)", [type_name(v)
 	v := object.get(row, key, null)
 	not is_null(v)
 	not is_boolean(v)
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 1.1.1.x", ["disabled_filesystem_modules", "modules"], {"object"}, "entries"],
+	["CIS 1.1.2", ["required_partitions", "partitions"], {"object"}, "entries"],
+	["CIS 1.1.x", ["mount_options", "mounts"], {"object"}, "entries"],
+	["CIS 1.1.22", ["sticky_bit_check", "world_writable_dirs"], {"object"}, "sent"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
+}
+
+filesystem_module_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 1.1.1.x: ")
+}
+
+partition_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 1.1.2: ")
+}
+
+mount_option_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 1.1.x: ")
+}
+
+sticky_bit_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 1.1.22: ")
 }
 
 compliance_report := {

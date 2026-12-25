@@ -2672,83 +2672,201 @@ finding_rhel_09_412040 := {
 	"fix_text": "Add * hard maxlogins 10 to /etc/security/limits.conf",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "local_interactive_users" if {
+	v := input.local_interactive_users
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "pam.password_auth.pam_unix_password_lines[]" if {
+	some v1 in input.pam.password_auth.pam_unix_password_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "profile_tmout[]" if {
+	some v1 in input.profile_tmout
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "profile_tmout[].value" if {
+	some v1 in input.profile_tmout
+	v := v1.value
+	not type_name(v) in {"number", "string"}
+}
+
+_unreadable contains "ssh_config" if {
+	v := input.ssh_config
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "ssh_config.ClientAliveInterval" if {
+	v := input.ssh_config.ClientAliveInterval
+	not type_name(v) in {"number"}
+}
+
+_unreadable contains "sudoers.lines[].line" if {
+	some v1 in input.sudoers.lines
+	trim_space(v1.line) == ""
+}
+
+_unreadable contains "sulogin_lines[\"emergency.service\"].drop_ins" if {
+	v := input.sulogin_lines["emergency.service"].drop_ins
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sulogin_lines[\"emergency.service\"].drop_ins[]" if {
+	some v1 in input.sulogin_lines["emergency.service"].drop_ins
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sulogin_lines[\"emergency.service\"].unit_file[]" if {
+	some v1 in input.sulogin_lines["emergency.service"].unit_file
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sulogin_lines[\"rescue.service\"].drop_ins" if {
+	v := input.sulogin_lines["rescue.service"].drop_ins
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sulogin_lines[\"rescue.service\"].drop_ins[]" if {
+	some v1 in input.sulogin_lines["rescue.service"].drop_ins
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sulogin_lines[\"rescue.service\"].unit_file[]" if {
+	some v1 in input.sulogin_lines["rescue.service"].unit_file
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "user_init_files.path_statements[].home" if {
+	some v1 in input.user_init_files.path_statements
+	v := v1.home
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "user_init_files.path_statements[].home" if {
+	some v1 in input.user_init_files.path_statements
+	not "home" in object.keys(v1)
+}
+
+# the rules that read each of those places
+_readers := {
+	"local_interactive_users": {"RHEL-09-411095"},
+	"pam.password_auth.pam_unix_password_lines[]": {"RHEL-09-671025"},
+	"profile_tmout[]": {"RHEL-09-412035"},
+	"profile_tmout[].value": {"RHEL-09-412035"},
+	"ssh_config": {"RHEL-09-412080"},
+	"ssh_config.ClientAliveInterval": {"RHEL-09-412080"},
+	"sudoers.lines[].line": {"RHEL-09-432015", "RHEL-09-432020", "RHEL-09-432025", "RHEL-09-432030", "RHEL-09-611085"},
+	"sulogin_lines[\"emergency.service\"].drop_ins": {"RHEL-09-611195"},
+	"sulogin_lines[\"emergency.service\"].drop_ins[]": {"RHEL-09-611195"},
+	"sulogin_lines[\"emergency.service\"].unit_file[]": {"RHEL-09-611195"},
+	"sulogin_lines[\"rescue.service\"].drop_ins": {"RHEL-09-611200"},
+	"sulogin_lines[\"rescue.service\"].drop_ins[]": {"RHEL-09-611200"},
+	"sulogin_lines[\"rescue.service\"].unit_file[]": {"RHEL-09-611200"},
+	"user_init_files.path_statements[].home": {"RHEL-09-411055"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_09_411100,
-	finding_rhel_09_611025,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_411100,
+		finding_rhel_09_611025,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_09_611165,
-	finding_rhel_09_611140,
-	finding_rhel_09_411075,
-	finding_rhel_09_611155,
-	finding_rhel_09_611090,
-	finding_rhel_09_611110,
-	finding_rhel_09_611065,
-	finding_rhel_09_611070,
-	finding_rhel_09_611100,
-	finding_rhel_09_411010,
-	finding_rhel_09_611075,
-	finding_rhel_09_411085,
-	finding_rhel_09_411050,
-	finding_rhel_09_411030,
-	finding_rhel_09_411110,
-	finding_rhel_09_411015,
-	finding_rhel_09_411020,
-	finding_rhel_09_411025,
-	finding_rhel_09_411035,
-	finding_rhel_09_411040,
-	finding_rhel_09_411045,
-	finding_rhel_09_411055,
-	finding_rhel_09_411060,
-	finding_rhel_09_411065,
-	finding_rhel_09_411080,
-	finding_rhel_09_411090,
-	finding_rhel_09_411095,
-	finding_rhel_09_411105,
-	finding_rhel_09_412035,
-	finding_rhel_09_412045,
-	finding_rhel_09_412050,
-	finding_rhel_09_412055,
-	finding_rhel_09_412060,
-	finding_rhel_09_412070,
-	finding_rhel_09_412065,
-	finding_rhel_09_412080,
-	finding_rhel_09_432010,
-	finding_rhel_09_432015,
-	finding_rhel_09_432020,
-	finding_rhel_09_432025,
-	finding_rhel_09_432030,
-	finding_rhel_09_432035,
-	finding_rhel_09_611085,
-	finding_rhel_09_611145,
-	finding_rhel_09_611030,
-	finding_rhel_09_611035,
-	finding_rhel_09_611040,
-	finding_rhel_09_611045,
-	finding_rhel_09_611050,
-	finding_rhel_09_611055,
-	finding_rhel_09_611010,
-	finding_rhel_09_611060,
-	finding_rhel_09_611080,
-	finding_rhel_09_611105,
-	finding_rhel_09_611115,
-	finding_rhel_09_611120,
-	finding_rhel_09_611125,
-	finding_rhel_09_611130,
-	finding_rhel_09_611135,
-	finding_rhel_09_611195,
-	finding_rhel_09_611200,
-	finding_rhel_09_671015,
-	finding_rhel_09_671025,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_611165,
+		finding_rhel_09_611140,
+		finding_rhel_09_411075,
+		finding_rhel_09_611155,
+		finding_rhel_09_611090,
+		finding_rhel_09_611110,
+		finding_rhel_09_611065,
+		finding_rhel_09_611070,
+		finding_rhel_09_611100,
+		finding_rhel_09_411010,
+		finding_rhel_09_611075,
+		finding_rhel_09_411085,
+		finding_rhel_09_411050,
+		finding_rhel_09_411030,
+		finding_rhel_09_411110,
+		finding_rhel_09_411015,
+		finding_rhel_09_411020,
+		finding_rhel_09_411025,
+		finding_rhel_09_411035,
+		finding_rhel_09_411040,
+		finding_rhel_09_411045,
+		finding_rhel_09_411055,
+		finding_rhel_09_411060,
+		finding_rhel_09_411065,
+		finding_rhel_09_411080,
+		finding_rhel_09_411090,
+		finding_rhel_09_411095,
+		finding_rhel_09_411105,
+		finding_rhel_09_412035,
+		finding_rhel_09_412045,
+		finding_rhel_09_412050,
+		finding_rhel_09_412055,
+		finding_rhel_09_412060,
+		finding_rhel_09_412070,
+		finding_rhel_09_412065,
+		finding_rhel_09_412080,
+		finding_rhel_09_432010,
+		finding_rhel_09_432015,
+		finding_rhel_09_432020,
+		finding_rhel_09_432025,
+		finding_rhel_09_432030,
+		finding_rhel_09_432035,
+		finding_rhel_09_611085,
+		finding_rhel_09_611145,
+		finding_rhel_09_611030,
+		finding_rhel_09_611035,
+		finding_rhel_09_611040,
+		finding_rhel_09_611045,
+		finding_rhel_09_611050,
+		finding_rhel_09_611055,
+		finding_rhel_09_611010,
+		finding_rhel_09_611060,
+		finding_rhel_09_611080,
+		finding_rhel_09_611105,
+		finding_rhel_09_611115,
+		finding_rhel_09_611120,
+		finding_rhel_09_611125,
+		finding_rhel_09_611130,
+		finding_rhel_09_611135,
+		finding_rhel_09_611195,
+		finding_rhel_09_611200,
+		finding_rhel_09_671015,
+		finding_rhel_09_671025,
+	]
 ]
 
-cat_iii_findings := [
-	finding_rhel_09_412040,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_412040,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

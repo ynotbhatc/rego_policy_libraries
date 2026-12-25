@@ -18,6 +18,21 @@ package hipaa.access_control
 
 import rego.v1
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := r if {
+	is_object(r)
+	object.get(r, label, null) != null
+} else := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_phi_systems_rows := _rows(input.phi_systems, "name")
+
 # =============================================================================
 # HIPAA Security Rule — 45 CFR 164.312(a)
 # Technical Safeguard: Access Control
@@ -222,7 +237,7 @@ control_a2iii_compliant if _alternative_documented("164.312(a)(2)(iii)")
 # ---------------------------------------------------------------------------
 
 violation_encryption contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	not phi_system.data_at_rest_encrypted == true
 	msg := sprintf(
 		"HIPAA 164.312(a)(2)(iv): System '%v' stores ePHI but data-at-rest encryption is not enabled.",
@@ -231,9 +246,9 @@ violation_encryption contains msg if {
 }
 
 advisories contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	phi_system.data_at_rest_encrypted == true
-	phi_system.encryption_algorithm in {"DES", "3DES", "RC4", "RC2", "MD5"}
+	upper(trim_space(phi_system.encryption_algorithm)) in {"DES", "3DES", "RC4", "RC2", "MD5"}
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): System '%v' uses deprecated encryption algorithm '%v'. Use AES-256 or equivalent.",
 		[phi_system.name, phi_system.encryption_algorithm],
@@ -319,7 +334,7 @@ advisories contains msg if {
 
 advisories contains msg if {
 	some user in input.users
-	user.phi_access_level == "full"
+	lower(trim_space(user.phi_access_level)) == "full"
 	not user.minimum_necessary_justified == true
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): User '%v' has full ePHI access. Minimum necessary access principle requires limiting access to only what is needed.",
@@ -432,6 +447,15 @@ evidence_invalid contains msg if {
 	some i, item in input[s]
 	not is_object(item)
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d] is not an object (got %s)", [_std, s, i, type_name(item)])
+}
+
+# an empty entry is a row that holds no fact: it declares nothing, and must not count as the system or user in scope
+evidence_invalid contains msg if {
+	some s, _ in _typed_items
+	is_array(input[s])
+	some i, item in input[s]
+	item == {}
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d] is an empty object: it holds no fact", [_std, s, i])
 }
 
 evidence_invalid contains msg if {

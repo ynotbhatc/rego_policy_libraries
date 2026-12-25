@@ -82,6 +82,8 @@ import rego.v1
 # with the control status and, under "roles", the status of each role in scope: pass | fail | evidence_missing |
 # evidence_invalid | not_applicable. compliant means: a valid role, the ISMS attestation is true, no finding, and at least
 # one control passed.
+# When no control failed and a finding belongs to no control (the declaration, an attestation, an unknown id), one
+# control counts as failed (report_level_finding): a report that is not compliant never states 0 failed (failed_control_ids is then empty).
 #
 # OPA endpoint: POST http://<host>:8182/v1/data/iso_27017/main/compliance_report
 
@@ -365,6 +367,27 @@ compliant if {
 	count(passed_control_ids) > 0
 }
 
+# A report that is not compliant has at least one failed control. A finding that belongs to no control (an unrecognised
+# category, level, role or entity type, a missing attestation, an organization that declares the standard does not
+# apply) leaves the controls it scopes open: one of the controls that passed, or when none was judged one of the not
+# applicable ones, is counted as failed.
+default _from_passed := 0
+
+_from_passed := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	count(passed_control_ids) > 0
+}
+
+default _from_not_applicable := 0
+
+_from_not_applicable := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	count(passed_control_ids) == 0
+	count(not_applicable_ids) > 0
+}
+
 compliance_report := {
 	"framework": "ISO/IEC 27017:2026 — additional cloud controls (delta on ISO/IEC 27001 / 27002)",
 	"framework_key": "iso_27017",
@@ -379,9 +402,9 @@ compliance_report := {
 	"base_isms_attested": isms_in_place,
 	"compliant": compliant,
 	"total_controls": count(index.order),
-	"passed_controls": count(passed_control_ids),
-	"failed_controls": count(failed_control_ids),
-	"not_applicable_controls": count(not_applicable_ids),
+	"passed_controls": count(passed_control_ids) - _from_passed,
+	"failed_controls": (count(failed_control_ids) + _from_passed) + _from_not_applicable,
+	"not_applicable_controls": count(not_applicable_ids) - _from_not_applicable,
 	"failed_control_ids": failed_control_ids,
 	"not_applicable_ids": not_applicable_ids,
 	"control_results": control_results,

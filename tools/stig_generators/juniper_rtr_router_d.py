@@ -194,4 +194,8 @@ RULES = {
 PROBES = [
     ("JUNI-RT-000440", decl(true_oobm=True), "Not_a_Finding"),                              # ge-0/3/0 is not a dedicated management port
     ("JUNI-RT-000390", decl(router_roles="oobm_gateway"), "Open"),                  # wrong type
+    # a role that cannot be read is not a role the router does not hold
+    ("JUNI-RT-000390", decl(router_roles=["perimeter", "pe", "p", None, "noc_inband", "multicast_edge"]), "Open"),
+    ("JUNI-RT-000390", decl(router_roles=["perimeter", "pe", "p", "", "noc_inband", "multicast_edge"]), "Open"),
+    ("JUNI-RT-000390", decl(router_roles=["perimeter", "pe", "p", "oobm-gateway", "noc_inband", "multicast_edge"]), "Open"),
 ]

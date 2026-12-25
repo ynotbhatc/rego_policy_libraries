@@ -985,23 +985,115 @@ finding_o365_vi_000007 := {
 	"fix_text": "Set the policy value for User Configuration >> Administrative Templates >> Microsoft Visio 2016 >> Visio Options >> Security >> Trust Center >> Block macros from running in Office files from the Internet to \"Enabled\".",
 }
 
-findings := [
-	finding_o365_ac_000001,
-	finding_o365_ac_000002,
-	finding_o365_ac_000003,
-	finding_o365_ly_000001,
-	finding_o365_ly_000002,
-	finding_o365_pr_000001,
-	finding_o365_pr_000002,
-	finding_o365_pr_000003,
-	finding_o365_pu_000001,
-	finding_o365_pu_000002,
-	finding_o365_pu_000003,
-	finding_o365_vi_000001,
-	finding_o365_vi_000002,
-	finding_o365_vi_000003,
-	finding_o365_vi_000004,
-	finding_o365_vi_000005,
-	finding_o365_vi_000006,
-	finding_o365_vi_000007,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "registry[]" if {
+	some v1 in input.registry
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "registry[].exists" if {
+	some v1 in input.registry
+	v := v1.exists
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "registry[].exists" if {
+	some v1 in input.registry
+	not "exists" in object.keys(v1)
+}
+
+_unreadable contains "registry[].values" if {
+	some v1 in input.registry
+	v := v1.values
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "registry[].values[]" if {
+	some v1 in input.registry
+	some v2 in v1.values
+	not type_name(v2) in {"number", "string"}
+}
+
+_unreadable contains "user_hives[].registry[]" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "user_hives[].registry[].exists" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	v := v2.exists
+	not type_name(v) in {"boolean", "string"}
+}
+
+_unreadable contains "user_hives[].registry[].exists" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	not "exists" in object.keys(v2)
+}
+
+_unreadable contains "user_hives[].registry[].values" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	v := v2.values
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "user_hives[].registry[].values[]" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	some v3 in v2.values
+	not type_name(v3) in {"boolean", "number", "string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"registry[]": {"O365-LY-000001", "O365-LY-000002"},
+	"registry[].exists": {"O365-LY-000001", "O365-LY-000002"},
+	"registry[].values": {"O365-LY-000001", "O365-LY-000002"},
+	"registry[].values[]": {"O365-LY-000001", "O365-LY-000002"},
+	"user_hives[].registry[]": {"O365-AC-000001", "O365-AC-000002", "O365-AC-000003", "O365-PR-000001", "O365-PR-000002", "O365-PR-000003", "O365-PU-000001", "O365-PU-000002", "O365-PU-000003", "O365-VI-000001", "O365-VI-000002", "O365-VI-000003", "O365-VI-000004", "O365-VI-000005", "O365-VI-000006", "O365-VI-000007"},
+	"user_hives[].registry[].exists": {"O365-AC-000001", "O365-AC-000002", "O365-AC-000003", "O365-PR-000001", "O365-PR-000002", "O365-PR-000003", "O365-PU-000001", "O365-PU-000002", "O365-PU-000003", "O365-VI-000001", "O365-VI-000002", "O365-VI-000003", "O365-VI-000004", "O365-VI-000005", "O365-VI-000006", "O365-VI-000007"},
+	"user_hives[].registry[].values": {"O365-AC-000001", "O365-AC-000002", "O365-AC-000003", "O365-PR-000001", "O365-PR-000002", "O365-PR-000003", "O365-PU-000001", "O365-PU-000002", "O365-PU-000003", "O365-VI-000001", "O365-VI-000002", "O365-VI-000003", "O365-VI-000004", "O365-VI-000005", "O365-VI-000006", "O365-VI-000007"},
+	"user_hives[].registry[].values[]": {"O365-AC-000001", "O365-AC-000002", "O365-AC-000003", "O365-PR-000001", "O365-PR-000002", "O365-PR-000003", "O365-PU-000001", "O365-PU-000002", "O365-PU-000003", "O365-VI-000001", "O365-VI-000002", "O365-VI-000003", "O365-VI-000004", "O365-VI-000005", "O365-VI-000006", "O365-VI-000007"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_o365_ac_000001,
+		finding_o365_ac_000002,
+		finding_o365_ac_000003,
+		finding_o365_ly_000001,
+		finding_o365_ly_000002,
+		finding_o365_pr_000001,
+		finding_o365_pr_000002,
+		finding_o365_pr_000003,
+		finding_o365_pu_000001,
+		finding_o365_pu_000002,
+		finding_o365_pu_000003,
+		finding_o365_vi_000001,
+		finding_o365_vi_000002,
+		finding_o365_vi_000003,
+		finding_o365_vi_000004,
+		finding_o365_vi_000005,
+		finding_o365_vi_000006,
+		finding_o365_vi_000007,
+	]
 ]

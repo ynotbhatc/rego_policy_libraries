@@ -33,6 +33,7 @@ compare EXACTLY where DISA's command tests an exact mode (stat %a | grep, find !
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from evidence_guard import P, guard as guard_evidence  # noqa: F401  (P is used by the platform tables)
 from gen_k8s import R, allof, anyof, attest, deep_merge, rego_ident, esc, rego_lines, MAIN_TMPL, SEV  # noqa: F401
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -415,10 +416,11 @@ def emit(key, cfg):
         if sid not in rules:
             raise SystemExit(f"{key}: probe for unknown rule {sid}")
         t += [f"test_differential_{k:02d}_{rego_ident(sid)} if {{",
-              f"\tf := data.stig.{d}.core.finding_{rego_ident(sid)} with input as {expr}",
-              f'\tf.status == "{want}"', "}", ""]
+              f"\tfs := data.stig.{d}.core.findings with input as {expr}",
+              f'\t{{f.status | some f in fs; f.stig_id == "{sid}"}} == {{"{want}"}}', "}", ""]
     open(os.path.join(outdir, "tests", f"test_stig_{d}.rego"), "w").write("\n".join(t).rstrip() + "\n")
     subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+    guard_evidence(outdir)
     print(f"{d}: {n} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, "
           f"{n_mix} machine+attestation, {n_att} attestation-only; {ver} {cat['release_date']}")
 
@@ -444,8 +446,8 @@ def platforms():
 
 
 if __name__ == "__main__":
-    P = platforms()
-    for key in (sys.argv[1:] or list(P)):
-        if key not in P:
-            raise SystemExit(f"unknown platform {key}; known: {', '.join(P)}")
-        emit(key, P[key])
+    known = platforms()
+    for key in (sys.argv[1:] or list(known)):
+        if key not in known:
+            raise SystemExit(f"unknown platform {key}; known: {', '.join(known)}")
+        emit(key, known[key])

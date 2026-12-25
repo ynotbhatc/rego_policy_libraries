@@ -1120,28 +1120,200 @@ status_r_cntr_r2_001620 := "Not_a_Finding" if r_cntr_r2_001620
 
 status_r_cntr_r2_001620 := "Open" if not r_cntr_r2_001620
 
-findings := [
-	finding_r_cntr_r2_000010,
-	finding_r_cntr_r2_000030,
-	finding_r_cntr_r2_000060,
-	finding_r_cntr_r2_000100,
-	finding_r_cntr_r2_000110,
-	finding_r_cntr_r2_000130,
-	finding_r_cntr_r2_000150,
-	finding_r_cntr_r2_000160,
-	finding_r_cntr_r2_000320,
-	finding_r_cntr_r2_000460,
-	finding_r_cntr_r2_000520,
-	finding_r_cntr_r2_000550,
-	finding_r_cntr_r2_000580,
-	finding_r_cntr_r2_000800,
-	finding_r_cntr_r2_000890,
-	finding_r_cntr_r2_000940,
-	finding_r_cntr_r2_000970,
-	finding_r_cntr_r2_001130,
-	finding_r_cntr_r2_001270,
-	finding_r_cntr_r2_001580,
-	finding_r_cntr_r2_001620,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "cluster.images[]" if {
+	some v1 in input.cluster.images
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "cluster.images[]" if {
+	some v1 in input.cluster.images
+	trim_space(v1) == ""
+}
+
+_unreadable contains "cluster.images[]" if {
+	count(input.cluster.images) > 0
+	every x in input.cluster.images {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "rke2.args.kube_apiserver[]" if {
+	some v1 in input.rke2.args.kube_apiserver
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rke2.args.kube_apiserver[][]" if {
+	some v1 in input.rke2.args.kube_apiserver
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "rke2.args.kube_controller_manager[]" if {
+	some v1 in input.rke2.args.kube_controller_manager
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rke2.args.kube_scheduler[]" if {
+	some v1 in input.rke2.args.kube_scheduler
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rke2.args.kubelet[]" if {
+	some v1 in input.rke2.args.kubelet
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rke2.audit_policy.rules[]" if {
+	some v1 in input.rke2.audit_policy.rules
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "rke2.audit_policy.rules[].level" if {
+	some v1 in input.rke2.audit_policy.rules
+	not "level" in object.keys(v1)
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources" if {
+	some v1 in input.rke2.audit_policy.rules
+	v := v1.resources
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources" if {
+	some v1 in input.rke2.audit_policy.rules
+	not "resources" in object.keys(v1)
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources[]" if {
+	some v1 in input.rke2.audit_policy.rules
+	some v2 in v1.resources
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources[].group" if {
+	some v1 in input.rke2.audit_policy.rules
+	some v2 in v1.resources
+	not "group" in object.keys(v2)
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources[].resources" if {
+	some v1 in input.rke2.audit_policy.rules
+	some v2 in v1.resources
+	v := v2.resources
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources[].resources" if {
+	some v1 in input.rke2.audit_policy.rules
+	some v2 in v1.resources
+	not "resources" in object.keys(v2)
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources[].resources[]" if {
+	some v1 in input.rke2.audit_policy.rules
+	some v2 in v1.resources
+	some v3 in v2.resources
+	not type_name(v3) in {"string"}
+}
+
+_unreadable contains "rke2.audit_policy.rules[].resources[].resources[]" if {
+	some v1 in input.rke2.audit_policy.rules
+	some v2 in v1.resources
+	some v3 in v2.resources
+	trim_space(v3) == ""
+}
+
+_unreadable contains "rke2.config[]" if {
+	some v1 in input.rke2.config
+	not type_name(v1) in {"array", "string"}
+}
+
+_unreadable contains "rke2.config[][]" if {
+	some v1 in input.rke2.config
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "rke2.config[][]" if {
+	some v1 in input.rke2.config
+	some v2 in v1
+	trim_space(v2) == ""
+}
+
+_unreadable contains "rke2.files.root[].mode" if {
+	some v1 in input.rke2.files.root
+	v := v1.mode
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "rke2.files.root[].mode" if {
+	some v1 in input.rke2.files.root
+	not "mode" in object.keys(v1)
+}
+
+# the rules that read each of those places
+_readers := {
+	"cluster.images": {"CNTR-R2-001580"},
+	"cluster.images[]": {"CNTR-R2-001580"},
+	"rke2.args.kube_apiserver[]": {"CNTR-R2-000010", "CNTR-R2-000060", "CNTR-R2-000160", "CNTR-R2-000320", "CNTR-R2-001270"},
+	"rke2.args.kube_apiserver[][]": {"CNTR-R2-000010", "CNTR-R2-000060", "CNTR-R2-000160", "CNTR-R2-000320", "CNTR-R2-001270"},
+	"rke2.args.kube_controller_manager[]": {"CNTR-R2-000010", "CNTR-R2-000030", "CNTR-R2-000100"},
+	"rke2.args.kube_scheduler[]": {"CNTR-R2-000010"},
+	"rke2.args.kubelet[]": {"CNTR-R2-000110", "CNTR-R2-000130", "CNTR-R2-000150", "CNTR-R2-000890", "CNTR-R2-000940"},
+	"rke2.audit_policy.rules[]": {"CNTR-R2-000060"},
+	"rke2.audit_policy.rules[].level": {"CNTR-R2-000060"},
+	"rke2.audit_policy.rules[].resources": {"CNTR-R2-000060"},
+	"rke2.audit_policy.rules[].resources[]": {"CNTR-R2-000060"},
+	"rke2.audit_policy.rules[].resources[].group": {"CNTR-R2-000060"},
+	"rke2.audit_policy.rules[].resources[].resources": {"CNTR-R2-000060"},
+	"rke2.audit_policy.rules[].resources[].resources[]": {"CNTR-R2-000060"},
+	"rke2.config[]": {"CNTR-R2-000010", "CNTR-R2-000030", "CNTR-R2-000060", "CNTR-R2-000100", "CNTR-R2-000110", "CNTR-R2-000130", "CNTR-R2-000150", "CNTR-R2-000160", "CNTR-R2-000320", "CNTR-R2-000520", "CNTR-R2-000890", "CNTR-R2-000940", "CNTR-R2-001130", "CNTR-R2-001270"},
+	"rke2.config[][]": {"CNTR-R2-000010", "CNTR-R2-000030", "CNTR-R2-000060", "CNTR-R2-000100", "CNTR-R2-000110", "CNTR-R2-000130", "CNTR-R2-000150", "CNTR-R2-000160", "CNTR-R2-000320", "CNTR-R2-000520", "CNTR-R2-000890", "CNTR-R2-000940", "CNTR-R2-001130", "CNTR-R2-001270"},
+	"rke2.files.root[].mode": {"CNTR-R2-000520"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_cntr_r2_000010,
+		finding_r_cntr_r2_000030,
+		finding_r_cntr_r2_000060,
+		finding_r_cntr_r2_000100,
+		finding_r_cntr_r2_000110,
+		finding_r_cntr_r2_000130,
+		finding_r_cntr_r2_000150,
+		finding_r_cntr_r2_000160,
+		finding_r_cntr_r2_000320,
+		finding_r_cntr_r2_000460,
+		finding_r_cntr_r2_000520,
+		finding_r_cntr_r2_000550,
+		finding_r_cntr_r2_000580,
+		finding_r_cntr_r2_000800,
+		finding_r_cntr_r2_000890,
+		finding_r_cntr_r2_000940,
+		finding_r_cntr_r2_000970,
+		finding_r_cntr_r2_001130,
+		finding_r_cntr_r2_001270,
+		finding_r_cntr_r2_001580,
+		finding_r_cntr_r2_001620,
+	]
 ]
 
 default compliant := false

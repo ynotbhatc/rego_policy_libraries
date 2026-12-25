@@ -68,6 +68,29 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := r if {
+	is_object(r)
+	object.get(r, label, null) != null
+} else := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
 # of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
@@ -100,6 +123,7 @@ violations contains msg if {
 # A value that is not a number does not meet the limit (null and strings do not compare as numbers).
 patch_delay_within(n) if {
 	is_number(input.patch_management.max_patch_delay_days)
+	input.patch_management.max_patch_delay_days >= 0
 	input.patch_management.max_patch_delay_days <= n
 }
 
@@ -109,7 +133,7 @@ patch_delay_within(n) if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.communication_integrity == true
 	finding := sprintf(
 		"IEC 62443 SR 3.1 (SI): ICS system '%v' does not protect communication integrity. IACS communications must use mechanisms (checksums, MACs, digital signatures) to detect unauthorized modification.",
@@ -122,7 +146,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.cryptographic_integrity_protection == true
 	finding := sprintf(
 		"IEC 62443 SR 3.1 RE 1 SL%v (SI): ICS system '%v' does not use cryptographic mechanisms for communication integrity. HMAC or digital signatures are required at Security Level 2+.",
@@ -139,7 +163,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.malware_protection == true
 	not system.application_whitelisting == true
 	finding := sprintf(
@@ -150,7 +174,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.malware_protection == true
 	not system.malware_definitions_current == true
 	finding := sprintf(
@@ -178,7 +202,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.security_function_testing == true
 	finding := sprintf(
 		"IEC 62443 SR 3.3 (SI): ICS system '%v' has no security function verification process. Security controls must be periodically tested to confirm they operate as intended.",
@@ -204,7 +228,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.software_integrity_verification == true
 	finding := sprintf(
 		"IEC 62443 SR 3.4 (SI): ICS system '%v' does not verify software integrity. File integrity monitoring or hash verification must be implemented to detect unauthorized changes.",
@@ -214,7 +238,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.firmware_integrity_checking == true
 	finding := sprintf(
 		"IEC 62443 SR 3.4 (SI): ICS system '%v' does not verify firmware integrity. Firmware must be verified against known-good hashes before and after updates.",
@@ -243,7 +267,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.automated_integrity_checking == true
 	finding := sprintf(
 		"IEC 62443 SR 3.4 RE 1 SL%v (SI): ICS system '%v' lacks automated integrity checking. Automated file integrity monitoring is required at Security Level 2+.",
@@ -258,7 +282,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.input_validation == true
 	finding := sprintf(
 		"IEC 62443 SR 3.5 (SI): ICS system '%v' does not validate inputs. All external inputs (HMI, APIs, data feeds) must be validated to prevent injection attacks and unexpected behavior.",
@@ -273,7 +297,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.deterministic_output_verification == true
 	finding := sprintf(
 		"IEC 62443 SR 3.6 (SI): ICS system '%v' does not enforce output range checking. Control outputs must remain within safe operational bounds even under error or attack conditions.",
@@ -288,7 +312,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.error_handling_implemented == true
 	finding := sprintf(
 		"IEC 62443 SR 3.7 (SI): ICS system '%v' does not implement secure error handling. Errors must not expose sensitive information and must fail to a known safe state.",
@@ -298,7 +322,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.error_messages_expose_sensitive_data == true
 	msg := sprintf(
 		"IEC 62443 SR 3.7 (SI): ICS system '%v' error messages expose sensitive system information. Error messages must be sanitized before display to operators.",
@@ -312,7 +336,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.session_integrity == true
 	finding := sprintf(
 		"IEC 62443 SR 3.8 (SI): ICS system '%v' does not protect session integrity. Session tokens must be cryptographically protected against hijacking and replay attacks.",
@@ -325,7 +349,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.session_invalidated_on_privilege_change == true
 	finding := sprintf(
 		"IEC 62443 SR 3.8 RE 1 SL%v (SI): ICS system '%v' does not invalidate sessions when privileges change. Sessions must be re-established after any privilege modification.",
@@ -340,7 +364,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.audit_log_tamper_protection == true
 	finding := sprintf(
 		"IEC 62443 SR 3.9 (SI): ICS system '%v' audit logs are not tamper-protected. Audit records must be write-protected and access-controlled to preserve their evidential value.",
@@ -405,9 +429,7 @@ violations contains "IEC 62443 SR 3.8 (SI): evidence missing — input.ics_syste
 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443 FR 3 (SI): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 FR 3 (SI): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 compliant if count(violations) == 0
 
@@ -434,9 +456,7 @@ fr3_passing_srs := count([sr |
 # does not change which values pass.
 _op_path := "iec_62443_parameters"
 
-_op_spec := {
-	"critical_patch_delay_days_max": {"default": 90, "limit": "max"},
-}
+_op_spec := {"critical_patch_delay_days_max": {"default": 90, "limit": "max"}}
 
 _op_block_not_object := type_name(block) if {
 	block := object.get(input, ["iec_62443_parameters"], {})
@@ -539,7 +559,7 @@ _sl_at_least(n) if {
 violations contains msg if {
 	some [fact, requirement, min_sl] in _stated_system_facts
 	_sl_at_least(min_sl)
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not is_boolean(object.get(system, fact, null))
 	msg := sprintf(
 		"IEC 62443 %s (SI): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",

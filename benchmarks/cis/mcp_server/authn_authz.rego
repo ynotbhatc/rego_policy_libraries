@@ -142,11 +142,13 @@ _evidence_key := {
 	"3.3.2": "oauth_discovery",
 }
 
+# a non-empty list of names; a blank entry names nothing (and would match a blank entry of the list it is compared with)
 _str_list(x) if {
 	is_array(x)
 	count(x) > 0
 	every v in x {
 		is_string(v)
+		trim_space(v) != ""
 	}
 }
 

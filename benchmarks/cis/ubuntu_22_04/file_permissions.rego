@@ -80,6 +80,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -98,9 +113,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -157,7 +176,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -231,6 +250,7 @@ default e_7_1_1 := false
 e_7_1_1 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_1 := false
@@ -268,6 +288,7 @@ default e_7_1_2 := false
 e_7_1_2 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_2 := false
@@ -305,6 +326,7 @@ default e_7_1_3 := false
 e_7_1_3 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_3 := false
@@ -342,6 +364,7 @@ default e_7_1_4 := false
 e_7_1_4 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_4 := false
@@ -379,6 +402,7 @@ default e_7_1_5 := false
 e_7_1_5 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_5 := false
@@ -416,6 +440,7 @@ default e_7_1_6 := false
 e_7_1_6 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_6 := false
@@ -453,6 +478,7 @@ default e_7_1_7 := false
 e_7_1_7 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_7 := false
@@ -490,6 +516,7 @@ default e_7_1_8 := false
 e_7_1_8 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_8 := false
@@ -527,6 +554,7 @@ default e_7_1_9 := false
 e_7_1_9 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shells"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shells"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_9 := false
@@ -564,8 +592,10 @@ default e_7_1_10 := false
 e_7_1_10 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd.old"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd.old"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_10 := false

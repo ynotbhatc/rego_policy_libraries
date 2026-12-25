@@ -16,24 +16,28 @@ zone(target) := {
 
 fw(target) := {"firewall": {"backend": "nftables", "log_denied": "unicast", "zones": [zone(target)]}}
 
-target_not_met := "4.1.4: not met — firewalld active zone target must be explicitly configured"
+# 4.1.4 is not met: the zone that fails is named in the finding
+target_not_met(vs) if {
+	some v in vs
+	startswith(v, "4.1.4: not met")
+}
 
 test_zone_target_from_firewalld_passes if {
 	every t in ["default", "DROP", "%%REJECT%%", "REJECT", "drop"] {
-		not target_not_met in data.cis_rocky_linux_8.network.violations with input as fw(t)
+		not target_not_met(data.cis_rocky_linux_8.network.violations) with input as fw(t)
 	}
 }
 
 test_zone_target_accept_or_unknown_word_fails if {
 	every t in ["ACCEPT", "accept", "false", "true", "no", ""] {
-		target_not_met in data.cis_rocky_linux_8.network.violations with input as fw(t)
+		target_not_met(data.cis_rocky_linux_8.network.violations) with input as fw(t)
 	}
 }
 
 # a zone serving only loopback or virtual interfaces is out of scope, whatever its target
 test_loopback_zone_target_is_not_judged if {
 	i := {"firewall": {"zones": [zone("default"), object.union(zone("ACCEPT"), {"name": "trusted", "interfaces": ["lo"]})]}}
-	not target_not_met in data.cis_rocky_linux_8.network.violations with input as i
+	not target_not_met(data.cis_rocky_linux_8.network.violations) with input as i
 }
 
 backend_not_met := "4.1.2: not met — firewalld backend must be explicitly configured"

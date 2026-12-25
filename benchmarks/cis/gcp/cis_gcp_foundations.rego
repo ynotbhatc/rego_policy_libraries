@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [cloud, gcp]
 #   coverage:
-#     checks: 149
+#     checks: 151
 #     cited: 93
 #     density: sized
 #     basis: size
@@ -813,6 +813,19 @@ findings contains ["1.10", sprintf("KMS key %s: IAM policy not collected", [nm(k
 	not is_object(object.get(k, "iam_policy", null))
 }
 
+# getIamPolicy always returns the policy's etag, and bindings when it has any: a policy with neither ({}) is not a
+# response of the API, so it does not show that the key is not shared.
+findings contains ["1.10", sprintf("KMS key %s: IAM policy not collected (no bindings and no etag)", [nm(k, "name")])] if {
+	some k in input.kms_keys
+	_no_policy_response(object.get(k, "iam_policy", null))
+}
+
+_no_policy_response(p) if {
+	is_object(p)
+	not "bindings" in object.keys(p)
+	not "etag" in object.keys(p)
+}
+
 findings contains ["1.10", sprintf("KMS key %s is shared with %s", [nm(k, "name"), m])] if {
 	some k in input.kms_keys
 	some b in _bindings(k.iam_policy)
@@ -1148,6 +1161,11 @@ findings contains ["4.11", sprintf("N2D instance %s does not have Confidential C
 findings contains ["5.1", sprintf("bucket %s: IAM policy not collected", [nm(b, "name")])] if {
 	some b in input.storage_buckets
 	not is_object(object.get(b, "iam_policy", null))
+}
+
+findings contains ["5.1", sprintf("bucket %s: IAM policy not collected (no bindings and no etag)", [nm(b, "name")])] if {
+	some b in input.storage_buckets
+	_no_policy_response(object.get(b, "iam_policy", null))
 }
 
 findings contains ["5.1", sprintf("bucket %s is shared with %s", [nm(b, "name"), m])] if {

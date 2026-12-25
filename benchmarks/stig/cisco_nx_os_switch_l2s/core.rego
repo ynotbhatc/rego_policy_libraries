@@ -1542,29 +1542,58 @@ finding_r_cisc_l2_000270 := {
 	"detail": detail_r_cisc_l2_000270,
 }
 
-findings := [
-	finding_r_cisc_l2_000020,
-	finding_r_cisc_l2_000030,
-	finding_r_cisc_l2_000060,
-	finding_r_cisc_l2_000070,
-	finding_r_cisc_l2_000080,
-	finding_r_cisc_l2_000090,
-	finding_r_cisc_l2_000100,
-	finding_r_cisc_l2_000110,
-	finding_r_cisc_l2_000120,
-	finding_r_cisc_l2_000130,
-	finding_r_cisc_l2_000140,
-	finding_r_cisc_l2_000150,
-	finding_r_cisc_l2_000160,
-	finding_r_cisc_l2_000170,
-	finding_r_cisc_l2_000190,
-	finding_r_cisc_l2_000210,
-	finding_r_cisc_l2_000220,
-	finding_r_cisc_l2_000230,
-	finding_r_cisc_l2_000240,
-	finding_r_cisc_l2_000250,
-	finding_r_cisc_l2_000260,
-	finding_r_cisc_l2_000270,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "declared.trunks_requiring_default_vlan[]" if {
+	some v1 in input.declared.trunks_requiring_default_vlan
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"declared.trunks_requiring_default_vlan[]": {"CISC-L2-000230"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_cisc_l2_000020,
+		finding_r_cisc_l2_000030,
+		finding_r_cisc_l2_000060,
+		finding_r_cisc_l2_000070,
+		finding_r_cisc_l2_000080,
+		finding_r_cisc_l2_000090,
+		finding_r_cisc_l2_000100,
+		finding_r_cisc_l2_000110,
+		finding_r_cisc_l2_000120,
+		finding_r_cisc_l2_000130,
+		finding_r_cisc_l2_000140,
+		finding_r_cisc_l2_000150,
+		finding_r_cisc_l2_000160,
+		finding_r_cisc_l2_000170,
+		finding_r_cisc_l2_000190,
+		finding_r_cisc_l2_000210,
+		finding_r_cisc_l2_000220,
+		finding_r_cisc_l2_000230,
+		finding_r_cisc_l2_000240,
+		finding_r_cisc_l2_000250,
+		finding_r_cisc_l2_000260,
+		finding_r_cisc_l2_000270,
+	]
 ]
 
 default compliant := false

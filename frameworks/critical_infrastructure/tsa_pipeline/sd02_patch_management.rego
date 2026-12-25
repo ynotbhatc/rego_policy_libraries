@@ -6,14 +6,14 @@
 #   source: tsa
 #   domains: [ot, pipeline]
 #   coverage:
-#     checks: 10
+#     checks: 11
 #     cited: 5
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package tsa_pipeline.sd02_patch_management
 
 import rego.v1
@@ -84,10 +84,29 @@ required_scope := {
 
 declared_scope := {s | some s in object.get(facts, ["patch_management", "scope"], [])}
 
-unpatchable_systems := [u |
-	some u in object.get(facts, ["patch_management", "unpatchable_systems"], [])
-	is_object(u)
+# The entries of an evidence list. An entry that is not an object (null, a text) becomes one without facts, so each
+# requirement on the entries finds its fact missing and names the entry, instead of the entry being skipped.
+_entries(path) := [_entry(i, e) | some i, e in object.get(facts, path, [])]
+
+_entry(i, e) := e if {
+	is_object(e)
+} else := {"id": label, "name": label, "description": label} if {
+	label := sprintf("<entry %v: not an object, got %s>", [i, type_name(e)])
+}
+
+unpatchable_systems := _entries(["patch_management", "unpatchable_systems"])
+
+# The lists themselves: absent, null, a text or an object is evidence that was not collected, [] says there are none.
+_required_lists := [
+	[["patch_management", "unpatchable_systems"], "III.E.3"],
 ]
+
+violations contains msg if {
+	some [path, paragraph] in _required_lists
+	value := object.get(facts, path, null)
+	not is_array(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none", [paragraph, concat(".", path), type_name(value)])
+}
 
 # ── III.E.1 — Patch management strategy ──────────────────────────────────────
 

@@ -19,6 +19,7 @@ import json, os, re, subprocess, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_rhel9 as G  # noqa: E402
 from linux_stig_table import Table  # noqa: E402
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "benchmarks", "stig", "openshift_4")
@@ -217,14 +218,17 @@ nodes_rule("CNTR-OS-000320", "loginuid_immutable", ['some l in n.audit_rules\n\t
 nodes_rule("CNTR-OS-000400", "root_ssh_disabled_and_timeouts",
            ['_lower_eq(n.sshd_config.PermitRootLogin, "no")', '_lower_eq(n.sshd_config.ClientAliveCountMax, "0")',
             "is_string(n.sshd_config.ClientAliveInterval)", "regex.match(`^[0-9]+$`, trim_space(n.sshd_config.ClientAliveInterval))",
+            "to_number(trim_space(n.sshd_config.ClientAliveInterval)) >= 1",  # 0 turns the check off (sshd_config(5))
             "to_number(trim_space(n.sshd_config.ClientAliveInterval)) <= 600"],
            [{"sshd_config": {"PermitRootLogin": "yes", "ClientAliveCountMax": "0", "ClientAliveInterval": "600"}},
             {"sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "1", "ClientAliveInterval": "600"}},
-            {"sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "900"}}],
-           "on every node /etc/ssh/sshd_config must set PermitRootLogin no, ClientAliveCountMax 0 and ClientAliveInterval 600 or less; "
+            {"sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "900"}},
+            {"sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "0"}}],
+           "on every node /etc/ssh/sshd_config must set PermitRootLogin no, ClientAliveCountMax 0 and ClientAliveInterval 1 to 600; "
            "with OpenShift Virtualization before 4.18 the hyperconverged featureGates.nonRoot must be true",
            "Set the sshd options with a MachineConfig; enable the nonRoot feature gate",
-           "per-node sshd_config values; input.openshift.virtualization_enabled, cluster_version, hyperconverged",
+           "per-node sshd_config values; input.openshift.virtualization_enabled, cluster_version, hyperconverged; DISA's"
+           " \"600 or less\" admits ClientAliveInterval 0, but sshd_config(5) says 0 turns the check off, so 1 to 600",
            extra_ev=[("openshift", "virtualization_enabled")],
            extra_alt=["_virt_nonroot_ok"], green_extra={"openshift": {"virtualization_enabled": False}},
            bad_extra=[{"openshift": {"virtualization_enabled": True, "cluster_version": "4.17.2",
@@ -348,6 +352,7 @@ def main():
          '\tdata.stig.openshift_4.core.status_cntr_os_000090 == "Not_Reviewed" with input as json.remove(green_fixture, ["attest/cntr_os_000090_rbac_review"])', "}", ""]
     open(tpath, "w").write("\n".join(t + tests).rstrip() + "\n")
     subprocess.run([shutil.which("opa"), "fmt", "-w", path, tpath], check=True)
+    guard_evidence(os.path.dirname(path))
     print(f"openshift_4: {len(RULES)} of {len(cat['rules'])} {cat['version']} rules")
 
 

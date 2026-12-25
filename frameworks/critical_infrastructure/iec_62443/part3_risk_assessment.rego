@@ -78,6 +78,29 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := r if {
+	is_object(r)
+	object.get(r, label, null) != null
+} else := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_zones_rows := _rows(input.zones, "name")
+
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
 # of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
@@ -178,7 +201,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	not zone.risk_assessment_documented == true
 	finding := sprintf(
 		"IEC 62443-3-2 ZCR 5: Zone '%v' has no documented risk assessment. Each zone must have a zone-specific risk assessment driving its target security level assignment.",
@@ -198,7 +221,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	not zone.security_level_defined == true
 	finding := sprintf(
 		"IEC 62443-3-2 ZCR 5: Zone '%v' does not have a defined security level. All zones must have an explicit SL-T (1–4) based on the zone risk assessment.",
@@ -207,10 +230,23 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_item(zone, "security_level_defined")])
 }
 
-# Validate that high-criticality zones have appropriate SL
+# Only a stated "medium" ("moderate") or "low", in any letter case, takes a row out of the high-criticality requirements:
+# null or another word is judged as high. (The same rule in FR 5, FR 7 and part 3-2.)
+_high_criticality(row) if {
+	is_object(row)
+	not _lower_criticality(object.get(row, "criticality", null))
+}
+
+_lower_criticality(v) if {
+	is_string(v)
+	lower(trim_space(v)) in {"medium", "moderate", "low"}
+}
+
+# Validate that high-criticality zones have appropriate SL. A zone that does not state its criticality is judged as
+# high, as a system is.
 violations contains msg if {
-	some zone in input.zones
-	zone.criticality == "high"
+	some zone in _zones_rows
+	_high_criticality(zone)
 	is_number(zone.security_level)
 	zone.security_level < 2
 	msg := sprintf(
@@ -219,13 +255,18 @@ violations contains msg if {
 	)
 }
 
-# Every zone: the SL-T itself is evidence, and it must be a number (a string such as "3" is a collection error).
+# Every zone: the SL-T itself is evidence, and it must be the number 1, 2, 3 or 4 (a string such as "3" is a collection
+# error, and 0 is no target level).
+_shown_level(v) := sprintf("%v", [v]) if {
+	is_number(v)
+} else := type_name(v)
+
 violations contains msg if {
-	some zone in input.zones
-	not is_number(object.get(zone, "security_level", null))
+	some zone in _zones_rows
+	not object.get(zone, "security_level", null) in {1, 2, 3, 4}
 	msg := sprintf(
-		"IEC 62443-3-2 ZCR 5: evidence missing - zone '%v' has no numeric security_level (got %s), so its SL-T cannot be verified.",
-		[object.get(zone, "name", "<unnamed>"), type_name(object.get(zone, "security_level", null))],
+		"IEC 62443-3-2 ZCR 5: evidence missing - zone '%v' has no numeric security_level from 1 to 4 (got %s), so its SL-T cannot be verified.",
+		[object.get(zone, "name", "<unnamed>"), _shown_level(object.get(zone, "security_level", null))],
 	)
 }
 
@@ -308,9 +349,7 @@ violations contains msg if {
 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443-3-2: evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443-3-2: evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 compliant if count(violations) == 0
 
@@ -322,9 +361,7 @@ compliant if count(violations) == 0
 # does not change which values pass.
 _op_path := "iec_62443_parameters"
 
-_op_spec := {
-	"risk_assessment_review_months_max": {"default": 24, "limit": "max"},
-}
+_op_spec := {"risk_assessment_review_months_max": {"default": 24, "limit": "max"}}
 
 _op_block_not_object := type_name(block) if {
 	block := object.get(input, ["iec_62443_parameters"], {})

@@ -318,7 +318,9 @@ def crit(path, mx, groups, optional=False):
     ent = f'[f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == {p}]'
     ok = (f'every f in {ent} {{ f.exists == true; mode_within(f.actual_mode, {json.dumps(mx)}); '
           f'f.actual_owner == "root"; f.actual_group in {json.dumps(groups)} }}')
-    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}']
+    # a row without a readable file name may be the row of this file: the list as a whole is then no evidence
+    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}',
+          'every f in input.critical_files.analysis { text_collected(f.file) }']
     passes = [[f'count({ent}) > 0', ok]]
     if optional:
         passes.append([f'count({ent}) > 0', f'every f in {ent} {{ f.exists == false }}'])
@@ -428,6 +430,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -446,9 +463,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -505,7 +526,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -769,8 +790,8 @@ L["1.8.2"] = gdm(["gdm_disable_user_list", "gdm_disable_user_list_override_allow
                  {"gdm_disable_user_list": True, "gdm_disable_user_list_override_allowed": False},
                  {"gdm_disable_user_list": False, "gdm_disable_user_list_override_allowed": False})
 L["1.8.3"] = gdm(["gdm_idle_delay", "gdm_lock_delay", "gdm_lock_override_allowed"],
-                 [f"num({I}gdm_idle_delay) > 0", f"num({I}gdm_idle_delay) <= 900",
-                  f"num({I}gdm_lock_delay) >= 0", f"num({I}gdm_lock_delay) <= 5", I + "gdm_lock_override_allowed == false"],
+                 [f"fnum({I}gdm_idle_delay) > 0", f"fnum({I}gdm_idle_delay) <= 900",
+                  f"fnum({I}gdm_lock_delay) >= 0", f"fnum({I}gdm_lock_delay) <= 5", I + "gdm_lock_override_allowed == false"],
                  {"gdm_idle_delay": 900, "gdm_lock_delay": 5, "gdm_lock_override_allowed": False},
                  {"gdm_idle_delay": 0, "gdm_lock_delay": 5, "gdm_lock_override_allowed": False})
 L["1.8.4"] = gdm(["gdm_automount_disabled", "gdm_automount_open_disabled", "gdm_automount_override_allowed"],
@@ -813,7 +834,7 @@ for rid, units_by_pkg in [
     L[rid] = not_in_use(units_by_pkg)
 L["2.1.20"] = pkg_absent(["xwayland"])
 L["2.1.21"] = custom(
-    ['is_array(input.mta.non_loopback_listeners)'],
+    ['is_array(input.mta.non_loopback_listeners)', 'mta_interfaces_reported'],
     [['count(input.mta.non_loopback_listeners) == 0', 'not mta_interfaces_open']],
     "mta.non_loopback_listeners",
     {"mta": {"non_loopback_listeners": [], "inet_interfaces": "localhost"}},
@@ -829,8 +850,8 @@ L["2.2.5"] = pkg_absent(["tftp"])
 
 # 2.3 chrony
 L["2.3.1.1"] = custom(
-    ['num(input.chronyd.servers_configured) >= 0', 'num(input.chronyd.pools_configured) >= 0'],
-    [['num(input.chronyd.servers_configured) > 0'], ['num(input.chronyd.pools_configured) > 0']],
+    ['fnum(input.chronyd.servers_configured) >= 0', 'fnum(input.chronyd.pools_configured) >= 0'],
+    [['fnum(input.chronyd.servers_configured) > 0'], ['fnum(input.chronyd.pools_configured) > 0']],
     "chronyd.servers_configured/pools_configured",
     {"chronyd": {"servers_configured": 0, "pools_configured": 2}},
     {"chronyd": {"servers_configured": 0, "pools_configured": 0}},
@@ -931,12 +952,16 @@ L["4.1.2"] = custom(['is_string(input.firewalld.backend)'], [['lower(input.firew
                     reads=[["firewalld", "backend"]])
 L["4.1.3"] = unit_running("firewalld.service")
 L["4.1.4"] = custom(
-    ['is_array(input.firewalld.zones)', 'count(input.firewalld.zones) > 0'],
-    [['every z in input.firewalld.zones { zone_target_ok(z) }']], "firewalld.zones",
-    {"firewalld": {"zones": [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent_target": "default"},
-                             {"name": "trusted", "interfaces": ["lo"], "target": "ACCEPT", "permanent_target": "ACCEPT"}]}},
+    None,
+    [['count([z | some z in input.firewalld.zones; not zone_out_of_scope(z)]) > 0',
+      'every z in input.firewalld.zones { zone_target_ok(z) }', 'count(zone_gaps) == 0']], "firewalld.zones",
+    {"firewalld": {"default_zone": "public", "zones": [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent_target": "default"},
+                             {"name": "trusted", "interfaces": ["lo"], "sources": [], "target": "ACCEPT", "permanent_target": "ACCEPT"}]}},
     {"firewalld": {"zones": [{"name": "public", "interfaces": ["eth0"], "target": "ACCEPT", "permanent_target": "ACCEPT"}]}},
-    reads=[["firewalld", "zones"]])
+    reads=[["firewalld", "zones"], ["firewalld", "default_zone"]],
+    ev_alts=[['zones_reported', 'count(zone_gaps) == 0'], ['zones_reported', 'zone_fails']])
+L["4.1.4"].named_gaps = "zone_facts_named"   # its missing facts have findings of their own (EXTRA["firewall"])
+L["4.1.4"].named_fails = "zone_failures"   # each failing zone is a finding of its own, naming the zone
 L["4.1.5"] = attest("firewalld_loopback_traffic_configured")
 L["4.1.6"] = attest("firewalld_loopback_source_traffic_configured")
 L["4.1.7"] = attest("firewalld_services_ports_reviewed")
@@ -1022,8 +1047,8 @@ L["5.2.5"] = text_has(SU, "!authenticate", False, "Defaults use_pty", "Defaults 
 L["5.2.6"] = custom(
     None,
     [['count(sudo_timeouts) > 0', 'every t in sudo_timeouts { t >= 0; t <= 15 }'],
-     ['count(sudo_timeouts) == 0', 'num(input.sudo.default_timestamp_timeout) >= 0',
-      'num(input.sudo.default_timestamp_timeout) <= 15']],
+     ['count(sudo_timeouts) == 0', 'fnum(input.sudo.default_timestamp_timeout) >= 0',
+      'fnum(input.sudo.default_timestamp_timeout) <= 15']],
     "sudo.sudoers_content/sudo.default_timestamp_timeout",
     {"sudo": {"sudoers_content": "Defaults timestamp_timeout=15"}},
     {"sudo": {"sudoers_content": "Defaults timestamp_timeout=-1"}},
@@ -1044,7 +1069,8 @@ L["5.1.24"].passes = [['vals := [p[1] | some p in sshd_pairs; p[0] == "listenadd
 
 # 5.3 PAM (SUSE: pam-config managed /etc/pam.d/common-*; pwquality and faillock vendor files in /usr)
 L["5.3.1.1"] = custom(
-    ['is_boolean(input.packages.pam)', 'is_array(input.pending_updates)'],
+    ['is_boolean(input.packages.pam)', 'is_array(input.pending_updates)',
+     'every p in input.pending_updates { text_collected(p) }'],
     [['input.packages.pam == true', 'not "pam" in input.pending_updates']], "packages.pam/pending_updates",
     {"packages": {"pam": True}, "pending_updates": ["vim"]}, {"packages": {"pam": True}, "pending_updates": ["pam"]},
     reads=[["packages", "pam"], ["pending_updates"]])
@@ -1103,7 +1129,7 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user, f
     dp = ref(defs_path)
     return custom(
         [f'{dp} != null', f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
-        [[f'v := num({dp})'] + defs_cond + [
+        [[f'v := fnum({dp})'] + defs_cond + [
           f'every u in [u | some u in {ref(SH)}; u.has_password == true] {{ {user_cond} }}']],
         f"{dotted(defs_path)}/user_group.shadow_entries",
         merge(nest(defs_path, good_def), nest(SH, [dict({"user": "alice", "has_password": True}, **good_user)])),
@@ -1111,18 +1137,18 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user, f
         nest(defs_path, good_def), reads=[defs_path, SH])
 
 
-L["5.4.1.1"] = shadow_rule(["pam", "pass_max_days"], ['v >= 1', 'v <= 365'], 'u.max_days >= 1; u.max_days <= 365',
+L["5.4.1.1"] = shadow_rule(["pam", "pass_max_days"], ['v >= 1', 'v <= 365'], 'fnum(u.max_days) >= 1; fnum(u.max_days) <= 365',
                            365, 99999, {"max_days": 365}, "max_days")
 L["5.4.1.2"] = attest("minimum_password_days_reviewed")
-L["5.4.1.3"] = shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'is_number(u.warn_days); u.warn_days >= 7', 7, 3, {"warn_days": 7}, "warn_days")
+L["5.4.1.3"] = shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'fnum(u.warn_days) >= 7', 7, 3, {"warn_days": 7}, "warn_days")
 L["5.4.1.4"] = custom(['is_string(input.pam.encrypt_method)'], [['upper(input.pam.encrypt_method) in {"SHA512", "YESCRYPT"}']],
                       "pam.encrypt_method", {"pam": {"encrypt_method": "SHA512"}}, {"pam": {"encrypt_method": "MD5"}},
                       reads=[["pam", "encrypt_method"]])
-L["5.4.1.5"] = shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'], 'u.inactive >= 0; u.inactive <= 45',
+L["5.4.1.5"] = shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'], 'fnum(u.inactive) >= 0; fnum(u.inactive) <= 45',
                            45, -1, {"inactive": 30}, "inactive")
 L["5.4.1.6"] = custom(
     [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ _shadow_last_change_ok(u) }}'],
-    [[f'every u in [u | some u in {ref(SH)}; is_number(u.last_change)] {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
+    [[f'every u in [u | some u in {ref(SH)}; u.last_change != null] {{ fnum(u.last_change) <= today_days }}']], "user_group.shadow_entries",
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH])
 PW = ["user_group", "passwd_content"]
@@ -1162,7 +1188,7 @@ SHELLS = ["user_group", "shells_content"]
 UMIN = ["user_group", "uid_min"]
 SHELLS_TXT = "/bin/bash\n/bin/sh\n/usr/sbin/nologin"
 L["5.4.2.7"] = custom(
-    [f'is_string({ref(PW)})', 'count(passwd_rows) > 0', f'is_string({ref(SHELLS)})', f'is_number({ref(UMIN)})'],
+    [f'is_string({ref(PW)})', 'count(passwd_rows) > 0', f'is_string({ref(SHELLS)})', f'fnum({ref(UMIN)}) >= 0'],
     [['count(system_accounts_with_shell) == 0']], "user_group.passwd_content/shells_content/uid_min",
     {"user_group": {"passwd_content": PASSWD, "shells_content": SHELLS_TXT, "uid_min": 1000}},
     {"user_group": {"passwd_content": PASSWD + "\ndaemon:x:2:2::/:/bin/bash", "shells_content": SHELLS_TXT, "uid_min": 1000}},
@@ -1174,7 +1200,7 @@ L["5.4.2.8"] = custom(
     {"user_group": {"passwd_content": PASSWD, "shells_content": SHELLS_TXT, "shadow_entries": [{"user": "bin", "locked": False}]}},
     reads=[PW, SHELLS, SH])
 L["5.4.3.1"] = text_has(SHELLS, "/nologin\\b", False, "/bin/bash\n/bin/sh", SHELLS_TXT)
-L["5.4.3.2"] = custom(['input.pam.tmout != null'], [['num(input.pam.tmout) > 0', 'num(input.pam.tmout) <= 900']], "pam.tmout",
+L["5.4.3.2"] = custom(['input.pam.tmout != null'], [['fnum(input.pam.tmout) > 0', 'fnum(input.pam.tmout) <= 900']], "pam.tmout",
                       {"pam": {"tmout": 900}}, {"pam": {"tmout": 0}}, reads=[["pam", "tmout"]])
 L["5.4.3.3"] = custom(['input.pam.default_umask != null'], [['umask_ok(input.pam.default_umask)']],
                       "pam.default_umask", {"pam": {"default_umask": "027"}}, {"pam": {"default_umask": "022"}},
@@ -1437,8 +1463,8 @@ L["7.1.13"] = attest("suid_sgid_files_reviewed")
 # 7.2 local users and groups
 L["7.2.1"] = custom([f'is_string({ref(PW)})', 'count(passwd_rows) > 0'], [['count([f | some f in passwd_rows; f[1] != "x"]) == 0']],
                     dotted(PW), nest(PW, PASSWD), nest(PW, PASSWD + "\nbob::1001:100::/home/bob:/bin/bash"), reads=[PW])
-L["7.2.2"] = custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
-                    [[f'count([u | some u in {ref(SH)}; u.password_empty != false]) == 0']], dotted(SH),
+L["7.2.2"] = custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ password_state_known(u) }}'],
+                    [[f'every u in {ref(SH)} {{ password_set(u) }}']], dotted(SH),
                     nest(SH, [{"user": "root", "password_empty": False}]), nest(SH, [{"user": "bob", "password_empty": True}]),
                     reads=[SH])
 L["7.2.3"] = custom([f'is_string({ref(PW)})', f'is_string({ref(GR)})', 'count(passwd_rows) > 0', 'count(group_rows) > 0'],
@@ -1515,8 +1541,24 @@ pam_motd_ok(l) if {
 }
 ''',
     "services": r'''
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# the package list does not name Postfix or says it is absent: the listener list alone then answers the check. A value
+# that is neither true nor false ("true" as text) says neither.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if object.get(input, ["packages", "postfix"], null) == null
+
+mta_interfaces_reported if input.packages.postfix == false
+
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
+
+# sent but not a string (a number, a boolean, a list): unreadable, so not proof of loopback-only
+mta_interfaces_open if {
+	v := object.get(input, ["mta", "inet_interfaces"], null)
+	v != null
+	not is_string(v)
+}
 
 # Every token must be loopback: a list such as "localhost, 192.0.2.10" listens off-host, and
 # 0.0.0.0 is the wildcard address (all interfaces), not loopback.
@@ -1529,17 +1571,135 @@ mta_interfaces_open if {
 }
 ''',
     "firewall": r'''
-virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
+# the bridges and container or VM ends that Docker (docker0, docker_gwbridge, br-<12 hex digits of the network id>),
+# libvirt (virbr0), Podman (podman0), CNI (cni0, cni-podman0) and veth pairs (veth plus hex digits from Docker, a
+# number from Podman, six letters and digits of both cases from LXC) name themselves. Any other bridge may have
+# a physical member: br-ex of Open vSwitch and OpenShift faces the network, so its zone is judged.
+virtual_iface(i) if {
+	regex.match(`^(lo|docker0|docker_gwbridge|br-[0-9a-f]{12}|virbr[0-9]+(-nic)?|podman[0-9]+|cni[0-9]+|cni-podman[0-9]+|veth[0-9A-Za-z]+)$`, i)
+}
 
-# zones serving only loopback/virtual interfaces are out of scope
-zone_target_ok(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i) }
+# What is bound to a zone decides whether it is in force, so every zone reports its interfaces as a list of names, and
+# its sources, when they are sent, as a list of addresses.
+zone_bindings_reported(z) if {
+	is_array(z.interfaces)
+	every i in z.interfaces { text_collected(i) }
+	zone_sources_reported(z)
+}
 
-zone_target_ok(z) if {
+zone_sources_reported(z) if not "sources" in object.keys(z)
+
+zone_sources_reported(z) if {
+	is_array(z.sources)
+	every s in z.sources { text_collected(s) }
+}
+
+# A zone is in force for what is bound to it: an interface that is not loopback or virtual, or a source address. The
+# default zone takes every connection no other zone claims, so it is in force with nothing bound to it.
+zone_in_force(z) if {
 	some i in z.interfaces
 	not virtual_iface(i)
-	upper(z.target) != "ACCEPT"
+}
+
+zone_in_force(z) if count(z.sources) > 0
+
+zone_in_force(z) if z.name == default_zone
+
+# firewalld.default_zone: the output of `firewall-cmd --get-default-zone` ("not_set" and "unknown" are what the AAC
+# role writes when the command gave nothing)
+default_zone := trim_space(input.firewalld.default_zone) if {
+	text_collected(input.firewalld.default_zone)
+	not input.firewalld.default_zone in {"not_set", "unknown"}
+}
+
+# a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
+# REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
+zone_refuses(z) if {
+	every key in ["target", "permanent_target"] {
+		is_string(z[key])
+		lower(z[key]) in {"default", "drop", "%%reject%%", "reject"}
+	}
+}
+
+# Out of scope: a zone serving only loopback/virtual interfaces, and a zone nothing is bound to. With a target that
+# refuses traffic no more has to be known. The stock zone "trusted" accepts everything, so for such a zone the facts
+# must say that no source is bound to it and that another zone is the default one.
+zone_out_of_scope(z) if {
+	not zone_in_force(z)
+	zone_refuses(z)
+	count(z.interfaces) > 0
+}
+
+zone_out_of_scope(z) if {
+	not zone_in_force(z)
+	zone_refuses(z)
+	z.sources == []
+}
+
+zone_out_of_scope(z) if {
+	not zone_in_force(z)
+	z.sources == []
+	text_collected(z.name)
+	default_zone != z.name
+}
+
+zone_target_ok(z) if zone_out_of_scope(z)
+
+zone_target_ok(z) if {
+	not zone_out_of_scope(z)
+	zone_refuses(z)
 	lower(z.target) == lower(z.permanent_target)
 }
+
+zones_reported if {
+	is_array(input.firewalld.zones)
+	count(input.firewalld.zones) > 0
+	every z in input.firewalld.zones { zone_bindings_reported(z) }
+}
+
+# Zones that may be in force and may accept everything, with the facts that are missing to tell: one finding per zone.
+zone_gaps contains msg if {
+	some z in input.firewalld.zones
+	zone_bindings_reported(z)
+	not zone_in_force(z)
+	not zone_refuses(z)
+	missing := array.concat(
+		[fact | fact := "sources not collected (firewalld.zones[].sources)"; not "sources" in object.keys(z)],
+		array.concat(
+			[fact | fact := "default zone not collected (firewalld.default_zone)"; not default_zone],
+			[fact | fact := "zone name not collected (firewalld.zones[].name)"; not text_collected(object.get(z, "name", null))],
+		),
+	)
+	count(missing) > 0
+	msg := sprintf("4.1.4: evidence missing — zone %v, target %v, may be in force: %s", [object.get(z, "name", "(no name)"), object.get(z, "target", "not collected"), concat(", ", missing)])
+}
+
+zone_gaps contains msg if {
+	zones_reported
+	not default_zone in {z.name | some z in input.firewalld.zones}
+	msg := sprintf("4.1.4: evidence missing — default zone %s is not in firewalld.zones: it is in force with nothing bound to it, so send it with its target", [default_zone])
+}
+
+violations contains msg if some msg in zone_gaps
+
+# the missing facts above name themselves; the general finding is for a list that cannot be read
+zone_facts_named if {
+	zones_reported
+	count(zone_gaps) > 0
+}
+
+# a zone in force with a target that does not pass is a failure whatever is missing about another zone
+zone_fails if count(zone_failures) > 0
+
+# a finding per zone that fails, naming it
+zone_failures contains msg if {
+	some z in input.firewalld.zones
+	zone_in_force(z)
+	not zone_target_ok(z)
+	msg := sprintf("4.1.4: not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both", [object.get(z, "name", "(no name)"), object.get(z, "target", "not collected"), object.get(z, "permanent_target", "not collected")])
+}
+
+violations contains msg if some msg in zone_failures
 ''',
     "ssh": r'''
 maxstartups_ok(v) if {
@@ -1563,6 +1723,7 @@ openssh_needs_mlkem if openssh_ver[0] > 9
 
 openssh_needs_mlkem if {
 	openssh_ver[0] == 9
+	is_number(openssh_ver[1])
 	openssh_ver[1] >= 9
 }
 ''',
@@ -1692,7 +1853,7 @@ umask_symbolic_keeps(u, class) := kept[count(kept) - 1] if {
 	count(kept) > 0
 }
 
-system_uid(uid) if uid < input.user_group.uid_min
+system_uid(uid) if uid < fnum(input.user_group.uid_min)
 
 system_uid(uid) if uid == 65534
 
@@ -1863,6 +2024,27 @@ aide_opts_ok(s) if {
 }
 ''',
     "user_group": r'''
+# An account is judged on password_empty. A collector that sends the state `passwd -S` prints instead (has_password
+# for P, locked for L) answers the same question: one of the two true means there is no empty password, both false
+# is NP, an account without one. A row with neither form was not read.
+password_state_known(u) if is_boolean(u.password_empty)
+
+password_state_known(u) if password_set(u)
+
+password_state_known(u) if {
+	object.get(u, "password_empty", null) == null
+	is_boolean(u.has_password)
+	is_boolean(u.locked)
+}
+
+password_set(u) if u.password_empty == false
+
+password_set(u) if {
+	object.get(u, "password_empty", null) == null
+	some state in ["has_password", "locked"]
+	u[state] == true
+}
+
 dot_max(b) := "0600" if b in {".netrc", ".bash_history"} else := "0644"
 
 dotfile_ok(d) if {
@@ -1994,7 +2176,10 @@ def emit_control(rid, rec, spec, helper_text=None):
     out += rule_block(f"p_{k}", spec.passes)
     miss = f"{rid}: evidence missing — {spec.field} not collected"
     fail = f"{rid}: not met — {rec['title']}"
-    out += [f"violations contains {J(miss)} if not e_{k}", ""]
+    if getattr(spec, "named_gaps", None):  # a helper already reports the missing facts by name
+        out += [f"violations contains {J(miss)} if {{", f"\tnot e_{k}", f"\tnot {spec.named_gaps}", "}", ""]
+    else:
+        out += [f"violations contains {J(miss)} if not e_{k}", ""]
     gate = []
     if getattr(spec, "umask_facts", None):
         out += unreadable_umask(rid, k, spec.umask_facts)
@@ -2004,6 +2189,8 @@ def emit_control(rid, rec, spec, helper_text=None):
     if modes:
         out += modes + ([] if gate else [f"violations contains msg if some msg in x_{k}", ""])
         gate = [f"\tcount(x_{k}) == 0"]
+    if getattr(spec, "named_fails", None):  # a helper already reports the failure by name
+        gate = gate + [f"\tcount({spec.named_fails}) == 0"]
     out += [f"violations contains {J(fail)} if {{", f"\te_{k}", f"\tnot p_{k}"] + gate + ["}", ""]
     return out
 
@@ -2027,6 +2214,13 @@ def emit_module(name, title, ids, recs):
              "# Generated by tools/cis_generators/gen_suse_16.py from the CIS workbook; do not edit by hand.",
              "# Each recommendation: e_<id> (facts collected), p_<id> (requirement met). Automated checks fail",
              "# closed with '<id>: evidence missing — <field> not collected'; Manual ones need input.attest.<name>.",
+             *([
+                 "# Facts of 4.1.4: firewalld.zones[] = {name, interfaces[], sources[], target, permanent_target} and firewalld.default_zone",
+                 "# (`firewall-cmd --get-default-zone`). sources (empty when none) and default_zone are needed for a zone with",
+                 "# target ACCEPT that has no outside interface; without them 4.1.4 names the zone and what was not collected.",
+                 "# A collector that lists the active zones only must add the default zone, with its target, also when nothing is",
+                 "# bound to it: it takes every connection no other zone claims, and firewalld 1.x does not list it as active.",
+             ] if name == "firewall" else []),
              "", "import rego.v1", "",
              "default compliant := false", "",
              "compliant if count(violations) == 0", "",
@@ -2356,6 +2550,8 @@ def emit_main(recs):
 # total_controls is the number of recommendations applicable to the selected profile; standard_total is
 # the benchmark's {len(recs)}. A control passes only when real facts (or an attestation) satisfy it, so
 # failed_controls counts distinct failing recommendation ids, including those whose evidence is missing.
+# When the profile is not recognised and no recommendation failed, that finding counts as one failed control beside the
+# recommendations: total_controls is then standard_total + 1.
 
 import data.cis_suse16 as bench
 import rego.v1
@@ -2404,13 +2600,29 @@ default _profile_msgs := []
 
 _profile_msgs := bench.profile_violations
 
-default _total_controls := 0
+default _applicable := 0
 
-_total_controls := count(bench.applicable_ids)
+_applicable := count(bench.applicable_ids)
 
 default _failing := 0
 
 _failing := count(bench.failing_ids)
+
+# A finding that cites no recommendation (PROFILE NOT SELECTED) can stand when no recommendation failed. It then
+# counts as one failed control beside the recommendations, so a report that is not compliant never says 0 failed.
+default _standing := 0
+
+_standing := 1 if {{
+	_facts_supplied
+	is_number(_applicable)
+	_applicable > 0
+	_failing == 0
+	not _compliant
+}}
+
+default _total_controls := 0
+
+_total_controls := _applicable + _standing
 
 _violations := array.concat(_bench_violations, array.concat([_no_facts_msg], _profile_msgs)) if not _facts_supplied
 
@@ -2419,30 +2631,27 @@ _violations := array.concat(_bench_violations, array.concat(_not_assessed_msgs, 
 # No facts => every control is unverified, which counts as failed, not passed.
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, _failing]) if _facts_supplied
+_failed := min([_total_controls, _failing + _standing]) if _facts_supplied
 
 _passed := max([0, _total_controls - _failed])
 
 default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	not _percentage_withheld
 }}
 
-# 100 means compliant. Every recommendation in scope passed but the report is not compliant (a finding that cites
-# no recommendation stands: PROFILE NOT SELECTED): passed + failed == total stays true, and the percentage is null
-# with a stated reason instead of 100 beside compliant == false.
+# Every recommendation in scope passed but the report is not compliant (a finding that cites no recommendation
+# stands: PROFILE NOT SELECTED): the percentage is null with a stated reason, since no profile was assessed.
 _percentage := null if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	_percentage_withheld
 }}
 
-_percentage_withheld if {{
-	_total_controls > 0
-	not _compliant
-	_passed == _total_controls
-}}
+_percentage_withheld if _standing == 1
 
 # The reasons are fields of the report only when a percentage is withheld, so a normal report keeps its shape.
 default _reason_fields := {{}}

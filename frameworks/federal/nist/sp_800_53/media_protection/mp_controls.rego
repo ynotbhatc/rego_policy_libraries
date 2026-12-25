@@ -54,7 +54,7 @@ _bool_false(paths) := {sprintf("%s is false", [_path(p)]) |
 # Organization-defined frequency (IR-2/IR-3 shape): <base>.days_since_last against <base>.odp.frequency_days.
 _freq_missing(base) := {_path(concat(".", [base, k])) |
 	some k in ["days_since_last", "odp.frequency_days"]
-	not is_number(_get(concat(".", [base, k])))
+	not _quantity(k, _get(concat(".", [base, k])))
 }
 
 _overdue(base, what) := msg if {
@@ -163,7 +163,7 @@ _mp6_bools := ["media_sanitization.techniques_per_odp", "media_sanitization.mech
 
 _mp6_releases := _get("media_sanitization.unsanitized_releases")
 
-_mp6_missing := _bool_missing(_mp6_bools) | {_path("media_sanitization.unsanitized_releases") | not is_number(_mp6_releases)}
+_mp6_missing := _bool_missing(_mp6_bools) | {_path("media_sanitization.unsanitized_releases") | not _measured(_mp6_releases)}
 
 violation contains msg if {
 	count(_mp6_missing) > 0
@@ -241,6 +241,11 @@ _list_missing(paths) := {concat("", [_path(p), " (non-empty list)"]) |
 _nonempty_list(x) if {
 	is_array(x)
 	count(x) > 0
+
+	# an entry that is null, blank or empty names nothing: [null] is not a list of one
+	every entry in x {
+		not entry in [null, "", [], {}]
+	}
 }
 
 # MP-6(1) Review, Approve, Track, Document, and Verify: media sanitization and disposal actions are reviewed,
@@ -317,4 +322,33 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
+}
+
+# A quantity below `odp` is the organization's own limit, period or count: 0 is no limit anybody set (a review every 0
+# days, 0 days of retention), so it must be above 0. `p` is the path, as a list of keys or dotted.
+_quantity(p, x) if {
+	_measured(x)
+	not _is_odp(p)
+}
+
+_quantity(_, x) if {
+	_measured(x)
+	is_number(x)
+	x > 0
+}
+
+_is_odp(p) if {
+	is_array(p)
+	"odp" in p
+}
+
+_is_odp(p) if {
+	is_string(p)
+	"odp" in split(p, ".")
 }

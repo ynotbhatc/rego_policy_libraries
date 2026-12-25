@@ -22,13 +22,18 @@ import rego.v1
 # Section 1: Initial Setup
 
 # Loaded kernel modules as a set. The fact may be an array of names or
-# whitespace/comma separated text. Absent evidence leaves this undefined, so every
-# *_disabled check below fails closed.
+# whitespace/comma separated text. Absent evidence, a blank text and a list with an entry that is not a
+# name leave this undefined, so every *_disabled check below fails closed.
 loaded_module_set := mods if {
 	is_array(input.loaded_modules)
+	every m in input.loaded_modules {
+		is_string(m)
+		trim_space(m) != ""
+	}
 	mods := {m | some m in input.loaded_modules}
 } else := mods if {
 	is_string(input.loaded_modules)
+	trim_space(input.loaded_modules) != ""
 	mods := {m | some m in regex.split(`[\s,]+`, input.loaded_modules); m != ""}
 }
 

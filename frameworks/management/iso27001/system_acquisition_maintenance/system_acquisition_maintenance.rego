@@ -26,6 +26,7 @@ import rego.v1
 _odp(name) := v if {
 	v := input.iso27001.org_defined[name]
 	is_number(v)
+	v > 0 # 0 is no limit, period or minimum anybody set
 }
 
 _actual(path) := v if {
@@ -33,7 +34,11 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# An interval, a timeout or an attempt limit: zero or less means "never" or "disabled" and does not pass.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 

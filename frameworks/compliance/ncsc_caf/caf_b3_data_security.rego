@@ -138,6 +138,7 @@ default _b3c_backup_recent := false
 
 _b3c_backup_recent if {
 	is_number(input.stored_data.backup_age_days)
+	input.stored_data.backup_age_days >= 0
 	input.stored_data.backup_age_days <= 1
 }
 
@@ -145,6 +146,7 @@ default _b3c_backup_acceptable_age := false
 
 _b3c_backup_acceptable_age if {
 	is_number(input.stored_data.backup_age_days)
+	input.stored_data.backup_age_days >= 0
 	input.stored_data.backup_age_days <= 7
 }
 
@@ -158,6 +160,7 @@ default _b3c_restore_tested := false
 
 _b3c_restore_tested if {
 	is_number(input.stored_data.restore_test_days)
+	input.stored_data.restore_test_days >= 0
 	input.stored_data.restore_test_days <= 30
 }
 
@@ -165,6 +168,7 @@ default _b3c_restore_tested_annually := false
 
 _b3c_restore_tested_annually if {
 	is_number(input.stored_data.restore_test_days)
+	input.stored_data.restore_test_days >= 0
 	input.stored_data.restore_test_days <= 365
 }
 

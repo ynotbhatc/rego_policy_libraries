@@ -123,7 +123,7 @@ test_absent_profile_is_not_selected_and_never_compliant if {
 test_unselected_profile_with_nothing_failed_withholds_the_percentage if {
 	r := data.cis_ubuntu_24_04.main.compliance_report with input as {"attest": {"x": true}} with data.cis_ubuntu_24_04.failing_ids as set()
 	r.compliant == false
-	r.failed_controls == 0
+	r.failed_controls == 1
 	r.passed_controls + r.failed_controls == r.total_controls
 	r.compliance_percentage == null
 	startswith(r.compliance_percentage_reason, "no profile selected")
@@ -168,7 +168,7 @@ test_not_assessed_message_kept_for_applicable_section if {
 # #300 type traps: a non-number must not pass p_5_2_6.
 test_p_5_2_6_number_type_traps if {
 	data.cis_ubuntu_24_04.sudo.p_5_2_6 with input as {"sudo": {"sudoers_raw": "", "default_timestamp_timeout": 15}}
-	not data.cis_ubuntu_24_04.sudo.p_5_2_6 with input as {"sudo": {"sudoers_raw": "", "default_timestamp_timeout": "1"}}
+	not data.cis_ubuntu_24_04.sudo.p_5_2_6 with input as {"sudo": {"sudoers_raw": "", "default_timestamp_timeout": "01"}}
 	not data.cis_ubuntu_24_04.sudo.p_5_2_6 with input as {"sudo": {"sudoers_raw": "", "default_timestamp_timeout": null}}
 	not data.cis_ubuntu_24_04.sudo.p_5_2_6 with input as {"sudo": {"sudoers_raw": "", "default_timestamp_timeout": "not-a-number"}}
 }

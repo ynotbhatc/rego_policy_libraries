@@ -882,6 +882,7 @@ default space_left_25_percent := false
 space_left_25_percent if {
 	count(missing_rhel_09_653035) == 0
 	n := _p4_percent(["auditd_config", "space_left"])
+	is_number(n)
 	n >= 25
 	is_number(n)
 	n <= 100
@@ -2923,87 +2924,136 @@ finding_rhel_09_653120 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_rhel_09_654010,
-	finding_rhel_09_654020,
-	finding_rhel_09_654015,
-	finding_rhel_09_654025,
-	finding_rhel_09_654070,
-	finding_rhel_09_654080,
-	finding_rhel_09_654215,
-	finding_rhel_09_654240,
-	finding_rhel_09_654150,
-	finding_rhel_09_653015,
-	finding_rhel_09_653055,
-	finding_rhel_09_653025,
-	finding_rhel_09_653040,
-	finding_rhel_09_211040,
-	finding_rhel_09_653010,
-	finding_rhel_09_653020,
-	finding_rhel_09_653030,
-	finding_rhel_09_653035,
-	finding_rhel_09_653045,
-	finding_rhel_09_653050,
-	finding_rhel_09_653060,
-	finding_rhel_09_653065,
-	finding_rhel_09_653075,
-	finding_rhel_09_653100,
-	finding_rhel_09_653105,
-	finding_rhel_09_653070,
-	finding_rhel_09_653095,
-	finding_rhel_09_653130,
-	finding_rhel_09_653125,
-	finding_rhel_09_654030,
-	finding_rhel_09_654035,
-	finding_rhel_09_654040,
-	finding_rhel_09_654045,
-	finding_rhel_09_654050,
-	finding_rhel_09_654055,
-	finding_rhel_09_654060,
-	finding_rhel_09_654085,
-	finding_rhel_09_654090,
-	finding_rhel_09_654095,
-	finding_rhel_09_654105,
-	finding_rhel_09_654110,
-	finding_rhel_09_654115,
-	finding_rhel_09_654125,
-	finding_rhel_09_654130,
-	finding_rhel_09_654135,
-	finding_rhel_09_654140,
-	finding_rhel_09_654145,
-	finding_rhel_09_654155,
-	finding_rhel_09_654160,
-	finding_rhel_09_654165,
-	finding_rhel_09_654170,
-	finding_rhel_09_654175,
-	finding_rhel_09_654176,
-	finding_rhel_09_654180,
-	finding_rhel_09_654185,
-	finding_rhel_09_654190,
-	finding_rhel_09_654195,
-	finding_rhel_09_654100,
-	finding_rhel_09_654120,
-	finding_rhel_09_654225,
-	finding_rhel_09_654230,
-	finding_rhel_09_654235,
-	finding_rhel_09_654245,
-	finding_rhel_09_654250,
-	finding_rhel_09_654255,
-	finding_rhel_09_654220,
-	finding_rhel_09_654065,
-	finding_rhel_09_654075,
-	finding_rhel_09_654097,
-	finding_rhel_09_654205,
-	finding_rhel_09_654210,
-	finding_rhel_09_654200,
-	finding_rhel_09_654265,
-	finding_rhel_09_654270,
-	finding_rhel_09_654275,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "audit_rules[]" if {
+	some v1 in input.audit_rules
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "audit_rules_d[]" if {
+	some v1 in input.audit_rules_d
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "audit_rules_file[]" if {
+	some v1 in input.audit_rules_file
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "postfix.root_alias" if {
+	v := input.postfix.root_alias
+	not type_name(v) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"audit_rules[]": {"RHEL-09-654010", "RHEL-09-654015", "RHEL-09-654020", "RHEL-09-654025", "RHEL-09-654030", "RHEL-09-654035", "RHEL-09-654040", "RHEL-09-654045", "RHEL-09-654050", "RHEL-09-654055", "RHEL-09-654060", "RHEL-09-654065", "RHEL-09-654070", "RHEL-09-654075", "RHEL-09-654080", "RHEL-09-654085", "RHEL-09-654090", "RHEL-09-654095", "RHEL-09-654097", "RHEL-09-654100", "RHEL-09-654105", "RHEL-09-654110", "RHEL-09-654115", "RHEL-09-654120", "RHEL-09-654125", "RHEL-09-654130", "RHEL-09-654135", "RHEL-09-654140", "RHEL-09-654145", "RHEL-09-654150", "RHEL-09-654155", "RHEL-09-654160", "RHEL-09-654165", "RHEL-09-654170", "RHEL-09-654175", "RHEL-09-654176", "RHEL-09-654180", "RHEL-09-654185", "RHEL-09-654190", "RHEL-09-654195", "RHEL-09-654205", "RHEL-09-654210", "RHEL-09-654215", "RHEL-09-654220", "RHEL-09-654225", "RHEL-09-654230", "RHEL-09-654235", "RHEL-09-654240", "RHEL-09-654245", "RHEL-09-654250", "RHEL-09-654255"},
+	"audit_rules_d[]": {"RHEL-09-654200"},
+	"audit_rules_file[]": {"RHEL-09-654265", "RHEL-09-654270", "RHEL-09-654275"},
+	"postfix.root_alias": {"RHEL-09-653125"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_654010,
+		finding_rhel_09_654020,
+		finding_rhel_09_654015,
+		finding_rhel_09_654025,
+		finding_rhel_09_654070,
+		finding_rhel_09_654080,
+		finding_rhel_09_654215,
+		finding_rhel_09_654240,
+		finding_rhel_09_654150,
+		finding_rhel_09_653015,
+		finding_rhel_09_653055,
+		finding_rhel_09_653025,
+		finding_rhel_09_653040,
+		finding_rhel_09_211040,
+		finding_rhel_09_653010,
+		finding_rhel_09_653020,
+		finding_rhel_09_653030,
+		finding_rhel_09_653035,
+		finding_rhel_09_653045,
+		finding_rhel_09_653050,
+		finding_rhel_09_653060,
+		finding_rhel_09_653065,
+		finding_rhel_09_653075,
+		finding_rhel_09_653100,
+		finding_rhel_09_653105,
+		finding_rhel_09_653070,
+		finding_rhel_09_653095,
+		finding_rhel_09_653130,
+		finding_rhel_09_653125,
+		finding_rhel_09_654030,
+		finding_rhel_09_654035,
+		finding_rhel_09_654040,
+		finding_rhel_09_654045,
+		finding_rhel_09_654050,
+		finding_rhel_09_654055,
+		finding_rhel_09_654060,
+		finding_rhel_09_654085,
+		finding_rhel_09_654090,
+		finding_rhel_09_654095,
+		finding_rhel_09_654105,
+		finding_rhel_09_654110,
+		finding_rhel_09_654115,
+		finding_rhel_09_654125,
+		finding_rhel_09_654130,
+		finding_rhel_09_654135,
+		finding_rhel_09_654140,
+		finding_rhel_09_654145,
+		finding_rhel_09_654155,
+		finding_rhel_09_654160,
+		finding_rhel_09_654165,
+		finding_rhel_09_654170,
+		finding_rhel_09_654175,
+		finding_rhel_09_654176,
+		finding_rhel_09_654180,
+		finding_rhel_09_654185,
+		finding_rhel_09_654190,
+		finding_rhel_09_654195,
+		finding_rhel_09_654100,
+		finding_rhel_09_654120,
+		finding_rhel_09_654225,
+		finding_rhel_09_654230,
+		finding_rhel_09_654235,
+		finding_rhel_09_654245,
+		finding_rhel_09_654250,
+		finding_rhel_09_654255,
+		finding_rhel_09_654220,
+		finding_rhel_09_654065,
+		finding_rhel_09_654075,
+		finding_rhel_09_654097,
+		finding_rhel_09_654205,
+		finding_rhel_09_654210,
+		finding_rhel_09_654200,
+		finding_rhel_09_654265,
+		finding_rhel_09_654270,
+		finding_rhel_09_654275,
+	]
 ]
 
-cat_iii_findings := [
-	finding_rhel_09_291025,
-	finding_rhel_09_653120,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_291025,
+		finding_rhel_09_653120,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

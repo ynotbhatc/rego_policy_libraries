@@ -210,16 +210,20 @@ that are not in the baseline yet).
 
 The bad-input harness has a floor of its own: `make check-bad-input` fails when a whole run finds fewer
 entrypoints or builds fewer cases than `MIN_ENTRYPOINTS` and `MIN_CASES` in
-`scripts/check_bad_input_fails.py`. Lower them only in the change that removes entrypoints.
+`scripts/check_bad_input_fails.py`. CI runs it in eight parts side by side (`make check-bad-input SHARD=2/8`), each
+with a floor of its own in `SHARD_MIN_CASES`. Lower them only in the change that removes entrypoints.
 
 #### Bad input never passes (`make check-bad-input`)
 
 `scripts/check_bad_input_fails.py` evaluates every `compliance_report` entrypoint on input that is empty, null
 or wrongly typed, and on mutated copies of the module's own all-pass test fixtures (a boolean as `"true"`,
-`"false"`, `"no"`, null or missing; a number as a string; a field dropped). A report that still passes is a
-failure. It runs on the framework entrypoints (`<key>/main/compliance_report`) and on every other library
-package that exposes `compliance_report`, `report` or `compliant` (section entrypoints: a framework report does
-not show a section's own verdict). A section's fixtures come from the test files that name `data.<package>`.
+`"false"`, `"no"`, null or missing; a number as a string; a field dropped; and at every depth each object, list
+and text dropped, null or in the wrong shape, and each kind of row in a list null, a text or `{}`). A report that
+still passes is a failure. It runs on the framework entrypoints (`<key>/main/compliance_report`), on every other
+library package that exposes `compliance_report`, `report` or `compliant` (section entrypoints: a framework report
+does not show a section's own verdict), and on every rule that only returns a decision (`allow`, `approved`,
+`valid`, `*_compliant`, or an object with such a key), listed as `<package>/<rule>`. For a gate, the inputs its
+tests write inline (`with input as {...}`) are fixtures too: write one open request per kind of request. A section's fixtures come from the test files that name `data.<package>`.
 The script's docstring is the full description; what a contributor needs:
 
 - **Give the module an all-pass fixture.** Any object-valued rule in the module's tests on which the entrypoint
@@ -229,12 +233,19 @@ The script's docstring is the full description; what a contributor needs:
   not, named `<case>@<rule name>`. Do not name an all-pass object `bad_*`, `missing_*`, `invalid_*` and the
   like; such names are read as failing cases.
 - **A fixture should hold only facts its level reads.** When a mutated fact still passes, the check tries the
-  same fact at an honestly bad value (the opposite boolean; a number at 0 and at plus or minus 10^9). If that
-  passes too, the fixture does not depend on the fact. The case is then not counted when the module's own
+  same fact at an honestly bad value (the opposite boolean; a number at 0 and at plus or minus 10^9; a list or
+  object with its content flipped, unknown, emptied, or as another test of the module has it, so a failing test
+  input makes the check sharper). If that passes too, the fixture does not depend on the fact. The case is then not counted when the module's own
   report shows the fact feeds advisory output only (`unscored`), or when another all-pass fixture depends on
-  the fact and fails the mutation (`scoped`). Otherwise, on the primary fixture, it stays a failure and its
-  detail says `inert`: add the fixture that reads the fact, or take the unread field out of the fixture. (On a
-  further fixture the same finding is printed as `unread` and is not a failure.)
+  the fact and fails the mutation (`scoped`). Otherwise it is an *unscored fact*: not a failure, but counted
+  per package under a ceiling in
+  [`scripts/bad_input_unscored_ceiling.txt`](scripts/bad_input_unscored_ceiling.txt) that only goes down. A package
+  over its ceiling fails the check: score the fact, add the fixture that reads it, or take it out of the fixture.
+  A package under it fails too: run `--only <package> --lower-ceilings` and commit the file with the fix. A new
+  module whose fixture holds facts it only reports needs `--raise-ceilings`, and the pull request says why.
+- **A fact that selects must be readable.** The check also damages one fact and gives a fact beside it an honestly
+  bad value: when `has_password: null` takes a user out of the password-age check, the detail says `hides another
+  fact`. The same holds for a row that only counts: `[null]` is not one access point.
 - **Two lists, never the same case in both.**
   [`scripts/bad_input_known_failures.txt`](scripts/bad_input_known_failures.txt) (framework entrypoints) and
   [`scripts/bad_input_section_known_failures.txt`](scripts/bad_input_section_known_failures.txt) (section
@@ -248,6 +259,12 @@ The script's docstring is the full description; what a contributor needs:
   or a file in this repository). An accepted entry whose case no longer fails, or no longer exists, fails the
   check, so the list cannot outlive what it describes. Check the file's form without running OPA with
   `python3 scripts/check_bad_input_fails.py --lint-accepted`.
+- Fail-open behaviour that is documented and waits for the owner's decision is in
+  [`scripts/bad_input_pending_decision.txt`](scripts/bad_input_pending_decision.txt), in the form of the accepted
+  list. Do not add to it without the owner.
+- **Quick local run:** `python3 scripts/check_bad_input_fails.py --base origin/main --check` runs only the packages
+  whose policy, test or fixture files differ from `origin/main` (uncommitted changes included), with the report of
+  their module directory. Packages elsewhere that import a changed one are not in it; CI always runs everything.
 - `--only <package> --verbose` prints, for one module, the fixtures used, every known entry that still fails,
   and every accepted and excused case with its reason.
 

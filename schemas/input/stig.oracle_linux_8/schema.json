@@ -1982,7 +1982,7 @@
      ]
     },
     "ClientAliveInterval": {
-     "description": "OL08-00-010201: ClientAliveInterval lines sshd reads. Read by OL08-00-010201.",
+     "description": "OL08-00-010201: ClientAliveInterval lines sshd reads; DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600. Read by OL08-00-010201.",
      "type": "array",
      "items": {
       "type": "string"

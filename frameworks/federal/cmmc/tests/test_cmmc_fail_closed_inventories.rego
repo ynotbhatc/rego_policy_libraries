@@ -126,3 +126,26 @@ test_ps_unmet_on_empty_input_covers_both_practices if {
 	some b in v
 	startswith(b, "3.9.2:")
 }
+
+# 2026-12-23: a finding about a row that has no name is still reported. The name was read as user.username or
+# system.name, undefined when absent, and the finding vanished with it.
+test_findings_about_unnamed_rows_are_reported if {
+	ac := data.cmmc.access_control.violations with input as {"cmmc_level": 2, "users": [{"authorized": false, "system_access": true, "privileged": true}], "cui_systems": [{"publicly_accessible": true}]}
+	some a in ac
+	startswith(a, "CMMC AC.L1-b.1.i / AC.L2-3.1.1: Unauthorized user '<unnamed>' has system access")
+	some b in ac
+	startswith(b, "CMMC AC.L2-3.1.5: Privileged user '<unnamed>' has no documented justification")
+	some c in ac
+	startswith(c, "CMMC AC.L2-3.1.6: Privileged user '<unnamed>' does not have a separate non-privileged account")
+	some d in ac
+	startswith(d, "CMMC AC.L1-b.1.iv / AC.L2-3.1.22: System '<unnamed>' is publicly accessible")
+	cm := data.cmmc.configuration_management.violations with input as {"cmmc_level": 2, "systems": [{"unnecessary_services": ["telnet"], "unauthorized_software": ["x"]}]}
+	some e in cm
+	startswith(e, "CMMC CM.L2-3.4.1: System '<unnamed>' has no documented baseline configuration")
+	some f in cm
+	startswith(f, "CMMC CM.L2-3.4.2: System '<unnamed>'")
+	some g in cm
+	startswith(g, "CMMC CM.L2-3.4.6: System '<unnamed>' has unnecessary services running")
+	some h in cm
+	startswith(h, "CMMC CM.L2-3.4.7: Unauthorized software detected on '<unnamed>'")
+}

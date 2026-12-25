@@ -190,6 +190,28 @@ veto contains {"id": id, "why": sprintf("evidence invalid — eos_config.%s must
 	not is_array(v)
 }
 
+# The sections the facts above sit in: one that was collected as anything but an object (null included) hides the
+# facts inside it, so it vetoes like a fact of the wrong type. An absent section does not veto.
+_section_paths := {
+	"1.1.3": ["control_plane", "service_policy", "input"],
+	"1.2": ["management", "security", "password_encryption_reversible"],
+}
+
+veto contains {"id": id, "why": sprintf("evidence invalid — eos_config.%s must be an object, got %s", [concat(".", section), type_name(v)])} if {
+	some id, path in object.union_n([_section_paths, _boolean_facts, _number_facts, _list_facts])
+	some n in numbers.range(1, count(path) - 1)
+	section := array.slice(path, 0, n)
+	v := _fact(section)
+	v != "__absent__"
+	not is_object(v)
+}
+
+# a syslog host that cannot be read is not a configured host
+veto contains {"id": "1.1.7", "why": sprintf("evidence invalid — eos_config.logging.hosts[%d] is null or empty", [i])} if {
+	some i, h in input.eos_config.logging.hosts
+	h in {null, "", {}, []}
+}
+
 timeout_ok(t) if {
 	is_number(t)
 	t > 0

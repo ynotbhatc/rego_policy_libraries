@@ -47,7 +47,7 @@
 #   source: aac
 #   domains: [iac, terraform]
 #   coverage:
-#     checks: 29
+#     checks: 30
 #     cited: 0
 #     density: gate
 #     basis: role
@@ -139,6 +139,18 @@ _actions_valid(actions) if {
 	every a in actions {
 		is_string(a)
 	}
+}
+
+# the actions of a resource change in Terraform's JSON plan (a replace is ["delete", "create"] or the reverse); any other
+# text ("", "banana") is not a change Terraform proposes, and a rule that reads the actions cannot tell what it does
+_plan_actions := {"no-op", "create", "read", "update", "delete", "forget"}
+
+_change_problems contains [i, sprintf("has an action Terraform does not write (one of %s)", [concat(", ", sort(_plan_actions))])] if {
+	some i, c in _resource_changes
+	is_object(c.change)
+	_actions_valid(object.get(c.change, "actions", null))
+	some a in c.change.actions
+	not a in _plan_actions
 }
 
 # the proposed state is an object for every action except a pure delete or no-op (where it is null or the prior state)
@@ -784,11 +796,14 @@ _azure_tag_present(state, tag) if {
 
 # A plan that Terraform wrote (format_version) renders every argument of a resource, an unset one as null. A resource
 # with no tags, tags_all or labels in either half has no such argument (aws_iam_role_policy, aws_s3_bucket_acl).
+# Terraform leaves an unknown value out of after and marks it in after_unknown, so a resource whose every argument is
+# unknown has an empty after; with both halves empty, nothing is rendered and nothing is shown.
 # A document without format_version proves nothing of the kind: there a missing tags map is missing tags.
 _type_without_tags(c) if {
 	is_string(_input.format_version)
 	is_object(c.change.after)
 	is_object(c.change.after_unknown)
+	count(c.change.after) + count(c.change.after_unknown) > 0
 	not startswith(c.type, "google_")
 	count({"tags", "tags_all", "labels", "tag"} & (object.keys(c.change.after) | object.keys(c.change.after_unknown))) == 0
 }
@@ -798,6 +813,7 @@ _type_without_tags(c) if {
 	is_string(_input.format_version)
 	is_object(c.change.after)
 	is_object(c.change.after_unknown)
+	count(c.change.after) + count(c.change.after_unknown) > 0
 	count(_google_label_maps(c.change.after)) == 0
 	count(_google_label_fields & object.keys(c.change.after_unknown)) == 0
 }
@@ -1014,6 +1030,15 @@ _unreadable contains [c.address, sprintf("change.after_unknown marks %d entries 
 	value := object.get(c.change.after, path, null)
 	is_array(value)
 	count(marks) > count(value)
+}
+
+# Every resource a plan changes is in its configuration, as data sources are (a resource the configuration no longer
+# holds is deleted, and that is not judged; nor is a data source read). With the configuration there and the resource
+# not in it, the rows that tell an unknown argument from an unset one, or a value the plan lost, are gone.
+_unreadable contains [c.address, "is not in the plan's configuration"] if {
+	is_object(object.get(object.get(_input, "configuration", {}), "root_module", null))
+	some c in _changes
+	not _config[_config_address(c.address)]
 }
 
 # Terraform leaves out the expressions of a resource whose author set nothing.
@@ -1250,6 +1275,74 @@ findings contains f if {
 	rc := _input.resource_changes
 	not is_array(rc)
 	f := _finding("AAC-TF-000", "high", "plan", sprintf("evidence invalid: resource_changes is not an array (got %s), no resource was evaluated", [type_name(rc)]))
+}
+
+# The plan's configuration, when it is there, has the shape Terraform writes (internals/json-format, "Configuration
+# Representation"): an object holding a root_module object; in every module, resources is a list of resources with an
+# address and module_calls maps each name to a call whose module is an object. A plan without configuration has unknown
+# values denied; one of another shape read as a configuration that sets nothing, and was never denied.
+findings contains f if {
+	some problem in _configuration_problems
+	f := _finding("AAC-TF-000", "high", "plan", sprintf("evidence invalid: %s", [problem]))
+}
+
+_configuration_problems contains sprintf("configuration is a %s, not an object", [type_name(c)]) if {
+	"configuration" in object.keys(_input)
+	c := _input.configuration
+	not is_object(c)
+}
+
+_configuration_problems contains "configuration has no root_module object" if {
+	c := object.get(_input, "configuration", null)
+	is_object(c)
+	root := object.get(c, "root_module", null)
+	not is_object(root)
+}
+
+# every module of the configuration as [its name, the module]: root_module, then module_calls.<name>.module
+_config_modules contains [_config_module_name(path), module] if {
+	is_object(object.get(_input, "configuration", null))
+	[path, module] := walk(_input.configuration.root_module)
+	_module_path(path)
+	is_object(module)
+}
+
+_config_module_name(path) := concat(".", array.concat(["configuration.root_module"], [sprintf("%v", [step]) | some step in path]))
+
+_configuration_problems contains sprintf("%s.resources is a %s, not a list", [name, type_name(module.resources)]) if {
+	some [name, module] in _config_modules
+	"resources" in object.keys(module)
+	not is_array(module.resources)
+}
+
+_configuration_problems contains sprintf("%s.resources[%d] is not a resource with an address", [name, i]) if {
+	some [name, module] in _config_modules
+	is_array(object.get(module, "resources", null))
+	some i, row in module.resources
+	not _config_resource(row)
+}
+
+_config_resource(row) if {
+	is_object(row)
+	is_string(row.address)
+}
+
+_configuration_problems contains sprintf("%s.module_calls is a %s, not an object", [name, type_name(module.module_calls)]) if {
+	some [name, module] in _config_modules
+	"module_calls" in object.keys(module)
+	not is_object(module.module_calls)
+}
+
+_configuration_problems contains sprintf("%s.module_calls.%s is not a call with a module object", [name, call_name]) if {
+	some [name, module] in _config_modules
+	some call_name, call in object.get(module, "module_calls", {})
+	is_object(module.module_calls)
+	not _config_call(call)
+}
+
+_config_call(call) if {
+	is_object(call)
+	is_object(call.module)
 }
 
 # A plan that failed lists only the changes found before the error.

@@ -440,22 +440,59 @@ finding_ol09_00_000499 := {
 	"fix_text": "Install the Oracle signing keys: rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle (verify the fingerprints first)",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "oracle_release_key_file.fingerprints[]" if {
+	some v1 in input.oracle_release_key_file.fingerprints
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rpm_gpg_pubkeys[]" if {
+	some v1 in input.rpm_gpg_pubkeys
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"oracle_release_key_file.fingerprints[]": {"OL09-00-000499"},
+	"rpm_gpg_pubkeys[]": {"OL09-00-000499"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_ol09_00_000496,
-	finding_ol09_00_000497,
-	finding_ol09_00_000498,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_ol09_00_000496,
+		finding_ol09_00_000497,
+		finding_ol09_00_000498,
+	]
 ]
 
-cat_ii_findings := [
-	finding_ol09_00_002428,
-	finding_ol09_00_000351,
-	finding_ol09_00_000302,
-	finding_ol09_00_000350,
-	finding_ol09_00_000499,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol09_00_002428,
+		finding_ol09_00_000351,
+		finding_ol09_00_000302,
+		finding_ol09_00_000350,
+		finding_ol09_00_000499,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

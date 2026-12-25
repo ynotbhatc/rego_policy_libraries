@@ -330,7 +330,9 @@ def crit(path, mx, groups, optional=False):
     ent = f'[f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == {p}]'
     ok = (f'every f in {ent} {{ f.exists == true; mode_within(f.actual_mode, {json.dumps(mx)}); '
           f'f.actual_owner == "root"; f.actual_group in {json.dumps(groups)} }}')
-    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}']
+    # a row without a readable file name may be the row of this file: the list as a whole is then no evidence
+    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}',
+          'every f in input.critical_files.analysis { text_collected(f.file) }']
     passes = [[f'count({ent}) > 0', ok]]
     if optional:
         passes.append([f'count({ent}) > 0', f'every f in {ent} {{ f.exists == false }}'])
@@ -440,6 +442,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -458,9 +475,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -517,7 +538,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -703,7 +724,7 @@ put("1.3.1.1", "apparmor packages", pkgs_present(["apparmor", "apparmor-utils"])
 put("1.3.1.2", "AppArmor is enabled", custom(
     [f'is_array({ref(GL)})', 'count(grub_linux_lines) > 0', 'services_collected', 'input.apparmor.profiles.loaded != null'],
     [['every l in grub_linux_lines { not regex.match(`(^|\\s)apparmor=0(\\s|$)`, l) }', 'not apparmor_grub_d_disabled',
-      'unit_enabled_active("apparmor.service")', 'num(input.apparmor.profiles.loaded) > 0']],
+      'unit_enabled_active("apparmor.service")', 'fnum(input.apparmor.profiles.loaded) > 0']],
     "boot_security.grub_cfg_linux_lines/services[apparmor.service]/apparmor.profiles.loaded",
     {"boot_security": {"grub_cfg_linux_lines": [LINUX]}, "apparmor": {"profiles": {"loaded": 34}},
      "services": {"apparmor.service": {"state": "running", "status": "enabled"}}},
@@ -714,9 +735,9 @@ _prof_ok = {"loaded": 34, "enforce": 34, "complain": 0, "prompt": 0, "kill": 0, 
 put("1.3.1.3", "AppArmor Profiles are enforcing", custom(
     ['input.apparmor.profiles.loaded != null', 'input.apparmor.profiles.enforce != null',
      'input.apparmor.processes.unconfined != null'],
-    [['num(input.apparmor.profiles.loaded) > 0', 'num(input.apparmor.profiles.enforce) == num(input.apparmor.profiles.loaded)',
-      'every k in ["complain", "prompt", "kill", "unconfined"] { num(object.get(input.apparmor.profiles, k, -1)) == 0 }',
-      'num(input.apparmor.processes.unconfined) == 0']],
+    [['fnum(input.apparmor.profiles.loaded) > 0', 'fnum(input.apparmor.profiles.enforce) == fnum(input.apparmor.profiles.loaded)',
+      'every k in ["complain", "prompt", "kill", "unconfined"] { fnum(object.get(input.apparmor.profiles, k, -1)) == 0 }',
+      'fnum(input.apparmor.processes.unconfined) == 0']],
     "apparmor.profiles/apparmor.processes",
     {"apparmor": {"profiles": _prof_ok, "processes": {"unconfined": 0}}},
     {"apparmor": {"profiles": dict(_prof_ok, enforce=32, complain=2), "processes": {"unconfined": 0}}},
@@ -848,8 +869,8 @@ put("1.7.2", "disable-user-list", gdm(["gdm_disable_user_list", "gdm_disable_use
     {"gdm_disable_user_list": True, "gdm_disable_user_list_override_allowed": False},
     {"gdm_disable_user_list": False, "gdm_disable_user_list_override_allowed": False}))
 put("1.7.3", "screen lock", gdm(["gdm_idle_delay", "gdm_lock_delay", "gdm_lock_override_allowed"],
-    [f"num({I}gdm_idle_delay) > 0", f"num({I}gdm_idle_delay) <= 900",
-     f"num({I}gdm_lock_delay) >= 0", f"num({I}gdm_lock_delay) <= 5", I + "gdm_lock_override_allowed == false"],
+    [f"fnum({I}gdm_idle_delay) > 0", f"fnum({I}gdm_idle_delay) <= 900",
+     f"fnum({I}gdm_lock_delay) >= 0", f"fnum({I}gdm_lock_delay) <= 5", I + "gdm_lock_override_allowed == false"],
     {"gdm_idle_delay": 900, "gdm_lock_delay": 5, "gdm_lock_override_allowed": False},
     {"gdm_idle_delay": 0, "gdm_lock_delay": 5, "gdm_lock_override_allowed": False}))
 put("1.7.4", "automount", gdm(["gdm_automount_disabled", "gdm_automount_open_disabled", "gdm_automount_override_allowed"],
@@ -894,7 +915,7 @@ for rid, kw, units_by_pkg in [
     put(rid, kw, not_in_use(units_by_pkg))
 put("2.1.21", "X window server", pkg_absent(["xserver-common"]))
 put("2.1.22", "mail transfer agents", custom(
-    ['is_array(input.mta.non_loopback_listeners)'],
+    ['is_array(input.mta.non_loopback_listeners)', 'mta_interfaces_reported'],
     [['count(input.mta.non_loopback_listeners) == 0', 'not mta_interfaces_open']],
     "mta.non_loopback_listeners",
     {"mta": {"non_loopback_listeners": [], "inet_interfaces": "loopback-only"}},
@@ -925,22 +946,22 @@ put("2.3.2.1", "authorized timeserver", custom(
     nest(TSC, "[Time]\nNTP=time.example.com"), nest(TSC, "[Time]\n#NTP="), {}, reads=[TSC, ["services"]],
     ev_alts=[['chrony_only'], [f'is_string({ref(TSC)})']]))
 put("2.3.2.2", "systemd-timesyncd is enabled", custom(
-    ['services_collected'], [['chrony_only'], [f'unit_enabled_active("{TS}")']], f"services[{TS}]",
+    ['services_collected', f'time_unit_readable("{TS}")'], [['chrony_only'], [f'unit_enabled_active("{TS}")']], f"services[{TS}]",
     {"services": dict(SSHU, **{TS: ON})}, {"services": dict(SSHU, **{TS: OFF})}, {}, reads=[["services"]]))
 put("2.3.3.1", "chrony is configured", custom(
-    None, [['timesyncd_only'], ['num(input.chronyd.servers_configured) > 0'], ['num(input.chronyd.pools_configured) > 0']],
+    None, [['timesyncd_only'], ['fnum(input.chronyd.servers_configured) > 0'], ['fnum(input.chronyd.pools_configured) > 0']],
     "chronyd.servers_configured/pools_configured",
     {"chronyd": {"servers_configured": 0, "pools_configured": 2}},
     {"chronyd": {"servers_configured": 0, "pools_configured": 0}}, {},
     reads=[["chronyd", "servers_configured"], ["chronyd", "pools_configured"], ["services"]],
-    ev_alts=[['timesyncd_only'], ['num(input.chronyd.servers_configured) >= 0', 'num(input.chronyd.pools_configured) >= 0']]))
+    ev_alts=[['timesyncd_only'], ['fnum(input.chronyd.servers_configured) >= 0', 'fnum(input.chronyd.pools_configured) >= 0']]))
 put("2.3.3.2", "_chrony", custom(
     None, [['timesyncd_only'], ['every u in input.chronyd.process_users { u == "_chrony" }']], "chronyd.process_users",
     {"chronyd": {"process_users": ["_chrony"]}}, {"chronyd": {"process_users": ["root"]}}, {},
     reads=[["chronyd", "process_users"], ["services"]],
     ev_alts=[['timesyncd_only'], ['is_array(input.chronyd.process_users)', 'count(input.chronyd.process_users) > 0']]))
 put("2.3.3.3", "chrony is enabled", custom(
-    ['services_collected'], [['timesyncd_only'], [f'unit_enabled_active("{CH}")']], f"services[{CH}]",
+    ['services_collected', f'time_unit_readable("{CH}")'], [['timesyncd_only'], [f'unit_enabled_active("{CH}")']], f"services[{CH}]",
     {"services": dict(SSHU, **{CH: ON})}, {"services": dict(SSHU, **{CH: OFF})}, {}, reads=[["services"]]))
 
 # 2.4 job schedulers — "IF cron (at) is installed": packages.cron / packages.at false passes
@@ -1139,7 +1160,8 @@ for rid, pkg in [("5.3.1.1", "libpam-runtime"), ("5.3.1.2", "libpam-modules"), (
                  ("5.3.1.4", "cracklib-runtime")]:
     pk = ref(["packages", pkg])
     put(rid, "latest version of " + ("pam" if pkg == "libpam-runtime" else pkg), custom(
-        [f'is_boolean({pk})', 'is_array(input.pending_updates)'],
+        [f'is_boolean({pk})', 'is_array(input.pending_updates)',
+         'every p in input.pending_updates { text_collected(p) }'],
         [[f'{pk} == true', f'not {json.dumps(pkg)} in input.pending_updates']], f"packages.{pkg}/pending_updates",
         {"packages": {pkg: True}, "pending_updates": ["vim"]}, {"packages": {pkg: True}, "pending_updates": [pkg]},
         reads=[["packages", pkg], ["pending_updates"]]))
@@ -1258,7 +1280,7 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user):
     dp = ref(defs_path)
     return custom(
         [f'{dp} != null', f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
-        [[f'v := num({dp})'] + defs_cond + [
+        [[f'v := fnum({dp})'] + defs_cond + [
           f'every u in [u | some u in {ref(SH)}; u.has_password == true] {{ {user_cond} }}']],
         f"{dotted(defs_path)}/user_group.shadow_entries",
         merge(nest(defs_path, good_def), nest(SH, [dict({"user": "alice", "has_password": True}, **good_user)])),
@@ -1267,17 +1289,17 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user):
 
 
 put("5.4.1.1", "password expiration is", shadow_rule(["pam", "pass_max_days"], ['v >= 1', 'v <= 365'],
-    'u.max_days >= 1; u.max_days <= 365', 365, 99999, {"max_days": 365}))
+    'fnum(u.max_days) >= 1; fnum(u.max_days) <= 365', 365, 99999, {"max_days": 365}))
 put("5.4.1.2", "minimum password days", attest("minimum_password_days_reviewed"))
-put("5.4.1.3", "warning days", shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'is_number(u.warn_days); u.warn_days >= 7', 7, 3, {"warn_days": 7}))
+put("5.4.1.3", "warning days", shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'fnum(u.warn_days) >= 7', 7, 3, {"warn_days": 7}))
 put("5.4.1.4", "strong password hashing algorithm is configured", custom(['is_string(input.pam.encrypt_method)'],
     [['upper(input.pam.encrypt_method) in {"SHA512", "YESCRYPT"}']], "pam.encrypt_method",
     {"pam": {"encrypt_method": "YESCRYPT"}}, {"pam": {"encrypt_method": "MD5"}}, reads=[["pam", "encrypt_method"]]))
 put("5.4.1.5", "inactive password lock", shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'],
-    'u.inactive >= 0; u.inactive <= 45', 45, -1, {"inactive": 30}))
+    'fnum(u.inactive) >= 0; fnum(u.inactive) <= 45', 45, -1, {"inactive": 30}))
 put("5.4.1.6", "last password change", custom(
     [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ _shadow_last_change_ok(u) }}'],
-    [[f'every u in [u | some u in {ref(SH)}; is_number(u.last_change)] {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
+    [[f'every u in [u | some u in {ref(SH)}; u.last_change != null] {{ fnum(u.last_change) <= today_days }}']], "user_group.shadow_entries",
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH]))
 PW = ["user_group", "passwd_content"]
@@ -1316,7 +1338,7 @@ SHELLS = ["user_group", "shells_content"]
 UMIN = ["user_group", "uid_min"]
 SHELLS_TXT = "/bin/bash\n/bin/sh\n/usr/sbin/nologin"
 put("5.4.2.7", "valid login shell", custom(
-    [f'is_string({ref(PW)})', 'count(passwd_rows) > 0', f'is_string({ref(SHELLS)})', f'is_number({ref(UMIN)})'],
+    [f'is_string({ref(PW)})', 'count(passwd_rows) > 0', f'is_string({ref(SHELLS)})', f'fnum({ref(UMIN)}) >= 0'],
     [['count(system_accounts_with_shell) == 0']], "user_group.passwd_content/shells_content/uid_min",
     {"user_group": {"passwd_content": PASSWD, "shells_content": SHELLS_TXT, "uid_min": 1000}},
     {"user_group": {"passwd_content": PASSWD + "\ndaemon:x:1:1::/:/bin/bash", "shells_content": SHELLS_TXT, "uid_min": 1000}},
@@ -1330,7 +1352,7 @@ put("5.4.2.8", "are locked", custom(
 put("5.4.3.1", "nologin", text_has(SHELLS, "/nologin\\b", False, "/bin/bash\n/bin/sh", SHELLS_TXT))
 put("5.4.3.2", "shell timeout", custom(
     ['input.pam.tmout != null', 'is_boolean(input.pam.tmout_readonly)', 'is_boolean(input.pam.tmout_exported)'],
-    [['num(input.pam.tmout) > 0', 'num(input.pam.tmout) <= 900', 'input.pam.tmout_readonly == true',
+    [['fnum(input.pam.tmout) > 0', 'fnum(input.pam.tmout) <= 900', 'input.pam.tmout_readonly == true',
       'input.pam.tmout_exported == true']], "pam.tmout/tmout_readonly/tmout_exported",
     {"pam": {"tmout": 900, "tmout_readonly": True, "tmout_exported": True}},
     {"pam": {"tmout": 900, "tmout_readonly": False, "tmout_exported": True}},
@@ -1643,8 +1665,8 @@ put("7.1.13", "SUID and SGID", attest("suid_sgid_files_reviewed"))
 put("7.2.1", "shadowed passwords", custom([f'is_string({ref(PW)})', 'count(passwd_rows) > 0'],
     [['count([f | some f in passwd_rows; f[1] != "x"]) == 0']],
     dotted(PW), nest(PW, PASSWD), nest(PW, PASSWD + "\nbob::1001:1000::/home/bob:/bin/bash"), reads=[PW]))
-put("7.2.2", "password fields are not empty", custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
-    [[f'count([u | some u in {ref(SH)}; u.password_empty != false]) == 0']], dotted(SH),
+put("7.2.2", "password fields are not empty", custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ password_state_known(u) }}'],
+    [[f'every u in {ref(SH)} {{ password_set(u) }}']], dotted(SH),
     nest(SH, [{"user": "root", "password_empty": False}]), nest(SH, [{"user": "bob", "password_empty": True}]), reads=[SH]))
 put("7.2.3", "all groups in /etc/passwd", custom(
     [f'is_string({ref(PW)})', f'is_string({ref(GR)})', 'count(passwd_rows) > 0', 'count(group_rows) > 0'],
@@ -1729,26 +1751,59 @@ core_hard_limits := [m[1] |
 ]
 ''',
     "time_sync": r'''
-time_unit_reported if unit_reported("systemd-timesyncd.service")
+time_units := {"systemd-timesyncd.service", "chrony.service"}
 
-time_unit_reported if unit_reported("chrony.service")
+# at least one of the two daemons is reported, and no entry of the two is unreadable
+time_unit_reported if {
+	some u in time_units
+	unit_reported(u)
+	every t in time_units { time_unit_readable(t) }
+}
+
+time_unit_readable(u) if unit_reported(u)
+
+# no entry at all: service_facts lists the .service units of the host, so a daemon without one is not installed
+time_unit_readable(u) if not u in object.keys(input.services)
+
+# An entry that cannot be read (null, text, no state) does not show that the daemon is out of use.
+time_unit_out_of_use(u) if {
+	services_collected
+	time_unit_readable(u)
+	not unit_on(u)
+}
 
 # exactly one of the two daemons enabled or active (collected unit state)
 timesyncd_only if {
 	services_collected
 	unit_on("systemd-timesyncd.service")
-	not unit_on("chrony.service")
+	time_unit_out_of_use("chrony.service")
 }
 
 chrony_only if {
 	services_collected
 	unit_on("chrony.service")
-	not unit_on("systemd-timesyncd.service")
+	time_unit_out_of_use("systemd-timesyncd.service")
 }
 ''',
     "services": r'''
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# the package list does not name Postfix or says it is absent: the listener list alone then answers the check. A value
+# that is neither true nor false ("true" as text) says neither.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if object.get(input, ["packages", "postfix"], null) == null
+
+mta_interfaces_reported if input.packages.postfix == false
+
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
+
+# sent but not a string (a number, a boolean, a list): unreadable, so not proof of loopback-only
+mta_interfaces_open if {
+	v := object.get(input, ["mta", "inet_interfaces"], null)
+	v != null
+	not is_string(v)
+}
 
 # Every token must be loopback: a list such as "localhost, 192.0.2.10" listens off-host, and
 # 0.0.0.0 is the wildcard address (all interfaces), not loopback.
@@ -1856,7 +1911,14 @@ pam_has_arg(l, k) if regex.match(concat("", [`\s`, k, `(=|\s|$)`]), l)
 faillock_arg_out_of_range(k, lo, hi) if {
 	some l in faillock_auth_lines
 	pam_has_arg(l, k)
-	not in_range(pam_arg_num(l, k), lo, hi)
+	not pam_arg_in_range(l, k, lo, hi)
+}
+
+# An argument given without a number (`deny` instead of `deny=5`) is out of range: pam_arg_num has no value
+# for it, and `not in_range(pam_arg_num(...))` would be undefined, not true, and let the line pass.
+pam_arg_in_range(l, k, lo, hi) if {
+	n := pam_arg_num(l, k)
+	in_range(n, lo, hi)
 }
 
 in_range(n, lo, hi) if {
@@ -1871,6 +1933,7 @@ unlock_ok(v) if num(v) >= 900
 faillock_unlock_arg_short if {
 	some l in faillock_auth_lines
 	n := pam_arg_num(l, "unlock_time")
+	is_number(n)
 	n > 0
 	n < 900
 }
@@ -1974,7 +2037,7 @@ umask_symbolic_keeps(u, class) := kept[count(kept) - 1] if {
 	count(kept) > 0
 }
 
-system_uid(uid) if uid < input.user_group.uid_min
+system_uid(uid) if uid < fnum(input.user_group.uid_min)
 
 system_uid(uid) if uid == 65534
 
@@ -2168,6 +2231,27 @@ aide_opts_ok(s) if {
 }
 ''',
     "user_group": r'''
+# An account is judged on password_empty. A collector that sends the state `passwd -S` prints instead (has_password
+# for P, locked for L) answers the same question: one of the two true means there is no empty password, both false
+# is NP, an account without one. A row with neither form was not read.
+password_state_known(u) if is_boolean(u.password_empty)
+
+password_state_known(u) if password_set(u)
+
+password_state_known(u) if {
+	object.get(u, "password_empty", null) == null
+	is_boolean(u.has_password)
+	is_boolean(u.locked)
+}
+
+password_set(u) if u.password_empty == false
+
+password_set(u) if {
+	object.get(u, "password_empty", null) == null
+	some state in ["has_password", "locked"]
+	u[state] == true
+}
+
 dotdir_max(b) := "0700" if b == ".ssh" else := "0750"
 
 dotdir_ok(d) if {
@@ -2730,6 +2814,8 @@ def emit_main(recs):
 # total_controls is the number of recommendations applicable to the selected profile; standard_total is
 # the benchmark's {len(recs)}. A control passes only when real facts (or an attestation) satisfy it, so
 # failed_controls counts distinct failing recommendation ids, including those whose evidence is missing.
+# When the profile is not recognised and no recommendation failed, that finding counts as one failed control beside the
+# recommendations: total_controls is then standard_total + 1.
 
 import data.{PKG} as bench
 import rego.v1
@@ -2782,13 +2868,29 @@ default _profile_msgs := []
 
 _profile_msgs := bench.profile_violations
 
-default _total_controls := 0
+default _applicable := 0
 
-_total_controls := count(bench.applicable_ids)
+_applicable := count(bench.applicable_ids)
 
 default _failing := 0
 
 _failing := count(bench.failing_ids)
+
+# A finding that cites no recommendation (PROFILE NOT SELECTED) can stand when no recommendation failed. It then
+# counts as one failed control beside the recommendations, so a report that is not compliant never says 0 failed.
+default _standing := 0
+
+_standing := 1 if {{
+	_facts_supplied
+	is_number(_applicable)
+	_applicable > 0
+	_failing == 0
+	not _compliant
+}}
+
+default _total_controls := 0
+
+_total_controls := _applicable + _standing
 
 _violations := array.concat(_bench_violations, array.concat([_no_facts_msg], _profile_msgs)) if not _facts_supplied
 
@@ -2797,30 +2899,27 @@ _violations := array.concat(_bench_violations, array.concat(_not_assessed_msgs, 
 # No facts => every control is unverified, which counts as failed, not passed.
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, _failing]) if _facts_supplied
+_failed := min([_total_controls, _failing + _standing]) if _facts_supplied
 
 _passed := max([0, _total_controls - _failed])
 
 default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	not _percentage_withheld
 }}
 
-# 100 means compliant. Every recommendation in scope passed but the report is not compliant (a finding that cites
-# no recommendation stands: PROFILE NOT SELECTED): passed + failed == total stays true, and the percentage is null
-# with a stated reason instead of 100 beside compliant == false.
+# Every recommendation in scope passed but the report is not compliant (a finding that cites no recommendation
+# stands: PROFILE NOT SELECTED): the percentage is null with a stated reason, since no profile was assessed.
 _percentage := null if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	_percentage_withheld
 }}
 
-_percentage_withheld if {{
-	_total_controls > 0
-	not _compliant
-	_passed == _total_controls
-}}
+_percentage_withheld if _standing == 1
 
 # The reasons are fields of the report only when a percentage is withheld, so a normal report keeps its shape.
 default _reason_fields := {{}}

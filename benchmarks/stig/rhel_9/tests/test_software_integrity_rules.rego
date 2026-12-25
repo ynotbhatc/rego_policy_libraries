@@ -381,6 +381,18 @@ test_rhel_09_215035_fail_2 if {
 	contains(f.detail, "RHEL-09-215035: check failed")
 }
 
+test_rhel_09_215035_fail_3 if {
+	f := data.stig.rhel_9.software_integrity.finding_rhel_09_215035 with input as object.union(green_fixture, {"dnf_repolist": ["unreadable"]})
+	f.status == "Open"
+	contains(f.detail, "RHEL-09-215035: check failed")
+}
+
+test_rhel_09_215035_fail_4 if {
+	f := data.stig.rhel_9.software_integrity.finding_rhel_09_215035 with input as object.union(green_fixture, {"dnf_repolist": [{"id": ""}]})
+	f.status == "Open"
+	contains(f.detail, "RHEL-09-215035: check failed")
+}
+
 test_rhel_09_215035_evidence_missing_1 if {
 	f := data.stig.rhel_9.software_integrity.finding_rhel_09_215035 with input as json.remove(green_fixture, [["dnf_repolist"]])
 	f.status == "Open"

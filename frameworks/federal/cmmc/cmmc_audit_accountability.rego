@@ -6,14 +6,14 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 52
+#     checks: 55
 #     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cmmc.audit_accountability
 
 import rego.v1
@@ -133,6 +133,13 @@ violation_3_3_2 contains msg if {
 	msg := "3.3.2: No audit rules configured for privileged command execution"
 }
 
+# A row that is no text (null, an object) or a blank text names no rule; until 2026-12-25 it counted as one.
+violation_3_3_2 contains msg if {
+	some i, r in _audit_list("privileged_command_rules")
+	not _audit_text(r)
+	msg := sprintf("3.3.2: evidence invalid - input.audit.privileged_command_rules[%d] is not an audit rule (got %s)", [i, _audit_row_type(r)])
+}
+
 # ---------------------------------------------------------------------------
 # 3.3.3 — Review and update logged events. (L2)
 # ---------------------------------------------------------------------------
@@ -174,10 +181,16 @@ violation_3_3_3 contains msg if {
 
 default compliant_3_3_4 := false
 
+# auditd.conf takes the actions in any letter case; "ignore", null, a blank or a yes/no word names no action.
+_action_taken(value) if {
+	is_string(value)
+	not lower(trim_space(value)) in {"", "ignore", "none", "null", "true", "false", "yes", "no"}
+}
+
 compliant_3_3_4 if {
 	input.audit.failure_alerting_enabled == true
-	input.audit.space_left_action != "ignore"
-	input.audit.admin_space_left_action != "ignore"
+	_action_taken(input.audit.space_left_action)
+	_action_taken(input.audit.admin_space_left_action)
 }
 
 violation_3_3_4 contains msg if {
@@ -187,13 +200,13 @@ violation_3_3_4 contains msg if {
 }
 
 violation_3_3_4 contains msg if {
-	input.audit.space_left_action == "ignore"
-	msg := "3.3.4: auditd space_left_action is set to 'ignore' — disk full events will not be alerted"
+	not _action_taken(object.get(input, ["audit", "space_left_action"], null))
+	msg := "3.3.4: auditd space_left_action is not collected or is set to 'ignore' — disk full events will not be alerted"
 }
 
 violation_3_3_4 contains msg if {
-	input.audit.admin_space_left_action == "ignore"
-	msg := "3.3.4: auditd admin_space_left_action is set to 'ignore' — critical disk events will not be alerted"
+	not _action_taken(object.get(input, ["audit", "admin_space_left_action"], null))
+	msg := "3.3.4: auditd admin_space_left_action is not collected or is set to 'ignore' — critical disk events will not be alerted"
 }
 
 # ---------------------------------------------------------------------------
@@ -229,7 +242,7 @@ default compliant_3_3_6 := false
 
 compliant_3_3_6 if {
 	input.audit.report_generation_capability == true
-	input.audit.log_analysis_tool != ""
+	_log_analysis_tool_named
 }
 
 violation_3_3_6 contains msg if {
@@ -238,9 +251,14 @@ violation_3_3_6 contains msg if {
 	msg := concat("", [finding, _ev_input("audit.report_generation_capability")])
 }
 
-violation_3_3_6 contains msg if {
-	input.audit.log_analysis_tool == ""
-	msg := "3.3.6: No log analysis tool configured for on-demand audit reporting"
+violation_3_3_6 contains "3.3.6: No log analysis tool configured for on-demand audit reporting (input.audit.log_analysis_tool is not the name of a tool)" if {
+	not _log_analysis_tool_named
+}
+
+# The name of the tool: null, true or a list is not one.
+_log_analysis_tool_named if {
+	is_string(input.audit.log_analysis_tool)
+	not lower(trim_space(input.audit.log_analysis_tool)) in {"", "true", "false", "yes", "no", "null"}
 }
 
 # ---------------------------------------------------------------------------
@@ -265,6 +283,13 @@ violation_3_3_7 contains msg if {
 violation_3_3_7 contains msg if {
 	count(_audit_list("ntp_servers")) == 0
 	msg := "3.3.7: No authoritative NTP time sources configured"
+}
+
+# A row that is no text or a blank text names no time source; until 2026-12-25 it counted as one.
+violation_3_3_7 contains msg if {
+	some i, r in _audit_list("ntp_servers")
+	not _audit_text(r)
+	msg := sprintf("3.3.7: evidence invalid - input.audit.ntp_servers[%d] is not a time source name (got %s)", [i, _audit_row_type(r)])
 }
 
 violation_3_3_7 contains msg if {
@@ -330,6 +355,14 @@ _admins_within_defined_subset if {
 
 violation_3_3_9 contains "3.3.9: evidence missing - input.org_defined.audit_logging_managers (organisation-defined subset of privileged users, NIST SP 800-171A 3.3.9[a]) not supplied or not an array" if {
 	not is_array(object.get(_facts, ["org_defined", "audit_logging_managers"], null))
+}
+
+# a row of the subset that is no name (null, an object, a blank text) says nothing about who may manage audit logging
+violation_3_3_9 contains msg if {
+	some i, m in object.get(_facts, ["org_defined", "audit_logging_managers"], [])
+	is_array(input.org_defined.audit_logging_managers)
+	not _audit_text(m)
+	msg := sprintf("3.3.9: evidence invalid - input.org_defined.audit_logging_managers[%d] is not a user name (got %s)", [i, _audit_row_type(m)])
 }
 
 violation_3_3_9 contains msg if {
@@ -581,6 +614,16 @@ _audit_list(key) := v if {
 	v := object.get(input, ["audit", key], [])
 	is_array(v)
 } else := []
+
+_audit_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_audit_row_type(v) := "blank text" if {
+	is_string(v)
+	trim_space(v) == ""
+} else := type_name(v)
 
 _ev_input(path) := _evidence_note(object.get(_facts, split(path, "."), null), concat(".", ["input", path]))
 

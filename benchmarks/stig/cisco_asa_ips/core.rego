@@ -1914,30 +1914,194 @@ finding_r_casa_ip_000570 := {
 	"detail": detail_r_casa_ip_000570,
 }
 
-findings := [
-	finding_r_casa_ip_000040,
-	finding_r_casa_ip_000050,
-	finding_r_casa_ip_000060,
-	finding_r_casa_ip_000070,
-	finding_r_casa_ip_000080,
-	finding_r_casa_ip_000090,
-	finding_r_casa_ip_000110,
-	finding_r_casa_ip_000120,
-	finding_r_casa_ip_000130,
-	finding_r_casa_ip_000180,
-	finding_r_casa_ip_000190,
-	finding_r_casa_ip_000200,
-	finding_r_casa_ip_000240,
-	finding_r_casa_ip_000260,
-	finding_r_casa_ip_000270,
-	finding_r_casa_ip_000280,
-	finding_r_casa_ip_000290,
-	finding_r_casa_ip_000500,
-	finding_r_casa_ip_000510,
-	finding_r_casa_ip_000520,
-	finding_r_casa_ip_000530,
-	finding_r_casa_ip_000560,
-	finding_r_casa_ip_000570,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "declared.alert_recipients[]" if {
+	some v1 in input.declared.alert_recipients
+	trim_space(v1) == ""
+}
+
+_unreadable contains "firepower.access_policy.rules[].enabled" if {
+	some v1 in input.firepower.access_policy.rules
+	not "enabled" in object.keys(v1)
+}
+
+_unreadable contains "firepower.amp_alert_responses[]" if {
+	some v1 in input.firepower.amp_alert_responses
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "firepower.amp_alert_responses[]" if {
+	some v1 in input.firepower.amp_alert_responses
+	trim_space(v1) == ""
+}
+
+_unreadable contains "firepower.email_alerts[]" if {
+	some v1 in input.firepower.email_alerts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "firepower.email_alerts[].name" if {
+	some v1 in input.firepower.email_alerts
+	v := v1.name
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "firepower.email_alerts[].name" if {
+	some v1 in input.firepower.email_alerts
+	not "name" in object.keys(v1)
+}
+
+_unreadable contains "firepower.email_alerts[].relay_host" if {
+	some v1 in input.firepower.email_alerts
+	not "relay_host" in object.keys(v1)
+}
+
+_unreadable contains "firepower.email_alerts[].to" if {
+	some v1 in input.firepower.email_alerts
+	not "to" in object.keys(v1)
+}
+
+_unreadable contains "firepower.file_policies[]" if {
+	some v1 in input.firepower.file_policies
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "firepower.file_policies[].name" if {
+	some v1 in input.firepower.file_policies
+	not "name" in object.keys(v1)
+}
+
+_unreadable contains "firepower.file_policies[].rules" if {
+	some v1 in input.firepower.file_policies
+	v := v1.rules
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "firepower.file_policies[].rules" if {
+	some v1 in input.firepower.file_policies
+	not "rules" in object.keys(v1)
+}
+
+_unreadable contains "firepower.file_policies[].rules[]" if {
+	some v1 in input.firepower.file_policies
+	some v2 in v1.rules
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "firepower.file_policies[].rules[].action" if {
+	some v1 in input.firepower.file_policies
+	some v2 in v1.rules
+	not "action" in object.keys(v2)
+}
+
+_unreadable contains "firepower.file_policies[].rules[].protocols" if {
+	some v1 in input.firepower.file_policies
+	some v2 in v1.rules
+	not "protocols" in object.keys(v2)
+}
+
+_unreadable contains "firepower.file_policies[].rules[].protocols[]" if {
+	some v1 in input.firepower.file_policies
+	some v2 in v1.rules
+	some v3 in v2.protocols
+	not type_name(v3) in {"string"}
+}
+
+_unreadable contains "firepower.file_policies[].rules[].protocols[]" if {
+	some v1 in input.firepower.file_policies
+	some v2 in v1.rules
+	some v3 in v2.protocols
+	trim_space(v3) == ""
+}
+
+_unreadable contains "firepower.file_policies[].rules[].protocols[]" if {
+	some v1 in input.firepower.file_policies
+	some v2 in v1.rules
+	count(v2.protocols) > 0
+	every x in v2.protocols {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "firepower.intrusion_policies[]" if {
+	some v1 in input.firepower.intrusion_policies
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "firepower.intrusion_policies[].name" if {
+	some v1 in input.firepower.intrusion_policies
+	not "name" in object.keys(v1)
+}
+
+_unreadable contains "firepower.intrusion_policies[].syslog_alerting" if {
+	some v1 in input.firepower.intrusion_policies
+	not "syslog_alerting" in object.keys(v1)
+}
+
+# the rules that read each of those places
+_readers := {
+	"declared.alert_recipients[]": {"CASA-IP-000280", "CASA-IP-000520", "CASA-IP-000530", "CASA-IP-000560", "CASA-IP-000570"},
+	"firepower.access_policy.rules[].enabled": {"CASA-IP-000040", "CASA-IP-000050", "CASA-IP-000060", "CASA-IP-000070", "CASA-IP-000080", "CASA-IP-000090", "CASA-IP-000180", "CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260", "CASA-IP-000500", "CASA-IP-000510"},
+	"firepower.amp_alert_responses[]": {"CASA-IP-000280"},
+	"firepower.email_alerts[]": {"CASA-IP-000280", "CASA-IP-000520", "CASA-IP-000530", "CASA-IP-000560", "CASA-IP-000570"},
+	"firepower.email_alerts[].name": {"CASA-IP-000280", "CASA-IP-000520", "CASA-IP-000530", "CASA-IP-000560", "CASA-IP-000570"},
+	"firepower.email_alerts[].relay_host": {"CASA-IP-000280", "CASA-IP-000520", "CASA-IP-000530", "CASA-IP-000560", "CASA-IP-000570"},
+	"firepower.email_alerts[].to": {"CASA-IP-000280", "CASA-IP-000520", "CASA-IP-000530", "CASA-IP-000560", "CASA-IP-000570"},
+	"firepower.file_policies[]": {"CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260"},
+	"firepower.file_policies[].name": {"CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260"},
+	"firepower.file_policies[].rules": {"CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260"},
+	"firepower.file_policies[].rules[]": {"CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260"},
+	"firepower.file_policies[].rules[].action": {"CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260"},
+	"firepower.file_policies[].rules[].protocols": {"CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260"},
+	"firepower.file_policies[].rules[].protocols[]": {"CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260"},
+	"firepower.intrusion_policies[]": {"CASA-IP-000040", "CASA-IP-000050", "CASA-IP-000060", "CASA-IP-000070", "CASA-IP-000080", "CASA-IP-000090"},
+	"firepower.intrusion_policies[].name": {"CASA-IP-000040", "CASA-IP-000050", "CASA-IP-000060", "CASA-IP-000070", "CASA-IP-000080", "CASA-IP-000090"},
+	"firepower.intrusion_policies[].syslog_alerting": {"CASA-IP-000040", "CASA-IP-000050", "CASA-IP-000060", "CASA-IP-000070", "CASA-IP-000080", "CASA-IP-000090"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_casa_ip_000040,
+		finding_r_casa_ip_000050,
+		finding_r_casa_ip_000060,
+		finding_r_casa_ip_000070,
+		finding_r_casa_ip_000080,
+		finding_r_casa_ip_000090,
+		finding_r_casa_ip_000110,
+		finding_r_casa_ip_000120,
+		finding_r_casa_ip_000130,
+		finding_r_casa_ip_000180,
+		finding_r_casa_ip_000190,
+		finding_r_casa_ip_000200,
+		finding_r_casa_ip_000240,
+		finding_r_casa_ip_000260,
+		finding_r_casa_ip_000270,
+		finding_r_casa_ip_000280,
+		finding_r_casa_ip_000290,
+		finding_r_casa_ip_000500,
+		finding_r_casa_ip_000510,
+		finding_r_casa_ip_000520,
+		finding_r_casa_ip_000530,
+		finding_r_casa_ip_000560,
+		finding_r_casa_ip_000570,
+	]
 ]
 
 default compliant := false

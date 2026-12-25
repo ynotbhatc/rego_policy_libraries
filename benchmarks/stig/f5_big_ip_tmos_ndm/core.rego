@@ -1433,36 +1433,156 @@ default status_r_f5bi_dm_300099 := "Open"
 
 status_r_f5bi_dm_300099 := "Not_a_Finding" if r_f5bi_dm_300099
 
-findings := [
-	finding_r_f5bi_dm_300001,
-	finding_r_f5bi_dm_300003,
-	finding_r_f5bi_dm_300009,
-	finding_r_f5bi_dm_300010,
-	finding_r_f5bi_dm_300012,
-	finding_r_f5bi_dm_300013,
-	finding_r_f5bi_dm_300014,
-	finding_r_f5bi_dm_300033,
-	finding_r_f5bi_dm_300034,
-	finding_r_f5bi_dm_300037,
-	finding_r_f5bi_dm_300039,
-	finding_r_f5bi_dm_300040,
-	finding_r_f5bi_dm_300041,
-	finding_r_f5bi_dm_300044,
-	finding_r_f5bi_dm_300045,
-	finding_r_f5bi_dm_300046,
-	finding_r_f5bi_dm_300048,
-	finding_r_f5bi_dm_300049,
-	finding_r_f5bi_dm_300050,
-	finding_r_f5bi_dm_300051,
-	finding_r_f5bi_dm_300052,
-	finding_r_f5bi_dm_300053,
-	finding_r_f5bi_dm_300054,
-	finding_r_f5bi_dm_300055,
-	finding_r_f5bi_dm_300056,
-	finding_r_f5bi_dm_300057,
-	finding_r_f5bi_dm_300060,
-	finding_r_f5bi_dm_300098,
-	finding_r_f5bi_dm_300099,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "bigip.auth.cert_ldap" if {
+	v := input.bigip.auth.cert_ldap
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "bigip.sys.ntp.keys_file_ids" if {
+	v := input.bigip.sys.ntp.keys_file_ids
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.sys.ntp.keys_file_ids[]" if {
+	some v1 in input.bigip.sys.ntp.keys_file_ids
+	not type_name(v1) in {"number"}
+}
+
+_unreadable contains "site" if {
+	v := input.site
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "site" if {
+	count(input.site) == 0
+}
+
+_unreadable contains "site.approved_ca_issuers" if {
+	v := input.site.approved_ca_issuers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.approved_ca_issuers[]" if {
+	some v1 in input.site.approved_ca_issuers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.approved_ca_issuers[]" if {
+	some v1 in input.site.approved_ca_issuers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "site.approved_ocsp_responders" if {
+	v := input.site.approved_ocsp_responders
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.approved_ocsp_responders[]" if {
+	some v1 in input.site.approved_ocsp_responders
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.approved_ocsp_responders[]" if {
+	some v1 in input.site.approved_ocsp_responders
+	trim_space(v1) == ""
+}
+
+_unreadable contains "site.backup_interval_days" if {
+	v := input.site.backup_interval_days
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "site.ppsm_approved_ports" if {
+	v := input.site.ppsm_approved_ports
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.ppsm_approved_ports[]" if {
+	some v1 in input.site.ppsm_approved_ports
+	not type_name(v1) in {"number"}
+}
+
+_unreadable contains "site.supported_tmos_versions" if {
+	v := input.site.supported_tmos_versions
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.supported_tmos_versions[]" if {
+	some v1 in input.site.supported_tmos_versions
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.supported_tmos_versions[]" if {
+	some v1 in input.site.supported_tmos_versions
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"bigip.auth.cert_ldap": {"F5BI-DM-300055", "F5BI-DM-300056"},
+	"bigip.sys.ntp.keys_file_ids": {"F5BI-DM-300048"},
+	"bigip.sys.ntp.keys_file_ids[]": {"F5BI-DM-300048"},
+	"site": {"F5BI-DM-300001", "F5BI-DM-300041", "F5BI-DM-300044", "F5BI-DM-300045", "F5BI-DM-300056", "F5BI-DM-300060"},
+	"site.approved_ca_issuers": {"F5BI-DM-300044"},
+	"site.approved_ca_issuers[]": {"F5BI-DM-300044"},
+	"site.approved_ocsp_responders": {"F5BI-DM-300056"},
+	"site.approved_ocsp_responders[]": {"F5BI-DM-300056"},
+	"site.backup_interval_days": {"F5BI-DM-300060"},
+	"site.ppsm_approved_ports": {"F5BI-DM-300045"},
+	"site.ppsm_approved_ports[]": {"F5BI-DM-300045"},
+	"site.supported_tmos_versions": {"F5BI-DM-300041"},
+	"site.supported_tmos_versions[]": {"F5BI-DM-300041"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_f5bi_dm_300001,
+		finding_r_f5bi_dm_300003,
+		finding_r_f5bi_dm_300009,
+		finding_r_f5bi_dm_300010,
+		finding_r_f5bi_dm_300012,
+		finding_r_f5bi_dm_300013,
+		finding_r_f5bi_dm_300014,
+		finding_r_f5bi_dm_300033,
+		finding_r_f5bi_dm_300034,
+		finding_r_f5bi_dm_300037,
+		finding_r_f5bi_dm_300039,
+		finding_r_f5bi_dm_300040,
+		finding_r_f5bi_dm_300041,
+		finding_r_f5bi_dm_300044,
+		finding_r_f5bi_dm_300045,
+		finding_r_f5bi_dm_300046,
+		finding_r_f5bi_dm_300048,
+		finding_r_f5bi_dm_300049,
+		finding_r_f5bi_dm_300050,
+		finding_r_f5bi_dm_300051,
+		finding_r_f5bi_dm_300052,
+		finding_r_f5bi_dm_300053,
+		finding_r_f5bi_dm_300054,
+		finding_r_f5bi_dm_300055,
+		finding_r_f5bi_dm_300056,
+		finding_r_f5bi_dm_300057,
+		finding_r_f5bi_dm_300060,
+		finding_r_f5bi_dm_300098,
+		finding_r_f5bi_dm_300099,
+	]
 ]
 
 default compliant := false

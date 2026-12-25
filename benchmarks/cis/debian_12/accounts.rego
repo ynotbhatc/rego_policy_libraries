@@ -80,6 +80,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -98,9 +113,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -157,7 +176,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -280,7 +299,7 @@ umask_symbolic_keeps(u, class) := kept[count(kept) - 1] if {
 	count(kept) > 0
 }
 
-system_uid(uid) if uid < input.user_group.uid_min
+system_uid(uid) if uid < fnum(input.user_group.uid_min)
 
 system_uid(uid) if uid == 65534
 
@@ -317,10 +336,10 @@ e_5_4_1_1 if {
 default p_5_4_1_1 := false
 
 p_5_4_1_1 if {
-	v := num(input.pam.pass_max_days)
+	v := fnum(input.pam.pass_max_days)
 	v >= 1
 	v <= 365
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { u.max_days >= 1; u.max_days <= 365}
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { fnum(u.max_days) >= 1; fnum(u.max_days) <= 365}
 }
 
 violations contains "5.4.1.1: evidence missing — pam.pass_max_days/user_group.shadow_entries not collected" if not e_5_4_1_1
@@ -353,9 +372,9 @@ e_5_4_1_3 if {
 default p_5_4_1_3 := false
 
 p_5_4_1_3 if {
-	v := num(input.pam.pass_warn_age)
+	v := fnum(input.pam.pass_warn_age)
 	v >= 7
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { is_number(u.warn_days); u.warn_days >= 7}
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { fnum(u.warn_days) >= 7 }
 }
 
 violations contains "5.4.1.3: evidence missing — pam.pass_warn_age/user_group.shadow_entries not collected" if not e_5_4_1_3
@@ -399,10 +418,10 @@ e_5_4_1_5 if {
 default p_5_4_1_5 := false
 
 p_5_4_1_5 if {
-	v := num(input.pam.inactive_days)
+	v := fnum(input.pam.inactive_days)
 	v >= 0
 	v <= 45
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { u.inactive >= 0; u.inactive <= 45}
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { fnum(u.inactive) >= 0; fnum(u.inactive) <= 45}
 }
 
 violations contains "5.4.1.5: evidence missing — pam.inactive_days/user_group.shadow_entries not collected" if not e_5_4_1_5
@@ -425,7 +444,7 @@ e_5_4_1_6 if {
 default p_5_4_1_6 := false
 
 p_5_4_1_6 if {
-	every u in [u | some u in input.user_group.shadow_entries; is_number(u.last_change)] { u.last_change <= today_days }
+	every u in [u | some u in input.user_group.shadow_entries; u.last_change != null] { fnum(u.last_change) <= today_days }
 }
 
 violations contains "5.4.1.6: evidence missing — user_group.shadow_entries not collected" if not e_5_4_1_6
@@ -597,7 +616,7 @@ e_5_4_2_7 if {
 	text_collected(input.user_group.passwd_content)
 	count(passwd_rows) > 0
 	text_collected(input.user_group.shells_content)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_5_4_2_7 := false
@@ -672,8 +691,8 @@ e_5_4_3_2 if {
 default p_5_4_3_2 := false
 
 p_5_4_3_2 if {
-	num(input.pam.tmout) > 0
-	num(input.pam.tmout) <= 900
+	fnum(input.pam.tmout) > 0
+	fnum(input.pam.tmout) <= 900
 	input.pam.tmout_readonly == true
 	input.pam.tmout_exported == true
 }

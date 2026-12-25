@@ -157,7 +157,7 @@ test_unknown_category_values_assess_alta if {
 	r.compliant == false
 	r.assessed_category == "alta"
 	r.total_controls == 73
-	r.passed_controls == 73 # the results are fine; the declaration is not
+	r.passed_controls == 72 # the results are fine; the declaration is not
 	some m in r.violations
 	contains(m, "input.ens.category is missing or is not")
 }
@@ -166,7 +166,7 @@ test_missing_category_with_alta_data_does_not_pass if {
 	inp := _without(good_alta, "/ens/category")
 	r := _r(inp)
 	r.compliant == false
-	r.passed_controls == 73
+	r.passed_controls == 72
 	r.violation_count == 1
 }
 
@@ -415,7 +415,8 @@ test_all_not_applicable_is_not_compliant if {
 	}}
 	r := _r(inp)
 	r.compliant == false
-	r.not_applicable_controls == 73
+	r.not_applicable_controls == 72
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	_identity(r)
 }
@@ -424,7 +425,7 @@ test_unknown_measure_id_is_a_finding if {
 	inp := _with(good_alta, "/ens/measures/op.acc.99", true)
 	r := _r(inp)
 	r.compliant == false
-	r.passed_controls == 73
+	r.passed_controls == 72
 	some m in r.violations
 	contains(m, "measures[\"op.acc.99\"] is not a measure id")
 }
@@ -599,7 +600,7 @@ test_reinforcements_for_a_measure_not_an_object if {
 test_reinforcements_unknown_measure_is_a_finding if {
 	r := _r(_with(good_alta, "/ens/reinforcements/op.zzz.1", {"R1": true}))
 	r.compliant == false
-	r.passed_controls == 73
+	r.passed_controls == 72
 }
 
 test_not_applicable_measure_needs_no_reinforcements if {
@@ -630,8 +631,8 @@ test_programme_each_fact_false_null_string_removed_blocks_compliance if {
 	some bad in [false, null, "true", "false", 1]
 	r := _r(_with(_full(c), concat("", ["/ens/programme/", k]), bad))
 	r.compliant == false
-	r.passed_controls == count(index.applies[c])
-	r.failed_controls == 0
+	r.passed_controls == count(index.applies[c]) - 1
+	r.failed_controls == 1 # a finding outside the controls: not compliant never reports 0 failed
 	_identity(r)
 	some m in r.violations
 	startswith(m, concat("", ["ENS programme ", k, " ("]))
@@ -648,7 +649,7 @@ test_programme_each_fact_removed_blocks_compliance if {
 test_programme_missing_entirely if {
 	r := _r(_without(good_alta, "/ens/programme"))
 	r.compliant == false
-	r.passed_controls == 73
+	r.passed_controls == 72
 	count(r.programme_results) == 7
 }
 

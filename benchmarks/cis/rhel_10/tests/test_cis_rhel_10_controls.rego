@@ -27,7 +27,7 @@ test_running_enabled_crond_ok if not has("5.1.1: cron daemon must be turned on a
 
 test_missing_system_files_flagged if has("6.1.0: evidence missing — ansible_facts.system_files not collected", {"ansible_facts": {}})
 
-test_system_files_present_clears_evidence_violation if not has("6.1.0: evidence missing — ansible_facts.system_files not collected", {"ansible_facts": {"system_files": []}})
+test_system_files_present_clears_evidence_violation if not has("6.1.0: evidence missing — ansible_facts.system_files not collected", {"ansible_facts": {"system_files": [{"path": "/etc/passwd", "permissions_correct": true}]}})
 
 test_unwired_grub_check_evaluated if has("UNMAPPED-RHEL10-1.2: grub config must be secure (root:root, mode 0600 or stricter)", {"ansible_facts": {}})
 
@@ -40,7 +40,7 @@ test_cron_allow_mode_600_ok if not has("UNMAPPED-RHEL10-5.2: cron access must be
 # #300 type traps: a non-number must not pass shell_timeout_configured.
 test_shell_timeout_configured_number_type_traps if {
 	data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 600}}
-	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": "1"}}
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": "01"}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": null}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": "not-a-number"}}
 }
@@ -61,7 +61,7 @@ test_faillock_deny_zero_or_negative_fails if {
 
 test_faillock_deny_over_the_ceiling_missing_or_mistyped_fails if {
 	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(6)
-	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input("3")
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input("three")
 	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(null)
 	not data.cis.rhel_10.pam_faillock_configured with input as {"ansible_facts": {"pam_config": {"faillock": {"unlock_time": 900}}}}
 }
@@ -76,4 +76,20 @@ test_shell_timeout_zero_or_negative_fails if {
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": -1}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 901}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {}}
+}
+
+# faillock and the shell timeout take whole numbers: a fraction is no setting, as a number or as text
+test_fractions_are_not_settings if {
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(0.5)
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(4.5)
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input("4.5")
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 899.5}}
+}
+
+# unlock_time = 0 keeps the account locked until an administrator unlocks it, which the benchmark accepts
+test_unlock_time_zero_passes if {
+	i := {"ansible_facts": {"pam_config": {"faillock": {"deny": 5, "unlock_time": 0}}}}
+	data.cis.rhel_10.pam_faillock_configured with input as i
+	not data.cis.rhel_10.pam_faillock_configured with input as json.patch(i, [{"op": "replace", "path": "/ansible_facts/pam_config/faillock/unlock_time", "value": 899}])
+	not data.cis.rhel_10.pam_faillock_configured with input as json.patch(i, [{"op": "replace", "path": "/ansible_facts/pam_config/faillock/unlock_time", "value": -1}])
 }

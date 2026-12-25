@@ -97,13 +97,19 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
-# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a JSON number
-# only. num() above is for numbers parsed out of collected text (a config line, an sshd value); a string in a
-# numeric field is not evidence, so "365" or "900" there never passes. These facts are whole numbers; a fraction
-# (30.5 days) is not a value the source can hold, so it is not evidence either.
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
 fnum(v) := v if {
 	is_number(v)
 	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
 }
 
 # ── packages / services ──
@@ -235,11 +241,29 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # mta.has_mta is optional beside the listener list (the audit procedure reads the listening sockets), but once
 # sent it is a boolean: "false" or 0 is unreadable evidence, not a statement that an MTA is or is not installed
 mta_flag_readable if object.get(input, ["mta", "has_mta"], null) == null
 
 mta_flag_readable if is_boolean(input.mta.has_mta)
+
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# the package list does not name Postfix or says it is absent: the listener list alone then answers the check. A value
+# that is neither true nor false ("true" as text) says neither.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if object.get(input, ["packages", "postfix"], null) == null
+
+mta_interfaces_reported if input.packages.postfix == false
 
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
@@ -942,6 +966,7 @@ e_2_1_19 if {
 e_2_1_19 if {
 	mta_flag_readable
 	is_array(input.mta.non_loopback_listeners)
+	mta_interfaces_reported
 }
 
 default p_2_1_19 := false

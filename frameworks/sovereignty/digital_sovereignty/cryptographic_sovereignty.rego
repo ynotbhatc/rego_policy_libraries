@@ -189,6 +189,7 @@ key_material_stays_in_hsm if {
 key_rotation_policy if {
 	input.key_management_policies.rotation_policy_documented == true
 	is_number(input.key_management_policies.rotation_frequency_days)
+	input.key_management_policies.rotation_frequency_days > 0
 	input.key_management_policies.rotation_frequency_days <= 365
 }
 
@@ -239,6 +240,15 @@ configured_prohibited := object.get(_input, ["encryption_standards", "prohibited
 
 prohibited_algorithms := baseline_prohibited | {a | some a in configured_prohibited}
 
+# The list names algorithms: an entry that cannot be read could be the one in use.
+_prohibited_configured if {
+	is_array(configured_prohibited)
+	every a in configured_prohibited {
+		is_string(a)
+		trim_space(a) != ""
+	}
+}
+
 prohibited_offenders contains r if {
 	some r in resources
 	r.algorithm
@@ -249,7 +259,7 @@ default no_prohibited_algorithms := false
 
 no_prohibited_algorithms if {
 	section_declared("encrypted_resources")
-	is_array(configured_prohibited)
+	_prohibited_configured
 	count(prohibited_offenders) == 0
 }
 
@@ -415,12 +425,12 @@ violations contains v if {
 }
 
 violations contains v if {
-	not is_array(configured_prohibited)
+	not _prohibited_configured
 	v := {
 		"domain": "cryptographic_sovereignty",
 		"control": "CS-009",
 		"severity": "high",
-		"description": "Evidence missing: encryption_standards.prohibited_algorithms is not configured, so prohibited algorithm use cannot be verified",
+		"description": "Evidence missing: encryption_standards.prohibited_algorithms is not configured as a list of names, so prohibited algorithm use cannot be verified",
 		"remediation": "Provide the list of prohibited algorithms in encryption_standards.prohibited_algorithms",
 	}
 }

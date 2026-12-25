@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 18
+#     checks: 19
 #     cited: 8
 #     density: sized
 #     basis: size
@@ -34,6 +34,16 @@ compliant if {
 default input_doc := {}
 
 input_doc := input
+
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
 
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
@@ -82,6 +92,7 @@ violations contains msg if {
 # CIS 5.3.4: checked condition — users must provide password for privilege escalation
 violations contains msg if {
 	some line in input.sudo.nopasswd_entries
+	is_string(line)
 	not startswith(line, "#")
 	msg := sprintf("CIS 5.3.4: NOPASSWD found in sudoers: %s", [line])
 }
@@ -89,6 +100,7 @@ violations contains msg if {
 # CIS 5.3.5: re-authentication for privilege escalation must stay in effect globally
 violations contains msg if {
 	some line in input.sudo.noauthenticate_entries
+	is_string(line)
 	not startswith(line, "#")
 	msg := sprintf("CIS 5.3.5: !authenticate found in sudoers: %s", [line])
 }
@@ -97,19 +109,17 @@ violations contains msg if {
 # An unset timestamp_timeout passes: sudo's default (15 minutes per the benchmark; 5 in upstream sudo) is within the limit (decision 2026-10-19, as in
 # benchmarks/cis/debian_11/sudo_validation.rego). A value that is sent must be a number from 0 to 15.
 violations contains msg if {
-	is_number(input.sudo.timestamp_timeout)
-	input.sudo.timestamp_timeout > 15
-	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v minutes, should be 15 or less", [input.sudo.timestamp_timeout])
+	number_of(input.sudo.timestamp_timeout) > 15
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v minutes, should be 15 or less", [number_of(input.sudo.timestamp_timeout)])
 }
 
 violations contains msg if {
-	is_number(input.sudo.timestamp_timeout)
-	input.sudo.timestamp_timeout < 0
-	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15", [input.sudo.timestamp_timeout])
+	number_of(input.sudo.timestamp_timeout) < 0
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15", [number_of(input.sudo.timestamp_timeout)])
 }
 
 violations contains msg if {
-	not is_number(object.get(input_doc, ["sudo", "timestamp_timeout"], 0))
+	not number_of(object.get(input_doc, ["sudo", "timestamp_timeout"], 0))
 	msg := "CIS 5.3.6: evidence missing — sudo.timestamp_timeout is not a number"
 }
 
@@ -120,10 +130,9 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	input.sudo.su_allowed_group
-	input.sudo.su_allowed_group != "sudo"
-	input.sudo.su_allowed_group != "wheel"
-	msg := sprintf("CIS 5.3.7: su is restricted to group '%s' - verify this is the correct privileged group", [input.sudo.su_allowed_group])
+	group := object.get(input_doc, ["sudo", "su_allowed_group"], "wheel")
+	not group in {"sudo", "wheel"}
+	msg := sprintf("CIS 5.3.7: su is restricted to group '%v' - verify this is the correct privileged group", [group])
 }
 
 # CIS 5.3.8: sudo must be not executable by all users
@@ -178,18 +187,6 @@ violations contains msg if {
 	msg := flag_evidence(prefix, path)
 }
 
-# offender lists: an empty list is an answer ("none found"), a missing list is not
-required_lists := {
-	"nopasswd_entries": "5.3.4",
-	"noauthenticate_entries": "5.3.5",
-}
-
-violations contains msg if {
-	some key, ctl in required_lists
-	not is_array(object.get(input_doc, ["sudo", key], null))
-	msg := sprintf("CIS %s: evidence missing — sudo.%s not collected", [ctl, key])
-}
-
 # Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
 # value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
 # (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
@@ -207,6 +204,65 @@ _unusable(v) if {
 
 violations contains msg if {
 	some msg in control_facts_violations
+}
+
+violations contains msg if {
+	some msg in list_violations
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 5.3.4", ["sudo", "nopasswd_entries"], {"string"}, "sent"],
+	["CIS 5.3.5", ["sudo", "noauthenticate_entries"], {"string"}, "sent"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
 }
 
 report := {

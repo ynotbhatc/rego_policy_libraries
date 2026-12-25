@@ -2263,6 +2263,7 @@ _ok_r_wdns_22_000031(x) if {
 
 _ok_r_wdns_22_000031(x) if {
 	every a in x.aaaa_addresses {
+		regex.match(`^[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*(%.+)?$`, trim_space(a))
 		not _link_local(a)
 	}
 }
@@ -6646,87 +6647,638 @@ finding_r_wdns_22_000120 := {
 	"detail": detail_r_wdns_22_000120,
 }
 
-findings := [
-	finding_r_wdns_22_000001,
-	finding_r_wdns_22_000002,
-	finding_r_wdns_22_000003,
-	finding_r_wdns_22_000004,
-	finding_r_wdns_22_000006,
-	finding_r_wdns_22_000007,
-	finding_r_wdns_22_000008,
-	finding_r_wdns_22_000009,
-	finding_r_wdns_22_000010,
-	finding_r_wdns_22_000011,
-	finding_r_wdns_22_000013,
-	finding_r_wdns_22_000014,
-	finding_r_wdns_22_000015,
-	finding_r_wdns_22_000016,
-	finding_r_wdns_22_000017,
-	finding_r_wdns_22_000018,
-	finding_r_wdns_22_000019,
-	finding_r_wdns_22_000020,
-	finding_r_wdns_22_000021,
-	finding_r_wdns_22_000022,
-	finding_r_wdns_22_000024,
-	finding_r_wdns_22_000025,
-	finding_r_wdns_22_000026,
-	finding_r_wdns_22_000027,
-	finding_r_wdns_22_000029,
-	finding_r_wdns_22_000030,
-	finding_r_wdns_22_000031,
-	finding_r_wdns_22_000032,
-	finding_r_wdns_22_000035,
-	finding_r_wdns_22_000036,
-	finding_r_wdns_22_000037,
-	finding_r_wdns_22_000038,
-	finding_r_wdns_22_000039,
-	finding_r_wdns_22_000040,
-	finding_r_wdns_22_000042,
-	finding_r_wdns_22_000043,
-	finding_r_wdns_22_000044,
-	finding_r_wdns_22_000045,
-	finding_r_wdns_22_000046,
-	finding_r_wdns_22_000047,
-	finding_r_wdns_22_000048,
-	finding_r_wdns_22_000049,
-	finding_r_wdns_22_000050,
-	finding_r_wdns_22_000051,
-	finding_r_wdns_22_000052,
-	finding_r_wdns_22_000053,
-	finding_r_wdns_22_000054,
-	finding_r_wdns_22_000055,
-	finding_r_wdns_22_000056,
-	finding_r_wdns_22_000057,
-	finding_r_wdns_22_000058,
-	finding_r_wdns_22_000059,
-	finding_r_wdns_22_000060,
-	finding_r_wdns_22_000061,
-	finding_r_wdns_22_000062,
-	finding_r_wdns_22_000063,
-	finding_r_wdns_22_000064,
-	finding_r_wdns_22_000065,
-	finding_r_wdns_22_000066,
-	finding_r_wdns_22_000067,
-	finding_r_wdns_22_000068,
-	finding_r_wdns_22_000069,
-	finding_r_wdns_22_000070,
-	finding_r_wdns_22_000071,
-	finding_r_wdns_22_000072,
-	finding_r_wdns_22_000073,
-	finding_r_wdns_22_000074,
-	finding_r_wdns_22_000075,
-	finding_r_wdns_22_000076,
-	finding_r_wdns_22_000077,
-	finding_r_wdns_22_000078,
-	finding_r_wdns_22_000079,
-	finding_r_wdns_22_000080,
-	finding_r_wdns_22_000081,
-	finding_r_wdns_22_000090,
-	finding_r_wdns_22_000092,
-	finding_r_wdns_22_000107,
-	finding_r_wdns_22_000115,
-	finding_r_wdns_22_000119,
-	finding_r_wdns_22_000120,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "collection_status" if {
+	v := input.collection_status
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "collection_status.adapters" if {
+	v := input.collection_status.adapters
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "collection_status.nrpt_policies" if {
+	v := input.collection_status.nrpt_policies
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "collection_status.zones" if {
+	v := input.collection_status.zones
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns" if {
+	v := input.dns
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "dns.crypto_keys_acl" if {
+	v := input.dns.crypto_keys_acl
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.crypto_keys_acl[].access_type" if {
+	some v1 in input.dns.crypto_keys_acl
+	v := v1.access_type
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns.crypto_keys_acl[].access_type" if {
+	some v1 in input.dns.crypto_keys_acl
+	not "access_type" in object.keys(v1)
+}
+
+_unreadable contains "dns.crypto_keys_acl[].rights" if {
+	some v1 in input.dns.crypto_keys_acl
+	v := v1.rights
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns.crypto_keys_acl[].rights" if {
+	some v1 in input.dns.crypto_keys_acl
+	trim_space(v1.rights) == ""
+}
+
+_unreadable contains "dns.crypto_keys_acl[].rights" if {
+	some v1 in input.dns.crypto_keys_acl
+	not "rights" in object.keys(v1)
+}
+
+_unreadable contains "dns.crypto_owners" if {
+	v := input.dns.crypto_owners
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.designations.dns_server_ips" if {
+	v := input.dns.designations.dns_server_ips
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.designations.internal_root_servers" if {
+	v := input.dns.designations.internal_root_servers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.designations.internal_root_servers[]" if {
+	some v1 in input.dns.designations.internal_root_servers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "dns.designations.internal_root_servers[]" if {
+	some v1 in input.dns.designations.internal_root_servers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "dns.designations.security_log_app_accounts" if {
+	v := input.dns.designations.security_log_app_accounts
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.designations.security_log_app_accounts[]" if {
+	some v1 in input.dns.designations.security_log_app_accounts
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "dns.designations.security_log_app_accounts[]" if {
+	some v1 in input.dns.designations.security_log_app_accounts
+	trim_space(v1) == ""
+}
+
+_unreadable contains "dns.environment" if {
+	v := input.dns.environment
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "dns.environment.all_dns_servers_ad_integrated" if {
+	v := input.dns.environment.all_dns_servers_ad_integrated
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "dns.ipsec_rules[]" if {
+	some v1 in input.dns.ipsec_rules
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "dns.ipsec_rules[].first_auth_methods" if {
+	some v1 in input.dns.ipsec_rules
+	v := v1.first_auth_methods
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.ipsec_rules[].first_auth_methods[]" if {
+	some v1 in input.dns.ipsec_rules
+	some v2 in v1.first_auth_methods
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "dns.ipsec_rules[].local_ports" if {
+	some v1 in input.dns.ipsec_rules
+	v := v1.local_ports
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.ipsec_rules[].local_ports[]" if {
+	some v1 in input.dns.ipsec_rules
+	some v2 in v1.local_ports
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "dns.ipsec_rules[].local_ports[]" if {
+	some v1 in input.dns.ipsec_rules
+	some v2 in v1.local_ports
+	trim_space(v2) == ""
+}
+
+_unreadable contains "dns.ipsec_rules[].remote_addresses[]" if {
+	some v1 in input.dns.ipsec_rules
+	some v2 in v1.remote_addresses
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "dns.ipsec_rules[].remote_addresses[]" if {
+	some v1 in input.dns.ipsec_rules
+	some v2 in v1.remote_addresses
+	trim_space(v2) == ""
+}
+
+_unreadable contains "dns.log_acl" if {
+	v := input.dns.log_acl
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.log_acl[].access_type" if {
+	some v1 in input.dns.log_acl
+	v := v1.access_type
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns.log_acl[].access_type" if {
+	some v1 in input.dns.log_acl
+	not "access_type" in object.keys(v1)
+}
+
+_unreadable contains "dns.log_acl[].rights" if {
+	some v1 in input.dns.log_acl
+	v := v1.rights
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns.log_acl[].rights" if {
+	some v1 in input.dns.log_acl
+	trim_space(v1.rights) == ""
+}
+
+_unreadable contains "dns.log_acl[].rights" if {
+	some v1 in input.dns.log_acl
+	not "rights" in object.keys(v1)
+}
+
+_unreadable contains "dns.server.forwarders" if {
+	v := input.dns.server.forwarders
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.server.forwarders[]" if {
+	some v1 in input.dns.server.forwarders
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "dns.server.forwarders[]" if {
+	some v1 in input.dns.server.forwarders
+	trim_space(v1) == ""
+}
+
+_unreadable contains "dns.server.forwarders[]" if {
+	count(input.dns.server.forwarders) > 0
+	every x in input.dns.server.forwarders {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "dns.server.root_hints" if {
+	v := input.dns.server.root_hints
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.server.root_hints[]" if {
+	some v1 in input.dns.server.root_hints
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "dns.server.root_hints[].name_server" if {
+	some v1 in input.dns.server.root_hints
+	v := v1.name_server
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns.server.use_root_hint" if {
+	v := input.dns.server.use_root_hint
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "dns.trust_anchors[]" if {
+	some v1 in input.dns.trust_anchors
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "dns.trust_anchors[].type" if {
+	some v1 in input.dns.trust_anchors
+	not "type" in object.keys(v1)
+}
+
+_unreadable contains "dns.trust_anchors[].zone" if {
+	some v1 in input.dns.trust_anchors
+	not "zone" in object.keys(v1)
+}
+
+_unreadable contains "dns.zones" if {
+	v := input.dns.zones
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[]" if {
+	some v1 in input.dns.zones
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "dns.zones[].aaaa_addresses" if {
+	some v1 in input.dns.zones
+	v := v1.aaaa_addresses
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].delegated_children" if {
+	some v1 in input.dns.zones
+	v := v1.delegated_children
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].dnssec.algorithms" if {
+	some v1 in input.dns.zones
+	v := v1.dnssec.algorithms
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].dnssec.ksk_auto_rollover" if {
+	some v1 in input.dns.zones
+	v := v1.dnssec.ksk_auto_rollover
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].ds_owners" if {
+	some v1 in input.dns.zones
+	v := v1.ds_owners
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].ds_owners[]" if {
+	some v1 in input.dns.zones
+	some v2 in v1.ds_owners
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "dns.zones[].ds_owners[]" if {
+	some v1 in input.dns.zones
+	some v2 in v1.ds_owners
+	trim_space(v2) == ""
+}
+
+_unreadable contains "dns.zones[].is_auto_created" if {
+	some v1 in input.dns.zones
+	v := v1.is_auto_created
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "dns.zones[].is_auto_created" if {
+	some v1 in input.dns.zones
+	not "is_auto_created" in object.keys(v1)
+}
+
+_unreadable contains "dns.zones[].is_ds_integrated" if {
+	some v1 in input.dns.zones
+	v := v1.is_ds_integrated
+	not type_name(v) in {"boolean", "null"}
+}
+
+_unreadable contains "dns.zones[].is_ds_integrated" if {
+	some v1 in input.dns.zones
+	not "is_ds_integrated" in object.keys(v1)
+}
+
+_unreadable contains "dns.zones[].name" if {
+	some v1 in input.dns.zones
+	v := v1.name
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns.zones[].name" if {
+	some v1 in input.dns.zones
+	not "name" in object.keys(v1)
+}
+
+_unreadable contains "dns.zones[].notify" if {
+	some v1 in input.dns.zones
+	v := v1.notify
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dns.zones[].notify" if {
+	some v1 in input.dns.zones
+	not "notify" in object.keys(v1)
+}
+
+_unreadable contains "dns.zones[].ns_checks" if {
+	some v1 in input.dns.zones
+	v := v1.ns_checks
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].ns_soa_serials" if {
+	some v1 in input.dns.zones
+	v := v1.ns_soa_serials
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].rr_types" if {
+	some v1 in input.dns.zones
+	v := v1.rr_types
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "dns.zones[].rr_types" if {
+	some v1 in input.dns.zones
+	not "rr_types" in object.keys(v1)
+}
+
+_unreadable contains "dns.zones[].rr_types[]" if {
+	some v1 in input.dns.zones
+	some v2 in v1.rr_types
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "dns.zones[].rr_types[]" if {
+	some v1 in input.dns.zones
+	some v2 in v1.rr_types
+	trim_space(v2) == ""
+}
+
+_unreadable contains "dns.zones[].rrsig_query_ok" if {
+	some v1 in input.dns.zones
+	v := v1.rrsig_query_ok
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "dns.zones[].rrsig_query_ok" if {
+	some v1 in input.dns.zones
+	not "rrsig_query_ok" in object.keys(v1)
+}
+
+_unreadable contains "network.adapters[].gateways" if {
+	some v1 in input.network.adapters
+	v := v1.gateways
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "network.adapters[].gateways[]" if {
+	some v1 in input.network.adapters
+	some v2 in v1.gateways
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "network.adapters[].gateways[]" if {
+	some v1 in input.network.adapters
+	some v2 in v1.gateways
+	trim_space(v2) == ""
+}
+
+_unreadable contains "network.adapters[].gateways[]" if {
+	some v1 in input.network.adapters
+	count(v1.gateways) > 0
+	every x in v1.gateways {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "network.adapters[].ip_addresses" if {
+	some v1 in input.network.adapters
+	v := v1.ip_addresses
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "network.adapters[].ip_addresses[]" if {
+	some v1 in input.network.adapters
+	some v2 in v1.ip_addresses
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "network.adapters[].ip_addresses[]" if {
+	some v1 in input.network.adapters
+	some v2 in v1.ip_addresses
+	trim_space(v2) == ""
+}
+
+_unreadable contains "network.adapters[].ip_addresses[]" if {
+	some v1 in input.network.adapters
+	count(v1.ip_addresses) > 0
+	every x in v1.ip_addresses {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "user_rights.SeDenyInteractiveLogonRight[]" if {
+	some v1 in input.user_rights.SeDenyInteractiveLogonRight
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "user_rights.SeDenyInteractiveLogonRight[]" if {
+	some v1 in input.user_rights.SeDenyInteractiveLogonRight
+	trim_space(v1) == ""
+}
+
+_unreadable contains "user_rights.SeDenyNetworkLogonRight[]" if {
+	some v1 in input.user_rights.SeDenyNetworkLogonRight
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "user_rights.SeDenyNetworkLogonRight[]" if {
+	some v1 in input.user_rights.SeDenyNetworkLogonRight
+	trim_space(v1) == ""
+}
+
+_unreadable contains "user_rights.SeRemoteInteractiveLogonRight" if {
+	not "SeRemoteInteractiveLogonRight" in object.keys(input.user_rights)
+}
+
+_unreadable contains "user_rights.SeSecurityPrivilege" if {
+	not "SeSecurityPrivilege" in object.keys(input.user_rights)
+}
+
+# the rules that read each of those places
+_readers := {
+	"collection_status": {"WDNS-22-000001", "WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000025", "WDNS-22-000031", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000046", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000049", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000076", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"collection_status.adapters": {"WDNS-22-000046"},
+	"collection_status.nrpt_policies": {"WDNS-22-000053"},
+	"collection_status.zones": {"WDNS-22-000001", "WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000025", "WDNS-22-000031", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000049", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000076", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"dns": {"WDNS-22-000001", "WDNS-22-000002", "WDNS-22-000003", "WDNS-22-000004", "WDNS-22-000006", "WDNS-22-000007", "WDNS-22-000008", "WDNS-22-000009", "WDNS-22-000010", "WDNS-22-000011", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000017", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000025", "WDNS-22-000027", "WDNS-22-000031", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000049", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000074", "WDNS-22-000075", "WDNS-22-000076", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107", "WDNS-22-000120"},
+	"dns.crypto_keys_acl": {"WDNS-22-000039"},
+	"dns.crypto_keys_acl[].access_type": {"WDNS-22-000039"},
+	"dns.crypto_keys_acl[].rights": {"WDNS-22-000039"},
+	"dns.crypto_owners": {"WDNS-22-000040"},
+	"dns.designations.dns_server_ips": {"WDNS-22-000035"},
+	"dns.designations.internal_root_servers": {"WDNS-22-000027"},
+	"dns.designations.internal_root_servers[]": {"WDNS-22-000027"},
+	"dns.designations.security_log_app_accounts": {"WDNS-22-000006"},
+	"dns.designations.security_log_app_accounts[]": {"WDNS-22-000006"},
+	"dns.environment": {"WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000008", "WDNS-22-000009", "WDNS-22-000010", "WDNS-22-000011", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000017", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000027", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000074", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"dns.environment.all_dns_servers_ad_integrated": {"WDNS-22-000008", "WDNS-22-000017", "WDNS-22-000024", "WDNS-22-000074"},
+	"dns.ipsec_rules[]": {"WDNS-22-000035", "WDNS-22-000061", "WDNS-22-000064"},
+	"dns.ipsec_rules[].first_auth_methods": {"WDNS-22-000061", "WDNS-22-000064"},
+	"dns.ipsec_rules[].first_auth_methods[]": {"WDNS-22-000061", "WDNS-22-000064"},
+	"dns.ipsec_rules[].local_ports": {"WDNS-22-000035"},
+	"dns.ipsec_rules[].local_ports[]": {"WDNS-22-000035"},
+	"dns.ipsec_rules[].remote_addresses[]": {"WDNS-22-000035"},
+	"dns.log_acl": {"WDNS-22-000006"},
+	"dns.log_acl[].access_type": {"WDNS-22-000006"},
+	"dns.log_acl[].rights": {"WDNS-22-000006"},
+	"dns.server.forwarders": {"WDNS-22-000009", "WDNS-22-000010"},
+	"dns.server.forwarders[]": {"WDNS-22-000009", "WDNS-22-000010"},
+	"dns.server.root_hints": {"WDNS-22-000027"},
+	"dns.server.root_hints[]": {"WDNS-22-000027"},
+	"dns.server.root_hints[].name_server": {"WDNS-22-000027"},
+	"dns.server.use_root_hint": {"WDNS-22-000010"},
+	"dns.trust_anchors[]": {"WDNS-22-000055"},
+	"dns.trust_anchors[].type": {"WDNS-22-000055"},
+	"dns.trust_anchors[].zone": {"WDNS-22-000055"},
+	"dns.zones": {"WDNS-22-000001", "WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000025", "WDNS-22-000031", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000049", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000076", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"dns.zones[]": {"WDNS-22-000001", "WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000025", "WDNS-22-000031", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000049", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000076", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"dns.zones[].aaaa_addresses": {"WDNS-22-000031"},
+	"dns.zones[].delegated_children": {"WDNS-22-000054"},
+	"dns.zones[].dnssec.algorithms": {"WDNS-22-000020"},
+	"dns.zones[].dnssec.ksk_auto_rollover": {"WDNS-22-000056"},
+	"dns.zones[].ds_owners": {"WDNS-22-000054"},
+	"dns.zones[].ds_owners[]": {"WDNS-22-000054"},
+	"dns.zones[].is_auto_created": {"WDNS-22-000001", "WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000025", "WDNS-22-000031", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000049", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000076", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"dns.zones[].is_ds_integrated": {"WDNS-22-000001", "WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000025", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"dns.zones[].name": {"WDNS-22-000001", "WDNS-22-000003", "WDNS-22-000007", "WDNS-22-000013", "WDNS-22-000014", "WDNS-22-000015", "WDNS-22-000016", "WDNS-22-000018", "WDNS-22-000019", "WDNS-22-000020", "WDNS-22-000024", "WDNS-22-000025", "WDNS-22-000031", "WDNS-22-000035", "WDNS-22-000036", "WDNS-22-000037", "WDNS-22-000038", "WDNS-22-000039", "WDNS-22-000040", "WDNS-22-000042", "WDNS-22-000043", "WDNS-22-000044", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000049", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000052", "WDNS-22-000053", "WDNS-22-000054", "WDNS-22-000055", "WDNS-22-000056", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000061", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000064", "WDNS-22-000065", "WDNS-22-000066", "WDNS-22-000068", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000076", "WDNS-22-000078", "WDNS-22-000080", "WDNS-22-000081", "WDNS-22-000090", "WDNS-22-000107"},
+	"dns.zones[].notify": {"WDNS-22-000068"},
+	"dns.zones[].ns_checks": {"WDNS-22-000016"},
+	"dns.zones[].ns_soa_serials": {"WDNS-22-000018"},
+	"dns.zones[].rr_types": {"WDNS-22-000015", "WDNS-22-000019", "WDNS-22-000052", "WDNS-22-000076"},
+	"dns.zones[].rr_types[]": {"WDNS-22-000015", "WDNS-22-000019", "WDNS-22-000052", "WDNS-22-000076"},
+	"dns.zones[].rrsig_query_ok": {"WDNS-22-000013", "WDNS-22-000036", "WDNS-22-000038", "WDNS-22-000045", "WDNS-22-000047", "WDNS-22-000048", "WDNS-22-000050", "WDNS-22-000051", "WDNS-22-000057", "WDNS-22-000058", "WDNS-22-000059", "WDNS-22-000060", "WDNS-22-000062", "WDNS-22-000063", "WDNS-22-000069", "WDNS-22-000070", "WDNS-22-000071", "WDNS-22-000072", "WDNS-22-000078", "WDNS-22-000090"},
+	"network.adapters[].gateways": {"WDNS-22-000046"},
+	"network.adapters[].gateways[]": {"WDNS-22-000046"},
+	"network.adapters[].ip_addresses": {"WDNS-22-000046"},
+	"network.adapters[].ip_addresses[]": {"WDNS-22-000046"},
+	"user_rights.SeDenyInteractiveLogonRight[]": {"WDNS-22-000067"},
+	"user_rights.SeDenyNetworkLogonRight[]": {"WDNS-22-000067"},
+	"user_rights.SeRemoteInteractiveLogonRight": {"WDNS-22-000067"},
+	"user_rights.SeSecurityPrivilege": {"WDNS-22-000006"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_wdns_22_000001,
+		finding_r_wdns_22_000002,
+		finding_r_wdns_22_000003,
+		finding_r_wdns_22_000004,
+		finding_r_wdns_22_000006,
+		finding_r_wdns_22_000007,
+		finding_r_wdns_22_000008,
+		finding_r_wdns_22_000009,
+		finding_r_wdns_22_000010,
+		finding_r_wdns_22_000011,
+		finding_r_wdns_22_000013,
+		finding_r_wdns_22_000014,
+		finding_r_wdns_22_000015,
+		finding_r_wdns_22_000016,
+		finding_r_wdns_22_000017,
+		finding_r_wdns_22_000018,
+		finding_r_wdns_22_000019,
+		finding_r_wdns_22_000020,
+		finding_r_wdns_22_000021,
+		finding_r_wdns_22_000022,
+		finding_r_wdns_22_000024,
+		finding_r_wdns_22_000025,
+		finding_r_wdns_22_000026,
+		finding_r_wdns_22_000027,
+		finding_r_wdns_22_000029,
+		finding_r_wdns_22_000030,
+		finding_r_wdns_22_000031,
+		finding_r_wdns_22_000032,
+		finding_r_wdns_22_000035,
+		finding_r_wdns_22_000036,
+		finding_r_wdns_22_000037,
+		finding_r_wdns_22_000038,
+		finding_r_wdns_22_000039,
+		finding_r_wdns_22_000040,
+		finding_r_wdns_22_000042,
+		finding_r_wdns_22_000043,
+		finding_r_wdns_22_000044,
+		finding_r_wdns_22_000045,
+		finding_r_wdns_22_000046,
+		finding_r_wdns_22_000047,
+		finding_r_wdns_22_000048,
+		finding_r_wdns_22_000049,
+		finding_r_wdns_22_000050,
+		finding_r_wdns_22_000051,
+		finding_r_wdns_22_000052,
+		finding_r_wdns_22_000053,
+		finding_r_wdns_22_000054,
+		finding_r_wdns_22_000055,
+		finding_r_wdns_22_000056,
+		finding_r_wdns_22_000057,
+		finding_r_wdns_22_000058,
+		finding_r_wdns_22_000059,
+		finding_r_wdns_22_000060,
+		finding_r_wdns_22_000061,
+		finding_r_wdns_22_000062,
+		finding_r_wdns_22_000063,
+		finding_r_wdns_22_000064,
+		finding_r_wdns_22_000065,
+		finding_r_wdns_22_000066,
+		finding_r_wdns_22_000067,
+		finding_r_wdns_22_000068,
+		finding_r_wdns_22_000069,
+		finding_r_wdns_22_000070,
+		finding_r_wdns_22_000071,
+		finding_r_wdns_22_000072,
+		finding_r_wdns_22_000073,
+		finding_r_wdns_22_000074,
+		finding_r_wdns_22_000075,
+		finding_r_wdns_22_000076,
+		finding_r_wdns_22_000077,
+		finding_r_wdns_22_000078,
+		finding_r_wdns_22_000079,
+		finding_r_wdns_22_000080,
+		finding_r_wdns_22_000081,
+		finding_r_wdns_22_000090,
+		finding_r_wdns_22_000092,
+		finding_r_wdns_22_000107,
+		finding_r_wdns_22_000115,
+		finding_r_wdns_22_000119,
+		finding_r_wdns_22_000120,
+	]
 ]
 
 default compliant := false

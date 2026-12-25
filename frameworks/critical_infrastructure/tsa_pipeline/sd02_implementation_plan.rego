@@ -6,14 +6,14 @@
 #   source: tsa
 #   domains: [ot, pipeline]
 #   coverage:
-#     checks: 20
+#     checks: 21
 #     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package tsa_pipeline.sd02_implementation_plan
 
 import rego.v1
@@ -98,15 +98,32 @@ cip_flag(path) := value if {
 	value := object.get(facts, array.concat(["implementation_plan"], path), false)
 }
 
-pending_changes := [c |
-	some c in object.get(facts, ["implementation_plan", "amendments", "pending_permanent_changes"], [])
-	is_object(c)
+# The entries of an evidence list. An entry that is not an object (null, a text) becomes one without facts, so each
+# requirement on the entries finds its fact missing and names the entry, instead of the entry being skipped.
+_entries(path) := [_entry(i, e) | some i, e in object.get(facts, path, [])]
+
+_entry(i, e) := e if {
+	is_object(e)
+} else := {"id": label, "name": label, "description": label} if {
+	label := sprintf("<entry %v: not an object, got %s>", [i, type_name(e)])
+}
+
+pending_changes := _entries(["implementation_plan", "amendments", "pending_permanent_changes"])
+
+denials := _entries(["implementation_plan", "amendments", "denials"])
+
+# The lists themselves: absent, null, a text or an object is evidence that was not collected, [] says there are none.
+_required_lists := [
+	[["implementation_plan", "amendments", "pending_permanent_changes"], "VI.C"],
+	[["implementation_plan", "amendments", "denials"], "VI.F"],
 ]
 
-denials := [d |
-	some d in object.get(facts, ["implementation_plan", "amendments", "denials"], [])
-	is_object(d)
-]
+violations contains msg if {
+	some [path, paragraph] in _required_lists
+	value := object.get(facts, path, null)
+	not is_array(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none", [paragraph, concat(".", path), type_name(value)])
+}
 
 # ── II.B.1 — Plan contents ───────────────────────────────────────────────────
 
@@ -261,8 +278,8 @@ violations contains msg if {
 violations contains msg if {
 	some c in pending_changes
 	value := object.get(c, "duration_days", null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-02G VI.C: evidence missing - change '%s' has no numeric duration_days (got %s), so the limit cannot be checked", [object.get(c, "description", "unnamed"), type_name(value)])
+	not _lasting(value) # a change in effect for 0 days is no change
+	msg := sprintf("TSA SD Pipeline-2021-02G VI.C: evidence missing - change '%s' has no measured duration_days (got %s), so the limit cannot be checked", [object.get(c, "description", "unnamed"), _got(value)])
 }
 
 violations contains msg if {
@@ -270,8 +287,8 @@ violations contains msg if {
 	is_number(c.duration_days)
 	c.duration_days >= 45
 	value := object.get(c, "days_since_effective", null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-02G VI.D: evidence missing - permanent change '%s' has no numeric days_since_effective (got %s), so the limit cannot be checked", [object.get(c, "description", "unnamed"), type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G VI.D: evidence missing - permanent change '%s' has no measured days_since_effective (got %s), so the limit cannot be checked", [object.get(c, "description", "unnamed"), _got(value)])
 }
 
 violations contains msg if {
@@ -291,8 +308,8 @@ violations contains msg if {
 	some d in denials
 	object.get(d, "reconsideration_intended", null) == true
 	value := object.get(d, "days_since_denial", null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-02G VI.F: evidence missing - denied amendment '%s' has no numeric days_since_denial (got %s), so the limit cannot be checked", [object.get(d, "description", "unnamed"), type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G VI.F: evidence missing - denied amendment '%s' has no measured days_since_denial (got %s), so the limit cannot be checked", [object.get(d, "description", "unnamed"), _got(value)])
 }
 
 # ---------------------------------------------------------------------------
@@ -300,6 +317,21 @@ violations contains msg if {
 # absent, null or not a boolean fails its check, and the finding names the
 # evidence problem.
 # ---------------------------------------------------------------------------
+
+_lasting(value) if {
+	is_number(value)
+	value > 0
+}
+
+# A measurement: a number, and not a negative one.
+_measured(value) if {
+	is_number(value)
+	value >= 0
+}
+
+_got(value) := sprintf("%v", [value]) if {
+	is_number(value)
+} else := type_name(value)
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

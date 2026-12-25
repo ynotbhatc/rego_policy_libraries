@@ -1242,6 +1242,7 @@ e_2_5 if {
 	_daemon_collected
 	is_array(input.docker.info.RegistryConfig.InsecureRegistryCIDRs)
 	is_object(input.docker.info.RegistryConfig.IndexConfigs)
+	count(input.docker.info.RegistryConfig.IndexConfigs) > 0
 }
 
 _v_daemon_configuration contains "2.5: evidence missing — docker.daemon / docker.info.RegistryConfig not collected" if {
@@ -3723,6 +3724,7 @@ _v_container_runtime contains "5.29: every running container must have a PIDs li
 
 _ok_5_30(c) if {
 	is_object(c.NetworkSettings.Networks)
+	count(c.NetworkSettings.Networks) > 0
 	every n, _ in c.NetworkSettings.Networks { not n in _docker0_networks }
 }
 

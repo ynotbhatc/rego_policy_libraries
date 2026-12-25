@@ -80,6 +80,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -98,9 +113,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -157,7 +176,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -380,7 +399,7 @@ audit_keyed(l) if regex.match(`(^|\s)key=\S`, l)
 
 # auid>=UID_MIN (user_group.uid_min, /etc/login.defs) and auid!=unset
 audit22_auid(l) if {
-	regex.match(concat("", [`(^|\s)auid>=`, format_int(input.user_group.uid_min, 10), `(\s|$)`]), l)
+	regex.match(concat("", [`(^|\s)auid>=`, format_int(fnum(input.user_group.uid_min), 10), `(\s|$)`]), l)
 	regex.match(audit_unset, l)
 }
 
@@ -770,7 +789,7 @@ default e_6_2_3_7 := false
 e_6_2_3_7 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_7 := false
@@ -833,7 +852,7 @@ default e_6_2_3_9 := false
 e_6_2_3_9 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_9 := false
@@ -861,7 +880,7 @@ default e_6_2_3_10 := false
 e_6_2_3_10 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_10 := false
@@ -937,7 +956,7 @@ default e_6_2_3_13 := false
 e_6_2_3_13 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_13 := false
@@ -986,7 +1005,7 @@ default e_6_2_3_15 := false
 e_6_2_3_15 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_15 := false
@@ -1010,7 +1029,7 @@ default e_6_2_3_16 := false
 e_6_2_3_16 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_16 := false
@@ -1034,7 +1053,7 @@ default e_6_2_3_17 := false
 e_6_2_3_17 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_17 := false
@@ -1058,7 +1077,7 @@ default e_6_2_3_18 := false
 e_6_2_3_18 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 }
 
 default p_6_2_3_18 := false
@@ -1082,7 +1101,7 @@ default e_6_2_3_19 := false
 e_6_2_3_19 if {
 	is_array(input.auditd.active_rules)
 	is_array(input.auditd.rules)
-	is_number(input.user_group.uid_min)
+	fnum(input.user_group.uid_min) >= 0
 	is_object(input.auditd.kmod_symlinks)
 	text_collected(input.auditd.kmod_target)
 }

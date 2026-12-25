@@ -430,6 +430,32 @@ _record_problems contains ["access_entries", sprintf("access_entries[%d].princip
 	not _text(object.get(_object(e), "principalArn", null))
 }
 
+# what scopes an access entry must be readable: a policy row without a policy ARN, or a group that is not a name, could
+# have been the policy or group that scopes it (or one that does not), so the entry cannot be judged by its other rows
+_record_problems contains ["access_entries", sprintf("access_entries[%d].accessPolicies[%d] names no policy ARN", [i, j])] if {
+	some i, e in eks.access_entries
+	is_array(object.get(_object(e), "accessPolicies", null))
+	some j, p in e.accessPolicies
+	not _policy_arn(p)
+}
+
+# both lists are optional (an entry is scoped by either), but one that is sent must be a list: null or a text is not
+# "no groups"
+_record_problems contains ["access_entries", sprintf("access_entries[%d].%s is not a list (got %s)", [i, k, type_name(v)])] if {
+	some i, e in eks.access_entries
+	some k in ["accessPolicies", "kubernetesGroups"]
+	k in object.keys(_object(e))
+	v := e[k]
+	not is_array(v)
+}
+
+_record_problems contains ["access_entries", sprintf("access_entries[%d].kubernetesGroups[%d] is not a group name", [i, j])] if {
+	some i, e in eks.access_entries
+	is_array(object.get(_object(e), "kubernetesGroups", null))
+	some j, g in e.kubernetesGroups
+	not _text(g)
+}
+
 _record_problems contains ["cluster.resourcesVpcConfig", sprintf("cluster.resourcesVpcConfig.publicAccessCidrs[%d] is not a CIDR", [i])] if {
 	not eks.cluster.resourcesVpcConfig.endpointPublicAccess == false
 	some i, c in eks.cluster.resourcesVpcConfig.publicAccessCidrs

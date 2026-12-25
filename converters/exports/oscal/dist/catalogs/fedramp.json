@@ -469,30 +469,35 @@
        {
         "id": "fedramp-FedRAMP-RA-5_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence missing — due_date not collected for KEV finding %v"
+        "prose": "evidence invalid — input.continuous_monitoring.kev_findings is not a list (got %s)"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.6",
         "name": "assessment-objective",
-        "prose": "evidence invalid — due_date %v of KEV finding %v is not a YYYY-MM-DD date"
+        "prose": "evidence missing — due_date not collected for KEV finding %v"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.7",
         "name": "assessment-objective",
-        "prose": "evidence invalid — input.continuous_monitoring.kev_findings[%d] is not an object (got %s)"
+        "prose": "evidence invalid — due_date %v of KEV finding %v is not a YYYY-MM-DD date"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.8",
         "name": "assessment-objective",
-        "prose": "evidence invalid — remediated of KEV finding %v is not a boolean (got %s)"
+        "prose": "evidence invalid — input.continuous_monitoring.kev_findings[%d] is not an object (got %s)"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.9",
         "name": "assessment-objective",
-        "prose": "evidence invalid — input.assessment_date %v is not a YYYY-MM-DD date, so KEV due dates cannot be compared with it"
+        "prose": "evidence invalid — remediated of KEV finding %v is not a boolean (got %s)"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.10",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — input.assessment_date %v is not a YYYY-MM-DD date, so KEV due dates cannot be compared with it"
+       },
+       {
+        "id": "fedramp-FedRAMP-RA-5_obj.11",
         "name": "assessment-objective",
         "prose": "KEV-listed %v is unremediated past its CISA KEV due date %v. KEV due dates take precedence over the 30-day parameter."
        }

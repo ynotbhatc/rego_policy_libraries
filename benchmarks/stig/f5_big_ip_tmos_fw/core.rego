@@ -799,21 +799,293 @@ default status_r_f5bi_fw_300033 := "Open"
 
 status_r_f5bi_fw_300033 := "Not_a_Finding" if r_f5bi_fw_300033
 
-findings := [
-	finding_r_f5bi_fw_300001,
-	finding_r_f5bi_fw_300002,
-	finding_r_f5bi_fw_300005,
-	finding_r_f5bi_fw_300012,
-	finding_r_f5bi_fw_300013,
-	finding_r_f5bi_fw_300015,
-	finding_r_f5bi_fw_300017,
-	finding_r_f5bi_fw_300020,
-	finding_r_f5bi_fw_300021,
-	finding_r_f5bi_fw_300028,
-	finding_r_f5bi_fw_300029,
-	finding_r_f5bi_fw_300030,
-	finding_r_f5bi_fw_300031,
-	finding_r_f5bi_fw_300033,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "bigip.afm" if {
+	v := input.bigip.afm
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "bigip.afm.policies" if {
+	v := input.bigip.afm.policies
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "bigip.afm.policies[]" if {
+	some v1 in input.bigip.afm.policies
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.afm.policies[].rules" if {
+	some v1 in input.bigip.afm.policies
+	v := v1.rules
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.afm.policies[].rules" if {
+	some v1 in input.bigip.afm.policies
+	not "rules" in object.keys(v1)
+}
+
+_unreadable contains "bigip.afm.policies[].rules[]" if {
+	some v1 in input.bigip.afm.policies
+	some v2 in v1.rules
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "bigip.afm.policies[].rules[]" if {
+	some v1 in input.bigip.afm.policies
+	some v2 in v1.rules
+	count(v2) == 0
+}
+
+_unreadable contains "bigip.apm.access_profiles[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents" if {
+	some v1 in input.bigip.apm.access_profiles
+	not "agents" in object.keys(v1)
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	v := v2.expressions
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	not type_name(v3) in {"object"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	v := v3.acls
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	not "acls" in object.keys(v3)
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	some v4 in v3.acls
+	not type_name(v4) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	some v4 in v3.acls
+	trim_space(v4) == ""
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	count(v3.acls) > 0
+	every x in v3.acls {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].type" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	v := v2.type
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].type" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	not "type" in object.keys(v2)
+}
+
+_unreadable contains "bigip.dos.device_protection[]" if {
+	some v1 in input.bigip.dos.device_protection
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.dos.device_protection[].vectors" if {
+	some v1 in input.bigip.dos.device_protection
+	not "vectors" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.pools[]" if {
+	some v1 in input.bigip.ltm.pools
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.ltm.pools[].queue_on_connection_limit" if {
+	some v1 in input.bigip.ltm.pools
+	not "queue_on_connection_limit" in object.keys(v1)
+}
+
+_unreadable contains "bigip.net.vlans[]" if {
+	some v1 in input.bigip.net.vlans
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.net.vlans[].auto_lasthop" if {
+	some v1 in input.bigip.net.vlans
+	not "auto_lasthop" in object.keys(v1)
+}
+
+_unreadable contains "bigip.net.vlans[].source_checking" if {
+	some v1 in input.bigip.net.vlans
+	not "source_checking" in object.keys(v1)
+}
+
+_unreadable contains "bigip.sys.log_config.hsl_destinations[].pool_name" if {
+	some v1 in input.bigip.sys.log_config.hsl_destinations
+	v := v1.pool_name
+	not type_name(v) in {"number", "string"}
+}
+
+_unreadable contains "bigip.sys.log_destinations[]" if {
+	some v1 in input.bigip.sys.log_destinations
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.sys.log_destinations[].type" if {
+	some v1 in input.bigip.sys.log_destinations
+	not "type" in object.keys(v1)
+}
+
+_unreadable contains "bigip.sys.log_publishers[]" if {
+	some v1 in input.bigip.sys.log_publishers
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.sys.log_publishers[].destinations" if {
+	some v1 in input.bigip.sys.log_publishers
+	v := v1.destinations
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.sys.log_publishers[].destinations" if {
+	some v1 in input.bigip.sys.log_publishers
+	not "destinations" in object.keys(v1)
+}
+
+_unreadable contains "bigip.sys.log_publishers[].destinations[]" if {
+	some v1 in input.bigip.sys.log_publishers
+	some v2 in v1.destinations
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "bigip.sys.log_publishers[].destinations[]" if {
+	some v1 in input.bigip.sys.log_publishers
+	some v2 in v1.destinations
+	trim_space(v2) == ""
+}
+
+_unreadable contains "site.dos_families[]" if {
+	some v1 in input.site.dos_families
+	not type_name(v1) in {"number", "string"}
+}
+
+_unreadable contains "site.internal_vlans[]" if {
+	some v1 in input.site.internal_vlans
+	not type_name(v1) in {"number", "string"}
+}
+
+_unreadable contains "site.vpn_access_profiles[]" if {
+	some v1 in input.site.vpn_access_profiles
+	not type_name(v1) in {"number", "string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"bigip.afm": {"F5BI-FW-300001", "F5BI-FW-300002", "F5BI-FW-300020", "F5BI-FW-300028", "F5BI-FW-300029", "F5BI-FW-300030", "F5BI-FW-300031", "F5BI-FW-300033"},
+	"bigip.afm.policies": {"F5BI-FW-300001", "F5BI-FW-300002", "F5BI-FW-300028", "F5BI-FW-300029", "F5BI-FW-300030", "F5BI-FW-300031", "F5BI-FW-300033"},
+	"bigip.afm.policies[]": {"F5BI-FW-300001", "F5BI-FW-300002", "F5BI-FW-300028", "F5BI-FW-300029", "F5BI-FW-300030", "F5BI-FW-300031", "F5BI-FW-300033"},
+	"bigip.afm.policies[].rules": {"F5BI-FW-300001", "F5BI-FW-300002", "F5BI-FW-300028", "F5BI-FW-300029", "F5BI-FW-300030", "F5BI-FW-300031", "F5BI-FW-300033"},
+	"bigip.afm.policies[].rules[]": {"F5BI-FW-300001", "F5BI-FW-300002", "F5BI-FW-300028", "F5BI-FW-300029", "F5BI-FW-300030", "F5BI-FW-300031", "F5BI-FW-300033"},
+	"bigip.apm.access_profiles[]": {"F5BI-FW-300001"},
+	"bigip.apm.access_profiles[].agents": {"F5BI-FW-300001"},
+	"bigip.apm.access_profiles[].agents[]": {"F5BI-FW-300001"},
+	"bigip.apm.access_profiles[].agents[].expressions": {"F5BI-FW-300001"},
+	"bigip.apm.access_profiles[].agents[].expressions[]": {"F5BI-FW-300001"},
+	"bigip.apm.access_profiles[].agents[].expressions[].acls": {"F5BI-FW-300001"},
+	"bigip.apm.access_profiles[].agents[].expressions[].acls[]": {"F5BI-FW-300001"},
+	"bigip.apm.access_profiles[].agents[].type": {"F5BI-FW-300001"},
+	"bigip.dos.device_protection[]": {"F5BI-FW-300017"},
+	"bigip.dos.device_protection[].vectors": {"F5BI-FW-300017"},
+	"bigip.ltm.pools[]": {"F5BI-FW-300012"},
+	"bigip.ltm.pools[].queue_on_connection_limit": {"F5BI-FW-300012"},
+	"bigip.net.vlans[]": {"F5BI-FW-300015"},
+	"bigip.net.vlans[].auto_lasthop": {"F5BI-FW-300015"},
+	"bigip.net.vlans[].source_checking": {"F5BI-FW-300015"},
+	"bigip.sys.log_config.hsl_destinations[].pool_name": {"F5BI-FW-300012"},
+	"bigip.sys.log_destinations[]": {"F5BI-FW-300021"},
+	"bigip.sys.log_destinations[].type": {"F5BI-FW-300021"},
+	"bigip.sys.log_publishers[]": {"F5BI-FW-300021"},
+	"bigip.sys.log_publishers[].destinations": {"F5BI-FW-300021"},
+	"bigip.sys.log_publishers[].destinations[]": {"F5BI-FW-300021"},
+	"site.dos_families": {"F5BI-FW-300017"},
+	"site.dos_families[]": {"F5BI-FW-300017"},
+	"site.internal_vlans": {"F5BI-FW-300015"},
+	"site.internal_vlans[]": {"F5BI-FW-300015"},
+	"site.vpn_access_profiles": {"F5BI-FW-300001"},
+	"site.vpn_access_profiles[]": {"F5BI-FW-300001"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_f5bi_fw_300001,
+		finding_r_f5bi_fw_300002,
+		finding_r_f5bi_fw_300005,
+		finding_r_f5bi_fw_300012,
+		finding_r_f5bi_fw_300013,
+		finding_r_f5bi_fw_300015,
+		finding_r_f5bi_fw_300017,
+		finding_r_f5bi_fw_300020,
+		finding_r_f5bi_fw_300021,
+		finding_r_f5bi_fw_300028,
+		finding_r_f5bi_fw_300029,
+		finding_r_f5bi_fw_300030,
+		finding_r_f5bi_fw_300031,
+		finding_r_f5bi_fw_300033,
+	]
 ]
 
 default compliant := false

@@ -163,7 +163,7 @@ test_role_missing_is_a_finding_and_both_roles_are_assessed if {
 	r.compliant == false
 	r.assessed_role == "both"
 	r.declared_role == null
-	r.passed_controls == 4
+	r.passed_controls == 3
 	r.violation_count == 1
 	_identity(r)
 }
@@ -173,7 +173,7 @@ test_role_unknown_is_a_finding_and_both_roles_are_assessed if {
 		r := _r(_inp(_with(_both, {"role": bad})))
 		r.compliant == false
 		r.assessed_role == "both"
-		r.passed_controls == 4
+		r.passed_controls == 3
 		r.violation_count == 1
 	}
 }
@@ -191,7 +191,7 @@ test_isms_missing_is_a_finding if {
 	r := _r(_inp(object.remove(_both, ["iso27001_isms_in_place"])))
 	r.compliant == false
 	r.base_isms_attested == false
-	r.passed_controls == 4
+	r.passed_controls == 3
 	r.violation_count == 1
 	_identity(r)
 }
@@ -201,7 +201,7 @@ test_isms_false_null_and_strings_are_findings if {
 		r := _r(_inp(_with(_both, {"iso27001_isms_in_place": bad})))
 		r.compliant == false
 		r.base_isms_attested == false
-		r.passed_controls == 4
+		r.passed_controls == 3
 		r.violation_count == 1
 	}
 }
@@ -337,7 +337,8 @@ test_all_not_applicable_is_not_compliant if {
 	na := {id: {"customer": "x", "provider": "y"} | some id in _ids}
 	r := _r(_inp({"role": "both", "iso27001_isms_in_place": true, "not_applicable": na}))
 	r.compliant == false
-	r.not_applicable_controls == 4
+	r.not_applicable_controls == 3
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	r.violation_count == 0
 	_identity(r)
@@ -366,7 +367,7 @@ test_unknown_ids_are_reported if {
 	r := _r(inp)
 	r.compliant == false
 	r.violation_count == 4
-	r.passed_controls == 4
+	r.passed_controls == 3
 	some m in r.violations
 	contains(m, "\"CLD.8.1.5\"] is not a control id")
 }
@@ -376,7 +377,7 @@ test_unknown_role_keys_are_reported if {
 	r := _r(inp)
 	r.compliant == false
 	r.violation_count == 1
-	r.passed_controls == 4
+	r.passed_controls == 3
 	some m in r.violations
 	contains(m, "names the role \"partner\"")
 }
@@ -387,7 +388,7 @@ test_containers_of_the_wrong_type_are_findings if {
 	r.failed_controls == 4
 	r2 := _r(_inp(_with(_both, {"not_applicable": "none"})))
 	r2.compliant == false
-	r2.passed_controls == 4
+	r2.passed_controls == 3
 	r2.violation_count == 1
 }
 

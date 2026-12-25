@@ -31,11 +31,16 @@ import rego.v1
 
 # Inventory iterated by 3.4.1, 3.4.2, 3.4.6 and 3.4.7: a non-empty array, or
 # each of those practices gets an "evidence missing" finding.
-_systems := s if {
-	s := input.systems
-	is_array(s)
-	count(s) > 0
+# An entry that is not an object (null, text) becomes one without facts, so each of the four practices finds its fact
+# missing for it: "system.name" of a null is undefined and dropped the finding with it.
+_systems := [_row(i, r) | some i, r in input.systems] if {
+	is_array(input.systems)
+	count(input.systems) > 0
 }
+
+_row(i, r) := object.union({"name": "<unnamed>"}, r) if {
+	is_object(r)
+} else := {"name": sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
 
 _name(x) := object.get(x, "name", "<unnamed>") if is_object(x)
 
@@ -51,7 +56,7 @@ violation_cm_1 contains msg if {
 	not system.baseline_configuration_documented == true
 	finding := sprintf(
 		"CMMC CM.L2-3.4.1: System '%v' has no documented baseline configuration. Baselines must be established for all CUI systems.",
-		[system.name],
+		[_name(system)],
 	)
 	msg := concat("", [finding, _ev_item(system, "baseline_configuration_documented")])
 }
@@ -64,7 +69,7 @@ violation_cm_2 contains msg if {
 	not system.security_configuration_enforced == true
 	finding := sprintf(
 		"CMMC CM.L2-3.4.2: System '%v' does not enforce security configuration settings. STIGs or CIS Benchmarks must be applied.",
-		[system.name],
+		[_name(system)],
 	)
 	msg := concat("", [finding, _ev_item(system, "security_configuration_enforced")])
 }
@@ -113,7 +118,7 @@ violation_cm_6 contains msg if {
 	count(system.unnecessary_services) > 0
 	msg := sprintf(
 		"CMMC CM.L2-3.4.6: System '%v' has unnecessary services running: %v. Disable all non-essential services.",
-		[system.name, system.unnecessary_services],
+		[_name(system), system.unnecessary_services],
 	)
 }
 
@@ -142,7 +147,7 @@ violation_cm_7 contains msg if {
 	count(system.unauthorized_software) > 0
 	msg := sprintf(
 		"CMMC CM.L2-3.4.7: Unauthorized software detected on '%v': %v. Remove or authorize these programs.",
-		[system.name, system.unauthorized_software],
+		[_name(system), system.unauthorized_software],
 	)
 }
 

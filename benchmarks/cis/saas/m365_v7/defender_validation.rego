@@ -639,7 +639,7 @@ _anti_phish_configured(p) if {
 	every action in ANTI_PHISH_ACTIONS {
 		p[action] == "Quarantine"
 	}
-	count(_items(p, "TargetedUsersToProtect")) > 0
+	count(_addresses(_items(p, "TargetedUsersToProtect"))) > 0
 }
 
 _anti_phish_readable(p) if _ruled_out(p, ANTI_PHISH_REQUIRED)
@@ -651,6 +651,22 @@ _anti_phish_readable(p) if {
 		is_string(p[action])
 	}
 	is_array(_items(p, "TargetedUsersToProtect"))
+	_all_named(_items(p, "TargetedUsersToProtect"))
+}
+
+# every entry of a list of users, roles or addresses names one: null, {} and "" name nobody, and would otherwise
+# count as a protected user or a notification recipient
+_all_named(v) if {
+	is_array(v)
+	every x in v {
+		is_string(x)
+		trim_space(x) != ""
+	}
+}
+
+_all_named(v) if {
+	is_string(v)
+	trim_space(v) != ""
 }
 
 _anti_phish_applied(p) if p.IsDefault == true
@@ -955,7 +971,7 @@ passing_alert(threat) if {
 	a.Severity == "High"
 	a.Disabled == false
 	a.NotificationEnabled == true
-	count(_texts(a.NotifyUser)) > 0
+	count(_addresses(a.NotifyUser)) > 0
 	_has_text(a.RecipientTags, "Priority account")
 	_has_text(a.Filter, "Inbound")
 }
@@ -966,7 +982,7 @@ _alert_readable(a) if {
 	is_string(a.Severity)
 	is_boolean(a.Disabled)
 	is_boolean(a.NotificationEnabled)
-	_texts(a.NotifyUser)
+	_all_named(a.NotifyUser)
 	_texts(a.RecipientTags)
 	_texts(a.Filter)
 }

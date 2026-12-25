@@ -49,6 +49,7 @@ monitoring_systems_configured if {
 	input.monitoring.application.enabled == true
 	input.monitoring.alerts.configured == true
 	is_number(input.monitoring.alerts.response_time_sla)
+	input.monitoring.alerts.response_time_sla >= 0
 	input.monitoring.alerts.response_time_sla <= 15 # minutes
 }
 
@@ -89,6 +90,7 @@ backup_recovery_implemented if {
 	is_number(input.backup.retention.days)
 	input.backup.retention.days >= 30
 	is_number(input.backup.recovery_testing.frequency_days)
+	input.backup.recovery_testing.frequency_days > 0
 	input.backup.recovery_testing.frequency_days <= 90
 	input.backup.offsite_storage.enabled == true
 }
@@ -220,6 +222,7 @@ default performance_thresholds_defined := false
 
 performance_thresholds_defined if {
 	is_number(input.performance.thresholds.response_time_ms)
+	input.performance.thresholds.response_time_ms >= 0
 	input.performance.thresholds.response_time_ms <= 2000
 	is_number(input.performance.thresholds.error_rate_percent)
 	input.performance.thresholds.error_rate_percent <= 1

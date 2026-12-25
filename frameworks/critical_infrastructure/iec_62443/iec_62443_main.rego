@@ -65,6 +65,11 @@ import data.iec_62443.part2_3
 import data.iec_62443.part2_4
 import data.iec_62443.part3_2
 
+# The input document, or {} when there is none: object.get(input, ...) left the whole report undefined without one.
+default _input := {}
+
+_input := input if is_object(input)
+
 # ---------------------------------------------------------------------------
 # All violations aggregated across all parts and FRs
 # ---------------------------------------------------------------------------
@@ -198,7 +203,7 @@ fr_compliance_score := round((passing_frs / 7) * 100)
 iec_62443_compliance_report := {
 	"standard": "IEC 62443",
 	"full_title": "Security for Industrial Automation and Control Systems",
-	"target_sl": object.get(input, ["target_sl"], 0),
+	"target_sl": object.get(_input, ["target_sl"], 0),
 	"compliant": iec_62443_compliant,
 	"total_violations": count(all_violations),
 	"fr_compliance_score": fr_compliance_score,

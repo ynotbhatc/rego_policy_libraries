@@ -166,7 +166,7 @@
      },
      {
       "id": "estate_continuity-estate_continuity.main-4",
-      "title": "AAC estate continuity: %s appears more than once in the input — each asset must be one record",
+      "title": "AAC estate continuity: config.%s must be a positive number, got %v — the estate's own limit cannot be applied",
       "props": [
        {
         "name": "label",
@@ -192,14 +192,14 @@
        {
         "id": "estate_continuity-estate_continuity.main-4_stmt",
         "name": "statement",
-        "prose": "AAC estate continuity: %s appears more than once in the input — each asset must be one record"
+        "prose": "AAC estate continuity: config.%s must be a positive number, got %v — the estate's own limit cannot be applied"
        }
       ],
       "class": "governance"
      },
      {
       "id": "estate_continuity-estate_continuity.main-5",
-      "title": "freshness hours",
+      "title": "AAC estate continuity: config must be an object, got %s — the estate's own limits cannot be applied",
       "props": [
        {
         "name": "label",
@@ -225,14 +225,14 @@
        {
         "id": "estate_continuity-estate_continuity.main-5_stmt",
         "name": "statement",
-        "prose": "freshness hours"
+        "prose": "AAC estate continuity: config must be an object, got %s — the estate's own limits cannot be applied"
        }
       ],
       "class": "governance"
      },
      {
       "id": "estate_continuity-estate_continuity.main-6",
-      "title": "stale after hours",
+      "title": "AAC estate continuity: %s appears more than once in the input — each asset must be one record",
       "props": [
        {
         "name": "label",
@@ -258,14 +258,14 @@
        {
         "id": "estate_continuity-estate_continuity.main-6_stmt",
         "name": "statement",
-        "prose": "stale after hours"
+        "prose": "AAC estate continuity: %s appears more than once in the input — each asset must be one record"
        }
       ],
       "class": "governance"
      },
      {
       "id": "estate_continuity-estate_continuity.main-7",
-      "title": "stopped in scope",
+      "title": "freshness hours",
       "props": [
        {
         "name": "label",
@@ -290,6 +290,72 @@
       "parts": [
        {
         "id": "estate_continuity-estate_continuity.main-7_stmt",
+        "name": "statement",
+        "prose": "freshness hours"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "estate_continuity-estate_continuity.main-8",
+      "title": "stale after hours",
+      "props": [
+       {
+        "name": "label",
+        "value": "estate_continuity.main#8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "estate_continuity.main#8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "estate_continuity.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#73707251-4446-57d1-bd2a-dd7123bbb2fe",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "estate_continuity-estate_continuity.main-8_stmt",
+        "name": "statement",
+        "prose": "stale after hours"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "estate_continuity-estate_continuity.main-9",
+      "title": "stopped in scope",
+      "props": [
+       {
+        "name": "label",
+        "value": "estate_continuity.main#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "estate_continuity.main#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "estate_continuity.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#73707251-4446-57d1-bd2a-dd7123bbb2fe",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "estate_continuity-estate_continuity.main-9_stmt",
         "name": "statement",
         "prose": "stopped in scope"
        }

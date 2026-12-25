@@ -786,7 +786,69 @@ GROUP_DEPTH = 5                                          # the paths compared wi
 
 
 def derive(core_text):
-    return Analysis(core_text).shapes()
+    shapes = Analysis(core_text).shapes()
+    m = re.search(r"^package stig\.(\w+)\.core$", core_text, re.M)
+    return bound_by_model(shapes, m.group(1)) if m else shapes
+
+
+# The readers say what they CAN read; a presence test reads any kind. What Junos can WRITE at a path is narrower: the
+# node kind in Juniper's YANG model (scripts/tests/juniper_yang_kinds.txt, tools/stig_generators/juniper_yang.py) in
+# its two documented forms, `display json` and the simplified object form (true or {} for a statement without a value,
+# one value for a list of one). Anything else at the path is not a configuration the rules can judge, so the gate
+# refuses it: {"0": null} is not a statement without a value, [null] is not a list of values.
+YANG_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts", "tests", "juniper_yang_kinds.txt")
+RI = "routing-instances/instance/0/"
+FLAGS = frozenset({"flag", "true", "empty object"})
+WRITTEN = {                                              # YANG node kind -> the kinds Junos writes for it
+    "empty": FLAGS,                                      # a leaf of type empty: [null], or true / {} (simplified)
+    "values": frozenset({"list", "empty list", "string", "number"}),    # a leaf-list; one value for a list of one (_strs_in)
+    "list": frozenset({"list", "empty list", "object", "string", "number"}),    # a list; one entry, or its name, for a list of one
+}
+ROW_WRITTEN = {"values": SCALAR}
+PRESENCE = {"list", "string", "number"}                  # kinds that only a test for presence leaves together                         # an entry of a leaf-list is a value, never an object
+
+
+def model_kinds(key):
+    """{path: YANG node kinds} of the model of a module, or {} for a module no model covers"""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import juniper_yang
+    names = [m for m, keys in juniper_yang.MODELS.items() if key in keys]
+    table = {}
+    if names and os.path.exists(YANG_TABLE):
+        with open(YANG_TABLE) as f:
+            for line in f:
+                if not line.startswith("#"):
+                    models, kind, path = line.rstrip("\n").split(" ", 2)
+                    if names[0] in models.split(","):
+                        table[path] = {k.partition(":")[0] for k in kind.split("|")}
+    return table
+
+
+def bound_by_model(shapes, key):
+    table = model_kinds(key)
+    if not table:
+        return shapes
+    look = lambda p: table.get(p) or (table.get(p[len(RI):]) if p.startswith(RI) else None)   # noqa: E731
+    out = {}
+    for path, (kinds, rows) in shapes.items():
+        text = "/".join(str(s) for s in path)
+        if path[-1] == ROW:
+            nodes, written = look("/".join(str(s) for s in path[:-1])), ROW_WRITTEN
+        else:
+            nodes, written = look(text), WRITTEN
+        if nodes and nodes <= {"container", "empty"} and "container" in nodes and PRESENCE <= set(kinds):
+            # a container its readers only test for presence: what Junos writes for a container, never a text, a number or a
+            # list (a container with a scalar form that a reader names, filter input <name>, keeps it)
+            nodes, written = {"container"}, {"container": FLAGS | OBJ}
+        if nodes and all(n in written for n in nodes):
+            allowed = frozenset().union(*(written[n] for n in nodes))
+            narrowed = sorted(set(kinds) & allowed)
+            if not narrowed:
+                raise Unclassified(f"gen_juniper_shapes: no kind the rules read at {text} is one Junos writes there ({sorted(nodes)})")
+            kinds = narrowed
+        out[path] = (kinds, rows)
+    return out
 
 
 MARK = "# __READ_SHAPES__"

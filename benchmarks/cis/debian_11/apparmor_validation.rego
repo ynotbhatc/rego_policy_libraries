@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 20
+#     checks: 21
 #     cited: 4
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_11.apparmor
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 1.6: Mandatory Access Controls
@@ -36,6 +36,16 @@ compliant if {
 default input_doc := {}
 
 input_doc := input
+
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
 
 violations := array.concat(
 	[v | some v in install_violations],
@@ -68,17 +78,16 @@ service_violations contains msg if {
 # CIS 1.6.1.3: all AppArmor Profiles must be in enforce or complain mode
 profile_violations contains "CIS 1.6.1.3: evidence missing - apparmor.unloaded_profiles (or apparmor.profiles) not collected" if {
 	object.get(input_doc, ["apparmor", "unloaded_profiles"], null) == null
-	not is_array(object.get(input_doc, ["apparmor", "profiles"], null))
+	not count(object.get(input_doc, ["apparmor", "profiles"], [])) > 0
 }
 
 profile_violations contains msg if {
-	is_number(input.apparmor.unloaded_profiles)
-	input.apparmor.unloaded_profiles > 0
-	msg := sprintf("CIS 1.6.1.3: %d AppArmor profiles are not loaded", [input.apparmor.unloaded_profiles])
+	number_of(input.apparmor.unloaded_profiles) > 0
+	msg := sprintf("CIS 1.6.1.3: %d AppArmor profiles are not loaded", [number_of(input.apparmor.unloaded_profiles)])
 }
 
 profile_violations contains msg if {
-	not is_number(object.get(input_doc, ["apparmor", "unloaded_profiles"], 0))
+	not number_of(object.get(input_doc, ["apparmor", "unloaded_profiles"], 0))
 	msg := "CIS 1.6.1.3: evidence missing — apparmor.unloaded_profiles is not a number"
 }
 
@@ -91,17 +100,16 @@ profile_violations contains msg if {
 # CIS 1.6.1.4: all AppArmor Profiles must be enforcing
 profile_violations contains "CIS 1.6.1.4: evidence missing - apparmor.complain_profiles (or apparmor.profiles) not collected" if {
 	object.get(input_doc, ["apparmor", "complain_profiles"], null) == null
-	not is_array(object.get(input_doc, ["apparmor", "profiles"], null))
+	not count(object.get(input_doc, ["apparmor", "profiles"], [])) > 0
 }
 
 profile_violations contains msg if {
-	is_number(input.apparmor.complain_profiles)
-	input.apparmor.complain_profiles > 0
-	msg := sprintf("CIS 1.6.1.4: %d AppArmor profiles are in complain mode (should be enforce)", [input.apparmor.complain_profiles])
+	number_of(input.apparmor.complain_profiles) > 0
+	msg := sprintf("CIS 1.6.1.4: %d AppArmor profiles are in complain mode (should be enforce)", [number_of(input.apparmor.complain_profiles)])
 }
 
 profile_violations contains msg if {
-	not is_number(object.get(input_doc, ["apparmor", "complain_profiles"], 0))
+	not number_of(object.get(input_doc, ["apparmor", "complain_profiles"], 0))
 	msg := "CIS 1.6.1.4: evidence missing — apparmor.complain_profiles is not a number"
 }
 
@@ -191,6 +199,7 @@ text_problem(obj, key) := sprintf("is not a string (got %s)", [type_name(v)]) if
 text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) == ""
 
 profile_violations contains msg if {
+	is_array(input.apparmor.profiles)
 	some i, profile in input.apparmor.profiles
 	msg := sprintf("CIS 1.6.1.3: evidence missing — apparmor.profiles[%d].mode %s", [i, text_problem(profile, "mode")])
 }
@@ -201,6 +210,7 @@ profile_violations contains msg if {
 known_profile_modes := {"enforce", "complain", "unloaded", "kill", "unconfined", "prompt"}
 
 profile_violations contains msg if {
+	is_array(input.apparmor.profiles)
 	some i, profile in input.apparmor.profiles
 	is_string(profile.mode)
 	trim_space(profile.mode) != ""
@@ -208,10 +218,63 @@ profile_violations contains msg if {
 	msg := sprintf("CIS 1.6.1.3: evidence invalid — apparmor.profiles[%d].mode is not a profile mode (got %q)", [i, profile.mode])
 }
 
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 1.6.1.3", ["apparmor", "profiles"], {"object"}, "optional"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
+}
+
 profile_violations contains msg if {
-	some i, profile in input.apparmor.profiles
-	not is_object(profile)
-	msg := sprintf("CIS 1.6.1.3: evidence missing — apparmor.profiles[%d] is not an object (got %s)", [i, type_name(profile)])
+	some msg in list_violations
+	startswith(msg, "CIS 1.6.1.3: ")
 }
 
 report := {

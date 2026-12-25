@@ -739,18 +739,78 @@ finding_o365_pt_000013 := {
 	"fix_text": "Set the policy value for User Configuration >> Administrative Templates >> Microsoft PowerPoint 2016 >> PowerPoint Options >> Security >> Trust Center >> Trusted Locations \"Allow Trusted Locations on the network\" to \"Disabled\".",
 }
 
-findings := [
-	finding_o365_pt_000001,
-	finding_o365_pt_000002,
-	finding_o365_pt_000003,
-	finding_o365_pt_000004,
-	finding_o365_pt_000005,
-	finding_o365_pt_000006,
-	finding_o365_pt_000007,
-	finding_o365_pt_000008,
-	finding_o365_pt_000009,
-	finding_o365_pt_000010,
-	finding_o365_pt_000011,
-	finding_o365_pt_000012,
-	finding_o365_pt_000013,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "user_hives[].registry[]" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "user_hives[].registry[].exists" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	v := v2.exists
+	not type_name(v) in {"boolean", "string"}
+}
+
+_unreadable contains "user_hives[].registry[].exists" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	not "exists" in object.keys(v2)
+}
+
+_unreadable contains "user_hives[].registry[].values" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	v := v2.values
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "user_hives[].registry[].values[]" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	some v3 in v2.values
+	not type_name(v3) in {"boolean", "number", "string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"user_hives[].registry[]": {"O365-PT-000001", "O365-PT-000002", "O365-PT-000003", "O365-PT-000004", "O365-PT-000005", "O365-PT-000006", "O365-PT-000007", "O365-PT-000008", "O365-PT-000009", "O365-PT-000010", "O365-PT-000011", "O365-PT-000012", "O365-PT-000013"},
+	"user_hives[].registry[].exists": {"O365-PT-000001", "O365-PT-000002", "O365-PT-000003", "O365-PT-000004", "O365-PT-000005", "O365-PT-000006", "O365-PT-000007", "O365-PT-000008", "O365-PT-000009", "O365-PT-000010", "O365-PT-000011", "O365-PT-000012", "O365-PT-000013"},
+	"user_hives[].registry[].values": {"O365-PT-000001", "O365-PT-000002", "O365-PT-000003", "O365-PT-000004", "O365-PT-000005", "O365-PT-000006", "O365-PT-000007", "O365-PT-000008", "O365-PT-000009", "O365-PT-000010", "O365-PT-000011", "O365-PT-000012", "O365-PT-000013"},
+	"user_hives[].registry[].values[]": {"O365-PT-000001", "O365-PT-000002", "O365-PT-000003", "O365-PT-000004", "O365-PT-000005", "O365-PT-000006", "O365-PT-000007", "O365-PT-000008", "O365-PT-000009", "O365-PT-000010", "O365-PT-000011", "O365-PT-000012", "O365-PT-000013"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_o365_pt_000001,
+		finding_o365_pt_000002,
+		finding_o365_pt_000003,
+		finding_o365_pt_000004,
+		finding_o365_pt_000005,
+		finding_o365_pt_000006,
+		finding_o365_pt_000007,
+		finding_o365_pt_000008,
+		finding_o365_pt_000009,
+		finding_o365_pt_000010,
+		finding_o365_pt_000011,
+		finding_o365_pt_000012,
+		finding_o365_pt_000013,
+	]
 ]

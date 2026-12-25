@@ -9,14 +9,14 @@
 #     checks: 0
 #     cited: 0
 #     expected: 194
-#     found: 236
+#     found: 238
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cra.main
 
 import rego.v1

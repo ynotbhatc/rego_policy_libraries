@@ -388,6 +388,7 @@ alma_tuxcare_fips_packages if {
 	pkgs := input.rpm_qa
 	is_array(pkgs)
 	count(pkgs) > 0
+	every p in pkgs { trim_space(p) != "" }
 	count([p | some p in pkgs; _alma_non_tuxcare_fips(p)]) == 0
 }
 
@@ -897,32 +898,106 @@ finding_alma_09_019600 := {
 	"fix_text": "Install the TuxCare FIPS-validated nss-tools package",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "dconf_db.removal_action[]" if {
+	some v1 in input.dconf_db.removal_action
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "ipsec.include_lines[]" if {
+	some v1 in input.ipsec.include_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "named.include_lines[]" if {
+	some v1 in input.named.include_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "openssl_cnf.lines[]" if {
+	some v1 in input.openssl_cnf.lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rpm_qa[]" if {
+	some v1 in input.rpm_qa
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sssd.cache_credentials_values[]" if {
+	some v1 in input.sssd.cache_credentials_values
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sssd.certmap_rules[]" if {
+	some v1 in input.sssd.certmap_rules
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sssd_ca_db.certificates[]" if {
+	some v1 in input.sssd_ca_db.certificates
+	not type_name(v1) in {"object"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"dconf_db.removal_action[]": {"ALMA-09-002000"},
+	"ipsec.include_lines[]": {"ALMA-09-003870"},
+	"named.include_lines[]": {"ALMA-09-043140"},
+	"openssl_cnf.lines[]": {"ALMA-09-003980"},
+	"rpm_qa[]": {"ALMA-09-004320", "ALMA-09-019600"},
+	"sssd.cache_credentials_values": {"ALMA-09-038630"},
+	"sssd.cache_credentials_values[]": {"ALMA-09-038630"},
+	"sssd.certmap_rules[]": {"ALMA-09-038960"},
+	"sssd_ca_db.certificates[]": {"ALMA-09-039070"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_alma_09_003870,
-	finding_alma_09_039290,
-	finding_alma_09_039840,
-	finding_alma_09_043140,
-	finding_alma_09_003980,
-	finding_alma_09_004320,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_003870,
+		finding_alma_09_039290,
+		finding_alma_09_039840,
+		finding_alma_09_043140,
+		finding_alma_09_003980,
+		finding_alma_09_004320,
+	]
 ]
 
-cat_ii_findings := [
-	finding_alma_09_022240,
-	finding_alma_09_033350,
-	finding_alma_09_033460,
-	finding_alma_09_033570,
-	finding_alma_09_033680,
-	finding_alma_09_034010,
-	finding_alma_09_038960,
-	finding_alma_09_038850,
-	finding_alma_09_039070,
-	finding_alma_09_002000,
-	finding_alma_09_038630,
-	finding_alma_09_019600,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_022240,
+		finding_alma_09_033350,
+		finding_alma_09_033460,
+		finding_alma_09_033570,
+		finding_alma_09_033680,
+		finding_alma_09_034010,
+		finding_alma_09_038960,
+		finding_alma_09_038850,
+		finding_alma_09_039070,
+		finding_alma_09_002000,
+		finding_alma_09_038630,
+		finding_alma_09_019600,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

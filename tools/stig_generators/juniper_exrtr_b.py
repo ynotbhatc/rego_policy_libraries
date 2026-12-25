@@ -304,6 +304,9 @@ RULES = {
 }
 
 PROBES = [
+    # a role that cannot be read is not a role the router does not hold
+    ("JUEX-RT-000200", decl(router_roles=["perimeter", "pe", "p", None, "noc_inband", "multicast_edge"]), "Open"),
+    ("JUEX-RT-000200", decl(router_roles=["perimeter", "pe", "p", {}, "noc_inband", "multicast_edge"]), "Open"),
     ("JUEX-RT-000140", S(PIM, {"interface": [{"name": "all"}]}), "Open"),                     # interface all, no neighbor policy
     ("JUEX-RT-000170", S(f"{EXT}.ALLOW_WWW.from.destination-prefix-list", [{"name": "NO_SUCH_LIST"}]), "Not_a_Finding"),  # still names 203.0.113.22/32
 ]

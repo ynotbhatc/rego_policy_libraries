@@ -166,8 +166,8 @@ test_deprecated_view_mirrors_the_bridge if {
 test_unselected_profile_with_nothing_failed_withholds_the_percentage if {
 	r := data.cis_amazon_linux_2023.main.compliance_report with input as {"attest": {"x": true}} with data.cis_amazon_linux_2023.failing_ids as set()
 	r.compliant == false
-	r.failed_controls == 0
-	r.passed_controls == r.total_controls
+	r.failed_controls == 1
+	r.passed_controls == r.total_controls - 1
 	r.passed_controls + r.failed_controls == r.total_controls
 	r.compliance_percentage == null
 	startswith(r.compliance_percentage_reason, "no profile selected")

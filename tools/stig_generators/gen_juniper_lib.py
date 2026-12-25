@@ -376,6 +376,15 @@ _empty_row(pattern, x) if {
 	endswith(pattern, "/0")
 }
 
+# a key of digits only is no Junos statement (a YANG identifier begins with a letter or "_", RFC 7950 section 6.2): an
+# object keyed "0", "1" ... is a list or a value written as an object, which no rule reads as what it stands for
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, _, x] in _read_containers
+	is_object(x)
+	some k in object.keys(x)
+	regex.match(`^[0-9]+$`, k)
+}
+
 _ident_ok(v) if {
 	is_string(v)
 	v != ""

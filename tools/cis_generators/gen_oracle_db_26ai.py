@@ -84,14 +84,14 @@ def param_le(name, n, fx):
                 [[rep(f"oracle.parameters.{name}", str(n + 1))]], [rm(f"oracle.parameters.{name}")])
 
 
-def param_not(name, bad, fx):  # parameter may be unset; if set it must not equal `bad`
-    return spec([f'upper(object.get(input.oracle.parameters, "{name}", "")) != "{bad.upper()}"'],
+def param_not(name, bad, fx):  # V$PARAMETER lists every parameter: an absent one was not collected
+    return spec([f'upper(input.oracle.parameters.{name}) in {{"PARTIAL", "NONE"}}'],
                 [(f"oracle.parameters.{name}", fx)], NONEMPTY("oracle.parameters"), "oracle.parameters",
                 [[rep(f"oracle.parameters.{name}", bad)]], [rep("oracle.parameters", {})])
 
 
 def param_empty(name):
-    return spec([f'object.get(input.oracle.parameters, "{name}", "") == ""'], [(f"oracle.parameters.{name}", "")],
+    return spec([f'input.oracle.parameters.{name} == ""'], [(f"oracle.parameters.{name}", "")],
                 NONEMPTY("oracle.parameters"), "oracle.parameters",
                 [[rep(f"oracle.parameters.{name}", "lsnr-scan:1521")]], [rep("oracle.parameters", {})])
 
@@ -102,14 +102,18 @@ def sqlnet_eq(name, val):
                 [[rep(["oracle", "sqlnet", name], "BOGUS")], [rm(["oracle", "sqlnet", name])]], [rep("oracle.sqlnet", {})])
 
 
+def _not_on(section, name):
+    return f"_no_weak_algorithms({section})" if name == "ALLOWED_WEAK_CERT_ALGORITHMS" else f'_switch_off({section}, "{name}")'
+
+
 def sqlnet_not_true(name):  # absent is compliant, but only when sqlnet.ora was collected
-    return spec([f'upper(object.get(input.oracle.sqlnet, "{name}", "FALSE")) != "TRUE"'], [],
+    return spec([_not_on("input.oracle.sqlnet", name)], [],
                 NONEMPTY("oracle.sqlnet"), "oracle.sqlnet",
                 [[add(["oracle", "sqlnet", name], "TRUE")]], [rep("oracle.sqlnet", {})])
 
 
 def listener_not_true(name):
-    return spec([f'upper(object.get(input.oracle.listener_ora, "{name}", "FALSE")) != "TRUE"'], [],
+    return spec([_not_on("input.oracle.listener_ora", name)], [],
                 NONEMPTY("oracle.listener_ora"), "oracle.listener_ora",
                 [[add(["oracle", "listener_ora", name], "TRUE")]], [rep("oracle.listener_ora", {})])
 
@@ -155,7 +159,7 @@ def _grant_row(key, value, **extra):
 
 
 def sys_privs(call, privs, **extra):  # one failing test per privilege the check covers
-    return spec(call, [], ["is_array(input.oracle.grants.sys_privs)"], "oracle.grants.sys_privs",
+    return spec(call, [], ['_grants_readable("sys_privs")'], "oracle.grants.sys_privs",
                 [[rep("oracle.grants.sys_privs", [_grant_row("privilege", p, **extra)])] for p in privs],
                 [rm("oracle.grants.sys_privs")])
 
@@ -165,7 +169,7 @@ def sys_priv(*names):
 
 
 def role(name):
-    return spec([f'no_unauthorized_role("{name}")'], [], ["is_array(input.oracle.grants.role_privs)"], "oracle.grants.role_privs",
+    return spec([f'no_unauthorized_role("{name}")'], [], ['_grants_readable("role_privs")'], "oracle.grants.role_privs",
                 [[rep("oracle.grants.role_privs", [_grant_row("granted_role", name)])]], [rm("oracle.grants.role_privs")])
 
 
@@ -176,19 +180,74 @@ def audit_list(path, required, bad):
 
 HELPERS = """
 # ── helpers ──────────────────────────────────────────────────────────────────
+# a profile or parameter number: a JSON number or its decimal text, never negative; null, a boolean and other text are no
+# number (to_number(null) is 0, to_number(true) is 1)
+_num(v) := v if {
+	is_number(v)
+	v >= 0
+}
+
+_num(v) := to_number(trim_space(v)) if {
+	is_string(v)
+	regex.match(`^\s*([0-9]+(\.[0-9]*)?|\.[0-9]+)\s*$`, v)
+}
+
+# a sqlnet.ora / listener.ora switch that must not be on: not set, or one of the words Oracle reads as false
+_switch_off(section, name) if count(_values_of(section, name)) == 0
+
+_switch_off(section, name) if {
+	vs := _values_of(section, name)
+	count(vs) == 1
+	every v in vs {
+		is_string(v)
+		upper(trim_space(v)) in {"FALSE", "OFF", "NO", "0"}
+	}
+}
+
+# every value given under the name, in any spelling of it: sqlnet.ora and listener.ora names are case-insensitive, and
+# two spellings with different values cannot be read as one setting
+_values_of(section, name) := {v | some k, v in section; upper(k) == name}
+
+# ALLOWED_WEAK_CERT_ALGORITHMS lists algorithms (MD5, SHA1): only not set, or NONE, allows none
+_no_weak_algorithms(section) if count(_values_of(section, "ALLOWED_WEAK_CERT_ALGORITHMS")) == 0
+
+_no_weak_algorithms(section) if {
+	vs := _values_of(section, "ALLOWED_WEAK_CERT_ALGORITHMS")
+	count(vs) == 1
+	every v in vs {
+		is_string(v)
+		trim(upper(v), "() ") == "NONE"
+	}
+}
+
+# a collected list of grants: each row names what is granted. A row without it would drop out of every check
+_grants_readable(kind) if {
+	is_array(input.oracle.grants[kind])
+	every g in input.oracle.grants[kind] {
+		every k in _grant_fields[kind] { _text(g[k]) }
+	}
+}
+
+_grant_fields := {"sys_privs": ["privilege"], "role_privs": ["granted_role"], "tab_privs": ["owner", "table_name", "privilege"]}
+
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
 # Profiles: every profile the collector reports must satisfy the limit (DEFAULT resolved by the collector
 # to the DEFAULT profile's value, as the benchmark's own DECODE does; UNLIMITED fails numeric comparisons).
 profiles_every_le(resource, max) if {
 	count(input.oracle.profiles) > 0
 	every _, p in input.oracle.profiles {
-		to_number(p[resource]) <= max
+		_num(p[resource]) <= max
 	}
 }
 
 profiles_every_ge(resource, min) if {
 	count(input.oracle.profiles) > 0
 	every _, p in input.oracle.profiles {
-		to_number(p[resource]) >= min
+		_num(p[resource]) >= min
 	}
 }
 
@@ -210,7 +269,7 @@ profiles_every_set(resource) if {
 # A missing or non-numeric limit is undefined, so the profile fails.
 _limit_days(v) := 9999 if upper(sprintf("%v", [v])) == "UNLIMITED"
 
-_limit_days(v) := to_number(v) if upper(sprintf("%v", [v])) != "UNLIMITED"
+_limit_days(v) := _num(v) if upper(sprintf("%v", [v])) != "UNLIMITED"
 
 profiles_every_life_plus_grace_le(max) if {
 	count(input.oracle.profiles) > 0
@@ -249,17 +308,17 @@ _admin_option(g) if {
 }
 
 no_unauthorized_sys_priv(priv) if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 	count([g | some g in input.oracle.grants.sys_privs; g.privilege == priv; _unauthorized(g)]) == 0
 }
 
 no_unauthorized_sys_priv_like(frag) if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 	count([g | some g in input.oracle.grants.sys_privs; contains(g.privilege, frag); _unauthorized(g)]) == 0
 }
 
 no_unauthorized_role(r) if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 	count([g | some g in input.oracle.grants.role_privs; g.granted_role == r; _unauthorized(g)]) == 0
 }
 """
@@ -335,7 +394,7 @@ RULES = {
     "6.2.21": role("SELECT_CATALOG_ROLE"), "6.2.22": role("EXECUTE_CATALOG_ROLE"),
     "6.3.1": attest("schema_privileges_reviewed"),
     "6.4.1": spec([f'count([g | some g in input.oracle.grants.tab_privs; g.owner == "SYS"; g.table_name in {json.dumps(SENSITIVE_TABLES)}; '
-                   'g.privilege == "ALL"]) == 0'], [], ["is_array(input.oracle.grants.tab_privs)"], "oracle.grants.tab_privs",
+                   'g.privilege == "ALL"]) == 0'], [], ['_grants_readable("tab_privs")'], "oracle.grants.tab_privs",
                   [[rep("oracle.grants.tab_privs", [{"grantee": "APP_USER", "owner": "SYS", "table_name": "USER$", "privilege": "ALL"}])]],
                   [rm("oracle.grants.tab_privs")]),
     "6.5.1": attest("column_privileges_reviewed"), "6.6.1": attest("proxy_user_privileges_reviewed"),

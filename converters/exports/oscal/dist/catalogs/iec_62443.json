@@ -217,7 +217,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-FR-1-IAC",
-      "title": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+      "title": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
       "props": [
        {
         "name": "label",
@@ -243,7 +243,7 @@
        {
         "id": "iec_62443-IEC-62443-FR-1-IAC_stmt",
         "name": "statement",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -1973,7 +1973,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-2.7-UC_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -2011,14 +2011,14 @@
        {
         "id": "iec_62443-IEC-62443-SR-2.12-UC_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
      },
      {
       "id": "iec_62443-IEC-62443-FR-2-UC",
-      "title": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+      "title": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
       "props": [
        {
         "name": "label",
@@ -2044,7 +2044,7 @@
        {
         "id": "iec_62443-IEC-62443-FR-2-UC_stmt",
         "name": "statement",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -2837,7 +2837,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-FR-3-SI",
-      "title": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+      "title": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
       "props": [
        {
         "name": "label",
@@ -2863,7 +2863,7 @@
        {
         "id": "iec_62443-IEC-62443-FR-3-SI_stmt",
         "name": "statement",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -3104,7 +3104,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-4.1-DC_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -3329,6 +3329,64 @@
     ],
     "controls": [
      {
+      "id": "iec_62443-IEC-62443-SR-5.2-RDF",
+      "title": "evidence invalid - type of zone '%v' is %s, not a zone type this module knows (it, ot, dmz, external or a common name of one), so the boundaries of the zone cannot be decided.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443 SR 5.2 (RDF)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443 SR 5.2 (RDF)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-SR-5.2-RDF_stmt",
+        "name": "statement",
+        "prose": "evidence invalid - type of zone '%v' is %s, not a zone type this module knows (it, ot, dmz, external or a common name of one), so the boundaries of the zone cannot be decided."
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.1",
+        "name": "assessment-objective",
+        "prose": "Zone '%v' does not have a defined security level. Every zone must have an assigned Security Level (SL) target and capability documented."
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.2",
+        "name": "assessment-objective",
+        "prose": "Conduit between zones '%v' and '%v' has no firewall or DMZ. Every zone boundary must be protected by a firewall or equivalent boundary control."
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.3",
+        "name": "assessment-objective",
+        "prose": "Conduit between zones '%v' and '%v' does not filter traffic. Only explicitly authorized traffic flows must be permitted across zone boundaries."
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.4",
+        "name": "assessment-objective",
+        "prose": "No DMZ is implemented between corporate IT and OT networks. A DMZ with controlled ingress/egress is required to isolate IACS from external networks."
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.5",
+        "name": "assessment-objective",
+        "prose": "evidence missing - input.conduits not collected (absent, not an array or empty), so zone boundary protection cannot be verified"
+       }
+      ],
+      "class": "ot"
+     },
+     {
       "id": "iec_62443-IEC-62443-SR-5.1-RDF",
       "title": "No network zones defined. IEC 62443 requires the IACS to be segmented into security zones with clearly defined boundaries.",
       "props": [
@@ -3410,61 +3468,8 @@
       "class": "ot"
      },
      {
-      "id": "iec_62443-IEC-62443-SR-5.2-RDF",
-      "title": "Zone '%v' does not have a defined security level. Every zone must have an assigned Security Level (SL) target and capability documented.",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEC 62443 SR 5.2 (RDF)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEC 62443 SR 5.2 (RDF)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "iec_62443.fr5"
-       }
-      ],
-      "links": [
-       {
-        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "iec_62443-IEC-62443-SR-5.2-RDF_stmt",
-        "name": "statement",
-        "prose": "Zone '%v' does not have a defined security level. Every zone must have an assigned Security Level (SL) target and capability documented."
-       },
-       {
-        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.1",
-        "name": "assessment-objective",
-        "prose": "Conduit between zones '%v' and '%v' has no firewall or DMZ. Every zone boundary must be protected by a firewall or equivalent boundary control."
-       },
-       {
-        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.2",
-        "name": "assessment-objective",
-        "prose": "Conduit between zones '%v' and '%v' does not filter traffic. Only explicitly authorized traffic flows must be permitted across zone boundaries."
-       },
-       {
-        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.3",
-        "name": "assessment-objective",
-        "prose": "No DMZ is implemented between corporate IT and OT networks. A DMZ with controlled ingress/egress is required to isolate IACS from external networks."
-       },
-       {
-        "id": "iec_62443-IEC-62443-SR-5.2-RDF_obj.4",
-        "name": "assessment-objective",
-        "prose": "evidence missing - input.conduits not collected (absent, not an array or empty), so zone boundary protection cannot be verified"
-       }
-      ],
-      "class": "ot"
-     },
-     {
       "id": "iec_62443-iec_62443.fr5-2",
-      "title": "IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure.",
+      "title": "IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s %s of the conduit between '%v' and '%v' is not a common IT, OT, DMZ or external zone name and input.zones states no readable type for it, so an ",
       "props": [
        {
         "name": "label",
@@ -3490,14 +3495,14 @@
        {
         "id": "iec_62443-iec_62443.fr5-2_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure."
+        "prose": "IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s %s of the conduit between '%v' and '%v' is not a common IT, OT, DMZ or external zone name and input.zones states no readable type for it, so an IT/OT boundary without a unidirectional gateway cannot be ruled out."
        }
       ],
       "class": "ot"
      },
      {
       "id": "iec_62443-iec_62443.fr5-3",
-      "title": "IEC 62443 SR 5.2 RE 2 SL%v (RDF): Conduit between zones '%v' and '%v' is not encrypted. All inter-zone IACS communications must be encrypted at Security Level 3+.",
+      "title": "IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure.",
       "props": [
        {
         "name": "label",
@@ -3522,6 +3527,39 @@
       "parts": [
        {
         "id": "iec_62443-iec_62443.fr5-3_stmt",
+        "name": "statement",
+        "prose": "IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-iec_62443.fr5-4",
+      "title": "IEC 62443 SR 5.2 RE 2 SL%v (RDF): Conduit between zones '%v' and '%v' is not encrypted. All inter-zone IACS communications must be encrypted at Security Level 3+.",
+      "props": [
+       {
+        "name": "label",
+        "value": "iec_62443.fr5#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "iec_62443.fr5#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-iec_62443.fr5-4_stmt",
         "name": "statement",
         "prose": "IEC 62443 SR 5.2 RE 2 SL%v (RDF): Conduit between zones '%v' and '%v' is not encrypted. All inter-zone IACS communications must be encrypted at Security Level 3+."
        }
@@ -3561,7 +3599,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-5.3-RDF_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - zone '%v' permits unrestricted general-purpose communications and has no numeric security_level, so the restriction cannot be evaluated."
+        "prose": "evidence missing - zone '%v' permits unrestricted general-purpose communications and has no numeric security_level from 1 to 4, so the restriction cannot be evaluated."
        },
        {
         "id": "iec_62443-IEC-62443-SR-5.3-RDF_obj.2",
@@ -3571,7 +3609,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-5.3-RDF_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        },
        {
         "id": "iec_62443-IEC-62443-SR-5.3-RDF_obj.4",
@@ -3582,16 +3620,16 @@
       "class": "ot"
      },
      {
-      "id": "iec_62443-iec_62443.fr5-4",
+      "id": "iec_62443-iec_62443.fr5-5",
       "title": "IEC 62443 SR 5.3 SL%v (RDF): No policy governing general-purpose communications within IACS zones. Permitted communication types must be explicitly defined and restricted.",
       "props": [
        {
         "name": "label",
-        "value": "iec_62443.fr5#4"
+        "value": "iec_62443.fr5#5"
        },
        {
         "name": "alt-identifier",
-        "value": "iec_62443.fr5#4"
+        "value": "iec_62443.fr5#5"
        },
        {
         "name": "rego-package",
@@ -3607,7 +3645,7 @@
       ],
       "parts": [
        {
-        "id": "iec_62443-iec_62443.fr5-4_stmt",
+        "id": "iec_62443-iec_62443.fr5-5_stmt",
         "name": "statement",
         "prose": "IEC 62443 SR 5.3 SL%v (RDF): No policy governing general-purpose communications within IACS zones. Permitted communication types must be explicitly defined and restricted."
        }
@@ -3653,41 +3691,8 @@
       "class": "ot"
      },
      {
-      "id": "iec_62443-iec_62443.fr5-5",
-      "title": "IEC 62443 SR 5.4 RE 1 SL%v (RDF): ICS system '%v' uses a shared platform without virtualization isolation. Hypervisor-based isolation is required when IACS and non-IACS workloads share hardware at SL ",
-      "props": [
-       {
-        "name": "label",
-        "value": "iec_62443.fr5#5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "iec_62443.fr5#5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "iec_62443.fr5"
-       }
-      ],
-      "links": [
-       {
-        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "iec_62443-iec_62443.fr5-5_stmt",
-        "name": "statement",
-        "prose": "IEC 62443 SR 5.4 RE 1 SL%v (RDF): ICS system '%v' uses a shared platform without virtualization isolation. Hypervisor-based isolation is required when IACS and non-IACS workloads share hardware at SL 2+."
-       }
-      ],
-      "class": "ot"
-     },
-     {
       "id": "iec_62443-iec_62443.fr5-6",
-      "title": "IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at ",
+      "title": "IEC 62443 SR 5.4 RE 1 SL%v (RDF): ICS system '%v' uses a shared platform without virtualization isolation. Hypervisor-based isolation is required when IACS and non-IACS workloads share hardware at SL ",
       "props": [
        {
         "name": "label",
@@ -3713,47 +3718,14 @@
        {
         "id": "iec_62443-iec_62443.fr5-6_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at SL 3+."
-       }
-      ],
-      "class": "ot"
-     },
-     {
-      "id": "iec_62443-IEC-62443-FR-5-RDF",
-      "title": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEC 62443 FR 5 (RDF)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEC 62443 FR 5 (RDF)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "iec_62443.fr5"
-       }
-      ],
-      "links": [
-       {
-        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "iec_62443-IEC-62443-FR-5-RDF_stmt",
-        "name": "statement",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "IEC 62443 SR 5.4 RE 1 SL%v (RDF): ICS system '%v' uses a shared platform without virtualization isolation. Hypervisor-based isolation is required when IACS and non-IACS workloads share hardware at SL 2+."
        }
       ],
       "class": "ot"
      },
      {
       "id": "iec_62443-iec_62443.fr5-7",
-      "title": "IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",
+      "title": "IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at ",
       "props": [
        {
         "name": "label",
@@ -3779,14 +3751,47 @@
        {
         "id": "iec_62443-iec_62443.fr5-7_stmt",
         "name": "statement",
-        "prose": "IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s"
+        "prose": "IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at SL 3+."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-IEC-62443-FR-5-RDF",
+      "title": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443 FR 5 (RDF)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443 FR 5 (RDF)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-FR-5-RDF_stmt",
+        "name": "statement",
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
      },
      {
       "id": "iec_62443-iec_62443.fr5-8",
-      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego (package iec_62443.fr5); see the rule body.",
+      "title": "IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",
       "props": [
        {
         "name": "label",
@@ -3811,6 +3816,39 @@
       "parts": [
        {
         "id": "iec_62443-iec_62443.fr5-8_stmt",
+        "name": "statement",
+        "prose": "IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-iec_62443.fr5-9",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego (package iec_62443.fr5); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "iec_62443.fr5#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "iec_62443.fr5#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-iec_62443.fr5-9_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego (package iec_62443.fr5); see the rule body."
        }
@@ -4160,7 +4198,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-FR-6-TRE",
-      "title": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+      "title": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
       "props": [
        {
         "name": "label",
@@ -4186,7 +4224,7 @@
        {
         "id": "iec_62443-IEC-62443-FR-6-TRE_stmt",
         "name": "statement",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -4656,7 +4694,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-7.5-RA_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -4919,7 +4957,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-FR-7-RA",
-      "title": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+      "title": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
       "props": [
        {
         "name": "label",
@@ -4945,7 +4983,7 @@
        {
         "id": "iec_62443-IEC-62443-FR-7-RA_stmt",
         "name": "statement",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -6430,7 +6468,7 @@
        {
         "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.8",
         "name": "assessment-objective",
-        "prose": "evidence missing - zone '%v' has no numeric security_level (got %s), so its SL-T cannot be verified."
+        "prose": "evidence missing - zone '%v' has no numeric security_level from 1 to 4 (got %s), so its SL-T cannot be verified."
        },
        {
         "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.9",
@@ -6620,7 +6658,7 @@
        {
         "id": "iec_62443-IEC-62443-3-2_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+        "prose": "evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"

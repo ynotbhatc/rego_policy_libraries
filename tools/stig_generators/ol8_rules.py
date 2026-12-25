@@ -264,7 +264,22 @@ for sid, opt, name, op, want, limit, bad in [
 T.helpers("ssh_config", r'''
 # input.sshd_config_lines[<Keyword>]: the value of every uncommented <Keyword> line in the files sshd reads
 # (sshd -dd ... | xargs grep -iH), lower-cased; [] when the keyword is not set
-_ssh_vals(kw) := [lower(trim_space(v)) | some v in input.sshd_config_lines[kw]; is_string(v)]''')
+_ssh_vals(kw) := [lower(trim_space(v)) | some v in input.sshd_config_lines[kw]; is_string(v)]
+
+# A whole number as the check text reads it: digits only, no sign, no fraction, no unit. The line lists keep the
+# text sshd read; the comparison reads this number. Anything else is evidence invalid (the rule is Open and its
+# detail says so), never compared as text.
+_ol8_whole(v) := to_number(v) if regex.match(`^[0-9]+$`, v)
+
+_ol8_alive_interval_invalid if {
+	some v in _ssh_vals("ClientAliveInterval")
+	not _ol8_whole(v)
+}
+
+_ol8_alive_count_invalid if {
+	some v in _ssh_vals("ClientAliveCountMax")
+	not _ol8_whole(v)
+}''')
 
 
 def ssh(sid, kw, name, cond, green, bads, expect, fix, comment, allow_absent=False, **kw2):
@@ -273,7 +288,9 @@ def ssh(sid, kw, name, cond, green, bads, expect, fix, comment, allow_absent=Fal
         alt.append("count(vals) > 0")
     alt += [f"every v in vals {{\n\t{cond}\n}}", "count({v | some v in vals}) <= 1"]
     T.R("ssh_config", sid, name, [("sshd_config_lines", kw)], [alt],
-        {"sshd_config_lines": {kw: green}}, [{"sshd_config_lines": {kw: b}} for b in bads],
+        {"sshd_config_lines": {kw: green}},
+        [("invalid", {"sshd_config_lines": {kw: b[1]}}, b[2]) if isinstance(b, tuple) else {"sshd_config_lines": {kw: b}}
+         for b in bads],
         expect, fix, comment=comment, **kw2)
 
 
@@ -298,23 +315,29 @@ ssh("OL08-00-040340", "X11Forwarding", "ssh_x11_disabled", 'v == "no"', ["no"], 
     "Set X11Forwarding no in /etc/ssh/sshd_config", "X11Forwarding lines sshd reads",
     attest_alts=[['_attested("ol08_00_040340_x11_documented")']],
     pass_cases=[{"sshd_config_lines": {"X11Forwarding": ["yes"]}, "attest": {"ol08_00_040340_x11_documented": True}}])
-# V2R10 check text: "600" or less (0 is not excluded); digits only, so a negative value stays a finding
+# V2R10 check text: "600" or less, which admits 0; but sshd_config(5) says 0 turns the client-alive check off, so the
+# requirement's intent (terminate an idle session) does not: 1 to 600, as the AlmaLinux 9 STIG sets it. Digits only,
+# so a negative value stays a finding
 ssh("OL08-00-010201", "ClientAliveInterval", "ssh_client_alive_interval_ok",
-    'regex.match(`^[0-9]+$`, v)\n\tto_number(v) <= 600', ["600"], [["601"], ["-1"], [], ["300", "600"], ["10m"]],
-    "ClientAliveInterval must be 600 or less on every line sshd reads, none conflicting",
-    "Set ClientAliveInterval 600 in /etc/ssh/sshd_config", "ClientAliveInterval lines sshd reads",
-    pass_cases=[{"sshd_config_lines": {"ClientAliveInterval": ["0"]}}])
-ssh("OL08-00-010200", "ClientAliveCountMax", "ssh_client_alive_count_ok", 'v == "1"', ["1"], [["0"], ["3"], [], ["1", "3"]],
+    '_ol8_whole(v) >= 1\n\t_ol8_whole(v) <= 600', ["600"],
+    [["601"], ("invalid", ["-1"], None), ["0"], [], ["300", "600"], ("invalid", ["10m"], None)],
+    "ClientAliveInterval must be 1 to 600 on every line sshd reads (0 turns the check off), none conflicting",
+    "Set ClientAliveInterval 600 in /etc/ssh/sshd_config", "ClientAliveInterval lines sshd reads; DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600",
+    pass_cases=[{"sshd_config_lines": {"ClientAliveInterval": ["1"]}}],
+    invalid_when=[("_ol8_alive_interval_invalid", "ClientAliveInterval is not a whole number (digits only) on every line sshd reads")])
+ssh("OL08-00-010200", "ClientAliveCountMax", "ssh_client_alive_count_ok", '_ol8_whole(v) == 1', ["1"], [["0"], ["3"], [], ["1", "3"]],
     "ClientAliveCountMax must be 1 (none conflicting)", "Set ClientAliveCountMax 1 in /etc/ssh/sshd_config",
-    "ClientAliveCountMax lines sshd reads")
+    "ClientAliveCountMax lines sshd reads",
+    invalid_when=[("_ol8_alive_count_invalid", "ClientAliveCountMax is not a whole number (digits only) on every line sshd reads")])
 
 # the SSH banner: Banner names one file (no conflicting lines) whose text is the DoW banner
 T.R("configuration_management", "OL08-00-010040", "ssh_banner_set", [("sshd_config_lines", "Banner"), ("ssh_banner_file", "text")],
-    ['vals := [trim_space(v) | some v in input.sshd_config_lines.Banner; is_string(v)]'.split("\n") +
+    ["is_array(input.sshd_config_lines.Banner)\nevery v in input.sshd_config_lines.Banner { is_string(v) }\n"
+     'vals := [trim_space(v) | some v in input.sshd_config_lines.Banner; is_string(v)]'.split("\n") +
      ["count(vals) > 0", "count({v | some v in vals}) == 1", 'not lower(vals[0]) == "none"',
       's := _str(["ssh_banner_file", "text"])', "_squash(s) == dod_banner"]],
     {"sshd_config_lines": {"Banner": ["/etc/issue"]}, "ssh_banner_file": {"text": rhel9_rules.RULES["RHEL-09-211020"]["green"]["login_banner"]["issue"]}},
-    [{"sshd_config_lines": {"Banner": []}}, {"sshd_config_lines": {"Banner": ["/etc/issue", "/etc/issue.net"]}},
+    [{"sshd_config_lines": {"Banner": []}}, {"sshd_config_lines": {"Banner": {"0": "/etc/issue"}}}, {"sshd_config_lines": {"Banner": ["/etc/issue", "/etc/issue.net"]}},
      {"ssh_banner_file": {"text": "Authorized users only."}}],
     "sshd must name one banner file (Banner, no conflicting lines) whose text is the Standard Mandatory DoW Notice and Consent Banner",
     "Set Banner /etc/issue in /etc/ssh/sshd_config and put the DoW banner text in that file",
@@ -325,6 +348,7 @@ T.helpers("configuration_management", r'''
 _fstab_entry(mp) := e if {
 	entries := input.fstab
 	is_array(entries)
+	every x in entries { trim_space(x.mount_point) != "" } # an entry that cannot be read may be the one that counts
 	some e in entries
 	e.mount_point == mp
 }
@@ -341,7 +365,7 @@ FSTAB = [{"mount_point": "/", "fs_type": "xfs", "options": "defaults"},
          {"mount_point": "/home", "fs_type": "ext4", "options": "rw,relatime,discard,data=ordered,nosuid,nodev,noexec"}]
 for sid, mp, name in [("OL08-00-010543", "/tmp", "tmp_separate_partition"), ("OL08-00-010541", "/var/log", "var_log_separate")]:
     T.R("configuration_management", sid, name, [("fstab",)], [[f'_fstab_entry("{mp}")']],
-        {"fstab": FSTAB}, [{"fstab": [e for e in FSTAB if e["mount_point"] != mp]}],
+        {"fstab": FSTAB}, [{"fstab": [e for e in FSTAB if e["mount_point"] != mp]}, {"fstab": FSTAB + [{"fs_type": "xfs"}]}],
         f"/etc/fstab must have a separate entry for {mp}", f"Create a separate file system for {mp} and add it to /etc/fstab",
         comment=f"an uncommented /etc/fstab entry mounting {mp} (grep {mp} /etc/fstab)")
 T.R("configuration_management", "OL08-00-010542", "var_log_audit_separate", [("fstab",), ("auditd_config", "log_file")],

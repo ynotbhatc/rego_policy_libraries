@@ -1105,13 +1105,14 @@ R("ssh_config", "RHEL-09-255155", "ssh_no_x11", [("ssh_config", "X11Forwarding")
   comment="effective sshd X11Forwarding", attest_alts=[['_attested("rhel_09_255155_x11_documented")']],
   pass_cases=[{"ssh_config": {"X11Forwarding": "yes"}, "attest": {"rhel_09_255155_x11_documented": True}}])
 
-# V2R10 check text: a finding only when it "does not have a value of "600" or less" (0 is not excluded); a negative
-# value is not a time sshd accepts, so it stays a finding
-num_rule("ssh_config", "RHEL-09-255100", "ssh_client_alive_interval_ok", ["ssh_config", "ClientAliveInterval"], 0, 600, 600, [601, -1, "10m", "600", "0"],
-         "sshd ClientAliveInterval must be set to 600 or less",
+# V2R10 check text: a finding only when it "does not have a value of "600" or less"; a negative value is not a time
+# sshd accepts, so it stays a finding. That wording admits 0, but sshd_config(5) says 0 turns the client-alive check off, so the
+# requirement's intent (terminate an idle session) does not: 1 to 600, as the AlmaLinux 9 STIG sets it
+num_rule("ssh_config", "RHEL-09-255100", "ssh_client_alive_interval_ok", ["ssh_config", "ClientAliveInterval"], 1, 600, 600, [601, -1, 0, "10m", "600", "0"],
+         "sshd ClientAliveInterval must be set from 1 to 600 (0 turns the check off)",
          "Set ClientAliveInterval 600 in /etc/ssh/sshd_config (or a drop-in) and restart sshd",
-         "effective sshd ClientAliveInterval (sshd -T)",
-         pass_cases=[{"ssh_config": {"ClientAliveInterval": 300}}, {"ssh_config": {"ClientAliveInterval": 0}}])
+         "effective sshd ClientAliveInterval (sshd -T); DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600",
+         pass_cases=[{"ssh_config": {"ClientAliveInterval": 300}}, {"ssh_config": {"ClientAliveInterval": 1}}])
 num_rule("ssh_config", "RHEL-09-255095", "ssh_client_alive_count_ok", ["ssh_config", "ClientAliveCountMax"], 1, 1, 1, [0, 3],
          "sshd ClientAliveCountMax must be 1", "Set ClientAliveCountMax 1 in /etc/ssh/sshd_config (or a drop-in) and restart sshd",
          "effective sshd ClientAliveCountMax (sshd -T)")

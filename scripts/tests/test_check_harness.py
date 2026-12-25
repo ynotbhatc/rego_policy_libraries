@@ -7,7 +7,7 @@ scripts/check_standard_releases.py.
 
 The scan tests parse Rego with OPA ($OPA, else `opa` on PATH) and are skipped when there is none.
 """
-import os, pathlib, shutil, sys, unittest
+import json, os, pathlib, shutil, sys, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -118,6 +118,18 @@ class DiscoveryFloorTest(unittest.TestCase):
         self.assertEqual(len(bad.discovery_floor({"entrypoints": bad.MIN_ENTRYPOINTS, "cases": bad.MIN_CASES - 1})), 1)
         self.assertEqual(len(bad.discovery_floor({"entrypoints": 0, "cases": 0})), 2)
         self.assertEqual(len(bad.discovery_floor({})), 2)
+        self.assertEqual(len(bad.discovery_floor({"entrypoints": bad.MIN_ENTRYPOINTS, "cases": bad.MIN_CASES,
+                                                  "library_gates": bad.MIN_GATES - 1})), 1)
+
+    def test_a_shard_has_a_floor_of_its_own(self):
+        self.assertEqual(len(bad.SHARD_MIN_CASES), bad.CI_SHARDS)
+        for i, floor in enumerate(bad.SHARD_MIN_CASES, 1):
+            ok = {"library_entrypoints": bad.MIN_ENTRYPOINTS, "entrypoints": 9, "cases": floor}
+            self.assertEqual(bad.discovery_floor(ok, (i, bad.CI_SHARDS)), [])
+            self.assertEqual(len(bad.discovery_floor(dict(ok, cases=floor - 1), (i, bad.CI_SHARDS))), 1)
+        workflow = (ROOT / ".github" / "workflows" / "opa-test.yml").read_text()
+        self.assertIn(f'SHARD="${{PART#harness-}}/{bad.CI_SHARDS}"', workflow)
+        self.assertTrue(all(f"harness-{i}" in workflow for i in range(1, bad.CI_SHARDS + 1)))
 
 
 class VerdictTest(unittest.TestCase):
@@ -176,14 +188,14 @@ class FixtureCaseTest(unittest.TestCase):
     def test_the_fixture_is_not_changed(self):
         self.assertEqual(self.FX["mod"]["mfa"], {"enabled": True, "root_login": False})
 
-    def test_sampling_is_stable_and_capped(self):
+    def test_a_bridge_gets_a_stable_sample(self):
         fx = {"m": {f"k{i}": True for i in range(200)} | {"other": 1}}
         src = " ".join(f"k{i}" for i in range(200))
-        a = [c for c, _ in bad.fixture_cases(fx, src) if c.startswith("boolopp:")]
-        self.assertEqual(len(a), bad.LEAF_CAP)
+        sample = lambda src: [c for c, *_ in bad.case_specs(fx, src, (), bad.BRIDGE_CAP, False) if c.startswith("boolopp:")]  # noqa: E731
+        a = sample(src)
+        self.assertEqual(len(a), bad.BRIDGE_CAP)
         fx["m"]["k_new"] = True
-        b = [c for c, _ in bad.fixture_cases(fx, src + " k_new") if c.startswith("boolopp:")]
-        self.assertLessEqual(len(set(a) ^ set(b)), 2)                   # one leaf more moves at most one case
+        self.assertLessEqual(len(set(a) ^ set(sample(src + " k_new"))), 2)      # one leaf more moves at most one case
 
 
 REGISTRY = """
@@ -254,3 +266,19 @@ class DeclaredTotalTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DroppedRowTest(unittest.TestCase):
+    """hides() sends only JSON documents to OPA: a dropped row has no value to put alone in a list (#468 shard 3)."""
+
+    def test_a_dropped_row_is_not_tried_as_the_only_row(self):
+        fx = {"items": [{"a": 1}, {"a": 2}]}
+        spec = {"c": ("e", "f", "drop", ("items", 1))}
+
+        def evaluate(docs):
+            for _, d in docs:
+                json.dumps(d)                        # the crash was here: the MISSING sentinel is not JSON
+            return [("ok", {"compliant": False}) for _ in docs]
+
+        found = bad.hides(["c"], spec, {"e": {"f": (None, None, fx)}}, evaluate, lambda e, q: ())
+        self.assertEqual(found, {})

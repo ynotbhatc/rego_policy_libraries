@@ -288,18 +288,24 @@ test_ol09_00_002347_fail_2 if {
 }
 
 test_ol09_00_002347_fail_3 if {
+	f := data.stig.oracle_linux_9.ssh_config.finding_ol09_00_002347 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": 0}})
+	f.status == "Open"
+	contains(f.detail, "OL09-00-002347: check failed")
+}
+
+test_ol09_00_002347_fail_4 if {
 	f := data.stig.oracle_linux_9.ssh_config.finding_ol09_00_002347 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": "10m"}})
 	f.status == "Open"
 	contains(f.detail, "OL09-00-002347: evidence invalid — ssh_config.ClientAliveInterval is not a number (got string)")
 }
 
-test_ol09_00_002347_fail_4 if {
+test_ol09_00_002347_fail_5 if {
 	f := data.stig.oracle_linux_9.ssh_config.finding_ol09_00_002347 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": "600"}})
 	f.status == "Open"
 	contains(f.detail, "OL09-00-002347: evidence invalid — ssh_config.ClientAliveInterval is not a number (got string)")
 }
 
-test_ol09_00_002347_fail_5 if {
+test_ol09_00_002347_fail_6 if {
 	f := data.stig.oracle_linux_9.ssh_config.finding_ol09_00_002347 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": "0"}})
 	f.status == "Open"
 	contains(f.detail, "OL09-00-002347: evidence invalid — ssh_config.ClientAliveInterval is not a number (got string)")
@@ -324,7 +330,7 @@ test_ol09_00_002347_pass_2 if {
 }
 
 test_ol09_00_002347_pass_3 if {
-	data.stig.oracle_linux_9.ssh_config.status_ol09_00_002347 == "Not_a_Finding" with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": 0}})
+	data.stig.oracle_linux_9.ssh_config.status_ol09_00_002347 == "Not_a_Finding" with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": 1}})
 }
 
 test_ol09_00_002345_pass if {

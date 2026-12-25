@@ -21,8 +21,18 @@ import rego.v1
 # CIS Benchmark - Network Configuration
 # Section 3: Network Configuration
 
-# Sysctl facts arrive as numbers or strings ("0"); compare numerically.
-sysctl_eq(actual, want) if to_number(actual) == want
+# Sysctl facts arrive as numbers or as the text /proc/sys and `sysctl -n` print ("0"); both are compared as numbers.
+# Nothing else is a value: to_number alone reads null as 0 and true as 1.
+sysctl_eq(actual, want) if {
+	is_number(actual)
+	actual == want
+}
+
+sysctl_eq(actual, want) if {
+	is_string(actual)
+	regex.match(`^\s*[0-9]+\s*$`, actual)
+	to_number(trim_space(actual)) == want
+}
 
 # CIS 3.1.1 - Disable IPv6
 default ipv6_disabled := false
@@ -35,6 +45,7 @@ ipv6_disabled if {
 default wireless_disabled := false
 
 wireless_disabled if {
+	is_array(input.wireless_interfaces)
 	count(input.wireless_interfaces) == 0
 }
 

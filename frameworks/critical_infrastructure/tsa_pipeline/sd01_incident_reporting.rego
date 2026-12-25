@@ -6,14 +6,14 @@
 #   source: tsa
 #   domains: [ot, pipeline]
 #   coverage:
-#     checks: 18
+#     checks: 19
 #     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package tsa_pipeline.sd01_reporting
 
 import rego.v1
@@ -97,13 +97,32 @@ declared_categories := {c | some c in object.get(facts, ["incident_reporting", "
 
 declared_report_fields := {f | some f in object.get(facts, ["incident_reporting", "required_report_fields"], [])}
 
-incidents := [i |
-	some i in object.get(facts, ["incident_reporting", "incidents"], [])
-	is_object(i)
-]
+# The entries of an evidence list. An entry that is not an object (null, a text) becomes one without facts, so each
+# requirement on the entries finds its fact missing and names the entry, instead of the entry being skipped.
+_entries(path) := [_entry(i, e) | some i, e in object.get(facts, path, [])]
+
+_entry(i, e) := e if {
+	is_object(e)
+} else := {"id": label, "name": label, "description": label} if {
+	label := sprintf("<entry %v: not an object, got %s>", [i, type_name(e)])
+}
+
+incidents := _entries(["incident_reporting", "incidents"])
 
 incident_id(i) := id if {
 	id := object.get(i, "id", "unidentified")
+}
+
+# The lists themselves: absent, null, a text or an object is evidence that was not collected, [] says there are none.
+_required_lists := [
+	[["incident_reporting", "incidents"], "II.C.3"],
+]
+
+violations contains msg if {
+	some [path, paragraph] in _required_lists
+	value := object.get(facts, path, null)
+	not is_array(value)
+	msg := sprintf("TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none", [paragraph, concat(".", path), type_name(value)])
 }
 
 # ── II.C.2 — Reportable incident categories ──────────────────────────────────
@@ -206,8 +225,8 @@ violations contains msg if {
 	some i in incidents
 	object.get(i, "reported_to_cisa", null) == true
 	value := object.get(i, "hours_to_report", null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-01G II.C.3: evidence missing - incident '%s' is reported to CISA but has no numeric hours_to_report (got %s), so reporting within 72 hours of identification cannot be shown", [incident_id(i), type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-01G II.C.3: evidence missing - incident '%s' is reported to CISA but has no measured hours_to_report (got %s), so reporting within 72 hours of identification cannot be shown", [incident_id(i), _got(value)])
 }
 
 violations contains msg if {
@@ -220,8 +239,8 @@ violations contains msg if {
 	some i in incidents
 	object.get(i, "initial_report_incomplete", null) == true
 	value := object.get(i, "supplemental_hours_after_available", null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-01G II.C.5.f: evidence missing - incident '%s' had an incomplete initial report but has no numeric supplemental_hours_after_available (got %s), so the 24-hour supplement cannot be shown", [incident_id(i), type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-01G II.C.5.f: evidence missing - incident '%s' had an incomplete initial report but has no measured supplemental_hours_after_available (got %s), so the 24-hour supplement cannot be shown", [incident_id(i), _got(value)])
 }
 
 # ---------------------------------------------------------------------------
@@ -229,6 +248,16 @@ violations contains msg if {
 # absent, null or not a boolean fails its check, and the finding names the
 # evidence problem.
 # ---------------------------------------------------------------------------
+
+# A measurement: a number, and not a negative one.
+_measured(value) if {
+	is_number(value)
+	value >= 0
+}
+
+_got(value) := sprintf("%v", [value]) if {
+	is_number(value)
+} else := type_name(value)
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

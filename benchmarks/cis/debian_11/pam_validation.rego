@@ -49,6 +49,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 violations := array.concat(
 	array.concat([v | some v in pwquality_violations], [v | some v in faillock_violations]),
 	array.concat([v | some v in password_aging_violations], [v | some v in account_violations]),
@@ -157,43 +167,39 @@ faillock_violations contains msg if {
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	is_number(input.pam.faillock_deny)
-	input.pam.faillock_deny > 5
-	msg := sprintf("CIS 5.4.2: Account lockout threshold is %d attempts, should be 5 or less", [input.pam.faillock_deny])
+	number_of(input.pam.faillock_deny) > 5
+	msg := sprintf("CIS 5.4.2: Account lockout threshold is %d attempts, should be 5 or less", [number_of(input.pam.faillock_deny)])
 }
 
 # deny = 0 (or a negative number) never locks the account: the lockout is off
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	is_number(input.pam.faillock_deny)
-	input.pam.faillock_deny < 1
-	msg := sprintf("CIS 5.4.2: Account lockout threshold is %v, which disables the lockout; should be 1 to 5", [input.pam.faillock_deny])
+	number_of(input.pam.faillock_deny) < 1
+	msg := sprintf("CIS 5.4.2: Account lockout threshold is %v, which disables the lockout; should be 1 to 5", [number_of(input.pam.faillock_deny)])
 }
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	not is_number(object.get(input_doc, ["pam", "faillock_deny"], 0))
+	not number_of(object.get(input_doc, ["pam", "faillock_deny"], 0))
 	msg := "CIS 5.4.2: evidence missing — pam.faillock_deny is not a number"
 }
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	is_number(input.pam.faillock_unlock_time)
-	input.pam.faillock_unlock_time > 0
-	input.pam.faillock_unlock_time < 900
-	msg := sprintf("CIS 5.4.2: Account unlock time is %d seconds, should be 900 or more (or 0 for never)", [input.pam.faillock_unlock_time])
+	number_of(input.pam.faillock_unlock_time) > 0
+	number_of(input.pam.faillock_unlock_time) < 900
+	msg := sprintf("CIS 5.4.2: Account unlock time is %d seconds, should be 900 or more (or 0 for never)", [number_of(input.pam.faillock_unlock_time)])
 }
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	is_number(input.pam.faillock_unlock_time)
-	input.pam.faillock_unlock_time < 0
-	msg := sprintf("CIS 5.4.2: Account unlock time is %v, which is not a valid time; should be 900 or more (or 0 for never)", [input.pam.faillock_unlock_time])
+	number_of(input.pam.faillock_unlock_time) < 0
+	msg := sprintf("CIS 5.4.2: Account unlock time is %v, which is not a valid time; should be 900 or more (or 0 for never)", [number_of(input.pam.faillock_unlock_time)])
 }
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	not is_number(object.get(input_doc, ["pam", "faillock_unlock_time"], 0))
+	not number_of(object.get(input_doc, ["pam", "faillock_unlock_time"], 0))
 	msg := "CIS 5.4.2: evidence missing — pam.faillock_unlock_time is not a number"
 }
 
@@ -205,14 +211,13 @@ faillock_violations contains msg if {
 
 faillock_violations contains msg if {
 	input.pam.remember_configured == true
-	is_number(input.pam.remember_count)
-	input.pam.remember_count < 24
-	msg := sprintf("CIS 5.4.3: Password history remembers only %d passwords, should be 24 or more", [input.pam.remember_count])
+	number_of(input.pam.remember_count) < 24
+	msg := sprintf("CIS 5.4.3: Password history remembers only %d passwords, should be 24 or more", [number_of(input.pam.remember_count)])
 }
 
 faillock_violations contains msg if {
 	input.pam.remember_configured == true
-	not is_number(object.get(input_doc, ["pam", "remember_count"], 0))
+	not number_of(object.get(input_doc, ["pam", "remember_count"], 0))
 	msg := "CIS 5.4.3: evidence missing — pam.remember_count is not a number"
 }
 
@@ -230,62 +235,56 @@ hash_ok if {
 
 # CIS 5.5.1: checked condition — minimum days between password changes
 password_aging_violations contains msg if {
-	is_number(input.pam.pass_min_days)
-	input.pam.pass_min_days < 1
-	msg := sprintf("CIS 5.5.1: PASS_MIN_DAYS is %d, should be 1 or more", [input.pam.pass_min_days])
+	number_of(input.pam.pass_min_days) < 1
+	msg := sprintf("CIS 5.5.1: PASS_MIN_DAYS is %d, should be 1 or more", [number_of(input.pam.pass_min_days)])
 }
 
 password_aging_violations contains msg if {
-	not is_number(object.get(input_doc, ["pam", "pass_min_days"], 0))
+	not number_of(object.get(input_doc, ["pam", "pass_min_days"], 0))
 	msg := "CIS 5.5.1: evidence missing — pam.pass_min_days is not a number"
 }
 
 # CIS 5.5.2: password expiration must be 1 to 365 days
 password_aging_violations contains msg if {
-	is_number(input.pam.pass_max_days)
-	input.pam.pass_max_days > 365
-	msg := sprintf("CIS 5.5.2: PASS_MAX_DAYS is %d, should be 365 or less", [input.pam.pass_max_days])
+	number_of(input.pam.pass_max_days) > 365
+	msg := sprintf("CIS 5.5.2: PASS_MAX_DAYS is %d, should be 365 or less", [number_of(input.pam.pass_max_days)])
 }
 
 # -1 switches password expiry off and 0 is not a usable maximum age
 password_aging_violations contains msg if {
-	is_number(input.pam.pass_max_days)
-	input.pam.pass_max_days < 1
-	msg := sprintf("CIS 5.5.2: PASS_MAX_DAYS is %v, which disables password expiry; should be 1 to 365", [input.pam.pass_max_days])
+	number_of(input.pam.pass_max_days) < 1
+	msg := sprintf("CIS 5.5.2: PASS_MAX_DAYS is %v, which disables password expiry; should be 1 to 365", [number_of(input.pam.pass_max_days)])
 }
 
 password_aging_violations contains msg if {
-	not is_number(object.get(input_doc, ["pam", "pass_max_days"], 0))
+	not number_of(object.get(input_doc, ["pam", "pass_max_days"], 0))
 	msg := "CIS 5.5.2: evidence missing — pam.pass_max_days is not a number"
 }
 
 # CIS 5.5.3: password expiration warning days must be 7 or more
 password_aging_violations contains msg if {
-	is_number(input.pam.pass_warn_age)
-	input.pam.pass_warn_age < 7
-	msg := sprintf("CIS 5.5.3: PASS_WARN_AGE is %d, should be 7 or more", [input.pam.pass_warn_age])
+	number_of(input.pam.pass_warn_age) < 7
+	msg := sprintf("CIS 5.5.3: PASS_WARN_AGE is %d, should be 7 or more", [number_of(input.pam.pass_warn_age)])
 }
 
 password_aging_violations contains msg if {
-	not is_number(object.get(input_doc, ["pam", "pass_warn_age"], 0))
+	not number_of(object.get(input_doc, ["pam", "pass_warn_age"], 0))
 	msg := "CIS 5.5.3: evidence missing — pam.pass_warn_age is not a number"
 }
 
 # CIS 5.5.4: inactive password lock must be 0 to 45 days (-1 switches it off)
 account_violations contains msg if {
-	is_number(input.pam.inactive_days)
-	input.pam.inactive_days > 45
-	msg := sprintf("CIS 5.5.4: INACTIVE is %d days, should be 45 or less", [input.pam.inactive_days])
+	number_of(input.pam.inactive_days) > 45
+	msg := sprintf("CIS 5.5.4: INACTIVE is %d days, should be 45 or less", [number_of(input.pam.inactive_days)])
 }
 
 account_violations contains msg if {
-	is_number(input.pam.inactive_days)
-	input.pam.inactive_days < 0
+	number_of(input.pam.inactive_days) < 0
 	msg := "CIS 5.5.4: INACTIVE is not set (-1), inactive accounts will never be locked"
 }
 
 account_violations contains msg if {
-	not is_number(object.get(input_doc, ["pam", "inactive_days"], 0))
+	not number_of(object.get(input_doc, ["pam", "inactive_days"], 0))
 	msg := "CIS 5.5.4: evidence missing — pam.inactive_days is not a number"
 }
 
@@ -309,22 +308,20 @@ account_violations contains msg if {
 
 account_violations contains msg if {
 	input.pam.tmout_configured == true
-	is_number(input.pam.tmout_value)
-	input.pam.tmout_value > 900
-	msg := sprintf("CIS 5.5.x: TMOUT is %d seconds, should be 900 or less", [input.pam.tmout_value])
+	number_of(input.pam.tmout_value) > 900
+	msg := sprintf("CIS 5.5.x: TMOUT is %d seconds, should be 900 or less", [number_of(input.pam.tmout_value)])
 }
 
 # TMOUT=0 switches the shell timeout off
 account_violations contains msg if {
 	input.pam.tmout_configured == true
-	is_number(input.pam.tmout_value)
-	input.pam.tmout_value < 1
-	msg := sprintf("CIS 5.5.x: TMOUT is %v, which disables the session timeout; should be 1 to 900", [input.pam.tmout_value])
+	number_of(input.pam.tmout_value) < 1
+	msg := sprintf("CIS 5.5.x: TMOUT is %v, which disables the session timeout; should be 1 to 900", [number_of(input.pam.tmout_value)])
 }
 
 account_violations contains msg if {
 	input.pam.tmout_configured == true
-	not is_number(object.get(input_doc, ["pam", "tmout_value"], 0))
+	not number_of(object.get(input_doc, ["pam", "tmout_value"], 0))
 	msg := "CIS 5.5.x: evidence missing — pam.tmout_value is not a number"
 }
 

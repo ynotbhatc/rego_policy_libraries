@@ -607,12 +607,18 @@ test_ol08_00_010040_fail_1 if {
 }
 
 test_ol08_00_010040_fail_2 if {
-	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010040 with input as object.union(green_fixture, {"sshd_config_lines": {"Banner": ["/etc/issue", "/etc/issue.net"]}})
+	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010040 with input as object.union(green_fixture, {"sshd_config_lines": {"Banner": {"0": "/etc/issue"}}})
 	f.status == "Open"
 	contains(f.detail, "OL08-00-010040: check failed")
 }
 
 test_ol08_00_010040_fail_3 if {
+	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010040 with input as object.union(green_fixture, {"sshd_config_lines": {"Banner": ["/etc/issue", "/etc/issue.net"]}})
+	f.status == "Open"
+	contains(f.detail, "OL08-00-010040: check failed")
+}
+
+test_ol08_00_010040_fail_4 if {
 	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010040 with input as object.union(green_fixture, {"ssh_banner_file": {"text": "Authorized users only."}})
 	f.status == "Open"
 	contains(f.detail, "OL08-00-010040: check failed")
@@ -640,6 +646,12 @@ test_ol08_00_010543_fail_1 if {
 	contains(f.detail, "OL08-00-010543: check failed")
 }
 
+test_ol08_00_010543_fail_2 if {
+	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010543 with input as object.union(green_fixture, {"fstab": [{"mount_point": "/", "fs_type": "xfs", "options": "defaults"}, {"mount_point": "/tmp", "fs_type": "xfs", "options": "defaults,nodev,nosuid,noexec"}, {"mount_point": "/var/log", "fs_type": "xfs", "options": "defaults,nodev,nosuid,noexec"}, {"mount_point": "/var/log/audit", "fs_type": "ext4", "options": "defaults"}, {"mount_point": "/home", "fs_type": "ext4", "options": "rw,relatime,discard,data=ordered,nosuid,nodev,noexec"}, {"fs_type": "xfs"}]})
+	f.status == "Open"
+	contains(f.detail, "OL08-00-010543: check failed")
+}
+
 test_ol08_00_010543_evidence_missing_1 if {
 	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010543 with input as json.remove(green_fixture, [["fstab"]])
 	f.status == "Open"
@@ -652,6 +664,12 @@ test_ol08_00_010541_pass if {
 
 test_ol08_00_010541_fail_1 if {
 	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010541 with input as object.union(green_fixture, {"fstab": [{"mount_point": "/", "fs_type": "xfs", "options": "defaults"}, {"mount_point": "/tmp", "fs_type": "xfs", "options": "defaults,nodev,nosuid,noexec"}, {"mount_point": "/var/log/audit", "fs_type": "ext4", "options": "defaults"}, {"mount_point": "/home", "fs_type": "ext4", "options": "rw,relatime,discard,data=ordered,nosuid,nodev,noexec"}]})
+	f.status == "Open"
+	contains(f.detail, "OL08-00-010541: check failed")
+}
+
+test_ol08_00_010541_fail_2 if {
+	f := data.stig.oracle_linux_8.configuration_management.finding_ol08_00_010541 with input as object.union(green_fixture, {"fstab": [{"mount_point": "/", "fs_type": "xfs", "options": "defaults"}, {"mount_point": "/tmp", "fs_type": "xfs", "options": "defaults,nodev,nosuid,noexec"}, {"mount_point": "/var/log", "fs_type": "xfs", "options": "defaults,nodev,nosuid,noexec"}, {"mount_point": "/var/log/audit", "fs_type": "ext4", "options": "defaults"}, {"mount_point": "/home", "fs_type": "ext4", "options": "rw,relatime,discard,data=ordered,nosuid,nodev,noexec"}, {"fs_type": "xfs"}]})
 	f.status == "Open"
 	contains(f.detail, "OL08-00-010541: check failed")
 }

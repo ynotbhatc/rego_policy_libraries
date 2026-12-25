@@ -780,6 +780,7 @@ junos,junos-ex list:name security/authentication-key-chains/key-chain
 junos,junos-ex list:name security/authentication-key-chains/key-chain/0/key
 junos,junos-ex enum security/authentication-key-chains/key-chain/0/key/0/algorithm
 junos,junos-ex number security/authentication-key-chains/key-chain/0/key/0/name
+junos,junos-ex text security/authentication-key-chains/key-chain/0/key/0/secret
 junos,junos-ex text security/authentication-key-chains/key-chain/0/key/0/start-time
 junos,junos-ex text security/authentication-key-chains/key-chain/0/name
 junos-es container security/idp

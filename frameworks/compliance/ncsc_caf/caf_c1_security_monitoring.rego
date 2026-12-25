@@ -219,6 +219,7 @@ default _c1c_signatures_current := false
 
 _c1c_signatures_current if {
 	is_number(input.security_monitoring.alerting.signature_age_hours)
+	input.security_monitoring.alerting.signature_age_hours >= 0
 	input.security_monitoring.alerting.signature_age_hours <= 24
 }
 
@@ -226,6 +227,7 @@ default _c1c_signatures_acceptable := false
 
 _c1c_signatures_acceptable if {
 	is_number(input.security_monitoring.alerting.signature_age_hours)
+	input.security_monitoring.alerting.signature_age_hours >= 0
 	input.security_monitoring.alerting.signature_age_hours <= 72
 }
 
@@ -239,6 +241,7 @@ default _c1c_ioc_feeds_current := false
 
 _c1c_ioc_feeds_current if {
 	is_number(input.security_monitoring.alerting.ioc_feed_age_hours)
+	input.security_monitoring.alerting.ioc_feed_age_hours >= 0
 	input.security_monitoring.alerting.ioc_feed_age_hours <= 24
 }
 
@@ -246,6 +249,7 @@ default _c1c_ioc_feeds_acceptable := false
 
 _c1c_ioc_feeds_acceptable if {
 	is_number(input.security_monitoring.alerting.ioc_feed_age_hours)
+	input.security_monitoring.alerting.ioc_feed_age_hours >= 0
 	input.security_monitoring.alerting.ioc_feed_age_hours <= 72
 }
 
@@ -310,6 +314,7 @@ default _c1d_mean_triage_fast := false
 
 _c1d_mean_triage_fast if {
 	is_number(input.security_monitoring.alert_triage.mean_triage_hours)
+	input.security_monitoring.alert_triage.mean_triage_hours >= 0
 	input.security_monitoring.alert_triage.mean_triage_hours <= 4
 }
 
@@ -317,6 +322,7 @@ default _c1d_mean_triage_acceptable := false
 
 _c1d_mean_triage_acceptable if {
 	is_number(input.security_monitoring.alert_triage.mean_triage_hours)
+	input.security_monitoring.alert_triage.mean_triage_hours >= 0
 	input.security_monitoring.alert_triage.mean_triage_hours <= 24
 }
 
@@ -392,6 +398,7 @@ default _c1f_feeds_current := false
 
 _c1f_feeds_current if {
 	is_number(input.security_monitoring.threat_intel.last_update_hours)
+	input.security_monitoring.threat_intel.last_update_hours >= 0
 	input.security_monitoring.threat_intel.last_update_hours <= 24
 }
 
@@ -399,6 +406,7 @@ default _c1f_feeds_acceptable := false
 
 _c1f_feeds_acceptable if {
 	is_number(input.security_monitoring.threat_intel.last_update_hours)
+	input.security_monitoring.threat_intel.last_update_hours >= 0
 	input.security_monitoring.threat_intel.last_update_hours <= 72
 }
 

@@ -6,7 +6,7 @@
 #   source: aac
 #   domains: [cicd]
 #   coverage:
-#     checks: 34
+#     checks: 37
 #     cited: 0
 #     density: gate
 #     basis: role
@@ -116,6 +116,46 @@ violations contains sprintf("Evidence: job '%s' step %d: %s is not a string (got
 }
 
 _github_actions if object.get(_input, ["_metadata", "pipeline_type"], "github_actions") == "github_actions"
+
+# A GitHub Actions step runs an action (`uses`) or a command (`run`); one with neither is not a step GitHub accepts,
+# and every step rule below would skip it.
+violations contains sprintf("Evidence: job '%s' step %d has neither uses nor run — the step was not evaluated", [job_name, i]) if {
+	_github_actions
+	some job_name, job in _jobs
+	is_array(job.steps)
+	some i, step in job.steps
+	is_object(step)
+	not "uses" in object.keys(step)
+	not "run" in object.keys(step)
+}
+
+# `permissions` is `read-all`, `write-all` or a mapping of scope to read, write or none; `{}` grants nothing and a scope
+# left out of the mapping is none (GitHub, workflow syntax, permissions). Anything else cannot be read as a grant.
+# A null `permissions` is read as not set, as the rule on explicit job permissions below reads it.
+_permission_levels := {"read", "write", "none"}
+
+_permission_holders contains ["the workflow", _input.permissions] if _input.permissions != null
+
+_permission_holders contains [sprintf("job '%s'", [job_name]), job.permissions] if {
+	some job_name, job in _jobs
+	is_object(job)
+	job.permissions != null
+}
+
+violations contains sprintf("Evidence: permissions of %s is not read-all, write-all or a mapping of scopes (got %s) — the grant was not evaluated", [who, type_name(p)]) if {
+	_github_actions
+	some [who, p] in _permission_holders
+	not is_object(p)
+	not p in {"read-all", "write-all"}
+}
+
+violations contains sprintf("Evidence: permissions of %s: %s is not read, write or none — the grant was not evaluated", [who, scope]) if {
+	_github_actions
+	some [who, p] in _permission_holders
+	is_object(p)
+	some scope, level in p
+	not level in _permission_levels
+}
 
 violations contains sprintf("Evidence: job '%s' has no runs-on — the runner is missing or is not a string, a list of labels or a {group, labels} mapping, so runner governance was not evaluated", [job_name]) if {
 	_github_actions

@@ -47,7 +47,7 @@ api_gateway_session_management if {
 api_gateway_rbac if {
 	input.mdms.api_gateway.authorization.rbac_enabled == true
 	input.mdms.api_gateway.authorization.default_deny == true
-	count(input.mdms.api_gateway.authorization.roles) > 0
+	_listed(input.mdms.api_gateway.authorization.roles)
 }
 
 # TLS 1.2 minimum — no legacy protocol support
@@ -305,4 +305,15 @@ compliance_report := {
 	"total_violations": count(violations),
 	"compliant": compliant,
 	"violations": violations,
+}
+
+# An evidence list: an array with at least one entry, and each entry states something. count() is also above 0 for a
+# text, an object and [null].
+_listed(value) if {
+	is_array(value)
+	count(value) > 0
+	every entry in value {
+		not entry in {null, ""}
+		not entry in [[], {}]
+	}
 }

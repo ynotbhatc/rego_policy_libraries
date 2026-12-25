@@ -2818,84 +2818,139 @@ finding_alma_09_051830 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_alma_09_004970,
-	finding_alma_09_005080,
-	finding_alma_09_005190,
-	finding_alma_09_005300,
-	finding_alma_09_005410,
-	finding_alma_09_005960,
-	finding_alma_09_006070,
-	finding_alma_09_007280,
-	finding_alma_09_041490,
-	finding_alma_09_045670,
-	finding_alma_09_046000,
-	finding_alma_09_046880,
-	finding_alma_09_047100,
-	finding_alma_09_047540,
-	finding_alma_09_047650,
-	finding_alma_09_047760,
-	finding_alma_09_047870,
-	finding_alma_09_048090,
-	finding_alma_09_048200,
-	finding_alma_09_048310,
-	finding_alma_09_048420,
-	finding_alma_09_048530,
-	finding_alma_09_048640,
-	finding_alma_09_048750,
-	finding_alma_09_048860,
-	finding_alma_09_048970,
-	finding_alma_09_049080,
-	finding_alma_09_049190,
-	finding_alma_09_049300,
-	finding_alma_09_049410,
-	finding_alma_09_049520,
-	finding_alma_09_049630,
-	finding_alma_09_049740,
-	finding_alma_09_049850,
-	finding_alma_09_049960,
-	finding_alma_09_050070,
-	finding_alma_09_050180,
-	finding_alma_09_050290,
-	finding_alma_09_050400,
-	finding_alma_09_050510,
-	finding_alma_09_050620,
-	finding_alma_09_050730,
-	finding_alma_09_050840,
-	finding_alma_09_050950,
-	finding_alma_09_051060,
-	finding_alma_09_051170,
-	finding_alma_09_051280,
-	finding_alma_09_051285,
-	finding_alma_09_051390,
-	finding_alma_09_052050,
-	finding_alma_09_052160,
-	finding_alma_09_052270,
-	finding_alma_09_052380,
-	finding_alma_09_053260,
-	finding_alma_09_053370,
-	finding_alma_09_053480,
-	finding_alma_09_053590,
-	finding_alma_09_053810,
-	finding_alma_09_054690,
-	finding_alma_09_054910,
-	finding_alma_09_056780,
-	finding_alma_09_057110,
-	finding_alma_09_053920,
-	finding_alma_09_054030,
-	finding_alma_09_054140,
-	finding_alma_09_046660,
-	finding_alma_09_046220,
-	finding_alma_09_046330,
-	finding_alma_09_046440,
-	finding_alma_09_046770,
-	finding_alma_09_048865,
-	finding_alma_09_052490,
-	finding_alma_09_054580,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "audit_rules[]" if {
+	some v1 in input.audit_rules
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "audit_rules_file[]" if {
+	some v1 in input.audit_rules_file
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "packages" if {
+	v := input.packages
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "packages.postfix" if {
+	v := input.packages.postfix
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "postfix.root_alias" if {
+	v := input.postfix.root_alias
+	not type_name(v) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"audit_rules[]": {"ALMA-09-007280", "ALMA-09-046000", "ALMA-09-046220", "ALMA-09-046330", "ALMA-09-046440", "ALMA-09-046660", "ALMA-09-047650", "ALMA-09-047760", "ALMA-09-047870", "ALMA-09-048530", "ALMA-09-048640", "ALMA-09-048750", "ALMA-09-048860", "ALMA-09-048865", "ALMA-09-048970", "ALMA-09-049190", "ALMA-09-049300", "ALMA-09-049410", "ALMA-09-049520", "ALMA-09-049630", "ALMA-09-049740", "ALMA-09-050070", "ALMA-09-050180", "ALMA-09-050290", "ALMA-09-050400", "ALMA-09-050510", "ALMA-09-050620", "ALMA-09-050730", "ALMA-09-050840", "ALMA-09-050950", "ALMA-09-051170", "ALMA-09-051280", "ALMA-09-051285", "ALMA-09-051390"},
+	"audit_rules_file[]": {"ALMA-09-004970", "ALMA-09-005080", "ALMA-09-005190", "ALMA-09-005300", "ALMA-09-005410", "ALMA-09-005960", "ALMA-09-006070", "ALMA-09-046770", "ALMA-09-047540", "ALMA-09-048090", "ALMA-09-048200", "ALMA-09-048310", "ALMA-09-048420", "ALMA-09-049080", "ALMA-09-049850", "ALMA-09-049960", "ALMA-09-051060", "ALMA-09-056780", "ALMA-09-057110"},
+	"packages": {"ALMA-09-047100", "ALMA-09-052160", "ALMA-09-053920"},
+	"packages.postfix": {"ALMA-09-053920"},
+	"postfix.root_alias": {"ALMA-09-053920"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_004970,
+		finding_alma_09_005080,
+		finding_alma_09_005190,
+		finding_alma_09_005300,
+		finding_alma_09_005410,
+		finding_alma_09_005960,
+		finding_alma_09_006070,
+		finding_alma_09_007280,
+		finding_alma_09_041490,
+		finding_alma_09_045670,
+		finding_alma_09_046000,
+		finding_alma_09_046880,
+		finding_alma_09_047100,
+		finding_alma_09_047540,
+		finding_alma_09_047650,
+		finding_alma_09_047760,
+		finding_alma_09_047870,
+		finding_alma_09_048090,
+		finding_alma_09_048200,
+		finding_alma_09_048310,
+		finding_alma_09_048420,
+		finding_alma_09_048530,
+		finding_alma_09_048640,
+		finding_alma_09_048750,
+		finding_alma_09_048860,
+		finding_alma_09_048970,
+		finding_alma_09_049080,
+		finding_alma_09_049190,
+		finding_alma_09_049300,
+		finding_alma_09_049410,
+		finding_alma_09_049520,
+		finding_alma_09_049630,
+		finding_alma_09_049740,
+		finding_alma_09_049850,
+		finding_alma_09_049960,
+		finding_alma_09_050070,
+		finding_alma_09_050180,
+		finding_alma_09_050290,
+		finding_alma_09_050400,
+		finding_alma_09_050510,
+		finding_alma_09_050620,
+		finding_alma_09_050730,
+		finding_alma_09_050840,
+		finding_alma_09_050950,
+		finding_alma_09_051060,
+		finding_alma_09_051170,
+		finding_alma_09_051280,
+		finding_alma_09_051285,
+		finding_alma_09_051390,
+		finding_alma_09_052050,
+		finding_alma_09_052160,
+		finding_alma_09_052270,
+		finding_alma_09_052380,
+		finding_alma_09_053260,
+		finding_alma_09_053370,
+		finding_alma_09_053480,
+		finding_alma_09_053590,
+		finding_alma_09_053810,
+		finding_alma_09_054690,
+		finding_alma_09_054910,
+		finding_alma_09_056780,
+		finding_alma_09_057110,
+		finding_alma_09_053920,
+		finding_alma_09_054030,
+		finding_alma_09_054140,
+		finding_alma_09_046660,
+		finding_alma_09_046220,
+		finding_alma_09_046330,
+		finding_alma_09_046440,
+		finding_alma_09_046770,
+		finding_alma_09_048865,
+		finding_alma_09_052490,
+		finding_alma_09_054580,
+	]
 ]
 
-cat_iii_findings := [
-	finding_alma_09_051830,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_051830,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

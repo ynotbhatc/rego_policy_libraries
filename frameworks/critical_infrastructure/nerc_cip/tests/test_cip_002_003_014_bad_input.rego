@@ -100,7 +100,7 @@ test_cip_003_untyped_categorization_shows_no_class_absent if {
 	cip_003.required_policy_areas_covered with input as low
 
 	# the same row with a categorization that is not high / medium / low: every part applies
-	every bad in [null, 5, true, "LOW", "none"] {
+	every bad in [null, 5, true, "lowest", "none"] {
 		inp := {"bes_cyber_systems": [{"system_id": "S1", "impact_categorization": bad}]}
 		not cip_003.inventory_present with input as inp
 		not cip_003.high_medium_systems_absent with input as inp

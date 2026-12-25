@@ -391,19 +391,62 @@ finding_rhel_10_701280 := {
 	"fix_text": "Add a [certmap/<domain>/<rule>] section with matchrule and maprule to /etc/sssd/sssd.conf",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "openssl_cnf.lines[]" if {
+	some v1 in input.openssl_cnf.lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sssd.certmap_rules[]" if {
+	some v1 in input.sssd.certmap_rules
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sssd_ca_db.certificates[]" if {
+	some v1 in input.sssd_ca_db.certificates
+	not type_name(v1) in {"object"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"openssl_cnf.lines[]": {"RHEL-10-300085"},
+	"sssd.certmap_rules[]": {"RHEL-10-701280"},
+	"sssd_ca_db.certificates[]": {"RHEL-10-701270"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_10_300090,
-	finding_rhel_10_300085,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_300090,
+		finding_rhel_10_300085,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_10_701270,
-	finding_rhel_10_701230,
-	finding_rhel_10_701280,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_701270,
+		finding_rhel_10_701230,
+		finding_rhel_10_701280,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

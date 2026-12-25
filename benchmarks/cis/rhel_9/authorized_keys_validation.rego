@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 20
+#     checks: 27
 #     cited: 3
 #     density: sized
 #     basis: size
@@ -106,6 +106,16 @@ mode_unreadable(m) if {
 # group (020) or world (002) write bit set
 group_or_world_writable(mode) if bits.and(octal(mode), 18) != 0
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 deprecated_key_type(t) if {
 	deprecated := {"ssh-dss", "ssh-dsa", "ecdsa-sha2-nistp192"}
 	deprecated[t]
@@ -187,13 +197,42 @@ violations contains msg if {
 	)
 }
 
+# The key type decides which strength rule applies (RSA bits, deprecated DSA / P-192). A type that is not an
+# OpenSSH public key type cannot be judged, so it is a finding rather than a key that no strength rule reads.
+_ssh_key_types := {
+	"ssh-rsa", "ssh-ed25519", "ssh-dss", "ssh-dsa", "ecdsa-sha2-nistp192", "ecdsa-sha2-nistp256",
+	"ecdsa-sha2-nistp384", "ecdsa-sha2-nistp521", "sk-ssh-ed25519@openssh.com", "sk-ecdsa-sha2-nistp256@openssh.com",
+}
+
+known_ssh_key_type(t) if t in _ssh_key_types
+
+# an OpenSSH certificate of a known key type: ssh-rsa-cert-v01@openssh.com, sk-ssh-ed25519-cert-v01@openssh.com
+known_ssh_key_type(t) if {
+	endswith(t, "-cert-v01@openssh.com")
+	base := trim_suffix(t, "-cert-v01@openssh.com")
+	some k in {base, concat("", [base, "@openssh.com"])}
+	k in _ssh_key_types
+}
+
+violations contains msg if {
+	some entry in input.authorized_keys.files
+	some key in entry.keys
+	t := key.type
+	is_string(t)
+	trim_space(t) != ""
+	not known_ssh_key_type(t)
+	msg := sprintf(
+		"NIST SC-13: evidence invalid — %v holds a key of type %s, which is not an OpenSSH key type (user: %v): its strength cannot be judged",
+		[object.get(entry, "path", "unknown"), json.marshal(t), object.get(entry, "user", "unknown")],
+	)
+}
+
 # RSA keys below 2048 bits do not meet NIST SP 800-131A minimum
 violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
 	key.type == "ssh-rsa"
-	is_number(key.bits)
-	key.bits < 2048
+	number_of(key.bits) < 2048
 	msg := sprintf(
 		"NIST SC-13: RSA key in %v is %v bits (user: %v) — NIST SP 800-131A minimum is 2048 bits",
 		[entry.path, key.bits, entry.user],
@@ -204,7 +243,7 @@ violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
 	key.type == "ssh-rsa"
-	not is_number(object.get(key, "bits", 0))
+	not number_of(object.get(key, "bits", null))
 	msg := sprintf("NIST SC-13: evidence missing — RSA key bits in %v is not a number (user: %v)", [entry.path, entry.user])
 }
 
@@ -214,11 +253,17 @@ violations contains msg if {
 violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
-	trim_space(key.comment) == ""
+	not comment_given(key)
 	msg := sprintf(
 		"NIST IA-3: Key %v in %v has no comment — key ownership cannot be determined during audit (user: %v)",
-		[key.fingerprint, entry.path, entry.user],
+		[object.get(key, "fingerprint", "<not collected>"), entry.path, entry.user],
 	)
+}
+
+# a comment that was not collected (absent, null, not a text) attributes the key to nobody either
+comment_given(key) if {
+	is_string(key.comment)
+	trim_space(key.comment) != ""
 }
 
 # ── Unauthorized and Root Keys ────────────────────────────────────────────────
@@ -254,7 +299,7 @@ violations contains msg if {
 	count(input.authorized_keys.approved_fingerprints) > 0
 	some entry in input.authorized_keys.files
 	some key in entry.keys
-	key.age_minutes < threshold
+	number_of(key.age_minutes) < number_of(threshold)
 	not approved_fingerprint(object.get(key, "fingerprint", null))
 	msg := sprintf(
 		"NIST IA-3: Key %v added to %v within last %v minutes and is not in the approved list (user: %v) — INVESTIGATE IMMEDIATELY",
@@ -289,6 +334,63 @@ violations contains "CIS 5.1 (extension): evidence missing — authorized_keys.s
 	not is_array(object.get(section, "ssh_dirs", null))
 }
 
+# Rows and fields the checks read. An entry that is not an object, or lacks a field, drops out of every rule above, so
+# it is reported here.
+violations contains msg if {
+	some key in ["files", "ssh_dirs"]
+	some i, row in section[key]
+	not is_object(row)
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.%s[%d] is not an object (got %s)", [key, i, type_name(row)])
+}
+
+violations contains msg if {
+	some i, entry in section.files
+	is_object(entry)
+	some key in ["path", "user", "owner", "expected_owner"]
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.files[%d].%s %s", [i, key, text_problem(entry, key)])
+}
+
+violations contains msg if {
+	some i, dir in section.ssh_dirs
+	is_object(dir)
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.ssh_dirs[%d].path %s", [i, text_problem(dir, "path")])
+}
+
+# a file without keys sends an empty list
+violations contains msg if {
+	some i, entry in section.files
+	is_object(entry)
+	not is_array(object.get(entry, "keys", null))
+	msg := sprintf("NIST SC-13: evidence missing — authorized_keys.files[%d].keys is not a list (got %s)", [i, type_name(object.get(entry, "keys", null))])
+}
+
+violations contains msg if {
+	some i, entry in section.files
+	is_array(entry.keys)
+	some j, key in entry.keys
+	not is_object(key)
+	msg := sprintf("NIST SC-13: evidence missing — authorized_keys.files[%d].keys[%d] is not an object (got %s)", [i, j, type_name(key)])
+}
+
+violations contains msg if {
+	some i, entry in section.files
+	is_array(entry.keys)
+	some j, key in entry.keys
+	is_object(key)
+	msg := sprintf("NIST SC-13: evidence missing — authorized_keys.files[%d].keys[%d].type %s", [i, j, text_problem(key, "type")])
+}
+
+# what is wrong with a text field of a collected row; undefined when it is a text that is not blank
+text_problem(row, key) := "not collected" if object.get(row, key, null) == null
+
+text_problem(row, key) := sprintf("is not a string (got %s)", [type_name(v)]) if {
+	v := object.get(row, key, null)
+	v != null
+	not is_string(v)
+}
+
+text_problem(row, key) := "is empty" if trim_space(object.get(row, key, null)) == ""
+
 # the baseline is a list of fingerprints when it is sent (count() of a string is its length, and null would
 # switch the baseline off)
 violations contains msg if {
@@ -302,14 +404,14 @@ violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
 	v := key.age_minutes
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("NIST IA-3: evidence missing — key age_minutes in %v is not a number (got %s) (user: %v)", [entry.path, type_name(v), entry.user])
 }
 
 # the alert threshold is a number of minutes when it is sent
 violations contains msg if {
 	v := input.authorized_keys.recent_key_threshold_minutes
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("NIST IA-3: evidence missing — authorized_keys.recent_key_threshold_minutes is not a number (got %s)", [type_name(v)])
 }
 

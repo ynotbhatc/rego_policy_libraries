@@ -938,33 +938,107 @@ finding_rhel_09_631020 := {
 	"fix_text": "Set offline_credentials_expiration = 1 in the [pam] section of /etc/sssd/sssd.conf (or a conf.d file)",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "gui_installed" if {
+	v := input.gui_installed
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "ipsec.include_lines[]" if {
+	some v1 in input.ipsec.include_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "named.include_lines[]" if {
+	some v1 in input.named.include_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "openssl_cnf.lines[]" if {
+	some v1 in input.openssl_cnf.lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "ssh_private_keys_without_passphrase" if {
+	v := input.ssh_private_keys_without_passphrase
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "sssd.cache_credentials_values[]" if {
+	some v1 in input.sssd.cache_credentials_values
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sssd.certmap_rules[]" if {
+	some v1 in input.sssd.certmap_rules
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sssd_ca_db.certificates[]" if {
+	some v1 in input.sssd_ca_db.certificates
+	not type_name(v1) in {"object"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"gui_installed": {"RHEL-09-271045", "RHEL-09-271050"},
+	"ipsec.include_lines[]": {"RHEL-09-671020"},
+	"named.include_lines[]": {"RHEL-09-672050"},
+	"openssl_cnf.lines[]": {"RHEL-09-672055"},
+	"ssh_private_keys_without_passphrase": {"RHEL-09-611190"},
+	"sssd.cache_credentials_values": {"RHEL-09-631020"},
+	"sssd.cache_credentials_values[]": {"RHEL-09-631020"},
+	"sssd.certmap_rules[]": {"RHEL-09-631015"},
+	"sssd_ca_db.certificates[]": {"RHEL-09-631010"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_09_672020,
-	finding_rhel_09_672055,
-	finding_rhel_09_215100,
-	finding_rhel_09_671020,
-	finding_rhel_09_672050,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_672020,
+		finding_rhel_09_672055,
+		finding_rhel_09_215100,
+		finding_rhel_09_671020,
+		finding_rhel_09_672050,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_09_611170,
-	finding_rhel_09_631010,
-	finding_rhel_09_271045,
-	finding_rhel_09_631015,
-	finding_rhel_09_215075,
-	finding_rhel_09_215080,
-	finding_rhel_09_215085,
-	finding_rhel_09_271050,
-	finding_rhel_09_611160,
-	finding_rhel_09_611175,
-	finding_rhel_09_611180,
-	finding_rhel_09_611185,
-	finding_rhel_09_611190,
-	finding_rhel_09_631020,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_611170,
+		finding_rhel_09_631010,
+		finding_rhel_09_271045,
+		finding_rhel_09_631015,
+		finding_rhel_09_215075,
+		finding_rhel_09_215080,
+		finding_rhel_09_215085,
+		finding_rhel_09_271050,
+		finding_rhel_09_611160,
+		finding_rhel_09_611175,
+		finding_rhel_09_611180,
+		finding_rhel_09_611185,
+		finding_rhel_09_611190,
+		finding_rhel_09_631020,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

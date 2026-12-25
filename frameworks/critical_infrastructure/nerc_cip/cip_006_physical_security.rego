@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 29
+#     checks: 30
 #     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package nerc_cip.cip_006
 
 import rego.v1
@@ -123,9 +123,22 @@ physical_security_plan_current if {
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
 _in_scope(row) if not _rated_low(row)
 
-# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not row.impact_categorization in [...]`
-# is undefined, not true, when the key is missing, and the row was skipped.
-_rated_low(row) if lower(trim_space(row.impact_categorization)) == "low"
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
+} else := null
+
+# Only the word "low" takes a row out of scope. Asked this way round an absent rating counts too: `not x in [...]` is
+# undefined, not true, when x is missing, and the row was skipped.
+_rated_low(row) if _rating(row) == "low"
 
 _unreadable_scope(v) if not is_string(v)
 
@@ -287,7 +300,7 @@ dated_evidence contains {
 	"value": object.get(person, ["physical_access_authorization", "last_review_date"], null),
 } if {
 	some i, person in input.personnel
-	person.access_level == "authorized_unescorted_physical_access"
+	_key(person.access_level) == "authorized_unescorted_physical_access"
 }
 
 physical_access_authorization_reviewed if {
@@ -295,12 +308,12 @@ physical_access_authorization_reviewed if {
 	is_array(input.personnel)
 	count(input.personnel) > 0
 
-	# Every row states a readable access_level (a string that is not empty and not a yes/no word): a person whose access is
+	# Every row states an access_level this module knows (the words of CIP-004): a person whose access is
 	# unknown may have unescorted access, so one such row leaves the review unproven.
-	every person in input.personnel { not _unreadable_scope(object.get(person, "access_level", null)) }
+	every person in input.personnel { _access_known(person) }
 	violations := [person |
 		person := input.personnel[_]
-		person.access_level == "authorized_unescorted_physical_access"
+		_key(person.access_level) == "authorized_unescorted_physical_access"
 
 		# A missing or unparseable last_review_date is not current.
 		not physical_access_review_current(person)
@@ -312,7 +325,7 @@ physical_access_authorization_reviewed if {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not physical_security_plan_documented
 	v := {
 		"standard": "CIP-006",
@@ -323,7 +336,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_security_plan_current
 	v := {
 		"standard": "CIP-006",
@@ -334,7 +347,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_security_perimeters_defined
 	v := {
 		"standard": "CIP-006",
@@ -345,7 +358,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_access_controls_implemented
 	v := {
 		"standard": "CIP-006",
@@ -356,7 +369,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not visitor_control_program_established
 	v := {
 		"standard": "CIP-006",
@@ -367,7 +380,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_access_monitoring_enabled
 	v := {
 		"standard": "CIP-006",
@@ -378,7 +391,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_access_authorization_reviewed
 	v := {
 		"standard": "CIP-006",
@@ -389,7 +402,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_access_alerting_configured
 	v := {
 		"standard": "CIP-006",
@@ -400,7 +413,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not eacms_physically_protected
 	v := {
 		"standard": "CIP-006",
@@ -411,7 +424,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not pacs_physically_protected
 	v := {
 		"standard": "CIP-006",
@@ -422,7 +435,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not pca_physically_protected
 	v := {
 		"standard": "CIP-006",
@@ -433,7 +446,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not standalone_assets_protected
 	v := {
 		"standard": "CIP-006",
@@ -447,7 +460,7 @@ violations contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -459,7 +472,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -475,7 +488,20 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+# CIP-006-6 section 4.2.3.5 exempts "Responsible Entities that identify that they have no BES Cyber Systems categorized as
+# high impact or medium impact according to the CIP-002 identification and categorization processes", and every
+# Applicable Systems column of its tables starts at medium impact
+# (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-006-6.pdf). With an inventory in which
+# every system is readable and rated low, no requirement of this standard applies. One system without a readable
+# rating, or an empty or missing inventory, keeps all of them in scope.
+violations contains v if {
+	some v in _findings
+	not _every_system_rated_low
+}
+
 default compliant := false
+
+compliant if _every_system_rated_low
 
 compliant if {
 	physical_security_plan_documented
@@ -500,7 +526,7 @@ _list_at(key) := v if {
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_list_at("bes_cyber_systems")) == 0
 	v := {
 		"standard": "CIP-006",
@@ -513,7 +539,7 @@ violations contains v if {
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_list_at("physical_access_controls")) == 0
 	v := {
 		"standard": "CIP-006",
@@ -526,7 +552,7 @@ violations contains v if {
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_list_at("physical_locations")) == 0
 	v := {
 		"standard": "CIP-006",
@@ -541,6 +567,7 @@ report := {
 	"standard": "CIP-006-6",
 	"title": "Physical Security of BES Cyber Systems",
 	"compliant": compliant,
+	"applicable": _every_system_rated_low == false,
 	"requirements": {
 		"R1_plan_documented": physical_security_plan_documented,
 		"R1_plan_current": physical_security_plan_current,
@@ -577,7 +604,27 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+# With every system rated low the whole standard is not applicable (see _every_system_rated_low): not applicable, not
+# passed.
+_not_applicable contains k if {
+	some k, _ in _scored_requirements
+	_every_system_rated_low
+}
+
+default _every_system_rated_low := false
+
+_every_system_rated_low if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every system in input.bes_cyber_systems {
+		_rated_low(system)
+	}
+	not _rated_higher_elsewhere
+}
+
+not_applicable_controls := count([k | some k, _ in _scored_requirements; k in _not_applicable])
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true; not k in _not_applicable])
 
 default failed_controls := 0
 
@@ -596,5 +643,33 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
+
+# The words of CIP-004, compared without letter case, blanks and hyphens.
+_key(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if is_string(v)
+
+_access_known(person) if {
+	_key(person.access_level) in {
+		"authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access",
+		"none", "no_access", "escorted", "escorted_physical_access", "visitor",
+	}
+}
+
+_access_known(person) if {
+	not "access_level" in object.keys(person)
+	_key(person.employment_status) in {"terminated", "resigned", "retired", "separated", "departed"}
+}
+
+# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
+# ...) contradicts an inventory that rates every system low: the exemption is not granted, and the standard is judged.
+_rated_higher_elsewhere if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	some key in ["impact_categorization", "impact_level"]
+	is_string(node[key])
+	lower(trim_space(node[key])) in {"high", "medium"}
+}

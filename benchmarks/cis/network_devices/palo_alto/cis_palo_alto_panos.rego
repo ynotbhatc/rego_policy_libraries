@@ -6,8 +6,8 @@
 #   source: cis
 #   domains: [network, palo-alto]
 #   coverage:
-#     checks: 87
-#     cited: 87
+#     checks: 89
+#     cited: 89
 #     expected: 79
 #     found: 79
 #     scope: module
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_palo_alto_panos
 
 # CIS Palo Alto Firewall 11 Benchmark v1.2.1
@@ -198,11 +198,44 @@ _type_ok("yes/no", v) if {
 
 _type_ok("number", v) if is_number(v)
 
-_type_ok("list", v) if is_array(v)
+# every member of a list is a name, a number or an entry: null, "" and {} in it cannot be read
+_type_ok("list", v) if {
+	is_array(v)
+	every x in v { not _unreadable_member(x) }
+}
+
+_unreadable_member(x) if x in {null, {}, []}
+
+_unreadable_member(x) if {
+	is_string(x)
+	trim_space(x) == ""
+}
+
+_type_ok("object", v) if is_object(v)
+
+# a security rule states its action; a row that is no rule would otherwise count as neither an allow nor a deny rule
+# (a disabled rule is not evaluated by the firewall; a fact of the wrong type is left to _bad, which names it)
+_rule_readable(r) if {
+	is_object(r)
+	_yes(r, "disabled")
+}
+
+_rule_readable(r) if {
+	_action_known(r)
+	every k in ["from", "to"] { _members_named(r, k) }
+}
+
+_action_known(r) if lower(r.action) in {"allow", "deny", "drop", "reset-client", "reset-server", "reset-both"}
+
+_action_known(r) if not type_name(r.action) in {"string", "null"}
+
+_members_named(r, side) if count(r[side]) > 0
+
+_members_named(r, side) if not type_name(r[side]) in {"array", "null"}
 
 _type_ok("string", v) if is_string(v)
 
-_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list", "string": "a string"}
+_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list", "string": "a string", "object": "an object"}
 
 # wrong-typed facts under input.panos_config.<root>. keys maps a key name to the type its value must have ("*": every
 # key directly under the root); via, when not empty, names path segments one of which the fact must sit under.
@@ -269,6 +302,44 @@ _untrusted := {lower(z) | some z in input.panos_config.site.untrusted_zones}
 
 # a rule zone of "any" reaches the Internet
 _inet := {lower(z) | some z in input.panos_config.site.internet_zones} | {"any"}
+
+# The operator's zone lists decide which rules face the Internet or an untrusted network. A listed zone that the device
+# does not have (a typing error, a renamed zone), and a rule zone that the zone list does not have, cannot be resolved:
+# rules would drop out of the checks without a word.
+_zone_names := {lower(z.name) | some z in input.panos_config.zone}
+
+_zone_checks := {
+	"untrusted_zones": {"2.3": "user", "2.8": "user", "7.1": "policy"},
+	"internet_zones": {"6.5": "profile", "6.12": "profile", "6.14": "profile"},
+}
+
+_zone_problems(section) := {msg |
+	some list, ids in _zone_checks
+	some id, s in ids
+	s == section
+	_applies(id)
+	some z in input.panos_config.site[list]
+	_nonempty(z)
+	not lower(z) in _zone_names
+	msg := sprintf("%s: evidence missing — site.%s names %q, which is no collected zone (panos_config.zone[].name); rules for it were not judged", [id, list, z])
+} | {msg |
+	some list, ids in _zone_checks
+	some id, s in ids
+	s == section
+	id != "2.3"
+	_applies(id)
+	some r in _allow_rules
+	some side in ["from", "to"]
+	some z in _ls(r, side)
+	not z in (_zone_names | {"any"})
+	msg := sprintf("%s: evidence missing — rule %v names zone %q, which is no collected zone (panos_config.zone[].name); the rule was not judged", [id, object.get(r, "name", "?"), z])
+}
+
+_v_user_identification contains msg if some msg in _zone_problems("user")
+
+_v_security_policies contains msg if some msg in _zone_problems("policy")
+
+_v_security_profiles contains msg if some msg in _zone_problems("profile")
 
 _to_inet(r) if {
 	some z in _ls(r, "to")
@@ -525,7 +596,7 @@ _url_header_logging(p) if {
 _cred_ok(p) if {
 	ce := object.get(p, "credential_enforcement", {})
 	lower(object.get(ce, "mode", "disabled")) != "disabled"
-	_nonempty(object.get(ce, "log_severity", ""))
+	lower(object.get(ce, "log_severity", "")) in {"critical", "high", "medium", "low", "informational"}
 	count(_l(ce, "allow")) == 0
 	count(_l(ce, "alert")) == 0
 	count((_ls(p, "alert") | _ls(p, "allow")) - (_ls(ce, "block") | _ls(ce, "continue"))) == 0
@@ -618,10 +689,20 @@ _v_device_setup contains "1.1.1.1: evidence missing — panos_config.shared.{ser
 	not e_1_1_1_1
 }
 
+x_1_1_1_1 := _bad(["shared", "log_settings"], set(), {"send_syslog": "list"})
+
+_v_device_setup contains msg if {
+	_applies("1.1.1.1")
+	e_1_1_1_1
+	some m in x_1_1_1_1
+	msg := sprintf("%s: evidence invalid — %s", ["1.1.1.1", m])
+}
+
 _v_device_setup contains "1.1.1.1: system, config, User-ID, HIP-match and IP-tag logs must all forward to a valid syslog server profile" if {
 	_applies("1.1.1.1")
 	e_1_1_1_1
 	not r_1_1_1_1
+	count(x_1_1_1_1) == 0
 }
 
 # 1.1.1.2 (Automated, Level 2)
@@ -644,10 +725,20 @@ _v_device_setup contains "1.1.1.2: evidence missing — panos_config.shared.{ser
 	not e_1_1_1_2
 }
 
+x_1_1_1_2 := _bad(["shared", "log_settings"], set(), {"send_snmptrap": "list"})
+
+_v_device_setup contains msg if {
+	_applies("1.1.1.2")
+	e_1_1_1_2
+	some m in x_1_1_1_2
+	msg := sprintf("%s: evidence invalid — %s", ["1.1.1.2", m])
+}
+
 _v_device_setup contains "1.1.1.2: system, config, User-ID, HIP-match and IP-tag logs must all send traps to an SNMP v3 trap profile" if {
 	_applies("1.1.1.2")
 	e_1_1_1_2
 	not r_1_1_1_2
+	count(x_1_1_1_2) == 0
 }
 
 # 1.1.2 (Automated, Level 1)
@@ -1395,6 +1486,7 @@ e_2_3 if {
 	count(input.panos_config.zone) > 0
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 }
 
 _v_user_identification contains "2.3: evidence missing — panos_config.{zone,site.untrusted_zones} not collected" if {
@@ -1511,8 +1603,10 @@ default e_2_8 := false
 e_2_8 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 }
 
 _v_user_identification contains "2.8: evidence missing — panos_config.{rulebase.security,site.untrusted_zones} not collected" if {
@@ -1595,7 +1689,7 @@ _v_high_availability contains "3.2: evidence missing — panos_config.deviceconf
 	not e_3_2
 }
 
-x_3_2 := _bad(["deviceconfig", "high_availability"], set(), {"enabled": "yes/no"})
+x_3_2 := (_bad(["deviceconfig", "high_availability"], set(), {"enabled": "yes/no"}) | _bad(["deviceconfig", "high_availability"], {"link_group"}, {"interface": "list"})) | _bad(["deviceconfig", "high_availability"], {"path_group"}, {"destination_ip": "list"})
 
 _v_high_availability contains msg if {
 	_applies("3.2")
@@ -1630,7 +1724,7 @@ _v_high_availability contains "3.3: evidence missing — panos_config.deviceconf
 	not e_3_3
 }
 
-x_3_3 := _bad(["deviceconfig", "high_availability"], set(), {"preemptive": "yes/no"})
+x_3_3 := _bad(["deviceconfig", "high_availability"], set(), {"election_option": "object", "preemptive": "yes/no"})
 
 _v_high_availability contains msg if {
 	_applies("3.3")
@@ -1721,6 +1815,7 @@ default e_5_2 := false
 e_5_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.profiles.wildfire_analysis)
 	every p in input.panos_config.profiles.wildfire_analysis { is_string(p.name) }
 }
@@ -1730,7 +1825,7 @@ _v_wildfire contains "5.2: evidence missing — panos_config.{rulebase.security,
 	not e_5_2
 }
 
-x_5_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_5_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"wildfire_analysis": "list"})
 
 _v_wildfire contains msg if {
 	_applies("5.2")
@@ -1846,10 +1941,20 @@ _v_wildfire contains "5.5: evidence missing — panos_config.shared.log_forwardi
 	not e_5_5
 }
 
+x_5_5 := _bad(["shared", "log_forwarding_profile"], set(), {"send_syslog": "list", "send_snmptrap": "list", "send_email": "list", "send_http": "list"})
+
+_v_wildfire contains msg if {
+	_applies("5.5")
+	e_5_5
+	some m in x_5_5
+	msg := sprintf("%s: evidence invalid — %s", ["5.5", m])
+}
+
 _v_wildfire contains "5.5: WildFire logs must be forwarded to an alerting destination" if {
 	_applies("5.5")
 	e_5_5
 	not r_5_5
+	count(x_5_5) == 0
 }
 
 # 5.6 (Automated, Level 1)
@@ -1980,6 +2085,7 @@ default e_6_2 := false
 e_6_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.profiles.virus)
 	every p in input.panos_config.profiles.virus { is_string(p.name) }
 }
@@ -1989,7 +2095,7 @@ _v_security_profiles contains "6.2: evidence missing — panos_config.{rulebase.
 	not e_6_2
 }
 
-x_6_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"virus": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.2")
@@ -2063,6 +2169,7 @@ default e_6_4 := false
 e_6_4 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.profiles.spyware)
 	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
@@ -2110,8 +2217,10 @@ default e_6_5 := false
 e_6_5 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 	is_array(input.panos_config.profiles.spyware)
 	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
@@ -2121,7 +2230,7 @@ _v_security_profiles contains "6.5: evidence missing — panos_config.{rulebase.
 	not e_6_5
 }
 
-x_6_5 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_5 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"spyware": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.5")
@@ -2193,6 +2302,7 @@ default e_6_7 := false
 e_6_7 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 }
 
 _v_security_profiles contains "6.7: evidence missing — panos_config.rulebase.security not collected" if {
@@ -2200,7 +2310,7 @@ _v_security_profiles contains "6.7: evidence missing — panos_config.rulebase.s
 	not e_6_7
 }
 
-x_6_7 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_7 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"vulnerability": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.7")
@@ -2389,8 +2499,10 @@ default e_6_12 := false
 e_6_12 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 }
 
 _v_security_profiles contains "6.12: evidence missing — panos_config.{rulebase.security,site.internet_zones} not collected" if {
@@ -2398,7 +2510,7 @@ _v_security_profiles contains "6.12: evidence missing — panos_config.{rulebase
 	not e_6_12
 }
 
-x_6_12 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_12 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"url_filtering": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.12")
@@ -2437,7 +2549,7 @@ _v_security_profiles contains "6.13: evidence missing — panos_config.profiles.
 	not e_6_13
 }
 
-x_6_13 := _bad(["profiles", "data_filtering"], set(), {"alert_threshold": "number"})
+x_6_13 := _bad(["profiles", "data_filtering"], set(), {"alert_threshold": "number", "data_object": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.13")
@@ -2474,8 +2586,10 @@ default e_6_14 := false
 e_6_14 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 }
 
 _v_security_profiles contains "6.14: evidence missing — panos_config.{rulebase.security,site.internet_zones} not collected" if {
@@ -2483,7 +2597,7 @@ _v_security_profiles contains "6.14: evidence missing — panos_config.{rulebase
 	not e_6_14
 }
 
-x_6_14 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_14 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"data_filtering": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.14")
@@ -2514,6 +2628,7 @@ e_6_15 if {
 	count(input.panos_config.zone) > 0
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 	is_array(input.panos_config.network.profiles.zone_protection)
 }
 
@@ -2553,6 +2668,7 @@ e_6_16 if {
 	count(input.panos_config.zone) > 0
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 	is_array(input.panos_config.network.profiles.zone_protection)
 }
 
@@ -2974,8 +3090,10 @@ default e_7_1 := false
 e_7_1 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 }
 
 _v_security_policies contains "7.1: evidence missing — panos_config.{rulebase.security,site.untrusted_zones} not collected" if {
@@ -3011,6 +3129,7 @@ default e_7_2 := false
 e_7_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 }
 
 _v_security_policies contains "7.2: evidence missing — panos_config.rulebase.security not collected" if {
@@ -3047,6 +3166,7 @@ default e_7_3 := false
 e_7_3 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 }
 
 _v_security_policies contains "7.3: evidence missing — panos_config.rulebase.security not collected" if {
@@ -3118,6 +3238,7 @@ e_8_1 if {
 	is_array(input.panos_config.rulebase.decryption)
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 }
 
 _v_decryption contains "8.1: evidence missing — panos_config.{rulebase.decryption,site.internet_zones} not collected" if {

@@ -4,7 +4,7 @@ Read by gen_app_servers.py. Every entry was written against the rule's own check
 catalogs/rh_ansible_automation_controller_ws.json. Controller settings and host facts share the shapes of the
 Application Server STIG (app_servers_rules_aac.py); the NGINX facts are a parsed `nginx -T` / `nginx -V`.
 """
-from gen_app_servers import R, allof, anyof, attest, fact, ran, U, RM
+from gen_app_servers import R, allof, anyof, attest, fact, ran, U, RM, P
 from app_servers_rules_aac import AS_HELPERS
 
 WS_CONTRACT = """
@@ -454,6 +454,22 @@ WS_PROBES = [
     ("APWS-AT-000920", U({"nginx": {"conf_path": "/opt/nginx/nginx.conf"}}), "Open"),
     ("APWS-AT-000920", U({"nginx": with_dirs(d("load_module", "modules/ngx_http_perl_module.so"))}), "Open"),
     ("APWS-AT-000950", U({"host": {"getent_passwd": {**GETENT, "nginx": ["x", "990", "988", "", "/var/lib/nginx", "/usr/sbin/nologin"]}}}), "Not_a_Finding"),
+]
+
+
+WS_PROBES += [
+    # evidence that cannot be read
+    ("APWS-AT-000850", P(("nginx", "servers", 0, "listen"), "unreadable"), "Open"),
+    ("APWS-AT-000850", P(("nginx", "servers", 1, "listen", 0), "192.0.2.10:443 ssl"), "Open"),
+    ("APWS-AT-000310", P(("nginx", "mime_types", 1, "extensions", 0), ""), "Open"),
+    ("APWS-AT-000590", P(("host", "fstab", 0, "mountpoint"), None), "Open"),
+    ("APWS-AT-000590", P(("host", "fstab", 0), "unreadable"), "Open"),
+    ("APWS-AT-000290", U({"host": {"getent_passwd": {**GETENT, "nginx2": "nginx"}}}), "Open"),
+    ("APWS-AT-000290", U({"host": {"getent_passwd": {**GETENT, "nginx2": ["x", {"uid": "992"}]}}}), "Open"),
+    ("APWS-AT-000030", P(("nginx", "directives", 0, "directive"), None), "Open"),
+    ("APWS-AT-000030", P(("nginx", "directives", 0), "unreadable"), "Open"),
+    ("APWS-AT-000030", P(("controller", "databases", "default"), "unreadable"), "Open"),
+    ("APWS-AT-000030", P(("controller", "databases", "default"), [{"HOST": "db.example.com"}]), "Open"),
 ]
 
 PLATFORMS = {

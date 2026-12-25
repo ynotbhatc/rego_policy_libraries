@@ -14,7 +14,7 @@ planned-diff document, defined in aac-tfprovider `docs/CONTRACTS.md` §4.
 | **Query** | `POST /v1/data/provider_change/main` with `{"input": <document>}` → `result.decision` |
 | **OPA container** | opa-compliance (`class: enforcement`) |
 | **AAC routing** | `opa_framework_map` key `provider_change: compliance`, loader key `provider_change` (compliance repository) |
-| **Policy version** | `policy_version` in the decision, `1.2.0` |
+| **Policy version** | `policy_version` in the decision, `1.3.0` |
 
 ## Input: the planned-diff document
 
@@ -92,7 +92,7 @@ read as that value; any other text where the rule needs a boolean or a list is d
 {
   "allow": false,
   "reasons": ["PC-001: aws_s3_bucket aws_s3_bucket.evidence grants public access through its ACL (acl=public-read)"],
-  "policy_version": "1.2.0",
+  "policy_version": "1.3.0",
   "evaluated_rules": 3
 }
 ```
@@ -125,6 +125,10 @@ framework-map validator read this package like any other. `decision` is the cont
   `allow` nor `deny` are denied with `cannot evaluate`.
 - A governing attribute of a type the rule does not read (`acl: ["public-read"]`), and a missing
   `direction`, `access` or `type` that the provider requires, is denied with `cannot evaluate`.
+- A `direction`, `access` or rule `type` that the provider does not accept (Azure `Inbound`/`Outbound` and
+  `Allow`/`Deny`, also in the `security_rule` blocks of a group; GCP `INGRESS`/`EGRESS`; `aws_security_group_rule`
+  `ingress`/`egress`; any case) is denied with `cannot evaluate: <attribute> is not one of ...`, in `config` and in
+  `planned_state`, whatever the source of the rule is (since 1.3.0).
 - A flag whose safe value is `true` (the four S3 public-access-block protections) is denied when
   it is absent or unknown, not only when it is `false`.
 - A rule whose governing attribute the author set and is unknown at plan time (its path is in

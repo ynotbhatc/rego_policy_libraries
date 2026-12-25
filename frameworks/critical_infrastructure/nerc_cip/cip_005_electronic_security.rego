@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 29
+#     checks: 30
 #     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package nerc_cip.cip_005
 
 import rego.v1
@@ -73,9 +73,22 @@ default unused_ports_disabled := false
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
 _system_in_scope(system) if not _rated_low(system)
 
-# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not system.impact_categorization in [...]`
-# is undefined, not true, when the key is missing, and the row was skipped.
-_rated_low(system) if lower(trim_space(system.impact_categorization)) == "low"
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
+} else := null
+
+# Only the word "low" takes a row out of scope. Asked this way round an absent rating counts too: `not x in [...]` is
+# undefined, not true, when x is missing, and the row was skipped.
+_rated_low(system) if _rating(system) == "low"
 
 # R1.1 - All applicable BES Cyber Systems must be within a defined ESP
 all_applicable_systems_in_esp if {
@@ -102,7 +115,18 @@ electronic_security_perimeters_documented if {
 		esp.documented == true
 		esp.boundary_defined == true
 		esp.electronic_access_points_identified == true
-		count(esp.electronic_access_points) > 0
+		_access_points_listed(esp.electronic_access_points)
+	}
+}
+
+# The EAPs of an ESP: a non-empty list in which every entry names or describes one. count() is also above 0 for a
+# text, an object and [null].
+_access_points_listed(eaps) if {
+	is_array(eaps)
+	count(eaps) > 0
+	every eap in eaps {
+		not eap in {null, ""}
+		not eap in [[], {}]
 	}
 }
 
@@ -146,13 +170,9 @@ unused_ports_disabled if {
 	# Judge only high/medium systems: an out-of-scope (low impact) system must not
 	# make the whole requirement false.
 	every system in [s | some s in input.bes_cyber_systems; _system_in_scope(s)] {
-		not unused_io_ports_vulnerable(system)
+		# Missing port-management evidence, or a row without a system_id, is a finding, not a pass.
+		input.network_port_management[system.system_id].unused_ports_disabled == true
 	}
-}
-
-# Missing port-management evidence is a finding, not a pass.
-unused_io_ports_vulnerable(system) if {
-	not input.network_port_management[system.system_id].unused_ports_disabled == true
 }
 
 # =============================================================================
@@ -181,6 +201,9 @@ remote_access_encrypted if {
 # minutes; not a numbered part of CIP-005-7
 remote_access_session_timeout if {
 	is_number(input.remote_access.session_management.idle_timeout_minutes)
+
+	# 0 switches the timeout off on the usual devices, and a negative number is no timeout
+	input.remote_access.session_management.idle_timeout_minutes > 0
 	input.remote_access.session_management.idle_timeout_minutes <= 15
 	input.remote_access.session_management.timeout_implemented == true
 }
@@ -279,7 +302,7 @@ access_attempt_logging if {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not all_applicable_systems_in_esp
 	v := {
 		"standard": "CIP-005",
@@ -290,7 +313,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not electronic_security_perimeters_documented
 	v := {
 		"standard": "CIP-005",
@@ -301,7 +324,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not electronic_access_points_controlled
 	v := {
 		"standard": "CIP-005",
@@ -312,7 +335,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not deny_by_default_implemented
 	v := {
 		"standard": "CIP-005",
@@ -323,7 +346,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not remote_access_authentication_implemented
 	v := {
 		"standard": "CIP-005",
@@ -334,7 +357,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not remote_access_encrypted
 	v := {
 		"standard": "CIP-005",
@@ -345,7 +368,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not controlled_intermediary
 	v := {
 		"standard": "CIP-005",
@@ -356,7 +379,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not remote_access_session_timeout
 	v := {
 		"standard": "CIP-005",
@@ -367,7 +390,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not esp_monitoring_enabled
 	v := {
 		"standard": "CIP-005",
@@ -379,7 +402,7 @@ violations contains v if {
 }
 
 # decisions 2026-10-19: every rule that gates compliant has a matching violation.
-violations contains v if {
+_findings contains v if {
 	not unused_ports_disabled
 	v := {
 		"standard": "CIP-005",
@@ -390,7 +413,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not remote_access_managed
 	v := {
 		"standard": "CIP-005",
@@ -401,7 +424,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not access_attempt_logging
 	v := {
 		"standard": "CIP-005",
@@ -416,7 +439,20 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+# CIP-005-7 section 4.2.3.5 exempts "Responsible Entities that identify that they have no BES Cyber Systems categorized as
+# high impact or medium impact according to the CIP-002 identification and categorization processes", and every
+# Applicable Systems column of its tables starts at medium impact
+# (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-005-7.pdf). With an inventory in which
+# every system is readable and rated low, no requirement of this standard applies. One system without a readable
+# rating, or an empty or missing inventory, keeps all of them in scope.
+violations contains v if {
+	some v in _findings
+	not _every_system_rated_low
+}
+
 default compliant := false
+
+compliant if _every_system_rated_low
 
 compliant if {
 	all_applicable_systems_in_esp
@@ -438,7 +474,7 @@ _list_at(key) := v if {
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_list_at("bes_cyber_systems")) == 0
 	v := {
 		"standard": "CIP-005",
@@ -451,7 +487,7 @@ violations contains v if {
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_list_at("electronic_access_points")) == 0
 	v := {
 		"standard": "CIP-005",
@@ -464,7 +500,7 @@ violations contains v if {
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_list_at("electronic_security_perimeter_ids")) == 0
 	v := {
 		"standard": "CIP-005",
@@ -479,6 +515,7 @@ report := {
 	"standard": "CIP-005-7",
 	"title": "Electronic Security Perimeters",
 	"compliant": compliant,
+	"applicable": _every_system_rated_low == false,
 	"requirements": {
 		"R1_1_systems_in_esp": all_applicable_systems_in_esp,
 		"R1_2_esps_documented": electronic_security_perimeters_documented,
@@ -496,8 +533,8 @@ report := {
 	"esp_summary": {
 		"total_esps": count(_list_at("electronic_security_perimeter_ids")),
 		"total_eaps": count(_list_at("electronic_access_points")),
-		"high_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "high"]),
-		"medium_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "medium"]),
+		"high_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); _rating(s) == "high"]),
+		"medium_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); _rating(s) == "medium"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),
@@ -521,7 +558,27 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+# With every system rated low the whole standard is not applicable (see _every_system_rated_low): not applicable, not
+# passed.
+_not_applicable contains k if {
+	some k, _ in _scored_requirements
+	_every_system_rated_low
+}
+
+default _every_system_rated_low := false
+
+_every_system_rated_low if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every system in input.bes_cyber_systems {
+		_rated_low(system)
+	}
+	not _rated_higher_elsewhere
+}
+
+not_applicable_controls := count([k | some k, _ in _scored_requirements; k in _not_applicable])
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true; not k in _not_applicable])
 
 default failed_controls := 0
 
@@ -540,5 +597,18 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
+
+# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
+# ...) contradicts an inventory that rates every system low: the exemption is not granted, and the standard is judged.
+_rated_higher_elsewhere if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	some key in ["impact_categorization", "impact_level"]
+	is_string(node[key])
+	lower(trim_space(node[key])) in {"high", "medium"}
+}

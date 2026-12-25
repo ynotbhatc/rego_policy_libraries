@@ -1349,40 +1349,131 @@ finding_rhel_09_254040 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_rhel_09_251015,
-	finding_rhel_09_253075,
-	finding_rhel_09_253015,
-	finding_rhel_09_253065,
-	finding_rhel_09_253020,
-	finding_rhel_09_253060,
-	finding_rhel_09_253010,
-	finding_rhel_09_253035,
-	finding_rhel_09_291040,
-	finding_rhel_09_291035,
-	finding_rhel_09_251040,
-	finding_rhel_09_251010,
-	finding_rhel_09_251020,
-	finding_rhel_09_251030,
-	finding_rhel_09_251035,
-	finding_rhel_09_252035,
-	finding_rhel_09_252040,
-	finding_rhel_09_252045,
-	finding_rhel_09_252065,
-	finding_rhel_09_253025,
-	finding_rhel_09_253030,
-	finding_rhel_09_253040,
-	finding_rhel_09_253045,
-	finding_rhel_09_253050,
-	finding_rhel_09_253055,
-	finding_rhel_09_253070,
-	finding_rhel_09_254010,
-	finding_rhel_09_254015,
-	finding_rhel_09_254020,
-	finding_rhel_09_254025,
-	finding_rhel_09_254030,
-	finding_rhel_09_254035,
-	finding_rhel_09_254040,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "firewalld.active_zones[]" if {
+	some v1 in input.firewalld.active_zones
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "firewalld.active_zones[]" if {
+	count(input.firewalld.active_zones) > 0
+	every x in input.firewalld.active_zones {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "firewalld.zone_services[]" if {
+	some v1 in input.firewalld.zone_services
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "ipsec" if {
+	v := input.ipsec
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "ipsec.conn_lines" if {
+	v := input.ipsec.conn_lines
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "ipv6_disabled" if {
+	v := input.ipv6_disabled
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "promiscuous_interfaces" if {
+	v := input.promiscuous_interfaces
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "resolv_conf.nameservers[]" if {
+	some v1 in input.resolv_conf.nameservers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "services.ipsec" if {
+	v := input.services.ipsec
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "services.ipsec" if {
+	trim_space(input.services.ipsec) == ""
+}
+
+_unreadable contains "wireless_interfaces" if {
+	v := input.wireless_interfaces
+	not type_name(v) in {"array"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"firewalld.active_zones": {"RHEL-09-251020"},
+	"firewalld.active_zones[]": {"RHEL-09-251020"},
+	"firewalld.zone_services": {"RHEL-09-251035"},
+	"firewalld.zone_services[]": {"RHEL-09-251035"},
+	"ipsec": {"RHEL-09-252045"},
+	"ipsec.conn_lines": {"RHEL-09-252045"},
+	"ipv6_disabled": {"RHEL-09-254010", "RHEL-09-254015", "RHEL-09-254020", "RHEL-09-254025", "RHEL-09-254030", "RHEL-09-254035", "RHEL-09-254040"},
+	"promiscuous_interfaces": {"RHEL-09-251040"},
+	"resolv_conf.nameservers[]": {"RHEL-09-252035"},
+	"services.ipsec": {"RHEL-09-252045"},
+	"wireless_interfaces": {"RHEL-09-291040"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_251015,
+		finding_rhel_09_253075,
+		finding_rhel_09_253015,
+		finding_rhel_09_253065,
+		finding_rhel_09_253020,
+		finding_rhel_09_253060,
+		finding_rhel_09_253010,
+		finding_rhel_09_253035,
+		finding_rhel_09_291040,
+		finding_rhel_09_291035,
+		finding_rhel_09_251040,
+		finding_rhel_09_251010,
+		finding_rhel_09_251020,
+		finding_rhel_09_251030,
+		finding_rhel_09_251035,
+		finding_rhel_09_252035,
+		finding_rhel_09_252040,
+		finding_rhel_09_252045,
+		finding_rhel_09_252065,
+		finding_rhel_09_253025,
+		finding_rhel_09_253030,
+		finding_rhel_09_253040,
+		finding_rhel_09_253045,
+		finding_rhel_09_253050,
+		finding_rhel_09_253055,
+		finding_rhel_09_253070,
+		finding_rhel_09_254010,
+		finding_rhel_09_254015,
+		finding_rhel_09_254020,
+		finding_rhel_09_254025,
+		finding_rhel_09_254030,
+		finding_rhel_09_254035,
+		finding_rhel_09_254040,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

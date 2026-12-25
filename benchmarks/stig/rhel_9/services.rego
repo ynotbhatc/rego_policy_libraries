@@ -848,36 +848,99 @@ finding_rhel_09_252030 := {
 	"fix_text": "Set cmdport 0 in /etc/chrony.conf",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "chrony_conf.sources[]" if {
+	some v1 in input.chrony_conf.sources
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "fips" if {
+	v := input.fips
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "fips.fips_enabled" if {
+	v := input.fips.fips_enabled
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "services" if {
+	v := input.services
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "services.kdump" if {
+	v := input.services.kdump
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "services.rngd" if {
+	v := input.services.rngd
+	not type_name(v) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"chrony_conf.sources[]": {"RHEL-09-252020"},
+	"fips": {"RHEL-09-211035"},
+	"fips.fips_enabled": {"RHEL-09-211035"},
+	"services": {"RHEL-09-211035", "RHEL-09-213115", "RHEL-09-252015"},
+	"services.kdump": {"RHEL-09-213115"},
+	"services.rngd": {"RHEL-09-211035"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_09_215060,
-	finding_rhel_09_215015,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_215060,
+		finding_rhel_09_215015,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_09_215040,
-	finding_rhel_09_215025,
-	finding_rhel_09_231040,
-	finding_rhel_09_213115,
-	finding_rhel_09_215020,
-	finding_rhel_09_215045,
-	finding_rhel_09_215050,
-	finding_rhel_09_215055,
-	finding_rhel_09_215070,
-	finding_rhel_09_252010,
-	finding_rhel_09_252015,
-	finding_rhel_09_252020,
-	finding_rhel_09_252050,
-	finding_rhel_09_252060,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_215040,
+		finding_rhel_09_215025,
+		finding_rhel_09_231040,
+		finding_rhel_09_213115,
+		finding_rhel_09_215020,
+		finding_rhel_09_215045,
+		finding_rhel_09_215050,
+		finding_rhel_09_215055,
+		finding_rhel_09_215070,
+		finding_rhel_09_252010,
+		finding_rhel_09_252015,
+		finding_rhel_09_252020,
+		finding_rhel_09_252050,
+		finding_rhel_09_252060,
+	]
 ]
 
-cat_iii_findings := [
-	finding_rhel_09_211035,
-	finding_rhel_09_252025,
-	finding_rhel_09_252030,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_211035,
+		finding_rhel_09_252025,
+		finding_rhel_09_252030,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

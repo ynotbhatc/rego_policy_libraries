@@ -1899,103 +1899,161 @@ finding_r_o19c_00_020600 := {
 status_r_o19c_00_020600 := "Not_a_Finding" if r_o19c_00_020600
 status_r_o19c_00_020600 := "Open" if not r_o19c_00_020600
 
-findings := [
-	finding_r_o19c_00_000100,
-	finding_r_o19c_00_000200,
-	finding_r_o19c_00_000300,
-	finding_r_o19c_00_000500,
-	finding_r_o19c_00_000800,
-	finding_r_o19c_00_001000,
-	finding_r_o19c_00_001700,
-	finding_r_o19c_00_001800,
-	finding_r_o19c_00_001900,
-	finding_r_o19c_00_002000,
-	finding_r_o19c_00_005600,
-	finding_r_o19c_00_005700,
-	finding_r_o19c_00_005800,
-	finding_r_o19c_00_005900,
-	finding_r_o19c_00_006000,
-	finding_r_o19c_00_006600,
-	finding_r_o19c_00_006900,
-	finding_r_o19c_00_007300,
-	finding_r_o19c_00_007400,
-	finding_r_o19c_00_007700,
-	finding_r_o19c_00_007900,
-	finding_r_o19c_00_008000,
-	finding_r_o19c_00_008100,
-	finding_r_o19c_00_008200,
-	finding_r_o19c_00_008300,
-	finding_r_o19c_00_008400,
-	finding_r_o19c_00_008600,
-	finding_r_o19c_00_008700,
-	finding_r_o19c_00_009000,
-	finding_r_o19c_00_009200,
-	finding_r_o19c_00_009300,
-	finding_r_o19c_00_009400,
-	finding_r_o19c_00_009500,
-	finding_r_o19c_00_009600,
-	finding_r_o19c_00_009700,
-	finding_r_o19c_00_009800,
-	finding_r_o19c_00_009900,
-	finding_r_o19c_00_010000,
-	finding_r_o19c_00_010100,
-	finding_r_o19c_00_010400,
-	finding_r_o19c_00_010500,
-	finding_r_o19c_00_010600,
-	finding_r_o19c_00_010700,
-	finding_r_o19c_00_010800,
-	finding_r_o19c_00_011200,
-	finding_r_o19c_00_011300,
-	finding_r_o19c_00_011500,
-	finding_r_o19c_00_011600,
-	finding_r_o19c_00_011700,
-	finding_r_o19c_00_011800,
-	finding_r_o19c_00_011900,
-	finding_r_o19c_00_012000,
-	finding_r_o19c_00_012100,
-	finding_r_o19c_00_012200,
-	finding_r_o19c_00_012300,
-	finding_r_o19c_00_012400,
-	finding_r_o19c_00_012500,
-	finding_r_o19c_00_012900,
-	finding_r_o19c_00_013000,
-	finding_r_o19c_00_013100,
-	finding_r_o19c_00_013200,
-	finding_r_o19c_00_013300,
-	finding_r_o19c_00_013400,
-	finding_r_o19c_00_013500,
-	finding_r_o19c_00_013700,
-	finding_r_o19c_00_013800,
-	finding_r_o19c_00_013900,
-	finding_r_o19c_00_014600,
-	finding_r_o19c_00_014700,
-	finding_r_o19c_00_014800,
-	finding_r_o19c_00_014900,
-	finding_r_o19c_00_015200,
-	finding_r_o19c_00_015300,
-	finding_r_o19c_00_015400,
-	finding_r_o19c_00_015500,
-	finding_r_o19c_00_015600,
-	finding_r_o19c_00_016000,
-	finding_r_o19c_00_016100,
-	finding_r_o19c_00_016700,
-	finding_r_o19c_00_016800,
-	finding_r_o19c_00_016900,
-	finding_r_o19c_00_017100,
-	finding_r_o19c_00_017400,
-	finding_r_o19c_00_017600,
-	finding_r_o19c_00_017700,
-	finding_r_o19c_00_017900,
-	finding_r_o19c_00_018000,
-	finding_r_o19c_00_018100,
-	finding_r_o19c_00_018300,
-	finding_r_o19c_00_018400,
-	finding_r_o19c_00_018600,
-	finding_r_o19c_00_019800,
-	finding_r_o19c_00_019900,
-	finding_r_o19c_00_020400,
-	finding_r_o19c_00_020500,
-	finding_r_o19c_00_020600,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "oracle.attest" if {
+	v := input.oracle.attest
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "oracle.parameters" if {
+	v := input.oracle.parameters
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "oracle.parameters.audit_trail" if {
+	v := input.oracle.parameters.audit_trail
+	not type_name(v) in {"null", "string"}
+}
+
+_unreadable contains "oracle.unified_audit_policies_enabled" if {
+	v := input.oracle.unified_audit_policies_enabled
+	not type_name(v) in {"array", "null"}
+}
+
+_unreadable contains "oracle.unified_audit_policies_enabled[]" if {
+	some v1 in input.oracle.unified_audit_policies_enabled
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "oracle.unified_audit_policies_enabled[]" if {
+	some v1 in input.oracle.unified_audit_policies_enabled
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"oracle.attest": {"O19C-00-000500", "O19C-00-000800", "O19C-00-001000", "O19C-00-001700", "O19C-00-001900", "O19C-00-002000", "O19C-00-005600", "O19C-00-005700", "O19C-00-005800", "O19C-00-005900", "O19C-00-006000", "O19C-00-006600", "O19C-00-006900", "O19C-00-007400", "O19C-00-007700", "O19C-00-007900", "O19C-00-008000", "O19C-00-008100", "O19C-00-008400", "O19C-00-010600", "O19C-00-010700", "O19C-00-010800", "O19C-00-011800", "O19C-00-012000", "O19C-00-012100", "O19C-00-012200", "O19C-00-013200", "O19C-00-013300", "O19C-00-013400", "O19C-00-013500", "O19C-00-013700", "O19C-00-013800", "O19C-00-014600", "O19C-00-015200", "O19C-00-015300", "O19C-00-015400", "O19C-00-015600", "O19C-00-016000", "O19C-00-016100", "O19C-00-016800", "O19C-00-016900", "O19C-00-017100", "O19C-00-017400", "O19C-00-017900", "O19C-00-018000", "O19C-00-018100", "O19C-00-018300", "O19C-00-018400", "O19C-00-019800", "O19C-00-019900", "O19C-00-020400"},
+	"oracle.parameters": {"O19C-00-000300", "O19C-00-001800", "O19C-00-002000", "O19C-00-009200", "O19C-00-009300", "O19C-00-009400", "O19C-00-010500", "O19C-00-011300", "O19C-00-015500", "O19C-00-016000"},
+	"oracle.parameters.audit_trail": {"O19C-00-001800", "O19C-00-002000"},
+	"oracle.unified_audit_policies_enabled": {"O19C-00-001800", "O19C-00-002000"},
+	"oracle.unified_audit_policies_enabled[]": {"O19C-00-001800", "O19C-00-002000"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_o19c_00_000100,
+		finding_r_o19c_00_000200,
+		finding_r_o19c_00_000300,
+		finding_r_o19c_00_000500,
+		finding_r_o19c_00_000800,
+		finding_r_o19c_00_001000,
+		finding_r_o19c_00_001700,
+		finding_r_o19c_00_001800,
+		finding_r_o19c_00_001900,
+		finding_r_o19c_00_002000,
+		finding_r_o19c_00_005600,
+		finding_r_o19c_00_005700,
+		finding_r_o19c_00_005800,
+		finding_r_o19c_00_005900,
+		finding_r_o19c_00_006000,
+		finding_r_o19c_00_006600,
+		finding_r_o19c_00_006900,
+		finding_r_o19c_00_007300,
+		finding_r_o19c_00_007400,
+		finding_r_o19c_00_007700,
+		finding_r_o19c_00_007900,
+		finding_r_o19c_00_008000,
+		finding_r_o19c_00_008100,
+		finding_r_o19c_00_008200,
+		finding_r_o19c_00_008300,
+		finding_r_o19c_00_008400,
+		finding_r_o19c_00_008600,
+		finding_r_o19c_00_008700,
+		finding_r_o19c_00_009000,
+		finding_r_o19c_00_009200,
+		finding_r_o19c_00_009300,
+		finding_r_o19c_00_009400,
+		finding_r_o19c_00_009500,
+		finding_r_o19c_00_009600,
+		finding_r_o19c_00_009700,
+		finding_r_o19c_00_009800,
+		finding_r_o19c_00_009900,
+		finding_r_o19c_00_010000,
+		finding_r_o19c_00_010100,
+		finding_r_o19c_00_010400,
+		finding_r_o19c_00_010500,
+		finding_r_o19c_00_010600,
+		finding_r_o19c_00_010700,
+		finding_r_o19c_00_010800,
+		finding_r_o19c_00_011200,
+		finding_r_o19c_00_011300,
+		finding_r_o19c_00_011500,
+		finding_r_o19c_00_011600,
+		finding_r_o19c_00_011700,
+		finding_r_o19c_00_011800,
+		finding_r_o19c_00_011900,
+		finding_r_o19c_00_012000,
+		finding_r_o19c_00_012100,
+		finding_r_o19c_00_012200,
+		finding_r_o19c_00_012300,
+		finding_r_o19c_00_012400,
+		finding_r_o19c_00_012500,
+		finding_r_o19c_00_012900,
+		finding_r_o19c_00_013000,
+		finding_r_o19c_00_013100,
+		finding_r_o19c_00_013200,
+		finding_r_o19c_00_013300,
+		finding_r_o19c_00_013400,
+		finding_r_o19c_00_013500,
+		finding_r_o19c_00_013700,
+		finding_r_o19c_00_013800,
+		finding_r_o19c_00_013900,
+		finding_r_o19c_00_014600,
+		finding_r_o19c_00_014700,
+		finding_r_o19c_00_014800,
+		finding_r_o19c_00_014900,
+		finding_r_o19c_00_015200,
+		finding_r_o19c_00_015300,
+		finding_r_o19c_00_015400,
+		finding_r_o19c_00_015500,
+		finding_r_o19c_00_015600,
+		finding_r_o19c_00_016000,
+		finding_r_o19c_00_016100,
+		finding_r_o19c_00_016700,
+		finding_r_o19c_00_016800,
+		finding_r_o19c_00_016900,
+		finding_r_o19c_00_017100,
+		finding_r_o19c_00_017400,
+		finding_r_o19c_00_017600,
+		finding_r_o19c_00_017700,
+		finding_r_o19c_00_017900,
+		finding_r_o19c_00_018000,
+		finding_r_o19c_00_018100,
+		finding_r_o19c_00_018300,
+		finding_r_o19c_00_018400,
+		finding_r_o19c_00_018600,
+		finding_r_o19c_00_019800,
+		finding_r_o19c_00_019900,
+		finding_r_o19c_00_020400,
+		finding_r_o19c_00_020500,
+		finding_r_o19c_00_020600,
+	]
 ]
 
 default compliant := false

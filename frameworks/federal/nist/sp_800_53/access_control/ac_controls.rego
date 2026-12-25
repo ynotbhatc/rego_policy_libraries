@@ -122,18 +122,18 @@ _ac7_odp_max := object.get(_ac7, ["odp", "max_attempts"], null)
 _ac7_odp_lock := object.get(_ac7, ["odp", "lockout_duration"], null)
 
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.odp.max_attempts (organization-defined limit)" if {
-	not is_number(_ac7_odp_max)
+	not _quantity("odp.max_attempts", _ac7_odp_max)
 }
 
 # The organization's lockout period is optional (the action may be another one), but once sent it is a number: a value
 # of another type was ignored, and the lockout was then not compared with anything.
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.odp.lockout_duration (sent, but not a number of minutes)" if {
 	_ac7_odp_lock != null
-	not is_number(_ac7_odp_lock)
+	not _quantity("odp.lockout_duration", _ac7_odp_lock)
 }
 
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.maximum_attempts" if {
-	not is_number(object.get(_ac7, "maximum_attempts", null))
+	not _measured(object.get(_ac7, "maximum_attempts", null))
 }
 
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.lockout_configured" if {
@@ -142,7 +142,7 @@ ac7_evidence_missing contains "input.ac_controls.logon_attempts.lockout_configur
 
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.lockout_duration" if {
 	is_number(_ac7_odp_lock)
-	not is_number(object.get(_ac7, "lockout_duration", null))
+	not _measured(object.get(_ac7, "lockout_duration", null))
 }
 
 _ac7_lock_ok if _ac7_odp_lock == null
@@ -198,11 +198,11 @@ _ac11 := _obj(object.get(_input, ["ac_controls", "session_lock"], {}))
 _ac11_odp := object.get(_ac11, ["odp", "inactivity_timeout"], null)
 
 ac11_evidence_missing contains "input.ac_controls.session_lock.odp.inactivity_timeout (organization-defined period)" if {
-	not is_number(_ac11_odp)
+	not _quantity("odp.inactivity_timeout", _ac11_odp)
 }
 
 ac11_evidence_missing contains "input.ac_controls.session_lock.inactivity_timeout" if {
-	not is_number(object.get(_ac11, "inactivity_timeout", null))
+	not _measured(object.get(_ac11, "inactivity_timeout", null))
 }
 
 ac11_evidence_missing contains "input.ac_controls.session_lock.authentication_required" if {
@@ -626,11 +626,33 @@ _ac_count_ok(x) if {
 
 _ac_count_missing(ps) := {_ac_path(p) | some p in ps; not _ac_count_ok(_ac_get(p))}
 
-_ac_num_missing(ps) := {_ac_path(p) | some p in ps; not is_number(_ac_get(p))}
+_ac_num_missing(ps) := {_ac_path(p) | some p in ps; not _ac_num_ok(p)}
+
+_ac_num_ok(p) if {
+	_quantity(p, _ac_get(p))
+	not _ac_switched_off(p)
+}
+
+# Configured periods for which 0 is "never": no disabling, no logout, no expiry.
+_ac_zero_is_never := {
+	"account_management.disable_accounts.inactivity_threshold_days",
+	"account_management.inactivity_logout.logout_after_minutes",
+	"account_management.temporary_accounts.max_lifetime_hours",
+}
+
+_ac_switched_off(p) if {
+	p in _ac_zero_is_never
+	_ac_get(p) == 0
+}
 
 _ac_nonempty_array(v) if {
 	is_array(v)
 	count(v) > 0
+
+	# an entry that is null, blank or empty names nothing: [null] is not a list of one
+	every entry in v {
+		not entry in [null, "", [], {}]
+	}
 }
 
 _ac_list_missing(ps) := {concat("", [_ac_path(p), " (non-empty list)"]) | some p in ps; not _ac_nonempty_array(_ac_get(p))}
@@ -1044,4 +1066,33 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
+}
+
+# A quantity below `odp` is the organization's own limit, period or count: 0 is no limit anybody set (a review every 0
+# days, 0 days of retention), so it must be above 0. `p` is the path, as a list of keys or dotted.
+_quantity(p, x) if {
+	_measured(x)
+	not _is_odp(p)
+}
+
+_quantity(_, x) if {
+	_measured(x)
+	is_number(x)
+	x > 0
+}
+
+_is_odp(p) if {
+	is_array(p)
+	"odp" in p
+}
+
+_is_odp(p) if {
+	is_string(p)
+	"odp" in split(p, ".")
 }

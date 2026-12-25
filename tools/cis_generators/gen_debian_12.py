@@ -156,9 +156,9 @@ put("1.3.1.2", "AppArmor is enabled", custom(
 put("1.3.1.3", "AppArmor Profiles are enforcing", custom(
     ['input.apparmor.profiles.loaded != null', 'input.apparmor.profiles.enforce != null',
      'input.apparmor.profiles.complain != null', 'input.apparmor.processes.unconfined != null'],
-    [['num(input.apparmor.profiles.loaded) > 0', 'num(input.apparmor.profiles.enforce) == num(input.apparmor.profiles.loaded)',
-      'num(input.apparmor.profiles.complain) == 0',
-      'num(input.apparmor.processes.unconfined) == 0']],
+    [['fnum(input.apparmor.profiles.loaded) > 0', 'fnum(input.apparmor.profiles.enforce) == fnum(input.apparmor.profiles.loaded)',
+      'fnum(input.apparmor.profiles.complain) == 0',
+      'fnum(input.apparmor.processes.unconfined) == 0']],
     "apparmor.profiles/apparmor.processes",
     {"apparmor": {"profiles": {"loaded": 34, "enforce": 34, "complain": 0}, "processes": {"unconfined": 0}}},
     {"apparmor": {"profiles": {"loaded": 34, "enforce": 32, "complain": 2}, "processes": {"unconfined": 0}}},
@@ -205,7 +205,7 @@ put("5.1.24", "ListenAddress", custom(
 OSV = ["ssh", "openssh_version"]
 _kex = "curve25519-sha256,sntrup761x25519-sha512@openssh.com"
 put("5.1.23", "post-quantum", custom(
-    ['ssh_collected', 'sshd_first("kexalgorithms")', 'openssh_ver[0] >= 0'],
+    ['ssh_collected', 'sshd_first("kexalgorithms")', 'is_number(openssh_ver[0])', 'openssh_ver[0] >= 0'],
     [['kex_has("sntrup761x25519-sha512")', 'not openssh_ge_9_9'],
      ['kex_has("sntrup761x25519-sha512")', 'kex_has("mlkem768x25519-sha256")']],
     "ssh.sshd_config_raw (effective kexalgorithms)/ssh.openssh_version",
@@ -230,12 +230,12 @@ SDT = ["sudo", "default_timestamp_timeout"]
 put("5.2.6", "timestamp_timeout", custom(
     None,
     [['count(sudo_timeouts) > 0', 'every t in sudo_timeouts { t >= 0; t <= 15 }'],
-     ['count(sudo_timeouts) == 0', f'{ref(SDT)} >= 0', f'{ref(SDT)} <= 15']],
+     ['count(sudo_timeouts) == 0', f'fnum({ref(SDT)}) >= 0', f'fnum({ref(SDT)}) <= 15']],
     "sudo.sudoers_content/sudo.default_timestamp_timeout",
     nest(SU, "Defaults env_reset, timestamp_timeout=15"), nest(SU, "Defaults timestamp_timeout=-1"), {},
     reads=[SU, SDT],
     ev_alts=[[f'is_string({ref(SU)})', 'count(sudo_timeouts) > 0'],
-             [f'is_string({ref(SU)})', 'count(sudo_timeouts) == 0', f'is_number({ref(SDT)})']]))
+             [f'is_string({ref(SU)})', 'count(sudo_timeouts) == 0', f'is_number(fnum({ref(SDT)}))']]))
 
 # 5.4.3.3: a umask is set under /etc/profile.d and every one is 027 or tighter; login.defs UMASK likewise
 PDR = u.PDR
@@ -360,6 +360,7 @@ openssh_ge_9_9 if openssh_ver[0] > 9
 
 openssh_ge_9_9 if {
 	openssh_ver[0] == 9
+	is_number(openssh_ver[1])
 	openssh_ver[1] >= 9
 }
 

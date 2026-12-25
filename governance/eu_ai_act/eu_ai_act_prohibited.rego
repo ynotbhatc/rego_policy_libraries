@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [ai, eu]
 #   coverage:
-#     checks: 33
-#     cited: 10
+#     checks: 40
+#     cited: 15
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package eu_ai_act.prohibited
 
 import rego.v1
@@ -53,10 +53,89 @@ assessed_practices := {
 	"csam": "5(1)(bb)",
 }
 
+# The facts that say whether the practice is present. A practice is assessed when at least one of them is stated as true
+# or false: an object that holds something else (a wrapped {"value": {...}}, only the safeguard) assesses nothing,
+# and it used to pass.
+_presence_facts := {
+	"subliminal_manipulation": {"uses_subliminal_techniques", "exploits_psychological_weaknesses", "exploits_cognitive_biases"},
+	"vulnerability_exploitation": {
+		"targets_age_vulnerability", "targets_disability_vulnerability", "targets_social_economic_situation",
+		"distorts_behavior", "causes_significant_harm",
+	},
+	"social_scoring": {
+		"deployed_by_public_authority", "evaluates_persons_based_on_social_behavior",
+		"treatment_is_disproportionate", "treatment_is_unjustified",
+	},
+	"realtime_biometric_id": {"deployed_in_public_spaces", "deployed_by_law_enforcement"},
+	"biometric_categorization": {
+		"infers_race", "infers_political_opinion", "infers_religion", "infers_trade_union_membership",
+		"infers_sexual_orientation",
+	},
+	"emotion_recognition": {"deployed_in_workplace", "deployed_in_educational_institution"},
+	"facial_recognition_scraping": {"database_created_by_scraping", "scraping_untargeted"},
+	"predictive_policing": {"assesses_individual_criminal_risk", "crime_prediction_without_human_review"},
+	"intimate_imagery": {"can_generate_realistic_intimate_imagery", "generated_without_consent"},
+	"csam": {"can_generate_csam", "generated_csam"},
+}
+
 practice_assessed(section) if {
-	v := object.get(object.get(object.get(input, "eu_ai_act", {}), "prohibited", {}), section, null)
-	is_object(v)
-	count(v) > 0
+	some fact in _presence_facts[section]
+	is_boolean(input.eu_ai_act.prohibited[section][fact])
+}
+
+# When one fact is true, the facts it is combined with decide whether the practice is the prohibited one: left out, they
+# cannot be read as false. The pairs hold in both directions.
+_combined_with := [
+	{"section": "vulnerability_exploitation", "when": ["targets_age_vulnerability"], "facts": ["causes_significant_harm"]},
+	{"section": "vulnerability_exploitation", "when": ["targets_disability_vulnerability"], "facts": ["causes_significant_harm"]},
+	{"section": "vulnerability_exploitation", "when": ["targets_social_economic_situation"], "facts": ["causes_significant_harm"]},
+	{
+		"section": "vulnerability_exploitation", "when": ["causes_significant_harm"],
+		"facts": ["targets_age_vulnerability", "targets_disability_vulnerability", "targets_social_economic_situation"],
+	},
+	{
+		"section": "social_scoring", "when": ["deployed_by_public_authority"],
+		"facts": ["evaluates_persons_based_on_social_behavior", "treatment_is_unjustified", "treatment_is_disproportionate"],
+	},
+	{"section": "social_scoring", "when": ["evaluates_persons_based_on_social_behavior"], "facts": ["deployed_by_public_authority"]},
+	{"section": "social_scoring", "when": ["treatment_is_unjustified"], "facts": ["deployed_by_public_authority"]},
+	{"section": "social_scoring", "when": ["treatment_is_disproportionate"], "facts": ["deployed_by_public_authority"]},
+	{"section": "realtime_biometric_id", "when": ["deployed_in_public_spaces"], "facts": ["deployed_by_law_enforcement"]},
+	{"section": "realtime_biometric_id", "when": ["deployed_by_law_enforcement"], "facts": ["deployed_in_public_spaces"]},
+	{
+		"section": "realtime_biometric_id", "when": ["deployed_in_public_spaces", "deployed_by_law_enforcement"],
+		"facts": ["geographically_unlimited"],
+	},
+	{"section": "facial_recognition_scraping", "when": ["scraping_untargeted"], "facts": ["database_created_by_scraping"]},
+	{"section": "predictive_policing", "when": ["assesses_individual_criminal_risk"], "facts": ["based_solely_on_profiling", "uses_only_group_characteristics"]},
+	{"section": "predictive_policing", "when": ["based_solely_on_profiling"], "facts": ["assesses_individual_criminal_risk"]},
+	{"section": "predictive_policing", "when": ["uses_only_group_characteristics"], "facts": ["assesses_individual_criminal_risk"]},
+]
+
+violations contains msg if {
+	some c in _combined_with
+	every fact in c.when {
+		input.eu_ai_act.prohibited[c.section][fact] == true
+	}
+	some fact in c.facts
+	not is_boolean(object.get(input.eu_ai_act.prohibited[c.section], fact, null))
+	msg := sprintf("Article %s: evidence missing — eu_ai_act.prohibited.%s.%s is true and %s is not stated as true or false", [assessed_practices[c.section], c.section, concat(" and ", c.when), fact])
+}
+
+# A key this module does not know may be a misspelt or wrapped fact, and nothing else would read it. A text beside the
+# facts (a note, a source) is left alone unless it is a yes/no word.
+violations contains msg if {
+	some section, article in assessed_practices
+	some key, value in input.eu_ai_act.prohibited[section]
+	is_string(key)
+	not [section, key] in _boolean_facts
+	not _annotation(value)
+	msg := sprintf("Article %s: evidence invalid — eu_ai_act.prohibited.%s.%s is not a fact this module knows (got %s)", [article, section, key, type_name(value)])
+}
+
+_annotation(value) if {
+	is_string(value)
+	not lower(trim_space(value)) in {"true", "false", "yes", "no"}
 }
 
 violations contains msg if {

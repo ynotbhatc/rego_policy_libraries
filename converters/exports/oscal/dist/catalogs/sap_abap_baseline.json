@@ -91,6 +91,10 @@
        {
         "href": "#82420921-24ad-5ba3-a768-ddba80aa8ede",
         "rel": "implementation"
+       },
+       {
+        "href": "#ca1cc518-f11e-5139-971b-65664316d9c0",
+        "rel": "implementation"
        }
       ],
       "parts": [
@@ -103,6 +107,11 @@
         "id": "sap_abap_baseline-sap_abap_baseline.main-1_obj.1",
         "name": "assessment-objective",
         "prose": "NETENC-A_e: Profile parameter: system/secure_communication = ON ≥ 7.40 (see SAP Notes 2040644, 2362078) (%s)"
+       },
+       {
+        "id": "sap_abap_baseline-sap_abap_baseline.main-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "%s: RFC gateway ACL: %s file entries not judged (evidence invalid: lines is not a list of comment, P and D lines)"
        }
       ],
       "class": "security"
@@ -285,6 +294,10 @@
        {
         "href": "#82420921-24ad-5ba3-a768-ddba80aa8ede",
         "rel": "implementation"
+       },
+       {
+        "href": "#ca1cc518-f11e-5139-971b-65664316d9c0",
+        "rel": "implementation"
        }
       ],
       "parts": [
@@ -292,6 +305,11 @@
         "id": "sap_abap_baseline-sap_abap_baseline.main-2_stmt",
         "name": "statement",
         "prose": "PWDPOL-A_d: Profile parameter: login/password_downwards_compatibility = 0 (disable downward compatible passwords, see Note 1023437) (%s)"
+       },
+       {
+        "id": "sap_abap_baseline-sap_abap_baseline.main-2_obj.1",
+        "name": "assessment-objective",
+        "prose": "%s: Message Server ACL entries not judged (evidence invalid: lines is not a list of comment and HOST= lines)"
        }
       ],
       "class": "security"
@@ -4346,6 +4364,105 @@
      }
     ],
     "controls": [
+     {
+      "id": "sap_abap_baseline-prxyinfo",
+      "title": "Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "prxyinfo"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "prxyinfo"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "sap_abap_baseline.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ca1cc518-f11e-5139-971b-65664316d9c0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "sap_abap_baseline-prxyinfo_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "sap_abap_baseline-reginfo",
+      "title": "Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "reginfo"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "reginfo"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "sap_abap_baseline.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ca1cc518-f11e-5139-971b-65664316d9c0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "sap_abap_baseline-reginfo_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "sap_abap_baseline-secinfo",
+      "title": "Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "secinfo"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "secinfo"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "sap_abap_baseline.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ca1cc518-f11e-5139-971b-65664316d9c0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "sap_abap_baseline-secinfo_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
      {
       "id": "sap_abap_baseline-RFCGW-A_a-secinfo.1",
       "title": "RFC Gateway ACL: gw/sec_info file not found (secinfo file absent or unreadable on the host)",

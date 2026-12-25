@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 19
+#     checks: 27
 #     cited: 5
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cis_rhel9.storage_encryption
 
 import rego.v1
@@ -47,7 +47,8 @@ import rego.v1
 #   fips_mode_required        bool   — true for FISMA/FIPS environments
 #   crypto_policy             string — update-crypto-policies --show (DEFAULT/FUTURE/FIPS/LEGACY). With
 #                             fips_mode_required only FIPS or FIPS:<subpolicy> has no finding.
-#   luks_volumes              array  — [{device, version, cipher, active_key_slots}]
+#   luks_volumes              array  — [{device, version ("1" or "2"), cipher, active_key_slots: [slot]}]; every
+#                             field of a volume is required
 #   unencrypted_data_partitions array — ["/dev/sdX", ...] data partitions without LUKS
 #   crypttab_entries          array  — [{name, device, options: [string]}]
 #   crypttab_missing_devices  array  — [{name, device}] entries whose devices don't exist
@@ -65,7 +66,7 @@ default compliant := false
 
 sensitive_mountpoint(mp) if {
 	sensitive := {"/var", "/var/log", "/var/log/audit", "/home", "/tmp"}
-	sensitive[mp]
+	sensitive[trim_right(mp, "/")]
 }
 
 weak_luks_cipher(cipher) if {
@@ -149,10 +150,10 @@ violations contains msg if {
 # LUKS v1 is deprecated — LUKS v2 required for FIPS 140-3
 violations contains msg if {
 	some volume in input.storage_encryption.luks_volumes
-	volume.version == "1"
+	sprintf("%v", [volume.version]) == "1"
 	msg := sprintf(
 		"NIST SC-28: LUKS volume %v uses LUKS v1 (deprecated) — upgrade to LUKS v2 for FIPS 140-3 compliance",
-		[volume.device],
+		[row_name(volume, "device")],
 	)
 }
 
@@ -162,17 +163,18 @@ violations contains msg if {
 	weak_luks_cipher(volume.cipher)
 	msg := sprintf(
 		"NIST SC-13: LUKS volume %v uses weak cipher '%v' — use aes-xts-plain64 with SHA-256 or stronger",
-		[volume.device, volume.cipher],
+		[row_name(volume, "device"), volume.cipher],
 	)
 }
 
 # Excessive key slots — possible unauthorized key injection
 violations contains msg if {
 	some volume in input.storage_encryption.luks_volumes
+	is_array(volume.active_key_slots)
 	count(volume.active_key_slots) > 2
 	msg := sprintf(
 		"NIST SC-28: LUKS volume %v has %v active key slots — review for unauthorized keys (expected ≤ 2)",
-		[volume.device, count(volume.active_key_slots)],
+		[row_name(volume, "device"), count(volume.active_key_slots)],
 	)
 }
 
@@ -183,7 +185,7 @@ violations contains msg if {
 	some entry in input.storage_encryption.crypttab_missing_devices
 	msg := sprintf(
 		"NIST SC-28: /etc/crypttab entry '%v' references missing device %v",
-		[entry.name, entry.device],
+		[row_name(entry, "name"), row_name(entry, "device")],
 	)
 }
 
@@ -193,7 +195,7 @@ violations contains msg if {
 	"plain" in entry.options
 	msg := sprintf(
 		"NIST SC-28: /etc/crypttab entry '%v' uses 'plain' mode (unencrypted dm device) — use LUKS",
-		[entry.name],
+		[row_name(entry, "name")],
 	)
 }
 
@@ -204,7 +206,7 @@ violations contains msg if {
 	some mount in input.storage_encryption.fstab_unencrypted_data_mounts
 	msg := sprintf(
 		"STIG RHEL-09-231190: fstab mount %v at %v holds data but is not backed by a LUKS device",
-		[mount.device, mount.mountpoint],
+		[row_name(mount, "device"), row_name(mount, "mountpoint")],
 	)
 }
 
@@ -290,6 +292,81 @@ violations contains "STIG RHEL-09-231190: evidence missing — storage_encryptio
 	input.storage_encryption.data_encryption_required
 	not is_array(object.get(input.storage_encryption, "fstab_entries", null))
 }
+
+# Rows and fields the checks read. An entry that is not an object, or lacks a field, drops out of every rule above, so
+# it is reported here. (Every entry of crypttab_missing_devices, unencrypted_data_partitions and
+# fstab_unencrypted_data_mounts is a finding by itself.)
+violations contains msg if {
+	some key in ["luks_volumes", "crypttab_entries"]
+	some i, row in _se[key]
+	not is_object(row)
+	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.%s[%d] is not an object (got %s)", [key, i, type_name(row)])
+}
+
+violations contains msg if {
+	some i, volume in _se.luks_volumes
+	is_object(volume)
+	not sprintf("%v", [object.get(volume, "version", null)]) in {"1", "2"}
+	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.luks_volumes[%d].version is not 1 or 2 (got %v)", [i, object.get(volume, "version", "nothing")])
+}
+
+violations contains msg if {
+	some i, volume in _se.luks_volumes
+	is_object(volume)
+	not _text(object.get(volume, "cipher", null))
+	msg := sprintf("NIST SC-13: evidence missing — storage_encryption.luks_volumes[%d].cipher not collected", [i])
+}
+
+violations contains msg if {
+	some i, volume in _se.luks_volumes
+	is_object(volume)
+	not is_array(object.get(volume, "active_key_slots", null))
+	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.luks_volumes[%d].active_key_slots is not a list (got %s)", [i, type_name(object.get(volume, "active_key_slots", null))])
+}
+
+violations contains msg if {
+	some i, entry in _se.crypttab_entries
+	is_object(entry)
+	not is_array(object.get(entry, "options", null))
+	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.crypttab_entries[%d].options is not a list (got %s)", [i, type_name(object.get(entry, "options", null))])
+}
+
+# the mount point selects the sensitive file systems when data encryption is required
+violations contains msg if {
+	_se.data_encryption_required
+	some i, mount in _se.fstab_entries
+	not _text(object.get(mount, "mountpoint", null))
+	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.fstab_entries[%d].mountpoint not collected", [i])
+}
+
+# fstab(5): the second field is the mount point, an absolute path, or "none" / "swap" for swap areas. Any other text
+# cannot be told from a sensitive file system, so it is a finding rather than a mount the check passes over.
+violations contains msg if {
+	_se.data_encryption_required
+	some i, mount in _se.fstab_entries
+	mp := object.get(mount, "mountpoint", null)
+	_text(mp)
+	not startswith(mp, "/")
+	not mp in {"none", "swap"}
+	msg := sprintf("NIST SC-28: evidence invalid — storage_encryption.fstab_entries[%d].mountpoint %s is not a mount point (an absolute path, none or swap)", [i, json.marshal(mp)])
+}
+
+violations contains msg if {
+	_se.data_encryption_required
+	some i, mount in _se.fstab_entries
+	not is_object(mount)
+	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.fstab_entries[%d] is not an object (got %s)", [i, type_name(mount)])
+}
+
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# the name of a row for a finding: its field, or the row itself when a collector lists names only
+row_name(row, key) := object.get(row, key, "(not collected)") if is_object(row)
+
+row_name(row, _) := row if not is_object(row)
 
 compliant if {
 	count(violations) == 0

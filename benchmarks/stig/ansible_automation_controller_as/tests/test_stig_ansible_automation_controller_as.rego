@@ -549,166 +549,166 @@ test_r_apas_at_000122_evidence_missing_2 if {
 }
 
 test_differential_01_r_apas_at_000010 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000010 with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": "5"}}}})
-	f.status == "Not_a_Finding"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": "5"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000010"} == {"Not_a_Finding"}
 }
 
 test_differential_02_r_apas_at_000010 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000010 with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": true}}}, "org_policy": {"max_sessions_per_user": 1}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": true}}}, "org_policy": {"max_sessions_per_user": 1}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000010"} == {"Open"}
 }
 
 test_differential_03_r_apas_at_000010 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000010 with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": -1}}}, "org_policy": {"max_sessions_per_user": -1}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": -1}}}, "org_policy": {"max_sessions_per_user": -1}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000010"} == {"Open"}
 }
 
 test_differential_04_r_apas_at_000010 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000010 with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": 0}}}, "org_policy": {"max_sessions_per_user": 0}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": 0}}}, "org_policy": {"max_sessions_per_user": 0}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000010"} == {"Open"}
 }
 
 test_differential_05_r_apas_at_000010 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000010 with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": 10}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"authentication": {"SESSIONS_PER_USER": 10}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000010"} == {"Open"}
 }
 
 test_differential_06_r_apas_at_000011 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000011 with input as object.union(green_fixture, {"controller": {"http_redirect": {"status": 301, "location": "http://controller.example.com/"}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"http_redirect": {"status": 301, "location": "http://controller.example.com/"}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000011"} == {"Open"}
 }
 
 test_differential_07_r_apas_at_000012 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000012 with input as object.union(green_fixture, {"host": {"sysctl": {"crypto.fips_enabled": true}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"sysctl": {"crypto.fips_enabled": true}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000012"} == {"Open"}
 }
 
 test_differential_08_r_apas_at_000012 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000012 with input as object.union(green_fixture, {"host": {"sysctl": {"crypto.fips_enabled": "1"}}})
-	f.status == "Not_a_Finding"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"sysctl": {"crypto.fips_enabled": "1"}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000012"} == {"Not_a_Finding"}
 }
 
 test_differential_09_r_apas_at_000012 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000012 with input as object.union(green_fixture, {"host": {"luks": {"awx_volume": {"type": "LUKS2", "cipher": "aes-cbc-essiv:sha256", "keysize": 128}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"luks": {"awx_volume": {"type": "LUKS2", "cipher": "aes-cbc-essiv:sha256", "keysize": 128}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000012"} == {"Open"}
 }
 
 test_differential_10_r_apas_at_000012 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000012 with input as object.union(green_fixture, {"host": {"luks": {"awx_volume": {"type": "PLAIN", "cipher": "aes-xts-plain64", "keysize": 512}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"luks": {"awx_volume": {"type": "PLAIN", "cipher": "aes-xts-plain64", "keysize": 512}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000012"} == {"Open"}
 }
 
 test_differential_11_r_apas_at_000015 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000015 with input as object.union(green_fixture, {"controller": {"settings": {"ui": {"CUSTOM_LOGIN_INFO": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the fol"}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"ui": {"CUSTOM_LOGIN_INFO": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the fol"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000015"} == {"Open"}
 }
 
 test_differential_12_r_apas_at_000015 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000015 with input as object.union(green_fixture, {"controller": {"settings": {"ui": {"CUSTOM_LOGIN_INFO": "You\n  are\n  accessing\n  a\n  U.S.\n  Government\n  (USG)\n  Information\n  System\n  (IS)\n  that\n  is\n  provided\n  for\n  USG-authorized\n  use\n  only.\n  By\n  using\n  this\n  IS\n  (which\n  includes\n  any\n  device\n  attached\n  to\n  this\n  IS),\n  you\n  consent\n  to\n  the\n  following\n  conditions:\n  -The\n  USG\n  routinely\n  intercepts\n  and\n  monitors\n  communications\n  on\n  this\n  IS\n  for\n  purposes\n  including,\n  but\n  not\n  limited\n  to,\n  penetration\n  testing,\n  COMSEC\n  monitoring,\n  network\n  operations\n  and\n  defense,\n  personnel\n  misconduct\n  (PM),\n  law\n  enforcement\n  (LE),\n  and\n  counterintelligence\n  (CI)\n  investigations.\n  -At\n  any\n  time,\n  the\n  USG\n  may\n  inspect\n  and\n  seize\n  data\n  stored\n  on\n  this\n  IS.\n  -Communications\n  using,\n  or\n  data\n  stored\n  on,\n  this\n  IS\n  are\n  not\n  private,\n  are\n  subject\n  to\n  routine\n  monitoring,\n  interception,\n  and\n  search,\n  and\n  may\n  be\n  disclosed\n  or\n  used\n  for\n  any\n  USG-authorized\n  purpose.\n  -This\n  IS\n  includes\n  security\n  measures\n  (e.g.,\n  authentication\n  and\n  access\n  controls)\n  to\n  protect\n  USG\n  interests--not\n  for\n  your\n  personal\n  benefit\n  or\n  privacy.\n  -Notwithstanding\n  the\n  above,\n  using\n  this\n  IS\n  does\n  not\n  constitute\n  consent\n  to\n  PM,\n  LE\n  or\n  CI\n  investigative\n  searching\n  or\n  monitoring\n  of\n  the\n  content\n  of\n  privileged\n  communications,\n  or\n  work\n  product,\n  related\n  to\n  personal\n  representation\n  or\n  services\n  by\n  attorneys,\n  psychotherapists,\n  or\n  clergy,\n  and\n  their\n  assistants.\n  Such\n  communications\n  and\n  work\n  product\n  are\n  private\n  and\n  confidential.\n  See\n  User\n  Agreement\n  for\n  details."}}}})
-	f.status == "Not_a_Finding"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"ui": {"CUSTOM_LOGIN_INFO": "You\n  are\n  accessing\n  a\n  U.S.\n  Government\n  (USG)\n  Information\n  System\n  (IS)\n  that\n  is\n  provided\n  for\n  USG-authorized\n  use\n  only.\n  By\n  using\n  this\n  IS\n  (which\n  includes\n  any\n  device\n  attached\n  to\n  this\n  IS),\n  you\n  consent\n  to\n  the\n  following\n  conditions:\n  -The\n  USG\n  routinely\n  intercepts\n  and\n  monitors\n  communications\n  on\n  this\n  IS\n  for\n  purposes\n  including,\n  but\n  not\n  limited\n  to,\n  penetration\n  testing,\n  COMSEC\n  monitoring,\n  network\n  operations\n  and\n  defense,\n  personnel\n  misconduct\n  (PM),\n  law\n  enforcement\n  (LE),\n  and\n  counterintelligence\n  (CI)\n  investigations.\n  -At\n  any\n  time,\n  the\n  USG\n  may\n  inspect\n  and\n  seize\n  data\n  stored\n  on\n  this\n  IS.\n  -Communications\n  using,\n  or\n  data\n  stored\n  on,\n  this\n  IS\n  are\n  not\n  private,\n  are\n  subject\n  to\n  routine\n  monitoring,\n  interception,\n  and\n  search,\n  and\n  may\n  be\n  disclosed\n  or\n  used\n  for\n  any\n  USG-authorized\n  purpose.\n  -This\n  IS\n  includes\n  security\n  measures\n  (e.g.,\n  authentication\n  and\n  access\n  controls)\n  to\n  protect\n  USG\n  interests--not\n  for\n  your\n  personal\n  benefit\n  or\n  privacy.\n  -Notwithstanding\n  the\n  above,\n  using\n  this\n  IS\n  does\n  not\n  constitute\n  consent\n  to\n  PM,\n  LE\n  or\n  CI\n  investigative\n  searching\n  or\n  monitoring\n  of\n  the\n  content\n  of\n  privileged\n  communications,\n  or\n  work\n  product,\n  related\n  to\n  personal\n  representation\n  or\n  services\n  by\n  attorneys,\n  psychotherapists,\n  or\n  clergy,\n  and\n  their\n  assistants.\n  Such\n  communications\n  and\n  work\n  product\n  are\n  private\n  and\n  confidential.\n  See\n  User\n  Agreement\n  for\n  details."}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000015"} == {"Not_a_Finding"}
 }
 
 test_differential_13_r_apas_at_000017 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000017 with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_TCP_TIMEOUT": 30}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_TCP_TIMEOUT": 30}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000017"} == {"Open"}
 }
 
 test_differential_14_r_apas_at_000017 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000017 with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_TCP_TIMEOUT": 30}}}, "org_policy": {"log_aggregator_tcp_timeout": 30}})
-	f.status == "Not_a_Finding"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_TCP_TIMEOUT": 30}}}, "org_policy": {"log_aggregator_tcp_timeout": 30}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000017"} == {"Not_a_Finding"}
 }
 
 test_differential_15_r_apas_at_000017 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000017 with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_VERIFY_CERT": false}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_VERIFY_CERT": false}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000017"} == {"Open"}
 }
 
 test_differential_16_r_apas_at_000017 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000017 with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_HOST": ""}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_HOST": ""}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000017"} == {"Open"}
 }
 
 test_differential_17_r_apas_at_000031 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000031 with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_PORT": null}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_PORT": null}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000031"} == {"Open"}
 }
 
 test_differential_18_r_apas_at_000031 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000031 with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_PORT": null, "LOG_AGGREGATOR_HOST": "https://logs.example.com:8088/services"}}}})
-	f.status == "Not_a_Finding"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"settings": {"logging": {"LOG_AGGREGATOR_PORT": null, "LOG_AGGREGATOR_HOST": "https://logs.example.com:8088/services"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000031"} == {"Not_a_Finding"}
 }
 
 test_differential_19_r_apas_at_000034 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000034 with input as object.union(green_fixture, {"host": {"files": {"/var/log/nginx": {"mode": "02770", "owner": "nginx", "group": "root"}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"files": {"/var/log/nginx": {"mode": "02770", "owner": "nginx", "group": "root"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000034"} == {"Open"}
 }
 
 test_differential_20_r_apas_at_000034 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000034 with input as object.union(green_fixture, {"host": {"files": {"/var/log/tower": {"mode": "0700", "owner": "awx", "group": "awx"}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"files": {"/var/log/tower": {"mode": "0700", "owner": "awx", "group": "awx"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000034"} == {"Open"}
 }
 
 test_differential_21_r_apas_at_000034 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000034 with input as object.union(green_fixture, {"host": {"files": {"/var/log/tower": {"mode": 750, "owner": "awx", "group": "awx"}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"files": {"/var/log/tower": {"mode": 750, "owner": "awx", "group": "awx"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000034"} == {"Open"}
 }
 
 test_differential_22_r_apas_at_000050 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000050 with input as json.remove(green_fixture, [["collection_status", "controller_users"]])
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as json.remove(green_fixture, [["collection_status", "controller_users"]])
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000050"} == {"Open"}
 }
 
 test_differential_23_r_apas_at_000050 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000050 with input as object.union(green_fixture, {"controller": {"users": []}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"users": []}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000050"} == {"Open"}
 }
 
 test_differential_24_r_apas_at_000050 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000050 with input as object.union(green_fixture, {"controller": {"users": [{"username": "admin", "auth_source": "local"}, {"username": "ops", "auth_source": null}]}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"users": [{"username": "admin", "auth_source": "local"}, {"username": "ops", "auth_source": null}]}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000050"} == {"Open"}
 }
 
 test_differential_25_r_apas_at_000047 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000047 with input as object.union(green_fixture, {"controller": {"authenticators": [{"name": "x", "type": null, "enabled": true}]}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"authenticators": [{"name": "x", "type": null, "enabled": true}]}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000047"} == {"Open"}
 }
 
 test_differential_26_r_apas_at_000055 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000055 with input as object.union(green_fixture, {"controller": {"ldap_server_uris": ["ldaps://a.example.com ldap://b.example.com"]}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"ldap_server_uris": ["ldaps://a.example.com ldap://b.example.com"]}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000055"} == {"Open"}
 }
 
 test_differential_27_r_apas_at_000055 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000055 with input as object.union(green_fixture, {"controller": {"ldap_server_uris": []}})
-	f.status == "Not_a_Finding"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"ldap_server_uris": []}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000055"} == {"Not_a_Finding"}
 }
 
 test_differential_28_r_apas_at_000055 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000055 with input as object.union(json.remove(green_fixture, [["collection_status", "ldap_server_uris"]]), {"controller": {"ldap_server_uris": []}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(json.remove(green_fixture, [["collection_status", "ldap_server_uris"]]), {"controller": {"ldap_server_uris": []}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000055"} == {"Open"}
 }
 
 test_differential_29_r_apas_at_000055 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000055 with input as object.union(green_fixture, {"controller": {"ldap_server_uris": [{"uri": "ldap://b.example.com"}]}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"ldap_server_uris": [{"uri": "ldap://b.example.com"}]}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000055"} == {"Open"}
 }
 
 test_differential_30_r_apas_at_000047 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000047 with input as object.union(green_fixture, {"controller": {"authenticators": [{"name": "LDAP", "type": "ansible_base.authentication.authenticator_plugins.ldap", "enabled": false}]}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"controller": {"authenticators": [{"name": "LDAP", "type": "ansible_base.authentication.authenticator_plugins.ldap", "enabled": false}]}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000047"} == {"Open"}
 }
 
 test_differential_31_r_apas_at_000078 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000078 with input as object.union(green_fixture, {"host": {"rpm_verify_nofiles": ["S.5....T.  /usr/bin/awx-manage"]}, "attest": {"rpm_verify_changes_authorized": true}})
-	f.status == "Not_a_Finding"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"rpm_verify_nofiles": ["S.5....T.  /usr/bin/awx-manage"]}, "attest": {"rpm_verify_changes_authorized": true}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000078"} == {"Not_a_Finding"}
 }
 
 test_differential_32_r_apas_at_000093 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000093 with input as object.union(green_fixture, {"host": {"services": {"chronyd.service": {"state": "stopped", "status": "enabled"}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"services": {"chronyd.service": {"state": "stopped", "status": "enabled"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000093"} == {"Open"}
 }
 
 test_differential_33_r_apas_at_000122 if {
-	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000122 with input as object.union(green_fixture, {"host": {"systemd_units": {"dnf-automatic.timer": {"ActiveState": "inactive"}}}})
-	f.status == "Open"
+	fs := data.stig.ansible_automation_controller_as.core.findings with input as object.union(green_fixture, {"host": {"systemd_units": {"dnf-automatic.timer": {"ActiveState": "inactive"}}}})
+	{f.status | some f in fs; f.stig_id == "APAS-AT-000122"} == {"Open"}
 }

@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 48
+#     checks: 53
 #     cited: 16
 #     density: sized
 #     basis: size
@@ -35,18 +35,22 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 base_violations := array.concat(
 	array.concat([v | some v in sysctl_violations], [v | some v in ip_forwarding_violations]),
 	array.concat([v | some v in ipv6_violations], [v | some v in network_interface_violations]),
 )
 
 violations := array.concat(base_violations, [v | some v in control_facts_violations])
-
-# Missing evidence must not pass: absent collector sections are violations.
-sysctl_violations contains msg if {
-	not is_array(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
-	msg := "CIS 3.x: evidence missing — sysctl_parameters.analysis not collected"
-}
 
 ip_forwarding_violations contains msg if {
 	is_null(object.get(input_doc, ["ip_forwarding", "ipv4_forwarding"], null))
@@ -99,15 +103,13 @@ sysctl_violations contains msg if {
 
 # CIS 3.1.1: IP forwarding disabled
 ip_forwarding_violations contains msg if {
-	is_number(input.ip_forwarding.ipv4_forwarding)
-	input.ip_forwarding.ipv4_forwarding != 0
-	msg := sprintf("CIS 3.1.1: IPv4 forwarding is enabled (value: %v, expected: 0)", [input.ip_forwarding.ipv4_forwarding])
+	number_of(input.ip_forwarding.ipv4_forwarding) != 0
+	msg := sprintf("CIS 3.1.1: IPv4 forwarding is enabled (value: %v, expected: 0)", [number_of(input.ip_forwarding.ipv4_forwarding)])
 }
 
 ip_forwarding_violations contains msg if {
-	is_number(input.ip_forwarding.ipv6_forwarding)
-	input.ip_forwarding.ipv6_forwarding != 0
-	msg := sprintf("CIS 3.1.1: IPv6 forwarding is enabled (value: %v, expected: 0)", [input.ip_forwarding.ipv6_forwarding])
+	number_of(input.ip_forwarding.ipv6_forwarding) != 0
+	msg := sprintf("CIS 3.1.1: IPv6 forwarding is enabled (value: %v, expected: 0)", [number_of(input.ip_forwarding.ipv6_forwarding)])
 }
 
 # CIS 3.1.2: Packet redirect sending disabled
@@ -154,15 +156,14 @@ sysctl_violations contains msg if {
 ipv6_violations contains msg if {
 	input.require_ipv6_disabled == true
 	input.ipv6.disabled == false
-	is_number(input.ipv6.address_count)
-	input.ipv6.address_count > 0
-	msg := sprintf("CIS 3.3.1: IPv6 is enabled but should be disabled (status: %s, addresses: %d)", [object.get(input.ipv6, "status", "not collected"), input.ipv6.address_count])
+	number_of(input.ipv6.address_count) > 0
+	msg := sprintf("CIS 3.3.1: IPv6 is enabled but should be disabled (status: %s, addresses: %d)", [object.get(input.ipv6, "status", "not collected"), number_of(input.ipv6.address_count)])
 }
 
 ipv6_violations contains msg if {
 	input.require_ipv6_disabled == true
 	input.ipv6.disabled == false
-	not is_number(object.get(input_doc, ["ipv6", "address_count"], 0))
+	not number_of(object.get(input_doc, ["ipv6", "address_count"], 0))
 	msg := "CIS 3.3.1: evidence missing — ipv6.address_count is not a number"
 }
 
@@ -183,11 +184,16 @@ ipv6_violations contains msg if {
 	msg := sprintf("CIS 3.2.9: IPv6 router advertisements accepted on %s (rogue router risk)", [object.get(param, "parameter", "not collected")])
 }
 
-# CIS 3.3.2: Wireless interfaces on servers
+# CIS 3.3.2: Wireless interfaces on servers (a listed interface is a finding whatever the summary says)
 network_interface_violations contains msg if {
-	input.wireless_interfaces.has_wireless == true
 	some iface in input.wireless_interfaces.interfaces
 	msg := sprintf("CIS 3.3.2: Wireless interface detected on server: %s", [iface])
+}
+
+network_interface_violations contains msg if {
+	input.wireless_interfaces.has_wireless == true
+	not count(object.get(input_doc, ["wireless_interfaces", "interfaces"], [])) > 0
+	msg := "CIS 3.3.2: wireless_interfaces.has_wireless is true (the interface names were not collected)"
 }
 
 network_interface_violations contains msg if {
@@ -201,29 +207,35 @@ network_interface_violations contains msg if {
 	msg := sprintf("CIS 3.5.x: No active firewall detected (type: %s)", [object.get(input_doc, ["firewall", "type"], "unknown")])
 }
 
+# the type as a word, whatever its case and padding: "UFW" is judged as ufw
+firewall_type := lower(trim_space(input.firewall.type))
+
 network_interface_violations contains msg if {
-	input.firewall.type == "iptables"
-	input.firewall.type != "ufw"
-	input.firewall.type != "nftables"
+	firewall_type == "iptables"
 	msg := "CIS 3.5.x: Using legacy iptables instead of ufw or nftables"
+}
+
+# "none", "iptables-legacy" or any other word is not a firewall this section knows how to judge
+network_interface_violations contains msg if {
+	firewall_type != ""
+	not firewall_type in {"ufw", "nftables", "firewalld", "iptables"}
+	msg := sprintf("CIS 3.5.x: firewall.type '%s' is not a supported firewall (ufw, nftables or firewalld)", [input.firewall.type])
 }
 
 # UFW-specific: default deny incoming
 network_interface_violations contains msg if {
-	input.firewall.type == "ufw"
-	input.firewall.default_incoming != "deny"
-	input.firewall.default_incoming != "reject"
+	firewall_type == "ufw"
+	not lower(trim_space(input.firewall.default_incoming)) in {"deny", "reject"}
 	msg := sprintf("CIS 3.5.1.1: UFW default incoming policy is '%s', should be deny or reject", [input.firewall.default_incoming])
 }
 
 # Risk assessment
 risk_level := "critical" if {
-	input.ip_forwarding.ipv4_forwarding != 0
+	number_of(input.ip_forwarding.ipv4_forwarding) != 0
 } else := "critical" if {
 	not input.firewall.active == true
 } else := "high" if {
-	is_number(input.sysctl_parameters.non_compliant_count)
-	input.sysctl_parameters.non_compliant_count > 5
+	number_of(input.sysctl_parameters.non_compliant_count) > 5
 } else := "medium" if {
 	input.wireless_interfaces.has_wireless == true
 } else := "low"
@@ -276,7 +288,7 @@ ip_forwarding_violations contains msg if {
 	some key in ["ipv4_forwarding", "ipv6_forwarding"]
 	v := object.get(input_doc, ["ip_forwarding", key], null)
 	not is_null(v)
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("CIS 3.1.1: evidence missing — ip_forwarding.%s is not a number (got %s)", [key, type_name(v)])
 }
 
@@ -319,7 +331,7 @@ count_violations contains msg if {
 	some [prefix, path] in optional_counts
 	fact_sent(path)
 	v := object.get(input_doc, path, null)
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("%s: evidence missing — %s is not a number (got %s)", [prefix, concat(".", path), type_name(v)])
 }
 
@@ -349,15 +361,10 @@ text_problem(obj, key) := sprintf("is not a string (got %s)", [type_name(v)]) if
 text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) == ""
 
 sysctl_violations contains msg if {
+	is_array(input.sysctl_parameters.analysis)
 	some i, param in input.sysctl_parameters.analysis
 	some key in ["parameter", "current_value"]
 	msg := sprintf("CIS 3.x: evidence missing — sysctl_parameters.analysis[%d].%s %s", [i, key, text_problem(param, key)])
-}
-
-sysctl_violations contains msg if {
-	some i, param in input.sysctl_parameters.analysis
-	not is_object(param)
-	msg := sprintf("CIS 3.x: evidence missing — sysctl_parameters.analysis[%d] is not an object (got %s)", [i, type_name(param)])
 }
 
 # the firewall type decides which firewall rules apply; with ufw the default incoming policy is read
@@ -367,51 +374,92 @@ network_interface_violations contains msg if {
 }
 
 network_interface_violations contains msg if {
-	input.firewall.type == "ufw"
+	firewall_type == "ufw"
 	msg := sprintf("CIS 3.5.1.1: evidence missing — firewall.default_incoming %s", [text_problem(input.firewall, "default_incoming")])
+}
+
+# A control reads the row of its own parameter: a list without that row says nothing about it. The IPv4 parameters
+# exist on every Linux kernel; accept_ra only where IPv6 is on.
+required_parameters := {
+	"net.ipv4.conf.all.send_redirects": "3.1.2", "net.ipv4.conf.default.send_redirects": "3.1.2",
+	"net.ipv4.conf.all.accept_source_route": "3.2.1", "net.ipv4.conf.all.accept_redirects": "3.2.2",
+	"net.ipv4.conf.all.secure_redirects": "3.2.3", "net.ipv4.conf.all.log_martians": "3.2.4",
+	"net.ipv4.icmp_echo_ignore_broadcasts": "3.2.5", "net.ipv4.conf.all.rp_filter": "3.2.7",
+	"net.ipv4.tcp_syncookies": "3.2.8",
+}
+
+collected_parameters := {row.parameter | some row in input.sysctl_parameters.analysis}
+
+sysctl_violations contains msg if {
+	count(input.sysctl_parameters.analysis) > 0
+	some parameter, ctl in required_parameters
+	not parameter in collected_parameters
+	msg := sprintf("CIS %s: evidence missing — sysctl_parameters.analysis has no entry for %s", [ctl, parameter])
+}
+
+ipv6_violations contains "CIS 3.2.9: evidence missing — sysctl_parameters.analysis has no entry for net.ipv6.conf.all.accept_ra" if {
+	count(input.sysctl_parameters.analysis) > 0
+	input.ipv6.disabled == false
+	not "net.ipv6.conf.all.accept_ra" in collected_parameters
 }
 
 # Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
 # value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
 # (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
 control_facts_violations contains "CIS 3.1.2: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.1: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.2: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.3: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.4: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.5: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.7: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.8: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.9: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.5.1.1: evidence missing — firewall.type not collected" if {
 	_unusable(object.get(input_doc, ["firewall", "type"], null))
+}
+
+# the same for a list of rows: anything that is not a list of objects
+_unusable_rows(v) if _unusable(v)
+
+_unusable_rows([])
+
+_unusable_rows(v) if {
+	not is_null(v)
+	not is_array(v)
+}
+
+_unusable_rows(v) if {
+	is_array(v)
+	some row in v
+	not is_object(row)
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
@@ -420,6 +468,72 @@ _unusable(v) if is_null(v)
 _unusable(v) if {
 	[_, x] := walk(v)
 	is_null(x)
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 3.x", ["sysctl_parameters", "analysis"], {"object"}, "entries"],
+	["CIS 3.x", ["sysctl_parameters", "non_compliant_params"], {"object"}, "optional"],
+	["CIS 3.3.2", ["wireless_interfaces", "interfaces"], {"string"}, "optional"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
+}
+
+sysctl_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 3.x: ")
+}
+
+network_interface_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 3.3.2: ")
 }
 
 report := {

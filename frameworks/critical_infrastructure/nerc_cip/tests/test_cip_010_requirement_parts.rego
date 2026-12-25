@@ -297,7 +297,7 @@ test_assessments_missing_fail_r3_parts if {
 
 # No BES Cyber System inventory fails every per-system part.
 test_no_inventory_fails_every_per_system_part if {
-	every value in ["<absent>", null, "false", {}] {
+	every value in ["<absent>", null, "false", {}, []] {
 		r := rep(set_leaf(all_pass, "/bes_cyber_systems", value))
 		failed_parts(r) == {
 			"R1_1_baselines_established", "R2_1_unauthorized_change_monitoring", "R2_1_monitoring_timely",
@@ -307,13 +307,18 @@ test_no_inventory_fails_every_per_system_part if {
 	}
 }
 
-# A high or medium system with no records fails every per-system part; a low system is out of
-# scope.
-test_high_system_without_records_fails if {
-	doc := json.patch(all_pass, [{"op": "add", "path": "/bes_cyber_systems/-", "value": {"system_id": "S3", "impact_categorization": "medium"}}])
-	failed_parts(rep(doc)) == {
-		"R1_1_baselines_established", "R2_1_unauthorized_change_monitoring", "R2_1_monitoring_timely",
-		"R3_1_vulnerability_assessments", "R3_advisory_authenticated_scanning",
+# A high impact system with no records fails every per-system part, a medium impact one every part but R2 Part 2.1,
+# which the standard limits to high impact (CIP-010-4 Table R2, Applicable Systems).
+test_system_without_records_fails if {
+	every rating, want in {
+		"high": {
+			"R1_1_baselines_established", "R2_1_unauthorized_change_monitoring", "R2_1_monitoring_timely",
+			"R3_1_vulnerability_assessments", "R3_advisory_authenticated_scanning",
+		},
+		"medium": {"R1_1_baselines_established", "R3_1_vulnerability_assessments", "R3_advisory_authenticated_scanning"},
+	} {
+		doc := json.patch(all_pass, [{"op": "add", "path": "/bes_cyber_systems/-", "value": {"system_id": "S3", "impact_categorization": rating}}])
+		failed_parts(rep(doc)) == want
 	}
 }
 

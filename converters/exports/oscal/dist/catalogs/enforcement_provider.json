@@ -920,7 +920,7 @@
      },
      {
       "id": "enforcement_provider-provider_change.main-4",
-      "title": "%s: %s %s cannot evaluate: %s is set in config and missing from planned_state",
+      "title": "%s: %s %s cannot evaluate: %s is not one of %s",
       "props": [
        {
         "name": "label",
@@ -945,6 +945,39 @@
       "parts": [
        {
         "id": "enforcement_provider-provider_change.main-4_stmt",
+        "name": "statement",
+        "prose": "%s: %s %s cannot evaluate: %s is not one of %s"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-provider_change.main-5",
+      "title": "%s: %s %s cannot evaluate: %s is set in config and missing from planned_state",
+      "props": [
+       {
+        "name": "label",
+        "value": "provider_change.main#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "provider_change.main#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-provider_change.main-5_stmt",
         "name": "statement",
         "prose": "%s: %s %s cannot evaluate: %s is set in config and missing from planned_state"
        }

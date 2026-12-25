@@ -65,6 +65,7 @@ default _a3a_audit_recent := false
 
 _a3a_audit_recent if {
 	is_number(input.asset_management.last_audit_days)
+	input.asset_management.last_audit_days >= 0
 	input.asset_management.last_audit_days <= 30
 }
 
@@ -72,6 +73,7 @@ default _a3a_audit_acceptable := false
 
 _a3a_audit_acceptable if {
 	is_number(input.asset_management.last_audit_days)
+	input.asset_management.last_audit_days >= 0
 	input.asset_management.last_audit_days <= 90
 }
 

@@ -51,6 +51,18 @@ _num(x) if {
 	x >= 0
 }
 
+# The organization's own limit (a path below `odp`) is above 0: 0 is no period anybody set.
+_bound(p, x) if {
+	_num(x)
+	not "odp" in p
+}
+
+_bound(_, x) if {
+	_num(x)
+	is_number(x)
+	x > 0
+}
+
 # A count (zeros): a non-negative whole number.
 _count(x) if {
 	_num(x)
@@ -65,7 +77,7 @@ _text(x) if {
 _missing(spec) := ((b | s) | n) | z if {
 	b := {_path(e[0]) | some e in object.get(spec, "bools", []); not is_boolean(_get(e[0]))}
 	s := {_path(p) | some p in object.get(spec, "strings", []); not _text(_get(p))}
-	n := {_path(p) | some e in object.get(spec, "bounds", []); some p in [e[0], e[1]]; not _num(_get(p))}
+	n := {_path(p) | some e in object.get(spec, "bounds", []); some p in [e[0], e[1]]; not _bound(p, _get(p))}
 	z := {_path(e[0]) | some e in object.get(spec, "zeros", []); not _count(_get(e[0]))}
 }
 

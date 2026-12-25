@@ -686,14 +686,63 @@ finding_r_ds00_3140_ad := {
 	"detail": detail_r_ds00_3140_ad,
 }
 
-findings := [
-	finding_r_ad_0017,
-	finding_r_ad_0230,
-	finding_r_ad_0295,
-	finding_r_ad_3145_ad,
-	finding_r_ad_3150_ad,
-	finding_r_ds00_0100_ad,
-	finding_r_ds00_3140_ad,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "ad_forest.approved_time_sources[]" if {
+	some v1 in input.ad_forest.approved_time_sources
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "ad_forest.approved_time_sources[]" if {
+	some v1 in input.ad_forest.approved_time_sources
+	trim_space(v1) == ""
+}
+
+_unreadable contains "ad_forest.directory_service.dsHeuristics" if {
+	v := input.ad_forest.directory_service.dsHeuristics
+	not type_name(v) in {"number", "string"}
+}
+
+_unreadable contains "ad_forest.schema_acl[].rights" if {
+	some v1 in input.ad_forest.schema_acl
+	v := v1.rights
+	is_string(v)
+	some w in split(v, ",")
+	not trim_space(w) in {"AccessSystemSecurity", "CreateChild", "Delete", "DeleteChild", "DeleteTree", "ExtendedRight", "GenericAll", "GenericExecute", "GenericRead", "GenericWrite", "ListChildren", "ListObject", "ReadControl", "ReadProperty", "Self", "Synchronize", "WriteDacl", "WriteOwner", "WriteProperty"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"ad_forest.approved_time_sources[]": {"AD.0295"},
+	"ad_forest.directory_service.dsHeuristics": {"AD.0230"},
+	"ad_forest.schema_acl[].rights": {"DS00.3140_AD"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_ad_0017,
+		finding_r_ad_0230,
+		finding_r_ad_0295,
+		finding_r_ad_3145_ad,
+		finding_r_ad_3150_ad,
+		finding_r_ds00_0100_ad,
+		finding_r_ds00_3140_ad,
+	]
 ]
 
 default compliant := false

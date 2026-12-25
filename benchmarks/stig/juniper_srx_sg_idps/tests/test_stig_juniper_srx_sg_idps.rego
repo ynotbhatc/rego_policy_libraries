@@ -423,6 +423,12 @@ test_r_jusx_ip_000004_fail_2 if {
 	regex.match("check failed|evidence invalid", f.detail)
 }
 
+test_r_jusx_ip_000004_fail_3 if {
+	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000004 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "urgent"}}]}}]}}}}) with juniper_srx_sg_idps.core._config_readable as true
+	f.status == "Open"
+	regex.match("check failed|evidence invalid", f.detail)
+}
+
 test_r_jusx_ip_000004_evidence_missing_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000004 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_idps.core._config_readable as true
 	f.status == "Open"

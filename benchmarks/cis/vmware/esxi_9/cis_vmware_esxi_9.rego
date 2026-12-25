@@ -257,15 +257,11 @@ _vm_adv_ev if {
 	}
 }
 
-# a VM that has settings has at least one that is not null; the empty object is a VM with none
-_settings_filled(s) if count(s) == 0
+# a setting a VM does not have is absent from the object (the empty object is a VM with none); a setting that is
+# there with null has no readable value, and the checks that accept an unset parameter must not read it as unset
+_settings_filled(s) if every v in s { v != null }
 
-_settings_filled(s) if {
-	some v in s
-	v != null
-}
-
-_vhas(vm, k) if vm.advanced_settings[k] != null
+_vhas(vm, k) if k in object.keys(vm.advanced_settings)
 
 _vtrue(vm, k) if _istrue(vm.advanced_settings[k])
 
@@ -586,6 +582,7 @@ default e_2_6 := false
 e_2_6 if {
 	is_object(input.esxi.services.ntpd)
 	is_array(input.esxi.ntp.servers)
+	every s in input.esxi.ntp.servers { is_string(s); trim_space(s) != ""}
 }
 
 _v_software_and_boot contains "2.6: evidence missing — esxi.{services.ntpd,ntp.servers} not collected" if {
@@ -613,6 +610,7 @@ default e_2_7 := false
 e_2_7 if {
 	is_object(input.esxi.services.ntpd)
 	is_array(input.esxi.ntp.servers)
+	every s in input.esxi.ntp.servers { is_string(s); trim_space(s) != ""}
 }
 
 _v_software_and_boot contains "2.7: evidence missing — esxi.{services.ntpd,ntp.servers} not collected" if {

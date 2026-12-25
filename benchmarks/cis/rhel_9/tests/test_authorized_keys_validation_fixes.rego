@@ -98,3 +98,19 @@ test_authorized_keys_good_input_has_no_findings if {
 	vs := data.cis_rhel9.authorized_keys.violations with input as good
 	count(vs) == 0
 }
+
+# a key type outside the OpenSSH types takes the key out of every strength rule: it is a finding
+_with_type(t) := json.patch(good, [{"op": "replace", "path": "/authorized_keys/files/0/keys/0/type", "value": t}])
+
+test_authorized_keys_unknown_key_type_is_a_finding if {
+	every t in ["banana", "rsa", "unverified"] {
+		some v in data.cis_rhel9.authorized_keys.violations with input as _with_type(t)
+		contains(v, "is not an OpenSSH key type")
+	}
+}
+
+test_authorized_keys_openssh_key_types_pass if {
+	every t in ["ssh-ed25519", "ecdsa-sha2-nistp384", "sk-ssh-ed25519@openssh.com", "ssh-ed25519-cert-v01@openssh.com", "sk-ssh-ed25519-cert-v01@openssh.com"] {
+		data.cis_rhel9.authorized_keys.compliant with input as _with_type(t)
+	}
+}

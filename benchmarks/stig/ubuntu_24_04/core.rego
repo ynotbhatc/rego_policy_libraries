@@ -429,29 +429,77 @@ finding_r_ubtu_24_700400 := {
 status_r_ubtu_24_700400 := "Not_a_Finding" if r_ubtu_24_700400
 status_r_ubtu_24_700400 := "Open" if not r_ubtu_24_700400
 
-findings := [
-	finding_r_ubtu_24_100030,
-	finding_r_ubtu_24_100040,
-	finding_r_ubtu_24_100800,
-	finding_r_ubtu_24_100810,
-	finding_r_ubtu_24_100820,
-	finding_r_ubtu_24_100830,
-	finding_r_ubtu_24_102000,
-	finding_r_ubtu_24_300022,
-	finding_r_ubtu_24_300023,
-	finding_r_ubtu_24_300025,
-	finding_r_ubtu_24_300026,
-	finding_r_ubtu_24_300027,
-	finding_r_ubtu_24_300028,
-	finding_r_ubtu_24_300031,
-	finding_r_ubtu_24_400370,
-	finding_r_ubtu_24_600000,
-	finding_r_ubtu_24_600010,
-	finding_r_ubtu_24_600030,
-	finding_r_ubtu_24_600070,
-	finding_r_ubtu_24_600130,
-	finding_r_ubtu_24_600140,
-	finding_r_ubtu_24_700400,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "packages" if {
+	v := input.packages
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	trim_space(v1) == ""
+}
+
+_unreadable contains "packages[]" if {
+	count(input.packages) > 0
+	every x in input.packages {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+# the rules that read each of those places
+_readers := {
+	"packages": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800"},
+	"packages[]": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_ubtu_24_100030,
+		finding_r_ubtu_24_100040,
+		finding_r_ubtu_24_100800,
+		finding_r_ubtu_24_100810,
+		finding_r_ubtu_24_100820,
+		finding_r_ubtu_24_100830,
+		finding_r_ubtu_24_102000,
+		finding_r_ubtu_24_300022,
+		finding_r_ubtu_24_300023,
+		finding_r_ubtu_24_300025,
+		finding_r_ubtu_24_300026,
+		finding_r_ubtu_24_300027,
+		finding_r_ubtu_24_300028,
+		finding_r_ubtu_24_300031,
+		finding_r_ubtu_24_400370,
+		finding_r_ubtu_24_600000,
+		finding_r_ubtu_24_600010,
+		finding_r_ubtu_24_600030,
+		finding_r_ubtu_24_600070,
+		finding_r_ubtu_24_600130,
+		finding_r_ubtu_24_600140,
+		finding_r_ubtu_24_700400,
+	]
 ]
 
 default compliant := false

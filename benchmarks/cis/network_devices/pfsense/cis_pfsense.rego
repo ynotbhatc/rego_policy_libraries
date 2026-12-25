@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [network, pfsense]
 #   coverage:
-#     checks: 72
+#     checks: 74
 #     cited: 35
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_pfsense
 
 # CIS pfSense Firewall Benchmark v1.1.1: all 33 recommendations (30 Level 1, 3 Level 2).
@@ -178,10 +178,19 @@ hasync_collected if nonempty_object(input.hasync)
 # rule list is not evidence: it reports as missing, never as a pass.
 filter_collected if count(all_rules) > 0
 
+# One server arrives as an object, several as a list; null or text is not a server list
 openvpn_collected if {
 	is_object(input.openvpn)
-	"openvpn-server" in object.keys(input.openvpn)
+	type_name(input.openvpn["openvpn-server"]) in {"object", "array"}
 }
+
+# the text of a config.xml element; an empty element may arrive as null, any other type cannot be read
+element_text(o, k) := trim_space(v) if {
+	v := object.get(o, k, "")
+	is_string(v)
+}
+
+element_text(o, k) := "" if object.get(o, k, "") == null
 
 sshd_config_collected if is_string(input.sshd_config)
 
@@ -394,8 +403,7 @@ default ok_3_2 := false
 
 ok_3_2 if {
 	system_collected
-	not nonblank(object.get(input.system, "sshguard_threshold", ""))
-	not is_number(object.get(input.system, "sshguard_threshold", ""))
+	element_text(input.system, "sshguard_threshold") == ""
 }
 
 ok_3_2 if {
@@ -434,17 +442,40 @@ section_3_violations contains "3.3: login protection block time is unset (120 s 
 
 all_rules := [r | some r in as_list(input.filter.rule); is_object(r)]
 
+# A row that is no rule, or whose type, protocol or icmptype cannot be read, is a finding of every rule control: the
+# row may be the one they look for.
+unreadable_rules contains i if {
+	some i, r in as_list(input.filter.rule)
+	not rule_readable(r)
+}
+
+rule_readable(r) if {
+	is_object(r)
+	count(r) > 0
+	every k in ["type", "protocol", "icmptype"] {
+		is_string(element_text(r, k))
+	}
+	element_text(r, "type") in {"", "pass", "block", "reject", "match"}
+}
+
 active_rules := [r | some r in all_rules; not flag(r, "disabled")]
 
-# pfSense writes type on every rule; treat a missing type as an allow (fail closed).
-allow_rules := [r | some r in active_rules; lower(object.get(r, "type", "pass")) == "pass"]
+# pfSense writes type on every rule; treat a missing or empty type as an allow (fail closed).
+allow_rules := [r | some r in active_rules; lower(element_text(r, "type")) in {"", "pass"}]
 
-# A side with no element, or with an <any/> child, is unrestricted.
-side_any(r, side) if not r[side]
+# A side with no element, or with an <any/> child, is unrestricted; so is one that names no network or address,
+# which a collected null, text or list does not.
+side_any(r, side) if not side_named(r, side)
 
 side_any(r, side) if {
 	is_object(r[side])
 	"any" in object.keys(r[side])
+}
+
+side_named(r, side) if {
+	some k in ["network", "address"]
+	nonblank(r[side][k])
+	not trim_space(r[side][k]) in {"0.0.0.0/0", "::/0"} # every address, spelled out
 }
 
 dest_port_set(r) if nonblank(r.destination.port)
@@ -452,27 +483,32 @@ dest_port_set(r) if nonblank(r.destination.port)
 rule_label(r) := sprintf("%v/%v", [object.get(r, "interface", "?"), object.get(r, "descr", object.get(r, "tracker", "?"))])
 
 # Service "any": no protocol, or TCP/UDP with no destination port.
-service_any(r) if lower(object.get(r, "protocol", "")) in {"", "any"}
+service_any(r) if lower(element_text(r, "protocol")) in {"", "any"}
 
 service_any(r) if {
-	lower(object.get(r, "protocol", "")) in {"tcp", "udp", "tcp/udp"}
+	lower(element_text(r, "protocol")) in {"tcp", "udp", "tcp/udp"}
 	not dest_port_set(r)
 }
 
 icmp_any(r) if {
-	lower(object.get(r, "protocol", "")) in {"icmp", "ipv6-icmp", "icmp6"}
-	types := [t | some t in split(sprintf("%v", [object.get(r, "icmptype", "")]), ","); trim_space(t) != ""]
+	lower(element_text(r, "protocol")) in {"icmp", "ipv6-icmp", "icmp6"}
+	types := [t | some t in split(element_text(r, "icmptype"), ","); trim_space(t) != ""]
 	count(types) == 0
 }
 
 icmp_any(r) if {
-	lower(object.get(r, "protocol", "")) in {"icmp", "ipv6-icmp", "icmp6"}
-	some t in split(sprintf("%v", [object.get(r, "icmptype", "")]), ",")
+	lower(element_text(r, "protocol")) in {"icmp", "ipv6-icmp", "icmp6"}
+	some t in split(element_text(r, "icmptype"), ",")
 	lower(trim_space(t)) == "any"
 }
 
 section_4_violations contains sprintf("%s: evidence missing — input.filter.rule not collected", [id]) if {
 	not filter_collected
+	some id in ["4.1.1", "4.1.2", "4.1.3", "4.1.5", "4.1.6"]
+}
+
+section_4_violations contains sprintf("%s: evidence invalid — input.filter.rule[%d] cannot be read as a firewall rule", [id, i]) if {
+	some i in unreadable_rules
 	some id in ["4.1.1", "4.1.2", "4.1.3", "4.1.5", "4.1.6"]
 }
 
@@ -541,6 +577,8 @@ vpn_uses_directory(s) if {
 # 5.4.3: shared-key modes do not use TLS.
 tls_modes := {"p2p_tls", "server_tls", "server_user", "server_tls_user"}
 
+mode_uses_tls(s) if lower(element_text(s, "mode")) in tls_modes
+
 # 5.5.1: AEAD data ciphers and SHA-2 auth digests.
 strong_ciphers := {"AES-128-GCM", "AES-192-GCM", "AES-256-GCM", "CHACHA20-POLY1305"}
 
@@ -570,6 +608,18 @@ section_5_violations contains sprintf("%s: evidence missing — input.openvpn no
 	some id in ["5.4.1", "5.4.3", "5.5.1"]
 }
 
+section_5_violations contains sprintf("%s: evidence invalid — input.openvpn.openvpn-server[%d] cannot be read as a server", [id, i]) if {
+	openvpn_collected
+	some i, s in as_list(input.openvpn["openvpn-server"])
+	not server_readable(s)
+	some id in ["5.4.1", "5.4.3", "5.5.1"]
+}
+
+server_readable(s) if {
+	is_object(s)
+	element_text(s, "mode") != ""
+}
+
 section_5_violations contains "5.1.1: SNMP traps are off or no trap receiver is configured" if {
 	snmpd_collected
 	not ok_5_1_1
@@ -593,14 +643,14 @@ section_5_violations contains "5.3.1: DNSSEC is not enabled on the DNS Resolver"
 section_5_violations contains sprintf("5.4.1: OpenVPN server %s authenticates users without an LDAP/RADIUS server", [vpn_label(s)]) if {
 	openvpn_collected
 	some s in vpn_servers
-	lower(object.get(s, "mode", "")) in user_auth_modes
+	lower(element_text(s, "mode")) in user_auth_modes
 	not vpn_uses_directory(s)
 }
 
 section_5_violations contains sprintf("5.4.3: OpenVPN server %s does not use a TLS mode", [vpn_label(s)]) if {
 	openvpn_collected
 	some s in vpn_servers
-	not lower(object.get(s, "mode", "")) in tls_modes
+	not mode_uses_tls(s)
 }
 
 section_5_violations contains sprintf("5.5.1: OpenVPN server %s allows a non-AEAD data cipher or none is set", [vpn_label(s)]) if {

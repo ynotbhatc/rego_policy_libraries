@@ -266,7 +266,7 @@ test_forget_and_no_op_are_not_judged if {
 	_ids(_plan([forget], {})) == [set(), set()]
 	_ids(_plan([_untagged(["no-op"])], {})) == [set(), set()]
 	every actions in [["create"], ["update"], ["delete", "create"], ["create", "forget"]] {
-		_ids(_plan([_untagged(actions)], {})) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
+		_ids(_plan([_untagged(actions)], {"resources": [{"address": "aws_vpc.x", "expressions": {}}]})) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
 	}
 }
 

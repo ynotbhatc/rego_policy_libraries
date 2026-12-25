@@ -6780,167 +6780,649 @@ default status_r_appl_26_999999 := "Open"
 
 status_r_appl_26_999999 := "Not_a_Finding" if r_appl_26_999999
 
-findings := [
-	finding_r_appl_26_000001,
-	finding_r_appl_26_000002,
-	finding_r_appl_26_000003,
-	finding_r_appl_26_000005,
-	finding_r_appl_26_000007,
-	finding_r_appl_26_000009,
-	finding_r_appl_26_000012,
-	finding_r_appl_26_000014,
-	finding_r_appl_26_000022,
-	finding_r_appl_26_000023,
-	finding_r_appl_26_000024,
-	finding_r_appl_26_000025,
-	finding_r_appl_26_000030,
-	finding_r_appl_26_000031,
-	finding_r_appl_26_000033,
-	finding_r_appl_26_000051,
-	finding_r_appl_26_000052,
-	finding_r_appl_26_000053,
-	finding_r_appl_26_000054,
-	finding_r_appl_26_000057,
-	finding_r_appl_26_000060,
-	finding_r_appl_26_000070,
-	finding_r_appl_26_000090,
-	finding_r_appl_26_000100,
-	finding_r_appl_26_000110,
-	finding_r_appl_26_000120,
-	finding_r_appl_26_000130,
-	finding_r_appl_26_000140,
-	finding_r_appl_26_000160,
-	finding_r_appl_26_000170,
-	finding_r_appl_26_000180,
-	finding_r_appl_26_000190,
-	finding_r_appl_26_001001,
-	finding_r_appl_26_001002,
-	finding_r_appl_26_001003,
-	finding_r_appl_26_001012,
-	finding_r_appl_26_001013,
-	finding_r_appl_26_001014,
-	finding_r_appl_26_001015,
-	finding_r_appl_26_001016,
-	finding_r_appl_26_001017,
-	finding_r_appl_26_001020,
-	finding_r_appl_26_001021,
-	finding_r_appl_26_001022,
-	finding_r_appl_26_001023,
-	finding_r_appl_26_001024,
-	finding_r_appl_26_001029,
-	finding_r_appl_26_001030,
-	finding_r_appl_26_001031,
-	finding_r_appl_26_001044,
-	finding_r_appl_26_001060,
-	finding_r_appl_26_001100,
-	finding_r_appl_26_001110,
-	finding_r_appl_26_001120,
-	finding_r_appl_26_001130,
-	finding_r_appl_26_001140,
-	finding_r_appl_26_001150,
-	finding_r_appl_26_002001,
-	finding_r_appl_26_002003,
-	finding_r_appl_26_002004,
-	finding_r_appl_26_002005,
-	finding_r_appl_26_002006,
-	finding_r_appl_26_002007,
-	finding_r_appl_26_002008,
-	finding_r_appl_26_002009,
-	finding_r_appl_26_002010,
-	finding_r_appl_26_002012,
-	finding_r_appl_26_002013,
-	finding_r_appl_26_002014,
-	finding_r_appl_26_002015,
-	finding_r_appl_26_002016,
-	finding_r_appl_26_002017,
-	finding_r_appl_26_002020,
-	finding_r_appl_26_002021,
-	finding_r_appl_26_002022,
-	finding_r_appl_26_002023,
-	finding_r_appl_26_002024,
-	finding_r_appl_26_002035,
-	finding_r_appl_26_002036,
-	finding_r_appl_26_002037,
-	finding_r_appl_26_002038,
-	finding_r_appl_26_002039,
-	finding_r_appl_26_002040,
-	finding_r_appl_26_002041,
-	finding_r_appl_26_002042,
-	finding_r_appl_26_002043,
-	finding_r_appl_26_002050,
-	finding_r_appl_26_002052,
-	finding_r_appl_26_002053,
-	finding_r_appl_26_002060,
-	finding_r_appl_26_002062,
-	finding_r_appl_26_002063,
-	finding_r_appl_26_002064,
-	finding_r_appl_26_002066,
-	finding_r_appl_26_002068,
-	finding_r_appl_26_002069,
-	finding_r_appl_26_002080,
-	finding_r_appl_26_002090,
-	finding_r_appl_26_002100,
-	finding_r_appl_26_002110,
-	finding_r_appl_26_002120,
-	finding_r_appl_26_002140,
-	finding_r_appl_26_002150,
-	finding_r_appl_26_002160,
-	finding_r_appl_26_002170,
-	finding_r_appl_26_002180,
-	finding_r_appl_26_002200,
-	finding_r_appl_26_002210,
-	finding_r_appl_26_002220,
-	finding_r_appl_26_002230,
-	finding_r_appl_26_002240,
-	finding_r_appl_26_002250,
-	finding_r_appl_26_002260,
-	finding_r_appl_26_002270,
-	finding_r_appl_26_002271,
-	finding_r_appl_26_003001,
-	finding_r_appl_26_003007,
-	finding_r_appl_26_003008,
-	finding_r_appl_26_003010,
-	finding_r_appl_26_003011,
-	finding_r_appl_26_003012,
-	finding_r_appl_26_003014,
-	finding_r_appl_26_003020,
-	finding_r_appl_26_003030,
-	finding_r_appl_26_003050,
-	finding_r_appl_26_003051,
-	finding_r_appl_26_003052,
-	finding_r_appl_26_003060,
-	finding_r_appl_26_003070,
-	finding_r_appl_26_003080,
-	finding_r_appl_26_004001,
-	finding_r_appl_26_004002,
-	finding_r_appl_26_004022,
-	finding_r_appl_26_004030,
-	finding_r_appl_26_004040,
-	finding_r_appl_26_004050,
-	finding_r_appl_26_004060,
-	finding_r_appl_26_005001,
-	finding_r_appl_26_005020,
-	finding_r_appl_26_005050,
-	finding_r_appl_26_005052,
-	finding_r_appl_26_005054,
-	finding_r_appl_26_005055,
-	finding_r_appl_26_005056,
-	finding_r_appl_26_005058,
-	finding_r_appl_26_005060,
-	finding_r_appl_26_005061,
-	finding_r_appl_26_005070,
-	finding_r_appl_26_005080,
-	finding_r_appl_26_005090,
-	finding_r_appl_26_005100,
-	finding_r_appl_26_005110,
-	finding_r_appl_26_005120,
-	finding_r_appl_26_005130,
-	finding_r_appl_26_005140,
-	finding_r_appl_26_005150,
-	finding_r_appl_26_005160,
-	finding_r_appl_26_005170,
-	finding_r_appl_26_006000,
-	finding_r_appl_26_999999,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "macos.audit_control.flags" if {
+	v := input.macos.audit_control.flags
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "macos.audit_control.flags[]" if {
+	some v1 in input.macos.audit_control.flags
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.audit_control.flags[]" if {
+	some v1 in input.macos.audit_control.flags
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.authorizationdb[]" if {
+	some v1 in input.macos.authorizationdb
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "macos.authorizationdb[]" if {
+	some v1 in input.macos.authorizationdb
+	count(v1) == 0
+}
+
+_unreadable contains "macos.files.asl_files[].path" if {
+	some v1 in input.macos.files.asl_files
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.files.asl_files[].path" if {
+	some v1 in input.macos.files.asl_files
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "macos.files.audit_log_files[].path" if {
+	some v1 in input.macos.files.audit_log_files
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.files.audit_log_files[].path" if {
+	some v1 in input.macos.files.audit_log_files
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "macos.files.home_dirs[].path" if {
+	some v1 in input.macos.files.home_dirs
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.files.home_dirs[].path" if {
+	some v1 in input.macos.files.home_dirs
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "macos.files.newsyslog_files[].path" if {
+	some v1 in input.macos.files.newsyslog_files
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.files.newsyslog_files[].path" if {
+	some v1 in input.macos.files.newsyslog_files
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "macos.files.policy_banner_paths[]" if {
+	some v1 in input.macos.files.policy_banner_paths
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.files.policy_banner_paths[]" if {
+	count(input.macos.files.policy_banner_paths) > 0
+	every x in input.macos.files.policy_banner_paths {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "macos.files_text.audit_warn_lines[]" if {
+	some v1 in input.macos.files_text.audit_warn_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.launchd.print_disabled" if {
+	count(input.macos.launchd.print_disabled) == 0
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.AEServer\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.AEServer"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.screensharing"]
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]" if {
+	trim_space(input.macos.launchd.print_disabled["com.apple.screensharing"]) == ""
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.screensharing"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]" if {
+	not "com.apple.screensharing" in object.keys(input.macos.launchd.print_disabled)
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.smbd\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.smbd"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.tftpd\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.tftpd"]
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.tftpd\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.tftpd"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.uucp"]
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
+	trim_space(input.macos.launchd.print_disabled["com.apple.uucp"]) == ""
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.uucp"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"org.apache.httpd\"]" if {
+	v := input.macos.launchd.print_disabled["org.apache.httpd"]
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"org.apache.httpd\"]" if {
+	v := input.macos.launchd.print_disabled["org.apache.httpd"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
+_unreadable contains "macos.launchd.system_loaded" if {
+	v := input.macos.launchd.system_loaded
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "macos.launchd.system_loaded[]" if {
+	some v1 in input.macos.launchd.system_loaded
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.launchd.system_loaded[]" if {
+	some v1 in input.macos.launchd.system_loaded
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.pam.login[]" if {
+	some v1 in input.macos.pam.login
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.pam.su[]" if {
+	some v1 in input.macos.pam.su
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.pam.sudo[]" if {
+	some v1 in input.macos.pam.sudo
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.prefs" if {
+	v := input.macos.prefs
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.SetupAssistant.managed\"].SkipSetupItems" if {
+	v := input.macos.prefs["com.apple.SetupAssistant.managed"].SkipSetupItems
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.SetupAssistant.managed\"].SkipSetupItems[]" if {
+	some v1 in input.macos.prefs["com.apple.SetupAssistant.managed"].SkipSetupItems
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.SetupAssistant.managed\"].SkipSetupItems[]" if {
+	some v1 in input.macos.prefs["com.apple.SetupAssistant.managed"].SkipSetupItems
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.prefs[\"com.apple.SetupAssistant.managed\"].skipSetupItems" if {
+	v := input.macos.prefs["com.apple.SetupAssistant.managed"].skipSetupItems
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.SetupAssistant.managed\"].skipSetupItems[]" if {
+	some v1 in input.macos.prefs["com.apple.SetupAssistant.managed"].skipSetupItems
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.SetupAssistant.managed\"].skipSetupItems[]" if {
+	some v1 in input.macos.prefs["com.apple.SetupAssistant.managed"].skipSetupItems
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.prefs[\"com.apple.applicationaccess\"]" if {
+	v := input.macos.prefs["com.apple.applicationaccess"]
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.applicationaccess\"]" if {
+	count(input.macos.prefs["com.apple.applicationaccess"]) == 0
+}
+
+_unreadable contains "macos.prefs[\"com.apple.applicationaccess\"].allowDictation" if {
+	v := input.macos.prefs["com.apple.applicationaccess"].allowDictation
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.applicationaccess.new\"].pathBlackList" if {
+	v := input.macos.prefs["com.apple.applicationaccess.new"].pathBlackList
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.applicationaccess.new\"].pathBlackList[]" if {
+	some v1 in input.macos.prefs["com.apple.applicationaccess.new"].pathBlackList
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.applicationaccess.new\"].pathBlackList[]" if {
+	some v1 in input.macos.prefs["com.apple.applicationaccess.new"].pathBlackList
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.prefs[\"com.apple.systempreferences\"].DisabledSystemSettings[]" if {
+	some v1 in input.macos.prefs["com.apple.systempreferences"].DisabledSystemSettings
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.prefs[\"com.apple.systempreferences\"].DisabledSystemSettings[]" if {
+	some v1 in input.macos.prefs["com.apple.systempreferences"].DisabledSystemSettings
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.pwpolicy.password_patterns" if {
+	v := input.macos.pwpolicy.password_patterns
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "macos.pwpolicy.password_patterns[]" if {
+	some v1 in input.macos.pwpolicy.password_patterns
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.pwpolicy.password_patterns[]" if {
+	some v1 in input.macos.pwpolicy.password_patterns
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.pwpolicy.policy_identifiers[]" if {
+	some v1 in input.macos.pwpolicy.policy_identifiers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.pwpolicy.policy_identifiers[]" if {
+	some v1 in input.macos.pwpolicy.policy_identifiers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.ssh_g_by_user[]" if {
+	some v1 in input.macos.ssh_g_by_user
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "macos.ssh_g_by_user[].casignaturealgorithms" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "casignaturealgorithms" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].ciphers" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "ciphers" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].hostbasedacceptedalgorithms" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "hostbasedacceptedalgorithms" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].hostkeyalgorithms" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "hostkeyalgorithms" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].kexalgorithms" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "kexalgorithms" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].macs" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "macs" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].pubkeyacceptedalgorithms" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "pubkeyacceptedalgorithms" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].serveralivecountmax" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "serveralivecountmax" in object.keys(v1)
+}
+
+_unreadable contains "macos.ssh_g_by_user[].serveraliveinterval" if {
+	some v1 in input.macos.ssh_g_by_user
+	not "serveraliveinterval" in object.keys(v1)
+}
+
+_unreadable contains "macos.sudo_v[]" if {
+	some v1 in input.macos.sudo_v
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.system_keychain_cert_labels[]" if {
+	some v1 in input.macos.system_keychain_cert_labels
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "macos.system_keychain_cert_labels[]" if {
+	some v1 in input.macos.system_keychain_cert_labels
+	trim_space(v1) == ""
+}
+
+_unreadable contains "macos.users[]" if {
+	some v1 in input.macos.users
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "macos.users[].hint" if {
+	some v1 in input.macos.users
+	v := v1.hint
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.users[].shell" if {
+	some v1 in input.macos.users
+	v := v1.shell
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.users[].shell" if {
+	some v1 in input.macos.users
+	not "shell" in object.keys(v1)
+}
+
+_unreadable contains "site.authorized_time_servers" if {
+	v := input.site.authorized_time_servers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.authorized_time_servers[]" if {
+	some v1 in input.site.authorized_time_servers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.authorized_time_servers[]" if {
+	some v1 in input.site.authorized_time_servers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "site.supported_macos_versions" if {
+	v := input.site.supported_macos_versions
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.supported_macos_versions[]" if {
+	some v1 in input.site.supported_macos_versions
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.supported_macos_versions[]" if {
+	some v1 in input.site.supported_macos_versions
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"macos.audit_control.flags": {"APPL-26-001001", "APPL-26-001002", "APPL-26-001020", "APPL-26-001021", "APPL-26-001022", "APPL-26-001023", "APPL-26-001024", "APPL-26-001044"},
+	"macos.audit_control.flags[]": {"APPL-26-001001", "APPL-26-001002", "APPL-26-001020", "APPL-26-001021", "APPL-26-001022", "APPL-26-001023", "APPL-26-001024", "APPL-26-001044"},
+	"macos.authorizationdb[]": {"APPL-26-000090"},
+	"macos.files.asl_files[].path": {"APPL-26-004001", "APPL-26-004002"},
+	"macos.files.audit_log_files[].path": {"APPL-26-000030", "APPL-26-001012", "APPL-26-001014", "APPL-26-001016"},
+	"macos.files.home_dirs[].path": {"APPL-26-002068"},
+	"macos.files.newsyslog_files[].path": {"APPL-26-004030", "APPL-26-004040"},
+	"macos.files.policy_banner_paths": {"APPL-26-000025"},
+	"macos.files.policy_banner_paths[]": {"APPL-26-000025"},
+	"macos.files_text.audit_warn_lines[]": {"APPL-26-001031"},
+	"macos.launchd.print_disabled": {"APPL-26-002001", "APPL-26-002006", "APPL-26-002008", "APPL-26-002022", "APPL-26-002038", "APPL-26-002050"},
+	"macos.launchd.print_disabled[\"com.apple.AEServer\"]": {"APPL-26-002022"},
+	"macos.launchd.print_disabled[\"com.apple.screensharing\"]": {"APPL-26-002050"},
+	"macos.launchd.print_disabled[\"com.apple.smbd\"]": {"APPL-26-002001"},
+	"macos.launchd.print_disabled[\"com.apple.tftpd\"]": {"APPL-26-002038"},
+	"macos.launchd.print_disabled[\"com.apple.uucp\"]": {"APPL-26-002006"},
+	"macos.launchd.print_disabled[\"org.apache.httpd\"]": {"APPL-26-002008"},
+	"macos.launchd.system_loaded": {"APPL-26-000180", "APPL-26-001003", "APPL-26-002006", "APPL-26-002008", "APPL-26-002038", "APPL-26-002050"},
+	"macos.launchd.system_loaded[]": {"APPL-26-000180", "APPL-26-001003", "APPL-26-002006", "APPL-26-002008", "APPL-26-002038", "APPL-26-002050"},
+	"macos.pam.login[]": {"APPL-26-003050"},
+	"macos.pam.su[]": {"APPL-26-003051"},
+	"macos.pam.sudo[]": {"APPL-26-003052"},
+	"macos.prefs": {"APPL-26-000001", "APPL-26-000002", "APPL-26-000003", "APPL-26-000005", "APPL-26-000007", "APPL-26-000014", "APPL-26-000033", "APPL-26-000070", "APPL-26-000160", "APPL-26-000170", "APPL-26-001060", "APPL-26-002004", "APPL-26-002005", "APPL-26-002007", "APPL-26-002009", "APPL-26-002010", "APPL-26-002012", "APPL-26-002013", "APPL-26-002014", "APPL-26-002015", "APPL-26-002016", "APPL-26-002017", "APPL-26-002020", "APPL-26-002021", "APPL-26-002023", "APPL-26-002024", "APPL-26-002035", "APPL-26-002036", "APPL-26-002037", "APPL-26-002039", "APPL-26-002040", "APPL-26-002041", "APPL-26-002042", "APPL-26-002043", "APPL-26-002052", "APPL-26-002053", "APPL-26-002060", "APPL-26-002062", "APPL-26-002063", "APPL-26-002064", "APPL-26-002066", "APPL-26-002080", "APPL-26-002090", "APPL-26-002100", "APPL-26-002120", "APPL-26-002140", "APPL-26-002150", "APPL-26-002160", "APPL-26-002170", "APPL-26-002180", "APPL-26-002200", "APPL-26-002210", "APPL-26-002220", "APPL-26-002230", "APPL-26-002260", "APPL-26-002270", "APPL-26-002271", "APPL-26-003012", "APPL-26-003020", "APPL-26-003030", "APPL-26-005020", "APPL-26-005050", "APPL-26-005052", "APPL-26-005054", "APPL-26-005055", "APPL-26-005056", "APPL-26-005058", "APPL-26-005060", "APPL-26-005061", "APPL-26-005080", "APPL-26-005090", "APPL-26-005130", "APPL-26-005140", "APPL-26-005150", "APPL-26-005160", "APPL-26-005170"},
+	"macos.prefs[\"com.apple.SetupAssistant.managed\"].SkipSetupItems": {"APPL-26-002035", "APPL-26-002036", "APPL-26-002037", "APPL-26-002039", "APPL-26-005054", "APPL-26-005055", "APPL-26-005056", "APPL-26-005170"},
+	"macos.prefs[\"com.apple.SetupAssistant.managed\"].SkipSetupItems[]": {"APPL-26-002035", "APPL-26-002036", "APPL-26-002037", "APPL-26-002039", "APPL-26-005054", "APPL-26-005055", "APPL-26-005056", "APPL-26-005170"},
+	"macos.prefs[\"com.apple.SetupAssistant.managed\"].skipSetupItems": {"APPL-26-002037"},
+	"macos.prefs[\"com.apple.SetupAssistant.managed\"].skipSetupItems[]": {"APPL-26-002037"},
+	"macos.prefs[\"com.apple.applicationaccess\"]": {"APPL-26-000001", "APPL-26-002009", "APPL-26-002012", "APPL-26-002013", "APPL-26-002014", "APPL-26-002015", "APPL-26-002016", "APPL-26-002017", "APPL-26-002020", "APPL-26-002021", "APPL-26-002040", "APPL-26-002041", "APPL-26-002042", "APPL-26-002043", "APPL-26-002080", "APPL-26-002090", "APPL-26-002100", "APPL-26-002120", "APPL-26-002140", "APPL-26-002150", "APPL-26-002160", "APPL-26-002170", "APPL-26-002180", "APPL-26-002200", "APPL-26-002220", "APPL-26-002230", "APPL-26-002270", "APPL-26-002271", "APPL-26-005058", "APPL-26-005060", "APPL-26-005061", "APPL-26-005090", "APPL-26-005140", "APPL-26-005150", "APPL-26-005160"},
+	"macos.prefs[\"com.apple.applicationaccess\"].allowDictation": {"APPL-26-002230"},
+	"macos.prefs[\"com.apple.applicationaccess.new\"].pathBlackList": {"APPL-26-002010", "APPL-26-005080"},
+	"macos.prefs[\"com.apple.applicationaccess.new\"].pathBlackList[]": {"APPL-26-002010", "APPL-26-005080"},
+	"macos.prefs[\"com.apple.systempreferences\"].DisabledSystemSettings[]": {"APPL-26-002052", "APPL-26-002053", "APPL-26-002260"},
+	"macos.pwpolicy.password_patterns": {"APPL-26-003010", "APPL-26-003011", "APPL-26-003060"},
+	"macos.pwpolicy.password_patterns[]": {"APPL-26-003010", "APPL-26-003011", "APPL-26-003060"},
+	"macos.pwpolicy.policy_identifiers[]": {"APPL-26-003007"},
+	"macos.ssh_g_by_user[]": {"APPL-26-000057", "APPL-26-000110", "APPL-26-000140"},
+	"macos.ssh_g_by_user[].casignaturealgorithms": {"APPL-26-000057"},
+	"macos.ssh_g_by_user[].ciphers": {"APPL-26-000057"},
+	"macos.ssh_g_by_user[].hostbasedacceptedalgorithms": {"APPL-26-000057"},
+	"macos.ssh_g_by_user[].hostkeyalgorithms": {"APPL-26-000057"},
+	"macos.ssh_g_by_user[].kexalgorithms": {"APPL-26-000057"},
+	"macos.ssh_g_by_user[].macs": {"APPL-26-000057"},
+	"macos.ssh_g_by_user[].pubkeyacceptedalgorithms": {"APPL-26-000057"},
+	"macos.ssh_g_by_user[].serveralivecountmax": {"APPL-26-000140"},
+	"macos.ssh_g_by_user[].serveraliveinterval": {"APPL-26-000110"},
+	"macos.sudo_v[]": {"APPL-26-000190", "APPL-26-004022", "APPL-26-004060"},
+	"macos.system_keychain_cert_labels[]": {"APPL-26-003001"},
+	"macos.users[]": {"APPL-26-000057", "APPL-26-000110", "APPL-26-000140", "APPL-26-003014"},
+	"macos.users[].hint": {"APPL-26-003014"},
+	"macos.users[].shell": {"APPL-26-000057"},
+	"site.authorized_time_servers": {"APPL-26-000170"},
+	"site.authorized_time_servers[]": {"APPL-26-000170"},
+	"site.supported_macos_versions": {"APPL-26-006000"},
+	"site.supported_macos_versions[]": {"APPL-26-006000"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_appl_26_000001,
+		finding_r_appl_26_000002,
+		finding_r_appl_26_000003,
+		finding_r_appl_26_000005,
+		finding_r_appl_26_000007,
+		finding_r_appl_26_000009,
+		finding_r_appl_26_000012,
+		finding_r_appl_26_000014,
+		finding_r_appl_26_000022,
+		finding_r_appl_26_000023,
+		finding_r_appl_26_000024,
+		finding_r_appl_26_000025,
+		finding_r_appl_26_000030,
+		finding_r_appl_26_000031,
+		finding_r_appl_26_000033,
+		finding_r_appl_26_000051,
+		finding_r_appl_26_000052,
+		finding_r_appl_26_000053,
+		finding_r_appl_26_000054,
+		finding_r_appl_26_000057,
+		finding_r_appl_26_000060,
+		finding_r_appl_26_000070,
+		finding_r_appl_26_000090,
+		finding_r_appl_26_000100,
+		finding_r_appl_26_000110,
+		finding_r_appl_26_000120,
+		finding_r_appl_26_000130,
+		finding_r_appl_26_000140,
+		finding_r_appl_26_000160,
+		finding_r_appl_26_000170,
+		finding_r_appl_26_000180,
+		finding_r_appl_26_000190,
+		finding_r_appl_26_001001,
+		finding_r_appl_26_001002,
+		finding_r_appl_26_001003,
+		finding_r_appl_26_001012,
+		finding_r_appl_26_001013,
+		finding_r_appl_26_001014,
+		finding_r_appl_26_001015,
+		finding_r_appl_26_001016,
+		finding_r_appl_26_001017,
+		finding_r_appl_26_001020,
+		finding_r_appl_26_001021,
+		finding_r_appl_26_001022,
+		finding_r_appl_26_001023,
+		finding_r_appl_26_001024,
+		finding_r_appl_26_001029,
+		finding_r_appl_26_001030,
+		finding_r_appl_26_001031,
+		finding_r_appl_26_001044,
+		finding_r_appl_26_001060,
+		finding_r_appl_26_001100,
+		finding_r_appl_26_001110,
+		finding_r_appl_26_001120,
+		finding_r_appl_26_001130,
+		finding_r_appl_26_001140,
+		finding_r_appl_26_001150,
+		finding_r_appl_26_002001,
+		finding_r_appl_26_002003,
+		finding_r_appl_26_002004,
+		finding_r_appl_26_002005,
+		finding_r_appl_26_002006,
+		finding_r_appl_26_002007,
+		finding_r_appl_26_002008,
+		finding_r_appl_26_002009,
+		finding_r_appl_26_002010,
+		finding_r_appl_26_002012,
+		finding_r_appl_26_002013,
+		finding_r_appl_26_002014,
+		finding_r_appl_26_002015,
+		finding_r_appl_26_002016,
+		finding_r_appl_26_002017,
+		finding_r_appl_26_002020,
+		finding_r_appl_26_002021,
+		finding_r_appl_26_002022,
+		finding_r_appl_26_002023,
+		finding_r_appl_26_002024,
+		finding_r_appl_26_002035,
+		finding_r_appl_26_002036,
+		finding_r_appl_26_002037,
+		finding_r_appl_26_002038,
+		finding_r_appl_26_002039,
+		finding_r_appl_26_002040,
+		finding_r_appl_26_002041,
+		finding_r_appl_26_002042,
+		finding_r_appl_26_002043,
+		finding_r_appl_26_002050,
+		finding_r_appl_26_002052,
+		finding_r_appl_26_002053,
+		finding_r_appl_26_002060,
+		finding_r_appl_26_002062,
+		finding_r_appl_26_002063,
+		finding_r_appl_26_002064,
+		finding_r_appl_26_002066,
+		finding_r_appl_26_002068,
+		finding_r_appl_26_002069,
+		finding_r_appl_26_002080,
+		finding_r_appl_26_002090,
+		finding_r_appl_26_002100,
+		finding_r_appl_26_002110,
+		finding_r_appl_26_002120,
+		finding_r_appl_26_002140,
+		finding_r_appl_26_002150,
+		finding_r_appl_26_002160,
+		finding_r_appl_26_002170,
+		finding_r_appl_26_002180,
+		finding_r_appl_26_002200,
+		finding_r_appl_26_002210,
+		finding_r_appl_26_002220,
+		finding_r_appl_26_002230,
+		finding_r_appl_26_002240,
+		finding_r_appl_26_002250,
+		finding_r_appl_26_002260,
+		finding_r_appl_26_002270,
+		finding_r_appl_26_002271,
+		finding_r_appl_26_003001,
+		finding_r_appl_26_003007,
+		finding_r_appl_26_003008,
+		finding_r_appl_26_003010,
+		finding_r_appl_26_003011,
+		finding_r_appl_26_003012,
+		finding_r_appl_26_003014,
+		finding_r_appl_26_003020,
+		finding_r_appl_26_003030,
+		finding_r_appl_26_003050,
+		finding_r_appl_26_003051,
+		finding_r_appl_26_003052,
+		finding_r_appl_26_003060,
+		finding_r_appl_26_003070,
+		finding_r_appl_26_003080,
+		finding_r_appl_26_004001,
+		finding_r_appl_26_004002,
+		finding_r_appl_26_004022,
+		finding_r_appl_26_004030,
+		finding_r_appl_26_004040,
+		finding_r_appl_26_004050,
+		finding_r_appl_26_004060,
+		finding_r_appl_26_005001,
+		finding_r_appl_26_005020,
+		finding_r_appl_26_005050,
+		finding_r_appl_26_005052,
+		finding_r_appl_26_005054,
+		finding_r_appl_26_005055,
+		finding_r_appl_26_005056,
+		finding_r_appl_26_005058,
+		finding_r_appl_26_005060,
+		finding_r_appl_26_005061,
+		finding_r_appl_26_005070,
+		finding_r_appl_26_005080,
+		finding_r_appl_26_005090,
+		finding_r_appl_26_005100,
+		finding_r_appl_26_005110,
+		finding_r_appl_26_005120,
+		finding_r_appl_26_005130,
+		finding_r_appl_26_005140,
+		finding_r_appl_26_005150,
+		finding_r_appl_26_005160,
+		finding_r_appl_26_005170,
+		finding_r_appl_26_006000,
+		finding_r_appl_26_999999,
+	]
 ]
 
 default compliant := false

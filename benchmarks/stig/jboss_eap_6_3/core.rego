@@ -291,6 +291,10 @@ _admin_user(u) if u in input.host.sudo_privileged_users
 
 _admin_user(u) if u in input.host.group_members.wheel
 
+# a primary group of root (0) or wheel (10, fixed by the RHEL setup package's /etc/group) is membership as well, though
+# `getent group` does not list it
+_admin_user(u) if _int(input.host.getent_passwd[u][2]) in {0, 10}
+
 _dod_dn(dn) if {
 	is_string(dn)
 	regex.match(`(?i)OU\s*=\s*(DoD|DoW)\b`, dn)
@@ -1146,6 +1150,7 @@ r_jbos_as_000230 if {
 	u := input.jboss.process_user
 	is_string(u)
 	_uid(u) > 0
+	_int(input.host.getent_passwd[u][2]) >= 0
 	is_array(input.host.sudo_privileged_users)
 	is_array(input.host.group_members.wheel)
 	not _admin_user(u)
@@ -2506,74 +2511,350 @@ finding_r_jbos_as_000735 := {
 	"detail": detail_r_jbos_as_000735,
 }
 
-findings := [
-	finding_r_jbos_as_000010,
-	finding_r_jbos_as_000015,
-	finding_r_jbos_as_000025,
-	finding_r_jbos_as_000030,
-	finding_r_jbos_as_000035,
-	finding_r_jbos_as_000040,
-	finding_r_jbos_as_000045,
-	finding_r_jbos_as_000050,
-	finding_r_jbos_as_000075,
-	finding_r_jbos_as_000080,
-	finding_r_jbos_as_000085,
-	finding_r_jbos_as_000095,
-	finding_r_jbos_as_000105,
-	finding_r_jbos_as_000110,
-	finding_r_jbos_as_000115,
-	finding_r_jbos_as_000120,
-	finding_r_jbos_as_000125,
-	finding_r_jbos_as_000130,
-	finding_r_jbos_as_000135,
-	finding_r_jbos_as_000165,
-	finding_r_jbos_as_000170,
-	finding_r_jbos_as_000175,
-	finding_r_jbos_as_000195,
-	finding_r_jbos_as_000210,
-	finding_r_jbos_as_000220,
-	finding_r_jbos_as_000225,
-	finding_r_jbos_as_000230,
-	finding_r_jbos_as_000235,
-	finding_r_jbos_as_000240,
-	finding_r_jbos_as_000245,
-	finding_r_jbos_as_000250,
-	finding_r_jbos_as_000255,
-	finding_r_jbos_as_000260,
-	finding_r_jbos_as_000265,
-	finding_r_jbos_as_000275,
-	finding_r_jbos_as_000285,
-	finding_r_jbos_as_000290,
-	finding_r_jbos_as_000295,
-	finding_r_jbos_as_000300,
-	finding_r_jbos_as_000305,
-	finding_r_jbos_as_000310,
-	finding_r_jbos_as_000320,
-	finding_r_jbos_as_000355,
-	finding_r_jbos_as_000400,
-	finding_r_jbos_as_000425,
-	finding_r_jbos_as_000470,
-	finding_r_jbos_as_000475,
-	finding_r_jbos_as_000480,
-	finding_r_jbos_as_000505,
-	finding_r_jbos_as_000545,
-	finding_r_jbos_as_000550,
-	finding_r_jbos_as_000555,
-	finding_r_jbos_as_000625,
-	finding_r_jbos_as_000640,
-	finding_r_jbos_as_000650,
-	finding_r_jbos_as_000655,
-	finding_r_jbos_as_000680,
-	finding_r_jbos_as_000685,
-	finding_r_jbos_as_000690,
-	finding_r_jbos_as_000695,
-	finding_r_jbos_as_000700,
-	finding_r_jbos_as_000705,
-	finding_r_jbos_as_000710,
-	finding_r_jbos_as_000715,
-	finding_r_jbos_as_000720,
-	finding_r_jbos_as_000730,
-	finding_r_jbos_as_000735,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "host.getent_passwd[]" if {
+	some v1 in input.host.getent_passwd
+	not type_name(v1) in {"array"}
+}
+
+_unreadable contains "host.getent_passwd[][]" if {
+	some v1 in input.host.getent_passwd
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "host.group_members.wheel[]" if {
+	some v1 in input.host.group_members.wheel
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "host.group_members.wheel[]" if {
+	some v1 in input.host.group_members.wheel
+	trim_space(v1) == ""
+}
+
+_unreadable contains "host.sudo_privileged_users[]" if {
+	some v1 in input.host.sudo_privileged_users
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "host.sudo_privileged_users[]" if {
+	some v1 in input.host.sudo_privileged_users
+	trim_space(v1) == ""
+}
+
+_unreadable contains "jboss" if {
+	v := input.jboss
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.cacerts" if {
+	v := input.jboss.cacerts
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "jboss.cacerts[].subject" if {
+	some v1 in input.jboss.cacerts
+	not "subject" in object.keys(v1)
+}
+
+_unreadable contains "jboss.conf_java_opts[]" if {
+	some v1 in input.jboss.conf_java_opts
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "jboss.conf_java_opts[]" if {
+	some v1 in input.jboss.conf_java_opts
+	trim_space(v1) == ""
+}
+
+_unreadable contains "jboss.home_entries[]" if {
+	some v1 in input.jboss.home_entries
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "jboss.home_entries[]" if {
+	some v1 in input.jboss.home_entries
+	trim_space(v1) == ""
+}
+
+_unreadable contains "jboss.is_domain_controller" if {
+	v := input.jboss.is_domain_controller
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "jboss.java_major_version" if {
+	v := input.jboss.java_major_version
+	not type_name(v) in {"number", "string"}
+}
+
+_unreadable contains "jboss.management" if {
+	v := input.jboss.management
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.management.interfaces" if {
+	v := input.jboss.management.interfaces
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.management.interfaces.http-interface" if {
+	v := input.jboss.management.interfaces["http-interface"]
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.management.interfaces.http-interface.console-enabled" if {
+	v := input.jboss.management.interfaces["http-interface"]["console-enabled"]
+	not type_name(v) in {"boolean", "null"}
+}
+
+_unreadable contains "jboss.management.interfaces[]" if {
+	some v1 in input.jboss.management.interfaces
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "jboss.management.interfaces[].security-realm" if {
+	some v1 in input.jboss.management.interfaces
+	v := v1["security-realm"]
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "jboss.management.interfaces[].security-realm" if {
+	some v1 in input.jboss.management.interfaces
+	not "security-realm" in object.keys(v1)
+}
+
+_unreadable contains "jboss.management.security_realms" if {
+	v := input.jboss.management.security_realms
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.management.security_realms[]" if {
+	some v1 in input.jboss.management.security_realms
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "jboss.management.security_realms[].authentication" if {
+	some v1 in input.jboss.management.security_realms
+	v := v1.authentication
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.management.security_realms[].authentication" if {
+	some v1 in input.jboss.management.security_realms
+	count(v1.authentication) == 0
+}
+
+_unreadable contains "jboss.management.security_realms[].authentication" if {
+	some v1 in input.jboss.management.security_realms
+	not "authentication" in object.keys(v1)
+}
+
+_unreadable contains "jboss.management.security_realms[].authentication.ldap" if {
+	some v1 in input.jboss.management.security_realms
+	v := v1.authentication.ldap
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.management.security_realms[].authentication.ldap" if {
+	some v1 in input.jboss.management.security_realms
+	count(v1.authentication.ldap) == 0
+}
+
+_unreadable contains "jboss.management.security_realms[].authentication.truststore" if {
+	some v1 in input.jboss.management.security_realms
+	v := v1.authentication.truststore
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "jboss.process_args[]" if {
+	some v1 in input.jboss.process_args
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "jboss.process_args[]" if {
+	some v1 in input.jboss.process_args
+	trim_space(v1) == ""
+}
+
+_unreadable contains "jboss.profiles[].periodic_rotating_file_handlers" if {
+	some v1 in input.jboss.profiles
+	v := v1.periodic_rotating_file_handlers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "jboss.profiles[].periodic_rotating_file_handlers[]" if {
+	some v1 in input.jboss.profiles
+	some v2 in v1.periodic_rotating_file_handlers
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "jboss.profiles[].periodic_rotating_file_handlers[]" if {
+	some v1 in input.jboss.profiles
+	some v2 in v1.periodic_rotating_file_handlers
+	trim_space(v2) == ""
+}
+
+_unreadable contains "jboss.profiles[].syslog_handlers" if {
+	some v1 in input.jboss.profiles
+	v := v1.syslog_handlers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "jboss.profiles[].syslog_handlers[]" if {
+	some v1 in input.jboss.profiles
+	some v2 in v1.syslog_handlers
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "jboss.profiles[].syslog_handlers[]" if {
+	some v1 in input.jboss.profiles
+	some v2 in v1.syslog_handlers
+	trim_space(v2) == ""
+}
+
+_unreadable contains "jboss.profiles[].syslog_handlers[]" if {
+	some v1 in input.jboss.profiles
+	count(v1.syslog_handlers) > 0
+	every x in v1.syslog_handlers {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "jboss.profiles[].web_connectors[]" if {
+	some v1 in input.jboss.profiles
+	some v2 in v1.web_connectors
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "jboss.profiles[].web_connectors[]" if {
+	some v1 in input.jboss.profiles
+	some v2 in v1.web_connectors
+	count(v2) == 0
+}
+
+# the rules that read each of those places
+_readers := {
+	"host.getent_passwd[]": {"JBOS-AS-000220", "JBOS-AS-000230"},
+	"host.getent_passwd[][]": {"JBOS-AS-000220", "JBOS-AS-000230"},
+	"host.group_members.wheel": {"JBOS-AS-000230"},
+	"host.group_members.wheel[]": {"JBOS-AS-000230"},
+	"host.sudo_privileged_users": {"JBOS-AS-000230"},
+	"host.sudo_privileged_users[]": {"JBOS-AS-000230"},
+	"jboss": {"JBOS-AS-000010", "JBOS-AS-000015", "JBOS-AS-000025", "JBOS-AS-000030", "JBOS-AS-000035", "JBOS-AS-000045", "JBOS-AS-000050", "JBOS-AS-000075", "JBOS-AS-000080", "JBOS-AS-000095", "JBOS-AS-000105", "JBOS-AS-000110", "JBOS-AS-000115", "JBOS-AS-000125", "JBOS-AS-000130", "JBOS-AS-000135", "JBOS-AS-000165", "JBOS-AS-000170", "JBOS-AS-000175", "JBOS-AS-000210", "JBOS-AS-000220", "JBOS-AS-000230", "JBOS-AS-000235", "JBOS-AS-000240", "JBOS-AS-000245", "JBOS-AS-000260", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000285", "JBOS-AS-000290", "JBOS-AS-000295", "JBOS-AS-000305", "JBOS-AS-000310", "JBOS-AS-000320", "JBOS-AS-000355", "JBOS-AS-000400", "JBOS-AS-000425", "JBOS-AS-000470", "JBOS-AS-000475", "JBOS-AS-000480", "JBOS-AS-000505", "JBOS-AS-000545", "JBOS-AS-000550", "JBOS-AS-000555", "JBOS-AS-000625", "JBOS-AS-000650", "JBOS-AS-000655", "JBOS-AS-000690", "JBOS-AS-000695", "JBOS-AS-000700", "JBOS-AS-000705", "JBOS-AS-000710", "JBOS-AS-000715", "JBOS-AS-000720", "JBOS-AS-000730", "JBOS-AS-000735"},
+	"jboss.cacerts": {"JBOS-AS-000625", "JBOS-AS-000730"},
+	"jboss.cacerts[].subject": {"JBOS-AS-000730"},
+	"jboss.conf_java_opts[]": {"JBOS-AS-000025", "JBOS-AS-000030"},
+	"jboss.home_entries": {"JBOS-AS-000235"},
+	"jboss.home_entries[]": {"JBOS-AS-000235"},
+	"jboss.is_domain_controller": {"JBOS-AS-000470"},
+	"jboss.java_major_version": {"JBOS-AS-000025", "JBOS-AS-000030"},
+	"jboss.management": {"JBOS-AS-000010", "JBOS-AS-000035", "JBOS-AS-000045", "JBOS-AS-000050", "JBOS-AS-000075", "JBOS-AS-000260", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000290", "JBOS-AS-000305", "JBOS-AS-000310", "JBOS-AS-000470", "JBOS-AS-000475"},
+	"jboss.management.interfaces": {"JBOS-AS-000010", "JBOS-AS-000075", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000290", "JBOS-AS-000470"},
+	"jboss.management.interfaces.http-interface": {"JBOS-AS-000010", "JBOS-AS-000470"},
+	"jboss.management.interfaces.http-interface.console-enabled": {"JBOS-AS-000470"},
+	"jboss.management.interfaces[]": {"JBOS-AS-000075", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000290"},
+	"jboss.management.interfaces[].security-realm": {"JBOS-AS-000075", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000290"},
+	"jboss.management.security_realms": {"JBOS-AS-000045", "JBOS-AS-000050", "JBOS-AS-000075", "JBOS-AS-000260", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000290", "JBOS-AS-000305"},
+	"jboss.management.security_realms[]": {"JBOS-AS-000075", "JBOS-AS-000260", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000290", "JBOS-AS-000305"},
+	"jboss.management.security_realms[].authentication": {"JBOS-AS-000075", "JBOS-AS-000260", "JBOS-AS-000265", "JBOS-AS-000275", "JBOS-AS-000290", "JBOS-AS-000305"},
+	"jboss.management.security_realms[].authentication.ldap": {"JBOS-AS-000075", "JBOS-AS-000260", "JBOS-AS-000275", "JBOS-AS-000290", "JBOS-AS-000305"},
+	"jboss.management.security_realms[].authentication.truststore": {"JBOS-AS-000075", "JBOS-AS-000265"},
+	"jboss.process_args[]": {"JBOS-AS-000285", "JBOS-AS-000355"},
+	"jboss.profiles[].periodic_rotating_file_handlers": {"JBOS-AS-000735"},
+	"jboss.profiles[].periodic_rotating_file_handlers[]": {"JBOS-AS-000735"},
+	"jboss.profiles[].syslog_handlers": {"JBOS-AS-000505", "JBOS-AS-000735"},
+	"jboss.profiles[].syslog_handlers[]": {"JBOS-AS-000505", "JBOS-AS-000735"},
+	"jboss.profiles[].web_connectors[]": {"JBOS-AS-000015", "JBOS-AS-000650", "JBOS-AS-000655"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_jbos_as_000010,
+		finding_r_jbos_as_000015,
+		finding_r_jbos_as_000025,
+		finding_r_jbos_as_000030,
+		finding_r_jbos_as_000035,
+		finding_r_jbos_as_000040,
+		finding_r_jbos_as_000045,
+		finding_r_jbos_as_000050,
+		finding_r_jbos_as_000075,
+		finding_r_jbos_as_000080,
+		finding_r_jbos_as_000085,
+		finding_r_jbos_as_000095,
+		finding_r_jbos_as_000105,
+		finding_r_jbos_as_000110,
+		finding_r_jbos_as_000115,
+		finding_r_jbos_as_000120,
+		finding_r_jbos_as_000125,
+		finding_r_jbos_as_000130,
+		finding_r_jbos_as_000135,
+		finding_r_jbos_as_000165,
+		finding_r_jbos_as_000170,
+		finding_r_jbos_as_000175,
+		finding_r_jbos_as_000195,
+		finding_r_jbos_as_000210,
+		finding_r_jbos_as_000220,
+		finding_r_jbos_as_000225,
+		finding_r_jbos_as_000230,
+		finding_r_jbos_as_000235,
+		finding_r_jbos_as_000240,
+		finding_r_jbos_as_000245,
+		finding_r_jbos_as_000250,
+		finding_r_jbos_as_000255,
+		finding_r_jbos_as_000260,
+		finding_r_jbos_as_000265,
+		finding_r_jbos_as_000275,
+		finding_r_jbos_as_000285,
+		finding_r_jbos_as_000290,
+		finding_r_jbos_as_000295,
+		finding_r_jbos_as_000300,
+		finding_r_jbos_as_000305,
+		finding_r_jbos_as_000310,
+		finding_r_jbos_as_000320,
+		finding_r_jbos_as_000355,
+		finding_r_jbos_as_000400,
+		finding_r_jbos_as_000425,
+		finding_r_jbos_as_000470,
+		finding_r_jbos_as_000475,
+		finding_r_jbos_as_000480,
+		finding_r_jbos_as_000505,
+		finding_r_jbos_as_000545,
+		finding_r_jbos_as_000550,
+		finding_r_jbos_as_000555,
+		finding_r_jbos_as_000625,
+		finding_r_jbos_as_000640,
+		finding_r_jbos_as_000650,
+		finding_r_jbos_as_000655,
+		finding_r_jbos_as_000680,
+		finding_r_jbos_as_000685,
+		finding_r_jbos_as_000690,
+		finding_r_jbos_as_000695,
+		finding_r_jbos_as_000700,
+		finding_r_jbos_as_000705,
+		finding_r_jbos_as_000710,
+		finding_r_jbos_as_000715,
+		finding_r_jbos_as_000720,
+		finding_r_jbos_as_000730,
+		finding_r_jbos_as_000735,
+	]
 ]
 
 default compliant := false

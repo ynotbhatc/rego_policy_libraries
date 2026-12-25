@@ -118,6 +118,8 @@ import rego.v1
 # order with status pass | fail | evidence_missing | evidence_invalid | not_applicable and the reinforcements required. group_results and
 # family_results summarise. programme_results lists the organisation-level facts; they are not counted in total_controls but block
 # compliant. compliant means: a valid category, no finding, and at least one measure passed.
+# When no control failed and a finding belongs to no control (the declaration, an attestation, an unknown id), one
+# control counts as failed (report_level_finding): a report that is not compliant never states 0 failed (failed_control_ids is then empty).
 #
 # OPA endpoint: POST http://<host>:8182/v1/data/ens/main/compliance_report
 
@@ -491,7 +493,17 @@ not_applicable_ids := [id | na := _not_applicable; some id in index.order; id in
 
 failed_control_ids := [id | status_of := _status_of; some id in index.order; st := status_of[id]; st != "pass"; st != "not_applicable"]
 
-control_result_counts := {
+# The rows of control_results by status, adjusted like passed_controls: report_level_finding is the control counted as
+# failed for a finding that belongs to no row.
+control_result_counts := object.union(_row_counts, {
+	"pass": _row_counts.pass - _from_passed,
+	"not_applicable": _row_counts.not_applicable - _from_not_applicable,
+	"report_level_finding": 1,
+}) if {
+	_from_passed + _from_not_applicable == 1
+} else := _row_counts
+
+_row_counts := {
 	"pass": count(_passed),
 	"fail": count(_ids_with("fail")),
 	"evidence_missing": count(_ids_with("evidence_missing")),
@@ -551,6 +563,27 @@ compliant if {
 	count(passed_ids) > 0
 }
 
+# A report that is not compliant has at least one failed control. A finding that belongs to no control (an unrecognised
+# category, level, role or entity type, a missing attestation, an organization that declares the standard does not
+# apply) leaves the controls it scopes open: one of the controls that passed, or when none was judged one of the not
+# applicable ones, is counted as failed.
+default _from_passed := 0
+
+_from_passed := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	count(passed_ids) > 0
+}
+
+default _from_not_applicable := 0
+
+_from_not_applicable := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	count(passed_ids) == 0
+	count(not_applicable_ids) > 0
+}
+
 compliance_report := {
 	"framework": "Esquema Nacional de Seguridad (ENS), Real Decreto 311/2022, Anexo II",
 	"framework_key": "ens",
@@ -562,9 +595,9 @@ compliance_report := {
 	"assessed_category": assessed_category,
 	"compliant": compliant,
 	"total_controls": count(in_scope),
-	"passed_controls": count(passed_ids),
-	"failed_controls": count(failed_control_ids),
-	"not_applicable_controls": count(not_applicable_ids),
+	"passed_controls": count(passed_ids) - _from_passed,
+	"failed_controls": (count(failed_control_ids) + _from_passed) + _from_not_applicable,
+	"not_applicable_controls": count(not_applicable_ids) - _from_not_applicable,
 	"failed_control_ids": failed_control_ids,
 	"not_applicable_ids": not_applicable_ids,
 	"control_results": control_results,

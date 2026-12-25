@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 13
-#     cited: 5
+#     checks: 15
+#     cited: 6
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cra.supply_chain_evidence
 
 import data.supply_chain.slsa_governance as slsa
@@ -97,6 +97,15 @@ violation contains msg if {
 	msg := "CRA Annex I Part II (1) (via SLSA): SBOM exists but is empty — equivalent to no SBOM for CRA purposes"
 }
 
+# A component list that cannot be read is no inventory: SLSA counts the entries of a list, and null or a text has none to
+# report on.
+violation contains msg if {
+	some field, components in _document.sbom
+	field == "components"
+	not is_array(components)
+	msg := sprintf("CRA Annex I Part II (1): evidence invalid — sbom.components is not a list (got %s)", [type_name(components)])
+}
+
 # ── Integrity mapping (CRA Annex I Part I (2)(f) — code/configuration integrity) ─────
 
 violation contains msg if {
@@ -174,6 +183,22 @@ violation contains msg if {
 violation contains msg if {
 	slsa_finding("Provenance: Build source URI does not match")
 	msg := "CRA Annex VII(2)(c) (via SLSA): Build provenance source URI does not match the expected repository — traceability of the technical documentation chain is broken"
+}
+
+# The same check, reached through evidence that cannot be compared: SLSA reports the source URI missing from a
+# present provenance, the expected prefix not set, or either value unusable. Until 2026-12-25 the bridge matched
+# only "does not match", so a provenance without build_definition, or a document without policy, read as traceable.
+_source_unverifiable if slsa_finding("Provenance: Build source URI missing")
+
+_source_unverifiable if slsa_finding("Provenance: policy.expected_source_uri_prefix is not set")
+
+_source_unverifiable if slsa_finding("Provenance: evidence invalid - input.policy.expected_source_uri_prefix is")
+
+_source_unverifiable if slsa_finding("Provenance: evidence invalid - provenance.build_definition.external_parameters.source_uri is")
+
+violation contains msg if {
+	_source_unverifiable
+	msg := "CRA Annex VII(2)(c) (via SLSA): evidence missing: the build provenance source URI (provenance.build_definition.external_parameters.source_uri) could not be compared with the expected repository (policy.expected_source_uri_prefix): one is not sent or not usable, so traceability of the technical documentation chain could not be judged"
 }
 
 # ── Substantial-modification interaction (CRA Art.22) ───────────────────

@@ -661,6 +661,115 @@ def reachable_paths(scan, graph, start):
     return maximal(set().union(*(scan.rule_paths.get(k, set()) for k in seen)))
 
 
+def reads_weekday(scan, graph, start):
+    """True when `start` (pkg, rule) reaches rules that take the wall clock and ask for its weekday or hour. A rule
+    that only measures an age against the clock is not one: its tests compute their dates from the real clock."""
+    seen, todo = set(), [start]
+    while todo:
+        k = todo.pop()
+        if k not in seen:
+            seen.add(k)
+            todo += graph.get(k, ())
+    text = "".join(json.dumps(r) for f, a in scan.asts.items() if any(scan.pkg[f] == p for p, _ in seen)
+                   for r in a.get("rules") or [] if (scan.pkg[f], _rule_name(r)) in seen)
+    return '"now_ns"' in text and ('"weekday"' in text or '"clock"' in text)
+
+
+class CodeValues:
+    """The texts and numbers a module's code holds beside a fact: the literals of the rules that read the input path,
+    and of the constants and helper functions those rules name (two steps). They are the values a rule can compare
+    the fact with, so one of them may be the value it refuses."""
+
+    MAX_TEXT = 40            # longer literals, and ones with a format verb, are messages
+    TABLE = 80               # a constant with more literals than this is a catalogue, not a list of values
+
+    def __init__(self, scan, graph):
+        self.scan, self.graph, self.defs, self.by_name = scan, graph, {}, {}     # defs: (pkg, rule) -> [(names, {literal: None})]
+        for f, a in scan.asts.items():
+            for r in a.get("rules") or []:
+                n = _rule_name(r)
+                if n is not None:
+                    names, literals = set(), {}
+                    self._walk(r, names, literals)
+                    self.defs.setdefault((scan.pkg[f], n), []).append((names, literals))
+
+    def _walk(self, node, names, out, ref=False):
+        if isinstance(node, list):
+            for i, x in enumerate(node):
+                self._walk(x, names, out, ref and i > 0)
+        elif isinstance(node, dict):
+            t, v = node.get("type"), node.get("value")
+            if t in ("string", "var"):
+                names.add(v)
+                if t == "string" and not ref and 0 < len(v) <= self.MAX_TEXT and "%" not in v:
+                    out.setdefault(v)
+            elif t == "number":
+                if not ref:
+                    out.setdefault(v)
+            else:
+                for x in node.values():
+                    self._walk(x, names, out, t == "ref")
+
+    def around(self, rule, key):
+        """[literal] of the definitions of a rule that name `key` (all of them when none does: the fact comes through
+        a local name), and of the path-less rules and functions those definitions name."""
+        defs = [d for d in self.defs.get(rule, ()) if key in d[0]] or self.defs.get(rule, [])
+        out = {}
+        for _, literals in defs:
+            out.update(literals)
+        seen, names, frontier = {rule}, set().union(*(n for n, _ in defs)), [rule]
+        for _ in range(2):
+            frontier = sorted({d for r in frontier for d in self.graph.get(r, ())
+                               if d not in seen and not self.scan.rule_paths.get(d) and d[1] in names})
+            seen.update(frontier)
+            near = [x for d in frontier for x in self.defs.get(d, ())]
+            for _, literals in near:
+                if len(literals) <= self.TABLE:
+                    out.update(literals)
+            names = set().union(*(n for n, _ in near))
+        return out
+
+    def readers(self, start):
+        """The rules `start` reaches that read the input themselves."""
+        seen, todo = set(), [start]
+        while todo:
+            k = todo.pop()
+            if k not in seen:
+                seen.add(k)
+                todo += self.graph.get(k, ())
+        return sorted(k for k in seen if self.scan.rule_paths.get(k))
+
+    def together(self, readers, key):
+        """The names that stand in one rule with `key`, or with the name of a rule that reads it: what a fact can
+        select is read where the fact, or a rule made of it, is tested."""
+        if not self.by_name:
+            for (_, rule), defs in self.defs.items():
+                for names, _ in defs:
+                    for n in names:
+                        self.by_name.setdefault(n, []).append((rule, names))
+        mine = {k[1] for k in readers}
+        direct = [(rule, names) for rule, names in self.by_name.get(key, ()) if rule in mine]
+        out = set().union(*(names for _, names in direct))
+        for rule in {rule for rule, _ in direct}:
+            out |= set().union(*(names for _, names in self.by_name.get(rule, ())))
+        return out
+
+    def beside(self, readers, path):
+        """[literal] beside the fact at `path` (list indexes are ANY), the rules that name most of the path first."""
+        hits = []
+        for k in readers:
+            best = max((sum(a == b for a, b in zip(path, r)) for r in self.scan.rule_paths[k]
+                        if len(r) >= len(path) and all(a == b or ANY in (a, b) for a, b in zip(path, r))), default=0)
+            if best:
+                hits.append((-best, k))
+        key = next((x for x in reversed(path) if x != ANY), None)
+        out = {}
+        for _, k in sorted(hits):
+            out.update(self.around(k, key))
+        out.pop(key, None)
+        return list(out)
+
+
 def maximal(paths):
     """Drop every path that is a proper prefix of another: what is left are the leaves."""
     ps = sorted(set(paths))

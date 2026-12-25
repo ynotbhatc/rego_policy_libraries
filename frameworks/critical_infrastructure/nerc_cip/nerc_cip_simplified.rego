@@ -41,6 +41,32 @@ _nonempty_string(v) if {
 	v != ""
 }
 
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
+} else := null
+
+# A verdict is false, not undefined, when it is not met.
+default bes_cyber_system_categorization_compliant := false
+
+default cyber_security_organization_compliant := false
+
+default electronic_security_perimeter_compliant := false
+
+default nerc_cip_compliant := false
+
+default personnel_risk_assessment_compliant := false
+
+default physical_security_compliant := false
+
 # Main NERC CIP compliance evaluation
 nerc_cip_compliant if {
 	bes_cyber_system_categorization_compliant # CIP-002
@@ -68,7 +94,7 @@ all_bes_cyber_systems_identified if {
 all_bes_cyber_systems_categorized if {
 	_nonempty_list(["bes_cyber_systems"])
 	every system in input.bes_cyber_systems {
-		system.impact_categorization in ["high", "medium", "low"]
+		_rating(system) in ["high", "medium", "low"]
 	}
 }
 
@@ -115,11 +141,35 @@ personnel_records_present if {
 	is_array(input.personnel)
 }
 
+# Whom the two checks below judge is decided by access_level: a record that cannot be read, or states none, may be a
+# person with access.
+_access_levels_stated if {
+	every person in _list(["personnel"]) {
+		_access_level_stated(person)
+	}
+}
+
+_access_level_stated(person) if _key(person.access_level) in (_access_levels | _no_access_levels)
+
+# The words are compared without letter case, blanks and hyphens; another word is no statement (as in CIP-004).
+_key(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if is_string(v)
+
+_access_levels := {"authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"}
+
+_no_access_levels := {"none", "no_access", "escorted", "escorted_physical_access", "visitor"}
+
+# a person who has left holds no access to judge (as in CIP-004)
+_access_level_stated(person) if {
+	not "access_level" in object.keys(person)
+	_key(person.employment_status) in {"terminated", "resigned", "retired", "separated", "departed"}
+}
+
 personnel_with_access_have_assessments if {
 	personnel_records_present
+	_access_levels_stated
 	violations := [person |
 		person := input.personnel[_]
-		person.access_level in ["authorized_unescorted_physical_access", "authorized_electronic_access", "authorized_cyber_asset_access"]
+		_key(person.access_level) in _access_levels
 		not person.risk_assessment.completed == true
 	]
 	count(violations) == 0
@@ -127,9 +177,10 @@ personnel_with_access_have_assessments if {
 
 cybersecurity_training_completed if {
 	personnel_records_present
+	_access_levels_stated
 	violations := [person |
 		person := input.personnel[_]
-		person.access_level in ["authorized_electronic_access", "authorized_cyber_asset_access"]
+		_key(person.access_level) in {"authorized_electronic_access", "authorized_cyber_asset_access"}
 		not person.cybersecurity_training.completed == true
 	]
 	count(violations) == 0
@@ -145,11 +196,17 @@ electronic_security_perimeter_compliant if {
 # and personnel evidence requirements. Absence of those records is a finding.
 high_medium_systems := [system |
 	some system in _list(["bes_cyber_systems"])
-	system.impact_categorization in ["high", "medium"]
+	_rating(system) in ["high", "medium"]
 ]
 
 # An inventory that is not a usable list cannot rule high/medium systems out.
 has_high_medium_systems if count(high_medium_systems) > 0
+
+# nor can a system without a readable rating
+has_high_medium_systems if {
+	some system in _list(["bes_cyber_systems"])
+	not _rating(system) in {"high", "medium", "low"}
+}
 
 has_high_medium_systems if not _nonempty_list(["bes_cyber_systems"])
 

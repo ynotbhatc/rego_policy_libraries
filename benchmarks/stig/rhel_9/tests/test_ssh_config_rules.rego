@@ -307,18 +307,24 @@ test_rhel_09_255100_fail_2 if {
 }
 
 test_rhel_09_255100_fail_3 if {
+	f := data.stig.rhel_9.ssh_config.finding_rhel_09_255100 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": 0}})
+	f.status == "Open"
+	contains(f.detail, "RHEL-09-255100: check failed")
+}
+
+test_rhel_09_255100_fail_4 if {
 	f := data.stig.rhel_9.ssh_config.finding_rhel_09_255100 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": "10m"}})
 	f.status == "Open"
 	contains(f.detail, "RHEL-09-255100: evidence invalid — ssh_config.ClientAliveInterval is not a number (got string)")
 }
 
-test_rhel_09_255100_fail_4 if {
+test_rhel_09_255100_fail_5 if {
 	f := data.stig.rhel_9.ssh_config.finding_rhel_09_255100 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": "600"}})
 	f.status == "Open"
 	contains(f.detail, "RHEL-09-255100: evidence invalid — ssh_config.ClientAliveInterval is not a number (got string)")
 }
 
-test_rhel_09_255100_fail_5 if {
+test_rhel_09_255100_fail_6 if {
 	f := data.stig.rhel_9.ssh_config.finding_rhel_09_255100 with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": "0"}})
 	f.status == "Open"
 	contains(f.detail, "RHEL-09-255100: evidence invalid — ssh_config.ClientAliveInterval is not a number (got string)")
@@ -343,7 +349,7 @@ test_rhel_09_255100_pass_2 if {
 }
 
 test_rhel_09_255100_pass_3 if {
-	data.stig.rhel_9.ssh_config.status_rhel_09_255100 == "Not_a_Finding" with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": 0}})
+	data.stig.rhel_9.ssh_config.status_rhel_09_255100 == "Not_a_Finding" with input as object.union(green_fixture, {"ssh_config": {"ClientAliveInterval": 1}})
 }
 
 test_rhel_09_255095_pass if {

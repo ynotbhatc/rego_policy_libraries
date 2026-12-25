@@ -41,10 +41,7 @@ _configured(v) if _text(v)
 
 _configured(v) if is_number(v)
 
-_configured(v) if {
-	is_object(v)
-	count(v) > 0
-}
+_configured(v) if _item(v)
 
 _configured(v) if {
 	is_array(v)
@@ -60,7 +57,31 @@ _item(x) if is_number(x)
 
 _item(x) if {
 	is_object(x)
-	count(x) > 0
+	_leaves_filled(x)
+}
+
+# an object is configuration when it holds a value and none of its values is null or empty text
+_leaves_filled(x) if {
+	leaves := [y | walk(x, [_, y]); not is_object(y); not is_array(y)]
+	count(leaves) > 0
+	every y in leaves {
+		y != null
+		y != ""
+	}
+}
+
+# a list of keys, servers or key ids is a list: text, an object or a number in its place cannot be read as one
+_configured_list(v) if {
+	is_array(v)
+	_configured(v)
+}
+
+# list members that are configuration stanzas: each is an object with a name
+_named_stanzas(v) if {
+	_configured_list(v)
+	every x in v {
+		_text(x.name)
+	}
 }
 
 # Main compliance rule - all controls must pass
@@ -99,6 +120,7 @@ management_plane_violations := array.concat(
 root_authentication_configured if {
 	user := input.junos_config.system.login.user[_]
 	user.name == "root"
+	is_object(user.authentication)
 	_configured(user.authentication)
 }
 
@@ -123,19 +145,13 @@ default ntp_authentication_configured := false
 
 ntp_authentication_configured if {
 	ntp := input.junos_config.system.ntp
-	_configured(ntp.authentication_key)
-	_configured(ntp.trusted_key)
+	_named_stanzas(ntp.authentication_key)
+	_configured_list(ntp.trusted_key)
 }
 
-radius_configured if {
-	_configured(input.junos_config.system.radius_server)
-	not is_string(input.junos_config.system.radius_server)
-}
+radius_configured if _configured_list(input.junos_config.system.radius_server)
 
-tacplus_configured if {
-	_configured(input.junos_config.system.tacplus_server)
-	not is_string(input.junos_config.system.tacplus_server)
-}
+tacplus_configured if _configured_list(input.junos_config.system.tacplus_server)
 
 # Section 2: Control Plane Security
 control_plane_violations := array.concat(

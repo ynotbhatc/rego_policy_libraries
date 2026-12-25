@@ -146,7 +146,10 @@ The provider change gate judges ingress of all three; see its [README](provider/
 **Values Terraform does not know yet.** A plan leaves them out of `after` and marks them in `after_unknown`. When a rule
 needs one, the gate denies and names the attribute. An argument that nobody set is marked the same way when the provider
 computes it (the `acl` of a new bucket, the `ingress` of a new security group). The plan's `configuration` shows that
-nobody set it, so send the whole plan document; without `configuration` the gate denies.
+nobody set it, so send the whole plan document; without `configuration` the gate denies. A `configuration` that is
+sent must have the shape Terraform writes (a `root_module` object; in each module a list of `resources` with an address,
+and `module_calls` with a `module` object each) and hold every resource the plan creates or updates; otherwise the plan
+is unreadable (AAC-TF-000, SENTINEL-TF-000).
 
 **Values the document lost.** An argument that nobody set is judged by the provider's documented default: a new bucket is
 private, a group without `ingress` has no inline rule, a volume without `encrypted` is not encrypted. An argument without

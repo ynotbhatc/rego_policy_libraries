@@ -52,6 +52,7 @@ default _b5a_plan_current := false
 
 _b5a_plan_current if {
 	is_number(input.resilience.bc_dr_plan.last_review_days)
+	input.resilience.bc_dr_plan.last_review_days >= 0
 	input.resilience.bc_dr_plan.last_review_days <= 365
 }
 
@@ -59,6 +60,7 @@ default _b5a_plan_acceptable_age := false
 
 _b5a_plan_acceptable_age if {
 	is_number(input.resilience.bc_dr_plan.last_review_days)
+	input.resilience.bc_dr_plan.last_review_days >= 0
 	input.resilience.bc_dr_plan.last_review_days <= 730
 }
 
@@ -72,6 +74,7 @@ default _b5a_tested := false
 
 _b5a_tested if {
 	is_number(input.resilience.bc_dr_plan.tested_days)
+	input.resilience.bc_dr_plan.tested_days >= 0
 	input.resilience.bc_dr_plan.tested_days <= 365
 }
 
@@ -217,6 +220,7 @@ default _b5c_backup_recent := false
 
 _b5c_backup_recent if {
 	is_number(input.resilience.backups.backup_age_hours)
+	input.resilience.backups.backup_age_hours >= 0
 	input.resilience.backups.backup_age_hours <= 24
 }
 
@@ -224,6 +228,7 @@ default _b5c_backup_acceptable_age := false
 
 _b5c_backup_acceptable_age if {
 	is_number(input.resilience.backups.backup_age_hours)
+	input.resilience.backups.backup_age_hours >= 0
 	input.resilience.backups.backup_age_hours <= 168
 }
 
@@ -243,6 +248,7 @@ default _b5c_restore_tested := false
 
 _b5c_restore_tested if {
 	is_number(input.resilience.backups.restore_test_age_days)
+	input.resilience.backups.restore_test_age_days >= 0
 	input.resilience.backups.restore_test_age_days <= 30
 }
 
@@ -250,6 +256,7 @@ default _b5c_restore_tested_annually := false
 
 _b5c_restore_tested_annually if {
 	is_number(input.resilience.backups.restore_test_age_days)
+	input.resilience.backups.restore_test_age_days >= 0
 	input.resilience.backups.restore_test_age_days <= 365
 }
 

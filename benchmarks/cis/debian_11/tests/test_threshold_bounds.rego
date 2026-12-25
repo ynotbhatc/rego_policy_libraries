@@ -4,7 +4,7 @@ import rego.v1
 
 # Bounds of the numeric and value checks, as read from the publisher's benchmark text (2026-12): for each
 # setting a compliant value passes, the boundary passes, a value that switches the control off fails, a
-# string in place of a number fails, and a missing fact fails.
+# the plain text of a compliant number passes, any other text fails, and a missing fact fails.
 
 has(msgs, prefix) if {
 	some m in msgs
@@ -33,7 +33,8 @@ test_thr_faillock_deny_one_to_five if {
 	every n in [0, -1, 6, 100] {
 		has(pam_v({"faillock_deny": n}), "CIS 5.4.2: Account lockout threshold")
 	}
-	has(pam_v({"faillock_deny": "3"}), "CIS 5.4.2: evidence missing")
+	count(pam_v({"faillock_deny": "3"})) == 0
+	has(pam_v({"faillock_deny": " 3"}), "CIS 5.4.2: evidence missing")
 	has(pam_without("faillock_deny"), "CIS 5.4.2: evidence missing")
 }
 
@@ -44,7 +45,8 @@ test_thr_faillock_unlock_time_zero_or_900_and_up if {
 	every n in [1, 899, -1, -900] {
 		has(pam_v({"faillock_unlock_time": n}), "CIS 5.4.2: Account unlock time")
 	}
-	has(pam_v({"faillock_unlock_time": "900"}), "CIS 5.4.2: evidence missing")
+	count(pam_v({"faillock_unlock_time": "900"})) == 0
+	has(pam_v({"faillock_unlock_time": " 900"}), "CIS 5.4.2: evidence missing")
 	has(pam_without("faillock_unlock_time"), "CIS 5.4.2: evidence missing")
 }
 
@@ -55,7 +57,8 @@ test_thr_password_history_24_or_more if {
 	every n in [23, 5, 0, -1] {
 		has(pam_v({"remember_count": n}), "CIS 5.4.3: Password history remembers only")
 	}
-	has(pam_v({"remember_count": "24"}), "CIS 5.4.3: evidence missing")
+	count(pam_v({"remember_count": "24"})) == 0
+	has(pam_v({"remember_count": " 24"}), "CIS 5.4.3: evidence missing")
 	has(pam_without("remember_count"), "CIS 5.4.3: evidence missing")
 }
 
@@ -66,7 +69,8 @@ test_thr_pass_max_days_one_to_365 if {
 	every n in [0, -1, 366, 99999] {
 		has(pam_v({"pass_max_days": n}), "CIS 5.5.2: PASS_MAX_DAYS is")
 	}
-	has(pam_v({"pass_max_days": "365"}), "CIS 5.5.2: evidence missing")
+	count(pam_v({"pass_max_days": "365"})) == 0
+	has(pam_v({"pass_max_days": " 365"}), "CIS 5.5.2: evidence missing")
 	has(pam_without("pass_max_days"), "CIS 5.5.2: evidence missing")
 }
 
@@ -77,7 +81,8 @@ test_thr_pass_min_days_one_or_more if {
 	every n in [0, -1] {
 		has(pam_v({"pass_min_days": n}), "CIS 5.5.1: PASS_MIN_DAYS is")
 	}
-	has(pam_v({"pass_min_days": "1"}), "CIS 5.5.1: evidence missing")
+	count(pam_v({"pass_min_days": "1"})) == 0
+	has(pam_v({"pass_min_days": " 1"}), "CIS 5.5.1: evidence missing")
 	has(pam_without("pass_min_days"), "CIS 5.5.1: evidence missing")
 }
 
@@ -88,7 +93,8 @@ test_thr_pass_warn_age_seven_or_more if {
 	every n in [6, 0, -1] {
 		has(pam_v({"pass_warn_age": n}), "CIS 5.5.3: PASS_WARN_AGE is")
 	}
-	has(pam_v({"pass_warn_age": "7"}), "CIS 5.5.3: evidence missing")
+	count(pam_v({"pass_warn_age": "7"})) == 0
+	has(pam_v({"pass_warn_age": " 7"}), "CIS 5.5.3: evidence missing")
 	has(pam_without("pass_warn_age"), "CIS 5.5.3: evidence missing")
 }
 
@@ -99,7 +105,8 @@ test_thr_inactive_zero_to_45 if {
 	every n in [46, 90, -1] {
 		has(pam_v({"inactive_days": n}), "CIS 5.5.4: INACTIVE is")
 	}
-	has(pam_v({"inactive_days": "30"}), "CIS 5.5.4: evidence missing")
+	count(pam_v({"inactive_days": "30"})) == 0
+	has(pam_v({"inactive_days": " 30"}), "CIS 5.5.4: evidence missing")
 	has(pam_without("inactive_days"), "CIS 5.5.4: evidence missing")
 }
 
@@ -110,7 +117,8 @@ test_thr_tmout_one_to_900 if {
 	every n in [0, -1, 901, 3600] {
 		has(pam_v({"tmout_value": n}), "CIS 5.5.x: TMOUT is")
 	}
-	has(pam_v({"tmout_value": "900"}), "CIS 5.5.x: evidence missing")
+	count(pam_v({"tmout_value": "900"})) == 0
+	has(pam_v({"tmout_value": " 900"}), "CIS 5.5.x: evidence missing")
 	has(pam_without("tmout_value"), "CIS 5.5.x: evidence missing")
 }
 
@@ -248,13 +256,13 @@ sudo_v(t) := v if {
 }
 
 test_thr_sudo_timeout_zero_to_15 if {
-	every t in [0, 0.5, 5, 15] {
+	every t in [0, 0.5, 5, 15, "0", "15"] {
 		count(sudo_v(t)) == 0
 	}
 	every t in [-1, -0.5, 15.5, 16, 60] {
 		has(sudo_v(t), "CIS 5.3.6: sudo timestamp_timeout is")
 	}
-	every t in ["15", "15.0", "5", null, true] {
+	every t in ["015", "15.0", " 5", "", null, true] {
 		has(sudo_v(t), "CIS 5.3.6: evidence missing")
 	}
 }
@@ -283,7 +291,8 @@ test_thr_gdm_idle_delay_one_to_900 if {
 	every n in [0, -1, 901, 3600] {
 		has(gdm_v({"gdm_idle_delay": n}), "CIS 1.8.4: GDM idle delay is")
 	}
-	has(gdm_v({"gdm_idle_delay": "900"}), "CIS 1.8.4: evidence missing — initial_setup.gdm_idle_delay")
+	count(gdm_v({"gdm_idle_delay": "900"})) == 0
+	has(gdm_v({"gdm_idle_delay": " 900"}), "CIS 1.8.4: evidence missing — initial_setup.gdm_idle_delay")
 	has(gdm_without("gdm_idle_delay"), "CIS 1.8.4: evidence missing — initial_setup.gdm_idle_delay")
 }
 
@@ -294,7 +303,8 @@ test_thr_gdm_lock_delay_zero_to_five if {
 	every n in [6, 60, -1] {
 		has(gdm_v({"gdm_lock_delay": n}), "CIS 1.8.4: GDM lock delay is")
 	}
-	every v in ["5", true] {
+	count(gdm_v({"gdm_lock_delay": "5"})) == 0
+	every v in ["05", true] {
 		has(gdm_v({"gdm_lock_delay": v}), "CIS 1.8.4: evidence missing — initial_setup.gdm_lock_delay is not a number")
 	}
 	has(gdm_v({"gdm_lock_delay": null}), "CIS 1.8.4: evidence missing — initial_setup.gdm_lock_delay not collected")

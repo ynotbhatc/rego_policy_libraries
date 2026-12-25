@@ -70,6 +70,29 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := r if {
+	is_object(r)
+	object.get(r, label, null) != null
+} else := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
 # of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
@@ -113,9 +136,7 @@ lockout_within(system, n) if {
 
 # SL-dependent requirements (SR x RE y) are gated on target_sl. Without it they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443 FR 1 (IAC): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 FR 1 (IAC): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 # ---------------------------------------------------------------------------
 # SR 1.1 — Human user identification and authentication
@@ -123,7 +144,7 @@ violations contains "IEC 62443 FR 1 (IAC): evidence missing - input.target_sl no
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.unique_identification == true
 	finding := sprintf(
 		"IEC 62443 SR 1.1 (IAC): ICS system '%v' does not enforce unique user identification. Every human user must have a unique identifier.",
@@ -136,7 +157,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.mfa_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 1.1 RE 1 SL%v (IAC): ICS system '%v' does not enforce multi-factor authentication. MFA is required at Security Level 2+.",
@@ -163,7 +184,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.device_authentication == true
 	finding := sprintf(
 		"IEC 62443 SR 1.2 (IAC): ICS system '%v' does not authenticate software processes or devices. Device-to-device authentication is required.",
@@ -176,7 +197,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.device_unique_id == true
 	finding := sprintf(
 		"IEC 62443 SR 1.2 RE 1 SL%v (IAC): ICS system '%v' devices do not have unique identifiers. All IACS devices must have unique IDs at SL 2+.",
@@ -197,7 +218,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.account_review_process == true
 	finding := sprintf(
 		"IEC 62443 SR 1.3 (IAC): ICS system '%v' has no periodic account review process. Accounts must be reviewed regularly for continued business need.",
@@ -224,7 +245,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.default_credentials_unchanged == true
 	msg := sprintf(
 		"IEC 62443 SR 1.4 (IAC): ICS system '%v' uses unchanged default credentials. Default identifiers are a critical vulnerability — change all defaults before deployment.",
@@ -244,7 +265,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.authenticator_lifecycle_managed == true
 	finding := sprintf(
 		"IEC 62443 SR 1.5 (IAC): ICS system '%v' has no authenticator lifecycle management. Passwords, keys, and tokens must have defined issuance, rotation, and revocation policies.",
@@ -265,7 +286,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.wireless_access == true
 	not system.wireless_encrypted == true
 	finding := sprintf(
@@ -276,7 +297,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.wireless_access == true
 	not system.wireless_authentication == true
 	finding := sprintf(
@@ -298,7 +319,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not min_value_at_least(system, "password_min_length", _org_value("password_min_length_min", 8))
 	finding := sprintf(
 		"IEC 62443 SR 1.7 (IAC): ICS system '%v' has minimum password length of %v characters. This is below the minimum length.",
@@ -310,7 +331,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not min_value_at_least(system, "password_min_length", _org_value("password_min_length_sl2_min", 12))
 	finding := sprintf(
 		"IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. This is below the minimum length at Security Level 2+.",
@@ -320,7 +341,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.password_complexity == true
 	finding := sprintf(
 		"IEC 62443 SR 1.7 (IAC): ICS system '%v' does not enforce password complexity. Passwords must include uppercase, lowercase, digits, and special characters.",
@@ -370,7 +391,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.authenticator_feedback_obscured == true
 	msg := sprintf(
 		"IEC 62443 SR 1.10 (IAC): ICS system '%v' displays authenticator feedback in plaintext. Authentication information (passwords, tokens) must be obscured during entry.",
@@ -384,7 +405,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not lockout_within(system, _org_value("lockout_threshold_max", 10))
 	finding := sprintf(
 		"IEC 62443 SR 1.11 (IAC): ICS system '%v' allows %v failed login attempts before lockout. This is above the lockout threshold limit, or lockout is off.",
@@ -396,7 +417,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not lockout_within(system, _org_value("lockout_threshold_sl2_max", 5))
 	finding := sprintf(
 		"IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. This is above the lockout threshold limit at Security Level 2+, or lockout is off.",
@@ -406,7 +427,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.account_lockout_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 1.11 (IAC): ICS system '%v' has no account lockout policy. Account lockout after failed attempts is required.",
@@ -421,7 +442,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.system_use_notification == true
 	finding := sprintf(
 		"IEC 62443 SR 1.12 (IAC): ICS system '%v' does not display a system use notification. A warning banner indicating authorized use only must be displayed before login.",
@@ -436,7 +457,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.remote_access_enabled == true
 	not system.remote_access_controlled == true
 	finding := sprintf(
@@ -449,7 +470,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.remote_access_enabled == true
 	not system.remote_access_mfa == true
 	finding := sprintf(
@@ -656,7 +677,7 @@ _sl_at_least(n) if {
 violations contains msg if {
 	some [fact, requirement, min_sl] in _stated_system_facts
 	_sl_at_least(min_sl)
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not is_boolean(object.get(system, fact, null))
 	msg := sprintf(
 		"IEC 62443 %s (IAC): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",

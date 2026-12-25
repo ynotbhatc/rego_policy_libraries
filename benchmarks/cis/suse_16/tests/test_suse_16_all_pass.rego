@@ -619,7 +619,7 @@ fixture_compliant := {
 	},
 	"firewalld": {
 		"backend": "nftables",
-		"zones": [
+		"default_zone": "public", "zones": [
 			{
 				"name": "public",
 				"interfaces": [
@@ -633,6 +633,7 @@ fixture_compliant := {
 				"interfaces": [
 					"lo",
 				],
+				"sources": [],
 				"target": "ACCEPT",
 				"permanent_target": "ACCEPT",
 			},

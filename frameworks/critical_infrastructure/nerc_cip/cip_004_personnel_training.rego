@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 36
+#     checks: 37
 #     cited: 17
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nerc_cip.cip_004
 
 import rego.v1
@@ -93,11 +93,21 @@ personnel_roster_present if {
 # The per-person checks below pick people by access level (or by employment status). A person whose level is
 # missing or null is picked by none of them, so the check would pass over them unseen: the requirement is judged
 # only on a roster where every person states it.
-# a status or level is a word; a yes/no word ("true", "false", "no") is a mistyped fact, not a level
-_word(v) if {
-	is_string(v)
-	not lower(v) in {"", "true", "false", "yes", "no", "null"}
-}
+# The words this module knows, compared without letter case, blanks and hyphens. Another word is a finding: "Terminated"
+# was no termination, and "Authorized_Electronic_Access" no access.
+_key(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if is_string(v)
+
+_access_levels := {"authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"}
+
+_no_access_levels := {"none", "no_access", "escorted", "escorted_physical_access", "visitor"}
+
+_employed := {"active", "employed", "on_leave", "leave", "contractor", "transferred", "reassigned"}
+
+_departed := {"terminated", "resigned", "retired", "separated", "departed"}
+
+_has_access(person) if _key(person.access_level) in _access_levels
+
+_has_left(person) if _key(person.employment_status) in _departed
 
 personnel_access_known if {
 	personnel_roster_present
@@ -106,16 +116,25 @@ personnel_access_known if {
 	}
 }
 
-_access_stated(person) if _word(object.get(person, "access_level", null))
+_access_stated(person) if _key(person.access_level) in (_access_levels | _no_access_levels)
 
 # a person who has left holds no access to judge
-_access_stated(person) if object.get(person, "employment_status", null) == "terminated"
+_access_stated(person) if {
+	not "access_level" in object.keys(person)
+	_has_left(person)
+}
 
 personnel_status_known if {
 	personnel_roster_present
 	every person in input.personnel {
-		_word(object.get(person, "employment_status", "active")) # absent reads as active; null is no status
+		_status_known(person)
 	}
+}
+
+# absent reads as active; null or another word is no status
+_status_known(person) if {
+	is_object(person)
+	_key(object.get(person, "employment_status", "active")) in (_employed | _departed)
 }
 
 # CIP-004-7: Personnel & Training
@@ -187,7 +206,7 @@ training_completed_for_all_authorized_personnel if {
 }
 
 requires_cybersecurity_training(person) if {
-	person.access_level in ["authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"]
+	_has_access(person)
 }
 
 training_current(person) if {
@@ -227,7 +246,7 @@ personnel_risk_assessments_current if {
 }
 
 requires_risk_assessment(person) if {
-	person.access_level in ["authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"]
+	_has_access(person)
 }
 
 # DATA_SOURCES.md documents flat risk_assessment_completed / risk_assessment_date;
@@ -276,7 +295,7 @@ pra_before_access_granted if {
 # (4.1.2) based on need
 
 requires_access_authorization(person) if {
-	person.access_level in ["authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"]
+	_has_access(person)
 }
 
 access_authorization_documented if {
@@ -328,7 +347,7 @@ access_revoked_timely_on_termination if {
 	personnel_status_known
 	violations := [person |
 		person := input.personnel[_]
-		person.employment_status == "terminated"
+		_has_left(person)
 		not access_revoked_within_24h(person)
 	]
 	count(violations) == 0
@@ -350,7 +369,7 @@ shared_accounts_managed if {
 	personnel_status_known
 	violations := [person |
 		person := input.personnel[_]
-		person.employment_status == "terminated"
+		_has_left(person)
 		not person.had_shared_account_access == false
 		not person.shared_account.password_changed == true
 	]
@@ -453,7 +472,7 @@ bcsi_entry_removal_timely(entry) if {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not security_awareness_program
 	v := {
 		"standard": "CIP-004",
@@ -464,7 +483,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not security_awareness_current
 	v := {
 		"standard": "CIP-004",
@@ -475,7 +494,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not cyber_security_training_program
 	v := {
 		"standard": "CIP-004",
@@ -486,7 +505,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not training_completed_for_all_authorized_personnel
 	v := {
 		"standard": "CIP-004",
@@ -497,7 +516,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not personnel_risk_assessments_current
 	v := {
 		"standard": "CIP-004",
@@ -508,7 +527,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not pra_before_access_granted
 	v := {
 		"standard": "CIP-004",
@@ -519,7 +538,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not access_authorization_reviewed
 	v := {
 		"standard": "CIP-004",
@@ -530,7 +549,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not access_revoked_timely_on_termination
 	v := {
 		"standard": "CIP-004",
@@ -542,7 +561,7 @@ violations contains v if {
 }
 
 # decisions 2026-10-19: every rule that gates compliant has a matching violation.
-violations contains v if {
+_findings contains v if {
 	not training_records_maintained
 	v := {
 		"standard": "CIP-004",
@@ -553,7 +572,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not access_authorization_documented
 	v := {
 		"standard": "CIP-004",
@@ -564,7 +583,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not access_based_on_need_to_know
 	v := {
 		"standard": "CIP-004",
@@ -575,7 +594,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not shared_accounts_managed
 	v := {
 		"standard": "CIP-004",
@@ -587,7 +606,7 @@ violations contains v if {
 }
 
 # R6 (CIP-004-7): provisioned access to BES Cyber System Information.
-violations contains v if {
+_findings contains v if {
 	not bcsi_access_program_documented
 	v := {
 		"standard": "CIP-004",
@@ -598,7 +617,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not bcsi_provisioned_collected
 	v := {
 		"standard": "CIP-004",
@@ -609,7 +628,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some i, entry in input.bcsi_access.provisioned
 	not bcsi_entry_authorized(entry)
 	v := {
@@ -621,7 +640,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some i, entry in input.bcsi_access.provisioned
 	not bcsi_entry_verified(entry)
 	v := {
@@ -633,7 +652,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some i, entry in input.bcsi_access.provisioned
 	not bcsi_entry_removal_timely(entry)
 	v := {
@@ -699,7 +718,7 @@ dated_evidence contains {
 	"value": field.value,
 } if {
 	some i, person in input.personnel
-	person.employment_status == "terminated"
+	_has_left(person)
 	person.access_revocation.completed == true
 	some field in [
 		{"name": "termination_date", "value": object.get(person, "termination_date", null)},
@@ -726,7 +745,7 @@ dated_evidence contains {
 }
 
 # A recorded termination date that is not a date leaves Part 6.3 undecidable.
-violations contains v if {
+_findings contains v if {
 	some i, entry in input.bcsi_access.provisioned
 	"termination_date" in object.keys(entry)
 	not date_ns(entry.termination_date)
@@ -742,7 +761,7 @@ violations contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -754,7 +773,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -770,7 +789,18 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+# CIP-004-7 section 4.2.3.5 exempts "Responsible Entities that identify that they have no BES Cyber Systems categorized as
+# high impact or medium impact" (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-004-7.pdf). With
+# an inventory (input.bes_cyber_systems) in which every system is readable and rated low, and no system rated high or
+# medium elsewhere in the input, no requirement of this standard applies. Without an inventory the standard is judged.
+violations contains v if {
+	some v in _findings
+	not _every_system_rated_low
+}
+
 default compliant := false
+
+compliant if _every_system_rated_low
 
 compliant if {
 	security_awareness_program
@@ -801,6 +831,7 @@ report := {
 	"standard": "CIP-004-7",
 	"title": "Personnel & Training",
 	"compliant": compliant,
+	"applicable": _every_system_rated_low == false,
 	"requirements": {
 		"R1_1_security_awareness_program": security_awareness_program,
 		"R1_1_awareness_current": security_awareness_current,
@@ -821,8 +852,8 @@ report := {
 	},
 	"personnel_summary": {
 		"total_personnel": count(_personnel_list),
-		"authorized_electronic": count([p | p := input.personnel[_]; p.access_level == "authorized_electronic_access"]),
-		"authorized_physical": count([p | p := input.personnel[_]; p.access_level == "authorized_unescorted_physical_access"]),
+		"authorized_electronic": count([p | p := input.personnel[_]; _key(p.access_level) == "authorized_electronic_access"]),
+		"authorized_physical": count([p | p := input.personnel[_]; _key(p.access_level) == "authorized_unescorted_physical_access"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),
@@ -846,7 +877,14 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+_not_applicable contains k if {
+	some k, _ in _scored_requirements
+	_every_system_rated_low
+}
+
+not_applicable_controls := count([k | some k, _ in _scored_requirements; k in _not_applicable])
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true; not k in _not_applicable])
 
 default failed_controls := 0
 
@@ -865,5 +903,38 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
+
+default _every_system_rated_low := false
+
+_every_system_rated_low if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every system in input.bes_cyber_systems {
+		_exemption_rating(system) == "low"
+	}
+	not _rated_higher_elsewhere
+}
+
+# The rating under impact_categorization or impact_level, letter case and blanks apart; two different ratings, or none
+# that is a text, are no rating.
+_exemption_rating(row) := r if {
+	stated := {lower(trim_space(row[k])) | some k in ["impact_categorization", "impact_level"]; is_string(row[k])}
+	count(stated) == 1
+	some r in stated
+	count([k | some k in ["impact_categorization", "impact_level"]; k in object.keys(row)]) == count([k | some k in ["impact_categorization", "impact_level"]; is_string(row[k])])
+} else := null
+
+# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
+# ...) contradicts an inventory that rates every system low: the exemption is not granted, and the standard is judged.
+_rated_higher_elsewhere if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	some key in ["impact_categorization", "impact_level"]
+	is_string(node[key])
+	lower(trim_space(node[key])) in {"high", "medium"}
+}

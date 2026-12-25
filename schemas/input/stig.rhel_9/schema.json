@@ -7894,7 +7894,7 @@
      ]
     },
     "ClientAliveInterval": {
-     "description": "RHEL-09-255100: effective sshd ClientAliveInterval (sshd -T). Read by RHEL-09-255100, RHEL-09-412080. Accepted: whole JSON number.",
+     "description": "RHEL-09-255100: effective sshd ClientAliveInterval (sshd -T); DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600. Read by RHEL-09-255100, RHEL-09-412080. Accepted: whole JSON number.",
      "type": [
       "number",
       "string"

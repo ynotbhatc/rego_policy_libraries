@@ -130,3 +130,13 @@ _full_item := {
 test_full_items_are_clean if {
 	_clean({fact: [item] | some fact, item in _full_item})
 }
+
+# 2026-12-23: a service is matched on its ExecStart, where a renamed miner shows. A service row without exec_start was
+# not searched there and the host passed; it is evidence missing. "" says the unit has no ExecStart.
+test_service_without_exec_start_is_evidence_missing if {
+	host := json.patch(clean_host, [{"op": "replace", "path": "/systemd_services/0", "value": {"name": "sshd.service"}}])
+	"EVIDENCE MISSING - systemd_services[0].exec_start not collected; the item was NOT evaluated on it" in detect.violations with input as host
+	not detect.compliant with input as host
+	blank := json.patch(clean_host, [{"op": "replace", "path": "/systemd_services/0/exec_start", "value": ""}])
+	detect.compliant with input as blank
+}

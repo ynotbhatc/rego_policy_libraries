@@ -252,18 +252,47 @@ finding_r_wn19_uc_000010 := {
 status_r_wn19_uc_000010 := "Not_a_Finding" if r_wn19_uc_000010
 status_r_wn19_uc_000010 := "Open" if not r_wn19_uc_000010
 
-findings := [
-	finding_r_wn19_00_000390,
-	finding_r_wn19_00_000400,
-	finding_r_wn19_dc_000320,
-	finding_r_wn19_dc_000330,
-	finding_r_wn19_ms_000020,
-	finding_r_wn19_ms_000030,
-	finding_r_wn19_ms_000040,
-	finding_r_wn19_ms_000050,
-	finding_r_wn19_ms_000060,
-	finding_r_wn19_ms_000140,
-	finding_r_wn19_uc_000010,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "device_guard.SecurityServicesRunning[]" if {
+	some v1 in input.device_guard.SecurityServicesRunning
+	not type_name(v1) in {"number"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"device_guard.SecurityServicesRunning[]": {"WN19-MS-000140"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_wn19_00_000390,
+		finding_r_wn19_00_000400,
+		finding_r_wn19_dc_000320,
+		finding_r_wn19_dc_000330,
+		finding_r_wn19_ms_000020,
+		finding_r_wn19_ms_000030,
+		finding_r_wn19_ms_000040,
+		finding_r_wn19_ms_000050,
+		finding_r_wn19_ms_000060,
+		finding_r_wn19_ms_000140,
+		finding_r_wn19_uc_000010,
+	]
 ]
 
 default compliant := false

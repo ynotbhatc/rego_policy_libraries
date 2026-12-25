@@ -131,3 +131,12 @@ test_declared_empty_sections_are_not_missing_evidence if {
 	dr.backups_in_approved_jurisdictions with input as inp
 	dr.dr_in_approved_jurisdictions with input as inp
 }
+
+# false passed: the check ran only for a country that is not false.
+test_offsite_country_that_is_no_country if {
+	every country in [false, true, null, ""] {
+		inp := object.union(good, {"backup_configurations": [{"resource_id": "r1", "backup_country": "DE", "offsite_country": country}]})
+		not dr.offsite_backups_in_jurisdiction with input as inp
+	}
+	dr.offsite_backups_in_jurisdiction with input as object.union(good, {"backup_configurations": [{"resource_id": "r1", "backup_country": "DE"}]})
+}

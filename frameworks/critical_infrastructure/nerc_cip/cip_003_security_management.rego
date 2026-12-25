@@ -112,22 +112,35 @@ date_problem(v) := "missing" if not date_ns(v)
 # part applies.
 # An inventory row whose impact_categorization is absent or not one of high / medium / low shows neither class
 # absent (CIP-002 reports the row); with such a row every part applies, as with no inventory.
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
+} else := null
+
 inventory_present if {
 	is_array(input.bes_cyber_systems)
 	count(input.bes_cyber_systems) > 0
 	every s in input.bes_cyber_systems {
-		object.get(s, "impact_categorization", null) in {"high", "medium", "low"}
+		_rating(s) in {"high", "medium", "low"}
 	}
 }
 
 low_impact_systems_absent if {
 	inventory_present
-	count([s | some s in input.bes_cyber_systems; s.impact_categorization == "low"]) == 0
+	count([s | some s in input.bes_cyber_systems; _rating(s) == "low"]) == 0
 }
 
 high_medium_systems_absent if {
 	inventory_present
-	count([s | some s in input.bes_cyber_systems; s.impact_categorization in {"high", "medium"}]) == 0
+	count([s | some s in input.bes_cyber_systems; _rating(s) in {"high", "medium"}]) == 0
 }
 
 # =============================================================================
@@ -286,11 +299,17 @@ vendor_remote_access_undeclared if {
 
 cip_senior_manager_designated if {
 	input.cybersecurity_organization.senior_manager.designated == true
-	input.cybersecurity_organization.senior_manager.name
-	input.cybersecurity_organization.senior_manager.title
+	_named(input.cybersecurity_organization.senior_manager.name)
+	_named(input.cybersecurity_organization.senior_manager.title)
 	input.cybersecurity_organization.senior_manager.authority_documented == true
 	input.cybersecurity_organization.senior_manager.responsibilities_defined == true
 	input.cybersecurity_organization.senior_manager.accountability_documented == true
+}
+
+# A name is a text that is not blank: a bare reference is true for null and for "".
+_named(v) if {
+	is_string(v)
+	not lower(trim_space(v)) in {"", "true", "false", "null"}
 }
 
 # =============================================================================
@@ -605,6 +624,21 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
+# R1 Part 1.1 is for high and medium impact, R1 Part 1.2 and R2 for low impact BES Cyber Systems "if any". When the
+# collected inventory shows the class is absent the requirement was not assessed: it is not applicable, not passed.
+_not_applicable contains "R1_1_high_medium_policy_areas_covered" if high_medium_systems_absent
+
+_not_applicable contains k if {
+	low_impact_systems_absent
+	some k in [
+		"R1_2_low_impact_policy_areas_covered", "R2_low_impact_plan", "R2_low_impact_plan_reviewed",
+		"R2_s5_transient_asset_policy", "R2_s5_transient_asset_controls", "R2_s5_removable_media_controls",
+		"R2_s6_vendor_remote_access",
+	]
+}
+
+not_applicable_controls := count([k | some k, ok in _scored_requirements; ok == true; k in _not_applicable])
+
 _requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
 
 default failed_controls := 0
@@ -624,5 +658,6 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })

@@ -227,7 +227,7 @@ test_region_of_the_provider_is_judged_when_the_resource_has_none if {
 
 	# provider 6 writes region on every regional resource: beside one, a type without the argument is global
 	other := {"address": "t.y", "type": "aws_example", "change": {"actions": ["create"], "after": {"tags": _tags, "region": "us-east-1"}}}
-	_ids(json.patch(_in_region("aws_example_global", {"constant_value": "ap-south-1"}), [{"op": "add", "path": "/resource_changes/-", "value": other}])) == _clean
+	_ids(json.patch(_in_region("aws_example_global", {"constant_value": "ap-south-1"}), [{"op": "add", "path": "/resource_changes/-", "value": other}, {"op": "add", "path": "/configuration/root_module/resources/-", "value": {"address": "t.y", "provider_config_key": "aws"}}])) == _clean
 }
 
 # ── other providers ──────────────────────────────────────────────────────────

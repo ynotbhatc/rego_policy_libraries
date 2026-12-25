@@ -794,10 +794,12 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
                                 check_text_tests(pkg, derived, absent_ids)))
     written.append(write_alias(outdir, cat_key, pkg, bench))
     opa_fmt(written)
+    guard_evidence(outdir)
     print(f"{cat_key}: {ver} ({cat['release_date']}): {len(derived)} derived / {len(cat['rules'])} total; "
           f"modules: {module_names}; fixture keys: {len(fixture_reg)}")
 
 
+from evidence_guard import guard as guard_evidence  # noqa: E402
 from gen_k8s import ALIAS_TMPL
 
 

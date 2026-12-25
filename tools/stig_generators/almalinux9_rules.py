@@ -493,7 +493,7 @@ RPM_QA = ["gnutls-3.7.6-23.el9_2.tuxcare.3.x86_64", "nettle-3.8-3.el9_0.tuxcare.
           "openssl-3.0.7-17.el9_2.tuxcare.1.x86_64", "libgcrypt-1.10.0-10.el9_2.tuxcare.1.x86_64",
           "kernel-5.14.0-284.11.1.el9_2.tuxcare.1.x86_64", "bash-5.1.8-6.el9_1.x86_64", "openssl-libs-3.0.7-17.el9_2.x86_64"]
 T.R("pki_crypto", A("004320"), "alma_tuxcare_fips_packages", [("rpm_qa",)],
-    [["pkgs := input.rpm_qa", "is_array(pkgs)", "count(pkgs) > 0",
+    [["pkgs := input.rpm_qa", "is_array(pkgs)", "count(pkgs) > 0", 'every p in pkgs { trim_space(p) != "" }',
       "count([p | some p in pkgs; _alma_non_tuxcare_fips(p)]) == 0"]],
     {"rpm_qa": RPM_QA},
     [{"rpm_qa": RPM_QA + ["openssl-3.0.7-17.el9_2.x86_64"]}, {"rpm_qa": RPM_QA + ["kernel-5.14.0-284.11.1.el9_2.x86_64"]},

@@ -147,12 +147,12 @@ risk_assessment_acceptable if {
 }
 
 threat_assessment_comprehensive if {
-	count(input.ato.risk_assessment.threats.threat_sources) > 0
+	_listed(input.ato.risk_assessment.threats.threat_sources)
 	every threat in input.ato.risk_assessment.threats.threat_sources {
-		threat.threat_source != ""
-		threat.threat_events != ""
+		_stated(threat.threat_source)
+		_stated(threat.threat_events)
 		threat.likelihood in ["very_low", "low", "moderate", "high", "very_high"]
-		threat.threat_scenario != ""
+		_stated(threat.threat_scenario)
 	}
 	input.ato.risk_assessment.threats.threat_intelligence_considered == true
 }
@@ -420,7 +420,7 @@ ato_decision_recommendation := "DENY" if {
 } else := "AUTHORIZE_WITH_CONDITIONS" if {
 	security_controls_effective
 	input.ato.risk_assessment.residual_risk.overall_risk_level == "moderate"
-	count(input.ato.authorization_package.poam.action_items) > 0
+	_listed(input.ato.authorization_package.poam.action_items)
 	count(input.ato.authorization_package.poam.action_items) <= _ato_param("conditional_authorization_max_poam_items")
 } else := "AUTHORIZE" if {
 	ato_ready
@@ -657,4 +657,29 @@ ato_metadata := {
 	"scope": "Federal information systems subject to FISMA requirements",
 	"decision_types": ["Authorize", "Authorize with Conditions", "Interim Authorize", "Deny"],
 	"last_updated": "2025-01-06",
+}
+
+# A fact that states something: a text that is not blank, a number, or a list or object that holds at least one such
+# value. `x != ""` was true for null, true and [null].
+_stated(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_stated(value) if is_number(value)
+
+_stated(value) if {
+	some entry in value
+	not entry in {null, ""}
+	not entry in [[], {}]
+}
+
+# An evidence list: an array with at least one entry, each entry a text, a number or an object that states something.
+# count() alone also accepts a text, an object and [null].
+_listed(value) if {
+	is_array(value)
+	count(value) > 0
+	every entry in value {
+		_stated(entry)
+	}
 }

@@ -745,7 +745,7 @@
    "description": "Read in auditd_validation.rego, boot_security_validation.rego, cron_validation.rego, file_permissions_validation.rego and 10 more."
   },
   "critical_files": {
-   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "description": "Read in file_permissions_validation.rego.",
    "type": "object",
    "properties": {
     "analysis": {
@@ -1656,6 +1656,9 @@
       false
      ]
     },
+    "postfix": {
+     "description": "Read in service_validation.rego."
+    },
     "rpcbind": {
      "description": "Read in service_validation.rego.",
      "type": "boolean",
@@ -2413,7 +2416,7 @@
    }
   },
   "sysctl_parameters": {
-   "description": "Read in boot_security_validation.rego, network_validation.rego.",
+   "description": "Read in auditd_validation.rego, boot_security_validation.rego, cron_validation.rego, file_permissions_validation.rego and 10 more.",
    "type": "object",
    "properties": {
     "analysis": {
@@ -2673,9 +2676,6 @@
      "examples": [
       []
      ]
-    },
-    "truncated": {
-     "description": "Read in file_permissions_validation.rego."
     }
    }
   },
@@ -2701,9 +2701,6 @@
      "examples": [
       []
      ]
-    },
-    "truncated": {
-     "description": "Read in file_permissions_validation.rego."
     }
    }
   },
@@ -3070,9 +3067,6 @@
      "examples": [
       []
      ]
-    },
-    "truncated": {
-     "description": "Read in file_permissions_validation.rego."
     }
    }
   },
@@ -3292,6 +3286,7 @@
   "packages.httpd",
   "packages.nftables",
   "packages.nginx",
+  "packages.postfix",
   "packages.rpcbind",
   "packages.samba",
   "packages.squid",
@@ -3431,11 +3426,9 @@
   "ungrouped_files",
   "ungrouped_files.count",
   "ungrouped_files.files",
-  "ungrouped_files.truncated",
   "unowned_files",
   "unowned_files.count",
   "unowned_files.files",
-  "unowned_files.truncated",
   "usb_storage",
   "usb_storage.disabled",
   "usb_storage.loaded",
@@ -3479,7 +3472,6 @@
   "world_writable",
   "world_writable.count",
   "world_writable.files",
-  "world_writable.truncated",
   "x11",
   "x11.any_installed"
  ]

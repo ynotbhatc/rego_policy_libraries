@@ -1938,7 +1938,7 @@
      ]
     },
     "ClientAliveInterval": {
-     "description": "RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree. Read by RHEL-10-700930.",
+     "description": "RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree; DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600. Read by RHEL-10-700930.",
      "type": "array",
      "items": {
       "type": "object",
@@ -2296,7 +2296,7 @@
      ]
     },
     "clientaliveinterval": {
-     "description": "RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree. Read by RHEL-10-700930.",
+     "description": "RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree; DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600. Read by RHEL-10-700930.",
      "type": "string",
      "examples": [
       "600"

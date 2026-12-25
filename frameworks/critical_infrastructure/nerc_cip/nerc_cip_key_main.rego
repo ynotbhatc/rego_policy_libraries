@@ -68,7 +68,9 @@ _upstream := _t.report
 # of rules, raised to the finding count, which is not a fixed property.)
 total_controls := _t.report.standards_total
 
-_failed_controls := _t.report.standards_total - _t.report.standards_passing
+_not_applicable_controls := count(_t.report.standards_not_applicable)
+
+_failed_controls := (_t.report.standards_total - _t.report.standards_passing) - _not_applicable_controls
 
 compliance_report := object.union(_upstream, {
 	"framework_key": "nerc_cip",
@@ -76,8 +78,8 @@ compliance_report := object.union(_upstream, {
 	"violations": _violations,
 	"violation_count": count(_violations),
 	"failed_controls": _failed_controls,
-	"passed_controls": total_controls - _failed_controls,
-	"not_applicable_controls": 0,
+	"passed_controls": (total_controls - _failed_controls) - _not_applicable_controls,
+	"not_applicable_controls": _not_applicable_controls,
 	"total_controls": total_controls,
 	"facts_supplied": _facts_supplied,
 })

@@ -103,7 +103,7 @@ test_unknown_level_values_assess_level_3 if {
 	r.compliant == false
 	r.assessed_level == 3
 	r.total_controls == 345
-	r.passed_controls == 345 # the results are fine; the declaration is not
+	r.passed_controls == 344 # the results are fine; the declaration is not
 	some m in r.violations
 	contains(m, "input.owasp_asvs.level is missing or is not the number 1, 2 or 3")
 }
@@ -298,7 +298,7 @@ test_not_applicable_for_an_id_above_the_level_is_a_finding if {
 	r.compliant == false
 	r.total_controls == 70
 	r.not_applicable_controls == 0
-	r.failed_controls == 0 # the finding is about the input, not about a requirement in scope
+	r.failed_controls == 1 # a finding outside the controls: not compliant never reports 0 failed
 	r.violation_count == 2
 	some m in r.violations
 	contains(m, "not_applicable[\"V1.2.10\"] is a Level 3 requirement and is outside the Level 1 scope")
@@ -331,7 +331,8 @@ test_not_applicable_container_wrong_type if {
 
 test_everything_not_applicable_is_not_a_pass if {
 	r := _r({"owasp_asvs": {"level": 1, "requirements": {}, "not_applicable": {id: "reason" | some id in _ids(1)}}})
-	r.not_applicable_controls == 70
+	r.not_applicable_controls == 69
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	r.compliant == false
 }
@@ -342,8 +343,8 @@ test_unknown_requirement_ids_are_reported if {
 	some bad in ["V99.1.1", "v1.1.1", "1.1.1", "V1.1", "V1.1.1 ", "v5.0.0-1.1.1", "V1.1.1.1", "V0.0.0"]
 	r := _r(_inp(3, object.union(_all_true(3), {bad: true})))
 	r.compliant == false
-	r.failed_controls == 0 # every real requirement passed; the input is what is wrong
-	r.passed_controls == 345
+	r.failed_controls == 1 # a finding outside the controls: not compliant never reports 0 failed
+	r.passed_controls == 344
 	some m in r.violations
 	contains(m, "is not a requirement id of ASVS 5.0.0")
 	contains(m, bad)

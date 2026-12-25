@@ -1999,8 +1999,173 @@
     ],
     "controls": [
      {
+      "id": "eu_ai_act-vulnerability_exploitation",
+      "title": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "vulnerability_exploitation"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "vulnerability_exploitation"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.prohibited"
+       }
+      ],
+      "links": [
+       {
+        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-vulnerability_exploitation_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body."
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-social_scoring",
+      "title": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "social_scoring"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "social_scoring"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.prohibited"
+       }
+      ],
+      "links": [
+       {
+        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-social_scoring_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body."
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-realtime_biometric_id",
+      "title": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "realtime_biometric_id"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "realtime_biometric_id"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.prohibited"
+       }
+      ],
+      "links": [
+       {
+        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-realtime_biometric_id_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body."
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-facial_recognition_scraping",
+      "title": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "facial_recognition_scraping"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "facial_recognition_scraping"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.prohibited"
+       }
+      ],
+      "links": [
+       {
+        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-facial_recognition_scraping_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body."
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-predictive_policing",
+      "title": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "predictive_policing"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "predictive_policing"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.prohibited"
+       }
+      ],
+      "links": [
+       {
+        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-predictive_policing_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body."
+       }
+      ],
+      "class": "governance"
+     },
+     {
       "id": "eu_ai_act-eu_ai_act.prohibited-1",
-      "title": "Article %s: evidence missing — eu_ai_act.prohibited.%s was not assessed",
+      "title": "Article %s: evidence missing — eu_ai_act.prohibited.%s.%s is true and %s is not stated as true or false",
       "props": [
        {
         "name": "label",
@@ -2026,14 +2191,14 @@
        {
         "id": "eu_ai_act-eu_ai_act.prohibited-1_stmt",
         "name": "statement",
-        "prose": "Article %s: evidence missing — eu_ai_act.prohibited.%s was not assessed"
+        "prose": "Article %s: evidence missing — eu_ai_act.prohibited.%s.%s is true and %s is not stated as true or false"
        }
       ],
       "class": "governance"
      },
      {
       "id": "eu_ai_act-eu_ai_act.prohibited-2",
-      "title": "%s: evidence invalid — eu_ai_act.prohibited.%s is not a boolean (got %s)",
+      "title": "Article %s: evidence invalid — eu_ai_act.prohibited.%s.%s is not a fact this module knows (got %s)",
       "props": [
        {
         "name": "label",
@@ -2058,6 +2223,72 @@
       "parts": [
        {
         "id": "eu_ai_act-eu_ai_act.prohibited-2_stmt",
+        "name": "statement",
+        "prose": "Article %s: evidence invalid — eu_ai_act.prohibited.%s.%s is not a fact this module knows (got %s)"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-eu_ai_act.prohibited-3",
+      "title": "Article %s: evidence missing — eu_ai_act.prohibited.%s was not assessed",
+      "props": [
+       {
+        "name": "label",
+        "value": "eu_ai_act.prohibited#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "eu_ai_act.prohibited#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.prohibited"
+       }
+      ],
+      "links": [
+       {
+        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-eu_ai_act.prohibited-3_stmt",
+        "name": "statement",
+        "prose": "Article %s: evidence missing — eu_ai_act.prohibited.%s was not assessed"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-eu_ai_act.prohibited-4",
+      "title": "%s: evidence invalid — eu_ai_act.prohibited.%s is not a boolean (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "eu_ai_act.prohibited#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "eu_ai_act.prohibited#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.prohibited"
+       }
+      ],
+      "links": [
+       {
+        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-eu_ai_act.prohibited-4_stmt",
         "name": "statement",
         "prose": "%s: evidence invalid — eu_ai_act.prohibited.%s is not a boolean (got %s)"
        }
@@ -2424,16 +2655,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-eu_ai_act.prohibited-3",
+      "id": "eu_ai_act-eu_ai_act.prohibited-5",
       "title": "Article 5(1)(ba) (Reg. 2026/1744, applies 2026-12-02): AI system can generate or manipulate realistic intimate imagery of identifiable persons without consent, and lacks effective technical safeguards",
       "props": [
        {
         "name": "label",
-        "value": "eu_ai_act.prohibited#3"
+        "value": "eu_ai_act.prohibited#5"
        },
        {
         "name": "alt-identifier",
-        "value": "eu_ai_act.prohibited#3"
+        "value": "eu_ai_act.prohibited#5"
        },
        {
         "name": "rego-package",
@@ -2449,7 +2680,7 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-eu_ai_act.prohibited-3_stmt",
+        "id": "eu_ai_act-eu_ai_act.prohibited-5_stmt",
         "name": "statement",
         "prose": "Article 5(1)(ba) (Reg. 2026/1744, applies 2026-12-02): AI system can generate or manipulate realistic intimate imagery of identifiable persons without consent, and lacks effective technical safeguards that reliably prevent such outputs"
        }
@@ -2490,16 +2721,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-eu_ai_act.prohibited-4",
+      "id": "eu_ai_act-eu_ai_act.prohibited-6",
       "title": "Article 5(1)(bb) (Reg. 2026/1744, applies 2026-12-02): AI system can generate or manipulate child sexual abuse material, and lacks effective technical safeguards that reliably prevent such outputs",
       "props": [
        {
         "name": "label",
-        "value": "eu_ai_act.prohibited#4"
+        "value": "eu_ai_act.prohibited#6"
        },
        {
         "name": "alt-identifier",
-        "value": "eu_ai_act.prohibited#4"
+        "value": "eu_ai_act.prohibited#6"
        },
        {
         "name": "rego-package",
@@ -2515,7 +2746,7 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-eu_ai_act.prohibited-4_stmt",
+        "id": "eu_ai_act-eu_ai_act.prohibited-6_stmt",
         "name": "statement",
         "prose": "Article 5(1)(bb) (Reg. 2026/1744, applies 2026-12-02): AI system can generate or manipulate child sexual abuse material, and lacks effective technical safeguards that reliably prevent such outputs"
        }

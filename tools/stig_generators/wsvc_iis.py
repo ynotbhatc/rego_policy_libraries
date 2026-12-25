@@ -6,6 +6,7 @@ import copy
 import json
 
 from gen_windows_services import R, attest, or_attest, with_attest, setv, mutate, U
+from evidence_guard import P
 
 COMMON_CONTRACT = """
   input.iis.features             : installed Windows features (ansible.windows.win_feature_info / Get-WindowsFeature
@@ -73,7 +74,9 @@ ansible.windows.win_powershell, community.windows.win_iis_website / win_iis_weba
                                    recycling_conditions [..], recycling_log_events [..], rapid_fail_enabled,
                                    rapid_fail_interval ("00:05:00")}]
   input.iis.system_drive         : the OS drive ("C:")
-  input.local_groups[<group>]    : Get-LocalGroupMember names for the privileged groups IIST-SI-000221 lists
+  input.local_groups[<group>]    : Get-LocalGroupMember names for the privileged groups IIST-SI-000221 lists, every one of
+                                   them, "Certificate Service DCOM Access" (any name that starts with "Certificate
+                                   Service") included; [] for a group without members, or one the server does not have
   input.iis.designations         : script_blacklist (ISSO-approved denied extensions, ".exe"), web_admin_groups
 """
 
@@ -545,7 +548,16 @@ _priv_group(g) if g in {"Administrators", "Backup Operators", "Distributed COM U
 	"Network Configuration Operators", "Performance Log Users", "Performance Monitor Users", "Power Users",
 	"Print Operators", "Remote Desktop Users", "Replicator"}
 
-_priv_group(g) if startswith(g, "Certificate Service")
+# "Certificate Services (of any designation)" in the check; Windows Server has "Certificate Service DCOM Access"
+_certificate_group(g) if startswith(lower(g), "certificate service")
+
+_priv_group(g) if _certificate_group(g)
+
+_certificate_group_collected if {
+	some g, members in input.local_groups
+	_certificate_group(g)
+	members != null
+}
 
 _priv_member(g, members, user) if {
 	_priv_group(g)
@@ -683,7 +695,7 @@ SITE = {
     "IIST-SI-000220": site([['_has_flag(x.ssl_flags, "SslRequireCert")']], "ssl_flags", "Ssl", '"Client Certificates Required" must be selected on every site',
                            **na(["external_auth_cert_handling", "public_facing", "sharepoint", "wsus", "ssl_offloaded", "scep_ndes", "ocsp_crl_only", "oos"],
                                 "certificate handling offloaded, public server, SharePoint, WSUS, SCEP/NDES, OCSP only or OOS")),
-    "IIST-SI-000221": R([], [SITES, "local_groups"], lambda g: mutate(g, "local_groups.Administrators", lambda l: l + ["WEB01\\IUSR"]),
+    "IIST-SI-000221": R([], [SITES, "local_groups"] + [("local_groups", g) for g in _PRIV_GROUPS if not g.startswith("Certificate")], lambda g: mutate(g, "local_groups.Administrators", lambda l: l + ["WEB01\\IUSR"]),
                         "the anonymous access account of every site must not be a member of a privileged local group",
                         per={"list": SITES, "ok": [["_anon_ok(x)"]]}),
     "IIST-SI-000223": site([['x.session_state.mode == "InProc"'], ['_role("web_farm_state_server")']], "session_state.mode", "Off",
@@ -791,7 +803,7 @@ SITE_PROBES = [
     # maxAllowedContentLength is a uint: a negative value is invalid evidence, not "2147483647 or less"
     ("IIST-SI-000226", lambda g: U(setv(g, "iis.sites.0.request_filtering.max_allowed_content_length", -1)), "Open", "site-a"),
     ("IIST-SI-000202", U({"iis": {"sites": []}}), "Open"),
-    ("IIST-SI-000202", "json.remove(green_fixture, [\"iis/sites\"])", "Open", "evidence missing"),
+    ("IIST-SI-000202", "json.remove(green_fixture, [\"iis/sites\"])", "Open"),
     ("IIST-SI-000202", lambda g: U(setv(g, "iis.sites.0.session_state.cookieless", "AutoDetect")), "Open", "site-a"),
     ("IIST-SI-000221", lambda g: U(setv(g, "iis.sites.1.anonymous_auth", {"enabled": True, "user_name": ""})), "Not_a_Finding"),
     ("IIST-SI-000221", lambda g: U(setv(g, "iis.sites.1.anonymous_auth", {"enabled": True, "user_name": "EXAMPLE\\webanon"})), "Not_a_Finding"),
@@ -819,10 +831,43 @@ SITE_PROBES = [
     ("IIST-SI-000270", U({"registry": {HTTPP: {"DisableServerHeader": "2"}}}), "Not_a_Finding"),
 ]
 
+SERVER_PROBES += [
+    # evidence that cannot be read
+    ("IIST-SV-000124", P(("iis", "server", "mime_map", 0), "unreadable"), "Open"),
+    ("IIST-SV-000124", P(("iis", "server", "mime_map", 0, "file_extension"), None), "Open"),
+    ("IIST-SV-000142", P(("iis", "wmsvc", "ip_restrictions"), "unreadable"), "Open"),
+    ("IIST-SV-000142", P(("iis", "wmsvc", "ip_restrictions", 0), "unreadable"), "Open"),
+]
+
+SITE_PROBES += [
+    # evidence that cannot be read
+    ("IIST-SI-000214", P(("iis", "sites", 0, "mime_map", 0), "unreadable"), "Open"),
+    ("IIST-SI-000214", P(("iis", "sites", 0, "mime_map", 0, "file_extension"), None), "Open"),
+    ("IIST-SI-000215", P(("iis", "sites", 0, "handlers", 0), "unreadable"), "Open"),
+    ("IIST-SI-000215", P(("iis", "sites", 0, "handlers", 0, "path"), None), "Open"),
+    ("IIST-SI-000215", P(("iis", "sites", 0), "unreadable"), "Open"),
+    ("IIST-SI-000255", P(("iis", "app_pools", 0, "recycling_conditions"), "unreadable"), "Open"),
+    ("IIST-SI-000255", P(("iis", "app_pools", 0, "recycling_log_events"), {"0": "Time"}), "Open"),
+    ("IIST-SI-000221", P(("local_groups", "Administrators"), "unreadable"), "Open"),
+    ("IIST-SI-000221", P(("local_groups", "Administrators", 0), ""), "Open"),
+]
+
+SITE["IIST-SI-000221"]["ev_unless"] = [("local_groups (a group whose name starts with Certificate Service)", "_certificate_group_collected")]
+
+SITE_PROBES += [
+    ("IIST-SI-000221", 'json.remove(green_fixture, ["local_groups/Certificate Service DCOM Access"])', "Open",
+     "evidence missing — local_groups (a group whose name starts with Certificate Service) not collected"),
+    ("IIST-SI-000221", P(("local_groups", "Certificate Service DCOM Access"), None), "Open"),
+    ("IIST-SI-000221", 'json.patch(green_fixture, [{"op": "move", "from": "/local_groups/Certificate Service DCOM Access", '
+     '"path": "/local_groups/Certificate Services"}])', "Not_a_Finding"),
+    ("IIST-SI-000221", P(("local_groups", "Certificate Service DCOM Access"), ["WEB01\\IUSR"]), "Open", "site-a"),
+]
+
 PLATFORMS = {
     "ms_iis_10_0_server": {"pkg": "iis_10_server", "dir": "iis_10_server", "platform": "Microsoft IIS 10.0 Server",
                            "domains": "[windows, web-server]", "rules": SERVER, "green": SERVER_GREEN, "contract": SERVER_CONTRACT,
-                           "helpers": SERVER_HELPERS, "probes": SERVER_PROBES, "green_na": ["IIST-SV-000149", "IIST-SV-000160"]},
+                           "helpers": SERVER_HELPERS, "probes": SERVER_PROBES,
+                           "green_na": ["IIST-SV-000149", "IIST-SV-000160"]},
     "ms_iis_10_0_site": {"pkg": "iis_10_site", "dir": "iis_10_site", "platform": "Microsoft IIS 10.0 Site",
                          "domains": "[windows, web-server]", "rules": SITE, "green": SITE_GREEN, "contract": SITE_CONTRACT,
                          "helpers": SITE_HELPERS, "probes": SITE_PROBES,

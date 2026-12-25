@@ -2420,73 +2420,120 @@ finding_rhel_09_653110 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_rhel_09_232255,
-	finding_rhel_09_232250,
-	finding_rhel_09_232075,
-	finding_rhel_09_232270,
-	finding_rhel_09_232055,
-	finding_rhel_09_232065,
-	finding_rhel_09_232020,
-	finding_rhel_09_232200,
-	finding_rhel_09_232010,
-	finding_rhel_09_232050,
-	finding_rhel_09_212025,
-	finding_rhel_09_212030,
-	finding_rhel_09_232015,
-	finding_rhel_09_232040,
-	finding_rhel_09_232045,
-	finding_rhel_09_232190,
-	finding_rhel_09_232205,
-	finding_rhel_09_232210,
-	finding_rhel_09_232245,
-	finding_rhel_09_232025,
-	finding_rhel_09_232030,
-	finding_rhel_09_232060,
-	finding_rhel_09_232070,
-	finding_rhel_09_232080,
-	finding_rhel_09_232085,
-	finding_rhel_09_232090,
-	finding_rhel_09_232095,
-	finding_rhel_09_232100,
-	finding_rhel_09_232105,
-	finding_rhel_09_232103,
-	finding_rhel_09_232104,
-	finding_rhel_09_232110,
-	finding_rhel_09_232115,
-	finding_rhel_09_232120,
-	finding_rhel_09_232125,
-	finding_rhel_09_232130,
-	finding_rhel_09_232135,
-	finding_rhel_09_232140,
-	finding_rhel_09_232145,
-	finding_rhel_09_232150,
-	finding_rhel_09_232155,
-	finding_rhel_09_232160,
-	finding_rhel_09_232165,
-	finding_rhel_09_232170,
-	finding_rhel_09_232175,
-	finding_rhel_09_232180,
-	finding_rhel_09_232185,
-	finding_rhel_09_232035,
-	finding_rhel_09_232220,
-	finding_rhel_09_232225,
-	finding_rhel_09_232230,
-	finding_rhel_09_232235,
-	finding_rhel_09_232195,
-	finding_rhel_09_232215,
-	finding_rhel_09_232240,
-	finding_rhel_09_232260,
-	finding_rhel_09_255105,
-	finding_rhel_09_255110,
-	finding_rhel_09_255115,
-	finding_rhel_09_255120,
-	finding_rhel_09_255125,
-	finding_rhel_09_411070,
-	finding_rhel_09_653080,
-	finding_rhel_09_653085,
-	finding_rhel_09_653090,
-	finding_rhel_09_653110,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "auditd_config" if {
+	v := input.auditd_config
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "file_permissions.world_writable_dirs_owned_by_uid_1000_plus" if {
+	v := input.file_permissions.world_writable_dirs_owned_by_uid_1000_plus
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "interactive_users[].shell" if {
+	some v1 in input.interactive_users
+	v := v1.shell
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "interactive_users[].shell" if {
+	some v1 in input.interactive_users
+	not "shell" in object.keys(v1)
+}
+
+# the rules that read each of those places
+_readers := {
+	"auditd_config": {"RHEL-09-653080"},
+	"file_permissions.world_writable_dirs_owned_by_uid_1000_plus": {"RHEL-09-232240"},
+	"interactive_users[].shell": {"RHEL-09-411070"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_232255,
+		finding_rhel_09_232250,
+		finding_rhel_09_232075,
+		finding_rhel_09_232270,
+		finding_rhel_09_232055,
+		finding_rhel_09_232065,
+		finding_rhel_09_232020,
+		finding_rhel_09_232200,
+		finding_rhel_09_232010,
+		finding_rhel_09_232050,
+		finding_rhel_09_212025,
+		finding_rhel_09_212030,
+		finding_rhel_09_232015,
+		finding_rhel_09_232040,
+		finding_rhel_09_232045,
+		finding_rhel_09_232190,
+		finding_rhel_09_232205,
+		finding_rhel_09_232210,
+		finding_rhel_09_232245,
+		finding_rhel_09_232025,
+		finding_rhel_09_232030,
+		finding_rhel_09_232060,
+		finding_rhel_09_232070,
+		finding_rhel_09_232080,
+		finding_rhel_09_232085,
+		finding_rhel_09_232090,
+		finding_rhel_09_232095,
+		finding_rhel_09_232100,
+		finding_rhel_09_232105,
+		finding_rhel_09_232103,
+		finding_rhel_09_232104,
+		finding_rhel_09_232110,
+		finding_rhel_09_232115,
+		finding_rhel_09_232120,
+		finding_rhel_09_232125,
+		finding_rhel_09_232130,
+		finding_rhel_09_232135,
+		finding_rhel_09_232140,
+		finding_rhel_09_232145,
+		finding_rhel_09_232150,
+		finding_rhel_09_232155,
+		finding_rhel_09_232160,
+		finding_rhel_09_232165,
+		finding_rhel_09_232170,
+		finding_rhel_09_232175,
+		finding_rhel_09_232180,
+		finding_rhel_09_232185,
+		finding_rhel_09_232035,
+		finding_rhel_09_232220,
+		finding_rhel_09_232225,
+		finding_rhel_09_232230,
+		finding_rhel_09_232235,
+		finding_rhel_09_232195,
+		finding_rhel_09_232215,
+		finding_rhel_09_232240,
+		finding_rhel_09_232260,
+		finding_rhel_09_255105,
+		finding_rhel_09_255110,
+		finding_rhel_09_255115,
+		finding_rhel_09_255120,
+		finding_rhel_09_255125,
+		finding_rhel_09_411070,
+		finding_rhel_09_653080,
+		finding_rhel_09_653085,
+		finding_rhel_09_653090,
+		finding_rhel_09_653110,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

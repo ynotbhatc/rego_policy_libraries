@@ -126,7 +126,7 @@ _system_field_ok(_, row, "id") if _text(row.id)
 
 _system_field_ok(_, row, "id") if is_number(row.id)
 
-_system_field_ok(_, row, "criticality_level") if row.criticality_level in _criticality_levels
+_system_field_ok(_, row, "criticality_level") if _word(row.criticality_level) in _criticality_levels
 
 _system_field_ok(_, row, "data_types") if is_array(row.data_types)
 
@@ -281,8 +281,16 @@ all_systems_have_backup_schedule if {
 	count(input.systems) > 0
 	count([system |
 		system := input.systems[_]
-		not system.backup_config.schedule
+		not _schedule_stated(system)
 	]) == 0
+}
+
+# a text (cron expression, name of the schedule) or an object that describes it; null, "" and {} are no schedule
+_schedule_stated(system) if _text(system.backup_config.schedule)
+
+_schedule_stated(system) if {
+	some entry in system.backup_config.schedule
+	entry != null
 }
 
 backup_frequencies_meet_requirements if {
@@ -294,41 +302,43 @@ backup_frequencies_meet_requirements if {
 }
 
 backup_frequency_adequate(system) if {
-	system.criticality_level == "critical"
-	system.backup_config.frequency in ["daily", "twice_daily", "continuous"]
+	_word(system.criticality_level) == "critical"
+	_word(system.backup_config.frequency) in ["daily", "twice_daily", "continuous"]
 }
 
 backup_frequency_adequate(system) if {
-	system.criticality_level == "important"
-	system.backup_config.frequency in ["daily", "weekly"]
+	_word(system.criticality_level) == "important"
+	_word(system.backup_config.frequency) in ["daily", "weekly"]
 }
 
 backup_frequency_adequate(system) if {
-	system.criticality_level == "standard"
-	system.backup_config.frequency in ["daily", "weekly", "monthly"]
+	_word(system.criticality_level) == "standard"
+	_word(system.backup_config.frequency) in ["daily", "weekly", "monthly"]
 }
 
 backup_frequency_adequate(system) if {
-	system.criticality_level == "low"
-	system.backup_config.frequency in ["weekly", "monthly", "quarterly"]
+	_word(system.criticality_level) == "low"
+	_word(system.backup_config.frequency) in ["weekly", "monthly", "quarterly"]
 }
 
 backup_windows_appropriate if {
 	every system in input.systems {
+		is_number(system.backup_config.backup_window.duration_hours)
+		system.backup_config.backup_window.duration_hours > 0
 		system.backup_config.backup_window.duration_hours <= maximum_backup_window(system)
 	}
 }
 
 maximum_backup_window(system) := 4 if {
-	system.criticality_level == "critical"
+	_word(system.criticality_level) == "critical"
 }
 
 maximum_backup_window(system) := 8 if {
-	system.criticality_level == "important"
+	_word(system.criticality_level) == "important"
 }
 
 maximum_backup_window(system) := 12 if {
-	system.criticality_level in ["standard", "low"]
+	_word(system.criticality_level) in ["standard", "low"]
 }
 
 # Retention Policy Compliance
@@ -361,6 +371,9 @@ retention_periods_meet_requirements if {
 # passed on the 3-year operational minimum). data_types must have been reported.
 retention_period_adequate(system) if {
 	is_array(system.data_types)
+	every data_type in system.data_types {
+		_word(data_type) in _data_types # a type nobody knows could be one with a longer period
+	}
 
 	# a string sorts above every number in OPA: "1" or "n/a" passed as 7 years or more until 2026-12-16
 	is_number(system.backup_config.retention_policy.years)
@@ -369,8 +382,11 @@ retention_period_adequate(system) if {
 
 required_retention_years(system) := max(array.concat([1], [n |
 	some data_type in system.data_types
-	n := data_type_minimum_years(system, data_type)
+	n := data_type_minimum_years(system, _word(data_type))
 ]))
+
+# The types with a period of their own, and the ones the one-year minimum covers.
+_data_types := {"financial", "operational", "personal", "cardholder_data", "public", "temporary", "log", "logs", "configuration", "test"}
 
 data_type_minimum_years(_, "financial") := 7
 
@@ -383,7 +399,7 @@ personal_retention_by_regulation := {"GDPR": 3, "HIPAA": 6, "SOX": 7}
 
 minimum_personal_data_retention(system) := max(array.concat([2], [n |
 	some regulation in object.get(system, "regulatory_requirements", [])
-	n := personal_retention_by_regulation[regulation]
+	n := personal_retention_by_regulation[upper(trim_space(regulation))]
 ]))
 
 automated_deletion_configured if {
@@ -412,21 +428,21 @@ all_systems_tested_regularly if {
 }
 
 restore_testing_frequent_enough(system) if {
-	system.criticality_level == "critical"
+	_word(system.criticality_level) == "critical"
 	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
 	is_number(days_since_last_test)
 	days_since_last_test <= 30
 }
 
 restore_testing_frequent_enough(system) if {
-	system.criticality_level == "important"
+	_word(system.criticality_level) == "important"
 	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
 	is_number(days_since_last_test)
 	days_since_last_test <= 60
 }
 
 restore_testing_frequent_enough(system) if {
-	system.criticality_level in ["standard", "low"]
+	_word(system.criticality_level) in ["standard", "low"]
 	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
 	is_number(days_since_last_test)
 	days_since_last_test <= 90
@@ -443,19 +459,22 @@ restore_test_success_rates_adequate if {
 }
 
 success_rate_adequate(system) if {
+	# a percentage: text and lists sort above every number in OPA
+	is_number(system.backup_config.test_success_rate)
 	system.backup_config.test_success_rate >= minimum_success_rate(system)
+	system.backup_config.test_success_rate <= 100
 }
 
 minimum_success_rate(system) := 98 if {
-	system.criticality_level == "critical"
+	_word(system.criticality_level) == "critical"
 }
 
 minimum_success_rate(system) := 95 if {
-	system.criticality_level == "important"
+	_word(system.criticality_level) == "important"
 }
 
 minimum_success_rate(system) := 90 if {
-	system.criticality_level in ["standard", "low"]
+	_word(system.criticality_level) in ["standard", "low"]
 }
 
 restore_test_documentation_complete if {
@@ -479,15 +498,20 @@ recovery_procedures_compliant if {
 rto_objectives_defined if {
 	violations := [system |
 		system := input.systems[_]
-		not is_number(object.get(system, ["recovery_config", "rto_hours"], null))
+		not _hours(object.get(system, ["recovery_config", "rto_hours"], null))
 	]
 	count(violations) == 0
+}
+
+_hours(v) if {
+	is_number(v)
+	v >= 0
 }
 
 rpo_objectives_defined if {
 	violations := [system |
 		system := input.systems[_]
-		not is_number(object.get(system, ["recovery_config", "rpo_hours"], null))
+		not _hours(object.get(system, ["recovery_config", "rpo_hours"], null))
 	]
 	count(violations) == 0
 }
@@ -514,11 +538,11 @@ disaster_recovery_testing_current(system) if {
 }
 
 dr_test_frequency_days(system) := 180 if { # 6 months
-	system.criticality_level == "critical"
+	_word(system.criticality_level) == "critical"
 }
 
 dr_test_frequency_days(system) := 365 if { # 1 year
-	system.criticality_level in ["important", "standard", "low"]
+	_word(system.criticality_level) in ["important", "standard", "low"]
 }
 
 # Backup Security Compliance
@@ -550,19 +574,23 @@ backup_access_controls_implemented if {
 adequate_backup_access_controls(system) if {
 	system.backup_config.access_controls.rbac_enabled == true
 	system.backup_config.access_controls.mfa_required == true
+	is_array(system.backup_config.access_controls.authorized_users)
+	every user in system.backup_config.access_controls.authorized_users {
+		not user in [null, "", {}, []]
+	}
 	count(system.backup_config.access_controls.authorized_users) <= max_backup_admins(system)
 }
 
 max_backup_admins(system) := 2 if {
-	system.criticality_level == "critical"
+	_word(system.criticality_level) == "critical"
 }
 
 max_backup_admins(system) := 3 if {
-	system.criticality_level == "important"
+	_word(system.criticality_level) == "important"
 }
 
 max_backup_admins(system) := 5 if {
-	system.criticality_level in ["standard", "low"]
+	_word(system.criticality_level) in ["standard", "low"]
 }
 
 immutable_storage_configured if {
@@ -570,7 +598,7 @@ immutable_storage_configured if {
 	_systems_have({"criticality_level"})
 	violations := [system |
 		system := input.systems[_]
-		system.criticality_level in ["critical", "important"]
+		_word(system.criticality_level) in ["critical", "important"]
 		not _true(object.get(system, ["backup_config", "immutable_storage", "enabled"], null))
 	]
 	count(violations) == 0
@@ -597,26 +625,27 @@ geographic_separation_adequate if {
 	_systems_have({"criticality_level"})
 	violations := [system |
 		system := input.systems[_]
-		system.criticality_level in ["critical", "important"]
+		_word(system.criticality_level) in ["critical", "important"]
 		not adequate_geographic_separation(system)
 	]
 	count(violations) == 0
 }
 
 adequate_geographic_separation(system) if {
+	is_number(system.backup_config.offsite.distance_km)
 	system.backup_config.offsite.distance_km >= minimum_separation_distance(system)
 }
 
 minimum_separation_distance(system) := 500 if { # 500km minimum
-	system.criticality_level == "critical"
+	_word(system.criticality_level) == "critical"
 }
 
 minimum_separation_distance(system) := 200 if { # 200km minimum
-	system.criticality_level == "important"
+	_word(system.criticality_level) == "important"
 }
 
 minimum_separation_distance(system) := 50 if { # 50km minimum
-	system.criticality_level in ["standard", "low"]
+	_word(system.criticality_level) in ["standard", "low"]
 }
 
 secure_transmission_configured if {
@@ -796,7 +825,7 @@ security_violations := [violation |
 
 offsite_violations := [violation |
 	some k, system in input.systems
-	system.criticality_level in ["critical", "important"]
+	_word(system.criticality_level) in ["critical", "important"]
 	not adequate_geographic_separation(system)
 	violation := {
 		"system_id": _row_name(input.systems, k, system),
@@ -887,7 +916,7 @@ unmet_control_violations := [violation |
 
 # Helper Functions
 _required_frequency(system) := required_frequency_for_criticality(system.criticality_level) if {
-	system.criticality_level in _criticality_levels
+	_word(system.criticality_level) in _criticality_levels
 } else := "unknown (criticality_level not collected)"
 
 required_frequency_for_criticality("critical") := "daily"
@@ -943,3 +972,8 @@ backup_policy_metadata := {
 	"review_frequency": "annual",
 	"exception_approval_required": true,
 }
+
+# A word as it is compared: without letter case, blanks and hyphens. "Production" is production, "Terminated" terminated.
+_word(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if {
+	is_string(v)
+} else := null

@@ -2394,6 +2394,21 @@
        {
         "id": "cis_rhel_9-CIS-5.1-extension_obj.11",
         "name": "assessment-objective",
+        "prose": "evidence missing — authorized_keys.%s[%d] is not an object (got %s)"
+       },
+       {
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.12",
+        "name": "assessment-objective",
+        "prose": "evidence missing — authorized_keys.files[%d].%s %s"
+       },
+       {
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.13",
+        "name": "assessment-objective",
+        "prose": "evidence missing — authorized_keys.ssh_dirs[%d].path %s"
+       },
+       {
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.14",
+        "name": "assessment-objective",
         "prose": "evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)"
        }
       ],
@@ -2440,42 +2455,77 @@
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.1",
         "name": "assessment-objective",
-        "prose": "RSA key in %v is %v bits (user: %v) — NIST SP 800-131A minimum is 2048 bits"
+        "prose": "evidence invalid — %v holds a key of type %s, which is not an OpenSSH key type (user: %v): its strength cannot be judged"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — RSA key bits in %v is not a number (user: %v)"
+        "prose": "RSA key in %v is %v bits (user: %v) — NIST SP 800-131A minimum is 2048 bits"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — Certificate '%v' has no key_bits"
+        "prose": "evidence missing — RSA key bits in %v is not a number (user: %v)"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.4",
         "name": "assessment-objective",
-        "prose": "Certificate '%v' uses weak %v key (%v bits) — minimum: RSA 2048, EC P-256"
+        "prose": "evidence missing — authorized_keys.files[%d].keys is not a list (got %s)"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence missing — certificate '%v' key_bits is not a number"
+        "prose": "evidence missing — authorized_keys.files[%d].keys[%d] is not an object (got %s)"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.6",
         "name": "assessment-objective",
-        "prose": "Certificate '%v' uses deprecated signature algorithm '%v' — use SHA-256 or stronger"
+        "prose": "evidence missing — authorized_keys.files[%d].keys[%d].type %s"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.7",
         "name": "assessment-objective",
-        "prose": "System crypto policy is LEGACY — permits MD5, RC4, DES. Upgrade to DEFAULT or FUTURE."
+        "prose": "evidence missing — Certificate '%v' has no key_bits"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.8",
         "name": "assessment-objective",
+        "prose": "evidence invalid — certificate '%v' key_type %s is not a known key algorithm (RSA, rsassaPss, EC, DSA, ED25519, ED448): its strength cannot be judged"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.9",
+        "name": "assessment-objective",
+        "prose": "Certificate '%v' uses weak %v key (%v bits) — minimum: RSA 2048, EC P-256"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.10",
+        "name": "assessment-objective",
+        "prose": "evidence missing — certificate '%v' key_bits is not a number"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.11",
+        "name": "assessment-objective",
+        "prose": "Certificate '%v' uses deprecated signature algorithm '%v' — use SHA-256 or stronger"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.12",
+        "name": "assessment-objective",
+        "prose": "evidence missing — certificates.system_certs[%d].%s %s"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.13",
+        "name": "assessment-objective",
+        "prose": "System crypto policy is LEGACY — permits MD5, RC4, DES. Upgrade to DEFAULT or FUTURE."
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.14",
+        "name": "assessment-objective",
         "prose": "LUKS volume %v uses weak cipher '%v' — use aes-xts-plain64 with SHA-256 or stronger"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.15",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.luks_volumes[%d].cipher not collected"
        }
       ],
       "class": "security"
@@ -3395,6 +3445,11 @@
         "id": "cis_rhel_9-NIST-IA-5_obj.5",
         "name": "assessment-objective",
         "prose": "evidence missing — certificates.system_certs not collected"
+       },
+       {
+        "id": "cis_rhel_9-NIST-IA-5_obj.6",
+        "name": "assessment-objective",
+        "prose": "evidence missing — certificates.%s[%d].subject %s"
        }
       ],
       "class": "security"
@@ -3481,6 +3536,39 @@
         "id": "cis_rhel_9-cis_rhel9.certificate_validation-1_stmt",
         "name": "statement",
         "prose": "NIST %s: evidence missing — certificates.%s is not a list (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_rhel_9-cis_rhel9.certificate_validation-2",
+      "title": "NIST %s: evidence missing — certificates.%s[%d] is not an object (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_rhel9.certificate_validation#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_rhel9.certificate_validation#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_rhel9.certificate_validation"
+       }
+      ],
+      "links": [
+       {
+        "href": "#51310812-627e-5834-ba69-5dbd9f720e8e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_rhel_9-cis_rhel9.certificate_validation-2_stmt",
+        "name": "statement",
+        "prose": "NIST %s: evidence missing — certificates.%s[%d] is not an object (got %s)"
        }
       ],
       "class": "security"
@@ -8655,6 +8743,115 @@
     ],
     "controls": [
      {
+      "id": "cis_rhel_9-cis_rhel9.network-1",
+      "title": "Implemented by a Rego rule in benchmarks/cis/rhel_9/network_validation.rego (package cis_rhel9.network); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_rhel9.network#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_rhel9.network#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_rhel9.network"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b2bbadb1-03ee-5ac7-99d1-706c0a973dde",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_rhel_9-cis_rhel9.network-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/rhel_9/network_validation.rego (package cis_rhel9.network); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_rhel_9-4.1.4",
+      "title": "not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both",
+      "props": [
+       {
+        "name": "label",
+        "value": "4.1.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "4.1.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_rhel9.network"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b2bbadb1-03ee-5ac7-99d1-706c0a973dde",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_rhel_9-4.1.4_stmt",
+        "name": "statement",
+        "prose": "not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both"
+       },
+       {
+        "id": "cis_rhel_9-4.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — firewall.zones not collected"
+       },
+       {
+        "id": "cis_rhel_9-4.1.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "not met — firewalld active zone target must be explicitly configured"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_rhel_9-cis_rhel9.network-2",
+      "title": "Implemented by a Rego rule in benchmarks/cis/rhel_9/network_validation.rego (package cis_rhel9.network); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_rhel9.network#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_rhel9.network#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_rhel9.network"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b2bbadb1-03ee-5ac7-99d1-706c0a973dde",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_rhel_9-cis_rhel9.network-2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/rhel_9/network_validation.rego (package cis_rhel9.network); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_rhel_9-3.1.1",
       "title": "manual review not attested — set attest.ipv6_status_identified to true once reviewed (IPv6 status must be identified)",
       "props": [
@@ -10165,44 +10362,6 @@
         "id": "cis_rhel_9-4.1.3_obj.1",
         "name": "assessment-objective",
         "prose": "not met — firewalld.service must be explicitly configured"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rhel_9-4.1.4",
-      "title": "evidence missing — firewall.zones not collected",
-      "props": [
-       {
-        "name": "label",
-        "value": "4.1.4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "4.1.4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rhel9.network"
-       }
-      ],
-      "links": [
-       {
-        "href": "#b2bbadb1-03ee-5ac7-99d1-706c0a973dde",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rhel_9-4.1.4_stmt",
-        "name": "statement",
-        "prose": "evidence missing — firewall.zones not collected"
-       },
-       {
-        "id": "cis_rhel_9-4.1.4_obj.1",
-        "name": "assessment-objective",
-        "prose": "not met — firewalld active zone target must be explicitly configured"
        }
       ],
       "class": "security"
@@ -14743,6 +14902,41 @@
         "id": "cis_rhel_9-NIST-SC-28_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing — storage_encryption.%s not collected"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.8",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.%s[%d] is not an object (got %s)"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.9",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.luks_volumes[%d].version is not 1 or 2 (got %v)"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.10",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.luks_volumes[%d].active_key_slots is not a list (got %s)"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.11",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.crypttab_entries[%d].options is not a list (got %s)"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.12",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.fstab_entries[%d].mountpoint not collected"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.13",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — storage_encryption.fstab_entries[%d].mountpoint %s is not a mount point (an absolute path, none or swap)"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.14",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.fstab_entries[%d] is not an object (got %s)"
        }
       ],
       "class": "security"

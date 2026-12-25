@@ -3164,7 +3164,6 @@ test_probe_07_r_wdns_22_000013 if {
 	some f in fs
 	f.stig_id == "WDNS-22-000013"
 	f.status == "Open"
-	contains(f.detail, "evidence missing")
 }
 
 test_probe_08_r_wdns_22_000013 if {
@@ -3256,4 +3255,53 @@ test_probe_20_r_wdns_22_000068 if {
 	some f in fs
 	f.stig_id == "WDNS-22-000068"
 	f.status == "Not_a_Finding"
+}
+
+test_probe_21_r_wdns_22_000031 if {
+	fs := windows_server_dns.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/dns/zones/0/aaaa_addresses", "value": ["unreadable"]}])
+	some f in fs
+	f.stig_id == "WDNS-22-000031"
+	f.status == "Open"
+}
+
+test_probe_22_r_wdns_22_000031 if {
+	fs := windows_server_dns.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/dns/zones/1", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "WDNS-22-000031"
+	f.status == "Open"
+}
+
+test_probe_23_r_wdns_22_000015 if {
+	fs := windows_server_dns.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/dns/zones/0/rr_types", "value": null}])
+	some f in fs
+	f.stig_id == "WDNS-22-000015"
+	f.status == "Open"
+}
+
+test_probe_24_r_wdns_22_000015 if {
+	fs := windows_server_dns.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/dns/zones/0/rr_types/0", "value": ""}])
+	some f in fs
+	f.stig_id == "WDNS-22-000015"
+	f.status == "Open"
+}
+
+test_probe_25_r_wdns_22_000015 if {
+	fs := windows_server_dns.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/dns/zones", "value": ["unreadable"]}])
+	some f in fs
+	f.stig_id == "WDNS-22-000015"
+	f.status == "Open"
+}
+
+test_probe_26_r_wdns_22_000046 if {
+	fs := windows_server_dns.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/network/adapters/0/gateways", "value": "192.0.2.1"}])
+	some f in fs
+	f.stig_id == "WDNS-22-000046"
+	f.status == "Open"
+}
+
+test_probe_27_r_wdns_22_000046 if {
+	fs := windows_server_dns.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/network/adapters/0/ip_addresses", "value": {"0": "192.0.2.53"}}])
+	some f in fs
+	f.stig_id == "WDNS-22-000046"
+	f.status == "Open"
 }

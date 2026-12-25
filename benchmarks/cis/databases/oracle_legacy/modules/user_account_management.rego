@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 34
+#     checks: 37
 #     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_oracle.user_account_management
 
 # CIS Oracle Database 19c Benchmark - Section 3
@@ -95,6 +95,40 @@ evidence_violations contains violation if {
 	violation := sprintf("CIS %s: evidence invalid — %s[%d] is not an object (got %s)", [id, key, i, type_name(row)])
 }
 
+# What a row of each collection must state for its recommendation to be judged. A row without it was read as an
+# account that is not open, has no password or holds no role.
+_row_fields := {
+	"default_accounts": ["account_name", "status"],
+	"all_accounts": ["account_name", "status"],
+	"privileged_accounts": ["account_name", "account_status", "authentication_type"],
+	"dba_users": ["account_name", "granted_role"],
+	"locked_accounts": ["account_name", "lock_reason"],
+	"inactive_accounts": ["account_name", "status"],
+}
+
+evidence_violations contains violation if {
+	some [key, id] in _collections
+	some i, row in object.get(_doc, key, null)
+	is_object(row)
+	some field in object.get(_row_fields, key, [])
+	not _field_text(row, field)
+	violation := sprintf("CIS %s: evidence missing — %s[%d].%s not collected", [id, key, i, field])
+}
+
+_field_text(row, field) if {
+	is_string(row[field])
+	trim_space(row[field]) != ""
+}
+
+# The two reuse limits decide together whether passwords may be reused, so one without the other cannot be judged.
+evidence_violations contains violation if {
+	some profile in _list("password_profiles")
+	some [limit, other] in [["PASSWORD_REUSE_TIME", "PASSWORD_REUSE_MAX"], ["PASSWORD_REUSE_MAX", "PASSWORD_REUSE_TIME"]]
+	object.get(profile, other, null) != null
+	object.get(profile, limit, null) == null
+	violation := sprintf("CIS 3.2: evidence missing — %s of profile '%s' not collected", [limit, object.get(profile, "profile_name", "not collected")])
+}
+
 # Every collection is required: a section whose rows were not collected cannot pass. An empty list is a
 # collected answer (no locked accounts), except for password_profiles: a database always has DEFAULT.
 evidence_violations contains violation if {
@@ -124,12 +158,41 @@ evidence_violations contains violation if {
 	violation := sprintf("CIS 3.6: evidence invalid — public_privileges is not an object (got %s)", [type_name(v)])
 }
 
+# a list that is sent must be a list (null included: a sent null is not the list left out), and each of its entries
+# names a privilege as the data dictionary prints it (DBA_SYS_PRIVS / DBA_TAB_PRIVS: upper case, "CREATE ANY TABLE"):
+# null, {}, "" or another spelling could have been one of the dangerous privileges, which are compared exactly
 evidence_violations contains violation if {
 	some key in ["dangerous_privileges", "granted_privileges"]
-	v := object.get(_doc, ["public_privileges", key], null)
-	v != null
-	not is_array(v)
-	violation := sprintf("CIS 3.6: evidence invalid — public_privileges.%s is not a list (got %s)", [key, type_name(v)])
+	pp := object.get(_doc, "public_privileges", null)
+	is_object(pp)
+	key in object.keys(pp)
+	not is_array(pp[key])
+	violation := sprintf("CIS 3.6: evidence invalid — public_privileges.%s is not a list (got %s)", [key, type_name(pp[key])])
+}
+
+evidence_violations contains violation if {
+	some key in ["dangerous_privileges", "granted_privileges"]
+	some i, priv in _priv_list(key)
+	not _privilege_name(priv)
+	violation := sprintf("CIS 3.6: evidence invalid — public_privileges.%s[%d] is not a privilege name (got %s)", [key, i, json.marshal(priv)])
+}
+
+_named(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_privilege_name(v) if {
+	is_string(v)
+	regex.match(`^[A-Z][A-Z0-9_$#]*( [A-Z0-9_$#]+)*$`, v)
+}
+
+# SYSDBA through a password is a finding (CIS 3.3): an account with SYSDBA must state how it authenticates
+evidence_violations contains violation if {
+	some account in _list("all_accounts")
+	account.sysdba_privilege == true
+	not _named(object.get(account, "authentication_type", null))
+	violation := sprintf("CIS 3.3: evidence missing — authentication_type of SYSDBA account '%s' not collected", [object.get(account, "account_name", "not collected")])
 }
 
 # A yes/no fact passes only as a boolean. "" for a boolean or an absent value (the plain finding), a note
@@ -364,7 +427,7 @@ account_lockout_violations contains violation if {
 account_lockout_violations contains violation if {
 	some account in _list("locked_accounts")
 	account.lock_reason == "FAILED_LOGIN_ATTEMPTS"
-	not is_number(object.get(account, "locked_days", 0))
+	not is_number(object.get(account, "locked_days", null))
 	violation := sprintf("CIS 3.4: evidence missing — locked_days for account '%s' is not a number", [object.get(account, "account_name", "not collected")])
 }
 
@@ -382,7 +445,7 @@ account_lockout_violations contains violation if {
 account_lockout_violations contains violation if {
 	some account in _list("inactive_accounts")
 	account.status == "OPEN"
-	not is_number(object.get(account, "last_login_days", 0))
+	not is_number(object.get(account, "last_login_days", null))
 	violation := sprintf("CIS 3.4: evidence missing — last_login_days for account '%s' is not a number", [object.get(account, "account_name", "not collected")])
 }
 

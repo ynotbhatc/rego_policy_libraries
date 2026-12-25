@@ -10,11 +10,14 @@ _rt_pim_if_ok(e) if {
 	_rt_norm(n) == _rt_norm(_name(e))
 }
 
+# every named policy is configured and accepts by some term: a policy without an accept action (a term with no then)
+# selects no neighbor, and PIM keeps its default for every neighbor (2026-12-25; it used to pass on existence)
 _rt_pim_nbr_pol(e) if {
 	pols := _rt_items(e, ["neighbor-policy"])
 	count(pols) > 0
 	every nm in pols {
-		_rt_policy(nm)
+		some t in _rt_pterms(_rt_policy(nm))
+		_rt_paccept(t)
 	}
 }
 

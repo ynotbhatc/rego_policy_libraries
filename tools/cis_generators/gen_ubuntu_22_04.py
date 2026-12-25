@@ -144,8 +144,8 @@ APP, APR = "input.apparmor.profiles", "input.apparmor.processes"
 _prof = {"loaded": 37, "enforce": 35, "complain": 2}
 put("1.3.1.3", "not disabled", custom(
     [f'{APP}.loaded != null', f'{APP}.enforce != null', f'{APP}.complain != null', f'{APR}.unconfined != null'],
-    [[f'num({APP}.loaded) > 0', f'num({APP}.enforce) + num({APP}.complain) == num({APP}.loaded)',
-      f'num({APR}.unconfined) == 0']],
+    [[f'fnum({APP}.loaded) > 0', f'fnum({APP}.enforce) + fnum({APP}.complain) == fnum({APP}.loaded)',
+      f'fnum({APR}.unconfined) == 0']],
     "apparmor.profiles/apparmor.processes",
     {"apparmor": {"profiles": _prof, "processes": {"unconfined": 0}}},
     {"apparmor": {"profiles": dict(_prof, enforce=30), "processes": {"unconfined": 0}}},
@@ -166,8 +166,10 @@ _s = put("1.6.1", "/etc/motd is configured", custom(
     {"initial_setup": {"motd_exists": True, "motd_content": "Authorized uses only.",
                        "motd_extra_files": [{"path": "/etc/motd.d/10-site", "content": "Welcome to Ubuntu 22.04 LTS"}]}},
     {}, reads=[MEX, MCT, MXF],
-    ev_alts=[[f'{ref(MEX)} == false', f'is_array({ref(MXF)})'],
-             [f'{ref(MEX)} == true', f'is_string({ref(MCT)})', f'is_array({ref(MXF)})']]))
+    # the files are selected by path, so a row without one cannot be left out
+    ev_alts=[[f'{ref(MEX)} == false', f'is_array({ref(MXF)})', f'every f in {ref(MXF)} {{ text_collected(f.path) }}'],
+             [f'{ref(MEX)} == true', f'is_string({ref(MCT)})', f'is_array({ref(MXF)})',
+              f'every f in {ref(MXF)} {{ text_collected(f.path) }}']]))
 _s.hollow_ok = True   # an empty banner and an empty file list are real values
 
 # 1.7 GDM. As in 24.04, a host without GDM (initial_setup.gdm_installed false) passes 1.7.2-1.7.11. The 22.04
@@ -190,8 +192,8 @@ put("1.7.3", "disable-user-list", base.gdm(["gdm_dconf_profile_exists", "gdm_dis
 _lk = {"gdm_idle_delay": 900, "gdm_lock_delay": 5, "gdm_lock_enabled": True}
 put("1.7.4", "screen locks when the user is idle", base.gdm(
     ["gdm_dconf_profile_exists", "gdm_idle_delay", "gdm_lock_delay", "gdm_lock_enabled"],
-    [PROF, f"num({I}gdm_idle_delay) > 0", f"num({I}gdm_idle_delay) <= 900",
-     f"num({I}gdm_lock_delay) >= 0", f"num({I}gdm_lock_delay) <= 5", I + "gdm_lock_enabled == true"],
+    [PROF, f"fnum({I}gdm_idle_delay) > 0", f"fnum({I}gdm_idle_delay) <= 900",
+     f"fnum({I}gdm_lock_delay) >= 0", f"fnum({I}gdm_lock_delay) <= 5", I + "gdm_lock_enabled == true"],
     dict(_p, **_lk), dict(_p, **dict(_lk, gdm_idle_delay=0))))
 
 
@@ -342,8 +344,8 @@ _um.field = "pam.profile_d_raw/pam.default_umask/pam.collected"
 
 # 5.2.6: the default timeout is compared only as a number (brief rule 2: guard every comparison)
 _st = L["5.2.6"]
-_st.passes = [_st.passes[0], ['count(sudo_timeouts) == 0', 'is_number(input.sudo.default_timestamp_timeout)',
-                              'input.sudo.default_timestamp_timeout >= 0', 'input.sudo.default_timestamp_timeout <= 15']]
+_st.passes = [_st.passes[0], ['count(sudo_timeouts) == 0', 'fnum(input.sudo.default_timestamp_timeout) >= 0',
+                              'fnum(input.sudo.default_timestamp_timeout) <= 15']]
 
 # 7.1.8: no "absent passes" note in 22.04: /etc/gshadow- must exist with the stated access
 put("7.1.8", "/etc/gshadow-", base.crit("/etc/gshadow-", "0640", ["root", "shadow"]))
@@ -377,7 +379,7 @@ def audit22(watches=(), syscalls=(), execs=(), extra_ev=(), extra_conds=(), extr
     for p in execs:
         conds += [f'audit22_exec({s}, {json.dumps(p)})' for s in SETS]
         good.append(f"-a always,exit -F path={p} -F perm=x -F auid>=1000 -F auid!=unset -k k")
-    ev = [f'is_array({ref(AR)})', f'is_array({ref(ARD)})'] + ([f'is_number({ref(UMIN)})'] if uses_uid else [])
+    ev = [f'is_array({ref(AR)})', f'is_array({ref(ARD)})'] + ([f'fnum({ref(UMIN)}) >= 0'] if uses_uid else [])
     reads = [AR, ARD] + ([UMIN] if uses_uid else []) + list(extra_reads)
     field = "auditd.active_rules/auditd.rules" + ("/user_group.uid_min" if uses_uid else "")
 
@@ -455,17 +457,6 @@ EXTRA = dict(u24.EXTRA)
 EXTRA["process_hardening"] = base.EXTRA["process_hardening"]   # 1.5.4 core_hard_limits
 
 
-def _guard(text, old, new):
-    """a numeric comparison of a shared helper, re-emitted here with its is_number guard"""
-    if text.count(old) != 1:
-        raise SystemExit(f"shared helper changed: {old!r} not found once")
-    return text.replace(old, new)
-
-
-EXTRA["pam"] = _guard(EXTRA["pam"], "\tn := pam_arg_num(l, \"unlock_time\")\n\tn > 0\n",
-                      "\tn := pam_arg_num(l, \"unlock_time\")\n\tis_number(n)\n\tn > 0\n")
-EXTRA["ssh"] = _guard(EXTRA["ssh"], "\topenssh_version[0] == 9\n\topenssh_version[1] >= 9\n",
-                      "\topenssh_version[0] == 9\n\tis_number(openssh_version[1])\n\topenssh_version[1] >= 9\n")
 EXTRA["gdm"] = r'''
 # a dconf lock entry for the key: "/org/gnome/desktop/screensaver/lock-delay", or the bare key name
 # (a value written after "=" is ignored)
@@ -503,7 +494,7 @@ audit_keyed(l) if regex.match(`(^|\s)key=\S`, l)
 
 # auid>=UID_MIN (user_group.uid_min, /etc/login.defs) and auid!=unset
 audit22_auid(l) if {
-	regex.match(concat("", [`(^|\s)auid>=`, format_int(input.user_group.uid_min, 10), `(\s|$)`]), l)
+	regex.match(concat("", [`(^|\s)auid>=`, format_int(fnum(input.user_group.uid_min), 10), `(\s|$)`]), l)
 	regex.match(audit_unset, l)
 }
 

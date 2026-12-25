@@ -40,6 +40,20 @@ import rego.v1
 _commitment(key) := v if {
 	v := input.soc2.commitments[key]
 	is_number(v)
+	_commitment_made(key, v)
+}
+
+# A retention, an interval or an idle limit of 0 commits to nothing; 0 critical vulnerabilities is a commitment.
+_commitment_made(key, v) if {
+	regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v > 0
+}
+
+_commitment_made(key, v) if {
+	not regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v >= 0
 }
 
 _commitment_keys := {
@@ -99,7 +113,21 @@ evidence_findings contains msg if {
 # is_number guards: OPA orders null below every number, so null <= 30 would be true.
 _within_max(key) if {
 	is_number(_observed[key])
+	_not_off(key, _observed[key])
 	_observed[key] <= _commitment(key)
+}
+
+# 0 is below every maximum: an idle limit or a review interval of 0 is none, and a negative number is no measurement.
+_not_off(key, value) if {
+	key in {"max_idle_minutes", "access_review_interval_days"}
+	is_number(value)
+	value > 0
+}
+
+_not_off(key, value) if {
+	not key in {"max_idle_minutes", "access_review_interval_days"}
+	is_number(value)
+	value >= 0
 }
 
 _at_least(key) if {
@@ -145,7 +173,8 @@ default network_segmentation_implemented := false
 
 network_segmentation_implemented if {
 	input.network_security.segmentation.enabled == true
-	count(input.network_security.segmentation.zones) >= 2
+	is_array(input.network_security.segmentation.zones)
+	count([z | some z in input.network_security.segmentation.zones; not z in [null, "", {}, []]]) >= 2
 	input.network_security.firewalls.configured == true
 }
 

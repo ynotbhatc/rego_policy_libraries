@@ -73,9 +73,10 @@ test_golden_rhel_09_255100_601_is_a_finding if {
 	data.stig.rhel_9.ssh_config.status_rhel_09_255100 == "Open" with input as {"ssh_config": {"ClientAliveInterval": 601}}
 }
 
-# The finding clause names only a missing, commented-out or larger value: 0 is "600" or less (aligned 2026-11-21)
-test_golden_rhel_09_255100_0_passes if {
-	data.stig.rhel_9.ssh_config.status_rhel_09_255100 == "Not_a_Finding" with input as {"ssh_config": {"ClientAliveInterval": 0}}
+# The finding clause names only a missing, commented-out or larger value, which admits 0; but sshd_config(5) says 0
+# turns the client-alive check off, so the requirement's intent does not: 0 is a finding (2026-12-23)
+test_golden_rhel_09_255100_0_is_a_finding if {
+	data.stig.rhel_9.ssh_config.status_rhel_09_255100 == "Open" with input as {"ssh_config": {"ClientAliveInterval": 0}}
 }
 
 # RHEL-09-411075 (V-258054): ""3" or less (but not "0")"

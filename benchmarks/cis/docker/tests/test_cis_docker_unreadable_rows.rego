@@ -124,3 +124,23 @@ test_values_that_name_nothing if {
 		not b._ok_5_20(_with({"/Mounts": [{"Type": "volume", "Source": "/v", "Propagation": ""}, {"Type": "bind", "Source": "/a", "Propagation": propagation}]}))
 	}
 }
+
+# docker info always lists docker.io under IndexConfigs: an empty map is not the daemon's report
+test_empty_index_configs_are_not_collected if {
+	vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/docker/info/RegistryConfig/IndexConfigs", "value": {}}])
+	"2.5: evidence missing — docker.daemon / docker.info.RegistryConfig not collected" in vs
+}
+
+# docker inspect lists every network a container is on (none and host included): an empty map names none
+test_container_with_no_network_entry_fails_5_30 if {
+	vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/docker/containers/0/NetworkSettings/Networks", "value": {}}])
+	some v in vs
+	startswith(v, "5.30:")
+	ok := b.violations with input as json.patch(green, [{"op": "replace", "path": "/docker/containers/0/NetworkSettings/Networks", "value": {"none": {"IPAddress": ""}}}])
+	not _cites(ok, "5.30")
+}
+
+_cites(vs, id) if {
+	some v in vs
+	startswith(v, concat("", [id, ":"]))
+}

@@ -240,7 +240,7 @@
    "type": "object",
    "properties": {
     "adapters": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
@@ -256,7 +256,7 @@
      ]
     },
     "nrpt_policies": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
@@ -435,7 +435,7 @@
      }
     },
     "environment": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "object",
      "properties": {
       "all_dns_servers_ad_integrated": {
@@ -1183,7 +1183,7 @@
    "type": "object",
    "properties": {
     "SeDenyInteractiveLogonRight": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -1201,7 +1201,7 @@
      ]
     },
     "SeDenyNetworkLogonRight": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {

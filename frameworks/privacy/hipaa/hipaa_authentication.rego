@@ -18,6 +18,23 @@ package hipaa.authentication
 
 import rego.v1
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := r if {
+	is_object(r)
+	object.get(r, label, null) != null
+} else := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_users_rows := _rows(input.users, "username")
+
+_privileged_accounts_rows := _rows(input.privileged_accounts, "username")
+
 # =============================================================================
 # HIPAA Security Rule — 45 CFR 164.312(d)
 # Technical Safeguard: Person or Entity Authentication
@@ -59,8 +76,15 @@ advisories contains msg if {
 	msg := "Advisory (library practice, not a 45 CFR requirement): MFA is not required for privileged accounts. All privileged ePHI system accounts must use MFA."
 }
 
+# An absent list of methods is not "no SMS": it is stated as not collected.
 advisories contains msg if {
-	"sms" in input.mfa.methods_allowed
+	object.get(input, ["mfa", "methods_allowed"], null) == null
+	msg := "Advisory (library practice, not a 45 CFR requirement): evidence missing — mfa.methods_allowed not collected; whether SMS is the only MFA method was not reviewed."
+}
+
+advisories contains msg if {
+	some method in input.mfa.methods_allowed
+	lower(trim_space(method)) == "sms"
 	not input.mfa.stronger_method_also_available == true
 	msg := "Advisory (library practice, not a 45 CFR requirement): SMS-only MFA is configured. SMS is susceptible to SIM swapping. Offer TOTP or hardware key as alternatives."
 }
@@ -171,7 +195,7 @@ _users := us if {
 } else := []
 
 violation_credentials contains msg if {
-	some user in input.users
+	some user in _users_rows
 	user.using_default_password == true
 	msg := sprintf(
 		"HIPAA 164.312(d): User '%v' is using a default password. Default passwords must be changed before ePHI system access.",
@@ -180,7 +204,7 @@ violation_credentials contains msg if {
 }
 
 advisories contains msg if {
-	some user in input.users
+	some user in _users_rows
 	user.password_never_expires == true
 	user.phi_access == true
 	msg := sprintf(
@@ -190,7 +214,7 @@ advisories contains msg if {
 }
 
 advisories contains msg if {
-	some acct in input.privileged_accounts
+	some acct in _privileged_accounts_rows
 	not acct.mfa_enrolled == true
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): Privileged account '%v' is not enrolled in MFA. All privileged accounts must use MFA.",
@@ -224,7 +248,7 @@ advisories contains msg if {
 # ---------------------------------------------------------------------------
 
 advisories contains msg if {
-	some svc in input.users
+	some svc in _users_rows
 	svc.is_service_account == true
 	svc.phi_access == true
 	not svc.certificate_based_auth == true
@@ -303,6 +327,15 @@ evidence_invalid contains msg if {
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d] is not an object (got %s)", [_std, s, i, type_name(item)])
 }
 
+# an empty entry is a row that holds no fact: it declares nothing, and must not count as the system or user in scope
+evidence_invalid contains msg if {
+	some s, _ in _typed_items
+	is_array(input[s])
+	some i, item in input[s]
+	item == {}
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d] is an empty object: it holds no fact", [_std, s, i])
+}
+
 evidence_invalid contains msg if {
 	some s, t in _typed_items
 	is_array(input[s])
@@ -334,6 +367,21 @@ evidence_invalid contains msg if {
 	v != "__absent__"
 	not is_array(v)
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s.%s is not a list (got %s)", [_std, s, f, type_name(v)])
+}
+
+# and its entries are names: null or a blank entry could be one of the names searched for
+evidence_invalid contains msg if {
+	some s, fs in _typed_section_lists
+	some f in fs
+	is_array(input[s][f])
+	some j, entry in input[s][f]
+	not _name(entry)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s.%s[%d] is not a name (got %s)", [_std, s, f, j, type_name(entry)])
+}
+
+_name(v) if {
+	is_string(v)
+	trim_space(v) != ""
 }
 
 violations contains msg if some msg in evidence_invalid

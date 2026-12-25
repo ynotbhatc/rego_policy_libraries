@@ -136,7 +136,7 @@ test_processor_missing_is_a_finding_and_all_controls_are_assessed if {
 	r := _r(_inp(object.remove(_good_body, ["public_cloud_pii_processor"])))
 	r.compliant == false
 	r.applicable == true
-	r.passed_controls == 25
+	r.passed_controls == 24
 	r.violation_count == 1
 	_identity(r)
 }
@@ -146,7 +146,7 @@ test_processor_wrong_type_is_a_finding if {
 		r := _r(_inp(_with({"public_cloud_pii_processor": bad})))
 		r.compliant == false
 		r.applicable == true
-		r.passed_controls == 25
+		r.passed_controls == 24
 		r.not_applicable_controls == 0
 	}
 }
@@ -156,9 +156,9 @@ test_processor_false_with_reason_reports_every_control_not_applicable if {
 	r.applicable == false
 	r.compliant == false
 	r.total_controls == 25
-	r.not_applicable_controls == 25
+	r.not_applicable_controls == 24
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
-	r.failed_controls == 0
 	r.violation_count == 0
 	r.not_applicable_reason == "we only provide software the customer runs itself"
 	_identity(r)
@@ -167,7 +167,8 @@ test_processor_false_with_reason_reports_every_control_not_applicable if {
 test_processor_false_ignores_results_and_the_isms_attestation if {
 	r := _r(_inp(_with({"public_cloud_pii_processor": false, "iso27001_isms_in_place": false, "not_applicable_reason": "not a processor"})))
 	r.applicable == false
-	r.not_applicable_controls == 25
+	r.not_applicable_controls == 24
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.violation_count == 0
 	r.compliant == false
 }
@@ -178,7 +179,8 @@ test_processor_false_needs_a_reason if {
 		r.applicable == false
 		r.compliant == false
 		r.violation_count == 1
-		r.not_applicable_controls == 25
+		r.not_applicable_controls == 24
+		r.failed_controls == 1 # not compliant never reports 0 failed
 	}
 	r := _r(_inp({"public_cloud_pii_processor": false}))
 	r.violation_count == 1
@@ -190,7 +192,7 @@ test_isms_missing_is_a_finding if {
 	r := _r(_inp(object.remove(_good_body, ["iso27001_isms_in_place"])))
 	r.compliant == false
 	r.base_isms_attested == false
-	r.passed_controls == 25
+	r.passed_controls == 24
 	r.violation_count == 1
 	_identity(r)
 }
@@ -200,7 +202,7 @@ test_isms_false_null_and_strings_are_findings if {
 		r := _r(_inp(_with({"iso27001_isms_in_place": bad})))
 		r.compliant == false
 		r.base_isms_attested == false
-		r.passed_controls == 25
+		r.passed_controls == 24
 		r.violation_count == 1
 	}
 }
@@ -325,7 +327,8 @@ test_all_not_applicable_is_not_compliant if {
 	})
 	r := _r(inp)
 	r.compliant == false
-	r.not_applicable_controls == 25
+	r.not_applicable_controls == 24
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	r.violation_count == 0
 	_identity(r)
@@ -341,7 +344,7 @@ test_unknown_ids_are_reported if {
 	r := _r(inp)
 	r.compliant == false
 	r.violation_count == 5
-	r.passed_controls == 25
+	r.passed_controls == 24
 	some m in r.violations
 	contains(m, "\"A.9.1\"] is not a control id")
 }
@@ -357,7 +360,7 @@ test_containers_of_the_wrong_type_are_findings if {
 	r.failed_controls == 25
 	r2 := _r(_inp(_with({"not_applicable": "none"})))
 	r2.compliant == false
-	r2.passed_controls == 25
+	r2.passed_controls == 24
 	r2.violation_count == 1
 }
 

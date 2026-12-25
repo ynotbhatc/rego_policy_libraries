@@ -2221,7 +2221,7 @@
      },
      {
       "id": "digital_sovereignty-CS-009",
-      "title": "Evidence missing: encryption_standards.prohibited_algorithms is not configured, so prohibited algorithm use cannot be verified",
+      "title": "Evidence missing: encryption_standards.prohibited_algorithms is not configured as a list of names, so prohibited algorithm use cannot be verified",
       "props": [
        {
         "name": "label",
@@ -2247,7 +2247,7 @@
        {
         "id": "digital_sovereignty-CS-009_stmt",
         "name": "statement",
-        "prose": "Evidence missing: encryption_standards.prohibited_algorithms is not configured, so prohibited algorithm use cannot be verified"
+        "prose": "Evidence missing: encryption_standards.prohibited_algorithms is not configured as a list of names, so prohibited algorithm use cannot be verified"
        }
       ],
       "class": "compliance"

@@ -513,7 +513,7 @@ finding_ol09_00_002346 := {
 }
 
 # OL09-00-002347 | V-271710 | CAT II
-# effective sshd ClientAliveInterval (sshd -T)
+# effective sshd ClientAliveInterval (sshd -T); DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600
 missing_ol09_00_002347 := [concat(".", p) | some p in [["ssh_config", "ClientAliveInterval"]]; not _collected(p)]
 
 invalid_ol09_00_002347 := [m | some p in [["ssh_config", "ClientAliveInterval"]]; m := _not_a_number(concat(".", p), object.get(input, p, null))]
@@ -524,7 +524,7 @@ ssh_client_alive_interval_ok if {
 	count(missing_ol09_00_002347) == 0
 	n := _num(["ssh_config", "ClientAliveInterval"])
 	is_number(n)
-	n >= 0
+	n >= 1
 	is_number(n)
 	n <= 600
 }
@@ -539,7 +539,7 @@ else := sprintf("%s: evidence missing — %s not collected", ["OL09-00-002347", 
 
 else := sprintf("%s: evidence invalid — %s", ["OL09-00-002347", concat(", ", invalid_ol09_00_002347)]) if count(invalid_ol09_00_002347) > 0
 
-else := "OL09-00-002347: check failed — sshd ClientAliveInterval must be set to 600 or less"
+else := "OL09-00-002347: check failed — sshd ClientAliveInterval must be set from 1 to 600 (0 turns the check off)"
 
 finding_ol09_00_002347 := {
 	"vuln_id": "V-271710",

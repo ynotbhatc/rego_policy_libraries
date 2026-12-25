@@ -78,7 +78,13 @@ incident_reporting_configured if {
 	input.incident_response.reporting.internal_escalation_path_defined == true
 	input.incident_response.reporting.external_reporting_contacts_current == true
 	is_number(input.incident_response.reporting.reporting_timeframe_hours)
+	_not_negative(input.incident_response.reporting.reporting_timeframe_hours)
 	input.incident_response.reporting.reporting_timeframe_hours <= 24
+}
+
+_not_negative(n) if {
+	is_number(n)
+	n >= 0
 }
 
 # SG.IR-8: Incident Response Plan

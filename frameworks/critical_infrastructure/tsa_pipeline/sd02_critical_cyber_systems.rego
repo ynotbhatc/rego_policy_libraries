@@ -6,14 +6,14 @@
 #   source: tsa
 #   domains: [ot, pipeline]
 #   coverage:
-#     checks: 15
+#     checks: 16
 #     cited: 5
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package tsa_pipeline.sd02_critical_cyber_systems
 
 import rego.v1
@@ -90,20 +90,21 @@ compliant if {
 	count(violations) == 0
 }
 
-ccs_systems := [s |
-	some s in object.get(facts, ["critical_cyber_systems", "systems"], [])
-	is_object(s)
-]
+# The entries of an evidence list. An entry that is not an object (null, a text) becomes one without facts, so each
+# requirement on the entries finds its fact missing and names the entry, instead of the entry being skipped.
+_entries(path) := [_entry(i, e) | some i, e in object.get(facts, path, [])]
 
-mssps := [m |
-	some m in object.get(facts, ["critical_cyber_systems", "managed_security_service_providers"], [])
-	is_object(m)
-]
+_entry(i, e) := e if {
+	is_object(e)
+} else := {"id": label, "name": label, "description": label} if {
+	label := sprintf("<entry %v: not an object, got %s>", [i, type_name(e)])
+}
 
-authorized_representatives := [a |
-	some a in object.get(facts, ["critical_cyber_systems", "authorized_representatives"], [])
-	is_object(a)
-]
+ccs_systems := _entries(["critical_cyber_systems", "systems"])
+
+mssps := _entries(["critical_cyber_systems", "managed_security_service_providers"])
+
+authorized_representatives := _entries(["critical_cyber_systems", "authorized_representatives"])
 
 # MUST be defaulted: none_declared is referenced directly in compliance_report,
 # and an undefined field collapses the entire object to {} at the endpoint.
@@ -111,6 +112,20 @@ default none_declared := false
 
 none_declared if {
 	object.get(facts, ["critical_cyber_systems", "none_determination", "declared"], false) == true
+}
+
+# The lists themselves: absent, null, a text or an object is evidence that was not collected, [] says there are none.
+_required_lists := [
+	[["critical_cyber_systems", "managed_security_service_providers"], "II.A.3"],
+	[["critical_cyber_systems", "authorized_representatives"], "II.A.4"],
+]
+
+violations contains msg if {
+	not none_declared # an operator without Critical Cyber Systems only notifies TSA (II.A.5)
+	some [path, paragraph] in _required_lists
+	value := object.get(facts, path, null)
+	not is_array(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none", [paragraph, concat(".", path), type_name(value)])
 }
 
 # ── III.A — Identification of Critical Cyber Systems ─────────────────────────
@@ -239,8 +254,8 @@ violations contains msg if {
 violations contains msg if {
 	none_declared
 	value := object.get(facts, ["critical_cyber_systems", "none_determination", "days_since_effective_date"], null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-02G II.A.5: evidence missing - input.critical_cyber_systems.none_determination.days_since_effective_date is not a number (got %s), so the 60-day notification cannot be checked", [type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G II.A.5: evidence missing - input.critical_cyber_systems.none_determination.days_since_effective_date is not a number of 0 or more (got %s), so the 60-day notification cannot be checked", [_got(value)])
 }
 
 violations contains msg if {
@@ -253,8 +268,8 @@ violations contains msg if {
 	none_declared
 	object.get(facts, ["critical_cyber_systems", "none_determination", "operations_changed"], null) == true
 	value := object.get(facts, ["critical_cyber_systems", "none_determination", "days_since_operations_change"], null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-02G II.A.5: evidence missing - input.critical_cyber_systems.none_determination.days_since_operations_change is not a number (got %s), so the 60-day notification cannot be checked", [type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G II.A.5: evidence missing - input.critical_cyber_systems.none_determination.days_since_operations_change is not a number of 0 or more (got %s), so the 60-day notification cannot be checked", [_got(value)])
 }
 
 # ---------------------------------------------------------------------------
@@ -262,6 +277,16 @@ violations contains msg if {
 # absent, null or not a boolean fails its check, and the finding names the
 # evidence problem.
 # ---------------------------------------------------------------------------
+
+# A measurement: a number, and not a negative one.
+_measured(value) if {
+	is_number(value)
+	value >= 0
+}
+
+_got(value) := sprintf("%v", [value]) if {
+	is_number(value)
+} else := type_name(value)
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

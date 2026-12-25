@@ -166,7 +166,7 @@ def main():
     failures, lines, total = [], [], 0
     try:
         ev.wait()
-        refs = bad.module_refs(eps, layout, ev)
+        refs = bad.module_refs(eps, layout, *bad.scan_library(ev))[0]
         fixtures = fixtures_for(ev, eps, layout)
         jobs = []          # (entrypoint, doc label, case, value, input, n facts, sample)
         for e in eps:

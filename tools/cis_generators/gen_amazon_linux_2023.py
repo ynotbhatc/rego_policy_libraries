@@ -541,16 +541,16 @@ put("4.5.4", "hashing algorithm is SHA-512", all_of(_lu, rh("5.4.1.4", "hashing 
 put("4.6.1.1", "expiration is 365 days", rh("5.4.1.1", "password expiration"))
 # min_days in each user_group.shadow_entries record is new (the rhel_9 shape has max/warn/inactive)
 put("4.6.1.2", "minimum days between password changes", R.shadow_rule(
-    ["pam", "pass_min_days"], ['v >= 1'], 'num(u.min_days) >= 1', 1, 0, {"min_days": 1}))
+    ["pam", "pass_min_days"], ['v >= 1'], 'fnum(u.min_days) >= 1', 1, 0, {"min_days": 1}))
 put("4.6.1.3", "warning days is 7", rh("5.4.1.3", "warning days"))
 put("4.6.1.4", "inactive password lock is 30", R.shadow_rule(
-    ["pam", "inactive_days"], ['v >= 0', 'v <= 30'], 'num(u.inactive) >= 0; num(u.inactive) <= 30', 30, 45, {"inactive": 30}))
+    ["pam", "inactive_days"], ['v >= 0', 'v <= 30'], 'fnum(u.inactive) >= 0; fnum(u.inactive) <= 30', 30, 45, {"inactive": 30}))
 put("4.6.1.5", "last password change date", rh("5.4.1.6", "last password change"))
 put("4.6.2", "system accounts are secured", all_of(rh("5.4.2.7", "valid login shell"), rh("5.4.2.8", "are locked")))
 L["4.6.2"].hollow_ok = True
 put("4.6.3", "shell timeout", rh("5.4.3.2", "shell timeout"))
 put("4.6.4", "root account is GID 0", custom(
-    [f'{PA}root_gid != null'], [[f'num({PA}root_gid) == 0']], "pam.root_gid",
+    [f'is_number(fnum({PA}root_gid))'], [[f'fnum({PA}root_gid) == 0']], "pam.root_gid",
     {"pam": {"root_gid": 0}}, {"pam": {"root_gid": 10}}, reads=[["pam", "root_gid"]]))
 put("4.6.5", "default user umask", rh("5.4.3.4", "default user umask"))
 put("4.6.6", "root password is set", attest("root_password_set"))
@@ -1218,6 +1218,7 @@ compliant_sections := count([name | some name, s in section_compliance; s.compli
 default compliance_percentage := 0
 
 compliance_percentage := (compliant_sections * 100) / total_sections if {{
+	is_number(total_sections)
 	total_sections > 0
 	not _percentage_withheld
 }}
@@ -1226,6 +1227,7 @@ compliance_percentage := (compliant_sections * 100) / total_sections if {{
 # no recommendation stands: PROFILE NOT SELECTED) there is no true percentage to report, so the figure is null and
 # compliance_percentage_reason says why. It is never 100 beside compliant == false and never a rounded-down figure.
 compliance_percentage := null if {{
+	is_number(total_sections)
 	total_sections > 0
 	_percentage_withheld
 }}
@@ -1315,7 +1317,9 @@ def emit_main(recs):
 #    whole object undefined, which OPA returns as {{}} — a silently empty result instead of an error.
 # 2. total_controls is the number of recommendations applicable to the selected profile (counted from the
 #    controls table, never hard-coded); standard_total is the benchmark's {len(recs)}. failed_controls counts
-#    distinct failing recommendation ids, including those whose evidence is missing.
+#    distinct failing recommendation ids, including those whose evidence is missing. When the profile is not
+#    recognised and no recommendation failed, that finding counts as one failed control beside the
+#    recommendations: total_controls is then standard_total + 1.
 #
 # FAIL-CLOSED GATE: with no facts at all every control counts as failed and an explicit FAIL-CLOSED
 # violation is reported. PARTIAL INPUT: a section that received none of its input keys is NOT ASSESSED
@@ -1372,13 +1376,29 @@ default _profile_msgs := []
 
 _profile_msgs := bench.profile_violations
 
-default _total_controls := 0
+default _applicable := 0
 
-_total_controls := count(bench.applicable_ids)
+_applicable := count(bench.applicable_ids)
 
 default _failing := 0
 
 _failing := count(bench.failing_ids)
+
+# A finding that cites no recommendation (PROFILE NOT SELECTED) can stand when no recommendation failed. It then
+# counts as one failed control beside the recommendations, so a report that is not compliant never says 0 failed.
+default _standing := 0
+
+_standing := 1 if {{
+	_facts_supplied
+	is_number(_applicable)
+	_applicable > 0
+	_failing == 0
+	not _compliant
+}}
+
+default _total_controls := 0
+
+_total_controls := _applicable + _standing
 
 _violations := array.concat(_bench_violations, array.concat([_no_facts_msg], _profile_msgs)) if not _facts_supplied
 
@@ -1387,7 +1407,7 @@ _violations := array.concat(_bench_violations, array.concat(_not_assessed_msgs, 
 # No facts => every control is unverified, which counts as failed, not passed.
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, _failing]) if _facts_supplied
+_failed := min([_total_controls, _failing + _standing]) if _facts_supplied
 
 # Clamp: more failures than known controls must not yield a negative count.
 _passed := max([0, _total_controls - _failed])
@@ -1395,23 +1415,20 @@ _passed := max([0, _total_controls - _failed])
 default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	not _percentage_withheld
 }}
 
-# 100 means compliant. Every recommendation in scope passed but the report is not compliant (a finding that cites
-# no recommendation stands: PROFILE NOT SELECTED): passed + failed == total stays true, and the percentage is null
-# with a stated reason instead of 100 beside compliant == false.
+# Every recommendation in scope passed but the report is not compliant (a finding that cites no recommendation
+# stands: PROFILE NOT SELECTED): the percentage is null with a stated reason, since no profile was assessed.
 _percentage := null if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	_percentage_withheld
 }}
 
-_percentage_withheld if {{
-	_total_controls > 0
-	not _compliant
-	_passed == _total_controls
-}}
+_percentage_withheld if _standing == 1
 
 # The reasons are fields of the report only when a percentage is withheld, so a normal report keeps its shape.
 default _reason_fields := {{}}

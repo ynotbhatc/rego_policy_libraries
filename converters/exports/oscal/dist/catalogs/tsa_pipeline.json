@@ -465,7 +465,7 @@
      },
      {
       "id": "tsa_pipeline-tsa_pipeline.sd01_coordinator-1",
-      "title": "TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+      "title": "TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
       "props": [
        {
         "name": "label",
@@ -491,7 +491,7 @@
        {
         "id": "tsa_pipeline-tsa_pipeline.sd01_coordinator-1_stmt",
         "name": "statement",
-        "prose": "TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked"
+        "prose": "TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"
@@ -719,6 +719,39 @@
       "class": "ot"
      },
      {
+      "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-1",
+      "title": "TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+      "props": [
+       {
+        "name": "label",
+        "value": "tsa_pipeline.sd01_reporting#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tsa_pipeline.sd01_reporting#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd01_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#59377063-feb3-5106-bd25-54ba41a7edbd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-1_stmt",
+        "name": "statement",
+        "prose": "TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none"
+       }
+      ],
+      "class": "ot"
+     },
+     {
       "id": "tsa_pipeline-TSA-SD-Pipeline-2021-01G-II.C",
       "title": "No documented procedure for reporting cybersecurity incidents to CISA for systems the Owner/Operator has responsibility to operate and/or maintain",
       "props": [
@@ -752,16 +785,16 @@
       "class": "ot"
      },
      {
-      "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-1",
+      "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-2",
       "title": "TSA SD Pipeline-2021-01G %s — this incident category is not covered by the Owner/Operator's CISA reporting procedure",
       "props": [
        {
         "name": "label",
-        "value": "tsa_pipeline.sd01_reporting#1"
+        "value": "tsa_pipeline.sd01_reporting#2"
        },
        {
         "name": "alt-identifier",
-        "value": "tsa_pipeline.sd01_reporting#1"
+        "value": "tsa_pipeline.sd01_reporting#2"
        },
        {
         "name": "rego-package",
@@ -777,7 +810,7 @@
       ],
       "parts": [
        {
-        "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-1_stmt",
+        "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-2_stmt",
         "name": "statement",
         "prose": "TSA SD Pipeline-2021-01G %s — this incident category is not covered by the Owner/Operator's CISA reporting procedure"
        }
@@ -822,7 +855,7 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-01G-II.C.3_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing - incident '%s' is reported to CISA but has no numeric hours_to_report (got %s), so reporting within 72 hours of identification cannot be shown"
+        "prose": "evidence missing - incident '%s' is reported to CISA but has no measured hours_to_report (got %s), so reporting within 72 hours of identification cannot be shown"
        }
       ],
       "class": "ot"
@@ -861,16 +894,16 @@
       "class": "ot"
      },
      {
-      "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-2",
+      "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-3",
       "title": "TSA SD Pipeline-2021-01G %s — this element is not included in the Owner/Operator's CISA report content",
       "props": [
        {
         "name": "label",
-        "value": "tsa_pipeline.sd01_reporting#2"
+        "value": "tsa_pipeline.sd01_reporting#3"
        },
        {
         "name": "alt-identifier",
-        "value": "tsa_pipeline.sd01_reporting#2"
+        "value": "tsa_pipeline.sd01_reporting#3"
        },
        {
         "name": "rego-package",
@@ -886,7 +919,7 @@
       ],
       "parts": [
        {
-        "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-2_stmt",
+        "id": "tsa_pipeline-tsa_pipeline.sd01_reporting-3_stmt",
         "name": "statement",
         "prose": "TSA SD Pipeline-2021-01G %s — this element is not included in the Owner/Operator's CISA report content"
        }
@@ -969,7 +1002,7 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-01G-II.C.5.f_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing - incident '%s' had an incomplete initial report but has no numeric supplemental_hours_after_available (got %s), so the 24-hour supplement cannot be shown"
+        "prose": "evidence missing - incident '%s' had an incomplete initial report but has no measured supplemental_hours_after_available (got %s), so the 24-hour supplement cannot be shown"
        }
       ],
       "class": "ot"
@@ -1230,6 +1263,39 @@
      }
     ],
     "controls": [
+     {
+      "id": "tsa_pipeline-tsa_pipeline.sd02_access_control-1",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+      "props": [
+       {
+        "name": "label",
+        "value": "tsa_pipeline.sd02_access_control#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tsa_pipeline.sd02_access_control#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd02_access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8ca5485d-e42a-522f-8231-bb3ad902d14e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-tsa_pipeline.sd02_access_control-1_stmt",
+        "name": "statement",
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none"
+       }
+      ],
+      "class": "ot"
+     },
      {
       "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-III.C",
       "title": "No documented access control measures to secure and prevent unauthorized access to Critical Cyber Systems",
@@ -1596,16 +1662,16 @@
       "class": "ot"
      },
      {
-      "id": "tsa_pipeline-tsa_pipeline.sd02_access_control-1",
+      "id": "tsa_pipeline-tsa_pipeline.sd02_access_control-2",
       "title": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
       "props": [
        {
         "name": "label",
-        "value": "tsa_pipeline.sd02_access_control#1"
+        "value": "tsa_pipeline.sd02_access_control#2"
        },
        {
         "name": "alt-identifier",
-        "value": "tsa_pipeline.sd02_access_control#1"
+        "value": "tsa_pipeline.sd02_access_control#2"
        },
        {
         "name": "rego-package",
@@ -1621,7 +1687,7 @@
       ],
       "parts": [
        {
-        "id": "tsa_pipeline-tsa_pipeline.sd02_access_control-1_stmt",
+        "id": "tsa_pipeline-tsa_pipeline.sd02_access_control-2_stmt",
         "name": "statement",
         "prose": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s"
        }
@@ -2024,7 +2090,7 @@
      },
      {
       "id": "tsa_pipeline-tsa_pipeline.sd02_assessment_plan-1",
-      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
       "props": [
        {
         "name": "label",
@@ -2050,7 +2116,7 @@
        {
         "id": "tsa_pipeline-tsa_pipeline.sd02_assessment_plan-1_stmt",
         "name": "statement",
-        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked"
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"
@@ -2307,6 +2373,39 @@
     ],
     "controls": [
      {
+      "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-1",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+      "props": [
+       {
+        "name": "label",
+        "value": "tsa_pipeline.sd02_critical_cyber_systems#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tsa_pipeline.sd02_critical_cyber_systems#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd02_critical_cyber_systems"
+       }
+      ],
+      "links": [
+       {
+        "href": "#845e5756-415b-5d4a-8e9a-003efa94aa85",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-1_stmt",
+        "name": "statement",
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none"
+       }
+      ],
+      "class": "ot"
+     },
+     {
       "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-III.A",
       "title": "Critical Cyber Systems have not been identified as defined in Section VII of the Security Directive",
       "props": [
@@ -2435,12 +2534,12 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-II.A.5_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.critical_cyber_systems.none_determination.days_since_effective_date is not a number (got %s), so the 60-day notification cannot be checked"
+        "prose": "evidence missing - input.critical_cyber_systems.none_determination.days_since_effective_date is not a number of 0 or more (got %s), so the 60-day notification cannot be checked"
        },
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-II.A.5_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.critical_cyber_systems.none_determination.days_since_operations_change is not a number (got %s), so the 60-day notification cannot be checked"
+        "prose": "evidence missing - input.critical_cyber_systems.none_determination.days_since_operations_change is not a number of 0 or more (got %s), so the 60-day notification cannot be checked"
        }
       ],
       "class": "ot"
@@ -2512,41 +2611,8 @@
       "class": "ot"
      },
      {
-      "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-1",
-      "title": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
-      "props": [
-       {
-        "name": "label",
-        "value": "tsa_pipeline.sd02_critical_cyber_systems#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "tsa_pipeline.sd02_critical_cyber_systems#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "tsa_pipeline.sd02_critical_cyber_systems"
-       }
-      ],
-      "links": [
-       {
-        "href": "#845e5756-415b-5d4a-8e9a-003efa94aa85",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-1_stmt",
-        "name": "statement",
-        "prose": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s"
-       }
-      ],
-      "class": "ot"
-     },
-     {
       "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-2",
-      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego (package tsa_pipeline.sd02_critical_cyber_systems); see the rule body.",
+      "title": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
       "props": [
        {
         "name": "label",
@@ -2571,6 +2637,39 @@
       "parts": [
        {
         "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-2_stmt",
+        "name": "statement",
+        "prose": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-3",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego (package tsa_pipeline.sd02_critical_cyber_systems); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "tsa_pipeline.sd02_critical_cyber_systems#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tsa_pipeline.sd02_critical_cyber_systems#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd02_critical_cyber_systems"
+       }
+      ],
+      "links": [
+       {
+        "href": "#845e5756-415b-5d4a-8e9a-003efa94aa85",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-3_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego (package tsa_pipeline.sd02_critical_cyber_systems); see the rule body."
        }
@@ -2601,6 +2700,39 @@
      }
     ],
     "controls": [
+     {
+      "id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-1",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+      "props": [
+       {
+        "name": "label",
+        "value": "tsa_pipeline.sd02_implementation_plan#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tsa_pipeline.sd02_implementation_plan#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd02_implementation_plan"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f03c4e16-3099-54e1-b34d-9aaa3c9872cf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-1_stmt",
+        "name": "statement",
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none"
+       }
+      ],
+      "class": "ot"
+     },
      {
       "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-II.B.1",
       "title": "No Cybersecurity Implementation Plan — all covered Owner/Operators must submit one for TSA approval",
@@ -2829,7 +2961,7 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - change '%s' has no numeric duration_days (got %s), so the limit cannot be checked"
+        "prose": "evidence missing - change '%s' has no measured duration_days (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"
@@ -2867,7 +2999,7 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.D_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - permanent change '%s' has no numeric days_since_effective (got %s), so the limit cannot be checked"
+        "prose": "evidence missing - permanent change '%s' has no measured days_since_effective (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"
@@ -2915,22 +3047,22 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.F_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing - denied amendment '%s' has no numeric days_since_denial (got %s), so the limit cannot be checked"
+        "prose": "evidence missing - denied amendment '%s' has no measured days_since_denial (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"
      },
      {
-      "id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-1",
+      "id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-2",
       "title": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
       "props": [
        {
         "name": "label",
-        "value": "tsa_pipeline.sd02_implementation_plan#1"
+        "value": "tsa_pipeline.sd02_implementation_plan#2"
        },
        {
         "name": "alt-identifier",
-        "value": "tsa_pipeline.sd02_implementation_plan#1"
+        "value": "tsa_pipeline.sd02_implementation_plan#2"
        },
        {
         "name": "rego-package",
@@ -2946,7 +3078,7 @@
       ],
       "parts": [
        {
-        "id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-1_stmt",
+        "id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-2_stmt",
         "name": "statement",
         "prose": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s"
        }
@@ -3405,7 +3537,7 @@
      },
      {
       "id": "tsa_pipeline-tsa_pipeline.sd02_incident_response_plan-1",
-      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
       "props": [
        {
         "name": "label",
@@ -3431,7 +3563,7 @@
        {
         "id": "tsa_pipeline-tsa_pipeline.sd02_incident_response_plan-1_stmt",
         "name": "statement",
-        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked"
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"
@@ -3460,6 +3592,39 @@
      }
     ],
     "controls": [
+     {
+      "id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-1",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+      "props": [
+       {
+        "name": "label",
+        "value": "tsa_pipeline.sd02_network_segmentation#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tsa_pipeline.sd02_network_segmentation#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd02_network_segmentation"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f84f4c52-ed90-51a3-9717-009f9743ce30",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-1_stmt",
+        "name": "statement",
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none"
+       }
+      ],
+      "class": "ot"
+     },
      {
       "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-III.B",
       "title": "No documented network segmentation policies and controls designed to prevent operational disruption to the Operational Technology system if the Information Technology system is compromised, or vice ve",
@@ -3707,16 +3872,16 @@
       "class": "ot"
      },
      {
-      "id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-1",
+      "id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-2",
       "title": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
       "props": [
        {
         "name": "label",
-        "value": "tsa_pipeline.sd02_network_segmentation#1"
+        "value": "tsa_pipeline.sd02_network_segmentation#2"
        },
        {
         "name": "alt-identifier",
-        "value": "tsa_pipeline.sd02_network_segmentation#1"
+        "value": "tsa_pipeline.sd02_network_segmentation#2"
        },
        {
         "name": "rego-package",
@@ -3732,7 +3897,7 @@
       ],
       "parts": [
        {
-        "id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-1_stmt",
+        "id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-2_stmt",
         "name": "statement",
         "prose": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s"
        }
@@ -3763,6 +3928,39 @@
      }
     ],
     "controls": [
+     {
+      "id": "tsa_pipeline-tsa_pipeline.sd02_patch_management-1",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+      "props": [
+       {
+        "name": "label",
+        "value": "tsa_pipeline.sd02_patch_management#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tsa_pipeline.sd02_patch_management#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd02_patch_management"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c9e0fbc-1b7b-5df1-ab36-f0eeec03bbaa",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-tsa_pipeline.sd02_patch_management-1_stmt",
+        "name": "statement",
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none"
+       }
+      ],
+      "class": "ot"
+     },
      {
       "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-III.E.1",
       "title": "No patch management strategy ensuring all critical security patches and updates on Critical Cyber Systems are current",
@@ -4395,7 +4593,7 @@
      },
      {
       "id": "tsa_pipeline-tsa_pipeline.sd02_records-3",
-      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+      "title": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
       "props": [
        {
         "name": "label",
@@ -4421,7 +4619,7 @@
        {
         "id": "tsa_pipeline-tsa_pipeline.sd02_records-3_stmt",
         "name": "statement",
-        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked"
+        "prose": "TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"

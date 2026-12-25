@@ -201,7 +201,7 @@ backups_in_approved_jurisdictions if {
 offsite_offenders contains b if {
 	some b in backups
 	regulated_target(b)
-	b.offsite_country
+	"offsite_country" in object.keys(b)
 	not b.offsite_country in approved
 }
 

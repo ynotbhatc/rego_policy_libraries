@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 21
+#     checks: 23
 #     cited: 8
 #     density: sized
 #     basis: size
@@ -65,7 +65,29 @@ _listeners := input.listeners if is_array(input.listeners)
 # EVIDENCE: at least one listener must be reported
 # =============================================================================
 
-listeners_present if count(input.listeners) > 0
+listeners_present if count(_listeners) > 0
+
+# A listener is an object. A row of any other type shows nothing about one of the server's listeners, so each
+# recommendation that is judged listener by listener reports it.
+listener_violations contains violation if {
+	some i, listener in _listeners
+	not _listener_readable(listener)
+	some id in ["2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5", "2.1.6"]
+	violation := sprintf("CIS %s: evidence invalid — listeners[%d] is not a listener object (got %s)", [id, i, type_name(listener)])
+}
+
+_listener_readable(listener) if {
+	is_object(listener)
+	count(listener) > 0
+}
+
+# A service name that is not text cannot be compared with "extproc".
+listener_violations contains violation if {
+	some listener in _listeners
+	some service in object.get(listener, "services", [])
+	not _non_empty_string(service)
+	violation := sprintf("CIS 2.1.1: Listener '%v' evidence invalid — services holds a name that cannot be read", [_name(listener)])
+}
 
 listener_violations contains violation if {
 	not listeners_present

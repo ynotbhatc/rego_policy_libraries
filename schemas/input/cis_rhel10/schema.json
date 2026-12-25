@@ -752,6 +752,15 @@
      "description": "Read in cis_rhel_10.rego."
     }
    }
+  },
+  "ipv6": {
+   "description": "Read in cis_rhel_10.rego.",
+   "type": "object",
+   "properties": {
+    "disabled": {
+     "description": "Read in cis_rhel_10.rego."
+    }
+   }
   }
  },
  "additionalProperties": true,
@@ -848,6 +857,8 @@
   "ansible_facts.systemd_services[].custom",
   "ansible_facts.systemd_services[].name",
   "ansible_facts.systemd_services[].user_directive",
-  "ansible_facts.trusted_registries"
+  "ansible_facts.trusted_registries",
+  "ipv6",
+  "ipv6.disabled"
  ]
 }

@@ -125,15 +125,19 @@ check-no-library-tests:
 	@python3 scripts/check_no_library_test_rules.py
 
 # bad input never passes (#301): empty / missing / null / string-typed input, every input path the module's
-# sources read set to "false" / "true" / "no" / null (no fixture needed), and mutated all-pass fixtures, for every
-# framework entrypoint and every section package with compliance_report / report / compliant; fails on a failure
+# sources read set to "false" / "true" / "no" / null (no fixture needed), and all-pass fixtures damaged at every depth,
+# for every framework entrypoint, every section package with compliance_report / report / compliant, and every rule
+# that only returns a decision (allow, approved, valid ...); fails on a failure
 # not in scripts/bad_input_known_failures.txt or scripts/bad_input_section_known_failures.txt (to fix) and not
 # accepted with a reason in scripts/bad_input_accepted.txt (reviewed and right), and on a listed or accepted
 # entry that no longer fails (the lists only shrink).
 # CONTRIBUTING.md, "Bad input never passes". The unit tests of the check scripts (scripts/tests/) run first.
+# SHARD=2/8 runs one of eight parts, as CI does side by side; the unit tests run with the first part only.
 check-bad-input:
+ifeq ($(filter-out 1,$(firstword $(subst /, ,$(SHARD)))),)
 	@OPA=$(OPA) python3 -m unittest discover -s scripts/tests -q
-	@OPA=$(OPA) python3 scripts/check_bad_input_fails.py --check
+endif
+	@OPA=$(OPA) python3 scripts/check_bad_input_fails.py --check $(if $(SHARD),--shard $(SHARD))
 
 # a policy package that has unit tests keeps them (committed baseline; --update after a deliberate removal). Static.
 check-test-floor:
@@ -174,7 +178,8 @@ check-coverage-static:
 
 # generated files that CI must see current: the no-data test lists every entrypoint; the NIST 800-53 index
 # matches the module and the OSCAL baseline profiles; the PCI DSS evidence_spec blocks match their rule bodies;
-# the Linux STIG collector contract matches the rule tables; standards.yaml matches the module versions;
+# the Linux STIG collector contract matches the rule tables; the Linux STIG modules match gen_rhel9.py (skipped,
+# with the reason on stderr, where the DISA catalogs are not in the checkout); standards.yaml matches the module versions;
 # the input schemas (schemas/input/) match their sources and pass their self-tests; the site catalog's sections
 # hold every policy file once and add up to the README policy count; the crosswalk framework maps match the
 # FedRAMP profiles, the GovRAMP and TX-RAMP maps and indexes match scripts/govramp_baselines.json and
@@ -189,6 +194,7 @@ check-generated: check-no-data check-standards
 	@echo "NIST 800-53 index current; the evaluated-id count stated in the module header and docs matches"
 	@python3 scripts/gen_pci_dss_evidence_spec.py --check
 	@python3 tools/stig_generators/gen_collector_contract.py --check
+	@OPA=$(OPA) python3 tools/stig_generators/check_linux_generated.py
 	@OPA=$(OPA) python3 scripts/gen_input_schemas.py --check
 	@python3 scripts/gen_pages_catalog.py --check
 	@python3 scripts/gen_fedramp_framework_maps.py --check

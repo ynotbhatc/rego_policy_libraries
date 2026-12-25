@@ -402,6 +402,13 @@ default entity_type := "unknown"
 
 entity_type := input.entity_type
 
+# A report that is not compliant has at least one failed control: with the applicability finding alone the report said
+# not compliant with 0 failed.
+_unattributed := 1 if {
+	not compliant
+	count(_control_findings) == 0
+} else := 0
+
 compliance_report := {
 	"framework": "GLBA Safeguards Rule",
 	"regulation": "16 CFR Part 314 (as amended; breach notification effective May 2024)",
@@ -413,11 +420,11 @@ compliance_report := {
 	"total_controls": 34,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": count(_control_findings),
-	"passed_controls": (total_controls - count(_control_findings)) - not_applicable_controls,
+	"failed_controls": count(_control_findings) + _unattributed,
+	"passed_controls": ((total_controls - count(_control_findings)) - not_applicable_controls) - _unattributed,
 	"not_applicable_controls": not_applicable_controls,
 	"input_contract_findings": count(_contract_findings),
-	"counting": "total_controls counts the 34 checks of 16 CFR 314.4(a)-(j), one finding each; the 314.1(b) applicability finding is an input-contract finding, counted in violation_count and not in failed_controls",
+	"counting": "total_controls counts the 34 checks of 16 CFR 314.4(a)-(j), one finding each; the 314.1(b) applicability finding is an input-contract finding, counted in violation_count; when it is the only finding, one control counts as failed, because a report that is not compliant has a failed control",
 }
 
 # ── Counting ─────────────────────────────────────────────────────────────────

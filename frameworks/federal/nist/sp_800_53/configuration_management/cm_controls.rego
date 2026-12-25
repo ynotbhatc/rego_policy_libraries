@@ -91,7 +91,7 @@ _zero_unmet(checks) := {sprintf(c[1], [n]) |
 # Organization-defined frequency (IR-2/IR-3 shape): <base>.days_since_last against <base>.odp.frequency_days.
 _freq_missing(base) := {_path(concat(".", [base, k])) |
 	some k in ["days_since_last", "odp.frequency_days"]
-	not _nonneg(_get(concat(".", [base, k])))
+	not _quantity(k, _get(concat(".", [base, k])))
 }
 
 _overdue(base, what) := {msg |
@@ -255,7 +255,7 @@ _cm2_3_odp := _get("baseline_config.previous_versions.odp.retained_count")
 
 _cm2_3_missing := {_path(p) |
 	some pair in [["baseline_config.previous_versions.retained_count", _cm2_3_obs], ["baseline_config.previous_versions.odp.retained_count", _cm2_3_odp]]
-	not _count_ok(pair[1])
+	not _whole_quantity(pair[0], pair[1])
 	p := pair[0]
 }
 
@@ -567,7 +567,7 @@ _cm3_1_period := _get("change_control.automation.odp.time_period_days")
 
 _cm3_1_num_missing := {_path(p) |
 	some pair in [["change_control.automation.highlight_after_days", _cm3_1_highlight], ["change_control.automation.odp.time_period_days", _cm3_1_period]]
-	not _nonneg(pair[1])
+	not _quantity(pair[0], pair[1])
 	p := pair[0]
 }
 
@@ -766,4 +766,21 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A quantity below `odp` is the organization's own period or count: 0 is none, so it must be above 0.
+_quantity(p, x) if {
+	_nonneg(x)
+	not "odp" in split(p, ".")
+}
+
+_quantity(_, x) if {
+	_nonneg(x)
+	is_number(x)
+	x > 0
+}
+
+_whole_quantity(p, x) if {
+	_quantity(p, x)
+	_count_ok(x)
 }

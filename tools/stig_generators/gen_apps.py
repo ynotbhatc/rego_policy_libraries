@@ -7,9 +7,10 @@ Input contracts documented per module header; DBMS/network rules that are
 inherently organizational are modeled as explicit attestation booleans —
 named for what a human verified, never silently passed.
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_k8s import ALIAS_TMPL
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "benchmarks", "stig")
 CATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogs")
@@ -263,6 +264,8 @@ def main():
              "}"]
         open(os.path.join(outdir, "tests", f"test_stig_{key}.rego"), "w").write("\n".join(t) + "\n")
         open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(ALIAS_TMPL.format(pkg=cfg["pkg"]))
+        subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+        guard_evidence(outdir)
         print(f"{key}: {len(cfg['rules'])} rules ({cat1}/{total_cat1} CAT I) of {total}")
 
 if __name__ == "__main__":

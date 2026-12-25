@@ -49,11 +49,18 @@ test_last_change_null_is_aging_off_and_a_missing_key_is_not_read if {
 	findings("pam", json.patch(fx, [{"op": "remove", "path": p}])) > 0
 }
 
-test_number_given_as_string_or_other_type_does_not_pass if {
+test_number_given_as_other_text_or_type_does_not_pass if {
 	every f in number_facts {
-		every bad in [b | some b in [f[2], "abc", "", null, true, [1], to_number(f[2]) + 0.5]; not _aging_off(f[1], b)] {
+		every bad in [b | some b in [concat("", ["0", f[2]]), concat("", [f[2], " "]), "abc", "", null, true, [1], to_number(f[2]) + 0.5]; not _aging_off(f[1], b)] {
 			findings(f[0], json.patch(fx, [{"op": "replace", "path": f[1], "value": bad}])) > 0
 		}
+	}
+}
+
+# the plain decimal text of the number states the same number: an Ansible template sends it that way
+test_number_given_as_its_plain_text_passes if {
+	every f in number_facts {
+		findings(f[0], json.patch(fx, [{"op": "replace", "path": f[1], "value": f[2]}])) == 0
 	}
 }
 

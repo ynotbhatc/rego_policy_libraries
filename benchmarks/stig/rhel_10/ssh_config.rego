@@ -591,14 +591,16 @@ finding_rhel_10_700660 := {
 }
 
 # RHEL-10-700930 | V-281296 | CAT II
-# ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree
+# ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree; DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600
 missing_rhel_10_700930 := [concat(".", p) | some p in [["sshd_config_files", "ClientAliveInterval"], ["sshd_runtime", "clientaliveinterval"]]; not _collected(p)]
 
 default ssh_client_alive_interval_ok := false
 
 ssh_client_alive_interval_ok if {
 	count(missing_rhel_10_700930) == 0
+	_r10_whole(_r10_ssh_first("ClientAliveInterval")) >= 1
 	_r10_whole(_r10_ssh_first("ClientAliveInterval")) <= 600
+	_r10_whole(_r10_ssh_runtime("ClientAliveInterval")) >= 1
 	_r10_whole(_r10_ssh_runtime("ClientAliveInterval")) <= 600
 }
 
@@ -612,7 +614,7 @@ else := sprintf("%s: evidence missing — %s not collected", ["RHEL-10-700930", 
 
 else := sprintf("%s: evidence invalid — ClientAliveInterval is not a whole number (digits only) in the first drop-in value or in the sshd -T output", ["RHEL-10-700930"]) if _r10_alive_interval_invalid
 
-else := "RHEL-10-700930: check failed — ClientAliveInterval must be 600 or less in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
+else := "RHEL-10-700930: check failed — ClientAliveInterval must be 1 to 600 (0 turns the check off) in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
 
 finding_rhel_10_700930 := {
 	"vuln_id": "V-281296",
@@ -625,27 +627,130 @@ finding_rhel_10_700930 := {
 	"fix_text": "Set ClientAliveInterval 600 in /etc/ssh/sshd_config.d/10-stig.conf (sorting before 50-redhat.conf) and restart sshd",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "sshd_config_files.ClientAliveCountMax[]" if {
+	some v1 in input.sshd_config_files.ClientAliveCountMax
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.ClientAliveInterval[]" if {
+	some v1 in input.sshd_config_files.ClientAliveInterval
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.HostbasedAuthentication[]" if {
+	some v1 in input.sshd_config_files.HostbasedAuthentication
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.IgnoreRhosts[]" if {
+	some v1 in input.sshd_config_files.IgnoreRhosts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.IgnoreUserKnownHosts[]" if {
+	some v1 in input.sshd_config_files.IgnoreUserKnownHosts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.PermitEmptyPasswords[]" if {
+	some v1 in input.sshd_config_files.PermitEmptyPasswords
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.PermitRootLogin[]" if {
+	some v1 in input.sshd_config_files.PermitRootLogin
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.PrintLastLog[]" if {
+	some v1 in input.sshd_config_files.PrintLastLog
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.StrictModes[]" if {
+	some v1 in input.sshd_config_files.StrictModes
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.X11Forwarding[]" if {
+	some v1 in input.sshd_config_files.X11Forwarding
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sshd_config_files.X11Forwarding[].file" if {
+	some v1 in input.sshd_config_files.X11Forwarding
+	not "file" in object.keys(v1)
+}
+
+_unreadable contains "sshd_config_files.X11Forwarding[].value" if {
+	some v1 in input.sshd_config_files.X11Forwarding
+	not "value" in object.keys(v1)
+}
+
+_unreadable contains "sshd_runtime[]" if {
+	some v1 in input.sshd_runtime
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"sshd_config_files.ClientAliveCountMax[]": {"RHEL-10-700660"},
+	"sshd_config_files.ClientAliveInterval[]": {"RHEL-10-700930"},
+	"sshd_config_files.HostbasedAuthentication[]": {"RHEL-10-700630"},
+	"sshd_config_files.IgnoreRhosts[]": {"RHEL-10-700530"},
+	"sshd_config_files.IgnoreUserKnownHosts[]": {"RHEL-10-700540"},
+	"sshd_config_files.PermitEmptyPasswords[]": {"RHEL-10-700610"},
+	"sshd_config_files.PermitRootLogin[]": {"RHEL-10-700620"},
+	"sshd_config_files.PrintLastLog[]": {"RHEL-10-700570"},
+	"sshd_config_files.StrictModes[]": {"RHEL-10-700560"},
+	"sshd_config_files.X11Forwarding[]": {"RHEL-10-700550"},
+	"sshd_config_files.X11Forwarding[].file": {"RHEL-10-700550"},
+	"sshd_config_files.X11Forwarding[].value": {"RHEL-10-700550"},
+	"sshd_runtime[]": {"RHEL-10-700530", "RHEL-10-700540", "RHEL-10-700550", "RHEL-10-700560", "RHEL-10-700570", "RHEL-10-700610", "RHEL-10-700620", "RHEL-10-700630", "RHEL-10-700660", "RHEL-10-700930"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_10_600640,
-	finding_rhel_10_300040,
-	finding_rhel_10_300060,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_600640,
+		finding_rhel_10_300040,
+		finding_rhel_10_300060,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_10_700610,
-	finding_rhel_10_700620,
-	finding_rhel_10_700630,
-	finding_rhel_10_700530,
-	finding_rhel_10_700540,
-	finding_rhel_10_700550,
-	finding_rhel_10_700560,
-	finding_rhel_10_700570,
-	finding_rhel_10_700660,
-	finding_rhel_10_700930,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_700610,
+		finding_rhel_10_700620,
+		finding_rhel_10_700630,
+		finding_rhel_10_700530,
+		finding_rhel_10_700540,
+		finding_rhel_10_700550,
+		finding_rhel_10_700560,
+		finding_rhel_10_700570,
+		finding_rhel_10_700660,
+		finding_rhel_10_700930,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

@@ -849,19 +849,177 @@ default status_r_f5bi_dn_300039 := "Open"
 
 status_r_f5bi_dn_300039 := "Not_a_Finding" if r_f5bi_dn_300039
 
-findings := [
-	finding_r_f5bi_dn_300011,
-	finding_r_f5bi_dn_300012,
-	finding_r_f5bi_dn_300013,
-	finding_r_f5bi_dn_300014,
-	finding_r_f5bi_dn_300015,
-	finding_r_f5bi_dn_300016,
-	finding_r_f5bi_dn_300017,
-	finding_r_f5bi_dn_300020,
-	finding_r_f5bi_dn_300028,
-	finding_r_f5bi_dn_300030,
-	finding_r_f5bi_dn_300036,
-	finding_r_f5bi_dn_300039,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "bigip.dns.dnssec_zones[].key_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	some v2 in v1.key_signing_keys
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "bigip.dns.dnssec_zones[].key_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	some v2 in v1.key_signing_keys
+	trim_space(v2) == ""
+}
+
+_unreadable contains "bigip.dns.dnssec_zones[].key_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	count(v1.key_signing_keys) > 0
+	every x in v1.key_signing_keys {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "bigip.dns.dnssec_zones[].zone_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	some v2 in v1.zone_signing_keys
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "bigip.dns.dnssec_zones[].zone_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	some v2 in v1.zone_signing_keys
+	trim_space(v2) == ""
+}
+
+_unreadable contains "bigip.dns.dnssec_zones[].zone_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	count(v1.zone_signing_keys) > 0
+	every x in v1.zone_signing_keys {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
+_unreadable contains "bigip.dns.listeners[]" if {
+	some v1 in input.bigip.dns.listeners
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.dns.listeners[].profile" if {
+	some v1 in input.bigip.dns.listeners
+	not "profile" in object.keys(v1)
+}
+
+_unreadable contains "bigip.dns.profiles[]" if {
+	some v1 in input.bigip.dns.profiles
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.dns.profiles[].enable_cache" if {
+	some v1 in input.bigip.dns.profiles
+	not "enable_cache" in object.keys(v1)
+}
+
+_unreadable contains "bigip.dns.profiles[].enable_dnssec" if {
+	some v1 in input.bigip.dns.profiles
+	not "enable_dnssec" in object.keys(v1)
+}
+
+_unreadable contains "bigip.dns.profiles[].use_local_bind" if {
+	some v1 in input.bigip.dns.profiles
+	not "use_local_bind" in object.keys(v1)
+}
+
+_unreadable contains "bigip.dns.root_hints_ns" if {
+	v := input.bigip.dns.root_hints_ns
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.dns.root_hints_ns[]" if {
+	some v1 in input.bigip.dns.root_hints_ns
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "bigip.dns.root_hints_ns[]" if {
+	some v1 in input.bigip.dns.root_hints_ns
+	trim_space(v1) == ""
+}
+
+_unreadable contains "bigip.dns.zonerunner_zones[]" if {
+	some v1 in input.bigip.dns.zonerunner_zones
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "bigip.dns.zonerunner_zones[]" if {
+	some v1 in input.bigip.dns.zonerunner_zones
+	trim_space(v1) == ""
+}
+
+_unreadable contains "site.approved_zone_transfer_clients" if {
+	v := input.site.approved_zone_transfer_clients
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.approved_zone_transfer_clients[]" if {
+	some v1 in input.site.approved_zone_transfer_clients
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.approved_zone_transfer_clients[]" if {
+	some v1 in input.site.approved_zone_transfer_clients
+	trim_space(v1) == ""
+}
+
+_unreadable contains "site.authoritative_listeners[]" if {
+	some v1 in input.site.authoritative_listeners
+	not type_name(v1) in {"number", "string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"bigip.dns.dnssec_zones[].key_signing_keys": {"F5BI-DN-300013"},
+	"bigip.dns.dnssec_zones[].key_signing_keys[]": {"F5BI-DN-300013"},
+	"bigip.dns.dnssec_zones[].zone_signing_keys": {"F5BI-DN-300013"},
+	"bigip.dns.dnssec_zones[].zone_signing_keys[]": {"F5BI-DN-300013"},
+	"bigip.dns.listeners[]": {"F5BI-DN-300011", "F5BI-DN-300028"},
+	"bigip.dns.listeners[].profile": {"F5BI-DN-300011", "F5BI-DN-300028"},
+	"bigip.dns.profiles[]": {"F5BI-DN-300011", "F5BI-DN-300028"},
+	"bigip.dns.profiles[].enable_cache": {"F5BI-DN-300011"},
+	"bigip.dns.profiles[].enable_dnssec": {"F5BI-DN-300028"},
+	"bigip.dns.profiles[].use_local_bind": {"F5BI-DN-300011"},
+	"bigip.dns.root_hints_ns": {"F5BI-DN-300015"},
+	"bigip.dns.root_hints_ns[]": {"F5BI-DN-300015"},
+	"bigip.dns.zonerunner_zones": {"F5BI-DN-300015"},
+	"bigip.dns.zonerunner_zones[]": {"F5BI-DN-300015"},
+	"site.approved_zone_transfer_clients": {"F5BI-DN-300014"},
+	"site.approved_zone_transfer_clients[]": {"F5BI-DN-300014"},
+	"site.authoritative_listeners": {"F5BI-DN-300011"},
+	"site.authoritative_listeners[]": {"F5BI-DN-300011"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_f5bi_dn_300011,
+		finding_r_f5bi_dn_300012,
+		finding_r_f5bi_dn_300013,
+		finding_r_f5bi_dn_300014,
+		finding_r_f5bi_dn_300015,
+		finding_r_f5bi_dn_300016,
+		finding_r_f5bi_dn_300017,
+		finding_r_f5bi_dn_300020,
+		finding_r_f5bi_dn_300028,
+		finding_r_f5bi_dn_300030,
+		finding_r_f5bi_dn_300036,
+		finding_r_f5bi_dn_300039,
+	]
 ]
 
 default compliant := false

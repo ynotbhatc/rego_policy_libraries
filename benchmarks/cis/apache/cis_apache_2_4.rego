@@ -187,7 +187,7 @@ default _modules_collected := false
 _modules_collected if {
 	is_array(input.apache.modules)
 	count(input.apache.modules) > 0
-	every m in input.apache.modules { is_string(m) }
+	every m in input.apache.modules { _nonblank(m) }
 }
 
 default _dirs_collected := false
@@ -195,7 +195,47 @@ default _dirs_collected := false
 _dirs_collected if {
 	is_array(input.apache.directories)
 	count(input.apache.directories) > 0
-	every x in input.apache.directories { is_string(x.path) }
+	every x in input.apache.directories { _dir_readable(x) }
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# a <Directory> path is a full path or a wild-card string (Unix "/...", Windows "C:/..."), or with "~" a regular
+# expression (core documentation, <Directory>); other text is not a directory, and it must not decide whether the
+# block is the root one
+_dir_path(p) if {
+	_nonblank(p)
+	regex.match(`^"?(/|~|[A-Za-z]:[/\\])`, trim_space(p))
+}
+
+# a <Directory> block: its path, and every list it carries is readable. A key that is absent means the block does not
+# set the directive; null, a blank member or a value of another type is not "not set", it cannot be read.
+_dir_readable(x) if {
+	_dir_path(x.path)
+	every k in ["options", "allow_override", "allow_override_list", "require", "allow", "deny", "allow_methods"] {
+		_words_or_absent(x, k)
+	}
+	_limit_except_readable(object.get(x, "limit_except", null))
+}
+
+_words_or_absent(x, k) if not k in object.keys(x)
+
+_words_or_absent(x, k) if _nonblank(x[k])
+
+_words_or_absent(x, k) if {
+	is_array(x[k])
+	every w in x[k] { _nonblank(w) }
+}
+
+# no <LimitExcept> in the block, or one with the list of its methods
+_limit_except_readable(null)
+
+_limit_except_readable(le) if {
+	is_array(le.methods)
+	every w in le.methods { _nonblank(w) }
 }
 
 # ── directives ───────────────────────────────────────────────────────────────
@@ -457,7 +497,7 @@ _vhost_inherits_rewrite(v) if {
 # a Listen that names an address (not a bare port, not all-zeros, not a wildcard)
 _listen_has_address(l) if {
 	t := _first(l)
-	not regex.match(`^[0-9]+$`, t)
+	regex.match(`^(\[[0-9A-Fa-f:.%\w]+\]|[^:\s]+):[0-9]+$`, t)
 	not startswith(t, "0.0.0.0")
 	not startswith(t, "[::]")
 	not startswith(t, "*")
@@ -635,17 +675,44 @@ _fs_component(p) if regex.match(`^(ecdhe|dhe|eecdh|edh)[-+]`, p)
 # ── misc directives ──────────────────────────────────────────────────────────
 _etag_ok(v) if every t in _tokens(lower(v)) { not t in {"all", "inode", "+inode"} }
 
-# the maximum of each header= / body= RequestReadTimeout setting ("20-40" -> 40, "40" -> 40)
-_rrt_max(kind) := {m |
+# RequestReadTimeout settings: <stage>=<seconds>[-<max seconds>][,MinRate=<bytes per second>]; nothing else can be read
+_rrt_form := `^(handshake|header|body)=([0-9]+)(?:-([0-9]+))?(?:,minrate=([0-9]+))?$`
+
+_rrt_readable if {
+	every v in _dv("RequestReadTimeout") {
+		count(_tokens(v)) > 0
+		every t in _tokens(v) { regex.match(_rrt_form, lower(t)) }
+	}
+}
+
+# every setting of one stage, as [whole, stage, seconds, max seconds or "", rate or ""]
+_rrt_settings(stage) := [m |
 	some v in _dv("RequestReadTimeout")
 	some t in _tokens(v)
-	lt := lower(t)
-	pre := concat("", [kind, "="])
-	startswith(lt, pre)
-	spec := split(trim_prefix(lt, pre), ",")[0]
-	parts := split(spec, "-")
-	m := to_number(parts[count(parts) - 1])
+	m := regex.find_all_string_submatch_n(_rrt_form, lower(t), 1)[0]
+	m[1] == stage
+]
+
+# 0 means no limit (mod_reqtimeout), so it never passes. With MinRate and no maximum the timeout grows with the data
+# received and has no upper bound: the header setting must state the maximum. For the body the benchmark's own
+# recommended and default value is body=20,MinRate=500, so there the stated seconds are what is compared.
+_rrt_within(m, limit) if {
+	to_number(m[2]) > 0
+	m[3] != ""
+	to_number(m[3]) > 0
+	to_number(m[3]) <= limit
 }
+
+_rrt_within(m, limit) if {
+	to_number(m[2]) > 0
+	m[3] == ""
+	_rrt_bounded(m)
+	to_number(m[2]) <= limit
+}
+
+_rrt_bounded(m) if m[4] == ""
+
+_rrt_bounded(m) if m[1] == "body"
 
 _approved_booleans := {b | some b in input.apache.selinux.approved_httpd_booleans}
 
@@ -2260,6 +2327,7 @@ default r_7_10 := false
 
 r_7_10 if {
 	count(_dv("SSLStaplingCache")) > 0
+	every v in _dv("SSLStaplingCache") { regex.match(`^[a-z]+:.+`, v) }
 	_everywhere_ssl("SSLUseStapling", "on")
 }
 
@@ -2534,7 +2602,8 @@ default r_9_5 := false
 
 r_9_5 if {
 	_mod("reqtimeout")
-	every m in _rrt_max("header") { m <= 40 }
+	_rrt_readable
+	every m in _rrt_settings("header") { _rrt_within(m, 40) }
 }
 
 default e_9_5 := false
@@ -2560,7 +2629,8 @@ default r_9_6 := false
 
 r_9_6 if {
 	_mod("reqtimeout")
-	every m in _rrt_max("body") { m <= 20 }
+	_rrt_readable
+	every m in _rrt_settings("body") { _rrt_within(m, 20) }
 }
 
 default e_9_6 := false

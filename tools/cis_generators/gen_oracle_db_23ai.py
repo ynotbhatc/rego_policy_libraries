@@ -30,11 +30,11 @@ def param_in(name, vals, fx):
     s = ", ".join(f'"{v.upper()}"' for v in vals)
     return ([f'upper(input.oracle.parameters["{name}"]) in {{{s}}}'], [(f"oracle.parameters.{name}", fx)])
 
-def param_not(name, bad, fx):          # parameter may be unset; if set it must not equal `bad`
-    return (['is_object(input.oracle.parameters)', f'upper(object.get(input.oracle.parameters, "{name}", "")) != "{bad.upper()}"'], [(f"oracle.parameters.{name}", fx)])
+def param_not(name, bad, fx):  # V$PARAMETER lists every parameter: an absent one was not collected
+    return (['is_object(input.oracle.parameters)', f'upper(input.oracle.parameters.{name}) in {{"PARTIAL", "NONE"}}'], [(f"oracle.parameters.{name}", fx)])
 
 def param_empty(name):
-    return (['is_object(input.oracle.parameters)', f'object.get(input.oracle.parameters, "{name}", "") == ""'], [(f"oracle.parameters.{name}", "")])
+    return (['is_object(input.oracle.parameters)', f'input.oracle.parameters.{name} == ""'], [(f"oracle.parameters.{name}", "")])
 
 def param_le(name, n, fx):
     return ([f'to_number(input.oracle.parameters["{name}"]) <= {n}'], [(f"oracle.parameters.{name}", fx)])
@@ -42,11 +42,15 @@ def param_le(name, n, fx):
 def sqlnet_eq(name, val):
     return (['is_object(input.oracle.sqlnet)', f'upper(input.oracle.sqlnet["{name}"]) == "{val.upper()}"'], [(["oracle", "sqlnet", name], val)])
 
+def _not_on(section, name):
+    return f"_no_weak_algorithms({section})" if name == "ALLOWED_WEAK_CERT_ALGORITHMS" else f'_switch_off({section}, "{name}")'
+
+
 def sqlnet_not_true(name):                # absent is compliant, but only when sqlnet.ora was collected
-    return (['is_object(input.oracle.sqlnet)', f'upper(object.get(input.oracle.sqlnet, "{name}", "FALSE")) != "TRUE"'], [])
+    return (['is_object(input.oracle.sqlnet)', _not_on("input.oracle.sqlnet", name)], [])
 
 def listener_not_true(name):
-    return (['is_object(input.oracle.listener_ora)', f'upper(object.get(input.oracle.listener_ora, "{name}", "FALSE")) != "TRUE"'], [])
+    return (['is_object(input.oracle.listener_ora)', _not_on("input.oracle.listener_ora", name)], [])
 
 def profile_le(res, n, fx):
     return ([f'profiles_every_le("{res}", {n})'], [(f"oracle.profiles.ORA_STIG_PROFILE.{res}", fx)])
@@ -84,19 +88,74 @@ def audit_opts(names):
 
 HELPERS = """
 # ── helpers ──────────────────────────────────────────────────────────────────
+# a profile or parameter number: a JSON number or its decimal text, never negative; null, a boolean and other text are no
+# number (to_number(null) is 0, to_number(true) is 1)
+_num(v) := v if {
+	is_number(v)
+	v >= 0
+}
+
+_num(v) := to_number(trim_space(v)) if {
+	is_string(v)
+	regex.match(`^\\s*([0-9]+(\\.[0-9]*)?|\\.[0-9]+)\\s*$`, v)
+}
+
+# a sqlnet.ora / listener.ora switch that must not be on: not set, or one of the words Oracle reads as false
+_switch_off(section, name) if count(_values_of(section, name)) == 0
+
+_switch_off(section, name) if {
+	vs := _values_of(section, name)
+	count(vs) == 1
+	every v in vs {
+		is_string(v)
+		upper(trim_space(v)) in {"FALSE", "OFF", "NO", "0"}
+	}
+}
+
+# every value given under the name, in any spelling of it: sqlnet.ora and listener.ora names are case-insensitive, and
+# two spellings with different values cannot be read as one setting
+_values_of(section, name) := {v | some k, v in section; upper(k) == name}
+
+# ALLOWED_WEAK_CERT_ALGORITHMS lists algorithms (MD5, SHA1): only not set, or NONE, allows none
+_no_weak_algorithms(section) if count(_values_of(section, "ALLOWED_WEAK_CERT_ALGORITHMS")) == 0
+
+_no_weak_algorithms(section) if {
+	vs := _values_of(section, "ALLOWED_WEAK_CERT_ALGORITHMS")
+	count(vs) == 1
+	every v in vs {
+		is_string(v)
+		trim(upper(v), "() ") == "NONE"
+	}
+}
+
+# a collected list of grants: each row names what is granted. A row without it would drop out of every check
+_grants_readable(kind) if {
+	is_array(input.oracle.grants[kind])
+	every g in input.oracle.grants[kind] {
+		every k in _grant_fields[kind] { _text(g[k]) }
+	}
+}
+
+_grant_fields := {"sys_privs": ["privilege"], "role_privs": ["granted_role"], "tab_privs": ["owner", "table_name", "privilege"]}
+
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
 # Profiles: every profile the collector reports must satisfy the limit (DEFAULT resolved by the collector
 # to the DEFAULT profile's value, as the benchmark's own DECODE does; UNLIMITED fails numeric comparisons).
 profiles_every_le(resource, max) if {
 	count(input.oracle.profiles) > 0
 	every _, p in input.oracle.profiles {
-		to_number(p[resource]) <= max
+		_num(p[resource]) <= max
 	}
 }
 
 profiles_every_ge(resource, min) if {
 	count(input.oracle.profiles) > 0
 	every _, p in input.oracle.profiles {
-		to_number(p[resource]) >= min
+		_num(p[resource]) >= min
 	}
 }
 
@@ -143,17 +202,17 @@ _admin_option(g) if {
 }
 
 no_unauthorized_sys_priv(priv) if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 	count([g | some g in input.oracle.grants.sys_privs; g.privilege == priv; _unauthorized(g)]) == 0
 }
 
 no_unauthorized_sys_priv_like(frag) if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 	count([g | some g in input.oracle.grants.sys_privs; contains(g.privilege, frag); _unauthorized(g)]) == 0
 }
 
 no_unauthorized_role(r) if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 	count([g | some g in input.oracle.grants.role_privs; g.granted_role == r; _unauthorized(g)]) == 0
 }
 """
@@ -192,11 +251,11 @@ RULES = {
     "5.4": audit_opts(["EXPORT"]),
     "5.5": (['every u in {"SYS", "SYSBACKUP", "SYSDG", "SYSKM", "SYSRAC", "PUBLIC"} { u in input.oracle.audit.all_actions_audited_users }'],
             [("oracle.audit.all_actions_audited_users", ["SYS", "SYSBACKUP", "SYSDG", "SYSKM", "SYSRAC", "PUBLIC"])]),
-    "6.1.1": sys_priv_like("ANY"), "6.1.2": (['is_array(input.oracle.grants.sys_privs)', 'count([g | some g in input.oracle.grants.sys_privs; _admin_option(g); _unauthorized(g)]) == 0', 'count([g | some g in object.get(input, ["oracle", "grants", "role_privs"], []); _admin_option(g); _unauthorized(g)]) == 0'], []),
+    "6.1.1": sys_priv_like("ANY"), "6.1.2": (['_grants_readable("sys_privs")', 'count([g | some g in input.oracle.grants.sys_privs; _admin_option(g); _unauthorized(g)]) == 0', 'count([g | some g in object.get(input, ["oracle", "grants", "role_privs"], []); _admin_option(g); _unauthorized(g)]) == 0'], []),
     "6.1.3": (['no_unauthorized_sys_priv("EXPORT FULL DATABASE")', 'no_unauthorized_sys_priv("IMPORT FULL DATABASE")'], []),
     "6.1.4": sys_priv("CREATE EXTERNAL JOB"), "6.1.5": sys_priv("BECOME USER"), "6.1.6": sys_priv("TEXT DATASTORE ACCESS"),
     "6.1.8": sys_priv("LOGMINING"), "6.1.9": sys_priv("ALTER SYSTEM"), "6.1.10": sys_priv("CREATE LIBRARY"),
-    "6.1.11": (['is_array(input.oracle.grants.sys_privs)', 'count([g | some g in input.oracle.grants.sys_privs; _unauthorized(g)]) == 0'], []),
+    "6.1.11": (['_grants_readable("sys_privs")', 'count([g | some g in input.oracle.grants.sys_privs; _unauthorized(g)]) == 0'], []),
     "6.2.1": role("DBA"), "6.2.2": role("EXP_FULL_DATABASE"), "6.2.3": role("IMP_FULL_DATABASE"), "6.2.4": role("DATAPUMP_EXP_FULL_DATABASE"),
     "6.2.5": role("DATAPUMP_IMP_FULL_DATABASE"), "6.2.6": role("DV_ADMIN"), "6.2.7": role("DV_AUDIT_CLEANUP"), "6.2.8": role("OLAP_DBA"),
     "6.2.9": role("LBAC_DBA"), "6.2.10": role("JAVA_ADMIN"), "6.2.11": role("JAVASYSPRIVS"), "6.2.12": role("LOGSTDBY_ADMINISTRATOR"),
@@ -204,7 +263,7 @@ RULES = {
     "6.2.17": role("DV_POLICY_OWNER"), "6.2.18": role("AUDIT_ADMIN"), "6.2.19": role("AUDIT_VIEWER"), "6.2.20": role("PDB_DBA"),
     "6.2.21": role("SELECT_CATALOG_ROLE"), "6.2.22": role("EXECUTE_CATALOG_ROLE"),
     "6.3.1": attest("oracle.attest.schema_privileges_reviewed"),
-    "6.4.1": (['is_array(input.oracle.grants.tab_privs)', f'count([g | some g in input.oracle.grants.tab_privs; g.owner == "SYS"; g.table_name in {json.dumps(SENSITIVE_TABLES)}; g.privilege == "ALL"]) == 0'], []),
+    "6.4.1": (['_grants_readable("tab_privs")', f'count([g | some g in input.oracle.grants.tab_privs; g.owner == "SYS"; g.table_name in {json.dumps(SENSITIVE_TABLES)}; g.privilege == "ALL"]) == 0'], []),
     "6.5.1": attest("oracle.attest.column_privileges_reviewed"), "6.6.1": attest("oracle.attest.proxy_user_privileges_reviewed"),
     "6.7.1": attest("oracle.attest.custom_java_privileges_reviewed"), "6.8.1": attest("oracle.attest.directory_object_access_reviewed"),
 }

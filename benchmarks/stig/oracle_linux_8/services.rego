@@ -353,20 +353,57 @@ finding_ol08_00_040002 := {
 	"fix_text": "Remove sendmail: yum remove sendmail",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "ftpd_packages" if {
+	v := input.ftpd_packages
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "packages" if {
+	v := input.packages
+	not type_name(v) in {"object"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"ftpd_packages": {"OL08-00-040360"},
+	"packages": {"OL08-00-040000", "OL08-00-040002", "OL08-00-040070", "OL08-00-040190", "OL08-00-040350"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_ol08_00_040000,
-	finding_ol08_00_040190,
-	finding_ol08_00_040360,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_040000,
+		finding_ol08_00_040190,
+		finding_ol08_00_040360,
+	]
 ]
 
-cat_ii_findings := [
-	finding_ol08_00_040070,
-	finding_ol08_00_040350,
-	finding_ol08_00_040002,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_040070,
+		finding_ol08_00_040350,
+		finding_ol08_00_040002,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

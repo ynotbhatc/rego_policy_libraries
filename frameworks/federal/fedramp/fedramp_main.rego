@@ -6,14 +6,14 @@
 #   source: fedramp
 #   domains: [us-federal, cloud]
 #   coverage:
-#     checks: 60
+#     checks: 61
 #     cited: 14
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package fedramp
 
 import rego.v1
@@ -228,7 +228,7 @@ violation_authorization contains msg if {
 
 violation_authorization contains msg if {
 	_auth.fedramp_authorized == true
-	not _auth.authorization_type in {"ATO", "P-ATO"}
+	not object.get(_auth, "authorization_type", null) in {"ATO", "P-ATO"}
 	msg := sprintf(
 		"FedRAMP CA-6: Authorization type '%v' is not valid. Must be ATO (agency authorization) or P-ATO (provisional authorization).",
 		[object.get(_auth, "authorization_type", "not collected")],
@@ -604,6 +604,14 @@ violation_conmon contains msg if {
 default kev_assessed := false
 
 kev_assessed if is_array(object.get(_cm, "kev_findings", null))
+
+# Left out is "not assessed"; sent as null, a text or an object it is evidence that cannot be read.
+violation_conmon contains msg if {
+	some field, value in _cm
+	field == "kev_findings"
+	not is_array(value)
+	msg := sprintf("FedRAMP RA-5: evidence invalid — input.continuous_monitoring.kev_findings is not a list (got %s)", [type_name(value)])
+}
 
 _today_ns := _date_ns(input.assessment_date)
 

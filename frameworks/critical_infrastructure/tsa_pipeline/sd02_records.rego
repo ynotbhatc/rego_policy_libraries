@@ -231,8 +231,8 @@ _required_numbers := [
 violations contains msg if {
 	some [path, paragraph] in _required_numbers
 	value := object.get(facts, path, null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked", [paragraph, concat(".", path), type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked", [paragraph, concat(".", path), _got(value)])
 }
 
 # ---------------------------------------------------------------------------
@@ -240,6 +240,16 @@ violations contains msg if {
 # absent, null or not a boolean fails its check, and the finding names the
 # evidence problem.
 # ---------------------------------------------------------------------------
+
+# A measurement: a number, and not a negative one.
+_measured(value) if {
+	is_number(value)
+	value >= 0
+}
+
+_got(value) := sprintf("%v", [value]) if {
+	is_number(value)
+} else := type_name(value)
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

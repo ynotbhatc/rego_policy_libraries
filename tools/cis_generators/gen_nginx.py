@@ -52,6 +52,7 @@ C = [
          rm("/nginx/package/update_available")),
     att("2.1.1", "dynamic_modules_reviewed"),
     fact("2.2.1", [f"is_string({N}.user.name)", f"is_number({N}.user.uid)", f"is_array({N}.user.groups)",
+                   f'every g in {N}.user.groups {{ is_string(g); trim_space(g) != "" }}',
                    f"is_boolean({N}.user.sudo_allowed)"], "nginx.user.{name,uid,groups,sudo_allowed}",
          [f'not {N}.user.name in {{"", "root"}}', f"{N}.user.uid != 0",
           f'count({{lower(g) | some g in {N}.user.groups}} & {{"root", "wheel", "sudo"}}) == 0',
@@ -124,24 +125,24 @@ C = [
     cfg("4.1.4", ['_tls13_only("ssl_protocols")', '_proxy_protocols_ok'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"])),
     cfg("4.1.5", ['_tls13_only("ssl_protocols")'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"])),
     cfg("4.1.6", ['_tls13_only("ssl_protocols")'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"]),
-        ok2=['count(_dv("ssl_dhparam")) > 0']),
-    cfg("4.1.7", ['_all_on("ssl_stapling")', '_all_on("ssl_stapling_verify")', 'count(_dv("ssl_trusted_certificate")) > 0',
-                  'count(_dv("resolver")) > 0'], rm("/nginx/directives/resolver")),
+        ok2=['_set("ssl_dhparam")']),
+    cfg("4.1.7", ['_all_on("ssl_stapling")', '_all_on("ssl_stapling_verify")', '_set("ssl_trusted_certificate")',
+                  '_set("resolver")'], rm("/nginx/directives/resolver")),
     cfg("4.1.8", ['some h in _dv("add_header")', "_hsts_ok(h)"],
         d("add_header", ['Strict-Transport-Security "max-age=300" always'])),
-    cfg("4.1.9", ['count(_dv("proxy_ssl_certificate")) > 0', 'count(_dv("proxy_ssl_certificate_key")) > 0'],
+    cfg("4.1.9", ['_set("proxy_ssl_certificate")', '_set("proxy_ssl_certificate_key")'],
         rm("/nginx/directives/proxy_ssl_certificate")),
-    cfg("4.1.10", ['_all_on("proxy_ssl_verify")', 'count(_dv("proxy_ssl_trusted_certificate")) > 0',
-                   'count(_dv("proxy_ssl_name")) > 0'], d("proxy_ssl_verify", ["off"])),
+    cfg("4.1.10", ['_all_on("proxy_ssl_verify")', '_set("proxy_ssl_trusted_certificate")',
+                   '_set("proxy_ssl_name")'], d("proxy_ssl_verify", ["off"])),
     cfg("4.1.11", ['every v in _dv("ssl_session_tickets") { lower(v) != "off" }'], d("ssl_session_tickets", ["off"])),
     cfg("4.1.12", ['_all_on("http2")', 'some l in _dv("listen")', '"quic" in _tokens(l)',
                    'some h in _dv("add_header")', '_header_name(h) == "alt-svc"'], rm("/nginx/directives/http2")),
     att("5.1.1", "ip_allow_deny_reviewed"),
-    cfg("5.1.2", ['count(_dv("limit_except")) > 0'], rm("/nginx/directives/limit_except"),
+    cfg("5.1.2", ['_set_matching("limit_except", `^[A-Z]+( +[A-Z]+)*$`)'], rm("/nginx/directives/limit_except"),
         ok2=[f"{N}.request_method_filter == true"]),
     cfg("5.2.1", ['_some_secs_within("client_header_timeout", 20)', '_some_secs_within("client_body_timeout", 20)'],
         d("client_body_timeout", ["60"])),
-    cfg("5.2.2", ['count(_dv("client_max_body_size")) > 0'], rm("/nginx/directives/client_max_body_size")),
+    cfg("5.2.2", ['_set_matching("client_max_body_size", `^0*[1-9][0-9]*[kKmMgG]?$`)'], rm("/nginx/directives/client_max_body_size")),
     cfg("5.2.3", ['every v in _dv("large_client_header_buffers") { _tokens(v) == ["4", "8k"] }'],
         d("large_client_header_buffers", ["2 1k"]),
         ok2=[f"{N}.attest.large_client_header_buffers_documented == true"]),
@@ -259,7 +260,8 @@ package cis_nginx_1_20
 #
 # Profiles: CIS defines Webserver, Proxy and Loadbalancer profiles (Level 1 and Level 2). input.nginx.profiles
 # (any of "webserver", "proxy", "loadbalancer") selects the roles this server plays; a recommendation is evaluated
-# when one of its profiles is selected. When input.nginx.profiles is absent, empty or names no known profile, every profile applies
+# when one of its profiles is selected. When input.nginx.profiles is absent, empty, names no known profile or holds an
+# entry that is not a name, every profile applies
 # (strictest). All levels are evaluated; `recommendations` lists each id's level and profiles.
 #
 # Input contract (input.nginx):
@@ -315,10 +317,15 @@ default _selected_profiles := {"webserver", "proxy", "loadbalancer"}
 
 _known_profiles := {"webserver", "proxy", "loadbalancer"}
 
-# only known profile names select; an unknown or empty selection falls back to every profile (fail closed)
+# only known profile names select; an unknown or empty selection falls back to every profile (fail closed), and so
+# does a list with an entry that is not a name (null, {}, ""): it may have been a profile, so none is left out
 _selected_profiles := sel if {
 	is_array(input.nginx.profiles)
-	sel := {lower(p) | some p in input.nginx.profiles; is_string(p)} & _known_profiles
+	every p in input.nginx.profiles {
+		is_string(p)
+		trim_space(p) != ""
+	}
+	sel := {lower(p) | some p in input.nginx.profiles} & _known_profiles
 	count(sel) > 0
 }
 
@@ -354,6 +361,19 @@ _dv(name) := [trim_space(sprintf("%v", [x])) | some x in r] if {
 _dv(name) := [trim_space(r)] if {
 	r := object.get(input.nginx.directives, name, [])
 	is_string(r)
+}
+
+# configured: at least one occurrence, and none of them without an argument
+_set(name) if {
+	vs := _dv(name)
+	count(vs) > 0
+	every v in vs { v != "" }
+}
+
+# every <limit_except> names HTTP methods; every size is a number with an optional unit
+_set_matching(name, pattern) if {
+	_set(name)
+	every v in _dv(name) { regex.match(pattern, v) }
 }
 
 _tokens(s) := [t | some t in regex.split(`\s+`, trim_space(s)); t != ""]
@@ -399,12 +419,31 @@ _tls13_only(name) if {
 	}
 }
 
-# a proxy that sets proxy_ssl_protocols must also use TLS 1.3 only
+# Upstream connections use TLS 1.3 only. proxy_pass is governed by proxy_ssl_protocols and grpc_pass by
+# grpc_ssl_protocols. The NGINX defaults admit TLS 1.2, so a directive that is not set is enough only where every
+# upstream is plainly unencrypted: each value, quotes stripped, starts with the literal http:// (grpc://), or is a grpc_pass
+# address without a scheme. A variable or any other form may be a TLS upstream.
 default _proxy_protocols_ok := false
 
-_proxy_protocols_ok if count(_dv("proxy_ssl_protocols")) == 0
+_proxy_protocols_ok if {
+	_upstream_protocols_ok("proxy_pass", "proxy_ssl_protocols", "http://")
+	_upstream_protocols_ok("grpc_pass", "grpc_ssl_protocols", "grpc://")
+}
 
-_proxy_protocols_ok if _tls13_only("proxy_ssl_protocols")
+_upstream_protocols_ok(_, protocols, _) if _tls13_only(protocols)
+
+_upstream_protocols_ok(pass, protocols, plain) if {
+	count(_dv(protocols)) == 0
+	every v in _dv(pass) { _plain_upstream(pass, v, plain) }
+}
+
+_plain_upstream(_, v, plain) if startswith(lower(trim(v, `"'`)), plain)
+
+# grpc_pass takes an address without a scheme for plaintext gRPC (only grpcs:// is TLS); a variable may be either
+_plain_upstream("grpc_pass", v, _) if {
+	not contains(v, "://")
+	not contains(v, "$")
+}
 
 _nologin_shells := {"/sbin/nologin", "/usr/sbin/nologin", "/bin/nologin", "/bin/false", "/usr/bin/false"}
 

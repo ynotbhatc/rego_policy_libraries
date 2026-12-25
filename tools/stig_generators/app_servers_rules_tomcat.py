@@ -4,7 +4,7 @@ Read by gen_app_servers.py. Every entry was written against the rule's own check
 catalogs/apache_tomcat_application_server_9.json. XML files are taken as parsed element trees (comments
 dropped, so a commented-out element is absent), never as raw text.
 """
-from gen_app_servers import R, allof, anyof, attest, fact, na, exempt, ran, U, RM
+from gen_app_servers import R, allof, anyof, attest, fact, na, exempt, ran, U, RM, P
 
 TC_CONTRACT = """
 One evaluation per Tomcat instance (CATALINA_HOME / CATALINA_BASE). XML trees are the files parsed by the
@@ -189,6 +189,13 @@ _jmx_unused if {
 	is_array(input.tomcat.unit_jvm_options)
 	is_array(input.tomcat.process_args)
 	not _jmx_used
+}
+
+# a web application by its name: the directory, or the archive Tomcat deploys it from (examples.war)
+_webapp(name) if {
+	some w in input.tomcat.webapps
+	is_string(w)
+	trim_suffix(w, ".war") == name
 }
 
 _webapps_listed if {
@@ -472,12 +479,12 @@ TC_RULES.update({
     "TCAT-AS-000550": tfact([f"is_object({SX})", 'every c in _connectors {\n\t\t_not_true(c, "xpoweredBy")\n\t}'],
                             ["server_xml"], {}, {"server_xml": el("Server", {}, [el("Connector", {"xpoweredBy": "true"})])},
                             "no Connector may set xpoweredBy=\"true\""),
-    "TCAT-AS-000560": tfact(["_webapps_listed", f'not "examples" in {T}.webapps'], ["webapps"], {},
+    "TCAT-AS-000560": tfact(["_webapps_listed", 'not _webapp("examples")'], ["webapps"], {},
                             {"webapps": ["manager", "examples"]}, "$CATALINA_BASE/webapps/examples must not exist"),
     "TCAT-AS-000570": tfact([f"{T}.root_webapp_default_content == false"], ["root_webapp_default_content"],
                             {"root_webapp_default_content": False}, {"root_webapp_default_content": True},
                             "the ROOT web application must not hold Tomcat's default application content"),
-    "TCAT-AS-000580": tfact(["_webapps_listed", f'not "docs" in {T}.webapps'], ["webapps"], {},
+    "TCAT-AS-000580": tfact(["_webapps_listed", 'not _webapp("docs")'], ["webapps"], {},
                             {"webapps": ["manager", "docs"]}, "$CATALINA_BASE/webapps/docs must not exist"),
     "TCAT-AS-000590": anyof(tfact(priv_ctx_lines() + ["count(privileged) == 0"], ["context_xml", "app_context_xmls"], {}, {}, ""),
                             R([["is_object(input.tomcat.context_xml)", "is_object(input.tomcat.app_context_xmls)",
@@ -805,6 +812,32 @@ TC_PROBES = [
     ("TCAT-AS-000590", U({"tomcat": {"context_xml": el("Context", {"privileged": "false", "Privileged": "true"})}}), "Open"),
     ("TCAT-AS-000800", U({"tomcat": {"server_xml": el("Server", {}, [el("Connector", {"address": "192.0.2.99", "Address": "192.0.2.20", "clientAuth": "false"})])}}), "Open"),
     ("TCAT-AS-001680", U({"tomcat": {"unit_jvm_options": JVM + ["-Dorg.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH=true"]}}), "Open"),
+]
+
+
+_X = ("tomcat", "server_xml", "children")
+_M = ("tomcat", "manager_web_xml", "children")
+TC_PROBES += [
+    # evidence that cannot be read: each place, as a text, without its tag and without its children
+    ("TCAT-AS-000240", P(_X + (0,), "unreadable"), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children"), None), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children"), "unreadable"), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children", 0), "unreadable"), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children", 0, "tag"), None), "Open"),
+    ("TCAT-AS-001320", P(_M + (0, "children"), None), "Open"),
+    ("TCAT-AS-001320", P(_M + (0, "children", 0, "tag"), None), "Open"),
+    ("TCAT-AS-001320", P(_M + (0,), "unreadable"), "Open"),
+    ("TCAT-AS-000560", U({"tomcat": {"webapps": ["app", "examples.war"]}}), "Open"),
+    ("TCAT-AS-000580", U({"tomcat": {"webapps": ["app", "docs.war"]}}), "Open"),
+    # a web application list that cannot be read does not show that the manager application is deleted
+    ("TCAT-AS-001320", U({"tomcat": {"webapps": [{"name": "manager"}], "manager_web_xml": el("web-app", children=[el("auth-method", text="BASIC")])}}), "Open"),
+    ("TCAT-AS-000600", U({"tomcat": {"webapps": [{"name": "manager"}], "server_xml": el("Server")}}), "Open"),
+    # attribute values and element text that are not text, beside compliant siblings
+    ("TCAT-AS-000240", P(_X + (1, "children", 1, "children", 0, "attrs", "className"), None), "Open"),
+    ("TCAT-AS-000520", U({"tomcat": {"web_xml": el("web-app", children=WEB_XML["children"] + [el("servlet", children=[el("servlet-class", text=None)])])}}), "Open"),
+    # a malformed account beside a good one
+    ("TCAT-AS-001050", U({"host": {"getent_passwd": {**GETENT, "tomcat2": "tomcat"}}}), "Open"),
+    ("TCAT-AS-001050", U({"host": {"getent_passwd": {**GETENT, "tomcat2": ["x", "1003", "1003"]}}}), "Open"),
 ]
 
 PLATFORMS = {
