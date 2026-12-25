@@ -38,7 +38,7 @@ ac_policy_current if {
 	age_days <= 365
 }
 
-# SG.AC-2: Account Management
+# SG.AC-3: Account Management
 # User accounts must be managed with formal processes
 account_management_implemented if {
 	input.access_control.accounts.formal_provisioning == true
@@ -46,20 +46,20 @@ account_management_implemented if {
 	input.access_control.accounts.periodic_review == true
 }
 
-# SG.AC-3: Access Enforcement - Default Deny
+# SG.AC-4: Access Enforcement - Default Deny
 # Systems must enforce default-deny access control
 default_deny_enforced if {
 	input.access_control.enforcement.default_deny == true
 }
 
-# SG.AC-6: Least Privilege
+# SG.AC-7: Least Privilege
 # Users and processes have only the minimum access needed
 least_privilege_enforced if {
 	input.access_control.enforcement.least_privilege == true
 	input.access_control.enforcement.privilege_separation == true
 }
 
-# SG.AC-11: Session Authenticity / Session Management
+# SG.AC-12: Session Lock (session management, idle timeout)
 # Sessions must use secure tokens with timeout enforcement
 session_management_secure if {
 	input.access_control.sessions.secure_tokens == true
@@ -69,7 +69,7 @@ session_management_secure if {
 	input.access_control.sessions.concurrent_sessions_limited == true
 }
 
-# SG.AC-17: Remote Access
+# SG.AC-15: Remote Access
 # Remote access to AMI systems must use MFA and encrypted channels
 remote_access_secure if {
 	input.access_control.remote_access.mfa_required == true
@@ -89,34 +89,34 @@ violations contains msg if {
 	msg := "SG.AC-1: Access control policy has not been reviewed within the past 365 days"
 }
 
-# SG.AC-2: Violation — missing account management
+# SG.AC-3: Violation — missing account management
 violations contains msg if {
 	not account_management_implemented
-	msg := "SG.AC-2: Formal account provisioning/deprovisioning process not implemented"
+	msg := "SG.AC-3: Formal account provisioning/deprovisioning process not implemented"
 }
 
-# SG.AC-3: Violation — no default deny
+# SG.AC-4: Violation — no default deny
 violations contains msg if {
 	not default_deny_enforced
-	msg := "SG.AC-3: Default-deny access enforcement not configured"
+	msg := "SG.AC-4: Default-deny access enforcement not configured"
 }
 
-# SG.AC-6: Violation — least privilege not enforced
+# SG.AC-7: Violation — least privilege not enforced
 violations contains msg if {
 	not least_privilege_enforced
-	msg := "SG.AC-6: Least privilege and privilege separation not enforced"
+	msg := "SG.AC-7: Least privilege and privilege separation not enforced"
 }
 
-# SG.AC-11: Violation — weak session management
+# SG.AC-12: Violation — weak session management
 violations contains msg if {
 	not session_management_secure
-	msg := "SG.AC-11: Session management does not enforce secure tokens or 30-minute timeout"
+	msg := "SG.AC-12: Session management does not enforce secure tokens or 30-minute timeout"
 }
 
-# SG.AC-17: Violation — insecure remote access
+# SG.AC-15: Violation — insecure remote access
 violations contains msg if {
 	not remote_access_secure
-	msg := "SG.AC-17: Remote access does not require MFA, VPN, and encrypted channel"
+	msg := "SG.AC-15: Remote access does not require MFA, VPN, and encrypted channel"
 }
 
 # Overall compliance
@@ -129,7 +129,7 @@ compliant if {
 compliance_report := {
 	"control_family": "SG.AC",
 	"framework": "NIST IR 7628 Rev 1",
-	"controls_assessed": ["SG.AC-1", "SG.AC-2", "SG.AC-3", "SG.AC-6", "SG.AC-11", "SG.AC-17"],
+	"controls_assessed": ["SG.AC-1", "SG.AC-3", "SG.AC-4", "SG.AC-7", "SG.AC-12", "SG.AC-15"],
 	"total_violations": count(violations),
 	"compliant": compliant,
 	"violations": violations,

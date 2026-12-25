@@ -21,7 +21,7 @@ test_ac_policy_review_dated_yesterday_passes if {
 	data.ami.nist_ir7628.access_control.ac_policy_current with input as {"access_control": {"policy": {"last_review_date": _yesterday}}}
 }
 
-# nist_ir7628_identification_auth.rego: SG.IA-5 key rotation
+# nist_ir7628_identification_auth.rego: SG.IA-3 key rotation
 test_key_rotation_dated_tomorrow_fails if {
 	not data.ami.nist_ir7628.identification_auth.rotated_recently({"last_key_rotation_date": _tomorrow})
 	not data.ami.nist_ir7628.identification_auth.rotated_recently({"last_key_rotation_date": "2200-01-01T00:00:00Z"})
@@ -31,7 +31,7 @@ test_key_rotation_dated_yesterday_passes if {
 	data.ami.nist_ir7628.identification_auth.rotated_recently({"last_key_rotation_date": _yesterday})
 }
 
-# nist_ir7628_incident_response.rego: SG.IR-1 review, SG.IR-2 training, SG.IR-3 testing
+# nist_ir7628_incident_response.rego: SG.IR-1 review, SG.IR-3 training, SG.IR-4 testing
 _ir(d) := {"incident_response": {
 	"policy": {"last_review_date": d},
 	"training": {"last_date": d, "ami_scenarios_covered": true},

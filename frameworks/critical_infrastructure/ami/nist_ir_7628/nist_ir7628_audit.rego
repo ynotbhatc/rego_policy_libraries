@@ -61,7 +61,7 @@ audit_failure_alerting if {
 	input.audit.storage.failure_response_documented == true
 }
 
-# SG.AU-5: Log Retention
+# SG.AU-10: Audit Record Retention
 # Logs must be retained for minimum 365 days (1 year)
 log_retention_sufficient if {
 	is_number(input.audit.storage.retention_days)
@@ -76,7 +76,7 @@ log_integrity_protected if {
 	input.audit.protection.write_protected == true
 }
 
-# SG.AU-11: Audit Record Retention and SIEM Integration
+# SG.AU-6: Audit Monitoring, Analysis, and Reporting (SIEM integration)
 # Centralized logging with real-time alerting required
 siem_integrated if {
 	input.audit.siem.centralized_logging == true
@@ -104,7 +104,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not log_retention_sufficient
-	msg := sprintf("SG.AU-5: Audit log retention is %d days — minimum 365 required", [object.get(input, ["audit", "storage", "retention_days"], 0)])
+	msg := sprintf("SG.AU-10: Audit log retention is %d days — minimum 365 required", [object.get(input, ["audit", "storage", "retention_days"], 0)])
 }
 
 violations contains msg if {
@@ -114,7 +114,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not siem_integrated
-	msg := "SG.AU-11: SIEM integration or real-time alerting not configured"
+	msg := "SG.AU-6: SIEM integration or real-time alerting not configured"
 }
 
 default compliant := false
@@ -126,7 +126,7 @@ compliant if {
 compliance_report := {
 	"control_family": "SG.AU",
 	"framework": "NIST IR 7628 Rev 1",
-	"controls_assessed": ["SG.AU-2", "SG.AU-4", "SG.AU-5", "SG.AU-9", "SG.AU-11"],
+	"controls_assessed": ["SG.AU-2", "SG.AU-4", "SG.AU-5", "SG.AU-6", "SG.AU-9", "SG.AU-10"],
 	"total_violations": count(violations),
 	"compliant": compliant,
 	"violations": violations,

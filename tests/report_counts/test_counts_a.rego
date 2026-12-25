@@ -119,13 +119,14 @@ test_ir7628_pass if {
 	_consistent(r)
 }
 
-# Removing the audit family gives six findings (SG.AU-5 has two) but five failed controls (before: failed 6).
+# Removing the audit family gives six findings and six failed controls: since 2026-12-25 the retention check is SG.AU-10
+# (Audit Record Retention in NISTIR 7628 Rev 1), no longer a second finding under SG.AU-5.
 test_ir7628_audit_family_removed if {
 	r := _ir7628(json.remove(ir7628_fixture.all_pass_ami, ["/audit"]))
 	r.violation_count == 6
 	r.total_controls == 32
-	r.failed_controls == 5
-	r.passed_controls == 27
+	r.failed_controls == 6
+	r.passed_controls == 26
 	_consistent(r)
 }
 

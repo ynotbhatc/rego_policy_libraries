@@ -39,7 +39,7 @@ ir_policy_current if {
 	age_days <= 365
 }
 
-# SG.IR-2: Incident Response Training
+# SG.IR-3: Incident Response Training
 # Staff must be trained on IR procedures including AMI-specific scenarios
 ir_training_current if {
 	last_training_ns := time.parse_rfc3339_ns(input.incident_response.training.last_date)
@@ -51,7 +51,7 @@ ir_training_current if {
 	input.incident_response.training.ami_scenarios_covered == true
 }
 
-# SG.IR-3: Incident Response Testing
+# SG.IR-4: Incident Response Testing and Exercises
 # IR procedures must be tested at least annually via tabletop or simulation
 ir_testing_current if {
 	last_test_ns := time.parse_rfc3339_ns(input.incident_response.testing.last_test_date)
@@ -63,7 +63,7 @@ ir_testing_current if {
 	input.incident_response.testing.type in {"tabletop", "simulation", "full_exercise"}
 }
 
-# SG.IR-4: Incident Handling
+# SG.IR-5: Incident Handling
 # An automated detection capability must be in place for AMI security events
 automated_detection_enabled if {
 	input.incident_response.detection.automated_alerting == true
@@ -71,7 +71,7 @@ automated_detection_enabled if {
 	input.incident_response.detection.anomaly_detection_enabled == true
 }
 
-# SG.IR-6: Incident Reporting
+# SG.IR-7: Incident Reporting
 # Security incidents must be reported within defined timeframes
 # and reported to relevant authorities (E-ISAC, ICS-CERT as applicable)
 incident_reporting_configured if {
@@ -87,7 +87,7 @@ _not_negative(n) if {
 	n >= 0
 }
 
-# SG.IR-8: Incident Response Plan
+# SG.IR-1: Incident Response Policy and Procedures (AMI scenarios in the plan)
 # The IR plan must address AMI-specific scenarios including mass meter compromise
 ami_scenarios_covered if {
 	required_scenarios := {
@@ -118,22 +118,22 @@ violations contains msg if {
 
 violations contains msg if {
 	not ir_training_current
-	msg := "SG.IR-2: Incident response training (including AMI scenarios) not completed within 365 days"
+	msg := "SG.IR-3: Incident response training (including AMI scenarios) not completed within 365 days"
 }
 
 violations contains msg if {
 	not ir_testing_current
-	msg := "SG.IR-3: Incident response procedures not tested (tabletop or simulation) within the past 365 days"
+	msg := "SG.IR-4: Incident response procedures not tested (tabletop or simulation) within the past 365 days"
 }
 
 violations contains msg if {
 	not automated_detection_enabled
-	msg := "SG.IR-4: Automated AMI incident detection (tamper alerts, anomaly detection) not enabled"
+	msg := "SG.IR-5: Automated AMI incident detection (tamper alerts, anomaly detection) not enabled"
 }
 
 violations contains msg if {
 	not incident_reporting_configured
-	msg := "SG.IR-6: Incident reporting chain or external contacts not current; reporting timeframe must be <= 24 hours"
+	msg := "SG.IR-7: Incident reporting chain or external contacts not current; reporting timeframe must be <= 24 hours"
 }
 
 violations contains msg if {
@@ -145,7 +145,7 @@ violations contains msg if {
 		"firmware_tampering",
 		"data_exfiltration",
 	} - {s | s := input.incident_response.plan.scenarios_covered[_]}
-	msg := sprintf("SG.IR-8: AMI-specific IR scenarios not covered in plan: %v", [missing])
+	msg := sprintf("SG.IR-1: AMI-specific IR scenarios not covered in plan: %v", [missing])
 }
 
 default compliant := false
@@ -157,7 +157,7 @@ compliant if {
 compliance_report := {
 	"control_family": "SG.IR",
 	"framework": "NIST IR 7628 Rev 1",
-	"controls_assessed": ["SG.IR-1", "SG.IR-2", "SG.IR-3", "SG.IR-4", "SG.IR-6", "SG.IR-8"],
+	"controls_assessed": ["SG.IR-1", "SG.IR-3", "SG.IR-4", "SG.IR-5", "SG.IR-7"],
 	"total_violations": count(violations),
 	"compliant": compliant,
 	"violations": violations,
