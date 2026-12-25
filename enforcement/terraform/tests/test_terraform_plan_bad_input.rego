@@ -98,6 +98,8 @@ test_unreadable_resource_change_is_refused if {
 		[[{"op": "replace", "path": "/resource_changes/1/change/actions", "value": "create"}], "has a change.actions that is not a non-empty list of strings"],
 		[[{"op": "replace", "path": "/resource_changes/1/change/actions", "value": []}], "has a change.actions that is not a non-empty list of strings"],
 		[[{"op": "replace", "path": "/resource_changes/1/change/actions", "value": [false]}], "has a change.actions that is not a non-empty list of strings"],
+		[[{"op": "replace", "path": "/resource_changes/1/change/actions", "value": [""]}], "has an action Terraform does not write (one of create, delete, forget, no-op, read, update)"],
+		[[{"op": "replace", "path": "/resource_changes/1/change/actions", "value": ["delete", "banana"]}], "has an action Terraform does not write (one of create, delete, forget, no-op, read, update)"],
 		[[{"op": "remove", "path": "/resource_changes/1/change/after"}], "has a change.after that is not an object"],
 		[[{"op": "replace", "path": "/resource_changes/1/change/after", "value": null}], "has a change.after that is not an object"],
 		[[{"op": "replace", "path": "/resource_changes/1/change/after", "value": "encrypted"}], "has a change.after that is not an object"],
@@ -110,6 +112,14 @@ test_unreadable_resource_change_is_refused if {
 }
 
 # An unencrypted volume without an address used to leave its own finding undefined and pass the gate.
+# every action Terraform writes is read as before
+test_actions_terraform_writes_are_judged if {
+	every actions in [["create"], ["update"], ["delete", "create"], ["create", "delete"], ["read"], ["no-op"], ["delete"], ["forget"], ["create", "forget"]] {
+		inp := json.patch(plan_pass, [{"op": "replace", "path": "/resource_changes/1/change/actions", "value": actions}])
+		not "AAC-TF-000" in _ids(plan.findings) with input as inp
+	}
+}
+
 test_change_without_address_no_longer_slips_through if {
 	inp := {"resource_changes": [{"type": "aws_ebs_volume", "change": {"actions": ["create"], "after": {"encrypted": false, "tags": _tags}}}]}
 	not plan.allow with input as inp

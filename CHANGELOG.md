@@ -94,6 +94,13 @@ the supply-chain substrate.
   - A plan that lost a source, protocol, port, ACL or its list of changes is denied. A resource without `region` is judged by
     the region of its provider configuration; a region taken from the environment is in no plan and gives no finding.
   - `advisory_notes` lists each policy judged by its data document: a plan does not show a function wrapped around it.
+  - **Newly denied (AAC-TF-000, SENTINEL-TF-000):** a `configuration` that does not have the shape Terraform writes (not an
+    object, no `root_module` object, `resources` that is not a list of resources with an address, `module_calls` whose
+    calls hold no `module` object), and a created or updated resource that a sent `configuration` does not hold. Such a
+    configuration read as one that sets nothing. Send `terraform show -json` output whole: a hand-trimmed `configuration`
+    is denied, and a plan without one still has its unknown values denied.
+  - An empty `change.after` no longer shows that a resource type has no tags: the tag rules judge it.
+  - `enforcement.terraform.plan` refuses an action Terraform does not write (`""`, `"banana"`), as `sentinel.terraform` did.
 - **Provider gate 1.2.0** (`provider_change`): delete and replace need `prior_state`; create, update and replace need
   `unknown_paths` (an empty list when everything is known). Masked, mistyped or missing governing values are denied, and so
   are rules without a source. `config` no longer fills in a value the plan lost. An unknown attribute that neither `config`

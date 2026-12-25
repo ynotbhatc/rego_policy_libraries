@@ -23,8 +23,8 @@ cis.postgresql_18 1
 cis.rhel_10 1
 cis_amazon_linux_2023.auditd 2
 cis_amazon_linux_2023.logging 2
-cis_amazon_linux_2023.main 10
-cis_amazon_linux_2023.services 8
+cis_amazon_linux_2023.main 2
+cis_amazon_linux_2023.services 1
 cis_aws 4
 cis_aws.main 4
 cis_azure 2
@@ -94,8 +94,8 @@ cis_windows_server_2025.admin_templates_computer 1
 cis_windows_server_2025.local_policies 1
 cis_windows_server_2025.main 1
 cmmc.access_control 2
-corporate.environment.controls/sox_environment_controls_compliant 9
-corporate.git_approval/decision 1
+corporate.environment.controls/sox_environment_controls_compliant 6
+corporate.git_approval/decision 2
 cra.main 22
 cra.oss_steward 2
 digital_sovereignty.main 5
@@ -110,6 +110,7 @@ hipaa.access_control 2
 hipaa.authentication 1
 hipaa.integrity 1
 hipaa.main 7
+hipaa.transmission_security 3
 iec_62443.part2_4 1
 iso27001 33
 iso27001.communications_security 6
@@ -120,6 +121,7 @@ nerc_cip.cip_003 1
 nerc_cip.cip_005 1
 nerc_cip.cip_007 1
 nerc_cip.cip_009 1
+nerc_cip.cip_010 1
 nist.sp800_171.system_communications 7
 nist.sp800_53.main 3
 nist_800_171.main 24
@@ -128,10 +130,11 @@ pci_dss.access_control.requirement_8/pci_requirement_8_compliant 2
 pci_dss.main 2
 provider_change.main 7
 security.crypto_miner_detection 3
-sentinel.terraform/result 2
 sox.simplified/sox_compliant 3
 stig.almalinux_9.account_auth 2
+stig.almalinux_9.audit_logging 1
 stig.almalinux_9.file_permissions 1
+stig.almalinux_9.network 2
 stig.almalinux_9.pki_crypto 1
 stig.almalinux_9.services 1
 stig.almalinux_9.software_integrity 1

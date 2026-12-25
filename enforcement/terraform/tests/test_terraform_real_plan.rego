@@ -624,7 +624,8 @@ _without(address) := object.union(object.remove(_plans[0], ["resource_changes"])
 
 test_bucket_without_its_encryption_resource_is_denied if {
 	# two buckets, one encryption resource: which one is missing cannot be told, both are findings
-	doc := _without(concat("", [_module, "aws_s3_bucket_server_side_encryption_configuration.logs[1]"]))
+	# (the document is the whole plan, held in a list for the reason given at _plans)
+	some doc in [_without(concat("", [_module, "aws_s3_bucket_server_side_encryption_configuration.logs[1]"]))]
 	found := plan.findings with input as doc
 	{f.control_id | some f in found} == {"AAC-TF-001"}
 
@@ -636,13 +637,17 @@ test_bucket_without_its_encryption_resource_is_denied if {
 test_encryption_resource_with_the_same_known_bucket_name_counts if {
 	sse := _with("aws_s3_bucket_server_side_encryption_configuration", {"bucket": "example-logs", "rule": [{}]}, {}, [])
 	bucket := {"address": "aws_s3_bucket.y", "mode": "managed", "type": "aws_s3_bucket", "change": {"actions": ["create"], "after": {"bucket": "example-logs", "tags": _tags}, "after_unknown": {}}}
-	_allowed(json.patch(sse, [{"op": "add", "path": "/resource_changes/-", "value": bucket}]))
-	_plan_ids(json.patch(sse, [{"op": "add", "path": "/resource_changes/-", "value": json.patch(bucket, [{"op": "replace", "path": "/change/after/bucket", "value": "other"}])}])) == {"AAC-TF-001"}
+	row := {"op": "add", "path": "/configuration/root_module/resources/-", "value": {"address": "aws_s3_bucket.y", "mode": "managed", "type": "aws_s3_bucket", "name": "y", "expressions": {}}}
+	_allowed(json.patch(sse, [{"op": "add", "path": "/resource_changes/-", "value": bucket}, row]))
+	_plan_ids(json.patch(sse, [{"op": "add", "path": "/resource_changes/-", "value": json.patch(bucket, [{"op": "replace", "path": "/change/after/bucket", "value": "other"}])}, row])) == {"AAC-TF-001"}
 }
 
 # ── tags, sensitive values, failed plans ─────────────────────────────────────
 test_untagged_taggable_resource_is_denied if {
-	doc := json.patch(_plans[0], [{"op": "add", "path": "/resource_changes/-", "value": {"address": "aws_vpc.x", "mode": "managed", "type": "aws_vpc", "change": {"actions": ["create"], "after": {"tags": null, "tags_all": {}}, "after_unknown": {"tags_all": {}}}}}])
+	doc := json.patch(_plans[0], [
+		{"op": "add", "path": "/resource_changes/-", "value": {"address": "aws_vpc.x", "mode": "managed", "type": "aws_vpc", "change": {"actions": ["create"], "after": {"tags": null, "tags_all": {}}, "after_unknown": {"tags_all": {}}}}},
+		{"op": "add", "path": "/configuration/root_module/resources/-", "value": {"address": "aws_vpc.x", "mode": "managed", "type": "aws_vpc", "name": "x", "expressions": {}}},
+	])
 	_ids(doc) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
 
 	# a document that is not a whole plan does not prove that the type has no tags
@@ -696,4 +701,65 @@ test_after_unknown_of_the_wrong_type_is_denied if {
 		not plan.allow with input as doc
 		not sentinel.allow with input as doc
 	}
+}
+
+# ── the configuration that tells unset from unknown ──────────────────────────
+# both gates, every finding (the plan gate's configuration findings name the plan, not a resource)
+_all_ids(doc) := [{f.control_id | some f in plan.findings with input as doc}, _sentinel_ids(doc)]
+
+# both gates deny, and each says that the document is malformed (unknown values it then cannot clear come beside it)
+_refused(doc) if {
+	[plans, sentinels] := _all_ids(doc)
+	"AAC-TF-000" in plans
+	"SENTINEL-TF-000" in sentinels
+	not plan.allow with input as doc
+	not sentinel.allow with input as doc
+}
+
+test_configuration_of_another_shape_is_refused if {
+	every path, value in {
+		"/configuration": "banana",
+		"/configuration/root_module": [],
+		"/configuration/root_module/resources": "banana",
+		"/configuration/root_module/resources/0": "banana",
+		"/configuration/root_module/module_calls": [],
+		"/configuration/root_module/module_calls/logs": "banana",
+		"/configuration/root_module/module_calls/logs/module/resources/0": {},
+	} {
+		_refused(json.patch(_plans[0], [{"op": "replace", "path": path, "value": value}]))
+	}
+	every path in ["/configuration/root_module", "/configuration/root_module/module_calls/logs/module"] {
+		_refused(json.patch(_plans[0], [{"op": "remove", "path": path}]))
+	}
+	_refused(json.patch(_plans[0], [{"op": "replace", "path": "/configuration", "value": null}]))
+}
+
+# Terraform leaves out a module's resources when it has none; a resource the plan changes is then not in it
+test_changed_resource_missing_from_the_configuration_is_refused if {
+	root := object.remove(_plans[0].configuration.root_module, ["resources"])
+	doc := json.patch(_plans[0], [{"op": "replace", "path": "/configuration/root_module", "value": root}])
+	_refused(doc)
+	some v in sentinel.violations with input as doc
+	contains(v, "'aws_db_instance.main' is not in the plan's configuration")
+
+	# a module without resources, beside resources that are all in their modules, is a plan like any other
+	empty_module := {"module_calls": {"none": {"source": "./none", "module": {}}}}
+	_allowed(json.patch(_plans[0], [{"op": "add", "path": "/configuration/root_module/module_calls/none", "value": empty_module.module_calls.none}]))
+
+	# a resource that is deleted has left the configuration
+	deleted := {"address": "aws_vpc.gone", "mode": "managed", "type": "aws_vpc", "change": {"actions": ["delete"], "before": {}, "after": null}}
+	_allowed(json.patch(_plans[0], [{"op": "add", "path": "/resource_changes/-", "value": deleted}]))
+}
+
+# an empty change.after shows no argument, so it does not show that the type has no tags
+_role_policy(after) := json.patch(_plans[0], [
+	{"op": "add", "path": "/resource_changes/-", "value": {"address": "aws_iam_role_policy_attachment.p", "mode": "managed", "type": "aws_iam_role_policy_attachment", "change": {"actions": ["create"], "before": null, "after": after, "after_unknown": {"id": true}}}},
+	{"op": "add", "path": "/configuration/root_module/resources/-", "value": {"address": "aws_iam_role_policy_attachment.p", "mode": "managed", "type": "aws_iam_role_policy_attachment", "name": "p", "expressions": {}}},
+])
+
+test_empty_after_does_not_prove_a_type_without_tags if {
+	_ids(_role_policy({})) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
+
+	# with its arguments rendered, a type without tags has no tag finding
+	_allowed(_role_policy({"role": "app", "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"}))
 }
