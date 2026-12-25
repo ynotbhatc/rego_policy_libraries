@@ -850,16 +850,16 @@
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.12-a",
-      "title": "MFA not implemented for third-party access to internal networks",
+      "id": "ny_dfs-23-NYCRR-500.12-a-2",
+      "title": "MFA not implemented for remote access to third-party applications, cloud-based ones included, from which nonpublic information is accessible",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.12(a)"
+        "value": "23 NYCRR 500.12(a)(2)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.12(a)"
+        "value": "23 NYCRR 500.12(a)(2)"
        },
        {
         "name": "rego-package",
@@ -875,9 +875,9 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.12-a_stmt",
+        "id": "ny_dfs-23-NYCRR-500.12-a-2_stmt",
         "name": "statement",
-        "prose": "MFA not implemented for third-party access to internal networks"
+        "prose": "MFA not implemented for remote access to third-party applications, cloud-based ones included, from which nonpublic information is accessible"
        }
       ],
       "class": "compliance"
@@ -1256,6 +1256,11 @@
         "id": "ny_dfs-23-NYCRR-500.16-d-1_stmt",
         "name": "statement",
         "prose": "Incident response plan not tested at least annually"
+       },
+       {
+        "id": "ny_dfs-23-NYCRR-500.16-d-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "Business continuity and disaster recovery plan not tested at least annually with the staff and management critical to the response"
        }
       ],
       "class": "compliance"
@@ -1327,6 +1332,138 @@
       "class": "compliance"
      },
      {
+      "id": "ny_dfs-23-NYCRR-500.16-d-2",
+      "title": "Ability to restore critical data and information systems from backups not tested at least annually",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.16(d)(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.16(d)(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee534d73-f765-574f-84e4-32ad8bd3ccfb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.16-d-2_stmt",
+        "name": "statement",
+        "prose": "Ability to restore critical data and information systems from backups not tested at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.16-e",
+      "title": "Backups necessary to restore material operations not maintained, or not adequately protected from unauthorized alteration or destruction",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.16(e)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.16(e)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee534d73-f765-574f-84e4-32ad8bd3ccfb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.16-e_stmt",
+        "name": "statement",
+        "prose": "Backups necessary to restore material operations not maintained, or not adequately protected from unauthorized alteration or destruction"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.16-b",
+      "title": "Current copies of the incident response and BCDR plans not distributed or otherwise accessible, including during a cybersecurity event, to all employees needed to implement them",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.16(b)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.16(b)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee534d73-f765-574f-84e4-32ad8bd3ccfb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.16-b_stmt",
+        "name": "statement",
+        "prose": "Current copies of the incident response and BCDR plans not distributed or otherwise accessible, including during a cybersecurity event, to all employees needed to implement them"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.16-c",
+      "title": "Employees responsible for implementing the incident response and BCDR plans not trained in their roles and responsibilities",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.16(c)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.16(c)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee534d73-f765-574f-84e4-32ad8bd3ccfb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.16-c_stmt",
+        "name": "statement",
+        "prose": "Employees responsible for implementing the incident response and BCDR plans not trained in their roles and responsibilities"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "ny_dfs-23-NYCRR-500.17-a-1",
       "title": "Process not established to notify DFS Superintendent within 72 hours of determining that a cybersecurity incident has occurred",
       "props": [
@@ -1388,6 +1525,72 @@
         "id": "ny_dfs-23-NYCRR-500.17-b-1_stmt",
         "name": "statement",
         "prose": "Annual certification of material compliance, or acknowledgment of noncompliance, not filed with DFS Superintendent by April 15"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.17-a-2",
+      "title": "Process not established to promptly provide information the superintendent requests about a notified incident and to update and supplement it",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.17(a)(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.17(a)(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee534d73-f765-574f-84e4-32ad8bd3ccfb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.17-a-2_stmt",
+        "name": "statement",
+        "prose": "Process not established to promptly provide information the superintendent requests about a notified incident and to update and supplement it"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.17-c",
+      "title": "Process not established to notify the superintendent within 24 hours of an extortion payment made in connection with a cybersecurity event, and to give within 30 days a written description of why the ",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.17(c)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.17(c)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee534d73-f765-574f-84e4-32ad8bd3ccfb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.17-c_stmt",
+        "name": "statement",
+        "prose": "Process not established to notify the superintendent within 24 hours of an extortion payment made in connection with a cybersecurity event, and to give within 30 days a written description of why the payment was necessary, the alternatives and diligence considered, and compliance with applicable rules"
        }
       ],
       "class": "compliance"

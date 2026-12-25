@@ -52,10 +52,27 @@ test_mfa_frequency_reduced_only_on_true if {
 }
 
 test_history_needs_hash_and_history if {
-	ok := {"password": {"value_hash": "h-new"}, "user": {"password_history": [{"hash": "h-old"}]}}
+	ok := {"password": {"value_hash": "h-new"}, "user": {"password_history": [{"hash": "h-old"}], "password_changes_total": 1}}
 	p.history_requirements_met with input as ok
-	not p.history_requirements_met with input as {"password": {"value_hash": "h-old"}, "user": {"password_history": [{"hash": "h-old"}]}}
+	not p.history_requirements_met with input as {"password": {"value_hash": "h-old"}, "user": {"password_history": [{"hash": "h-old"}], "password_changes_total": 1}}
 	not p.history_requirements_met with input as json.remove(ok, ["/password/value_hash"])
 	not p.history_requirements_met with input as json.remove(ok, ["/user/password_history"])
 	not p.history_requirements_met with input as {}
+}
+
+# Validation 2026-12-25: "the last 12" needs 12 entries, or every password the account has had.
+test_history_must_cover_the_last_12 if {
+	one := {"password": {"value_hash": "h-new"}, "user": {"password_history": [{"hash": "h-old"}]}}
+	not p.history_requirements_met with input as one
+	not p.history_requirements_met with input as json.patch(one, [{"op": "add", "path": "/user/password_changes_total", "value": 5}])
+	twelve := {"password": {"value_hash": "h-new"}, "user": {"password_history": [{"hash": sprintf("h%d", [i])} | some i in numbers.range(1, 12)]}}
+	p.history_requirements_met with input as twelve
+}
+
+# Validation 2026-12-25: the static legal suffixes are not company terms; the organisation's name is, also when absent elsewhere.
+test_company_terms if {
+	not p.contains_company_info with input as {"password": {"value": "princess-incorrect"}, "organization": {"name": "Acme Inc"}}
+	p.contains_company_info with input as {"password": {"value": "acme2026!"}, "organization": {"name": "Acme Inc"}}
+	p.contains_company_info with input as {"password": {"value": "Globex-2026"}, "organization": {"name": "The Globex Corporation"}}
+	not p.contains_company_info with input as {"password": {"value": "incorporated"}}
 }

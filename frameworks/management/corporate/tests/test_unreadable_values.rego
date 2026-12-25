@@ -89,7 +89,7 @@ test_password_role_and_history if {
 	}
 	every history, want in {"readable": true, "null_entry": false, "no_hash": false} {
 		entries := {"readable": [{"hash": "x"}], "null_entry": [null], "no_hash": [{}]}[history]
-		data.corporate.password.history_requirements_met == want with input as {"password": {"value_hash": "y"}, "user": {"password_history": entries}}
+		data.corporate.password.history_requirements_met == want with input as {"password": {"value_hash": "y"}, "user": {"password_history": entries, "password_changes_total": 1}}
 	}
 }
 

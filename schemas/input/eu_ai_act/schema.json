@@ -61,6 +61,9 @@
         "oversight_persons_adequately_trained": {
          "description": "Read in eu_ai_act_governance.rego."
         },
+        "public_authority_or_union_body": {
+         "description": "Read in eu_ai_act_governance.rego."
+        },
         "registered_use_in_eu_database": {
          "description": "Read in eu_ai_act_governance.rego."
         },
@@ -939,6 +942,7 @@
   "eu_ai_act.governance.deployer.human_oversight_assigned",
   "eu_ai_act.governance.deployer.input_data_relevance_verified",
   "eu_ai_act.governance.deployer.oversight_persons_adequately_trained",
+  "eu_ai_act.governance.deployer.public_authority_or_union_body",
   "eu_ai_act.governance.deployer.registered_use_in_eu_database",
   "eu_ai_act.governance.deployer.uses_system_per_provider_instructions",
   "eu_ai_act.governance.deployer_as_provider",

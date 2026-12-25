@@ -167,3 +167,22 @@ test_g7_findings_cite_the_delegated_regulation if {
 	some b in vs
 	contains(b.description, "Delegated Regulation (EU) 2025/301 Art. 5(1)(b)")
 }
+
+# Validation 2026-12-25: Art. 26(1) TLPT at least every three years; a longer declared cycle is read as three years.
+_tlpt(years, date) := {"dora": {"tlpt_required": true, "tlpt_conducted": true, "tlpt_date": date, "tlpt_frequency_years": years}}
+
+test_tlpt_frequency_is_capped_at_three_years if {
+	not d.tlpt_compliant with input as _tlpt(10, "2020-01-01T00:00:00Z")
+		with time.now_ns as time.parse_rfc3339_ns("2026-12-25T00:00:00Z")
+	d.tlpt_compliant with input as _tlpt(10, "2024-06-01T00:00:00Z")
+		with time.now_ns as time.parse_rfc3339_ns("2026-12-25T00:00:00Z")
+}
+
+test_tlpt_shorter_declared_cycle_is_honoured_and_bad_values_read_as_three if {
+	not d.tlpt_compliant with input as _tlpt(1, "2024-06-01T00:00:00Z")
+		with time.now_ns as time.parse_rfc3339_ns("2026-12-25T00:00:00Z")
+	every bad in [0, -1, "10", null] {
+		not d.tlpt_compliant with input as _tlpt(bad, "2020-01-01T00:00:00Z")
+			with time.now_ns as time.parse_rfc3339_ns("2026-12-25T00:00:00Z")
+	}
+}

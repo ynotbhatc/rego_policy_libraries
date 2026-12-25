@@ -6,21 +6,24 @@
 #   source: geisa
 #   domains: [ot, energy, smart-grid]
 #   coverage:
-#     checks: 62
+#     checks: 61
 #     cited: 0
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package governance.geisa.manifest_validation
 
 import rego.v1
 
 # ─── GEISA Application Manifest Validator ─────────────────────────────────────
 # Validates a GEISA App Manifest document against the rules defined in the
-# GEISA Application Manifest Schema v1.0.0.
+# GEISA Application Manifest Schema, revision on the main branch as read on 2026-12-25 (title "vX.Y.Z",
+# manifest-version const "0.9.0"; signatures are signatureBlock objects). Until 2026-12-25 this module
+# demanded manifest-version "1.0.0" and a 64-hex SHA-256 string as the signature, which the schema does
+# not define, so a schema-valid manifest was rejected.
 #
 # Schema source:
 #   https://github.com/geisa/schemas/blob/main/geisa-application-manifest-schema.json
@@ -57,11 +60,51 @@ _has_key(obj, key) if key in object.keys(obj)
 
 # ─── Type / format helpers ────────────────────────────────────────────────────
 
-# SHA-256: exactly 64 hexadecimal characters
-_valid_sha256(s) if {
-	is_string(s)
-	count(s) == 64
-	regex.match(`^[0-9A-Fa-f]+$`, s)
+# The manifest-version the schema revision above fixes (const).
+schema_manifest_version := "0.9.0"
+
+# $defs/signatureBlock: an object with signatureType ECDSA or MLDSA, signatureLength an integer (bytes),
+# signatureHex a hexadecimal string of at least 128 characters, and an optional string signatureReference.
+# The schema says the hex text "should be twice the size" of the binary signature: a length that disagrees
+# is reported too, since a signature whose stated length is wrong cannot be checked.
+_signature_problems(sig) := {"must be a signatureBlock object (signatureType, signatureLength, signatureHex)"} if {
+	not is_object(sig)
+} else := {msg | some k, msg in _sig_messages; _sig_problem(sig, k)}
+
+_sig_messages := {
+	"type": "signatureType must be 'ECDSA' or 'MLDSA'",
+	"length": "signatureLength must be an integer",
+	"hex": "signatureHex must be a hexadecimal string of at least 128 characters",
+	"pair": "signatureHex length must be twice signatureLength",
+	"reference": "signatureReference must be a string",
+}
+
+_sig_problem(sig, "type") if not object.get(sig, "signatureType", null) in {"ECDSA", "MLDSA"}
+
+_sig_problem(sig, "length") if not _is_int(object.get(sig, "signatureLength", null))
+
+_sig_problem(sig, "hex") if not _sig_hex_ok(object.get(sig, "signatureHex", null))
+
+_sig_problem(sig, "pair") if {
+	_sig_hex_ok(sig.signatureHex)
+	_is_int(sig.signatureLength)
+	count(sig.signatureHex) != 2 * sig.signatureLength
+}
+
+_sig_problem(sig, "reference") if {
+	_has_key(sig, "signatureReference")
+	not is_string(sig.signatureReference)
+}
+
+_is_int(v) if {
+	is_number(v)
+	v == floor(v)
+}
+
+_sig_hex_ok(h) if {
+	is_string(h)
+	count(h) >= 128
+	regex.match(`^[0-9A-Fa-f]+$`, h)
 }
 
 # Fixed version: X.Y.Z (no suffix)
@@ -147,18 +190,11 @@ violations contains "geisa-application-manifest: missing required field 'signatu
 	not _has_key(_top, "signature")
 }
 
-# 1.6 Top-level signature must be a valid SHA-256
-violations contains sprintf("geisa-application-manifest.signature: must be a 64-character hex string, got %d characters", [count(_top.signature)]) if {
+# 1.6 Top-level signature must be a valid signatureBlock
+violations contains sprintf("geisa-application-manifest.signature: %s", [p]) if {
 	is_object(_top)
 	_has_key(_top, "signature")
-	is_string(_top.signature)
-	not _valid_sha256(_top.signature)
-}
-
-violations contains "geisa-application-manifest.signature: must be a 64-character hex string, got a non-string value" if {
-	is_object(_top)
-	_has_key(_top, "signature")
-	not is_string(_top.signature)
+	some p in _signature_problems(_top.signature)
 }
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -227,11 +263,11 @@ violations contains sprintf("manifest.app-version: '%s' does not match required 
 	not _valid_app_version(_manifest["app-version"])
 }
 
-# 3.6 manifest-version: must be exactly "1.0.0"
-violations contains sprintf("manifest.manifest-version: must be '1.0.0', got '%s'", [_manifest["manifest-version"]]) if {
+# 3.6 manifest-version: must be the schema's const
+violations contains sprintf("manifest.manifest-version: must be '%s' (schema const), got '%v'", [schema_manifest_version, _manifest["manifest-version"]]) if {
 	is_object(_manifest)
 	_has_key(_manifest, "manifest-version")
-	_manifest["manifest-version"] != "1.0.0"
+	_manifest["manifest-version"] != schema_manifest_version
 }
 
 # 3.7 api-access: must be an object
@@ -537,13 +573,13 @@ violations contains sprintf("manifest.artifacts[%d].uncompressed-size: must be a
 	not _valid_int_min(art["uncompressed-size"], 1)
 }
 
-# 7.6 artifact signature: valid SHA-256
-violations contains sprintf("manifest.artifacts[%d].signature: must be a 64-character hex string", [i]) if {
+# 7.6 artifact signature: valid signatureBlock
+violations contains sprintf("manifest.artifacts[%d].signature: %s", [i, p]) if {
 	is_object(_manifest)
 	is_array(_manifest.artifacts)
 	some i, art in _manifest.artifacts
 	_has_key(art, "signature")
-	not _valid_sha256(art.signature)
+	some p in _signature_problems(art.signature)
 }
 
 # ═══════════════════════════════════════════════════════════════════════════════

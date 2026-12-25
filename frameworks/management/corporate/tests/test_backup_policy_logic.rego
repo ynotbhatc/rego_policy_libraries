@@ -113,3 +113,12 @@ test_g11_retention_years_as_number_at_the_minimum_passes if {
 	b.retention_period_adequate(sys({"data_types": ["financial"], "backup_config": {"retention_policy": {"years": 7}}}))
 	not b.retention_period_adequate(sys({"data_types": ["financial"], "backup_config": {"retention_policy": {"years": 6}}}))
 }
+
+# Validation 2026-12-25: GDPR sets no minimum retention, so personal data under GDPR alone needs only the 2-year
+# corporate default; before, a 2-year backup of GDPR personal data was failed for want of 3 years.
+test_gdpr_alone_sets_no_minimum if {
+	s := sys({"data_types": ["personal"], "regulatory_requirements": ["GDPR"], "backup_config": {"retention_policy": {"years": 2}}})
+	count(b.retention_violations) == 0 with input as {"systems": [s]}
+	s1 := sys({"data_types": ["personal"], "regulatory_requirements": ["GDPR"], "backup_config": {"retention_policy": {"years": 1}}})
+	count(b.retention_violations) == 1 with input as {"systems": [s1]}
+}

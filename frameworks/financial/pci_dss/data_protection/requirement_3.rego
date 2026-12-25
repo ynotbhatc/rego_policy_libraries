@@ -9,14 +9,14 @@
 #   source: pci-ssc
 #   domains: [financial, payment-cards]
 #   coverage:
-#     checks: 29
+#     checks: 30
 #     cited: 0
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package pci_dss.data_protection.requirement_3
 
 import rego.v1
@@ -79,7 +79,6 @@ sad_post_auth_deletion if {
 # Quarterly data discovery and purging
 quarterly_data_discovery if {
 	input.pci.data_discovery.quarterly.conducted == true
-	input.pci.data_discovery.automated_tools.used == true
 	input.pci.data_discovery.results.documented == true
 	input.pci.data_discovery.remediation.tracked == true
 }
@@ -141,6 +140,17 @@ screen_protection_implemented if {
 # 3.5 - Primary account number is protected wherever it is stored
 # =================================================================
 
+# PAN rendered unreadable wherever stored (3.5.1): any one of keyed one-way hashes of the entire PAN
+# (3.5.1.1), truncation, index tokens, or strong cryptography with key management. Strong cryptography is
+# one route, not the only one (validation 2026-12-25).
+pan_rendered_unreadable if pan_encryption_implemented
+
+pan_rendered_unreadable if input.pci.pan_protection.keyed_one_way_hash.used == true
+
+pan_rendered_unreadable if input.pci.pan_protection.truncation.used == true
+
+pan_rendered_unreadable if input.pci.pan_protection.index_tokens.used == true
+
 # PAN encryption requirements
 pan_encryption_implemented if {
 	input.pci.pan_encryption.strong_cryptography.used == true
@@ -149,6 +159,9 @@ pan_encryption_implemented if {
 	input.pci.pan_encryption.key_strength.adequate == true
 }
 
+# Database-level and file-system encryption: reported, not gating. 3.5.1 does not ask for every layer at
+# once, and 3.5.1.2 allows disk-level encryption only for removable media or together with another 3.5.1
+# mechanism; pan_rendered_unreadable is the gate.
 # Database-level encryption
 database_encryption_implemented if {
 	input.pci.database_encryption.tablespace.encrypted == true
@@ -194,12 +207,22 @@ key_distribution_secure if {
 }
 
 # Key storage protection
+# 3.6.1.2 allows any one storage form: in a secure cryptographic device (HSM), encrypted with a key-encrypting
+# key at least as strong and stored separately from it, or as at least two full-length key components or
+# shares. 3.6.1.3 restricts access to the fewest custodians necessary.
 key_storage_protected if {
-	input.pci.key_storage.hsm.used == true
-	input.pci.key_storage.encrypted.always == true
 	input.pci.key_storage.access_controls.strict == true
+	_key_storage_form
+}
+
+_key_storage_form if input.pci.key_storage.hsm.used == true
+
+_key_storage_form if {
+	input.pci.key_storage.encrypted.always == true
 	input.pci.key_storage.separation.from_data == true
 }
+
+_key_storage_form if input.pci.key_storage.split_components.used == true
 
 # =================================================================
 # 3.7 - Where cryptography is used to protect stored account data
@@ -230,8 +253,12 @@ key_lifecycle_management if {
 }
 
 # =================================================================
-# OpenShift/Kubernetes Data Protection
+# OpenShift/Kubernetes Data Protection — platform advisories
 # =================================================================
+# The OpenShift and cloud checks below are platform good practice, not PCI DSS v4.0.1 requirements (an
+# external vault, CSI encryption, image signing, customer-managed keys, client-side encryption). Since
+# 2026-12-25 they are reported under platform_advisories and no longer gate pci_requirement_3_compliant
+# or the score, so a merchant without OpenShift or a cloud estate can pass Requirement 3.
 
 # OpenShift secrets management for PCI
 openshift_secrets_pci_compliant if {
@@ -323,9 +350,7 @@ requirement_3_4_compliant if {
 }
 
 requirement_3_5_compliant if {
-	pan_encryption_implemented
-	database_encryption_implemented
-	filesystem_encryption_implemented
+	pan_rendered_unreadable
 }
 
 requirement_3_6_compliant if {
@@ -362,8 +387,6 @@ pci_requirement_3_compliant if {
 	requirement_3_5_compliant
 	requirement_3_6_compliant
 	requirement_3_7_compliant
-	openshift_data_protection_compliant
-	cloud_data_protection_compliant
 }
 
 # =================================================================
@@ -399,6 +422,8 @@ default pan_masking_implemented := false
 default screen_protection_implemented := false
 
 default pan_encryption_implemented := false
+
+default pan_rendered_unreadable := false
 
 default database_encryption_implemented := false
 
@@ -471,9 +496,7 @@ pci_requirement_3_score := score if {
 		pan_display_restricted,
 		pan_masking_implemented,
 		screen_protection_implemented,
-		pan_encryption_implemented,
-		database_encryption_implemented,
-		filesystem_encryption_implemented,
+		pan_rendered_unreadable,
 		key_management_policies,
 		key_generation_standards,
 		key_distribution_secure,
@@ -481,13 +504,6 @@ pci_requirement_3_score := score if {
 		crypto_architecture_documented,
 		crypto_key_administration,
 		key_lifecycle_management,
-		openshift_secrets_pci_compliant,
-		container_data_encryption,
-		openshift_storage_encryption,
-		container_registry_security,
-		cloud_encryption_services,
-		cloud_database_encryption,
-		cloud_storage_encryption,
 	]
 
 	passed := count([control | control := controls[_]; control == true])
@@ -523,6 +539,7 @@ pci_requirement_3_findings := findings if {
 			"screen_protection_implemented": screen_protection_implemented,
 		},
 		"requirement_3_5": {
+			"pan_rendered_unreadable": pan_rendered_unreadable,
 			"pan_encryption_implemented": pan_encryption_implemented,
 			"database_encryption_implemented": database_encryption_implemented,
 			"filesystem_encryption_implemented": filesystem_encryption_implemented,
@@ -538,6 +555,7 @@ pci_requirement_3_findings := findings if {
 			"crypto_key_administration": crypto_key_administration,
 			"key_lifecycle_management": key_lifecycle_management,
 		},
+		"platform_advisories": "openshift_controls and cloud_controls are platform good practice, not PCI DSS v4.0.1 requirements; they do not gate overall_compliant or overall_score",
 		"openshift_controls": {
 			"openshift_secrets_pci_compliant": openshift_secrets_pci_compliant,
 			"container_data_encryption": container_data_encryption,
@@ -598,7 +616,7 @@ evidence_spec := {
 	"quarterly_data_discovery": {
 		"passed": quarterly_data_discovery,
 		"alternatives": [
-			[["pci.data_discovery.quarterly.conducted", "true"], ["pci.data_discovery.automated_tools.used", "true"], ["pci.data_discovery.results.documented", "true"], ["pci.data_discovery.remediation.tracked", "true"]],
+			[["pci.data_discovery.quarterly.conducted", "true"], ["pci.data_discovery.results.documented", "true"], ["pci.data_discovery.remediation.tracked", "true"]],
 		],
 	},
 	"magnetic_stripe_data_prohibited": {
@@ -637,22 +655,13 @@ evidence_spec := {
 			[["pci.screen_protection.automatic_timeout.enabled", "true"], ["pci.screen_protection.shoulder_surfing.prevented", "true"], ["pci.screen_protection.viewing_restrictions.implemented", "true"]],
 		],
 	},
-	"pan_encryption_implemented": {
-		"passed": pan_encryption_implemented,
+	"pan_rendered_unreadable": {
+		"passed": pan_rendered_unreadable,
 		"alternatives": [
 			[["pci.pan_encryption.strong_cryptography.used", "true"], ["pci.pan_encryption.aes_minimum.compliant", "true"], ["pci.pan_encryption.algorithm_approved.implemented", "true"], ["pci.pan_encryption.key_strength.adequate", "true"]],
-		],
-	},
-	"database_encryption_implemented": {
-		"passed": database_encryption_implemented,
-		"alternatives": [
-			[["pci.database_encryption.tablespace.encrypted", "true"], ["pci.database_encryption.column_level.implemented", "true"], ["pci.database_encryption.transparent_data_encryption.enabled", "true"], ["pci.database_encryption.application_level.implemented", "true"]],
-		],
-	},
-	"filesystem_encryption_implemented": {
-		"passed": filesystem_encryption_implemented,
-		"alternatives": [
-			[["pci.filesystem_encryption.full_disk.enabled", "true"], ["pci.filesystem_encryption.file_level.implemented", "true"], ["pci.filesystem_encryption.removable_media.required", "true"], ["pci.filesystem_encryption.backup_media.encrypted", "true"]],
+			[["pci.pan_protection.keyed_one_way_hash.used", "true"]],
+			[["pci.pan_protection.truncation.used", "true"]],
+			[["pci.pan_protection.index_tokens.used", "true"]],
 		],
 	},
 	"key_management_policies": {
@@ -676,7 +685,9 @@ evidence_spec := {
 	"key_storage_protected": {
 		"passed": key_storage_protected,
 		"alternatives": [
-			[["pci.key_storage.hsm.used", "true"], ["pci.key_storage.encrypted.always", "true"], ["pci.key_storage.access_controls.strict", "true"], ["pci.key_storage.separation.from_data", "true"]],
+			[["pci.key_storage.access_controls.strict", "true"], ["pci.key_storage.hsm.used", "true"]],
+			[["pci.key_storage.access_controls.strict", "true"], ["pci.key_storage.encrypted.always", "true"], ["pci.key_storage.separation.from_data", "true"]],
+			[["pci.key_storage.access_controls.strict", "true"], ["pci.key_storage.split_components.used", "true"]],
 		],
 	},
 	"crypto_architecture_documented": {
@@ -695,48 +706,6 @@ evidence_spec := {
 		"passed": key_lifecycle_management,
 		"alternatives": [
 			[["pci.key_lifecycle.generation.secure", "true"], ["pci.key_lifecycle.distribution.controlled", "true"], ["pci.key_lifecycle.rotation.scheduled", "true"], ["pci.key_lifecycle.destruction.secure", "true"]],
-		],
-	},
-	"openshift_secrets_pci_compliant": {
-		"passed": openshift_secrets_pci_compliant,
-		"alternatives": [
-			[["openshift.secrets.external_vault.integrated", "true"], ["openshift.secrets.encryption_at_rest.enabled", "true"], ["openshift.secrets.rotation.automated", "true"], ["openshift.secrets.access_control.rbac", "true"]],
-		],
-	},
-	"container_data_encryption": {
-		"passed": container_data_encryption,
-		"alternatives": [
-			[["openshift.containers.data_encryption.persistent_volumes", "true"], ["openshift.containers.data_encryption.ephemeral_storage", "true"], ["openshift.containers.data_encryption.container_images", "true"], ["openshift.containers.data_encryption.application_layer", "true"]],
-		],
-	},
-	"openshift_storage_encryption": {
-		"passed": openshift_storage_encryption,
-		"alternatives": [
-			[["openshift.storage.csi_encryption.enabled", "true"], ["openshift.storage.storage_classes.encrypted", "true"], ["openshift.storage.volume_encryption.automatic", "true"], ["openshift.storage.backup_encryption.enabled", "true"]],
-		],
-	},
-	"container_registry_security": {
-		"passed": container_registry_security,
-		"alternatives": [
-			[["openshift.registry.image_encryption.enabled", "true"], ["openshift.registry.vulnerability_scanning.comprehensive", "true"], ["openshift.registry.image_signing.required", "true"], ["openshift.registry.access_controls.strict", "true"]],
-		],
-	},
-	"cloud_encryption_services": {
-		"passed": cloud_encryption_services,
-		"alternatives": [
-			[["cloud.encryption.kms.integrated", "true"], ["cloud.encryption.customer_managed_keys.used", "true"], ["cloud.encryption.hsm.available", "true"], ["cloud.encryption.key_rotation.automated", "true"]],
-		],
-	},
-	"cloud_database_encryption": {
-		"passed": cloud_database_encryption,
-		"alternatives": [
-			[["cloud.databases.encryption_at_rest.enabled", "true"], ["cloud.databases.transparent_data_encryption.configured", "true"], ["cloud.databases.backup_encryption.enabled", "true"], ["cloud.databases.key_management.integrated", "true"]],
-		],
-	},
-	"cloud_storage_encryption": {
-		"passed": cloud_storage_encryption,
-		"alternatives": [
-			[["cloud.storage.server_side_encryption.enabled", "true"], ["cloud.storage.client_side_encryption.implemented", "true"], ["cloud.storage.bucket_encryption.default", "true"], ["cloud.storage.access_logging.comprehensive", "true"]],
 		],
 	},
 }

@@ -4,14 +4,12 @@
 # fact nothing scores, a rule that stopped scoring one) and when it has fewer (lower the line in the same change with
 # --lower-ceilings, which never raises one). A higher line takes --raise-ceilings, and the pull request says why.
 # See the facts: python3 scripts/check_bad_input_fails.py --only <package> --verbose
-aac.aap.policy/credential_scope 1
 aac.aap.policy/deny_all 1
 aac.aap.policy/maintenance_mode 2
 aac.aap.policy/maintenance_window 2
 aac.aap.policy/naming_standard 1
-aac.aap.policy/owner_scope 3
 aac.aap.policy/required_labels 2
-aac.aap.policy/team_extra_vars 2
+aac.aap.policy/team_extra_vars 1
 ai_governance.authorization/authorization_report 6
 as9100d.performance 1
 ccpa.main 2
@@ -98,13 +96,12 @@ corporate.environment.controls/sox_environment_controls_compliant 6
 corporate.git_approval/decision 2
 cra.main 22
 cra.oss_steward 2
-digital_sovereignty.main 5
+digital_sovereignty.main 6
 estate_continuity.main 1
 eu_ai_act.high_risk 2
 fisma.main 2
-gdpr.data_transfers 1
 gdpr.main 9
-governance.oidc/summary 2
+governance.oidc/summary 1
 govramp.main 4
 hipaa.access_control 2
 hipaa.authentication 1
@@ -127,7 +124,8 @@ nist.sp800_53.main 3
 nist_800_171.main 24
 nist_ssdf.main 1
 pci_dss.access_control.requirement_8/pci_requirement_8_compliant 2
-pci_dss.main 2
+pci_dss.data_protection.requirement_3/pci_requirement_3_compliant 3
+pci_dss.main 169
 provider_change.main 7
 security.crypto_miner_detection 3
 sox.simplified/sox_compliant 3

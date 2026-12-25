@@ -9,14 +9,14 @@
 #   source: pci-ssc
 #   domains: [financial, payment-cards]
 #   coverage:
-#     checks: 22
+#     checks: 23
 #     cited: 0
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package pci_dss.network_security.requirement_1
 
 import rego.v1
@@ -125,6 +125,13 @@ dmz_properly_configured if {
 	input.pci.dmz.controls_traffic_flow == true
 	input.pci.dmz.monitored == true
 }
+
+# 1.4.5: disclosure of internal IP addresses and routing information is limited to authorized parties.
+# NAT is one way to do it, not a requirement of its own (validation 2026-12-25); a DMZ is likewise not
+# mandated as such in v4.0.1, so dmz_properly_configured is reported and does not gate 1.4.
+internal_addresses_protected if nat_implemented
+
+internal_addresses_protected if input.pci.network.internal_address_disclosure.limited_to_authorized == true
 
 # Network address translation (NAT) is implemented
 nat_implemented if {
@@ -264,8 +271,7 @@ requirement_1_3_compliant if {
 
 requirement_1_4_compliant if {
 	network_segmentation_implemented
-	dmz_properly_configured
-	nat_implemented
+	internal_addresses_protected
 }
 
 requirement_1_5_compliant if {
@@ -297,10 +303,11 @@ pci_requirement_1_compliant if {
 	requirement_1_3_compliant
 	requirement_1_4_compliant
 	requirement_1_5_compliant
-	openshift_network_security_compliant
-	cloud_network_security_compliant
-	network_monitoring_compliant
 }
+
+# The OpenShift, cloud and network-monitoring checks are platform good practice (and monitoring belongs to
+# Requirements 10 and 11), not v4.0.1 1.x requirements. Since 2026-12-25 they are reported under
+# platform_advisories and do not gate pci_requirement_1_compliant or the score.
 
 # =================================================================
 # PCI Requirement 1 Score Calculation
@@ -331,6 +338,8 @@ default network_segmentation_implemented := false
 default dmz_properly_configured := false
 
 default nat_implemented := false
+
+default internal_addresses_protected := false
 
 default multi_tenant_isolation := false
 
@@ -388,19 +397,8 @@ pci_requirement_1_score := score if {
 		outbound_traffic_restricted,
 		direct_internet_access_prohibited,
 		network_segmentation_implemented,
-		dmz_properly_configured,
-		nat_implemented,
+		internal_addresses_protected,
 		multi_tenant_isolation,
-		openshift_network_policies_cde,
-		service_mesh_pci_security,
-		container_network_isolation,
-		openshift_sdn_security,
-		cloud_security_groups_configured,
-		vpc_configuration_secure,
-		cloud_waf_implemented,
-		network_traffic_monitoring,
-		network_access_logging,
-		network_security_correlation,
 	]
 
 	passed := count([control | control := controls[_]; control == true])
@@ -431,9 +429,11 @@ pci_requirement_1_findings := findings if {
 		},
 		"requirement_1_4": {
 			"network_segmentation_implemented": network_segmentation_implemented,
+			"internal_addresses_protected": internal_addresses_protected,
 			"dmz_properly_configured": dmz_properly_configured,
 			"nat_implemented": nat_implemented,
 		},
+		"platform_advisories": "openshift_controls, cloud_controls and monitoring are platform good practice, not PCI DSS v4.0.1 Requirement 1; they do not gate overall_compliant or overall_score",
 		"requirement_1_5": {"multi_tenant_isolation": multi_tenant_isolation},
 		"openshift_controls": {
 			"openshift_network_policies_cde": openshift_network_policies_cde,
@@ -521,16 +521,11 @@ evidence_spec := {
 			[["pci.network_segmentation.implemented", "true"], ["pci.network_segmentation.cde_isolated", "true"], ["pci.network_segmentation.documented", "true"], ["pci.network_segmentation.validated", "true"]],
 		],
 	},
-	"dmz_properly_configured": {
-		"passed": dmz_properly_configured,
-		"alternatives": [
-			[["pci.dmz.implemented", "true"], ["pci.dmz.separates_untrusted_from_cde", "true"], ["pci.dmz.controls_traffic_flow", "true"], ["pci.dmz.monitored", "true"]],
-		],
-	},
-	"nat_implemented": {
-		"passed": nat_implemented,
+	"internal_addresses_protected": {
+		"passed": internal_addresses_protected,
 		"alternatives": [
 			[["pci.network.nat.implemented", "true"], ["pci.network.nat.hides_internal_addresses", "true"], ["pci.network.nat.documented", "true"], ["pci.network.nat.configured_securely", "true"]],
+			[["pci.network.internal_address_disclosure.limited_to_authorized", "true"]],
 		],
 	},
 	"multi_tenant_isolation": {
@@ -538,66 +533,6 @@ evidence_spec := {
 		"alternatives": [
 			[["pci.multi_tenant.applicable", "false"]],
 			[["pci.multi_tenant.applicable", "true"], ["pci.multi_tenant.each_entity_isolated", "true"], ["pci.multi_tenant.cannot_access_others", "true"], ["pci.multi_tenant.documented", "true"]],
-		],
-	},
-	"openshift_network_policies_cde": {
-		"passed": openshift_network_policies_cde,
-		"alternatives": [
-			[["openshift.network_policies.cde_isolation.enabled", "true"], ["openshift.network_policies.default_deny.configured", "true"], ["openshift.network_policies.ingress_rules.restrictive", "true"], ["openshift.network_policies.egress_rules.restrictive", "true"]],
-		],
-	},
-	"service_mesh_pci_security": {
-		"passed": service_mesh_pci_security,
-		"alternatives": [
-			[["openshift.service_mesh.enabled", "true"], ["openshift.service_mesh.mutual_tls.enforced", "true"], ["openshift.service_mesh.traffic_policies.pci_compliant", "true"], ["openshift.service_mesh.access_control.implemented", "true"]],
-		],
-	},
-	"container_network_isolation": {
-		"passed": container_network_isolation,
-		"alternatives": [
-			[["openshift.containers.network_isolation.enabled", "true"], ["openshift.containers.pod_security.network_restricted", "true"], ["openshift.containers.namespace_isolation.cde_separated", "true"]],
-		],
-	},
-	"openshift_sdn_security": {
-		"passed": openshift_sdn_security,
-		"alternatives": [
-			[["openshift.sdn.network_policy.enabled", "true"], ["openshift.sdn.multitenant.configured", "true"], ["openshift.sdn.subnet_isolation.enabled", "true"], ["openshift.sdn.ingress_controllers.secured", "true"]],
-		],
-	},
-	"cloud_security_groups_configured": {
-		"passed": cloud_security_groups_configured,
-		"alternatives": [
-			[["cloud.security_groups.cde_specific", "true"], ["cloud.security_groups.least_privilege", "true"], ["cloud.security_groups.regularly_reviewed", "true"], ["cloud.security_groups.documented", "true"]],
-		],
-	},
-	"vpc_configuration_secure": {
-		"passed": vpc_configuration_secure,
-		"alternatives": [
-			[["cloud.vpc.cde_dedicated", "true"], ["cloud.vpc.private_subnets.cde_isolated", "true"], ["cloud.vpc.nat_gateways.configured", "true"], ["cloud.vpc.flow_logs.enabled", "true"]],
-		],
-	},
-	"cloud_waf_implemented": {
-		"passed": cloud_waf_implemented,
-		"alternatives": [
-			[["cloud.waf.enabled", "true"], ["cloud.waf.rules.pci_specific", "true"], ["cloud.waf.logging.comprehensive", "true"], ["cloud.waf.monitoring.real_time", "true"]],
-		],
-	},
-	"network_traffic_monitoring": {
-		"passed": network_traffic_monitoring,
-		"alternatives": [
-			[["pci.network_monitoring.traffic_analysis.enabled", "true"], ["pci.network_monitoring.intrusion_detection.deployed", "true"], ["pci.network_monitoring.anomaly_detection.configured", "true"], ["pci.network_monitoring.real_time_alerts.enabled", "true"]],
-		],
-	},
-	"network_access_logging": {
-		"passed": network_access_logging,
-		"alternatives": [
-			[["pci.network_logging.firewall_logs.comprehensive", "true"], ["pci.network_logging.access_attempts.logged", "true"], ["pci.network_logging.denied_connections.logged", "true"], ["pci.network_logging.centralized.implemented", "true"]],
-		],
-	},
-	"network_security_correlation": {
-		"passed": network_security_correlation,
-		"alternatives": [
-			[["pci.network_security.event_correlation.enabled", "true"], ["pci.network_security.siem_integration.configured", "true"], ["pci.network_security.threat_detection.automated", "true"], ["pci.network_security.incident_response.integrated", "true"]],
 		],
 	},
 }

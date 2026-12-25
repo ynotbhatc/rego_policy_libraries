@@ -544,14 +544,47 @@ privileged_sessions_monitored if {
 	count(violations) == 0
 }
 
+# Unprivileged only when the session names a known user who holds no privileged access: a session whose user
+# cannot be found is judged like a privileged one.
 session_is_unprivileged(session) if {
 	_stated(session.user_id)
+	count(_users_with_id(session.user_id)) > 0
 	not session_is_privileged(session)
 }
 
 session_is_privileged(session) if {
-	user := input.users[session.user_id]
+	some user in _users_with_id(session.user_id)
 	user_has_privileged_access(user)
+}
+
+# The user records an id names. input.users may be an object keyed by id or a list of rows that carry their own
+# id: indexing a list with a string id is undefined, so a session or a manager was never found and the checks that
+# look a user up silently never judged (validation 2026-12-25). A row matches on its id field (string or number).
+_users_with_id(id) := [u] if {
+	is_object(input.users)
+	u := input.users[id]
+} else := [u |
+	is_array(input.users)
+	some u in input.users
+	is_object(u)
+	_id_matches(object.get(u, "id", null), id)
+]
+
+_id_matches(a, b) if {
+	a != null
+	a == b
+}
+
+_id_matches(a, b) if {
+	is_number(a)
+	is_string(b)
+	format_int(a, 10) == b
+}
+
+_id_matches(a, b) if {
+	is_string(a)
+	is_number(b)
+	a == format_int(b, 10)
 }
 
 session_monitoring_adequate(session) if {
@@ -837,14 +870,14 @@ account_is_orphaned(user) if {
 }
 
 account_is_orphaned(user) if {
-	manager := input.users[user.manager_id]
+	some manager in _users_with_id(user.manager_id)
 	_word(_get(manager, "status", null)) != "active"
 }
 
 # A manager_id that names no known user is an orphan too.
 account_is_orphaned(user) if {
-	user.manager_id
-	not input.users[user.manager_id]
+	_stated(_get(user, "manager_id", null))
+	count(_users_with_id(user.manager_id)) == 0
 }
 
 # Access Monitoring and Alerting

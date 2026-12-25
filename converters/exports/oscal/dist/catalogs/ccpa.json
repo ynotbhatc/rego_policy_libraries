@@ -4084,26 +4084,21 @@
         "id": "ccpa-CPRA-1798.100-a-3_obj.6",
         "name": "assessment-objective",
         "prose": "Personal information retained longer than necessary for disclosed purpose"
-       },
-       {
-        "id": "ccpa-CPRA-1798.100-a-3_obj.7",
-        "name": "assessment-objective",
-        "prose": "Retention schedule not technically enforced with automated deletion"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ccpa-CCPA-1798.150",
-      "title": "Reasonable security measures not implemented for personal information",
+      "id": "ccpa-CPRA-1798.100-e",
+      "title": "Reasonable security procedures and practices appropriate to the nature of the personal information not implemented",
       "props": [
        {
         "name": "label",
-        "value": "CCPA §1798.150"
+        "value": "CPRA §1798.100(e)"
        },
        {
         "name": "alt-identifier",
-        "value": "CCPA §1798.150"
+        "value": "CPRA §1798.100(e)"
        },
        {
         "name": "rego-package",
@@ -4119,19 +4114,42 @@
       ],
       "parts": [
        {
-        "id": "ccpa-CCPA-1798.150_stmt",
+        "id": "ccpa-CPRA-1798.100-e_stmt",
         "name": "statement",
-        "prose": "Reasonable security measures not implemented for personal information"
+        "prose": "Reasonable security procedures and practices appropriate to the nature of the personal information not implemented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ccpa-Cal.-Civ.-Code-1798.82-a",
+      "title": "Notice of a breach of security to affected California residents not made in the most expedient time possible and without unreasonable delay",
+      "props": [
+       {
+        "name": "label",
+        "value": "Cal. Civ. Code §1798.82(a)"
        },
        {
-        "id": "ccpa-CCPA-1798.150_obj.1",
-        "name": "assessment-objective",
-        "prose": "Security incidents not reported to CPPA within 72 hours"
+        "name": "alt-identifier",
+        "value": "Cal. Civ. Code §1798.82(a)"
        },
        {
-        "id": "ccpa-CCPA-1798.150_obj.2",
-        "name": "assessment-objective",
-        "prose": "Consumer notification after breach delayed unreasonably"
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ccpa.data_practices"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bf29c1de-bb37-5e4e-81b7-33eeecb92696",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ccpa-Cal.-Civ.-Code-1798.82-a_stmt",
+        "name": "statement",
+        "prose": "Notice of a breach of security to affected California residents not made in the most expedient time possible and without unreasonable delay"
        }
       ],
       "class": "compliance"
@@ -4170,11 +4188,39 @@
         "id": "ccpa-CPRA-1798.185-a-15_obj.1",
         "name": "assessment-objective",
         "prose": "Data Protection Assessments not available for submission to CPPA upon request"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ccpa-11-CCR-7155-a-2",
+      "title": "Risk assessments not reviewed, and updated as necessary, at least once every three years",
+      "props": [
+       {
+        "name": "label",
+        "value": "11 CCR §7155(a)(2)"
        },
        {
-        "id": "ccpa-CPRA-1798.185-a-15_obj.2",
-        "name": "assessment-objective",
-        "prose": "Data Protection Assessments not reviewed annually"
+        "name": "alt-identifier",
+        "value": "11 CCR §7155(a)(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ccpa.data_practices"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bf29c1de-bb37-5e4e-81b7-33eeecb92696",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ccpa-11-CCR-7155-a-2_stmt",
+        "name": "statement",
+        "prose": "Risk assessments not reviewed, and updated as necessary, at least once every three years"
        }
       ],
       "class": "compliance"

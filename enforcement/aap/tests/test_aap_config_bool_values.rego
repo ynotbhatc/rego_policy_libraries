@@ -9,6 +9,7 @@ import rego.v1
 # A credential's `managed` flag exempts it from the global-credential rule only as boolean true.
 
 _input := {
+	"launch_type": "manual",
 	"created_by": {"id": 7, "username": "alice", "is_superuser": false, "teams": ["app-team"]},
 	"credentials": [{"id": 5, "name": "prod-ssh", "organization": 1, "managed": false, "kind": "ssh"}],
 	"inventory": {"id": 2, "name": "prod-web", "organization": 1},

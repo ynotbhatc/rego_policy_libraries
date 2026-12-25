@@ -137,41 +137,91 @@ test_req_12_fact_string_is_evidence_missing if {
 	r.evidence_missing == ["input.pci.aup.documented"]
 }
 
-# Requirement 1 (cloud_security_groups_configured)
+# Requirement 1 (network_segmentation_implemented)
 test_req_1_fact_false_is_fail if {
-	fx := object.union(_all_pass, {"cloud": {"security_groups": {"cde_specific": false}}})
+	fx := object.union(_all_pass, {"pci": {"network_segmentation": {"cde_isolated": false}}})
 	rs := data.pci_dss.main.requirement_results with input as fx
 	some r in rs
 	r.id == "req_1_network_security"
 	r.status == "fail"
-	r.failing_checks == ["cloud_security_groups_configured"]
+	r.failing_checks == ["network_segmentation_implemented"]
 	r.evidence_missing == []
 	vs := data.pci_dss.main.compliance_report.violations with input as fx
-	vs == [{"control": "req_1_network_security", "status": "fail", "title": "PCI DSS v4.0.1 req_1_network_security is not compliant (failing checks: cloud_security_groups_configured)"}]
+	vs == [{"control": "req_1_network_security", "status": "fail", "title": "PCI DSS v4.0.1 req_1_network_security is not compliant (failing checks: network_segmentation_implemented)"}]
 }
 
 test_req_1_fact_null_is_evidence_missing if {
-	fx := object.union(_all_pass, {"cloud": {"security_groups": {"cde_specific": null}}})
+	fx := object.union(_all_pass, {"pci": {"network_segmentation": {"cde_isolated": null}}})
 	rs := data.pci_dss.main.requirement_results with input as fx
 	some r in rs
 	r.id == "req_1_network_security"
 	r.status == "evidence_missing"
-	r.evidence_missing_checks == ["cloud_security_groups_configured"]
-	r.evidence_missing == ["input.cloud.security_groups.cde_specific"]
+	r.evidence_missing_checks == ["network_segmentation_implemented"]
+	r.evidence_missing == ["input.pci.network_segmentation.cde_isolated"]
 	vs := data.pci_dss.main.compliance_report.violations with input as fx
 	count(vs) == 1
 	vs[0].status == "evidence_missing"
 	startswith(vs[0].title, "PCI DSS v4.0.1 req_1_network_security: evidence missing")
-	contains(vs[0].title, "input.cloud.security_groups.cde_specific")
+	contains(vs[0].title, "input.pci.network_segmentation.cde_isolated")
 }
 
 test_req_1_fact_string_is_evidence_missing if {
-	fx := object.union(_all_pass, {"cloud": {"security_groups": {"cde_specific": "true"}}})
+	fx := object.union(_all_pass, {"pci": {"network_segmentation": {"cde_isolated": "true"}}})
 	rs := data.pci_dss.main.requirement_results with input as fx
 	some r in rs
 	r.id == "req_1_network_security"
 	r.status == "evidence_missing"
-	r.evidence_missing == ["input.cloud.security_groups.cde_specific"]
+	r.evidence_missing == ["input.pci.network_segmentation.cde_isolated"]
+}
+
+# Validation 2026-12-25: the OpenShift and cloud checks are platform advisories. A merchant with no OpenShift
+# and no cloud estate (neither input.openshift nor input.cloud sent) still passes Requirements 1 and 3.
+test_platform_facts_do_not_gate_requirements_1_and_3 if {
+	fx := object.remove(_all_pass, ["openshift", "cloud"])
+	rs := data.pci_dss.main.requirement_results with input as fx
+	passing := {r.id | some r in rs; r.status == "pass"}
+	"req_1_network_security" in passing
+	"req_3_stored_data" in passing
+}
+
+# 1.4.5: internal addresses may be protected without NAT; 3.5.1: PAN may be rendered unreadable by tokens.
+test_alternatives_to_nat_and_pan_encryption_pass if {
+	fx := json.patch(_all_pass, [
+		{"op": "replace", "path": "/pci/network/nat/implemented", "value": false},
+		{"op": "add", "path": "/pci/network/internal_address_disclosure", "value": {"limited_to_authorized": true}},
+		{"op": "replace", "path": "/pci/pan_encryption/strong_cryptography/used", "value": false},
+		{"op": "add", "path": "/pci/pan_protection", "value": {"index_tokens": {"used": true}}},
+	])
+	rs := data.pci_dss.main.requirement_results with input as fx
+	some r1 in rs
+	r1.id == "req_1_network_security"
+	r1.status == "pass"
+	some r3 in rs
+	r3.id == "req_3_stored_data"
+	r3.status == "pass"
+	nope := json.patch(_all_pass, [
+		{"op": "replace", "path": "/pci/pan_encryption/strong_cryptography/used", "value": false},
+		{"op": "add", "path": "/pci/pan_protection", "value": {"index_tokens": {"used": false}}},
+	])
+	rs2 := data.pci_dss.main.requirement_results with input as nope
+	some r4 in rs2
+	r4.id == "req_3_stored_data"
+	r4.status == "fail"
+}
+
+# 3.6.1.2: keys split into components pass without an HSM; no allowed storage form fails.
+test_key_storage_forms if {
+	split := json.patch(_all_pass, [
+		{"op": "replace", "path": "/pci/key_storage/hsm/used", "value": false},
+		{"op": "replace", "path": "/pci/key_storage/encrypted/always", "value": false},
+		{"op": "add", "path": "/pci/key_storage/split_components", "value": {"used": true}},
+	])
+	data.pci_dss.data_protection.requirement_3.key_storage_protected with input as split
+	none := json.patch(_all_pass, [
+		{"op": "replace", "path": "/pci/key_storage/hsm/used", "value": false},
+		{"op": "replace", "path": "/pci/key_storage/encrypted/always", "value": false},
+	])
+	not data.pci_dss.data_protection.requirement_3.key_storage_protected with input as none
 }
 
 # Requirement 2 (configuration_standards_maintained)

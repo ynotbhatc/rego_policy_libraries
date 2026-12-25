@@ -119,10 +119,20 @@ character_class_present(password, "special") if {
 history_requirements_met if {
 	is_string(input.password.value_hash)
 	is_array(input.user.password_history)
+	_history_covers_last_12
 	every entry in input.user.password_history {
 		is_string(entry.hash) # an entry without its hash could be the candidate
 	}
 	not password_in_history
+}
+
+# The policy is "the last 12": the history must hold 12 entries, or every password the account has had when it has
+# had fewer (input.user.password_changes_total, a number). One stored hash used to pass (validation 2026-12-25).
+_history_covers_last_12 if count(input.user.password_history) >= 12
+
+_history_covers_last_12 if {
+	is_number(input.user.password_changes_total)
+	count(input.user.password_history) >= input.user.password_changes_total
 }
 
 # password_in_history — expects the caller to have pre-hashed input.password.value
@@ -204,10 +214,28 @@ contains_personal_info if {
 }
 
 # Company Information Checks
+# The organisation's name, and each word of it of four letters or more, are forbidden in a password. The
+# substrings "inc", "corp", "llc" and "company" were checked until 2026-12-25 and rejected ordinary passwords
+# (princess, incorrect); and because input.organization.name sat in the same array, a missing name made the
+# whole check undefined, so it never fired at all (validation 2026-12-25).
+_org_name := lower(trim_space(n)) if {
+	n := object.get(input, ["organization", "name"], null)
+	is_string(n)
+	trim_space(n) != ""
+}
+
+_company_terms contains _org_name
+
+_company_terms contains w if {
+	some w in split(regex.replace(_org_name, `[^a-z0-9]+`, " "), " ")
+	count(w) >= 4
+	not w in {"corp", "corporation", "company", "limited", "group", "holdings"}
+}
+
 contains_company_info if {
-	company_terms := ["company", "corp", "inc", "llc", input.organization.name]
-	some company_term in company_terms
-	contains(lower(input.password.value), lower(company_term))
+	is_string(input.password.value)
+	some company_term in _company_terms
+	contains(lower(input.password.value), company_term)
 }
 
 # Sequential Character Detection
