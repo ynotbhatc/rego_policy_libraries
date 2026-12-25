@@ -37,8 +37,14 @@ _pass := {"ia_controls": {
 	},
 	"authenticator_management": {
 		"complexity_enforced": true,
+		"compromised_password_list_maintained": true,
+		"new_passwords_checked_against_list": true,
 		"encrypted_in_transit": true,
-		"encrypted_at_rest": true,
+		"passwords_stored_salted_kdf": true,
+		"new_password_on_account_recovery": true,
+		"long_passphrases_allowed": true,
+		"strength_tools_provided": true,
+		"composition_rules_enforced": true,
 		"public_key": {
 			"private_key_access_enforced": true,
 			"identity_mapped_to_account": true,
@@ -168,24 +174,56 @@ test_ia5_1_string_true_is_evidence_missing if {
 # --- IA-5(1) ----------------------------------------------------------------------------------------------------
 
 test_ia5_1_storage_gap_fails_once if {
-	fx := object.union(_pass, {"ia_controls": {"authenticator_management": {"encrypted_at_rest": false}}})
+	fx := object.union(_pass, {"ia_controls": {"authenticator_management": {"passwords_stored_salted_kdf": false}}})
 	r := ia.compliance_report with input as fx
 	_ids(r) == {"IA-5(1)"}
 	f := _finding(r, "IA-5(1)")
 	count(f) == 1
-	contains(f[0], "encrypted_at_rest")
+	contains(f[0], "passwords_stored_salted_kdf")
 	not contains(f[0], "encrypted_in_transit")
 	not contains(f[0], "evidence missing")
 }
 
 test_ia5_1_missing_evidence_one_finding if {
-	fx := json.remove(_pass, ["ia_controls/authenticator_management/encrypted_in_transit", "ia_controls/authenticator_management/encrypted_at_rest"])
+	fx := json.remove(_pass, ["ia_controls/authenticator_management/encrypted_in_transit", "ia_controls/authenticator_management/passwords_stored_salted_kdf"])
 	r := ia.compliance_report with input as fx
 	f := _finding(r, "IA-5(1)")
 	count(f) == 1
 	contains(f[0], "evidence missing")
 	contains(f[0], "encrypted_in_transit")
-	contains(f[0], "encrypted_at_rest")
+	contains(f[0], "passwords_stored_salted_kdf")
+}
+
+# 2026-12-25 validation: every Rev 5 element (a) to (h) of IA-5(1) decides; false is a finding naming it, absent is
+# evidence missing, and the old encrypted_at_rest (reversible encryption allowed) no longer counts for (d)
+test_ia5_1_each_element_false_is_a_finding if {
+	every k in ["compromised_password_list_maintained", "new_passwords_checked_against_list", "encrypted_in_transit", "passwords_stored_salted_kdf", "new_password_on_account_recovery", "long_passphrases_allowed", "strength_tools_provided", "composition_rules_enforced"] {
+		r := ia.compliance_report with input as object.union(_pass, {"ia_controls": {"authenticator_management": {k: false}}})
+		f := _finding(r, "IA-5(1)")
+		count(f) == 1
+		contains(f[0], k)
+	}
+}
+
+test_ia5_1_each_element_absent_is_evidence_missing if {
+	every k in ["compromised_password_list_maintained", "new_passwords_checked_against_list", "new_password_on_account_recovery", "long_passphrases_allowed", "strength_tools_provided", "composition_rules_enforced"] {
+		r := ia.compliance_report with input as json.remove(_pass, [concat("/", ["ia_controls/authenticator_management", k])])
+		f := _finding(r, "IA-5(1)")
+		contains(f[0], "evidence missing")
+		contains(f[0], k)
+	}
+}
+
+test_ia5_1_all_elements_true_passes if {
+	r := ia.compliance_report with input as _pass
+	count(_finding(r, "IA-5(1)")) == 0
+}
+
+test_ia5_1_encrypted_at_rest_alone_is_not_d if {
+	fx := object.union(json.remove(_pass, ["ia_controls/authenticator_management/passwords_stored_salted_kdf"]), {"ia_controls": {"authenticator_management": {"encrypted_at_rest": true}}})
+	r := ia.compliance_report with input as fx
+	f := _finding(r, "IA-5(1)")
+	contains(f[0], "passwords_stored_salted_kdf")
 }
 
 # --- IA-7: applicable standard is the organisation's input; FIPS is not hard-required -------------------------

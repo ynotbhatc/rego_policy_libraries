@@ -228,13 +228,19 @@ violation contains msg if {
 	msg := "NIST IA-8: Non-organizational users not uniquely identified and authenticated"
 }
 
-# IA-5(1) Password-based Authentication: passwords transmitted only over cryptographically protected
-# channels and stored in a protected (approved salted key-derivation) form. One finding for the enhancement.
-# Facts (input.ia_controls.authenticator_management): encrypted_in_transit, encrypted_at_rest (booleans; only true
-# passes, absent or not a boolean is missing evidence, false is a finding).
+# IA-5(1) Password-based Authentication, Rev 5 elements (a) to (h). One finding for the enhancement.
+# Facts (input.ia_controls.authenticator_management), booleans: only true passes, absent or not a boolean is missing
+# evidence, false is a finding. 2026-12-25 validation: the rule used to read (c) and encrypted_at_rest only;
+# encrypted_at_rest also accepted reversible encryption, so (d) is now passwords_stored_salted_kdf.
 _ia5_1_facts := [
-	["encrypted_in_transit", "transmitted only over cryptographically protected channels"],
-	["encrypted_at_rest", "stored cryptographically protected"],
+	["compromised_password_list_maintained", "(a) a list of commonly-used, expected or compromised passwords is kept and updated"],
+	["new_passwords_checked_against_list", "(b) passwords are checked against that list when users create or update them"],
+	["encrypted_in_transit", "(c) transmitted only over cryptographically protected channels"],
+	["passwords_stored_salted_kdf", "(d) stored with an approved salted key derivation function (not reversible encryption)"],
+	["new_password_on_account_recovery", "(e) a new password is selected immediately on account recovery"],
+	["long_passphrases_allowed", "(f) long passwords and passphrases, spaces and printable characters included, are allowed"],
+	["strength_tools_provided", "(g) automated tools help users select strong password authenticators"],
+	["composition_rules_enforced", "(h) the organization-defined composition and complexity rules are enforced"],
 ]
 
 _ia5_1_missing := {_path_str(["authenticator_management", c[0]]) |

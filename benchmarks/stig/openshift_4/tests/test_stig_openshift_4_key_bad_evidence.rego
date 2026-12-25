@@ -31,7 +31,12 @@ _booleans := [p | walk(_green, [p, v]); is_boolean(v); not _listed(_key(p), _unr
 
 _numbers := [p | walk(_green, [p, v]); is_number(v); not _listed(_key(p), _unread)]
 
-_passes(inp) if _report.compliant == true with input as inp
+# nothing open: the report's compliant stays false while 14 of the 83 V2R7 rules are implemented (2026-12-25 decision 1)
+_passes(inp) if {
+	r := _report with input as inp
+	r.violation_count == 0
+	r.facts_supplied == true
+}
 
 test_fixture_passes_and_has_leaves if {
 	_passes(_green)
