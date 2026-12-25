@@ -4,7 +4,6 @@
 # (_check) is the one in test_field_evidence.rego.
 package cis_m365_v7.field_evidence_test
 
-import data.cis_m365_v7.control_results_test.fixture_compliant as F
 import rego.v1
 
 _alerts(notify) := {"defender": {"priority_account_alerts": [_alert("Phish", {}), _alert("Malware", {"NotifyUser": notify})]}}

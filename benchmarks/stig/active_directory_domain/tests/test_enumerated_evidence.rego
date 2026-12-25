@@ -8,8 +8,10 @@ import data.stig.active_directory_domain_test.green_fixture
 # object_class and trust_type take the values the product documents (ENUMS in tools/stig_generators/evidence_accepted.py):
 # an unknown word must not hide a member or a trust from the rules that select by it; every documented value stays readable.
 
-_member(cls, delegated) := {"name": "x", "sam_account_name": "x", "sid": "S-1-5-21-1-2-3-1999", "object_class": cls,
-	"domain": "example.com", "account_not_delegated": delegated}
+_member(cls, delegated) := {
+	"name": "x", "sam_account_name": "x", "sid": "S-1-5-21-1-2-3-1999", "object_class": cls,
+	"domain": "example.com", "account_not_delegated": delegated,
+}
 
 _with_member(g, m) := json.patch(green_fixture, [{"op": "add", "path": sprintf("/ad/groups/%s/-", [g]), "value": m}])
 
@@ -28,8 +30,10 @@ test_a_delegable_user_admin_is_open if {
 }
 
 test_every_documented_object_class_is_readable if {
-	every cls in ["computer", "group", "inetOrgPerson", "msDS-ManagedServiceAccount", "msDS-GroupManagedServiceAccount",
-		"msDS-DelegatedManagedServiceAccount", "foreignSecurityPrincipal"] {
+	every cls in [
+		"computer", "group", "inetOrgPerson", "msDS-ManagedServiceAccount", "msDS-GroupManagedServiceAccount",
+		"msDS-DelegatedManagedServiceAccount", "foreignSecurityPrincipal",
+	] {
 		f := _status(core.findings, "AD.0005") with input as _with_member("Backup Operators", _member(cls, true))
 		not contains(f.detail, "evidence invalid")
 	}
@@ -37,8 +41,10 @@ test_every_documented_object_class_is_readable if {
 
 _with_trust(t) := json.patch(green_fixture, [{"op": "replace", "path": "/ad/trusts", "value": [t]}])
 
-_trust(kind, dir) := {"name": "partner.example.net", "trust_type": kind, "direction": dir, "selective_authentication": false,
-	"sid_filtering_enabled": true, "sid_history_disabled": false}
+_trust(kind, dir) := {
+	"name": "partner.example.net", "trust_type": kind, "direction": dir, "selective_authentication": false,
+	"sid_filtering_enabled": true, "sid_history_disabled": false,
+}
 
 test_an_unknown_trust_type_is_open if {
 	f := _status(core.findings, "AD.0190") with input as _with_trust(_trust("banana", "BiDirectional"))
