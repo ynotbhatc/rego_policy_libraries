@@ -83,6 +83,12 @@ default ps_unavailable := {}
 
 ps_unavailable := input.purview_ps.unavailable if is_object(input.purview_ps.unavailable)
 
+# The collector always sends this map ({} when everything was read). Sent as anything else, it may have named any fact, so
+# every fact it can name is taken as not collected.
+ps_unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.purview_ps.unavailable)]) | some key in object.keys(FACT_CONTROLS)} if {
+	not is_object(input.purview_ps.unavailable)
+}
+
 default ps_collected := false
 
 ps_collected if {

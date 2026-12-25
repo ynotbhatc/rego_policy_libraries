@@ -57,10 +57,10 @@ violation contains {"msg": sprintf("object kind %v has no pod spec this constrai
         "params": {},
         "adapter": '''
 violation contains {"msg": msg} if {
-\tsome msg in data.lib.kubernetes.admission.violations with input as {"request": input.review}
+\tsome msg in data.lib.kubernetes.admission.deny with input as {"request": input.review}
 }
 ''',
-        "match_kinds": [{"apiGroups": ["", "apps", "batch"], "kinds": ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob", "Service", "Namespace"]}],
+        "match_kinds": [{"apiGroups": ["", "apps", "batch", "networking.k8s.io"], "kinds": ["Pod", "Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController", "PodTemplate", "Job", "CronJob", "Service", "Ingress", "Namespace"]}],
         "constraint_params": {},
     },
 ]

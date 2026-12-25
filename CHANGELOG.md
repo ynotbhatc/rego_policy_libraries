@@ -8,6 +8,93 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: the CIS cloud, container and SaaS modules report evidence they cannot read
+
+Modules: AWS, Azure, Google Cloud, OCI, EKS, AKS, Docker, Kubernetes, OpenShift, Microsoft 365, the Pod Security Standards and
+the supply-chain substrate.
+
+- **A row, a nested list or a policy document that cannot be read is a finding.** It was skipped, and the control passed.
+- **"Open to the world" is judged on the address space.** `0.0.0.0/1` with `128.0.0.0/1`, `/00`, and rules that are open only
+  together (one AWS security group, one Azure network security group, Google firewall rules for the same instances) are found.
+- **A word the provider does not use** in a rule, key purpose, protocol or source is a finding.
+- **CIS Docker:** `no-new-privileges=0` and every other false or unknown spelling fails (5.26); a daemon host without a scheme
+  counts as TCP (2.8).
+- **CIS Azure 7.2.4:** a bot-rule override without a state, or without rules, counts as disabled.
+- **CIS AKS:** node pool and API server settings are read under every spelling of the key; spellings that disagree fail.
+- **CIS AWS IAM 1.3** (`cis.aws.iam`): a user without an active credential passes. A credential that was never used is judged by
+  the user's creation date.
+- **What collectors must send** (the module headers have the full list):
+  - AWS: `active_access_keys` per user, or an empty `iam_access_keys`; `created_date` for a user who never signed in; both
+    `IpRanges` and `Ipv6Ranges`; `PortRange` for TCP and UDP ACL entries.
+  - Azure: `sslProfiles` (an empty list when none) and `servicePrincipalType`.
+  - Google Cloud: role and members per binding; a source per ingress rule, and `network`, `targetTags` and
+    `targetServiceAccounts`; `networkInterfaces`; `defaultKeySpecs` on signed zones; `access` per dataset.
+  - OCI: the four credential lists per user, empty when none.
+  - EKS: `metadata.namespace`, `kind` and `containers`. Kubernetes: the etcd `--data-dir` flag, and `path` on every file entry.
+  - Docker: the HostConfig lists, mount `Source` and `Propagation`, and the registry configuration.
+
+### Changed — read first: the enforcement gates deny what they cannot read
+
+- **`sentinel.terraform` and `sentinel.ansible` answered "allow" when called without an input document**, and for null, a
+  list or a text. They deny now.
+- **Terraform gates** (`enforcement.terraform.plan`, `sentinel.terraform`):
+  - They judge an IAM `Statement` written as one object, the statements of `data.aws_iam_policy_document`, IPv6 and split
+    address ranges, `aws_vpc_security_group_ingress_rule`, and public bucket ACLs and grants. All of these were allowed.
+  - A judged value that is unknown at plan time is denied. An argument nobody set, or made only of variables, constants and
+    defaults, counts as unset. **Newly denied:** an IAM policy built with `jsonencode` around an ARN that does not exist
+    yet; the message names two ways to write it.
+  - An inline ingress block whose source lists are all empty admits nobody and is allowed. So is a value that `ignore_changes`
+    left as it was.
+  - **Google and Azure:** ordinary Google resources were denied for their region and missing tags. Regions are compared for AWS
+    only, Google labels count as tags, and Azure tag names are read in any case. `enforcement/README.md` lists which
+    providers each rule judges.
+  - Separate S3 encryption resources, `default_tags`, portless protocols, `removed` blocks and no-op resources are accepted.
+  - A plan that lost a source, protocol, port, ACL or its list of changes is denied. A resource without `region` is judged by
+    the region of its provider configuration; a region taken from the environment is in no plan and gives no finding.
+  - `advisory_notes` lists each policy judged by its data document: a plan does not show a function wrapped around it.
+- **Provider gate 1.2.0** (`provider_change`): delete and replace need `prior_state`; create, update and replace need
+  `unknown_paths` (an empty list when everything is known). Masked, mistyped or missing governing values are denied, and so
+  are rules without a source. `config` no longer fills in a value the plan lost. An unknown attribute that neither `config`
+  nor `planned_state` holds is the provider default. Public grants on the bucket are found.
+  `options.ignore_changes` is honoured.
+- **Dockerfile gate:** keywords are read in any case, with stages, flags, ONBUILD and variables. `from evil:latest` passed.
+- **Dockerfile and CI/CD gates:** a download is denied when an interpreter gets it as its program: through a pipe (also
+  from a loop or a group), `<(...)`, `-c`, `<<<`, a here document, `eval` or a variable. One that is read as data is
+  allowed; any `RUN` with "curl" in it was denied before. A script that downloads and is longer than 32,768 characters is
+  reported as too long to read.
+- **Kubernetes gates:** Job, CronJob, PodTemplate, and init and ephemeral containers are judged. The admission report has
+  `total_controls`, `passed_controls`, `failed_controls` and `not_applicable_controls`.
+- **CI/CD gate:** reusable workflows must be pinned, and `${{ matrix.* }}` images are resolved. A reference that cannot be
+  resolved no longer hides a `latest` tag beside it. **Newly reported:** a
+  production job whose environment has a `url`, when `_metadata.environments` names no reviewers; a `url` switched the rule off.
+- **Ansible gates:** blocks, handlers, and pre and post tasks are read, and every pattern that gives all hosts is found. A play without
+  hosts and an empty task are denied. An
+  unknown `sentinel_environment` is production.
+- **AAP gate:** `extra_vars` sent as YAML text is read, and text that cannot be read is refused.
+- **SLSA gate:** a package without `vulnerabilities` is reported. Send an empty list when none is known.
+- **`enforcement/README.md`:** every command was run, and the rule lists match the gates.
+
+### Changed — read first: the Juniper STIGs need a whole, resolved configuration
+
+- **A rule that passes when a setting is absent needs the whole configuration** (`collection_status.config` is `"ok"`) **with
+  its groups resolved.** A setting that stood only in a configuration group was not seen, and the rule passed. Such a rule now
+  stays Open when an applied group says something about it, and names the group; an interface range that is not expanded counts
+  the same way. Fetch the configuration with inheritance
+  applied; the module headers say how.
+- **A value of a kind the rules cannot read leaves every rule Open and names the path.** An SNMP community, a root password
+  hash or a BGP neighbor in the wrong container could hide its finding. The readable kinds are derived from the rules and
+  checked against Juniper's published 23.1 YANG models. A value no rule reads does not matter.
+- **JUSX-VN-000031 finds `no-anti-replay` where Junos writes it** (under `ike`); it passed before. LAG members under
+  `gigether-options`, route-filter lists and the default policy action are read where Junos writes them too.
+- **Deactivated or empty statements no longer count as configured** (filter terms, IDP actions, DDoS protection, NTP keys,
+  classifiers, route filters, `system`). A clear-text MD5 key stored under its id is found, and the same NTP, syslog or AAA
+  server entered twice counts once.
+- **`class-of-service interfaces` is read as `display json` prints it**; that form gave false findings.
+- **Rule titles are complete.** 42 titles in six modules were cut at 220 characters.
+- **Not readable:** the output of `export-format json verbose`. Every rule stays Open.
+- **The modules evaluate faster, and their tests take seconds instead of minutes on OPA 1.10.0.** The exhaustive damage
+  sweeps run in `scripts/tests/test_juniper_shapes.py`.
+
 ### Changed — read first: a control nobody assessed is not counted as passed
 
 - **The verdict was right and the score was not.** With no usable facts, 112 of 1,136 report entry points said "not

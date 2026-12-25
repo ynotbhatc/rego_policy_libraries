@@ -951,7 +951,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000310_stmt",
         "name": "statement",
-        "prose": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path For"
+        "prose": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF)."
        }
       ],
       "class": "security"
@@ -2304,7 +2304,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000640_stmt",
         "name": "statement",
-        "prose": "The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) informati"
+        "prose": "The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm."
        }
       ],
       "class": "security"
@@ -2799,7 +2799,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000810_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast ("
+        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries."
        }
       ],
       "class": "security"
@@ -2832,7 +2832,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000820_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sou"
+        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources."
        }
       ],
       "class": "security"
@@ -2931,7 +2931,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000850_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups "
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization."
        }
       ],
       "class": "security"
@@ -2964,7 +2964,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000860_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only"
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization."
        }
       ],
       "class": "security"
@@ -2997,7 +2997,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000870_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports"
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports."
        }
       ],
       "class": "security"
@@ -3030,7 +3030,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000880_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast ("
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed."
        }
       ],
       "class": "security"
@@ -3162,7 +3162,7 @@
        {
         "id": "stig_juniper_router_rtr-JUNI-RT-000920_stmt",
         "name": "statement",
-        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and grou"
+        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups."
        }
       ],
       "class": "security"

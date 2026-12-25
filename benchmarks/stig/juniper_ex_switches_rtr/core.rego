@@ -26,11 +26,16 @@ package stig.juniper_ex_switches_rtr.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance resolves apply-groups, so settings
-#                                    that live in groups are seen; without it they are not (and the rule fails).
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
+#                                    NOT readable: the output of `set system export-format json verbose` (every
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -84,9 +89,11 @@ _collected(path) if object.get(input, path, null) != null
 
 # ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
 # configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
-# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
-# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
-# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+# _read_shapes states what IS readable: for every path the rules of this module read, the kinds of value their readers
+# handle. Anything else at such a path makes the configuration unreadable; a path no rule reads does not matter. The table
+# is derived from the rules below at generation (tools/stig_generators/gen_juniper_shapes.py), not kept by hand.
+# Both documented forms are readable: `show configuration | display json` ([null] for a statement without a value, "@"
+# attributes) and the simplified object form (true or {} for a statement without a value).
 _config_readable if {
 	is_object(input.config)
 	count(_unreadable_paths) == 0
@@ -100,71 +107,123 @@ _unreadable_paths contains "config" if {
 	not is_object(c)
 }
 
-_unreadable_paths contains _cfg_path(p, k) if {
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, pattern, x] in _read_values
+	not _readable_at(pattern, x)
+}
+
+# Every value at a path the rules read, as [path, pattern, value]: found by going down from the configuration one level at
+# a time (_level_1, _level_2 ...), only where _read_shapes has the next step. A pattern is the steps joined with "/", with
+# 0 for any entry of a list and "*" for any key.
+_level_1 := [[[key], key, v] |
 	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
+	some key, v in input.config
+	_read_shapes[key]
+]
+
+_below(level) := array.concat(
+	array.concat(
+		[[array.concat(p, [key]), pattern, v] |
+			some [p, parent, x] in level
+			is_object(x)
+			some key, v in x
+			pattern := concat("/", [parent, key])
+			_read_shapes[pattern]
+		],
+		[[array.concat(p, [i]), pattern, v] |
+			some [p, parent, x] in level
+			is_array(x)
+			x != [null]
+			pattern := concat("/", [parent, "0"])
+			_read_shapes[pattern]
+			some i, v in x
+		],
+	),
+	[[array.concat(p, [key]), pattern, v] |
+		some [p, parent, x] in level
+		some step, except in _any_key_steps[parent]
+		is_object(x)
+		some key, v in x
+		not startswith(key, "@")
+		not key in except
+		pattern := concat("/", [parent, step])
+	],
+)
+
+# the usual case first: a value of a kind the rules read, with its identifier where they need one
+_readable_at(pattern, x) if {
+	not x in _special_values
+	type_name(x) in _read_shapes[pattern]
+	not _unnamed(pattern, x)
+	not _empty_row(pattern, x)
+}
+
+_readable_at(pattern, x) if _special_kinds[json.marshal(x)] in _read_shapes[pattern]
+
+# Values whose type does not say what they are: [null] is Junos' statement without a value, {} and [] hold nothing, and the
+# simplified form writes a statement without a value as true. Null, false and "" are never readable.
+_special_values := {null, false, true, "", [null], [], {}}
+
+_special_kinds := {"[null]": "flag", "[]": "empty array", "{}": "empty object", "true": "true"}
+
+# an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
+_unnamed(pattern, x) if {
+	ids := _entry_identifiers[pattern]
 	is_object(x)
-	some k, v in x
-	not startswith(k, "@")
-	_unreadable_member(k, v)
+	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
 }
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
-	is_array(x)
-	some i, v in x
-	_unreadable_element(x, v)
+# an entry of a list says something besides its "@" attributes
+_empty_row(pattern, x) if {
+	object.keys(x) == {"@"}
+	endswith(pattern, "/0")
 }
 
-# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
-# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
-_in_attr(p) if {
-	some s in p
-	is_string(s)
-	startswith(s, "@")
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
 }
 
-_unreadable_member(_, v) if v == null
+_ident_ok(v) if is_number(v)
 
-_unreadable_member(k, v) if {
-	is_boolean(v)
-	not k in {"inactive", "active"}
-}
-
-_unreadable_member(k, v) if {
-	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
-	not _ident_ok(v)
-	not _named_list(k, v)
-}
-
-# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
-_named_list("name", v) if {
-	is_array(v)
-	count(v) > 0
-	every e in v { _ident_ok(e.name) }
-}
-
-# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
-# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
-# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
+# Junos attribute objects ("@" inside a container, "@<leaf>" beside a leaf) are not configuration, but what they say about
+# activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
+# `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
+# rules read such a list whole, so one switched-off value leaves it unreadable for them.
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, pattern, x] in _read_containers
 	is_object(x)
-	not _in_attr(p)
 	some k, v in x
 	startswith(k, "@")
-	not _attribute_ok(k, v)
+	some marked in _marked(pattern, k)
+	not _attribute_ok(marked, k, v)
 }
 
-_attribute_ok(_, v) if _markers_ok(v)
+_read_containers := array.concat([[[], "", input.config]], _read_values)
 
-_attribute_ok(k, v) if {
+# the pattern of the statement an attribute object belongs to
+_marked(pattern, "@") := {pattern} if pattern != ""
+
+_marked("", k) := {key | key := substring(k, 1, -1); _read_shapes[key]} if k != "@"
+
+_marked(pattern, k) := {x |
+	some step in _steps_for(pattern, substring(k, 1, -1))
+	x := concat("/", [pattern, step])
+	_read_shapes[x]
+} if {
+	k != "@"
+	pattern != ""
+}
+
+_steps_for(pattern, key) := {key} | {step | some step, except in _any_key_steps[pattern]; not key in except}
+
+_attribute_ok(_, _, v) if _markers_ok(v)
+
+_attribute_ok(pattern, k, v) if {
+	k != "@"
+	"array" in _read_shapes[pattern]
 	is_array(v)
-	every e in v { _value_marker_ok(k, e) }
+	every e in v { _value_marker_ok(e) }
 }
 
 _markers_ok(v) if {
@@ -189,142 +248,2638 @@ _marker_readable(k, w) if {
 	w == false
 }
 
-_value_marker_ok(_, e) if e == null
+_value_marker_ok(e) if e == null
 
-_value_marker_ok(k, e) if {
+_value_marker_ok(e) if {
 	_markers_ok(e)
-	not _switched_off_value(k, e)
+	object.get(e, "inactive", false) == false
 }
 
-_switched_off_value(k, e) if {
-	e.inactive == true
-	substring(k, 1, -1) in _value_list_keys
+_cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
+
+# derived from the rules of this module: path -> the kinds of value its readers handle
+_read_shapes := {
+	"chassis": {"empty object", "flag", "object"},
+	"chassis/auto-image-upgrade/0": {"number", "object", "string"},
+	"chassis/auto-image-upgrade": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service": {"empty object", "flag", "object"},
+	"class-of-service/classifiers": {"empty object", "flag", "object"},
+	"class-of-service/classifiers/dscp": {"empty array", "array"},
+	"class-of-service/classifiers/dscp/0": {"object"},
+	"class-of-service/classifiers/dscp/0/name": {"number", "string"},
+	"class-of-service/classifiers/dscp-ipv6": {"empty array", "array"},
+	"class-of-service/classifiers/dscp-ipv6/0": {"object"},
+	"class-of-service/classifiers/dscp-ipv6/0/name": {"number", "string"},
+	"class-of-service/classifiers/exp": {"empty array", "array"},
+	"class-of-service/classifiers/exp/0": {"object"},
+	"class-of-service/classifiers/exp/0/name": {"number", "string"},
+	"class-of-service/classifiers/ieee-802.1": {"empty array", "array"},
+	"class-of-service/classifiers/ieee-802.1/0": {"object"},
+	"class-of-service/classifiers/ieee-802.1/0/name": {"number", "string"},
+	"class-of-service/forwarding-classes": {"empty object", "flag", "object"},
+	"class-of-service/forwarding-classes/class": {"empty array", "array"},
+	"class-of-service/forwarding-classes/class/0": {"object"},
+	"class-of-service/forwarding-classes/class/0/name": {"number", "string"},
+	"class-of-service/forwarding-classes/queue": {"empty array", "array"},
+	"class-of-service/forwarding-classes/queue/0": {"object"},
+	"class-of-service/forwarding-classes/queue/0/name": {"number", "string"},
+	"class-of-service/interfaces": {"empty array", "empty object", "flag", "array", "object"},
+	"class-of-service/interfaces/0": {"object"},
+	"class-of-service/interfaces/0/classifiers": {"empty object", "flag", "object"},
+	"class-of-service/interfaces/0/classifiers/dscp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/classifiers/dscp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/classifiers/dscp-ipv6/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/classifiers/dscp-ipv6": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/classifiers/exp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/classifiers/exp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/classifiers/ieee-802.1/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/classifiers/ieee-802.1": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/forwarding-class-set": {"empty array", "array"},
+	"class-of-service/interfaces/0/forwarding-class-set/0": {"object"},
+	"class-of-service/interfaces/0/forwarding-class-set/0/name": {"number", "string"},
+	"class-of-service/interfaces/0/forwarding-class-set/0/output-traffic-control-profile/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/forwarding-class-set/0/output-traffic-control-profile": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/name": {"number", "string"},
+	"class-of-service/interfaces/0/scheduler-map": {"string"},
+	"class-of-service/interfaces/0/unit": {"empty array", "array"},
+	"class-of-service/interfaces/0/unit/0": {"object"},
+	"class-of-service/interfaces/0/unit/0/name": {"number", "string"},
+	"class-of-service/interfaces/0/unit/0/classifiers": {"empty object", "flag", "object"},
+	"class-of-service/interfaces/0/unit/0/classifiers/dscp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/unit/0/classifiers/dscp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/unit/0/classifiers/dscp-ipv6/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/unit/0/classifiers/dscp-ipv6": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/unit/0/classifiers/exp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/unit/0/classifiers/exp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/0/unit/0/classifiers/ieee-802.1/0": {"number", "object", "string"},
+	"class-of-service/interfaces/0/unit/0/classifiers/ieee-802.1": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface": {"empty array", "array"},
+	"class-of-service/interfaces/interface/0": {"object"},
+	"class-of-service/interfaces/interface/0/classifiers": {"empty object", "flag", "object"},
+	"class-of-service/interfaces/interface/0/classifiers/dscp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/classifiers/dscp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/classifiers/dscp-ipv6/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/classifiers/dscp-ipv6": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/classifiers/exp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/classifiers/exp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/classifiers/ieee-802.1/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/classifiers/ieee-802.1": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/forwarding-class-set": {"empty array", "array"},
+	"class-of-service/interfaces/interface/0/forwarding-class-set/0": {"object"},
+	"class-of-service/interfaces/interface/0/forwarding-class-set/0/name": {"number", "string"},
+	"class-of-service/interfaces/interface/0/forwarding-class-set/0/output-traffic-control-profile/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/forwarding-class-set/0/output-traffic-control-profile": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/name": {"number", "string"},
+	"class-of-service/interfaces/interface/0/scheduler-map": {"string"},
+	"class-of-service/interfaces/interface/0/unit": {"empty array", "array"},
+	"class-of-service/interfaces/interface/0/unit/0": {"object"},
+	"class-of-service/interfaces/interface/0/unit/0/name": {"number", "string"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers": {"empty object", "flag", "object"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp-ipv6/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp-ipv6": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/exp/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/exp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/ieee-802.1/0": {"number", "object", "string"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/ieee-802.1": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/rewrite-rules": {"empty object", "flag", "object"},
+	"class-of-service/rewrite-rules/dscp": {"empty array", "array"},
+	"class-of-service/rewrite-rules/dscp/0": {"object"},
+	"class-of-service/rewrite-rules/dscp/0/name": {"number", "string"},
+	"class-of-service/rewrite-rules/dscp-ipv6": {"empty array", "array"},
+	"class-of-service/rewrite-rules/dscp-ipv6/0": {"object"},
+	"class-of-service/rewrite-rules/dscp-ipv6/0/name": {"number", "string"},
+	"class-of-service/rewrite-rules/exp": {"empty array", "array"},
+	"class-of-service/rewrite-rules/exp/0": {"object"},
+	"class-of-service/rewrite-rules/exp/0/name": {"number", "string"},
+	"class-of-service/rewrite-rules/ieee-802.1": {"empty array", "array"},
+	"class-of-service/rewrite-rules/ieee-802.1/0": {"object"},
+	"class-of-service/rewrite-rules/ieee-802.1/0/name": {"number", "string"},
+	"class-of-service/scheduler-maps": {"empty array", "array"},
+	"class-of-service/scheduler-maps/0": {"object"},
+	"class-of-service/scheduler-maps/0/name": {"number", "string"},
+	"class-of-service/scheduler-maps/0/forwarding-class": {"empty array", "array"},
+	"class-of-service/scheduler-maps/0/forwarding-class/0": {"object"},
+	"class-of-service/scheduler-maps/0/forwarding-class/0/name": {"number", "string"},
+	"class-of-service/scheduler-maps/0/forwarding-class/0/scheduler": {"string"},
+	"class-of-service/schedulers": {"empty array", "array"},
+	"class-of-service/schedulers/0": {"object"},
+	"class-of-service/schedulers/0/name": {"number", "string"},
+	"firewall": {"empty object", "flag", "object"},
+	"firewall/family": {"empty object", "flag", "object"},
+	"firewall/family/*": {"empty object", "flag", "object"},
+	"firewall/family/*/filter": {"empty array", "array"},
+	"firewall/family/*/filter/0": {"object"},
+	"firewall/family/*/filter/0/name": {"number", "string"},
+	"firewall/family/*/filter/0/term": {"empty array", "array"},
+	"firewall/family/*/filter/0/term/0": {"object"},
+	"firewall/family/*/filter/0/term/0/name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/family/*/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/destination-port/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/destination-port/0/list_name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/destination-port/0/name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/destination-port/list_name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/destination-port/name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/port/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/port/0/list_name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/port/0/name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/port/list_name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/port/name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port/0/list_name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port/0/name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port/list_name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port/name": {"number", "string"},
+	"firewall/family/*/filter/0/term/0/then": {"empty object", "flag", "object"},
+	"firewall/family/*/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
+	"firewall/family/*/filter/0/term/0/then/ipsec-sa": {"string"},
+	"firewall/family/*/filter/0/term/0/then/reject/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/*/filter/0/term/0/then/syslog": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet": {"empty object", "flag", "object"},
+	"firewall/family/inet/filter": {"empty array", "array"},
+	"firewall/family/inet/filter/0": {"object"},
+	"firewall/family/inet/filter/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term": {"empty array", "array"},
+	"firewall/family/inet/filter/0/term/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/family/inet/filter/0/term/0/from/*/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/address": {"empty array", "array", "object"},
+	"firewall/family/inet/filter/0/term/0/from/address/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/address/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/address/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/address/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/address/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/address/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address": {"empty array", "array", "object"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list": {"empty array", "array", "object"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/extension-header": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/extension-header/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/extension-header/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/extension-header/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/extension-header/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/extension-header/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/is-fragment": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet/filter/0/term/0/from/next-header": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/next-header/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/next-header/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/next-header/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/next-header/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/next-header/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/port/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/port/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/port/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/port/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/port/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list": {"empty array", "array", "object"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-address": {"empty array", "array", "object"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list": {"empty array", "array", "object"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except/0/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except/list_name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/then": {"empty object", "flag", "object"},
+	"firewall/family/inet/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet/filter/0/term/0/then/ipsec-sa": {"string"},
+	"firewall/family/inet/filter/0/term/0/then/log": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet/filter/0/term/0/then/next/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/then/next": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/then/policer": {"string"},
+	"firewall/family/inet/filter/0/term/0/then/reject/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/then/syslog": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet6": {"empty object", "flag", "object"},
+	"firewall/family/inet6/filter": {"empty array", "array"},
+	"firewall/family/inet6/filter/0": {"object"},
+	"firewall/family/inet6/filter/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term": {"empty array", "array"},
+	"firewall/family/inet6/filter/0/term/0": {"object"},
+	"firewall/family/inet6/filter/0/term/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/*/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/address": {"empty array", "array", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/address/0": {"object"},
+	"firewall/family/inet6/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/address/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/address/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/address/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/address/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/address/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address": {"empty array", "array", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/0": {"object"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-port/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-port/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-port/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-port/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-port/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list": {"empty array", "array", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/0": {"object"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/is-fragment": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/port/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/port/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/port/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/port/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/port/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list": {"empty array", "array", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/0": {"object"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/protocol": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/protocol/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/protocol/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/protocol/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/protocol/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/protocol/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address": {"empty array", "array", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/0": {"object"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-port/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-port/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-port/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-port/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-port/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list": {"empty array", "array", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/0": {"object"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except/0/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except/0/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except/list_name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except/name": {"number", "string"},
+	"firewall/family/inet6/filter/0/term/0/then": {"empty object", "flag", "object"},
+	"firewall/family/inet6/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet6/filter/0/term/0/then/log": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet6/filter/0/term/0/then/next/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/then/next": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/then/policer": {"string"},
+	"firewall/family/inet6/filter/0/term/0/then/reject/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/then/syslog": {"empty object", "flag", "object", "true"},
+	"firewall/family/vpls": {"empty object", "flag", "object"},
+	"firewall/family/vpls/filter": {"empty array", "array"},
+	"firewall/family/vpls/filter/0": {"object"},
+	"firewall/family/vpls/filter/0/name": {"number", "string"},
+	"firewall/family/vpls/filter/0/term": {"empty array", "array"},
+	"firewall/family/vpls/filter/0/term/0": {"object"},
+	"firewall/family/vpls/filter/0/term/0/name": {"number", "string"},
+	"firewall/family/vpls/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type": {"empty array", "array", "number", "object", "string"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0": {"number", "object", "string"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0/list_name": {"number", "string"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0/name": {"number", "string"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type/list_name": {"number", "string"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type/name": {"number", "string"},
+	"firewall/family/vpls/filter/0/term/0/then": {"empty object", "flag", "object"},
+	"firewall/family/vpls/filter/0/term/0/then/policer": {"string"},
+	"firewall/filter": {"empty array", "array"},
+	"firewall/filter/0": {"object"},
+	"firewall/filter/0/name": {"number", "string"},
+	"firewall/filter/0/term": {"empty array", "array"},
+	"firewall/filter/0/term/0": {"object"},
+	"firewall/filter/0/term/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/filter/0/term/0/from/*/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/address": {"empty array", "array", "object"},
+	"firewall/filter/0/term/0/from/address/0": {"object"},
+	"firewall/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/address/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/address/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/address/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/address/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/address/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-address": {"empty array", "array", "object"},
+	"firewall/filter/0/term/0/from/destination-address/0": {"object"},
+	"firewall/filter/0/term/0/from/destination-address/0/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/destination-address/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-address/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-address/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/destination-address/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-address/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/destination-port/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/destination-port/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-port/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-port/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-port/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-prefix-list": {"empty array", "array", "object"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/0": {"object"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/destination-prefix-list/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/extension-header": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/extension-header/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/extension-header/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/extension-header/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/extension-header/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/extension-header/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/fragment-flags": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/fragment-flags/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/fragment-flags/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/fragment-flags/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/fragment-flags/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/fragment-flags/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/hop-limit/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/hop-limit/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit-except": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/hop-limit-except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/hop-limit-except/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit-except/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit-except/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/hop-limit-except/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/icmp-type": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/icmp-type/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/icmp-type/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/icmp-type/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/icmp-type/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/icmp-type/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ip-options": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/ip-options/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/ip-options/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ip-options/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ip-options/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ip-options/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/is-fragment": {"empty object", "flag", "object", "true"},
+	"firewall/filter/0/term/0/from/next-header": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/next-header/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/next-header/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/next-header/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/next-header/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/next-header/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/payload-protocol": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/payload-protocol/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/payload-protocol/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/payload-protocol/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/payload-protocol/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/payload-protocol/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/port": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/port/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/port/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/port/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/port/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/port/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/prefix-list": {"empty array", "array", "object"},
+	"firewall/filter/0/term/0/from/prefix-list/0": {"object"},
+	"firewall/filter/0/term/0/from/prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/prefix-list/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/prefix-list/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/prefix-list/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/prefix-list/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/prefix-list/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/protocol": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/protocol/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/protocol/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/protocol/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/protocol/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/protocol/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-address": {"empty array", "array", "object"},
+	"firewall/filter/0/term/0/from/source-address/0": {"object"},
+	"firewall/filter/0/term/0/from/source-address/0/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/source-address/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-address/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-address/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/source-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/source-address/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-address/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-port": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/source-port/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/source-port/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-port/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-port/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-port/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-prefix-list": {"empty array", "array", "object"},
+	"firewall/filter/0/term/0/from/source-prefix-list/0": {"object"},
+	"firewall/filter/0/term/0/from/source-prefix-list/0/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/source-prefix-list/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/source-prefix-list/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-prefix-list/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-prefix-list/except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/source-prefix-list/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/source-prefix-list/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/source-prefix-list/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/ttl/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/ttl/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl-except": {"empty array", "array", "number", "object", "string"},
+	"firewall/filter/0/term/0/from/ttl-except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/ttl-except/0/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl-except/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl-except/list_name": {"number", "string"},
+	"firewall/filter/0/term/0/from/ttl-except/name": {"number", "string"},
+	"firewall/filter/0/term/0/then": {"empty object", "flag", "object"},
+	"firewall/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
+	"firewall/filter/0/term/0/then/ipsec-sa": {"string"},
+	"firewall/filter/0/term/0/then/log": {"empty object", "flag", "object", "true"},
+	"firewall/filter/0/term/0/then/next/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/then/next": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/then/policer": {"string"},
+	"firewall/filter/0/term/0/then/reject/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/then/syslog": {"empty object", "flag", "object", "true"},
+	"firewall/policer": {"empty array", "array"},
+	"firewall/policer/0": {"object"},
+	"firewall/policer/0/if-exceeding": {"empty object", "flag", "object"},
+	"firewall/policer/0/if-exceeding/bandwidth-limit/0": {"number", "object", "string"},
+	"firewall/policer/0/if-exceeding/bandwidth-limit": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/policer/0/name": {"number", "string"},
+	"interfaces": {"empty object", "flag", "object"},
+	"interfaces/interface": {"empty array", "array"},
+	"interfaces/interface/0": {"object"},
+	"interfaces/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/gratuitous-arp-reply": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/name": {"number", "string"},
+	"interfaces/interface/0/no-gratuitous-arp-request": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/unit": {"empty array", "array"},
+	"interfaces/interface/0/unit/0": {"object"},
+	"interfaces/interface/0/unit/0/family": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet/address": {"empty array", "array", "number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/address/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/address/0/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/address/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/address/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/address/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input/filter-name": {"string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list": {"empty array", "array", "number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output/filter-name": {"string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list": {"empty array", "array", "number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/no-redirects": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/unit/0/family/inet/rpf-check/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/rpf-check": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"interfaces/interface/0/unit/0/family/inet/targeted-broadcast/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/targeted-broadcast": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"interfaces/interface/0/unit/0/family/inet6": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet6/address": {"empty array", "array", "number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/address/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/address/0/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/address/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/address/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/address/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input/filter-name": {"string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list": {"empty array", "array", "number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output/filter-name": {"string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list": {"empty array", "array", "number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list/0/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list/list_name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/no-redirects": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/unit/0/family/inet6/rpf-check/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/rpf-check": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"interfaces/interface/0/unit/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/proxy-arp/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/proxy-arp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"interfaces/interface-range": {"empty array", "array"},
+	"interfaces/interface-range/0": {"object"},
+	"interfaces/interface-range/0/name": {"number", "string"},
+	"interfaces/interface-range/0/disable": {"empty object", "flag", "object", "true"},
+	"interfaces/interface-range/0/member": {"empty array", "array", "number", "object", "string"},
+	"interfaces/interface-range/0/member/0": {"number", "object", "string"},
+	"interfaces/interface-range/0/member/0/list_name": {"number", "string"},
+	"interfaces/interface-range/0/member/0/name": {"number", "string"},
+	"interfaces/interface-range/0/member/list_name": {"number", "string"},
+	"interfaces/interface-range/0/member/name": {"number", "string"},
+	"interfaces/interface-range/0/member-range": {"empty array", "array", "object"},
+	"interfaces/interface-range/0/member-range/0": {"object"},
+	"interfaces/interface-range/0/member-range/0/end-range": {"string"},
+	"interfaces/interface-range/0/member-range/0/list_name": {"number", "string"},
+	"interfaces/interface-range/0/member-range/0/name": {"number", "string"},
+	"interfaces/interface-range/0/member-range/end-range": {"string"},
+	"interfaces/interface-range/0/member-range/list_name": {"number", "string"},
+	"interfaces/interface-range/0/member-range/name": {"number", "string"},
+	"policy-options": {"empty object", "flag", "object"},
+	"policy-options/policy-statement": {"empty array", "array"},
+	"policy-options/policy-statement/0": {"object"},
+	"policy-options/policy-statement/0/from": {"empty object", "flag", "object"},
+	"policy-options/policy-statement/0/from/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/as-path": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/as-path/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/as-path/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/neighbor": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/neighbor/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/neighbor/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list": {"empty array", "array", "number", "object", "string"},
+	"policy-options/policy-statement/0/from/prefix-list/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/prefix-list/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter": {"empty array", "array", "object"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/0": {"object"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/0/list_name/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/0/list_name/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/list_name/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/list_name/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/prefix-list-filter/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/protocol": {"empty array", "array", "number", "object", "string"},
+	"policy-options/policy-statement/0/from/protocol/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/protocol/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/protocol/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/protocol/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/protocol/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter": {"empty array", "array", "object"},
+	"policy-options/policy-statement/0/from/route-filter/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/route-filter/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/route-filter/0": {"object"},
+	"policy-options/policy-statement/0/from/route-filter/0/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/route-filter/0/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/route-filter/0/address": {"string"},
+	"policy-options/policy-statement/0/from/route-filter/0/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/route-filter/0/name": {"string"},
+	"policy-options/policy-statement/0/from/route-filter/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/route-filter/0/prefix-length-range": {"string"},
+	"policy-options/policy-statement/0/from/route-filter/0/upto": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/route-filter/0/upto/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter/0/upto/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter/address": {"string"},
+	"policy-options/policy-statement/0/from/route-filter/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/route-filter/name": {"string"},
+	"policy-options/policy-statement/0/from/route-filter/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/route-filter/prefix-length-range": {"string"},
+	"policy-options/policy-statement/0/from/route-filter/upto": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/route-filter/upto/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter/upto/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter-list": {"empty array", "array", "number", "object", "string"},
+	"policy-options/policy-statement/0/from/route-filter-list/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/route-filter-list/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter-list/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter-list/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/from/route-filter-list/name": {"number", "string"},
+	"policy-options/policy-statement/0/from/source-address-filter": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/source-address-filter/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/source-address-filter/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term": {"empty array", "array"},
+	"policy-options/policy-statement/0/term/0": {"object"},
+	"policy-options/policy-statement/0/term/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from": {"empty object", "flag", "object"},
+	"policy-options/policy-statement/0/term/0/from/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/as-path": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/as-path/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/as-path/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/neighbor": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/neighbor/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/neighbor/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list": {"empty array", "array", "number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter": {"empty array", "array", "object"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0": {"object"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0/list_name/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0/list_name/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/list_name/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/list_name/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/protocol": {"empty array", "array", "number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/protocol/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/protocol/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/protocol/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/protocol/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/protocol/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter": {"empty array", "array", "object"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0": {"object"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/address": {"string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/name": {"string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/prefix-length-range": {"string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/upto": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/upto/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/upto/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/address": {"string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/name": {"string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/prefix-length-range": {"string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/upto": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/upto/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/upto/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter-list": {"empty array", "array", "number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter-list/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter-list/0/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter-list/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter-list/list_name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/route-filter-list/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/from/source-address-filter": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/source-address-filter/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/source-address-filter/0/name": {"number", "string"},
+	"policy-options/policy-statement/0/term/0/then": {"empty object", "flag", "object"},
+	"policy-options/policy-statement/0/term/0/then/accept": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/then/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/then": {"empty object", "flag", "object"},
+	"policy-options/policy-statement/0/then/accept": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/then/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/prefix-list": {"empty array", "array"},
+	"policy-options/prefix-list/0": {"object"},
+	"policy-options/prefix-list/0/name": {"number", "string"},
+	"policy-options/prefix-list/0/prefix-list-item": {"empty array", "array", "number", "object", "string"},
+	"policy-options/prefix-list/0/prefix-list-item/0": {"number", "object", "string"},
+	"policy-options/prefix-list/0/prefix-list-item/0/list_name": {"number", "string"},
+	"policy-options/prefix-list/0/prefix-list-item/0/name": {"number", "string"},
+	"policy-options/prefix-list/0/prefix-list-item/list_name": {"number", "string"},
+	"policy-options/prefix-list/0/prefix-list-item/name": {"number", "string"},
+	"policy-options/route-filter-list": {"empty array", "array"},
+	"policy-options/route-filter-list/0": {"object"},
+	"policy-options/route-filter-list/0/address": {"empty array", "array", "object"},
+	"policy-options/route-filter-list/0/address/*/0": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/address/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/route-filter-list/0/address/0": {"object"},
+	"policy-options/route-filter-list/0/address/0/*/0": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/address/0/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/route-filter-list/0/address/0/address": {"string"},
+	"policy-options/route-filter-list/0/address/0/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/address/0/name": {"string"},
+	"policy-options/route-filter-list/0/address/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/address/0/prefix-length-range": {"string"},
+	"policy-options/route-filter-list/0/address/0/upto": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/address/0/upto/list_name": {"number", "string"},
+	"policy-options/route-filter-list/0/address/0/upto/name": {"number", "string"},
+	"policy-options/route-filter-list/0/address/address": {"string"},
+	"policy-options/route-filter-list/0/address/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/address/name": {"string"},
+	"policy-options/route-filter-list/0/address/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/address/prefix-length-range": {"string"},
+	"policy-options/route-filter-list/0/address/upto": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/address/upto/list_name": {"number", "string"},
+	"policy-options/route-filter-list/0/address/upto/name": {"number", "string"},
+	"policy-options/route-filter-list/0/name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list": {"empty array", "array", "object"},
+	"policy-options/route-filter-list/0/rf_list/*/0": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/route-filter-list/0/rf_list/0": {"object"},
+	"policy-options/route-filter-list/0/rf_list/0/*/0": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/0/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/route-filter-list/0/rf_list/0/address": {"string"},
+	"policy-options/route-filter-list/0/rf_list/0/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/0/name": {"string"},
+	"policy-options/route-filter-list/0/rf_list/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/0/prefix-length-range": {"string"},
+	"policy-options/route-filter-list/0/rf_list/0/upto": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/0/upto/list_name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list/0/upto/name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list/address": {"string"},
+	"policy-options/route-filter-list/0/rf_list/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/name": {"string"},
+	"policy-options/route-filter-list/0/rf_list/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/prefix-length-range": {"string"},
+	"policy-options/route-filter-list/0/rf_list/upto": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/upto/list_name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list/upto/name": {"number", "string"},
+	"policy-options/route-filter-list/0/route-filter": {"empty array", "array"},
+	"policy-options/route-filter-list/0/route-filter/0": {"object"},
+	"policy-options/route-filter-list/0/route-filter/0/*/0": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/route-filter/0/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/route-filter-list/0/route-filter/0/address": {"string"},
+	"policy-options/route-filter-list/0/route-filter/0/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/route-filter/0/name": {"string"},
+	"policy-options/route-filter-list/0/route-filter/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/route-filter/0/prefix-length-range": {"string"},
+	"policy-options/route-filter-list/0/route-filter/0/upto": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/route-filter/0/upto/list_name": {"number", "string"},
+	"policy-options/route-filter-list/0/route-filter/0/upto/name": {"number", "string"},
+	"protocols": {"empty object", "flag", "object"},
+	"protocols/bgp": {"empty object", "flag", "object"},
+	"protocols/bgp/authentication-algorithm": {"string"},
+	"protocols/bgp/authentication-key/0": {"number", "object", "string"},
+	"protocols/bgp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/bgp/authentication-key-chain": {"number", "string"},
+	"protocols/bgp/enforce-first-as": {"empty object", "flag", "object", "true"},
+	"protocols/bgp/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/bgp/export/0": {"number", "object", "string"},
+	"protocols/bgp/export/0/list_name": {"number", "string"},
+	"protocols/bgp/export/0/name": {"number", "string"},
+	"protocols/bgp/export/list_name": {"number", "string"},
+	"protocols/bgp/export/name": {"number", "string"},
+	"protocols/bgp/family": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet/unicast": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/family/inet/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet/unicast/prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/family/inet6": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet6/unicast": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet6/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group": {"empty array", "array"},
+	"protocols/bgp/group/0": {"object"},
+	"protocols/bgp/group/0/name": {"number", "string"},
+	"protocols/bgp/group/0/authentication-algorithm": {"string"},
+	"protocols/bgp/group/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/bgp/group/0/authentication-key-chain": {"number", "string"},
+	"protocols/bgp/group/0/enforce-first-as": {"empty object", "flag", "object", "true"},
+	"protocols/bgp/group/0/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/bgp/group/0/export/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/export/0/list_name": {"number", "string"},
+	"protocols/bgp/group/0/export/0/name": {"number", "string"},
+	"protocols/bgp/group/0/export/list_name": {"number", "string"},
+	"protocols/bgp/group/0/export/name": {"number", "string"},
+	"protocols/bgp/group/0/family": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet/unicast": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/family/inet/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet/unicast/prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/family/inet6": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet6/unicast": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet6/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/bgp/group/0/import/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/import/0/list_name": {"number", "string"},
+	"protocols/bgp/group/0/import/0/name": {"number", "string"},
+	"protocols/bgp/group/0/import/list_name": {"number", "string"},
+	"protocols/bgp/group/0/import/name": {"number", "string"},
+	"protocols/bgp/group/0/ipsec-sa": {"number", "object", "string"},
+	"protocols/bgp/group/0/ipsec-sa/list_name": {"number", "string"},
+	"protocols/bgp/group/0/ipsec-sa/name": {"number", "string"},
+	"protocols/bgp/group/0/local-address": {"number", "object", "string"},
+	"protocols/bgp/group/0/local-address/list_name": {"number", "string"},
+	"protocols/bgp/group/0/local-address/name": {"number", "string"},
+	"protocols/bgp/group/0/local-interface": {"number", "object", "string"},
+	"protocols/bgp/group/0/local-interface/list_name": {"number", "string"},
+	"protocols/bgp/group/0/local-interface/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor": {"empty array", "array"},
+	"protocols/bgp/group/0/neighbor/0": {"object"},
+	"protocols/bgp/group/0/neighbor/0/authentication-algorithm": {"string"},
+	"protocols/bgp/group/0/neighbor/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/bgp/group/0/neighbor/0/authentication-key-chain": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/enforce-first-as": {"empty object", "flag", "object", "true"},
+	"protocols/bgp/group/0/neighbor/0/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/export/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/export/0/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/export/0/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/export/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/export/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/family": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet/unicast": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/family/inet/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet/unicast/prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/family/inet6": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/import/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/import/0/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/import/0/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/import/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/import/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/ipsec-sa": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/ipsec-sa/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/ipsec-sa/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/local-address": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/local-address/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/local-address/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/local-interface": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/local-interface/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/local-interface/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/peer-as": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/peer-as/list_name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/peer-as/name": {"number", "string"},
+	"protocols/bgp/group/0/neighbor/0/type": {"string"},
+	"protocols/bgp/group/0/peer-as": {"number", "object", "string"},
+	"protocols/bgp/group/0/peer-as/list_name": {"number", "string"},
+	"protocols/bgp/group/0/peer-as/name": {"number", "string"},
+	"protocols/bgp/group/0/type": {"string"},
+	"protocols/bgp/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/bgp/import/0": {"number", "object", "string"},
+	"protocols/bgp/import/0/list_name": {"number", "string"},
+	"protocols/bgp/import/0/name": {"number", "string"},
+	"protocols/bgp/import/list_name": {"number", "string"},
+	"protocols/bgp/import/name": {"number", "string"},
+	"protocols/bgp/ipsec-sa": {"number", "object", "string"},
+	"protocols/bgp/ipsec-sa/list_name": {"number", "string"},
+	"protocols/bgp/ipsec-sa/name": {"number", "string"},
+	"protocols/bgp/local-address": {"number", "object", "string"},
+	"protocols/bgp/local-address/list_name": {"number", "string"},
+	"protocols/bgp/local-address/name": {"number", "string"},
+	"protocols/bgp/local-interface": {"number", "object", "string"},
+	"protocols/bgp/local-interface/list_name": {"number", "string"},
+	"protocols/bgp/local-interface/name": {"number", "string"},
+	"protocols/bgp/peer-as": {"number", "object", "string"},
+	"protocols/bgp/peer-as/list_name": {"number", "string"},
+	"protocols/bgp/peer-as/name": {"number", "string"},
+	"protocols/bgp/type": {"string"},
+	"protocols/igmp": {"empty object", "flag", "object"},
+	"protocols/igmp/interface": {"empty array", "array"},
+	"protocols/igmp/interface/0": {"object"},
+	"protocols/igmp/interface/0/name": {"number", "string"},
+	"protocols/igmp/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/igmp/interface/0/group-limit": {"number", "string"},
+	"protocols/igmp/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
+	"protocols/igmp/interface/0/group-policy/0": {"number", "object", "string"},
+	"protocols/igmp/interface/0/group-policy/0/list_name": {"number", "string"},
+	"protocols/igmp/interface/0/group-policy/0/name": {"number", "string"},
+	"protocols/igmp/interface/0/group-policy/list_name": {"number", "string"},
+	"protocols/igmp/interface/0/group-policy/name": {"number", "string"},
+	"protocols/isis": {"empty object", "flag", "object"},
+	"protocols/isis/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/isis/export/0": {"number", "object", "string"},
+	"protocols/isis/export/0/list_name": {"number", "string"},
+	"protocols/isis/export/0/name": {"number", "string"},
+	"protocols/isis/export/list_name": {"number", "string"},
+	"protocols/isis/export/name": {"number", "string"},
+	"protocols/isis/interface": {"empty array", "array"},
+	"protocols/isis/interface/0": {"object"},
+	"protocols/isis/interface/0/ldp-synchronization/0": {"number", "object", "string"},
+	"protocols/isis/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/isis/interface/0/name": {"number", "string"},
+	"protocols/isis/interface/0/passive": {"empty object", "flag", "object", "true"},
+	"protocols/isis/level": {"empty array", "array"},
+	"protocols/isis/level/0": {"object"},
+	"protocols/isis/level/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/isis/level/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/isis/level/0/authentication-key-chain": {"string"},
+	"protocols/isis/level/0/authentication-type": {"string"},
+	"protocols/isis/level/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/isis/level/0/name": {"number", "string"},
+	"protocols/isis/level/0/name/list_name": {"number", "string"},
+	"protocols/isis/level/0/name/name": {"number", "string"},
+	"protocols/l2circuit": {"empty object", "flag", "object"},
+	"protocols/l2circuit/neighbor": {"empty array", "array"},
+	"protocols/l2circuit/neighbor/0": {"object"},
+	"protocols/l2circuit/neighbor/0/interface": {"empty array", "array"},
+	"protocols/l2circuit/neighbor/0/interface/0": {"object"},
+	"protocols/l2circuit/neighbor/0/interface/0/name": {"number", "string"},
+	"protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id": {"number", "object", "string"},
+	"protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id/list_name": {"number", "string"},
+	"protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id/name": {"number", "string"},
+	"protocols/l2circuit/neighbor/0/name": {"number", "string"},
+	"protocols/ldp": {"empty object", "flag", "object"},
+	"protocols/ldp/interface": {"empty array", "array"},
+	"protocols/ldp/interface/0": {"object"},
+	"protocols/ldp/interface/0/name": {"number", "string"},
+	"protocols/ldp/session": {"empty array", "array"},
+	"protocols/ldp/session/0": {"object"},
+	"protocols/ldp/session/0/authentication-algorithm": {"string"},
+	"protocols/ldp/session/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/ldp/session/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ldp/session/0/authentication-key-chain": {"string"},
+	"protocols/ldp/session/0/name": {"number", "string"},
+	"protocols/ldp/transport-address": {"empty object", "flag", "object", "string"},
+	"protocols/ldp/transport-address/address": {"string"},
+	"protocols/ldp/transport-address/interface/0": {"number", "object", "string"},
+	"protocols/ldp/transport-address/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ldp/transport-address/router-id": {"empty object", "flag", "object", "true"},
+	"protocols/lldp": {"empty object", "flag", "object"},
+	"protocols/lldp/disable": {"empty object", "flag", "object", "true"},
+	"protocols/lldp/interface": {"empty array", "array"},
+	"protocols/lldp/interface/0": {"object"},
+	"protocols/lldp/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/lldp/interface/0/name": {"number", "string"},
+	"protocols/lldp-med": {"empty object", "flag", "object"},
+	"protocols/lldp-med/disable": {"empty object", "flag", "object", "true"},
+	"protocols/lldp-med/interface": {"empty array", "array"},
+	"protocols/lldp-med/interface/0": {"object"},
+	"protocols/lldp-med/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/lldp-med/interface/0/name": {"number", "string"},
+	"protocols/mld": {"empty object", "flag", "object"},
+	"protocols/mld/interface": {"empty array", "array"},
+	"protocols/mld/interface/0": {"object"},
+	"protocols/mld/interface/0/name": {"number", "string"},
+	"protocols/mld/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/mld/interface/0/group-limit": {"number", "string"},
+	"protocols/mld/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
+	"protocols/mld/interface/0/group-policy/0": {"number", "object", "string"},
+	"protocols/mld/interface/0/group-policy/0/list_name": {"number", "string"},
+	"protocols/mld/interface/0/group-policy/0/name": {"number", "string"},
+	"protocols/mld/interface/0/group-policy/list_name": {"number", "string"},
+	"protocols/mld/interface/0/group-policy/name": {"number", "string"},
+	"protocols/mpls": {"empty object", "flag", "object"},
+	"protocols/mpls/no-propagate-ttl": {"empty object", "flag", "object", "true"},
+	"protocols/msdp": {"empty object", "flag", "object"},
+	"protocols/msdp/active-source-limit": {"empty object", "flag", "object"},
+	"protocols/msdp/active-source-limit/maximum": {"number", "string"},
+	"protocols/msdp/authentication-key/0": {"number", "object", "string"},
+	"protocols/msdp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/msdp/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/export/0": {"number", "object", "string"},
+	"protocols/msdp/export/0/list_name": {"number", "string"},
+	"protocols/msdp/export/0/name": {"number", "string"},
+	"protocols/msdp/export/list_name": {"number", "string"},
+	"protocols/msdp/export/name": {"number", "string"},
+	"protocols/msdp/group": {"empty array", "array"},
+	"protocols/msdp/group/0": {"object"},
+	"protocols/msdp/group/0/name": {"number", "string"},
+	"protocols/msdp/group/0/active-source-limit": {"empty object", "flag", "object"},
+	"protocols/msdp/group/0/active-source-limit/maximum": {"number", "string"},
+	"protocols/msdp/group/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/msdp/group/0/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/group/0/export/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/export/0/list_name": {"number", "string"},
+	"protocols/msdp/group/0/export/0/name": {"number", "string"},
+	"protocols/msdp/group/0/export/list_name": {"number", "string"},
+	"protocols/msdp/group/0/export/name": {"number", "string"},
+	"protocols/msdp/group/0/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/group/0/import/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/import/0/list_name": {"number", "string"},
+	"protocols/msdp/group/0/import/0/name": {"number", "string"},
+	"protocols/msdp/group/0/import/list_name": {"number", "string"},
+	"protocols/msdp/group/0/import/name": {"number", "string"},
+	"protocols/msdp/group/0/local-address": {"number", "object", "string"},
+	"protocols/msdp/group/0/local-address/list_name": {"number", "string"},
+	"protocols/msdp/group/0/local-address/name": {"number", "string"},
+	"protocols/msdp/group/0/peer": {"empty array", "array"},
+	"protocols/msdp/group/0/peer/0": {"object"},
+	"protocols/msdp/group/0/peer/0/active-source-limit": {"empty object", "flag", "object"},
+	"protocols/msdp/group/0/peer/0/active-source-limit/maximum": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/msdp/group/0/peer/0/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/export/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/export/0/list_name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/export/0/name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/export/list_name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/export/name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/import/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/import/0/list_name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/import/0/name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/import/list_name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/import/name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/local-address": {"number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/local-address/list_name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/local-address/name": {"number", "string"},
+	"protocols/msdp/group/0/peer/0/name": {"number", "string"},
+	"protocols/msdp/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/import/0": {"number", "object", "string"},
+	"protocols/msdp/import/0/list_name": {"number", "string"},
+	"protocols/msdp/import/0/name": {"number", "string"},
+	"protocols/msdp/import/list_name": {"number", "string"},
+	"protocols/msdp/import/name": {"number", "string"},
+	"protocols/msdp/local-address": {"number", "object", "string"},
+	"protocols/msdp/local-address/list_name": {"number", "string"},
+	"protocols/msdp/local-address/name": {"number", "string"},
+	"protocols/msdp/peer": {"empty array", "array"},
+	"protocols/msdp/peer/0": {"object"},
+	"protocols/msdp/peer/0/active-source-limit": {"empty object", "flag", "object"},
+	"protocols/msdp/peer/0/active-source-limit/maximum": {"number", "string"},
+	"protocols/msdp/peer/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/msdp/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/msdp/peer/0/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/peer/0/export/0": {"number", "object", "string"},
+	"protocols/msdp/peer/0/export/0/list_name": {"number", "string"},
+	"protocols/msdp/peer/0/export/0/name": {"number", "string"},
+	"protocols/msdp/peer/0/export/list_name": {"number", "string"},
+	"protocols/msdp/peer/0/export/name": {"number", "string"},
+	"protocols/msdp/peer/0/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/msdp/peer/0/import/0": {"number", "object", "string"},
+	"protocols/msdp/peer/0/import/0/list_name": {"number", "string"},
+	"protocols/msdp/peer/0/import/0/name": {"number", "string"},
+	"protocols/msdp/peer/0/import/list_name": {"number", "string"},
+	"protocols/msdp/peer/0/import/name": {"number", "string"},
+	"protocols/msdp/peer/0/local-address": {"number", "object", "string"},
+	"protocols/msdp/peer/0/local-address/list_name": {"number", "string"},
+	"protocols/msdp/peer/0/local-address/name": {"number", "string"},
+	"protocols/msdp/peer/0/name": {"number", "string"},
+	"protocols/ospf": {"empty object", "flag", "object"},
+	"protocols/ospf/area": {"empty array", "array"},
+	"protocols/ospf/area/0": {"object"},
+	"protocols/ospf/area/0/name": {"number", "string"},
+	"protocols/ospf/area/0/interface": {"empty array", "array"},
+	"protocols/ospf/area/0/interface/0": {"object"},
+	"protocols/ospf/area/0/interface/0/authentication": {"empty object", "flag", "object"},
+	"protocols/ospf/area/0/interface/0/authentication/keychain": {"string"},
+	"protocols/ospf/area/0/interface/0/authentication/md5": {"empty array", "empty object", "flag", "array", "object"},
+	"protocols/ospf/area/0/interface/0/authentication/md5/0": {"object"},
+	"protocols/ospf/area/0/interface/0/authentication/md5/0/name": {"number", "string"},
+	"protocols/ospf/area/0/interface/0/authentication/md5/0/start-time": {"string"},
+	"protocols/ospf/area/0/interface/0/authentication/md5/start-time": {"string"},
+	"protocols/ospf/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
+	"protocols/ospf/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ospf/area/0/interface/0/ipsec-sa": {"string"},
+	"protocols/ospf/area/0/interface/0/ldp-synchronization/0": {"number", "object", "string"},
+	"protocols/ospf/area/0/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ospf/area/0/interface/0/name": {"number", "string"},
+	"protocols/ospf/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
+	"protocols/ospf/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/ospf/export/0": {"number", "object", "string"},
+	"protocols/ospf/export/0/list_name": {"number", "string"},
+	"protocols/ospf/export/0/name": {"number", "string"},
+	"protocols/ospf/export/list_name": {"number", "string"},
+	"protocols/ospf/export/name": {"number", "string"},
+	"protocols/ospf3": {"empty object", "flag", "object"},
+	"protocols/ospf3/area": {"empty array", "array"},
+	"protocols/ospf3/area/0": {"object"},
+	"protocols/ospf3/area/0/name": {"number", "string"},
+	"protocols/ospf3/area/0/interface": {"empty array", "array"},
+	"protocols/ospf3/area/0/interface/0": {"object"},
+	"protocols/ospf3/area/0/interface/0/authentication": {"empty object", "flag", "object"},
+	"protocols/ospf3/area/0/interface/0/authentication/keychain": {"string"},
+	"protocols/ospf3/area/0/interface/0/authentication/md5": {"empty array", "empty object", "flag", "array", "object"},
+	"protocols/ospf3/area/0/interface/0/authentication/md5/0": {"object"},
+	"protocols/ospf3/area/0/interface/0/authentication/md5/0/name": {"number", "string"},
+	"protocols/ospf3/area/0/interface/0/authentication/md5/0/start-time": {"string"},
+	"protocols/ospf3/area/0/interface/0/authentication/md5/start-time": {"string"},
+	"protocols/ospf3/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
+	"protocols/ospf3/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ospf3/area/0/interface/0/ipsec-sa": {"string"},
+	"protocols/ospf3/area/0/interface/0/name": {"number", "string"},
+	"protocols/ospf3/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
+	"protocols/ospf3/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/ospf3/export/0": {"number", "object", "string"},
+	"protocols/ospf3/export/0/list_name": {"number", "string"},
+	"protocols/ospf3/export/0/name": {"number", "string"},
+	"protocols/ospf3/export/list_name": {"number", "string"},
+	"protocols/ospf3/export/name": {"number", "string"},
+	"protocols/pim": {"empty object", "flag", "object"},
+	"protocols/pim/disable": {"empty object", "flag", "object", "true"},
+	"protocols/pim/import": {"empty array", "array", "number", "object", "string"},
+	"protocols/pim/import/0": {"number", "object", "string"},
+	"protocols/pim/import/0/list_name": {"number", "string"},
+	"protocols/pim/import/0/name": {"number", "string"},
+	"protocols/pim/import/list_name": {"number", "string"},
+	"protocols/pim/import/name": {"number", "string"},
+	"protocols/pim/interface": {"empty array", "array"},
+	"protocols/pim/interface/0": {"object"},
+	"protocols/pim/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/pim/interface/0/name": {"number", "string"},
+	"protocols/pim/interface/0/neighbor-policy": {"empty array", "array", "number", "object", "string"},
+	"protocols/pim/interface/0/neighbor-policy/0": {"number", "object", "string"},
+	"protocols/pim/interface/0/neighbor-policy/0/list_name": {"number", "string"},
+	"protocols/pim/interface/0/neighbor-policy/0/name": {"number", "string"},
+	"protocols/pim/interface/0/neighbor-policy/list_name": {"number", "string"},
+	"protocols/pim/interface/0/neighbor-policy/name": {"number", "string"},
+	"protocols/pim/rp": {"empty object", "flag", "object"},
+	"protocols/pim/rp/local/0": {"number", "object", "string"},
+	"protocols/pim/rp/local": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/pim/rp/register-limit": {"empty object", "flag", "object"},
+	"protocols/pim/rp/register-limit/maximum": {"number", "string"},
+	"protocols/pim/rp/rp-register-policy": {"empty array", "array", "number", "object", "string"},
+	"protocols/pim/rp/rp-register-policy/0": {"number", "object", "string"},
+	"protocols/pim/rp/rp-register-policy/0/list_name": {"number", "string"},
+	"protocols/pim/rp/rp-register-policy/0/name": {"number", "string"},
+	"protocols/pim/rp/rp-register-policy/list_name": {"number", "string"},
+	"protocols/pim/rp/rp-register-policy/name": {"number", "string"},
+	"protocols/pim/rp/static/0": {"number", "object", "string"},
+	"protocols/pim/rp/static": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/pim/spt-threshold": {"empty object", "flag", "object"},
+	"protocols/pim/spt-threshold/infinity": {"empty array", "array", "number", "object", "string"},
+	"protocols/pim/spt-threshold/infinity/0": {"number", "object", "string"},
+	"protocols/pim/spt-threshold/infinity/0/list_name": {"number", "string"},
+	"protocols/pim/spt-threshold/infinity/0/name": {"number", "string"},
+	"protocols/pim/spt-threshold/infinity/list_name": {"number", "string"},
+	"protocols/pim/spt-threshold/infinity/name": {"number", "string"},
+	"protocols/rip": {"empty object", "flag", "object"},
+	"protocols/rip/authentication-key/0": {"number", "object", "string"},
+	"protocols/rip/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/rip/authentication-type": {"string"},
+	"protocols/rip/export": {"empty array", "array", "number", "object", "string"},
+	"protocols/rip/export/0": {"number", "object", "string"},
+	"protocols/rip/export/0/list_name": {"number", "string"},
+	"protocols/rip/export/0/name": {"number", "string"},
+	"protocols/rip/export/list_name": {"number", "string"},
+	"protocols/rip/export/name": {"number", "string"},
+	"protocols/rip/group": {"empty array", "array"},
+	"protocols/rip/group/0": {"object"},
+	"protocols/rip/group/0/name": {"number", "string"},
+	"protocols/rip/group/0/authentication-key/0": {"number", "object", "string"},
+	"protocols/rip/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/rip/group/0/authentication-type": {"string"},
+	"protocols/rip/interface": {"empty array", "array"},
+	"protocols/rip/interface/0": {"object"},
+	"protocols/rip/interface/0/name": {"number", "string"},
+	"protocols/router-advertisement": {"empty object", "flag", "object"},
+	"protocols/router-advertisement/interface": {"empty array", "array"},
+	"protocols/router-advertisement/interface/0": {"object"},
+	"protocols/router-advertisement/interface/0/current-hop-limit": {"number", "string"},
+	"protocols/router-advertisement/interface/0/name": {"number", "string"},
+	"protocols/rsvp": {"empty object", "flag", "object"},
+	"protocols/rsvp/interface": {"empty array", "array"},
+	"protocols/rsvp/interface/0": {"object"},
+	"protocols/rsvp/interface/0/name": {"number", "string"},
+	"protocols/rsvp/interface/0/aggregate": {"empty object", "flag", "object", "true"},
+	"protocols/rsvp/interface/0/no-aggregate/0": {"number", "object", "string"},
+	"protocols/rsvp/interface/0/no-aggregate": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/rsvp/interface/0/no-reliable/0": {"number", "object", "string"},
+	"protocols/rsvp/interface/0/no-reliable": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances": {"empty object", "flag", "object"},
+	"routing-instances/instance": {"empty array", "array"},
+	"routing-instances/instance/0": {"object"},
+	"routing-instances/instance/0/forwarding-options": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/forwarding-options/family": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/forwarding-options/family/vpls": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/forwarding-options/family/vpls/flood": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/forwarding-options/family/vpls/flood/input": {"string"},
+	"routing-instances/instance/0/instance-type": {"string"},
+	"routing-instances/instance/0/interface": {"empty array", "array"},
+	"routing-instances/instance/0/interface/0": {"object"},
+	"routing-instances/instance/0/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/authentication-algorithm": {"string"},
+	"routing-instances/instance/0/protocols/bgp/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/bgp/authentication-key-chain": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/enforce-first-as": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/bgp/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/family": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet/unicast": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/family/inet/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet/unicast/prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/family/inet6": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet6/unicast": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet6/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/bgp/group/0": {"object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/authentication-algorithm": {"string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/bgp/group/0/authentication-key-chain": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/enforce-first-as": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet/unicast": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet/unicast/prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/ipsec-sa": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/ipsec-sa/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/ipsec-sa/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/local-address": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/local-address/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/local-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/local-interface": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/local-interface/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/local-interface/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0": {"object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/authentication-algorithm": {"string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/authentication-key-chain": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/enforce-first-as": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet/unicast": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet/unicast/prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast/accepted-prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/ipsec-sa": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/ipsec-sa/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/ipsec-sa/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-address": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-address/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-interface": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-interface/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-interface/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/peer-as": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/peer-as/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/peer-as/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/type": {"string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/peer-as": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/peer-as/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/peer-as/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/type": {"string"},
+	"routing-instances/instance/0/protocols/bgp/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/ipsec-sa": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/ipsec-sa/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/ipsec-sa/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/local-address": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/local-address/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/local-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/local-interface": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/local-interface/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/local-interface/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/peer-as": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/peer-as/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/peer-as/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/bgp/type": {"string"},
+	"routing-instances/instance/0/protocols/igmp": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/igmp/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/igmp/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-limit": {"number", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/igmp-snooping/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/igmp-snooping": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/isis": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/isis/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/isis/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/isis/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/isis/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/isis/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/isis/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/isis/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/isis/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/isis/interface/0/ldp-synchronization/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/isis/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/isis/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/isis/interface/0/passive": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/isis/level": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/isis/level/0": {"object"},
+	"routing-instances/instance/0/protocols/isis/level/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/isis/level/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/isis/level/0/authentication-key-chain": {"string"},
+	"routing-instances/instance/0/protocols/isis/level/0/authentication-type": {"string"},
+	"routing-instances/instance/0/protocols/isis/level/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/isis/level/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/isis/level/0/name/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/isis/level/0/name/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/l2circuit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0": {"object"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ldp": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/ldp/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/ldp/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/ldp/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ldp/session": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/ldp/session/0": {"object"},
+	"routing-instances/instance/0/protocols/ldp/session/0/authentication-algorithm": {"string"},
+	"routing-instances/instance/0/protocols/ldp/session/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ldp/session/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ldp/session/0/authentication-key-chain": {"string"},
+	"routing-instances/instance/0/protocols/ldp/session/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address": {"empty object", "flag", "object", "string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/address": {"string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/interface/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/router-id": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/mld": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/mld/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/mld/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/mld/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-limit": {"number", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/mld-snooping/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/mld-snooping": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/mpls": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/mpls/no-propagate-ttl": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/msdp": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/msdp/active-source-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/msdp/active-source-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/msdp/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/msdp/group/0": {"object"},
+	"routing-instances/instance/0/protocols/msdp/group/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/active-source-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/msdp/group/0/active-source-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/local-address": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/local-address/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/local-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0": {"object"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/active-source-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/active-source-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/local-address": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/local-address/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/local-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/local-address": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/local-address/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/local-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/msdp/peer/0": {"object"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/active-source-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/active-source-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/local-address": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/local-address/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/local-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/ospf/area": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/ospf/area/0": {"object"},
+	"routing-instances/instance/0/protocols/ospf/area/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/keychain": {"string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5": {"empty array", "empty object", "flag", "array", "object"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5/0": {"object"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5/0/start-time": {"string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5/start-time": {"string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/ipsec-sa": {"string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/ldp-synchronization/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/ospf/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf3": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/ospf3/area": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/ospf3/area/0": {"object"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/keychain": {"string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5": {"empty array", "empty object", "flag", "array", "object"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5/0": {"object"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5/0/start-time": {"string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5/start-time": {"string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/ipsec-sa": {"string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/ospf3/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf3/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf3/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf3/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf3/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ospf3/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/pim/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/pim/import": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/import/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/import/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/import/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/import/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/pim/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/pim/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/pim/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/rp": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/pim/rp/local/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/local": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/pim/rp/register-limit": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/pim/rp/register-limit/maximum": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/static/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/static": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rip": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/rip/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/rip/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/rip/authentication-type": {"string"},
+	"routing-instances/instance/0/protocols/rip/export": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/rip/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/rip/export/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rip/export/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rip/export/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rip/export/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rip/group": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/rip/group/0": {"object"},
+	"routing-instances/instance/0/protocols/rip/group/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rip/group/0/authentication-key/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/rip/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/rip/group/0/authentication-type": {"string"},
+	"routing-instances/instance/0/protocols/router-advertisement": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/router-advertisement/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/router-advertisement/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/router-advertisement/interface/0/current-hop-limit": {"number", "string"},
+	"routing-instances/instance/0/protocols/router-advertisement/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rsvp": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/rsvp/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/aggregate": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/no-aggregate/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/no-aggregate": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/no-reliable/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/no-reliable": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/vpls": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/protocols/vpls/interface": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/vpls/interface/0": {"object"},
+	"routing-instances/instance/0/protocols/vpls/interface/0/interface-mac-limit": {"empty object", "flag", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/vpls/interface/0/interface-mac-limit/limit": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/interface/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/interface-mac-limit": {"empty object", "flag", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/vpls/interface-mac-limit/limit": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/mesh-group": {"empty array", "array"},
+	"routing-instances/instance/0/protocols/vpls/mesh-group/0": {"object"},
+	"routing-instances/instance/0/protocols/vpls/mesh-group/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/mesh-group/0/local-switching": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/vpls/neighbor": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/protocols/vpls/neighbor/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/vpls/neighbor/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/neighbor/0/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/neighbor/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/neighbor/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/vpls-id": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/vpls/vpls-id/list_name": {"number", "string"},
+	"routing-instances/instance/0/protocols/vpls/vpls-id/name": {"number", "string"},
+	"routing-instances/instance/0/route-distinguisher": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/route-distinguisher/rd-type": {"number", "object", "string"},
+	"routing-instances/instance/0/route-distinguisher/rd-type/list_name": {"number", "string"},
+	"routing-instances/instance/0/route-distinguisher/rd-type/name": {"number", "string"},
+	"routing-instances/instance/0/routing-options": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/routing-options/auto-export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/routing-options/auto-export": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/routing-options/instance-export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/routing-options/instance-export": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/routing-options/instance-import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/routing-options/instance-import": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/routing-options/rib-groups": {"empty array", "array"},
+	"routing-instances/instance/0/routing-options/rib-groups/0": {"object"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/name": {"number", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib": {"empty array", "array", "number", "object", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0": {"number", "object", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0/list_name": {"number", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0/name": {"number", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/list_name": {"number", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/name": {"number", "string"},
+	"routing-instances/instance/0/vrf-target": {"empty object", "flag", "object"},
+	"routing-instances/instance/0/vrf-target/community": {"string"},
+	"routing-instances/instance/0/vrf-target/export": {"string"},
+	"routing-instances/instance/0/vrf-target/import": {"string"},
+	"routing-options": {"empty object", "flag", "object"},
+	"routing-options/multicast": {"empty object", "flag", "object"},
+	"routing-options/multicast/forwarding-cache": {"empty object", "flag", "object"},
+	"routing-options/multicast/forwarding-cache/threshold": {"empty object", "flag", "object"},
+	"routing-options/multicast/forwarding-cache/threshold/reuse": {"number", "string"},
+	"routing-options/multicast/forwarding-cache/threshold/suppress": {"number", "string"},
+	"routing-options/multicast/scope": {"empty array", "array"},
+	"routing-options/multicast/scope/0": {"object"},
+	"routing-options/multicast/scope/0/name": {"number", "string"},
+	"routing-options/multicast/scope/0/interface": {"empty array", "array", "number", "object", "string"},
+	"routing-options/multicast/scope/0/interface/0": {"number", "object", "string"},
+	"routing-options/multicast/scope/0/interface/0/list_name": {"number", "string"},
+	"routing-options/multicast/scope/0/interface/0/name": {"number", "string"},
+	"routing-options/multicast/scope/0/interface/list_name": {"number", "string"},
+	"routing-options/multicast/scope/0/interface/name": {"number", "string"},
+	"routing-options/multicast/scope/0/prefix": {"empty array", "array", "number", "object", "string"},
+	"routing-options/multicast/scope/0/prefix/0": {"number", "object", "string"},
+	"routing-options/multicast/scope/0/prefix/0/list_name": {"number", "string"},
+	"routing-options/multicast/scope/0/prefix/0/name": {"number", "string"},
+	"routing-options/multicast/scope/0/prefix/list_name": {"number", "string"},
+	"routing-options/multicast/scope/0/prefix/name": {"number", "string"},
+	"routing-options/multicast/scope-policy": {"empty array", "array", "number", "object", "string"},
+	"routing-options/multicast/scope-policy/0": {"number", "object", "string"},
+	"routing-options/multicast/scope-policy/0/list_name": {"number", "string"},
+	"routing-options/multicast/scope-policy/0/name": {"number", "string"},
+	"routing-options/multicast/scope-policy/list_name": {"number", "string"},
+	"routing-options/multicast/scope-policy/name": {"number", "string"},
+	"routing-options/rib": {"empty array", "array"},
+	"routing-options/rib/0": {"object"},
+	"routing-options/rib/0/name": {"number", "string"},
+	"routing-options/rib/0/static": {"empty object", "flag", "object"},
+	"routing-options/rib/0/static/route": {"empty array", "array"},
+	"routing-options/rib/0/static/route/0": {"object"},
+	"routing-options/rib/0/static/route/0/name": {"number", "string"},
+	"routing-options/rib/0/static/route/0/next-hop": {"empty array", "array", "number", "object", "string"},
+	"routing-options/rib/0/static/route/0/next-hop/0": {"number", "object", "string"},
+	"routing-options/rib/0/static/route/0/next-hop/0/list_name": {"number", "string"},
+	"routing-options/rib/0/static/route/0/next-hop/0/name": {"number", "string"},
+	"routing-options/rib/0/static/route/0/next-hop/list_name": {"number", "string"},
+	"routing-options/rib/0/static/route/0/next-hop/name": {"number", "string"},
+	"routing-options/rib-groups": {"empty array", "array"},
+	"routing-options/rib-groups/0": {"object"},
+	"routing-options/rib-groups/0/name": {"number", "string"},
+	"routing-options/rib-groups/0/import-rib": {"empty array", "array", "number", "object", "string"},
+	"routing-options/rib-groups/0/import-rib/0": {"number", "object", "string"},
+	"routing-options/rib-groups/0/import-rib/0/list_name": {"number", "string"},
+	"routing-options/rib-groups/0/import-rib/0/name": {"number", "string"},
+	"routing-options/rib-groups/0/import-rib/list_name": {"number", "string"},
+	"routing-options/rib-groups/0/import-rib/name": {"number", "string"},
+	"routing-options/router-id": {"string"},
+	"routing-options/static": {"empty object", "flag", "object"},
+	"routing-options/static/route": {"empty array", "array"},
+	"routing-options/static/route/0": {"object"},
+	"routing-options/static/route/0/name": {"number", "string"},
+	"routing-options/static/route/0/next-hop": {"empty array", "array", "number", "object", "string"},
+	"routing-options/static/route/0/next-hop/0": {"number", "object", "string"},
+	"routing-options/static/route/0/next-hop/0/list_name": {"number", "string"},
+	"routing-options/static/route/0/next-hop/0/name": {"number", "string"},
+	"routing-options/static/route/0/next-hop/list_name": {"number", "string"},
+	"routing-options/static/route/0/next-hop/name": {"number", "string"},
+	"security": {"empty object", "flag", "object"},
+	"security/authentication-key-chains": {"empty object", "flag", "object"},
+	"security/authentication-key-chains/key-chain": {"empty array", "array"},
+	"security/authentication-key-chains/key-chain/0": {"object"},
+	"security/authentication-key-chains/key-chain/0/key": {"empty array", "array"},
+	"security/authentication-key-chains/key-chain/0/key/0": {"object"},
+	"security/authentication-key-chains/key-chain/0/key/0/name": {"number", "string"},
+	"security/authentication-key-chains/key-chain/0/key/0/algorithm": {"string"},
+	"security/authentication-key-chains/key-chain/0/key/0/start-time": {"string"},
+	"security/authentication-key-chains/key-chain/0/name": {"number", "string"},
+	"security/ipsec": {"empty object", "flag", "object"},
+	"security/ipsec/security-association": {"empty array", "array"},
+	"security/ipsec/security-association/0": {"object"},
+	"security/ipsec/security-association/0/manual": {"empty object", "flag", "object"},
+	"security/ipsec/security-association/0/manual/direction": {"empty array", "array"},
+	"security/ipsec/security-association/0/manual/direction/0": {"object"},
+	"security/ipsec/security-association/0/manual/direction/0/name": {"number", "string"},
+	"security/ipsec/security-association/0/manual/direction/0/authentication": {"empty object", "flag", "object"},
+	"security/ipsec/security-association/0/manual/direction/0/authentication/algorithm": {"string"},
+	"security/ipsec/security-association/0/mode": {"string"},
+	"security/ipsec/security-association/0/name": {"number", "string"},
+	"system": {"empty object", "flag", "object"},
+	"system/auto-configuration/0": {"number", "object", "string"},
+	"system/auto-configuration": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/management-instance": {"empty object", "flag", "object", "true"},
+	"system/no-redirects": {"empty object", "flag", "object", "true"},
+	"system/no-redirects-ipv6": {"empty object", "flag", "object", "true"},
+	"system/phone-home/0": {"number", "object", "string"},
+	"system/phone-home": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/ports": {"empty object", "flag", "object"},
+	"system/ports/auxiliary": {"empty object", "flag", "object"},
+	"system/ports/auxiliary/disable": {"empty object", "flag", "object", "true"},
+	"system/root-authentication": {"empty object", "flag", "object"},
+	"system/root-authentication/encrypted-password/0": {"number", "object", "string"},
+	"system/root-authentication/encrypted-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services": {"empty object", "flag", "object"},
+	"system/services/finger/0": {"number", "object", "string"},
+	"system/services/finger": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/ftp/0": {"number", "object", "string"},
+	"system/services/ftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/rlogin/0": {"number", "object", "string"},
+	"system/services/rlogin": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/telnet/0": {"number", "object", "string"},
+	"system/services/telnet": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/tftp-server/0": {"number", "object", "string"},
+	"system/services/tftp-server": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/web-management/0": {"number", "object", "string"},
+	"system/services/web-management": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/syslog": {"empty object", "flag", "object"},
+	"system/syslog/file": {"empty array", "array"},
+	"system/syslog/file/0": {"object"},
+	"system/syslog/file/0/name": {"number", "string"},
+	"system/syslog/file/0/contents": {"empty array", "array"},
+	"system/syslog/file/0/contents/0": {"object"},
+	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/name": {"number", "string"},
+	"system/syslog/host": {"empty array", "array"},
+	"system/syslog/host/0": {"object"},
+	"system/syslog/host/0/contents": {"empty array", "array"},
+	"system/syslog/host/0/contents/0": {"object"},
+	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/name": {"number", "string"},
+	"system/syslog/host/0/name": {"number", "string"},
+	"version": {"string"},
 }
 
-_unreadable_member("key", v) if {
-	not is_array(v)
-	not is_object(v)
-	not _ident_ok(v)
+# entries that the rules find by an identifier: path -> the keys that can carry it
+_entry_identifiers := {
+	"class-of-service/interfaces/0": ["name"],
+	"class-of-service/interfaces/interface/0": ["name"],
+	"class-of-service/schedulers/0": ["name"],
+	"firewall/family/*/filter/0/term/0/from/destination-port": ["name", "list_name"],
+	"firewall/family/*/filter/0/term/0/from/destination-port/0": ["name", "list_name"],
+	"firewall/family/*/filter/0/term/0/from/port": ["name", "list_name"],
+	"firewall/family/*/filter/0/term/0/from/port/0": ["name", "list_name"],
+	"firewall/family/*/filter/0/term/0/from/source-port": ["name", "list_name"],
+	"firewall/family/*/filter/0/term/0/from/source-port/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0": ["name"],
+	"firewall/family/inet/filter/0/term/0/from/address": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/address/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/destination-address": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/destination-address/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/destination-port": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/destination-port/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/extension-header": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/extension-header/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/fragment-flags/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/hop-limit": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/hop-limit/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/hop-limit-except/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/icmp-type": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/icmp-type/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/ip-options": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/ip-options/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/next-header": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/next-header/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/payload-protocol/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/port": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/port/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/prefix-list": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/prefix-list/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/protocol": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/protocol/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/source-address": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/source-address/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/source-port": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/source-port/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/ttl": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/ttl/0": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/ttl-except": ["name", "list_name"],
+	"firewall/family/inet/filter/0/term/0/from/ttl-except/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0": ["name"],
+	"firewall/family/inet6/filter/0/term/0/from/address": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/address/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/destination-address": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/destination-port": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/destination-port/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/destination-prefix-list/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/extension-header": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/extension-header/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/fragment-flags/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/hop-limit-except/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/next-header": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/next-header/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/payload-protocol/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/port": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/port/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/prefix-list/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/protocol": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/protocol/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/source-address": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/source-address/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/source-port": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/source-port/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/source-prefix-list/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/ttl": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/ttl/0": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except": ["name", "list_name"],
+	"firewall/family/inet6/filter/0/term/0/from/ttl-except/0": ["name", "list_name"],
+	"firewall/family/vpls/filter/0": ["name"],
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type": ["name", "list_name"],
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0": ["name", "list_name"],
+	"firewall/filter/0": ["name"],
+	"firewall/filter/0/term/0/from/address": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/address/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/destination-address": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/destination-address/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/destination-port": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/destination-port/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/destination-prefix-list": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/destination-prefix-list/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/extension-header": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/extension-header/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/fragment-flags": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/fragment-flags/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/hop-limit": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/hop-limit/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/hop-limit-except": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/hop-limit-except/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/icmp-type": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/icmp-type/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/ip-options": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/ip-options/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/next-header": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/next-header/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/payload-protocol": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/payload-protocol/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/port": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/port/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/prefix-list": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/prefix-list/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/protocol": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/protocol/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/source-address": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/source-address/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/source-port": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/source-port/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/source-prefix-list": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/source-prefix-list/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/ttl": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/ttl/0": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/ttl-except": ["name", "list_name"],
+	"firewall/filter/0/term/0/from/ttl-except/0": ["name", "list_name"],
+	"firewall/policer/0": ["name"],
+	"interfaces/interface/0": ["name"],
+	"interfaces/interface/0/unit/0": ["name"],
+	"interfaces/interface/0/unit/0/family/inet/address": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet/address/0": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet6/address": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet6/address/0": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list": ["name", "list_name"],
+	"interfaces/interface/0/unit/0/family/inet6/filter/output-list/0": ["name", "list_name"],
+	"interfaces/interface-range/0/member": ["name", "list_name"],
+	"interfaces/interface-range/0/member/0": ["name", "list_name"],
+	"interfaces/interface-range/0/member-range": ["name", "list_name"],
+	"interfaces/interface-range/0/member-range/0": ["name", "list_name"],
+	"policy-options/policy-statement/0": ["name"],
+	"policy-options/policy-statement/0/from/prefix-list": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/prefix-list/0": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/prefix-list-filter": ["list_name"],
+	"policy-options/policy-statement/0/from/prefix-list-filter/0": ["list_name"],
+	"policy-options/policy-statement/0/from/prefix-list-filter/0/list_name": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/prefix-list-filter/list_name": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/protocol": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/protocol/0": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/route-filter": ["name", "address"],
+	"policy-options/policy-statement/0/from/route-filter/0": ["name", "address"],
+	"policy-options/policy-statement/0/from/route-filter/0/upto": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/route-filter/upto": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/route-filter-list": ["name", "list_name"],
+	"policy-options/policy-statement/0/from/route-filter-list/0": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/prefix-list": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/prefix-list/0": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter": ["list_name"],
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0": ["list_name"],
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/0/list_name": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/prefix-list-filter/list_name": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/protocol": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/protocol/0": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/route-filter": ["name", "address"],
+	"policy-options/policy-statement/0/term/0/from/route-filter/0": ["name", "address"],
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/upto": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/route-filter/upto": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/route-filter-list": ["name", "list_name"],
+	"policy-options/policy-statement/0/term/0/from/route-filter-list/0": ["name", "list_name"],
+	"policy-options/prefix-list/0": ["name"],
+	"policy-options/prefix-list/0/prefix-list-item": ["name", "list_name"],
+	"policy-options/prefix-list/0/prefix-list-item/0": ["name", "list_name"],
+	"policy-options/route-filter-list/0": ["name"],
+	"policy-options/route-filter-list/0/address": ["name", "address"],
+	"policy-options/route-filter-list/0/address/0": ["name", "address"],
+	"policy-options/route-filter-list/0/address/0/upto": ["name", "list_name"],
+	"policy-options/route-filter-list/0/address/upto": ["name", "list_name"],
+	"policy-options/route-filter-list/0/rf_list": ["name", "address"],
+	"policy-options/route-filter-list/0/rf_list/0": ["name", "address"],
+	"policy-options/route-filter-list/0/rf_list/0/upto": ["name", "list_name"],
+	"policy-options/route-filter-list/0/rf_list/upto": ["name", "list_name"],
+	"policy-options/route-filter-list/0/route-filter/0": ["name", "address"],
+	"policy-options/route-filter-list/0/route-filter/0/upto": ["name", "list_name"],
+	"protocols/bgp/export": ["name", "list_name"],
+	"protocols/bgp/export/0": ["name", "list_name"],
+	"protocols/bgp/group/0/export": ["name", "list_name"],
+	"protocols/bgp/group/0/export/0": ["name", "list_name"],
+	"protocols/bgp/group/0/import": ["name", "list_name"],
+	"protocols/bgp/group/0/import/0": ["name", "list_name"],
+	"protocols/bgp/group/0/ipsec-sa": ["name", "list_name"],
+	"protocols/bgp/group/0/local-address": ["name", "list_name"],
+	"protocols/bgp/group/0/local-interface": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0": ["name"],
+	"protocols/bgp/group/0/neighbor/0/export": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0/export/0": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0/import": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0/import/0": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0/ipsec-sa": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0/local-address": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0/local-interface": ["name", "list_name"],
+	"protocols/bgp/group/0/neighbor/0/peer-as": ["name", "list_name"],
+	"protocols/bgp/group/0/peer-as": ["name", "list_name"],
+	"protocols/bgp/import": ["name", "list_name"],
+	"protocols/bgp/import/0": ["name", "list_name"],
+	"protocols/bgp/ipsec-sa": ["name", "list_name"],
+	"protocols/bgp/local-address": ["name", "list_name"],
+	"protocols/bgp/local-interface": ["name", "list_name"],
+	"protocols/bgp/peer-as": ["name", "list_name"],
+	"protocols/igmp/interface/0/group-policy": ["name", "list_name"],
+	"protocols/igmp/interface/0/group-policy/0": ["name", "list_name"],
+	"protocols/isis/export": ["name", "list_name"],
+	"protocols/isis/export/0": ["name", "list_name"],
+	"protocols/isis/interface/0": ["name"],
+	"protocols/isis/level/0": ["name"],
+	"protocols/isis/level/0/name": ["name", "list_name"],
+	"protocols/l2circuit/neighbor/0": ["name"],
+	"protocols/l2circuit/neighbor/0/interface/0": ["name"],
+	"protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id": ["name", "list_name"],
+	"protocols/ldp/interface/0": ["name"],
+	"protocols/ldp/session/0": ["name"],
+	"protocols/lldp/interface/0": ["name"],
+	"protocols/lldp-med/interface/0": ["name"],
+	"protocols/mld/interface/0/group-policy": ["name", "list_name"],
+	"protocols/mld/interface/0/group-policy/0": ["name", "list_name"],
+	"protocols/msdp/export": ["name", "list_name"],
+	"protocols/msdp/export/0": ["name", "list_name"],
+	"protocols/msdp/group/0/export": ["name", "list_name"],
+	"protocols/msdp/group/0/export/0": ["name", "list_name"],
+	"protocols/msdp/group/0/import": ["name", "list_name"],
+	"protocols/msdp/group/0/import/0": ["name", "list_name"],
+	"protocols/msdp/group/0/local-address": ["name", "list_name"],
+	"protocols/msdp/group/0/peer/0": ["name"],
+	"protocols/msdp/group/0/peer/0/export": ["name", "list_name"],
+	"protocols/msdp/group/0/peer/0/export/0": ["name", "list_name"],
+	"protocols/msdp/group/0/peer/0/import": ["name", "list_name"],
+	"protocols/msdp/group/0/peer/0/import/0": ["name", "list_name"],
+	"protocols/msdp/group/0/peer/0/local-address": ["name", "list_name"],
+	"protocols/msdp/import": ["name", "list_name"],
+	"protocols/msdp/import/0": ["name", "list_name"],
+	"protocols/msdp/local-address": ["name", "list_name"],
+	"protocols/msdp/peer/0": ["name"],
+	"protocols/msdp/peer/0/export": ["name", "list_name"],
+	"protocols/msdp/peer/0/export/0": ["name", "list_name"],
+	"protocols/msdp/peer/0/import": ["name", "list_name"],
+	"protocols/msdp/peer/0/import/0": ["name", "list_name"],
+	"protocols/msdp/peer/0/local-address": ["name", "list_name"],
+	"protocols/ospf/area/0/interface/0": ["name"],
+	"protocols/ospf/export": ["name", "list_name"],
+	"protocols/ospf/export/0": ["name", "list_name"],
+	"protocols/ospf3/area/0/interface/0": ["name"],
+	"protocols/ospf3/export": ["name", "list_name"],
+	"protocols/ospf3/export/0": ["name", "list_name"],
+	"protocols/pim/import": ["name", "list_name"],
+	"protocols/pim/import/0": ["name", "list_name"],
+	"protocols/pim/interface/0": ["name"],
+	"protocols/pim/interface/0/neighbor-policy": ["name", "list_name"],
+	"protocols/pim/interface/0/neighbor-policy/0": ["name", "list_name"],
+	"protocols/pim/rp/rp-register-policy": ["name", "list_name"],
+	"protocols/pim/rp/rp-register-policy/0": ["name", "list_name"],
+	"protocols/pim/spt-threshold/infinity": ["name", "list_name"],
+	"protocols/pim/spt-threshold/infinity/0": ["name", "list_name"],
+	"protocols/rip/export": ["name", "list_name"],
+	"protocols/rip/export/0": ["name", "list_name"],
+	"protocols/rip/interface/0": ["name"],
+	"protocols/router-advertisement/interface/0": ["name"],
+	"routing-instances/instance/0": ["name"],
+	"routing-instances/instance/0/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/bgp/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/ipsec-sa": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/local-address": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/local-interface": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0": ["name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/ipsec-sa": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-address": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/local-interface": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/peer-as": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/group/0/peer-as": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/ipsec-sa": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/local-address": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/local-interface": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/bgp/peer-as": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/isis/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/isis/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/isis/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/isis/level/0": ["name"],
+	"routing-instances/instance/0/protocols/isis/level/0/name": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0": ["name"],
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/ldp/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/ldp/session/0": ["name"],
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/local-address": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0": ["name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/local-address": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/local-address": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/peer/0": ["name"],
+	"routing-instances/instance/0/protocols/msdp/peer/0/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/peer/0/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/peer/0/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/peer/0/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/msdp/peer/0/local-address": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/ospf/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/ospf/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/ospf3/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/ospf3/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/import": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/import/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/rip/export": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/rip/export/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/router-advertisement/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/vpls/interface/0": ["name"],
+	"routing-instances/instance/0/protocols/vpls/neighbor": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/vpls/neighbor/0": ["name", "list_name"],
+	"routing-instances/instance/0/protocols/vpls/vpls-id": ["name", "list_name"],
+	"routing-instances/instance/0/route-distinguisher/rd-type": ["name", "list_name"],
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib": ["name", "list_name"],
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0": ["name", "list_name"],
+	"routing-options/multicast/scope/0/interface": ["name", "list_name"],
+	"routing-options/multicast/scope/0/interface/0": ["name", "list_name"],
+	"routing-options/multicast/scope/0/prefix": ["name", "list_name"],
+	"routing-options/multicast/scope/0/prefix/0": ["name", "list_name"],
+	"routing-options/multicast/scope-policy": ["name", "list_name"],
+	"routing-options/multicast/scope-policy/0": ["name", "list_name"],
+	"routing-options/rib/0/static/route/0/next-hop": ["name", "list_name"],
+	"routing-options/rib/0/static/route/0/next-hop/0": ["name", "list_name"],
+	"routing-options/rib-groups/0/import-rib": ["name", "list_name"],
+	"routing-options/rib-groups/0/import-rib/0": ["name", "list_name"],
+	"routing-options/static/route/0/next-hop": ["name", "list_name"],
+	"routing-options/static/route/0/next-hop/0": ["name", "list_name"],
+	"security/authentication-key-chains/key-chain/0": ["name"],
+	"security/ipsec/security-association/0": ["name"],
+	"system/syslog/file/0/contents/0": ["name"],
+	"system/syslog/host/0": ["name"],
+	"system/syslog/host/0/contents/0": ["name"],
 }
 
-_unreadable_member("key", v) if v == {}
-
-_unreadable_member("key", v) if v == []
-
-_unreadable_element(x, v) if {
-	v == null
-	count(x) != 1
+# objects the rules read under every key: pattern -> {step: the keys it leaves out}
+_any_key_steps := {
+	"firewall/family": {"*": []},
+	"firewall/family/inet/filter/0/term/0/from": {"*": []},
+	"firewall/family/inet6/filter/0/term/0/from": {"*": []},
+	"firewall/filter/0/term/0/from": {"*": []},
+	"policy-options/policy-statement/0/from": {"*": []},
+	"policy-options/policy-statement/0/from/route-filter": {"*": []},
+	"policy-options/policy-statement/0/from/route-filter/0": {"*": []},
+	"policy-options/policy-statement/0/term/0/from": {"*": []},
+	"policy-options/policy-statement/0/term/0/from/route-filter": {"*": []},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0": {"*": []},
+	"policy-options/route-filter-list/0/address": {"*": []},
+	"policy-options/route-filter-list/0/address/0": {"*": []},
+	"policy-options/route-filter-list/0/rf_list": {"*": []},
+	"policy-options/route-filter-list/0/rf_list/0": {"*": []},
+	"policy-options/route-filter-list/0/route-filter/0": {"*": []},
 }
 
-_unreadable_element(_, v) if is_boolean(v)
+_level_2 := _below(_level_1)
 
-_unreadable_element(_, v) if v == ""
+_level_3 := _below(_level_2)
 
-_unreadable_element(_, v) if {
-	is_object(v)
-	not _cfg_has_value(v)
-}
+_level_4 := _below(_level_3)
 
-_unreadable_element(x, v) if {
-	v != null
-	not is_object(v)
-	some w in x
-	is_object(w)
-}
+_level_5 := _below(_level_4)
 
-_ident_ok(v) if {
-	is_string(v)
-	v != ""
-}
+_level_6 := _below(_level_5)
 
-# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
-# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
-# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
-# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"address", "authentication-order", "code-point", "code-points", "destination-address", "destination-port", "destination-prefix-list", "dscp", "export", "fragment-flags", "group-policy", "hop-limit", "hop-limit-except", "icmp-type", "import", "import-rib", "infinity", "input", "input-list", "interface", "ip-options", "list", "local", "md5", "member", "member-range", "neighbor", "neighbor-policy", "next-hop", "port", "prefix", "prefix-list", "prefix-list-filter", "prefix-list-item", "protocol", "protocol-version", "rip", "route-filter", "route-filter-list", "rp-register-policy", "scope-policy", "source-address", "source-address-filter", "source-port", "source-prefix-list", "traffic-type", "trusted-key", "ttl", "ttl-except"}
+_level_7 := _below(_level_6)
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	count(p) > 0
-	not _in_attr(p)
-	p[count(p) - 1] in _value_list_keys
-	is_array(x)
-	some i, v in x
-	not _value_ok(v)
-	not _flag_null(p, x, v)
-}
+_level_8 := _below(_level_7)
 
-# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
-# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
-# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
-_flag_null_keys := {"infinity"}
+_level_9 := _below(_level_8)
 
-_flag_null_parents := {"source-nat", "protocols", "family"}
+_level_10 := _below(_level_9)
 
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	p[count(p) - 1] in _flag_null_keys
-}
+_level_11 := _below(_level_10)
 
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	_parent_key(p) in _flag_null_parents
-}
+_level_12 := _below(_level_11)
 
-_parent_key(p) := ks[count(ks) - 1] if {
-	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
-	count(ks) > 0
-}
+_level_13 := _below(_level_12)
 
-_value_ok(v) if {
-	is_string(v)
-	v != ""
-}
+_level_14 := _below(_level_13)
 
-_value_ok(v) if is_number(v)
-
-_value_ok(v) if {
-	is_object(v)
-	_ident_ok(object.get(v, "name", null))
-}
-
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "list_name", null))
-}
-
-# route-filter and source-address-filter entries carry their prefix as "address"
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "address", null))
-}
-
-_ident_ok(v) if is_number(v)
-
-# an object has a leaf that is not null
-_cfg_has_value(v) if {
-	walk(v, [_, y])
-	not is_object(y)
-	not is_array(y)
-	y != null
-}
-
-_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+_read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _level_5, _level_6, _level_7, _level_8, _level_9, _level_10, _level_11, _level_12, _level_13, _level_14]; some x in level]
 
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
-	is_object(_cfg.system)
-	count(object.keys(_cfg.system)) > 0
+	_has_statement(_at(["system"]))
 }
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
+} | _hidden_by_ranges(reads)
+
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
+
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
+
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
+	is_object(x)
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
+}
+
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
+}
+
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	walk(g, [p, v])
+	_says_something(p, v)
+	not _switched_off(g, p)
+}
+
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. Only a rule that expands ranges itself
+# can read one: every range where the module reads member-range, else one that lists its members by name and shares none of them with
+# an interface entry or another range (the statements of all of them belong together).
+_hidden_by_ranges(reads) := {name |
+	_overlap_interfaces(reads)
+	some r in _cfg.interfaces["interface-range"]
+	is_object(r)
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	not _expanded(reads, r)
+} | {"interface-range (unreadable)" |
+	_overlap_interfaces(reads)
+	some k, rs in _cfg.interfaces
+	k == "interface-range"
+	not _ranges_readable(rs)
+}
+
+_overlap_interfaces(reads) if {
+	some read in reads
+	_overlap("interfaces/interface", read)
+}
+
+_ranges_readable(rs) if {
+	is_array(rs)
+	every r in rs { is_object(r) }
+}
+
+_expanded(reads, r) if {
+	"interfaces/interface-range/0/member-range" in object.keys(_read_shapes)
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	spans := object.get(r, "member-range", [])
+	is_array(spans)
+	every s in spans { _span_on_one_card(s) }
+}
+
+_expanded(reads, r) if {
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	not "member-range" in object.keys(r)
+	members := object.get(r, "member", [])
+	is_array(members)
+	every m in members { _plain_member(m) }
+}
+
+# ge-0/0/5 to ge-0/0/10; a span over more than one card or slot is not expanded by any rule
+_span_on_one_card(s) if {
+	first := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "name", object.get(s, "list_name", null)), 1)
+	last := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "end-range", null), 1)
+	first[0][1] == last[0][1]
+}
+
+_plain_member(m) if {
+	name := object.get(m, "name", null)
+	is_string(name)
+	not regex.match(`[*?\[\]{}<>]`, name)
+	not _interface_named(name)
+	count([1 | some r in _ranges_in_force; some other in r.member; other.name == name]) == 1
+	every r in _ranges_in_force { _lists_members_by_name(r) }
+}
+
+_ranges_in_force := [r | some r in _cfg.interfaces["interface-range"]; not _entry_inactive(r)]
+
+# a range that could cover any interface makes every other one uncertain
+_lists_members_by_name(r) if {
+	not "member-range" in object.keys(r)
+	every m in object.get(r, "member", []) {
+		is_string(m.name)
+		not regex.match(`[*?\[\]{}<>]`, m.name)
+	}
+}
+
+_interface_named(name) if {
+	some e in _cfg.interfaces.interface
+	e.name == name
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
+	not is_object(v)
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
+}
+
+_switched_off(o, p) if {
+	some i, k in p
+	_inactive_step(o, array.slice(p, 0, i), k)
+}
+
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
+
+_group_step(k) := k if is_string(k)
+
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -333,10 +2888,11 @@ _na_evidence if _full
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
 # ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
-# configured, so the value is undefined.
+# configured, so the value is undefined; nor is a list whose entries are all inactive.
 _get(obj, path) := v if {
 	v := object.get(obj, path, null)
 	v != null
+	not _all_inactive(v)
 	every i in numbers.range(0, count(path) - 1) {
 		not _inactive_step(obj, array.slice(path, 0, i), path[i])
 	}
@@ -347,6 +2903,32 @@ _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat
 _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
 
 _at(path) := _get(_cfg, path)
+
+# The statements of an object that are in force: its keys without "@" attributes, without deactivated statements and without
+# lists whose entries are all deactivated. Every rule that asks WHICH keys an object has asks here; the gate then requires
+# each of those values to be readable, so a null or empty value is not taken for a statement.
+_active_keys(o) := {k |
+	some k in object.keys(o)
+	not startswith(k, "@")
+	not startswith(k, "inactive:")
+	not _inactive_step(o, [], k)
+	not _all_inactive(o[k])
+}
+
+_all_inactive(v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v {
+		is_object(e)
+		_entry_inactive(e)
+	}
+}
+
+# the object holds at least one statement with a value
+_has_statement(o) if {
+	some k in _active_keys(o)
+	not o[k] in [null, false, "", []]
+}
 
 # a Junos presence flag: [null] in display json (true / {} also accepted)
 _flagval(v) if v == [null]
@@ -487,7 +3069,7 @@ _users := _entries(["system", "login", "user"])
 
 # every account is assigned a login class (a configured class or a Junos predefined class)
 _users_have_class if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		cl := _str_in(u, ["class"])
 		cl in (_class_names | _builtin_classes)
@@ -602,7 +3184,7 @@ _ntp_servers := _entries(["system", "ntp", "server"])
 
 _ntp_keys := _entries(["system", "ntp", "authentication-key"])
 
-_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+_ntp_trusted := {sprintf("%v", [k]) | some k in _get(_cfg, ["system", "ntp", "trusted-key"])}
 
 # every NTP server is authenticated with a trusted key of an allowed type
 _ntp_authenticated(types) if {
@@ -615,6 +3197,13 @@ _ntp_authenticated(types) if {
 		_str_in(key, ["type"]) in types
 	}
 }
+
+# class-of-service interfaces: {"interface": [...]} in display json, or the list itself in the simplified form
+_cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := [] if _at(["class-of-service", "interfaces"]) == [null]
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
@@ -720,14 +3309,14 @@ _rt_unit(n) := u if {
 }
 
 # ── RTR: values as strings (named-list entries by name; one value as a list of one) ─────────────
-_rt_raw(obj, path) := v if {
+_rt_raw(obj, path) := [x | some x in v; not _rt_inactive_item(x)] if {
 	v := _get(obj, path)
 	is_array(v)
 } else := [v] if {
 	v := _get(obj, path)
 } else := []
 
-_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path); not _rt_inactive_item(x)]
+_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path)]
 
 _rt_inactive_item(x) if {
 	is_object(x)
@@ -815,13 +3404,16 @@ _rt_permits(t) if {
 	not _get(_rt_then(t), ["next"])
 }
 
-_rt_nofrom(t) if count(object.keys(_rt_from(t))) == 0
+# the match conditions of a term: the keys of its `from`, without "@" attributes and deactivated statements
+_rt_conditions(t) := _active_keys(_rt_from(t))
+
+_rt_nofrom(t) if count(_rt_conditions(t)) == 0
 
 # a deny term counts for "X is dropped before any permit" only when it matches nothing narrower than X:
 # every match condition of the term is one of ks (a term that also matches, say, protocol tcp drops X
 # for TCP only)
 _rt_only_from(t, ks) if {
-	every k, _ in _rt_from(t) {
+	every k in _rt_conditions(t) {
 		k in ks
 	}
 }
@@ -848,9 +3440,9 @@ _rt_blanket(t) if {
 # a permitting term whose only match conditions are addresses that are all 0.0.0.0/0 or ::/0 (no except) matches everything
 _rt_blanket(t) if {
 	_rt_permits(t)
-	fr := _rt_from(t)
-	count(fr) > 0
-	every k, _ in fr {
+	ks := _rt_conditions(t)
+	count(ks) > 0
+	every k in ks {
 		k in {"address", "source-address", "destination-address"}
 		_rt_any_addr(t, k)
 	}
@@ -1344,7 +3936,11 @@ _rt_copp if {
 	count(pols) >= 2
 }
 
-_rt_copp if count(object.keys(object.get(_cfg, ["system", "ddos-protection", "protocols"], {}))) > 0
+_rt_copp if {
+	ps := _at(["system", "ddos-protection", "protocols"])
+	is_object(ps)
+	count(_active_keys(ps)) > 0
+}
 
 # lo0 chain: a term dropping fragmented ICMP before any term that may permit ICMP
 _rt_icmp_frag_drop if {
@@ -1403,7 +3999,7 @@ _rt_allowed_if(svc, _) if not _set(["system", "services", svc])
 _rt_allowed_if(_, k) if input.declared[k] == true
 
 # ── RTR part B ─────────────────────────────────────────────────────────────────────────────────
-_rt_fams := {f | some f in object.keys(object.get(_cfg, ["firewall", "family"], {}))} | {"inet"}
+_rt_fams := {f | some f in _active_keys(_get(_cfg, ["firewall", "family"]))} | {"inet"}
 
 _rt_every_term := [t | some fam in _rt_fams; some f in _rt_all_filters(fam); some t in _entries_in(f, ["term"])]
 
@@ -1897,7 +4493,19 @@ _rt_rid_ok if _str(["routing-options", "router-id"]) in _rt_lo_addrs
 
 _rt_ldp_transport_ok(x) if not _get(x, ["transport-address"])
 
-_rt_ldp_transport_ok(x) if _rt_str(_get(x, ["transport-address"])) in ({"router-id"} | _rt_lo_addrs)
+# transport-address is {"router-id": [null]}, {"interface": [null]} or {"address": ...} in display json, the word or the
+# address itself in the simplified form
+_rt_ldp_transport_ok(x) if _str_in(x, ["transport-address"]) in ({"router-id"} | _rt_lo_addrs)
+
+_rt_ldp_transport_ok(x) if {
+	not _get(x, ["transport-address", "interface"])
+	_str_in(x, ["transport-address", "address"]) in _rt_lo_addrs
+}
+
+_rt_ldp_transport_ok(x) if {
+	not _get(x, ["transport-address", "interface"])
+	_on_in(x, ["transport-address", "router-id"])
+}
 
 _rt_ldp_ifs := {_rt_norm(_name(e)) | some x in _rt_proto("ldp"); some e in _entries_in(x, ["interface"])}
 
@@ -2047,11 +4655,14 @@ _rt_core_blocked(n) if {
 
 _rt_dst_set(t) := _rt_addrs(t, "destination-address") | {x | some pl in _rt_items(_rt_from(t), ["destination-prefix-list"]); some x in _rt_prefix_items(pl)}
 
+# mode loose is {"loose": [null]} in display json, the word in the simplified form; rpf-check without it is strict mode
 _rt_loose(n) if _str_in(_rt_unit(n), ["family", "inet", "rpf-check", "mode"]) == "loose"
+
+_rt_loose(n) if _on_in(_rt_unit(n), ["family", "inet", "rpf-check", "mode", "loose"])
 
 # ── RTR part F: QoS ────────────────────────────────────────────────────────────────────────────
 # class-of-service entries covering physical interface p (by name, or "all")
-_rt_cos_for(p) := [c | some c in _entries(["class-of-service", "interfaces"]); _name(c) in {p, "all"}]
+_rt_cos_for(p) := [c | some c in _cos_interfaces; _name(c) in {p, "all"}]
 
 _rt_ba_on(p) if {
 	some c in _rt_cos_for(p)
@@ -2112,7 +4723,8 @@ _rt_ba_cs1_all if {
 	every p in ps {
 		some c in _rt_cos_for(p)
 		some u in _entries_in(c, ["unit"])
-		_str_in(_get(u, ["classifiers", "dscp"])[0], ["name"]) in _rt_cs1_ba
+		some e in _entries_in(u, ["classifiers", "dscp"])
+		_str_in(e, ["name"]) in _rt_cs1_ba
 	}
 }
 
@@ -2337,7 +4949,7 @@ _ex_holes(t, k, pk) := _rt_excepts(t, k) | {x | some e in _rt_raw(_rt_from(t), [
 
 # the term's only match conditions are among ks
 _ex_pure(t, ks) if {
-	every k, _ in _rt_from(t) {
+	every k in _rt_conditions(t) {
 		k in ks
 	}
 }
@@ -2352,9 +4964,9 @@ _ex_blanket(t) if {
 
 _ex_blanket(t) if {
 	_rt_permits(t)
-	fr := _rt_from(t)
-	count(fr) > 0
-	every k, _ in fr {
+	ks := _rt_conditions(t)
+	count(ks) > 0
+	every k in ks {
 		k in _ex_addr_keys
 		_ex_any_only(t, k)
 	}
@@ -2677,9 +5289,9 @@ _ex_ipfam(ip) := "inet6" if _ex_v6(ip)
 _ex_ipfam(ip) := "inet" if not _ex_v6(ip)
 
 # ── EX: policy route matches ───────────────────────────────────────────────────────────────────
-# route-filter-list items: policy-options.route-filter-list[] {name, route-filter[] {address, orlonger|...}} (the
-# "address" list of {name, ...} is accepted as an alternative shape)
-_ex_rfl_items(l) := array.concat(_entries_in(l, ["route-filter"]), [e | some e in _rt_raw(l, ["address"]); is_object(e)])
+# route-filter-list items: policy-options.route-filter-list[] {name, rf_list[] {address, orlonger|...}} in display json
+# ("route-filter", or an "address" list of {name, ...}, in the simplified form)
+_ex_rfl_items(l) := array.concat(_entries_in(l, ["route-filter"]), [e | some k in ["rf_list", "address"]; some e in _rt_raw(l, [k]); is_object(e)])
 
 _ex_rf_entries(t) := array.concat(
 	[e | some e in _rt_raw(_rt_from(t), ["route-filter"]); is_object(e)],
@@ -2711,7 +5323,7 @@ _ex_rf_orlonger(e) if {
 
 _ex_rf_exact(e) if _on_in(e, ["exact"])
 
-_ex_rf_exact(e) if count([k | some k, _ in e; not k in {"address", "name", "@"}]) == 0
+_ex_rf_exact(e) if count([k | some k in _active_keys(e); not k in {"address", "name"}]) == 0
 
 # prefix-list-filter {list_name, orlonger|exact|longer}
 _ex_plf(t) := [e | some e in _rt_raw(_rt_from(t), ["prefix-list-filter"]); is_object(e)]
@@ -3093,23 +5705,57 @@ _ex_cp_auth if {
 }
 
 # every stored routing key is in Junos encrypted form ($9$ or $8$)
+# read at any depth: authentication-key and secret, and the key of an md5 entry (OSPF authentication md5 <id> key)
 _ex_key_vals := [v |
-	walk(_cfg, [path, v])
-	is_string(v)
-	count(path) > 0
-	_ex_key_path(path)
+	walk(_cfg, [_, o])
+	is_object(o)
+	some k in ["authentication-key", "secret"]
+	some v in _ex_key_text(object.get(o, [k], []))
 ]
 
-_ex_key_path(path) if path[count(path) - 1] in {"authentication-key", "secret"}
+_ex_md5_key_vals := [v |
+	walk(_cfg, [_, o])
+	is_object(o)
+	some e in _ex_md5_entries(object.get(o, ["md5"], []))
+	some v in _ex_md5_text(e)
+]
 
-_ex_key_path(path) if {
-	count(path) > 2
-	path[count(path) - 1] == "key"
-	path[count(path) - 3] == "md5"
+_ex_md5_text(e) := _ex_md5_key(_ex_key_text(object.get(e, ["key"], []))) if is_object(e)
+
+_ex_md5_text(e) := [""] if not is_object(e)
+
+# an md5 entry without a key to judge (also one object with an entry per key id) counts as a key that is not encrypted
+_ex_md5_key(texts) := texts if count(texts) > 0
+
+_ex_md5_key(texts) := [""] if count(texts) == 0
+
+# a key is text; authentication-key is also the keyword of a named list (system ntp), whose entries are other statements.
+# These readers see every value under these keys, so they judge every kind: what is not text counts as a key that is not
+# encrypted ("")
+_ex_key_text(v) := [v] if is_string(v)
+
+_ex_key_text(v) := [t | some x in v; some t in _ex_key_entry(x)] if is_array(v)
+
+_ex_key_text(v) := [""] if {
+	not is_string(v)
+	not is_array(v)
 }
 
+_ex_key_entry(x) := [x] if is_string(x)
+
+_ex_key_entry(x) := [] if is_object(x)
+
+_ex_key_entry(x) := [""] if {
+	not is_string(x)
+	not is_object(x)
+}
+
+_ex_md5_entries(v) := v if is_array(v)
+
+_ex_md5_entries(v) := [v] if not is_array(v)
+
 _ex_keys_encrypted if {
-	every v in _ex_key_vals {
+	every v in array.concat(_ex_key_vals, _ex_md5_key_vals) {
 		regex.match(`^\$[89]\$`, v)
 	}
 }
@@ -3221,7 +5867,7 @@ _ex_pe if count(_ex_vpn_ris) > 0
 _ex_pe if _rt_uses("l2circuit")
 
 # ── EX: QoS (class-of-service interfaces by name, glob or all; classifiers at interface or unit level) ─
-_ex_cos_for(p) := [c | some c in _entries(["class-of-service", "interfaces"]); _ex_cos_match(_name(c), p)]
+_ex_cos_for(p) := [c | some c in _cos_interfaces; _ex_cos_match(_name(c), p)]
 
 _ex_cos_match(nm, _) if nm == "all"
 
@@ -3656,18 +6302,23 @@ _ex_hop_ok(e) if {
 
 # JUEX-RT-000010 | V-253973 | CAT II | machine+attestation
 # reads: internal interfaces' family inet/inet6 filter input / input-list, firewall filters
-missing_r_juex_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000010 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000010 if {
 	count(missing_r_juex_rt_000010) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_dd_all(n, "input")
 	}
 	input.attest.flow_control_policy_enforced == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000010) == 0
 }
 
 default na_r_juex_rt_000010 := false
@@ -3697,6 +6348,8 @@ else := "JUEX-RT-000010: Not_a_Finding" if r_juex_rt_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000010", concat(", ", missing_r_juex_rt_000010)]) if count(missing_r_juex_rt_000010) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000010", concat(", ", sort([g | some g in groups_r_juex_rt_000010]))]) if count(groups_r_juex_rt_000010) > 0
+
 else := "JUEX-RT-000010: check failed — every declared internal interface must have an inbound filter for each configured family (inet, inet6) whose reachable permits all match specific traffic; a filter list must end in a deny-all filter; and input.attest.flow_control_policy_enforced must be true (the permitted addresses, ports and protocols implement the organization's flow control policy)"
 
 finding_r_juex_rt_000010 := {
@@ -3715,6 +6368,9 @@ missing_r_juex_rt_000020 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000020 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000020 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000020 if {
 	count(missing_r_juex_rt_000020) == 0
 	_full
@@ -3722,6 +6378,7 @@ r_juex_rt_000020 if {
 		_ex_rejects_first(_rt_pols(x, "import"), _ex_nbr_bogons(x), "orlonger")
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000020) == 0
 }
 
 default fna_r_juex_rt_000020 := false
@@ -3732,6 +6389,7 @@ fna_r_juex_rt_000020 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000020) == 0
 }
 
 status_r_juex_rt_000020 := "Open" if not _config_readable
@@ -3753,6 +6411,8 @@ else := "JUEX-RT-000020: Not_a_Finding" if r_juex_rt_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000020", concat(", ", missing_r_juex_rt_000020)]) if count(missing_r_juex_rt_000020) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000020", concat(", ", sort([g | some g in groups_r_juex_rt_000020]))]) if count(groups_r_juex_rt_000020) > 0
+
 else := "JUEX-RT-000020: check failed — every eBGP neighbor's effective import policy chain must reject, orlonger, every minimum bogon prefix (15 IPv4; 17 IPv6 where the neighbor runs inet6) in a route-only term ahead of any accepting term"
 
 finding_r_juex_rt_000020 := {
@@ -3771,6 +6431,9 @@ missing_r_juex_rt_000030 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000030 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000030 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000030 if {
 	count(missing_r_juex_rt_000030) == 0
 	_full
@@ -3779,6 +6442,7 @@ r_juex_rt_000030 if {
 		_ex_rejects_first(_rt_pols(x, "import"), {p | some p in _rt_decl_list("local_prefixes")}, "orlonger")
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000030) == 0
 }
 
 default fna_r_juex_rt_000030 := false
@@ -3789,6 +6453,7 @@ fna_r_juex_rt_000030 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000030) == 0
 }
 
 status_r_juex_rt_000030 := "Open" if not _config_readable
@@ -3810,6 +6475,8 @@ else := "JUEX-RT-000030: Not_a_Finding" if r_juex_rt_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000030", concat(", ", missing_r_juex_rt_000030)]) if count(missing_r_juex_rt_000030) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000030", concat(", ", sort([g | some g in groups_r_juex_rt_000030]))]) if count(groups_r_juex_rt_000030) > 0
+
 else := "JUEX-RT-000030: check failed — every eBGP neighbor's effective import chain must reject, orlonger, every declared local-AS prefix ahead of any accept"
 
 finding_r_juex_rt_000030 := {
@@ -3828,6 +6495,9 @@ missing_r_juex_rt_000040 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000040 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000040 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000040 if {
 	count(missing_r_juex_rt_000040) == 0
 	_full
@@ -3837,6 +6507,7 @@ r_juex_rt_000040 if {
 	}
 	input.attest.ce_prefix_lists_match_allocation == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
+	count(groups_r_juex_rt_000040) == 0
 }
 
 default fna_r_juex_rt_000040 := false
@@ -3866,6 +6537,8 @@ else := "JUEX-RT-000040: Not_a_Finding" if r_juex_rt_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000040", concat(", ", missing_r_juex_rt_000040)]) if count(missing_r_juex_rt_000040) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000040", concat(", ", sort([g | some g in groups_r_juex_rt_000040]))]) if count(groups_r_juex_rt_000040) > 0
+
 else := "JUEX-RT-000040: check failed — every declared CE BGP neighbor (an eBGP neighbor) must import through a policy, not preceded by any accepting policy, whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.ce_prefix_lists_match_allocation must be true (each CE's accepted prefixes are only those allocated to that customer)"
 
 finding_r_juex_rt_000040 := {
@@ -3884,6 +6557,9 @@ missing_r_juex_rt_000050 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000050 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000050 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000050 if {
 	count(missing_r_juex_rt_000050) == 0
 	_full
@@ -3893,6 +6569,7 @@ r_juex_rt_000050 if {
 	input.attest.export_lists_local_and_customer == true
 	count(_rt_ebgp_nbrs) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000050) == 0
 }
 
 default na_r_juex_rt_000050 := false
@@ -3911,6 +6588,7 @@ fna_r_juex_rt_000050 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000050) == 0
 }
 
 status_r_juex_rt_000050 := "Open" if not _config_readable
@@ -3936,6 +6614,8 @@ else := "JUEX-RT-000050: Not_a_Finding" if r_juex_rt_000050
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000050", concat(", ", missing_r_juex_rt_000050)]) if count(missing_r_juex_rt_000050) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000050", concat(", ", sort([g | some g in groups_r_juex_rt_000050]))]) if count(groups_r_juex_rt_000050) > 0
+
 else := "JUEX-RT-000050: check failed — every eBGP neighbor's effective export chain must hold a reached policy whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.export_lists_local_and_customer must be true (the exported prefixes are only the local AS's and its customers')"
 
 finding_r_juex_rt_000050 := {
@@ -3954,6 +6634,9 @@ missing_r_juex_rt_000060 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000060 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000060 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000060 if {
 	count(missing_r_juex_rt_000060) == 0
 	_full
@@ -3961,6 +6644,7 @@ r_juex_rt_000060 if {
 		_rt_eff_on(x, "enforce-first-as")
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000060) == 0
 }
 
 default fna_r_juex_rt_000060 := false
@@ -3971,6 +6655,7 @@ fna_r_juex_rt_000060 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000060) == 0
 }
 
 status_r_juex_rt_000060 := "Open" if not _config_readable
@@ -3992,6 +6677,8 @@ else := "JUEX-RT-000060: Not_a_Finding" if r_juex_rt_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000060", concat(", ", missing_r_juex_rt_000060)]) if count(missing_r_juex_rt_000060) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000060", concat(", ", sort([g | some g in groups_r_juex_rt_000060]))]) if count(groups_r_juex_rt_000060) > 0
+
 else := "JUEX-RT-000060: check failed — enforce-first-as must apply to every eBGP neighbor (bgp or group level)"
 
 finding_r_juex_rt_000060 := {
@@ -4010,6 +6697,9 @@ missing_r_juex_rt_000070 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000070 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000070 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000070 if {
 	count(missing_r_juex_rt_000070) == 0
 	_full
@@ -4017,6 +6707,7 @@ r_juex_rt_000070 if {
 		_rt_msdp_sa(x, "import")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000070) == 0
 }
 
 default fna_r_juex_rt_000070 := false
@@ -4026,6 +6717,7 @@ fna_r_juex_rt_000070 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000070) == 0
 }
 
 status_r_juex_rt_000070 := "Open" if not _config_readable
@@ -4047,6 +6739,8 @@ else := "JUEX-RT-000070: Not_a_Finding" if r_juex_rt_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000070", concat(", ", missing_r_juex_rt_000070)]) if count(missing_r_juex_rt_000070) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000070", concat(", ", sort([g | some g in groups_r_juex_rt_000070]))]) if count(groups_r_juex_rt_000070) > 0
+
 else := "JUEX-RT-000070: check failed — every MSDP peer's effective import policy must reject undesirable groups (route-filter) and sources (source-address-filter)"
 
 finding_r_juex_rt_000070 := {
@@ -4065,6 +6759,9 @@ missing_r_juex_rt_000080 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000080 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000080 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000080 if {
 	count(missing_r_juex_rt_000080) == 0
 	_full
@@ -4072,6 +6769,7 @@ r_juex_rt_000080 if {
 		_rt_msdp_sa(x, "export")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000080) == 0
 }
 
 default fna_r_juex_rt_000080 := false
@@ -4081,6 +6779,7 @@ fna_r_juex_rt_000080 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000080) == 0
 }
 
 status_r_juex_rt_000080 := "Open" if not _config_readable
@@ -4102,13 +6801,15 @@ else := "JUEX-RT-000080: Not_a_Finding" if r_juex_rt_000080
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000080", concat(", ", missing_r_juex_rt_000080)]) if count(missing_r_juex_rt_000080) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000080", concat(", ", sort([g | some g in groups_r_juex_rt_000080]))]) if count(groups_r_juex_rt_000080) > 0
+
 else := "JUEX-RT-000080: check failed — every MSDP peer's effective export policy must reject local-only groups (route-filter) and sources (source-address-filter)"
 
 finding_r_juex_rt_000080 := {
 	"vuln_id": "V-253980",
 	"stig_id": "JUEX-RT-000080",
 	"severity": "CAT III",
-	"rule_title": "The Juniper router configured for Multicast Source Discovery Protocol (MSDP) must filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups",
+	"rule_title": "The Juniper router configured for Multicast Source Discovery Protocol (MSDP) must filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups.",
 	"check_type": "machine",
 	"status": status_r_juex_rt_000080,
 	"detail": detail_r_juex_rt_000080,
@@ -4120,6 +6821,9 @@ missing_r_juex_rt_000090 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000090 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000090 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000090 if {
 	count(missing_r_juex_rt_000090) == 0
 	_full
@@ -4127,6 +6831,7 @@ r_juex_rt_000090 if {
 		_ex_sa_limit(x)
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000090) == 0
 }
 
 default fna_r_juex_rt_000090 := false
@@ -4136,6 +6841,7 @@ fna_r_juex_rt_000090 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000090) == 0
 }
 
 status_r_juex_rt_000090 := "Open" if not _config_readable
@@ -4157,6 +6863,8 @@ else := "JUEX-RT-000090: Not_a_Finding" if r_juex_rt_000090
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000090", concat(", ", missing_r_juex_rt_000090)]) if count(missing_r_juex_rt_000090) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000090", concat(", ", sort([g | some g in groups_r_juex_rt_000090]))]) if count(groups_r_juex_rt_000090) > 0
+
 else := "JUEX-RT-000090: check failed — every MSDP peer must be limited by an active-source-limit maximum of 1..1000000 (msdp, group or peer level; every level set must be valid)"
 
 finding_r_juex_rt_000090 := {
@@ -4175,6 +6883,9 @@ missing_r_juex_rt_000100 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000100 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000100 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000100 if {
 	count(missing_r_juex_rt_000100) == 0
 	_full
@@ -4185,6 +6896,7 @@ r_juex_rt_000100 if {
 	input.attest.ce_as_path_matches_customer == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000100) == 0
 }
 
 default na_r_juex_rt_000100 := false
@@ -4226,6 +6938,8 @@ else := "JUEX-RT-000100: Not_a_Finding" if r_juex_rt_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000100", concat(", ", missing_r_juex_rt_000100)]) if count(missing_r_juex_rt_000100) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000100", concat(", ", sort([g | some g in groups_r_juex_rt_000100]))]) if count(groups_r_juex_rt_000100) > 0
+
 else := "JUEX-RT-000100: check failed — every declared CE BGP neighbor must import through a reached policy whose accepting terms all match an as-path and which ends in an unconditional reject; and input.attest.ce_as_path_matches_customer must be true (each as-path regular expression matches only that customer's originating AS)"
 
 finding_r_juex_rt_000100 := {
@@ -4244,10 +6958,14 @@ missing_r_juex_rt_000110 := [concat(".", p) | some p in [["config"]]; not _colle
 
 default r_juex_rt_000110 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000110 := _hidden_in_groups({"system/ports/auxiliary"})
+
 r_juex_rt_000110 if {
 	count(missing_r_juex_rt_000110) == 0
 	_full
 	not _set(["system", "ports", "auxiliary"])
+	count(groups_r_juex_rt_000110) == 0
 }
 
 r_juex_rt_000110 if {
@@ -4257,9 +6975,11 @@ r_juex_rt_000110 if {
 
 r_juex_rt_000110 if {
 	count(missing_r_juex_rt_000110) == 0
+	_full
 	_set(["system", "ports", "auxiliary"])
 	not _on(["system", "ports", "auxiliary", "disable"])
 	input.attest.aux_port_secured_modem == true
+	count(groups_r_juex_rt_000110) == 0
 }
 
 status_r_juex_rt_000110 := "Open" if not _config_readable
@@ -4277,6 +6997,8 @@ else := "JUEX-RT-000110: Not_a_Finding" if r_juex_rt_000110
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000110", concat(", ", missing_r_juex_rt_000110)]) if count(missing_r_juex_rt_000110) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000110", concat(", ", sort([g | some g in groups_r_juex_rt_000110]))]) if count(groups_r_juex_rt_000110) > 0
+
 else := "JUEX-RT-000110: check failed — system ports auxiliary must be absent or disabled, or attested connected to a secured modem with encryption and authentication"
 
 finding_r_juex_rt_000110 := {
@@ -4291,18 +7013,23 @@ finding_r_juex_rt_000110 := {
 
 # JUEX-RT-000120 | V-253984 | CAT II | machine+attestation
 # reads: external interfaces' family inet/inet6 rpf-check and filter input
-missing_r_juex_rt_000120 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000120 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000120 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000120 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000120 if {
 	count(missing_r_juex_rt_000120) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_urpf_all(n)
 		_ex_filtered(n, "input")
 	}
 	input.attest.interconnection_flow_policy_enforced == true
+	count(groups_r_juex_rt_000120) == 0
 }
 
 status_r_juex_rt_000120 := "Open" if not _config_readable
@@ -4319,6 +7046,8 @@ detail_r_juex_rt_000120 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000120: Not_a_Finding" if r_juex_rt_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000120", concat(", ", missing_r_juex_rt_000120)]) if count(missing_r_juex_rt_000120) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000120", concat(", ", sort([g | some g in groups_r_juex_rt_000120]))]) if count(groups_r_juex_rt_000120) > 0
 
 else := "JUEX-RT-000120: check failed — every declared external interface must have rpf-check and an inbound filter (every named filter configured) on each configured family (inet, inet6); and input.attest.interconnection_flow_policy_enforced must be true (the filters and uRPF enforce the approved flows between the interconnected networks)"
 
@@ -4338,12 +7067,16 @@ missing_r_juex_rt_000130 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000130 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000130 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000130 if {
 	count(missing_r_juex_rt_000130) == 0
 	_full
 	every e in _ex_pim_ifs {
 		_rt_pim_if_ok(e)
 	}
+	count(groups_r_juex_rt_000130) == 0
 }
 
 status_r_juex_rt_000130 := "Open" if not _config_readable
@@ -4360,6 +7093,8 @@ detail_r_juex_rt_000130 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000130: Not_a_Finding" if r_juex_rt_000130
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000130", concat(", ", missing_r_juex_rt_000130)]) if count(missing_r_juex_rt_000130) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000130", concat(", ", sort([g | some g in groups_r_juex_rt_000130]))]) if count(groups_r_juex_rt_000130) > 0
 
 else := "JUEX-RT-000130: check failed — PIM may be enabled (not disabled globally or per interface) only on declared multicast interfaces, never on interface all"
 
@@ -4379,6 +7114,9 @@ missing_r_juex_rt_000140 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000140 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000140 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000140 if {
 	count(missing_r_juex_rt_000140) == 0
 	_full
@@ -4387,6 +7125,7 @@ r_juex_rt_000140 if {
 	}
 	count(_ex_pim_on) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000140) == 0
 }
 
 default na_r_juex_rt_000140 := false
@@ -4404,6 +7143,7 @@ fna_r_juex_rt_000140 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	count(_ex_pim_on) == 0
+	count(groups_r_juex_rt_000140) == 0
 }
 
 status_r_juex_rt_000140 := "Open" if not _config_readable
@@ -4429,6 +7169,8 @@ else := "JUEX-RT-000140: Not_a_Finding" if r_juex_rt_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000140", concat(", ", missing_r_juex_rt_000140)]) if count(missing_r_juex_rt_000140) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000140", concat(", ", sort([g | some g in groups_r_juex_rt_000140]))]) if count(groups_r_juex_rt_000140) > 0
+
 else := "JUEX-RT-000140: check failed — every enabled PIM interface must have a neighbor-policy naming configured policies that accept only matched neighbor addresses"
 
 finding_r_juex_rt_000140 := {
@@ -4443,16 +7185,21 @@ finding_r_juex_rt_000140 := {
 
 # JUEX-RT-000150 | V-253987 | CAT III | machine
 # reads: routing-options.multicast scope / scope-policy
-missing_r_juex_rt_000150 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000150 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000150 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000150 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance", "routing-options/multicast/scope", "routing-options/multicast/scope-policy"})
+
 r_juex_rt_000150 if {
 	count(missing_r_juex_rt_000150) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("multicast_edge")
 	_ex_admin_scope
 	_rt_role("multicast_edge")
+	count(groups_r_juex_rt_000150) == 0
 }
 
 default fna_r_juex_rt_000150 := false
@@ -4482,6 +7229,8 @@ else := "JUEX-RT-000150: Not_a_Finding" if r_juex_rt_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000150", concat(", ", missing_r_juex_rt_000150)]) if count(missing_r_juex_rt_000150) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000150", concat(", ", sort([g | some g in groups_r_juex_rt_000150]))]) if count(groups_r_juex_rt_000150) > 0
+
 else := "JUEX-RT-000150: check failed — a multicast edge router must bound 239.0.0.0/8 (and ff08::/16 when MLD runs) with routing-options multicast scope on interfaces or a scope-policy rejecting it"
 
 finding_r_juex_rt_000150 := {
@@ -4500,6 +7249,9 @@ missing_r_juex_rt_000160 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000160 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000160 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range"})
+
 r_juex_rt_000160 if {
 	count(missing_r_juex_rt_000160) == 0
 	_full
@@ -4508,6 +7260,7 @@ r_juex_rt_000160 if {
 		_ex_unused_ok(n)
 	}
 	count(_rt_decl_list("unused_interfaces")) > 0
+	count(groups_r_juex_rt_000160) == 0
 }
 
 default fna_r_juex_rt_000160 := false
@@ -4537,6 +7290,8 @@ else := "JUEX-RT-000160: Not_a_Finding" if r_juex_rt_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000160", concat(", ", missing_r_juex_rt_000160)]) if count(missing_r_juex_rt_000160) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000160", concat(", ", sort([g | some g in groups_r_juex_rt_000160]))]) if count(groups_r_juex_rt_000160) > 0
+
 else := "JUEX-RT-000160: check failed — every declared unused interface must be disabled, directly or through an interface-range with disable, or be absent from the configuration and from every interface-range without disable"
 
 finding_r_juex_rt_000160 := {
@@ -4555,6 +7310,9 @@ missing_r_juex_rt_000170 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000170 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000170 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000170 if {
 	count(missing_r_juex_rt_000170) == 0
 	_full
@@ -4566,6 +7324,7 @@ r_juex_rt_000170 if {
 	input.attest.gateway_filter_site_space == true
 	count(_rt_decl_list("gateway_interfaces")) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000170) == 0
 }
 
 default na_r_juex_rt_000170 := false
@@ -4607,6 +7366,8 @@ else := "JUEX-RT-000170: Not_a_Finding" if r_juex_rt_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000170", concat(", ", missing_r_juex_rt_000170)]) if count(missing_r_juex_rt_000170) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000170", concat(", ", sort([g | some g in groups_r_juex_rt_000170]))]) if count(groups_r_juex_rt_000170) > 0
+
 else := "JUEX-RT-000170: check failed — every declared alternate-gateway interface must have an inbound filter on each configured family whose every permitting term names destination-address or destination-prefix-list (not 0.0.0.0/0 or ::/0); and input.attest.gateway_filter_site_space must be true (the permitted destinations are the site's NIPRNet space or the alternate provider's block)"
 
 finding_r_juex_rt_000170 := {
@@ -4625,6 +7386,9 @@ missing_r_juex_rt_000180 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000180 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000180 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000180 if {
 	count(missing_r_juex_rt_000180) == 0
 	_full
@@ -4633,6 +7397,7 @@ r_juex_rt_000180 if {
 		not _rt_gw_peer(x)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000180) == 0
 }
 
 default na_r_juex_rt_000180 := false
@@ -4662,6 +7427,8 @@ else := "JUEX-RT-000180: Not_a_Finding" if r_juex_rt_000180
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000180", concat(", ", missing_r_juex_rt_000180)]) if count(missing_r_juex_rt_000180) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000180", concat(", ", sort([g | some g in groups_r_juex_rt_000180]))]) if count(groups_r_juex_rt_000180) > 0
+
 else := "JUEX-RT-000180: check failed — no BGP neighbor may peer with an AS in declared.gateway_provider_as"
 
 finding_r_juex_rt_000180 := {
@@ -4680,11 +7447,15 @@ missing_r_juex_rt_000190 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000190 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000190 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance", "routing-options/rib", "routing-options/static/route"})
+
 r_juex_rt_000190 if {
 	count(missing_r_juex_rt_000190) == 0
 	_full
 	_ex_no_alt_redist
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000190) == 0
 }
 
 default na_r_juex_rt_000190 := false
@@ -4714,6 +7485,8 @@ else := "JUEX-RT-000190: Not_a_Finding" if r_juex_rt_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000190", concat(", ", missing_r_juex_rt_000190)]) if count(missing_r_juex_rt_000190) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000190", concat(", ", sort([g | some g in groups_r_juex_rt_000190]))]) if count(groups_r_juex_rt_000190) > 0
+
 else := "JUEX-RT-000190: check failed — while a static route (routing-options static or rib static) uses a declared alternate gateway next hop, no export policy of BGP/OSPF/OSPFv3/IS-IS/RIP may accept protocol static, and every export policy must be configured"
 
 finding_r_juex_rt_000190 := {
@@ -4728,12 +7501,16 @@ finding_r_juex_rt_000190 := {
 
 # JUEX-RT-000200 | V-253992 | CAT II | machine
 # reads: routing-instances, protocols IGP interfaces, system.management-instance
-missing_r_juex_rt_000200 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000200 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000200 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000200 := _hidden_in_groups({"protocols/isis/interface", "protocols/ospf/area", "protocols/ospf3/area", "protocols/rip/interface", "routing-instances/instance", "system/management-instance"})
+
 r_juex_rt_000200 if {
 	count(missing_r_juex_rt_000200) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
@@ -4742,6 +7519,7 @@ r_juex_rt_000200 if {
 	}
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000200) == 0
 }
 
 default na_r_juex_rt_000200 := false
@@ -4783,6 +7561,8 @@ else := "JUEX-RT-000200: Not_a_Finding" if r_juex_rt_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000200", concat(", ", missing_r_juex_rt_000200)]) if count(missing_r_juex_rt_000200) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000200", concat(", ", sort([g | some g in groups_r_juex_rt_000200]))]) if count(groups_r_juex_rt_000200) > 0
+
 else := "JUEX-RT-000200: check failed — every declared OOBM interface must be in a vrf/virtual-router instance running its own IGP and absent from the default instance's IGP, or be a dedicated management port in mgmt_junos with system management-instance"
 
 finding_r_juex_rt_000200 := {
@@ -4801,6 +7581,9 @@ missing_r_juex_rt_000210 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000210 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000210 := _hidden_in_groups({"policy-options/policy-statement", "protocols/isis", "protocols/ospf", "protocols/ospf3", "protocols/rip", "routing-instances/instance", "routing-options/rib-groups"})
+
 r_juex_rt_000210 if {
 	count(missing_r_juex_rt_000210) == 0
 	_full
@@ -4811,6 +7594,7 @@ r_juex_rt_000210 if {
 	input.attest.mgmt_managed_no_redistribution == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000210) == 0
 }
 
 default na_r_juex_rt_000210 := false
@@ -4852,6 +7636,8 @@ else := "JUEX-RT-000210: Not_a_Finding" if r_juex_rt_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000210", concat(", ", missing_r_juex_rt_000210)]) if count(missing_r_juex_rt_000210) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000210", concat(", ", sort([g | some g in groups_r_juex_rt_000210]))]) if count(groups_r_juex_rt_000210) > 0
+
 else := "JUEX-RT-000210: check failed — no rib-group/instance-import/instance-export/auto-export may join the OOBM instance with another table, and every IGP of the default and OOBM instances must apply a configured export policy with a rejecting term; and input.attest.mgmt_managed_no_redistribution must be true (the export policies keep management and managed routes from being redistributed)"
 
 finding_r_juex_rt_000210 := {
@@ -4870,11 +7656,15 @@ missing_r_juex_rt_000220 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000220 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000220 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000220 if {
 	count(missing_r_juex_rt_000220) == 0
 	_full
 	_rt_rp_register_ok
 	_rt_rp
+	count(groups_r_juex_rt_000220) == 0
 }
 
 default fna_r_juex_rt_000220 := false
@@ -4884,6 +7674,7 @@ fna_r_juex_rt_000220 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000220) == 0
 }
 
 status_r_juex_rt_000220 := "Open" if not _config_readable
@@ -4905,13 +7696,15 @@ else := "JUEX-RT-000220: Not_a_Finding" if r_juex_rt_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000220", concat(", ", missing_r_juex_rt_000220)]) if count(missing_r_juex_rt_000220) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000220", concat(", ", sort([g | some g in groups_r_juex_rt_000220]))]) if count(groups_r_juex_rt_000220) > 0
+
 else := "JUEX-RT-000220: check failed — an RP (pim rp local) must have an rp-register-policy rejecting undesirable groups (route-filter) and sources (source-address-filter)"
 
 finding_r_juex_rt_000220 := {
 	"vuln_id": "V-253994",
 	"stig_id": "JUEX-RT-000220",
 	"severity": "CAT III",
-	"rule_title": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sou",
+	"rule_title": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources.",
 	"check_type": "machine",
 	"status": status_r_juex_rt_000220,
 	"detail": detail_r_juex_rt_000220,
@@ -4923,6 +7716,9 @@ missing_r_juex_rt_000230 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000230 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000230 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000230 if {
 	count(missing_r_juex_rt_000230) == 0
 	_full
@@ -4930,6 +7726,7 @@ r_juex_rt_000230 if {
 		_ex_rp_join(p)
 	}
 	_rt_rp
+	count(groups_r_juex_rt_000230) == 0
 }
 
 r_juex_rt_000230 if {
@@ -4946,6 +7743,7 @@ fna_r_juex_rt_000230 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000230) == 0
 }
 
 status_r_juex_rt_000230 := "Open" if not _config_readable
@@ -4967,6 +7765,8 @@ else := "JUEX-RT-000230: Not_a_Finding" if r_juex_rt_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000230", concat(", ", missing_r_juex_rt_000230)]) if count(missing_r_juex_rt_000230) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000230", concat(", ", sort([g | some g in groups_r_juex_rt_000230]))]) if count(groups_r_juex_rt_000230) > 0
+
 else := "JUEX-RT-000230: check failed — an RP must have a pim import policy rejecting undesirable groups (route-filter) and sources (source-address-filter), or every designated router must be attested to filter IGMP membership reports"
 
 finding_r_juex_rt_000230 := {
@@ -4981,14 +7781,19 @@ finding_r_juex_rt_000230 := {
 
 # JUEX-RT-000240 | V-253996 | CAT II | machine
 # reads: firewall filters (every family), system.syslog
-missing_r_juex_rt_000240 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000240 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000240 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000240 := _hidden_in_groups({"firewall/family", "firewall/filter", "system/syslog/file", "system/syslog/host"})
+
 r_juex_rt_000240 if {
 	count(missing_r_juex_rt_000240) == 0
+	_full
 	_ex_drops_syslog
 	_some_dest_logs("firewall")
+	count(groups_r_juex_rt_000240) == 0
 }
 
 status_r_juex_rt_000240 := "Open" if not _config_readable
@@ -5006,6 +7811,8 @@ else := "JUEX-RT-000240: Not_a_Finding" if r_juex_rt_000240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000240", concat(", ", missing_r_juex_rt_000240)]) if count(missing_r_juex_rt_000240) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000240", concat(", ", sort([g | some g in groups_r_juex_rt_000240]))]) if count(groups_r_juex_rt_000240) > 0
+
 else := "JUEX-RT-000240: check failed — every discarding/rejecting firewall filter term must have the syslog action and a syslog file or host must record facility firewall or any at info"
 
 finding_r_juex_rt_000240 := {
@@ -5020,14 +7827,19 @@ finding_r_juex_rt_000240 := {
 
 # JUEX-RT-000250 | V-253997 | CAT II | machine
 # reads: firewall filters (every family), system.syslog
-missing_r_juex_rt_000250 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000250 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000250 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000250 := _hidden_in_groups({"firewall/family", "firewall/filter", "system/syslog/file", "system/syslog/host"})
+
 r_juex_rt_000250 if {
 	count(missing_r_juex_rt_000250) == 0
+	_full
 	_ex_drops_syslog
 	_some_dest_logs("firewall")
+	count(groups_r_juex_rt_000250) == 0
 }
 
 status_r_juex_rt_000250 := "Open" if not _config_readable
@@ -5045,6 +7857,8 @@ else := "JUEX-RT-000250: Not_a_Finding" if r_juex_rt_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000250", concat(", ", missing_r_juex_rt_000250)]) if count(missing_r_juex_rt_000250) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000250", concat(", ", sort([g | some g in groups_r_juex_rt_000250]))]) if count(groups_r_juex_rt_000250) > 0
+
 else := "JUEX-RT-000250: check failed — every discarding/rejecting firewall filter term must have the syslog action and a syslog file or host must record facility firewall or any at info"
 
 finding_r_juex_rt_000250 := {
@@ -5059,13 +7873,18 @@ finding_r_juex_rt_000250 := {
 
 # JUEX-RT-000260 | V-253998 | CAT III | machine
 # reads: firewall filters (every family)
-missing_r_juex_rt_000260 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000260 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000260 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000260 := _hidden_in_groups({"firewall/family", "firewall/filter"})
+
 r_juex_rt_000260 if {
 	count(missing_r_juex_rt_000260) == 0
+	_full
 	_ex_drops_syslog
+	count(groups_r_juex_rt_000260) == 0
 }
 
 status_r_juex_rt_000260 := "Open" if not _config_readable
@@ -5082,6 +7901,8 @@ detail_r_juex_rt_000260 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000260: Not_a_Finding" if r_juex_rt_000260
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000260", concat(", ", missing_r_juex_rt_000260)]) if count(missing_r_juex_rt_000260) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000260", concat(", ", sort([g | some g in groups_r_juex_rt_000260]))]) if count(groups_r_juex_rt_000260) > 0
 
 else := "JUEX-RT-000260: check failed — every discarding/rejecting firewall filter term must have the syslog action"
 
@@ -5101,6 +7922,9 @@ missing_r_juex_rt_000270 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000270 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000270 := _hidden_in_groups({"system/services/finger", "system/services/ftp", "system/services/rlogin", "system/services/telnet", "system/services/tftp-server", "system/services/web-management"})
+
 r_juex_rt_000270 if {
 	count(missing_r_juex_rt_000270) == 0
 	_full
@@ -5111,6 +7935,7 @@ r_juex_rt_000270 if {
 	not _set(["system", "services", "tftp-server"])
 	not _set(["system", "services", "web-management"])
 	input.attest.no_unnecessary_services == true
+	count(groups_r_juex_rt_000270) == 0
 }
 
 status_r_juex_rt_000270 := "Open" if not _config_readable
@@ -5127,6 +7952,8 @@ detail_r_juex_rt_000270 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000270: Not_a_Finding" if r_juex_rt_000270
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000270", concat(", ", missing_r_juex_rt_000270)]) if count(missing_r_juex_rt_000270) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000270", concat(", ", sort([g | some g in groups_r_juex_rt_000270]))]) if count(groups_r_juex_rt_000270) > 0
 
 else := "JUEX-RT-000270: check failed — system services finger, ftp, rlogin, telnet, tftp-server and web-management must not be configured (active); and input.attest.no_unnecessary_services must be true (no other service or function not required for operation (DNS, mail, FTP or web server) is enabled)"
 
@@ -5146,10 +7973,14 @@ missing_r_juex_rt_000280 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000280 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000280 := _hidden_in_groups({"system/phone-home"})
+
 r_juex_rt_000280 if {
 	count(missing_r_juex_rt_000280) == 0
 	_full
 	not _set(["system", "phone-home"])
+	count(groups_r_juex_rt_000280) == 0
 }
 
 status_r_juex_rt_000280 := "Open" if not _config_readable
@@ -5166,6 +7997,8 @@ detail_r_juex_rt_000280 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000280: Not_a_Finding" if r_juex_rt_000280
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000280", concat(", ", missing_r_juex_rt_000280)]) if count(missing_r_juex_rt_000280) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000280", concat(", ", sort([g | some g in groups_r_juex_rt_000280]))]) if count(groups_r_juex_rt_000280) > 0
 
 else := "JUEX-RT-000280: check failed — system phone-home must not be configured"
 
@@ -5185,6 +8018,9 @@ missing_r_juex_rt_000290 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000290 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000290 := _hidden_in_groups({"", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000290 if {
 	count(missing_r_juex_rt_000290) == 0
 	_full
@@ -5192,6 +8028,7 @@ r_juex_rt_000290 if {
 	_rt_no_clear_auth
 	_ex_keys_encrypted
 	_rt_routing_used
+	count(groups_r_juex_rt_000290) == 0
 }
 
 default fna_r_juex_rt_000290 := false
@@ -5201,6 +8038,7 @@ fna_r_juex_rt_000290 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juex_rt_000290) == 0
 }
 
 status_r_juex_rt_000290 := "Open" if not _config_readable
@@ -5222,6 +8060,8 @@ else := "JUEX-RT-000290: Not_a_Finding" if r_juex_rt_000290
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000290", concat(", ", missing_r_juex_rt_000290)]) if count(missing_r_juex_rt_000290) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000290", concat(", ", sort([g | some g in groups_r_juex_rt_000290]))]) if count(groups_r_juex_rt_000290) > 0
+
 else := "JUEX-RT-000290: check failed — every routing protocol in use must authenticate (BGP key/key chain/IPsec SA, OSPF md5/IPsec SA, OSPFv3 IPsec SA, IS-IS, LDP, RIP) without simple passwords, and every stored key must be in encrypted ($9$/$8$) form"
 
 finding_r_juex_rt_000290 := {
@@ -5240,11 +8080,15 @@ missing_r_juex_rt_000300 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000300 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000300 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain", "security/ipsec/security-association"})
+
 r_juex_rt_000300 if {
 	count(missing_r_juex_rt_000300) == 0
 	_full
 	_ex_mac_fips
 	_rt_routing_used
+	count(groups_r_juex_rt_000300) == 0
 }
 
 default fna_r_juex_rt_000300 := false
@@ -5254,6 +8098,7 @@ fna_r_juex_rt_000300 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juex_rt_000300) == 0
 }
 
 status_r_juex_rt_000300 := "Open" if not _config_readable
@@ -5275,6 +8120,8 @@ else := "JUEX-RT-000300: Not_a_Finding" if r_juex_rt_000300
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000300", concat(", ", missing_r_juex_rt_000300)]) if count(missing_r_juex_rt_000300) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000300", concat(", ", sort([g | some g in groups_r_juex_rt_000300]))]) if count(groups_r_juex_rt_000300) > 0
+
 else := "JUEX-RT-000300: check failed — BGP/LDP must use a key chain with hmac-sha-1-96 or aes-128-cmac-96 (or BGP an hmac-sha IPsec SA), OSPF/OSPFv3 an hmac-sha IPsec SA or key chain, IS-IS hmac-sha key chains; RIP must not run"
 
 finding_r_juex_rt_000300 := {
@@ -5293,6 +8140,9 @@ missing_r_juex_rt_000310 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000310 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000310 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000310 if {
 	count(missing_r_juex_rt_000310) == 0
 	_full
@@ -5300,6 +8150,7 @@ r_juex_rt_000310 if {
 		_ex_mac_ok(ri)
 	}
 	count(_ex_vpls_ris) > 0
+	count(groups_r_juex_rt_000310) == 0
 }
 
 default fna_r_juex_rt_000310 := false
@@ -5308,6 +8159,7 @@ fna_r_juex_rt_000310 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_ex_vpls_ris) == 0
+	count(groups_r_juex_rt_000310) == 0
 }
 
 status_r_juex_rt_000310 := "Open" if not _config_readable
@@ -5329,6 +8181,8 @@ else := "JUEX-RT-000310: Not_a_Finding" if r_juex_rt_000310
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000310", concat(", ", missing_r_juex_rt_000310)]) if count(missing_r_juex_rt_000310) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000310", concat(", ", sort([g | some g in groups_r_juex_rt_000310]))]) if count(groups_r_juex_rt_000310) > 0
+
 else := "JUEX-RT-000310: check failed — every VPLS instance must set protocols vpls interface-mac-limit (> 0), globally or on every interface of the instance"
 
 finding_r_juex_rt_000310 := {
@@ -5343,15 +8197,20 @@ finding_r_juex_rt_000310 := {
 
 # JUEX-RT-000320 | V-254004 | CAT III | machine
 # reads: protocols.rsvp.interface[], version
-missing_r_juex_rt_000320 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000320 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000320 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000320 := _hidden_in_groups({"protocols", "routing-instances/instance", "version"})
+
 r_juex_rt_000320 if {
 	count(missing_r_juex_rt_000320) == 0
+	_full
 	_rt_uses("rsvp")
 	_ex_rsvp_ok
 	_rt_uses("rsvp")
+	count(groups_r_juex_rt_000320) == 0
 }
 
 default fna_r_juex_rt_000320 := false
@@ -5361,6 +8220,7 @@ fna_r_juex_rt_000320 if {
 	_rt_roots_ok
 	_rt_proto_typed("rsvp")
 	not _rt_uses("rsvp")
+	count(groups_r_juex_rt_000320) == 0
 }
 
 status_r_juex_rt_000320 := "Open" if not _config_readable
@@ -5382,6 +8242,8 @@ else := "JUEX-RT-000320: Not_a_Finding" if r_juex_rt_000320
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000320", concat(", ", missing_r_juex_rt_000320)]) if count(missing_r_juex_rt_000320) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000320", concat(", ", sort([g | some g in groups_r_juex_rt_000320]))]) if count(groups_r_juex_rt_000320) > 0
+
 else := "JUEX-RT-000320: check failed — with RSVP: Junos before 15.2 needs aggregate on every RSVP interface; 15.2 and later must not set no-aggregate, and no-reliable only where attested not required; the release (config.version) must parse"
 
 finding_r_juex_rt_000320 := {
@@ -5400,6 +8262,9 @@ missing_r_juex_rt_000330 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000330 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000330 := _hidden_in_groups({"firewall/family/vpls/filter", "firewall/policer", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000330 if {
 	count(missing_r_juex_rt_000330) == 0
 	_full
@@ -5407,6 +8272,7 @@ r_juex_rt_000330 if {
 		_ex_storm(ri)
 	}
 	count(_ex_vpls_ris) > 0
+	count(groups_r_juex_rt_000330) == 0
 }
 
 default fna_r_juex_rt_000330 := false
@@ -5415,6 +8281,7 @@ fna_r_juex_rt_000330 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_ex_vpls_ris) == 0
+	count(groups_r_juex_rt_000330) == 0
 }
 
 status_r_juex_rt_000330 := "Open" if not _config_readable
@@ -5436,6 +8303,8 @@ else := "JUEX-RT-000330: Not_a_Finding" if r_juex_rt_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000330", concat(", ", missing_r_juex_rt_000330)]) if count(missing_r_juex_rt_000330) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000330", concat(", ", sort([g | some g in groups_r_juex_rt_000330]))]) if count(groups_r_juex_rt_000330) > 0
+
 else := "JUEX-RT-000330: check failed — every VPLS instance must have a family vpls flood input filter whose broadcast term uses a configured policer"
 
 finding_r_juex_rt_000330 := {
@@ -5450,12 +8319,16 @@ finding_r_juex_rt_000330 := {
 
 # JUEX-RT-000340 | V-254006 | CAT II | machine+attestation
 # reads: class-of-service
-missing_r_juex_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000340 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000340 := _hidden_in_groups({"class-of-service/classifiers/dscp", "class-of-service/classifiers/dscp-ipv6", "class-of-service/classifiers/exp", "class-of-service/classifiers/ieee-802.1", "class-of-service/forwarding-classes/class", "class-of-service/forwarding-classes/queue", "class-of-service/interfaces", "class-of-service/scheduler-maps", "class-of-service/schedulers", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000340 if {
 	count(missing_r_juex_rt_000340) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_fc_defined
@@ -5465,6 +8338,7 @@ r_juex_rt_000340 if {
 	_ex_sched_any
 	input.attest.qos_capacity_mission_critical == true
 	_ex_pe
+	count(groups_r_juex_rt_000340) == 0
 }
 
 default fna_r_juex_rt_000340 := false
@@ -5475,6 +8349,7 @@ fna_r_juex_rt_000340 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000340) == 0
 }
 
 status_r_juex_rt_000340 := "Open" if not _config_readable
@@ -5496,6 +8371,8 @@ else := "JUEX-RT-000340: Not_a_Finding" if r_juex_rt_000340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000340", concat(", ", missing_r_juex_rt_000340)]) if count(missing_r_juex_rt_000340) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000340", concat(", ", sort([g | some g in groups_r_juex_rt_000340]))]) if count(groups_r_juex_rt_000340) > 0
+
 else := "JUEX-RT-000340: check failed — a PE must define forwarding classes, a classifier and a scheduler map, and apply classifiers and scheduling to interfaces; and input.attest.qos_capacity_mission_critical must be true (the scheme reserves capacity for mission-critical traffic per the priorities set (interview))"
 
 finding_r_juex_rt_000340 := {
@@ -5510,12 +8387,16 @@ finding_r_juex_rt_000340 := {
 
 # JUEX-RT-000350 | V-254007 | CAT III | machine+attestation
 # reads: class-of-service
-missing_r_juex_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000350 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000350 := _hidden_in_groups({"class-of-service/classifiers/dscp", "class-of-service/classifiers/dscp-ipv6", "class-of-service/classifiers/exp", "class-of-service/classifiers/ieee-802.1", "class-of-service/interfaces", "class-of-service/rewrite-rules/dscp", "class-of-service/rewrite-rules/dscp-ipv6", "class-of-service/rewrite-rules/exp", "class-of-service/rewrite-rules/ieee-802.1", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000350 if {
 	count(missing_r_juex_rt_000350) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_cls_defined
@@ -5523,6 +8404,7 @@ r_juex_rt_000350 if {
 	_ex_sched_all
 	input.attest.qos_per_gtp_0009 == true
 	_ex_pe
+	count(groups_r_juex_rt_000350) == 0
 }
 
 default fna_r_juex_rt_000350 := false
@@ -5533,6 +8415,7 @@ fna_r_juex_rt_000350 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000350) == 0
 }
 
 status_r_juex_rt_000350 := "Open" if not _config_readable
@@ -5554,6 +8437,8 @@ else := "JUEX-RT-000350: Not_a_Finding" if r_juex_rt_000350
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000350", concat(", ", missing_r_juex_rt_000350)]) if count(missing_r_juex_rt_000350) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000350", concat(", ", sort([g | some g in groups_r_juex_rt_000350]))]) if count(groups_r_juex_rt_000350) > 0
+
 else := "JUEX-RT-000350: check failed — a PE must define a DSCP (or EXP / 802.1) classifier and rewrite rule and apply a scheduler map or forwarding-class-set to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
 finding_r_juex_rt_000350 := {
@@ -5568,18 +8453,23 @@ finding_r_juex_rt_000350 := {
 
 # JUEX-RT-000360 | V-254008 | CAT III | machine+attestation
 # reads: class-of-service
-missing_r_juex_rt_000360 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000360 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000360 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000360 := _hidden_in_groups({"class-of-service/classifiers/dscp", "class-of-service/classifiers/dscp-ipv6", "class-of-service/classifiers/exp", "class-of-service/classifiers/ieee-802.1", "class-of-service/interfaces", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000360 if {
 	count(missing_r_juex_rt_000360) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_cls_defined
 	_ex_cls_all
 	input.attest.qos_per_gtp_0009 == true
 	_ex_pe
+	count(groups_r_juex_rt_000360) == 0
 }
 
 default fna_r_juex_rt_000360 := false
@@ -5590,6 +8480,7 @@ fna_r_juex_rt_000360 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000360) == 0
 }
 
 status_r_juex_rt_000360 := "Open" if not _config_readable
@@ -5611,6 +8502,8 @@ else := "JUEX-RT-000360: Not_a_Finding" if r_juex_rt_000360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000360", concat(", ", missing_r_juex_rt_000360)]) if count(missing_r_juex_rt_000360) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000360", concat(", ", sort([g | some g in groups_r_juex_rt_000360]))]) if count(groups_r_juex_rt_000360) > 0
+
 else := "JUEX-RT-000360: check failed — a PE must define a classifier and apply one (interface or unit level) to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
 finding_r_juex_rt_000360 := {
@@ -5625,17 +8518,22 @@ finding_r_juex_rt_000360 := {
 
 # JUEX-RT-000370 | V-254009 | CAT I | machine
 # reads: external interfaces' inbound filters
-missing_r_juex_rt_000370 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000370 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000370 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000370 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000370 if {
 	count(missing_r_juex_rt_000370) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_dd_all(n, "input")
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000370) == 0
 }
 
 default na_r_juex_rt_000370 := false
@@ -5665,6 +8563,8 @@ else := "JUEX-RT-000370: Not_a_Finding" if r_juex_rt_000370
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000370", concat(", ", missing_r_juex_rt_000370)]) if count(missing_r_juex_rt_000370) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000370", concat(", ", sort([g | some g in groups_r_juex_rt_000370]))]) if count(groups_r_juex_rt_000370) > 0
+
 else := "JUEX-RT-000370: check failed — every declared external interface must have an inbound filter on each configured family whose reachable permits are all specific (Junos ends every filter with an implicit discard); a filter list must end in a deny-all filter"
 
 finding_r_juex_rt_000370 := {
@@ -5679,23 +8579,30 @@ finding_r_juex_rt_000370 := {
 
 # JUEX-RT-000380 | V-254010 | CAT I | machine
 # reads: lo0 unit 0 family inet/inet6 filter, firewall filters
-missing_r_juex_rt_000380 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000380 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000380 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000380 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000380 if {
 	count(missing_r_juex_rt_000380) == 0
+	_full
 	_ex_lo_dd
 	_ex_lo_src
+	count(groups_r_juex_rt_000380) == 0
 }
 
 r_juex_rt_000380 if {
 	count(missing_r_juex_rt_000380) == 0
+	_full
 	_ex_rp_unsupported
 	count(_ex_l3) > 0
 	every n in _ex_l3 {
 		_ex_dd_all(n, "input")
 	}
+	count(groups_r_juex_rt_000380) == 0
 }
 
 status_r_juex_rt_000380 := "Open" if not _config_readable
@@ -5713,6 +8620,8 @@ else := "JUEX-RT-000380: Not_a_Finding" if r_juex_rt_000380
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000380", concat(", ", missing_r_juex_rt_000380)]) if count(missing_r_juex_rt_000380) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000380", concat(", ", sort([g | some g in groups_r_juex_rt_000380]))]) if count(groups_r_juex_rt_000380) > 0
+
 else := "JUEX-RT-000380: check failed — lo0 must have an inbound filter on each configured family whose permits all name specific sources, denying all else (or, declared receive_path_filter_unsupported, every layer 3 interface an inbound deny-by-default filter)"
 
 finding_r_juex_rt_000380 := {
@@ -5727,22 +8636,29 @@ finding_r_juex_rt_000380 := {
 
 # JUEX-RT-000390 | V-254011 | CAT II | machine
 # reads: lo0 inbound filter terms
-missing_r_juex_rt_000390 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000390 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000390 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000390 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000390 if {
 	count(missing_r_juex_rt_000390) == 0
+	_full
 	_ex_frag_icmp(_rt_chain(_ex_lo, "inet", "input"))
+	count(groups_r_juex_rt_000390) == 0
 }
 
 r_juex_rt_000390 if {
 	count(missing_r_juex_rt_000390) == 0
+	_full
 	_ex_rp_unsupported
 	count(_ex_l3) > 0
 	every n in _ex_l3 {
 		_ex_frag_icmp(_rt_chain(n, "inet", "input"))
 	}
+	count(groups_r_juex_rt_000390) == 0
 }
 
 status_r_juex_rt_000390 := "Open" if not _config_readable
@@ -5760,6 +8676,8 @@ else := "JUEX-RT-000390: Not_a_Finding" if r_juex_rt_000390
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000390", concat(", ", missing_r_juex_rt_000390)]) if count(missing_r_juex_rt_000390) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000390", concat(", ", sort([g | some g in groups_r_juex_rt_000390]))]) if count(groups_r_juex_rt_000390) > 0
+
 else := "JUEX-RT-000390: check failed — the lo0 inbound inet filter (or, declared receive_path_filter_unsupported, every layer 3 interface's) must discard is-fragment ICMP before any term that may permit ICMP"
 
 finding_r_juex_rt_000390 := {
@@ -5774,18 +8692,23 @@ finding_r_juex_rt_000390 := {
 
 # JUEX-RT-000400 | V-254012 | CAT II | machine+attestation
 # reads: external interfaces' inbound filters
-missing_r_juex_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000400 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000400 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000400 if {
 	count(missing_r_juex_rt_000400) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_dd_all(n, "input")
 	}
 	input.attest.dod_8551_ppsm_filtering == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000400) == 0
 }
 
 default na_r_juex_rt_000400 := false
@@ -5815,6 +8738,8 @@ else := "JUEX-RT-000400: Not_a_Finding" if r_juex_rt_000400
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000400", concat(", ", missing_r_juex_rt_000400)]) if count(missing_r_juex_rt_000400) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000400", concat(", ", sort([g | some g in groups_r_juex_rt_000400]))]) if count(groups_r_juex_rt_000400) > 0
+
 else := "JUEX-RT-000400: check failed — every declared external interface must have an inbound deny-by-default filter of specific permits on each family; and input.attest.dod_8551_ppsm_filtering must be true (the permitted ports, protocols and services follow DoDI 8551.01 (PPSM CAL))"
 
 finding_r_juex_rt_000400 := {
@@ -5829,17 +8754,22 @@ finding_r_juex_rt_000400 := {
 
 # JUEX-RT-000410 | V-254013 | CAT II | machine
 # reads: external interfaces' filter input / input-list
-missing_r_juex_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000410 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000410 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000410 if {
 	count(missing_r_juex_rt_000410) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_filtered(n, "input")
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000410) == 0
 }
 
 default na_r_juex_rt_000410 := false
@@ -5869,6 +8799,8 @@ else := "JUEX-RT-000410: Not_a_Finding" if r_juex_rt_000410
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000410", concat(", ", missing_r_juex_rt_000410)]) if count(missing_r_juex_rt_000410) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000410", concat(", ", sort([g | some g in groups_r_juex_rt_000410]))]) if count(groups_r_juex_rt_000410) > 0
+
 else := "JUEX-RT-000410: check failed — every declared external interface must have an inbound filter on each configured family (inet, inet6), every named filter configured; a filter list must end in a deny-all filter"
 
 finding_r_juex_rt_000410 := {
@@ -5883,17 +8815,22 @@ finding_r_juex_rt_000410 := {
 
 # JUEX-RT-000420 | V-254014 | CAT II | machine
 # reads: internal interfaces' filter input / input-list
-missing_r_juex_rt_000420 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000420 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000420 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000420 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000420 if {
 	count(missing_r_juex_rt_000420) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_filtered(n, "input")
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000420) == 0
 }
 
 default na_r_juex_rt_000420 := false
@@ -5923,6 +8860,8 @@ else := "JUEX-RT-000420: Not_a_Finding" if r_juex_rt_000420
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000420", concat(", ", missing_r_juex_rt_000420)]) if count(missing_r_juex_rt_000420) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000420", concat(", ", sort([g | some g in groups_r_juex_rt_000420]))]) if count(groups_r_juex_rt_000420) > 0
+
 else := "JUEX-RT-000420: check failed — every declared internal interface must have an inbound filter on each configured family (inet, inet6), every named filter configured; a filter list must end in a deny-all filter"
 
 finding_r_juex_rt_000420 := {
@@ -5941,6 +8880,9 @@ missing_r_juex_rt_000430 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000430 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000430 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000430 if {
 	count(missing_r_juex_rt_000430) == 0
 	_full
@@ -5948,6 +8890,7 @@ r_juex_rt_000430 if {
 	every x in _rt_ebgp_nbrs {
 		_ex_rejects_first(_rt_pols(x, "export"), {p | some p in _rt_decl_list("core_prefixes")}, "any")
 	}
+	count(groups_r_juex_rt_000430) == 0
 }
 
 status_r_juex_rt_000430 := "Open" if not _config_readable
@@ -5965,6 +8908,8 @@ else := "JUEX-RT-000430: Not_a_Finding" if r_juex_rt_000430
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000430", concat(", ", missing_r_juex_rt_000430)]) if count(missing_r_juex_rt_000430) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000430", concat(", ", sort([g | some g in groups_r_juex_rt_000430]))]) if count(groups_r_juex_rt_000430) > 0
+
 else := "JUEX-RT-000430: check failed — every eBGP neighbor's effective export chain must reject every declared IP-core prefix (prefix-list, route-filter or route-filter-list) in a route-only term ahead of any accepting term"
 
 finding_r_juex_rt_000430 := {
@@ -5979,12 +8924,16 @@ finding_r_juex_rt_000430 := {
 
 # JUEX-RT-000440 | V-254016 | CAT I | machine
 # reads: CE-facing inbound filters, declared.core_prefixes
-missing_r_juex_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["declared", "core_prefixes"]]; not _collected(p)]
+missing_r_juex_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["declared", "core_prefixes"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000440 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000440 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000440 if {
 	count(missing_r_juex_rt_000440) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -5992,6 +8941,7 @@ r_juex_rt_000440 if {
 		_ex_core_blocked(n)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000440) == 0
 }
 
 default fna_r_juex_rt_000440 := false
@@ -6002,6 +8952,7 @@ fna_r_juex_rt_000440 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000440) == 0
 }
 
 status_r_juex_rt_000440 := "Open" if not _config_readable
@@ -6023,6 +8974,8 @@ else := "JUEX-RT-000440: Not_a_Finding" if r_juex_rt_000440
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000440", concat(", ", missing_r_juex_rt_000440)]) if count(missing_r_juex_rt_000440) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000440", concat(", ", sort([g | some g in groups_r_juex_rt_000440]))]) if count(groups_r_juex_rt_000440) > 0
+
 else := "JUEX-RT-000440: check failed — every declared CE-facing interface's inbound filter (inet6 for IPv6 core prefixes) must discard/reject and log traffic to every declared core prefix before any permit other than ICMP"
 
 finding_r_juex_rt_000440 := {
@@ -6037,12 +8990,16 @@ finding_r_juex_rt_000440 := {
 
 # JUEX-RT-000450 | V-254017 | CAT II | machine
 # reads: CE-facing rpf-check and inbound filters
-missing_r_juex_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000450 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000450 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000450 if {
 	count(missing_r_juex_rt_000450) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -6050,6 +9007,7 @@ r_juex_rt_000450 if {
 		_ex_urpf_or_src(n)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000450) == 0
 }
 
 default fna_r_juex_rt_000450 := false
@@ -6060,6 +9018,7 @@ fna_r_juex_rt_000450 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000450) == 0
 }
 
 status_r_juex_rt_000450 := "Open" if not _config_readable
@@ -6081,6 +9040,8 @@ else := "JUEX-RT-000450: Not_a_Finding" if r_juex_rt_000450
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000450", concat(", ", missing_r_juex_rt_000450)]) if count(missing_r_juex_rt_000450) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000450", concat(", ", sort([g | some g in groups_r_juex_rt_000450]))]) if count(groups_r_juex_rt_000450) > 0
+
 else := "JUEX-RT-000450: check failed — every declared CE-facing interface must have rpf-check, or an inbound deny-by-default filter whose permits all name sources, on each configured family"
 
 finding_r_juex_rt_000450 := {
@@ -6099,14 +9060,19 @@ missing_r_juex_rt_000460 := [concat(".", p) | some p in [["config"], ["declared"
 
 default r_juex_rt_000460 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000460 := _hidden_in_groups({"firewall/family", "firewall/filter", "routing-options/rib", "routing-options/static/route", "security/ipsec/security-association"})
+
 r_juex_rt_000460 if {
 	count(missing_r_juex_rt_000460) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport == "ipsec"
 	_ex_ipsec_transport
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000460) == 0
 }
 
 r_juex_rt_000460 if {
@@ -6158,6 +9124,8 @@ else := "JUEX-RT-000460: Not_a_Finding" if r_juex_rt_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000460", concat(", ", missing_r_juex_rt_000460)]) if count(missing_r_juex_rt_000460) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000460", concat(", ", sort([g | some g in groups_r_juex_rt_000460]))]) if count(groups_r_juex_rt_000460) > 0
+
 else := "JUEX-RT-000460: check failed — an OOBM gateway must carry management traffic to the NOC over IPsec (a filter term into a tunnel-mode SA, or a route over a tunnel interface), or a declared dedicated circuit / MPLS VPN that is attested"
 
 finding_r_juex_rt_000460 := {
@@ -6172,12 +9140,16 @@ finding_r_juex_rt_000460 := {
 
 # JUEX-RT-000470 | V-254019 | CAT II | machine+attestation
 # reads: OOBM interfaces' outbound filters
-missing_r_juex_rt_000470 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000470 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000470 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000470 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000470 if {
 	count(missing_r_juex_rt_000470) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
@@ -6188,6 +9160,7 @@ r_juex_rt_000470 if {
 	input.attest.oobm_forwards_only_management == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000470) == 0
 }
 
 default na_r_juex_rt_000470 := false
@@ -6229,6 +9202,8 @@ else := "JUEX-RT-000470: Not_a_Finding" if r_juex_rt_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000470", concat(", ", missing_r_juex_rt_000470)]) if count(missing_r_juex_rt_000470) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000470", concat(", ", sort([g | some g in groups_r_juex_rt_000470]))]) if count(groups_r_juex_rt_000470) > 0
+
 else := "JUEX-RT-000470: check failed — every declared OOBM interface must have an outbound deny-by-default filter on each family whose permits all name destinations; and input.attest.oobm_forwards_only_management must be true (the permitted traffic is only authorized management traffic to the NOC)"
 
 finding_r_juex_rt_000470 := {
@@ -6243,12 +9218,16 @@ finding_r_juex_rt_000470 := {
 
 # JUEX-RT-000480 | V-254020 | CAT II | machine+attestation
 # reads: lo0 inbound filters
-missing_r_juex_rt_000480 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000480 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000480 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000480 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000480 if {
 	count(missing_r_juex_rt_000480) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_ex_lo_dd
@@ -6256,10 +9235,12 @@ r_juex_rt_000480 if {
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000480) == 0
 }
 
 r_juex_rt_000480 if {
 	count(missing_r_juex_rt_000480) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_ex_rp_unsupported
@@ -6271,6 +9252,7 @@ r_juex_rt_000480 if {
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000480) == 0
 }
 
 default na_r_juex_rt_000480 := false
@@ -6312,6 +9294,8 @@ else := "JUEX-RT-000480: Not_a_Finding" if r_juex_rt_000480
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000480", concat(", ", missing_r_juex_rt_000480)]) if count(missing_r_juex_rt_000480) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000480", concat(", ", sort([g | some g in groups_r_juex_rt_000480]))]) if count(groups_r_juex_rt_000480) > 0
+
 else := "JUEX-RT-000480: check failed — lo0 must have an inbound deny-by-default filter on each family whose permits all name sources (or, declared receive_path_filter_unsupported, every non-OOBM layer 3 interface); and input.attest.lo0_sources_oobm_or_noc must be true (the admitted sources are the OOBM network and the NOC)"
 
 finding_r_juex_rt_000480 := {
@@ -6326,18 +9310,23 @@ finding_r_juex_rt_000480 := {
 
 # JUEX-RT-000490 | V-254021 | CAT II | machine
 # reads: management interfaces' inbound/outbound filters
-missing_r_juex_rt_000490 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"]]; not _collected(p)]
+missing_r_juex_rt_000490 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000490 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000490 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000490 if {
 	count(missing_r_juex_rt_000490) == 0
+	_full
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
 		_ex_mgmt_in(n)
 		_ex_dd_all(n, "output")
 	}
 	is_boolean(input.declared.true_oobm)
+	count(groups_r_juex_rt_000490) == 0
 }
 
 default na_r_juex_rt_000490 := false
@@ -6367,6 +9356,8 @@ else := "JUEX-RT-000490: Not_a_Finding" if r_juex_rt_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000490", concat(", ", missing_r_juex_rt_000490)]) if count(missing_r_juex_rt_000490) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000490", concat(", ", sort([g | some g in groups_r_juex_rt_000490]))]) if count(groups_r_juex_rt_000490) > 0
+
 else := "JUEX-RT-000490: check failed — every declared management interface must have an inbound deny-by-default filter permitting only ICMP, IGP or management ports, and an outbound deny-by-default filter, on each family"
 
 finding_r_juex_rt_000490 := {
@@ -6381,17 +9372,22 @@ finding_r_juex_rt_000490 := {
 
 # JUEX-RT-000500 | V-254022 | CAT I | machine
 # reads: internal interfaces' rpf-check and inbound filters
-missing_r_juex_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000500 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000500 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000500 if {
 	count(missing_r_juex_rt_000500) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_urpf_or_src(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000500) == 0
 }
 
 default na_r_juex_rt_000500 := false
@@ -6421,13 +9417,15 @@ else := "JUEX-RT-000500: Not_a_Finding" if r_juex_rt_000500
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000500", concat(", ", missing_r_juex_rt_000500)]) if count(missing_r_juex_rt_000500) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000500", concat(", ", sort([g | some g in groups_r_juex_rt_000500]))]) if count(groups_r_juex_rt_000500) > 0
+
 else := "JUEX-RT-000500: check failed — every declared internal interface must have rpf-check, or an inbound deny-by-default filter whose permits all name sources, on each configured family"
 
 finding_r_juex_rt_000500 := {
 	"vuln_id": "V-254022",
 	"stig_id": "JUEX-RT-000500",
 	"severity": "CAT I",
-	"rule_title": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path For",
+	"rule_title": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF).",
 	"check_type": "machine",
 	"status": status_r_juex_rt_000500,
 	"detail": detail_r_juex_rt_000500,
@@ -6435,17 +9433,22 @@ finding_r_juex_rt_000500 := {
 
 # JUEX-RT-000510 | V-254023 | CAT II | machine
 # reads: external inbound filters (ip-options)
-missing_r_juex_rt_000510 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000510 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000510 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000510 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000510 if {
 	count(missing_r_juex_rt_000510) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_ipopt(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000510) == 0
 }
 
 default na_r_juex_rt_000510 := false
@@ -6475,6 +9478,8 @@ else := "JUEX-RT-000510: Not_a_Finding" if r_juex_rt_000510
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000510", concat(", ", missing_r_juex_rt_000510)]) if count(missing_r_juex_rt_000510) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000510", concat(", ", sort([g | some g in groups_r_juex_rt_000510]))]) if count(groups_r_juex_rt_000510) > 0
+
 else := "JUEX-RT-000510: check failed — every declared external interface's inbound inet filter must discard ip-options any (no other match) before any permit"
 
 finding_r_juex_rt_000510 := {
@@ -6489,12 +9494,16 @@ finding_r_juex_rt_000510 := {
 
 # JUEX-RT-000520 | V-254024 | CAT II | machine
 # reads: CE-facing inbound filters
-missing_r_juex_rt_000520 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000520 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000520 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000520 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000520 if {
 	count(missing_r_juex_rt_000520) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -6502,6 +9511,7 @@ r_juex_rt_000520 if {
 		_ex_ipopt(n)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000520) == 0
 }
 
 default fna_r_juex_rt_000520 := false
@@ -6512,6 +9522,7 @@ fna_r_juex_rt_000520 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000520) == 0
 }
 
 status_r_juex_rt_000520 := "Open" if not _config_readable
@@ -6533,6 +9544,8 @@ else := "JUEX-RT-000520: Not_a_Finding" if r_juex_rt_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000520", concat(", ", missing_r_juex_rt_000520)]) if count(missing_r_juex_rt_000520) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000520", concat(", ", sort([g | some g in groups_r_juex_rt_000520]))]) if count(groups_r_juex_rt_000520) > 0
+
 else := "JUEX-RT-000520: check failed — every declared CE-facing interface's inbound inet filter must discard ip-options any (no other match) before any permit"
 
 finding_r_juex_rt_000520 := {
@@ -6551,11 +9564,15 @@ missing_r_juex_rt_000530 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000530 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000530 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000530 if {
 	count(missing_r_juex_rt_000530) == 0
 	_full
 	_ex_cp_auth
 	_rt_routing_used
+	count(groups_r_juex_rt_000530) == 0
 }
 
 default fna_r_juex_rt_000530 := false
@@ -6565,6 +9582,7 @@ fna_r_juex_rt_000530 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juex_rt_000530) == 0
 }
 
 status_r_juex_rt_000530 := "Open" if not _config_readable
@@ -6585,6 +9603,8 @@ else := "JUEX-RT-000530: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3,
 else := "JUEX-RT-000530: Not_a_Finding" if r_juex_rt_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000530", concat(", ", missing_r_juex_rt_000530)]) if count(missing_r_juex_rt_000530) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000530", concat(", ", sort([g | some g in groups_r_juex_rt_000530]))]) if count(groups_r_juex_rt_000530) > 0
 
 else := "JUEX-RT-000530: check failed — every routing protocol in use must authenticate: BGP neighbors (key, key chain or IPsec SA), OSPF interfaces (md5, key chain or IPsec SA), OSPFv3 interfaces (IPsec SA), IS-IS levels, LDP sessions, RIP"
 
@@ -6641,12 +9661,16 @@ missing_r_juex_rt_000550 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000550 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000550 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain"})
+
 r_juex_rt_000550 if {
 	count(missing_r_juex_rt_000550) == 0
 	_full
 	_ex_key_lifetimes
 	input.attest.routing_keys_replaced_within_180_days == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000550) == 0
 }
 
 default na_r_juex_rt_000550 := false
@@ -6676,6 +9700,8 @@ else := "JUEX-RT-000550: Not_a_Finding" if r_juex_rt_000550
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000550", concat(", ", missing_r_juex_rt_000550)]) if count(missing_r_juex_rt_000550) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000550", concat(", ", sort([g | some g in groups_r_juex_rt_000550]))]) if count(groups_r_juex_rt_000550) > 0
+
 else := "JUEX-RT-000550: check failed — every key chain's (and every multi-key OSPF md5 set's) start-times must parse and lie at most 180 days apart; and input.attest.routing_keys_replaced_within_180_days must be true (the newest key of each set and every single static key is replaced within 180 days)"
 
 finding_r_juex_rt_000550 := {
@@ -6694,11 +9720,15 @@ missing_r_juex_rt_000560 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000560 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000560 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain"})
+
 r_juex_rt_000560 if {
 	count(missing_r_juex_rt_000560) == 0
 	_full
 	_ex_tldp_auth
 	count(_ex_tldp_peers) > 0
+	count(groups_r_juex_rt_000560) == 0
 }
 
 default fna_r_juex_rt_000560 := false
@@ -6708,6 +9738,7 @@ fna_r_juex_rt_000560 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	count(_ex_tldp_peers) == 0
+	count(groups_r_juex_rt_000560) == 0
 }
 
 status_r_juex_rt_000560 := "Open" if not _config_readable
@@ -6729,6 +9760,8 @@ else := "JUEX-RT-000560: Not_a_Finding" if r_juex_rt_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000560", concat(", ", missing_r_juex_rt_000560)]) if count(missing_r_juex_rt_000560) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000560", concat(", ", sort([g | some g in groups_r_juex_rt_000560]))]) if count(groups_r_juex_rt_000560) > 0
+
 else := "JUEX-RT-000560: check failed — every targeted LDP peer (l2circuit neighbor, VPLS neighbor) must have an LDP session with a key chain and authentication-algorithm aes-128-cmac-96 or hmac-sha-1-96"
 
 finding_r_juex_rt_000560 := {
@@ -6747,6 +9780,9 @@ missing_r_juex_rt_000570 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000570 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000570 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000570 if {
 	count(missing_r_juex_rt_000570) == 0
 	_full
@@ -6754,6 +9790,7 @@ r_juex_rt_000570 if {
 		_rt_eff(x, "authentication-key")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000570) == 0
 }
 
 default fna_r_juex_rt_000570 := false
@@ -6763,6 +9800,7 @@ fna_r_juex_rt_000570 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000570) == 0
 }
 
 status_r_juex_rt_000570 := "Open" if not _config_readable
@@ -6784,6 +9822,8 @@ else := "JUEX-RT-000570: Not_a_Finding" if r_juex_rt_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000570", concat(", ", missing_r_juex_rt_000570)]) if count(missing_r_juex_rt_000570) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000570", concat(", ", sort([g | some g in groups_r_juex_rt_000570]))]) if count(groups_r_juex_rt_000570) > 0
+
 else := "JUEX-RT-000570: check failed — every MSDP peer must have an authentication-key (peer, group or msdp level)"
 
 finding_r_juex_rt_000570 := {
@@ -6802,6 +9842,9 @@ missing_r_juex_rt_000580 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000580 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000580 := _hidden_in_groups({"chassis/auto-image-upgrade", "system/auto-configuration", "system/phone-home", "system/root-authentication/encrypted-password"})
+
 r_juex_rt_000580 if {
 	count(missing_r_juex_rt_000580) == 0
 	_full
@@ -6810,6 +9853,7 @@ r_juex_rt_000580 if {
 	not _set(["chassis", "auto-image-upgrade"])
 	not _ex_factory
 	is_boolean(input.declared.sdn_provisioned)
+	count(groups_r_juex_rt_000580) == 0
 }
 
 default na_r_juex_rt_000580 := false
@@ -6839,6 +9883,8 @@ else := "JUEX-RT-000580: Not_a_Finding" if r_juex_rt_000580
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000580", concat(", ", missing_r_juex_rt_000580)]) if count(missing_r_juex_rt_000580) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000580", concat(", ", sort([g | some g in groups_r_juex_rt_000580]))]) if count(groups_r_juex_rt_000580) > 0
+
 else := "JUEX-RT-000580: check failed — system auto-configuration, system phone-home and chassis auto-image-upgrade must be absent and a root password set (not the factory-default configuration that ZTP needs)"
 
 finding_r_juex_rt_000580 := {
@@ -6853,13 +9899,18 @@ finding_r_juex_rt_000580 := {
 
 # JUEX-RT-000590 | V-254031 | CAT II | machine
 # reads: lo0 inbound filters, firewall policers
-missing_r_juex_rt_000590 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000590 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000590 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000590 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "firewall/policer", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000590 if {
 	count(missing_r_juex_rt_000590) == 0
+	_full
 	_ex_copp
+	count(groups_r_juex_rt_000590) == 0
 }
 
 status_r_juex_rt_000590 := "Open" if not _config_readable
@@ -6877,6 +9928,8 @@ else := "JUEX-RT-000590: Not_a_Finding" if r_juex_rt_000590
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000590", concat(", ", missing_r_juex_rt_000590)]) if count(missing_r_juex_rt_000590) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000590", concat(", ", sort([g | some g in groups_r_juex_rt_000590]))]) if count(groups_r_juex_rt_000590) > 0
+
 else := "JUEX-RT-000590: check failed — every lo0 family's inbound filter must be deny by default and police every permitting term with a configured policer (if-exceeding bandwidth-limit), using at least two policers"
 
 finding_r_juex_rt_000590 := {
@@ -6891,16 +9944,21 @@ finding_r_juex_rt_000590 := {
 
 # JUEX-RT-000600 | V-254032 | CAT II | machine
 # reads: interfaces.interface[] no-gratuitous-arp-request / -reply
-missing_r_juex_rt_000600 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000600 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000600 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000600 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_000600 if {
 	count(missing_r_juex_rt_000600) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_garp_off(n)
 	}
+	count(groups_r_juex_rt_000600) == 0
 }
 
 status_r_juex_rt_000600 := "Open" if not _config_readable
@@ -6917,6 +9975,8 @@ detail_r_juex_rt_000600 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000600: Not_a_Finding" if r_juex_rt_000600
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000600", concat(", ", missing_r_juex_rt_000600)]) if count(missing_r_juex_rt_000600) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000600", concat(", ", sort([g | some g in groups_r_juex_rt_000600]))]) if count(groups_r_juex_rt_000600) > 0
 
 else := "JUEX-RT-000600: check failed — every declared external interface must have no-gratuitous-arp-request and no gratuitous-arp-reply"
 
@@ -6936,10 +9996,14 @@ missing_r_juex_rt_000610 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000610 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000610 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_000610 if {
 	count(missing_r_juex_rt_000610) == 0
 	_full
 	_ex_no_tbcast
+	count(groups_r_juex_rt_000610) == 0
 }
 
 status_r_juex_rt_000610 := "Open" if not _config_readable
@@ -6957,6 +10021,8 @@ else := "JUEX-RT-000610: Not_a_Finding" if r_juex_rt_000610
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000610", concat(", ", missing_r_juex_rt_000610)]) if count(missing_r_juex_rt_000610) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000610", concat(", ", sort([g | some g in groups_r_juex_rt_000610]))]) if count(groups_r_juex_rt_000610) > 0
+
 else := "JUEX-RT-000610: check failed — no interface unit (irb included) may have family inet targeted-broadcast"
 
 finding_r_juex_rt_000610 := {
@@ -6971,16 +10037,21 @@ finding_r_juex_rt_000610 := {
 
 # JUEX-RT-000620 | V-254034 | CAT II | machine
 # reads: external interfaces' inet output filters
-missing_r_juex_rt_000620 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000620 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000620 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000620 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000620 if {
 	count(missing_r_juex_rt_000620) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_icmp_out_dropped(n, {"unreachable", "3"})
 	}
+	count(groups_r_juex_rt_000620) == 0
 }
 
 status_r_juex_rt_000620 := "Open" if not _config_readable
@@ -6998,6 +10069,8 @@ else := "JUEX-RT-000620: Not_a_Finding" if r_juex_rt_000620
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000620", concat(", ", missing_r_juex_rt_000620)]) if count(missing_r_juex_rt_000620) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000620", concat(", ", sort([g | some g in groups_r_juex_rt_000620]))]) if count(groups_r_juex_rt_000620) > 0
+
 else := "JUEX-RT-000620: check failed — every declared external interface's outbound inet filter must discard ICMP unreachable before any term that may permit ICMP"
 
 finding_r_juex_rt_000620 := {
@@ -7012,16 +10085,21 @@ finding_r_juex_rt_000620 := {
 
 # JUEX-RT-000630 | V-254035 | CAT II | machine
 # reads: external interfaces' inet output filters
-missing_r_juex_rt_000630 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000630 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000630 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000630 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000630 if {
 	count(missing_r_juex_rt_000630) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_icmp_out_dropped(n, {"mask-reply", "18"})
 	}
+	count(groups_r_juex_rt_000630) == 0
 }
 
 status_r_juex_rt_000630 := "Open" if not _config_readable
@@ -7039,6 +10117,8 @@ else := "JUEX-RT-000630: Not_a_Finding" if r_juex_rt_000630
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000630", concat(", ", missing_r_juex_rt_000630)]) if count(missing_r_juex_rt_000630) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000630", concat(", ", sort([g | some g in groups_r_juex_rt_000630]))]) if count(groups_r_juex_rt_000630) > 0
+
 else := "JUEX-RT-000630: check failed — every declared external interface's outbound inet filter must discard ICMP mask-reply before any term that may permit ICMP"
 
 finding_r_juex_rt_000630 := {
@@ -7053,16 +10133,21 @@ finding_r_juex_rt_000630 := {
 
 # JUEX-RT-000640 | V-254036 | CAT II | machine
 # reads: unit family inet/inet6 no-redirects, system no-redirects
-missing_r_juex_rt_000640 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000640 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000640 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000640 := _hidden_in_groups({"interfaces/interface", "system/no-redirects", "system/no-redirects-ipv6"})
+
 r_juex_rt_000640 if {
 	count(missing_r_juex_rt_000640) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_noredir(n)
 	}
+	count(groups_r_juex_rt_000640) == 0
 }
 
 status_r_juex_rt_000640 := "Open" if not _config_readable
@@ -7079,6 +10164,8 @@ detail_r_juex_rt_000640 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000640: Not_a_Finding" if r_juex_rt_000640
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000640", concat(", ", missing_r_juex_rt_000640)]) if count(missing_r_juex_rt_000640) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000640", concat(", ", sort([g | some g in groups_r_juex_rt_000640]))]) if count(groups_r_juex_rt_000640) > 0
 
 else := "JUEX-RT-000640: check failed — every declared external interface must have no-redirects on each configured family (or system no-redirects; inet6 also system no-redirects-ipv6)"
 
@@ -7098,6 +10185,9 @@ missing_r_juex_rt_000650 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000650 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000650 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000650 if {
 	count(missing_r_juex_rt_000650) == 0
 	_full
@@ -7105,6 +10195,7 @@ r_juex_rt_000650 if {
 		_rt_plim_ok(x)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000650) == 0
 }
 
 default fna_r_juex_rt_000650 := false
@@ -7115,6 +10206,7 @@ fna_r_juex_rt_000650 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000650) == 0
 }
 
 status_r_juex_rt_000650 := "Open" if not _config_readable
@@ -7136,6 +10228,8 @@ else := "JUEX-RT-000650: Not_a_Finding" if r_juex_rt_000650
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000650", concat(", ", missing_r_juex_rt_000650)]) if count(missing_r_juex_rt_000650) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000650", concat(", ", sort([g | some g in groups_r_juex_rt_000650]))]) if count(groups_r_juex_rt_000650) > 0
+
 else := "JUEX-RT-000650: check failed — every eBGP neighbor must have prefix-limit (or accepted-prefix-limit) maximum on each unicast family it runs"
 
 finding_r_juex_rt_000650 := {
@@ -7154,6 +10248,9 @@ missing_r_juex_rt_000660 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000660 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000660 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000660 if {
 	count(missing_r_juex_rt_000660) == 0
 	_full
@@ -7162,6 +10259,7 @@ r_juex_rt_000660 if {
 	}
 	count(_rt_ebgp_nbrs) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000660) == 0
 }
 
 default na_r_juex_rt_000660 := false
@@ -7180,6 +10278,7 @@ fna_r_juex_rt_000660 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000660) == 0
 }
 
 status_r_juex_rt_000660 := "Open" if not _config_readable
@@ -7205,6 +10304,8 @@ else := "JUEX-RT-000660: Not_a_Finding" if r_juex_rt_000660
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000660", concat(", ", missing_r_juex_rt_000660)]) if count(missing_r_juex_rt_000660) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000660", concat(", ", sort([g | some g in groups_r_juex_rt_000660]))]) if count(groups_r_juex_rt_000660) > 0
+
 else := "JUEX-RT-000660: check failed — every eBGP neighbor's effective import chain must reject route-filter 0.0.0.0/0 prefix-length-range /N-/32 (N <= 25) ahead of any accept, or (a declared CE) accept only an exact prefix-list of the customer's prefixes"
 
 finding_r_juex_rt_000660 := {
@@ -7223,6 +10324,9 @@ missing_r_juex_rt_000670 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000670 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000670 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000670 if {
 	count(missing_r_juex_rt_000670) == 0
 	_full
@@ -7230,6 +10334,7 @@ r_juex_rt_000670 if {
 		_ex_snoop(ri)
 	}
 	count(_ex_vpls_ris) > 0
+	count(groups_r_juex_rt_000670) == 0
 }
 
 default fna_r_juex_rt_000670 := false
@@ -7238,6 +10343,7 @@ fna_r_juex_rt_000670 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_ex_vpls_ris) == 0
+	count(groups_r_juex_rt_000670) == 0
 }
 
 status_r_juex_rt_000670 := "Open" if not _config_readable
@@ -7259,6 +10365,8 @@ else := "JUEX-RT-000670: Not_a_Finding" if r_juex_rt_000670
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000670", concat(", ", missing_r_juex_rt_000670)]) if count(missing_r_juex_rt_000670) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000670", concat(", ", sort([g | some g in groups_r_juex_rt_000670]))]) if count(groups_r_juex_rt_000670) > 0
+
 else := "JUEX-RT-000670: check failed — every VPLS instance must configure protocols igmp-snooping or mld-snooping"
 
 finding_r_juex_rt_000670 := {
@@ -7273,15 +10381,20 @@ finding_r_juex_rt_000670 := {
 
 # JUEX-RT-000680 | V-254040 | CAT III | machine
 # reads: protocols.pim.rp.local, routing-options.multicast.forwarding-cache
-missing_r_juex_rt_000680 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000680 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000680 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000680 := _hidden_in_groups({"protocols", "routing-instances/instance", "routing-options/multicast/forwarding-cache/threshold/reuse", "routing-options/multicast/forwarding-cache/threshold/suppress"})
+
 r_juex_rt_000680 if {
 	count(missing_r_juex_rt_000680) == 0
+	_full
 	_rt_rp
 	_ex_fc_ok
 	_rt_rp
+	count(groups_r_juex_rt_000680) == 0
 }
 
 default fna_r_juex_rt_000680 := false
@@ -7291,6 +10404,7 @@ fna_r_juex_rt_000680 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000680) == 0
 }
 
 status_r_juex_rt_000680 := "Open" if not _config_readable
@@ -7312,6 +10426,8 @@ else := "JUEX-RT-000680: Not_a_Finding" if r_juex_rt_000680
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000680", concat(", ", missing_r_juex_rt_000680)]) if count(missing_r_juex_rt_000680) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000680", concat(", ", sort([g | some g in groups_r_juex_rt_000680]))]) if count(groups_r_juex_rt_000680) > 0
+
 else := "JUEX-RT-000680: check failed — an RP (pim rp local) must set routing-options multicast forwarding-cache threshold suppress 1..200000 (reuse, if set, 1..200000)"
 
 finding_r_juex_rt_000680 := {
@@ -7330,6 +10446,9 @@ missing_r_juex_rt_000690 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000690 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000690 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000690 if {
 	count(missing_r_juex_rt_000690) == 0
 	_full
@@ -7337,6 +10456,7 @@ r_juex_rt_000690 if {
 		_ex_reg_limit(p)
 	}
 	_rt_rp
+	count(groups_r_juex_rt_000690) == 0
 }
 
 default fna_r_juex_rt_000690 := false
@@ -7346,6 +10466,7 @@ fna_r_juex_rt_000690 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000690) == 0
 }
 
 status_r_juex_rt_000690 := "Open" if not _config_readable
@@ -7367,6 +10488,8 @@ else := "JUEX-RT-000690: Not_a_Finding" if r_juex_rt_000690
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000690", concat(", ", missing_r_juex_rt_000690)]) if count(missing_r_juex_rt_000690) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000690", concat(", ", sort([g | some g in groups_r_juex_rt_000690]))]) if count(groups_r_juex_rt_000690) > 0
+
 else := "JUEX-RT-000690: check failed — an RP must set pim rp register-limit maximum 1..65535"
 
 finding_r_juex_rt_000690 := {
@@ -7385,6 +10508,9 @@ missing_r_juex_rt_000700 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000700 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000700 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000700 if {
 	count(missing_r_juex_rt_000700) == 0
 	_full
@@ -7392,6 +10518,7 @@ r_juex_rt_000700 if {
 		_ex_between(_get(e, ["group-limit"]), 1, 32767)
 	}
 	count(_rt_igmp_ifs) > 0
+	count(groups_r_juex_rt_000700) == 0
 }
 
 default fna_r_juex_rt_000700 := false
@@ -7403,6 +10530,7 @@ fna_r_juex_rt_000700 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juex_rt_000700) == 0
 }
 
 status_r_juex_rt_000700 := "Open" if not _config_readable
@@ -7424,13 +10552,15 @@ else := "JUEX-RT-000700: Not_a_Finding" if r_juex_rt_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000700", concat(", ", missing_r_juex_rt_000700)]) if count(missing_r_juex_rt_000700) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000700", concat(", ", sort([g | some g in groups_r_juex_rt_000700]))]) if count(groups_r_juex_rt_000700) > 0
+
 else := "JUEX-RT-000700: check failed — every IGMP/MLD interface must set group-limit 1..32767"
 
 finding_r_juex_rt_000700 := {
 	"vuln_id": "V-254042",
 	"stig_id": "JUEX-RT-000700",
 	"severity": "CAT II",
-	"rule_title": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports",
+	"rule_title": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports.",
 	"check_type": "machine",
 	"status": status_r_juex_rt_000700,
 	"detail": detail_r_juex_rt_000700,
@@ -7442,6 +10572,9 @@ missing_r_juex_rt_000710 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000710 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000710 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000710 if {
 	count(missing_r_juex_rt_000710) == 0
 	_full
@@ -7449,6 +10582,7 @@ r_juex_rt_000710 if {
 		_ex_spt_inf(p)
 	}
 	count(_ex_pim_on) > 0
+	count(groups_r_juex_rt_000710) == 0
 }
 
 default fna_r_juex_rt_000710 := false
@@ -7458,6 +10592,7 @@ fna_r_juex_rt_000710 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	count(_ex_pim_on) == 0
+	count(groups_r_juex_rt_000710) == 0
 }
 
 status_r_juex_rt_000710 := "Open" if not _config_readable
@@ -7479,13 +10614,15 @@ else := "JUEX-RT-000710: Not_a_Finding" if r_juex_rt_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000710", concat(", ", missing_r_juex_rt_000710)]) if count(missing_r_juex_rt_000710) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000710", concat(", ", sort([g | some g in groups_r_juex_rt_000710]))]) if count(groups_r_juex_rt_000710) > 0
+
 else := "JUEX-RT-000710: check failed — every enabled PIM stanza must set spt-threshold infinity to a configured policy accepting groups (route-filter)"
 
 finding_r_juex_rt_000710 := {
 	"vuln_id": "V-254043",
 	"stig_id": "JUEX-RT-000710",
 	"severity": "CAT II",
-	"rule_title": "The Juniper multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Sou",
+	"rule_title": "The Juniper multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed.",
 	"check_type": "machine",
 	"status": status_r_juex_rt_000710,
 	"detail": detail_r_juex_rt_000710,
@@ -7497,6 +10634,9 @@ missing_r_juex_rt_000720 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000720 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000720 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000720 if {
 	count(missing_r_juex_rt_000720) == 0
 	_full
@@ -7504,6 +10644,7 @@ r_juex_rt_000720 if {
 		_ex_gtsm_nbr(x)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000720) == 0
 }
 
 default fna_r_juex_rt_000720 := false
@@ -7514,6 +10655,7 @@ fna_r_juex_rt_000720 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000720) == 0
 }
 
 status_r_juex_rt_000720 := "Open" if not _config_readable
@@ -7535,6 +10677,8 @@ else := "JUEX-RT-000720: Not_a_Finding" if r_juex_rt_000720
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000720", concat(", ", missing_r_juex_rt_000720)]) if count(missing_r_juex_rt_000720) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000720", concat(", ", sort([g | some g in groups_r_juex_rt_000720]))]) if count(groups_r_juex_rt_000720) > 0
+
 else := "JUEX-RT-000720: check failed — every eBGP neighbor's connecting interface must drop BGP not at TTL 255 (ttl-except 255, or a ttl 255 permit followed by a BGP drop) before any other permit that may carry BGP"
 
 finding_r_juex_rt_000720 := {
@@ -7549,12 +10693,16 @@ finding_r_juex_rt_000720 := {
 
 # JUEX-RT-000730 | V-254045 | CAT II | machine+attestation
 # reads: external and internal interfaces' inbound filters
-missing_r_juex_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000730 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000730 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000730 if {
 	count(missing_r_juex_rt_000730) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_dd_all(n, "input")
@@ -7567,6 +10715,7 @@ r_juex_rt_000730 if {
 	}
 	input.attest.inbound_sources_destinations_authorized == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000730) == 0
 }
 
 default na_r_juex_rt_000730 := false
@@ -7596,6 +10745,8 @@ else := "JUEX-RT-000730: Not_a_Finding" if r_juex_rt_000730
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000730", concat(", ", missing_r_juex_rt_000730)]) if count(missing_r_juex_rt_000730) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000730", concat(", ", sort([g | some g in groups_r_juex_rt_000730]))]) if count(groups_r_juex_rt_000730) > 0
+
 else := "JUEX-RT-000730: check failed — every declared external interface's inbound filters must permit only named destinations and every internal interface's only named sources, deny by default, on each family; and input.attest.inbound_sources_destinations_authorized must be true (the named sources and destinations are the authorized ones)"
 
 finding_r_juex_rt_000730 := {
@@ -7610,18 +10761,23 @@ finding_r_juex_rt_000730 := {
 
 # JUEX-RT-000740 | V-254046 | CAT II | machine+attestation
 # reads: external inbound filters, policy-options.prefix-list[]
-missing_r_juex_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000740 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000740 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000740 if {
 	count(missing_r_juex_rt_000740) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_bogon_block(n)
 	}
 	input.attest.isp_full_bogons_current == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000740) == 0
 }
 
 default na_r_juex_rt_000740 := false
@@ -7651,6 +10807,8 @@ else := "JUEX-RT-000740: Not_a_Finding" if r_juex_rt_000740
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000740", concat(", ", missing_r_juex_rt_000740)]) if count(missing_r_juex_rt_000740) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000740", concat(", ", sort([g | some g in groups_r_juex_rt_000740]))]) if count(groups_r_juex_rt_000740) > 0
+
 else := "JUEX-RT-000740: check failed — every declared external interface's inbound filter must discard every minimum bogon source (15 IPv4; 17 IPv6 on inet6) in a source-only term before any permit; and input.attest.isp_full_bogons_current must be true (interfaces to a commercial ISP or non-DoD network also block the current full bogon list)"
 
 finding_r_juex_rt_000740 := {
@@ -7669,6 +10827,9 @@ missing_r_juex_rt_000750 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000750 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000750 := _hidden_in_groups({"protocols/lldp", "protocols/lldp-med"})
+
 r_juex_rt_000750 if {
 	count(missing_r_juex_rt_000750) == 0
 	_full
@@ -7676,6 +10837,7 @@ r_juex_rt_000750 if {
 	_ex_lldp_ok("lldp")
 	_ex_lldp_ok("lldp-med")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000750) == 0
 }
 
 default na_r_juex_rt_000750 := false
@@ -7705,6 +10867,8 @@ else := "JUEX-RT-000750: Not_a_Finding" if r_juex_rt_000750
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000750", concat(", ", missing_r_juex_rt_000750)]) if count(missing_r_juex_rt_000750) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000750", concat(", ", sort([g | some g in groups_r_juex_rt_000750]))]) if count(groups_r_juex_rt_000750) > 0
+
 else := "JUEX-RT-000750: check failed — LLDP and LLDP-MED must be absent, disabled, or enabled only on non-external interfaces (no enabled interface all)"
 
 finding_r_juex_rt_000750 := {
@@ -7723,6 +10887,9 @@ missing_r_juex_rt_000760 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000760 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000760 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_000760 if {
 	count(missing_r_juex_rt_000760) == 0
 	_full
@@ -7731,6 +10898,7 @@ r_juex_rt_000760 if {
 		_rt_no_proxy_arp(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000760) == 0
 }
 
 default na_r_juex_rt_000760 := false
@@ -7760,6 +10928,8 @@ else := "JUEX-RT-000760: Not_a_Finding" if r_juex_rt_000760
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000760", concat(", ", missing_r_juex_rt_000760)]) if count(missing_r_juex_rt_000760) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000760", concat(", ", sort([g | some g in groups_r_juex_rt_000760]))]) if count(groups_r_juex_rt_000760) > 0
+
 else := "JUEX-RT-000760: check failed — no declared external interface unit may have proxy-arp"
 
 finding_r_juex_rt_000760 := {
@@ -7774,18 +10944,23 @@ finding_r_juex_rt_000760 := {
 
 # JUEX-RT-000770 | V-254049 | CAT II | machine+attestation
 # reads: external interfaces' outbound filters
-missing_r_juex_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000770 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000770 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000770 if {
 	count(missing_r_juex_rt_000770) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_mgmt_blocked(n)
 	}
 	input.attest.all_outbound_management_blocked == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000770) == 0
 }
 
 default na_r_juex_rt_000770 := false
@@ -7815,6 +10990,8 @@ else := "JUEX-RT-000770: Not_a_Finding" if r_juex_rt_000770
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000770", concat(", ", missing_r_juex_rt_000770)]) if count(missing_r_juex_rt_000770) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000770", concat(", ", sort([g | some g in groups_r_juex_rt_000770]))]) if count(groups_r_juex_rt_000770) > 0
+
 else := "JUEX-RT-000770: check failed — every declared external interface's outbound filter on each family must discard UDP snmp/snmptrap/2055/9995/9996 and TCP ssh/tacacs, as source and destination port, before any permit; and input.attest.all_outbound_management_blocked must be true (every other management protocol (e.g. syslog) is blocked outbound too)"
 
 finding_r_juex_rt_000770 := {
@@ -7833,12 +11010,16 @@ missing_r_juex_rt_000780 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000780 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000780 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000780 if {
 	count(missing_r_juex_rt_000780) == 0
 	_full
 	_rt_igmp_filters("route-filter")
 	count(_rt_igmp_ifs) > 0
 	is_boolean(input.declared.multicast_asm)
+	count(groups_r_juex_rt_000780) == 0
 }
 
 default na_r_juex_rt_000780 := false
@@ -7857,6 +11038,7 @@ fna_r_juex_rt_000780 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juex_rt_000780) == 0
 }
 
 status_r_juex_rt_000780 := "Open" if not _config_readable
@@ -7882,6 +11064,8 @@ else := "JUEX-RT-000780: Not_a_Finding" if r_juex_rt_000780
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000780", concat(", ", missing_r_juex_rt_000780)]) if count(missing_r_juex_rt_000780) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000780", concat(", ", sort([g | some g in groups_r_juex_rt_000780]))]) if count(groups_r_juex_rt_000780) > 0
+
 else := "JUEX-RT-000780: check failed — every IGMP/MLD interface must have a group-policy rejecting unapproved groups (route-filter) or accepting only approved ones"
 
 finding_r_juex_rt_000780 := {
@@ -7900,12 +11084,16 @@ missing_r_juex_rt_000790 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000790 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000790 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000790 if {
 	count(missing_r_juex_rt_000790) == 0
 	_full
 	_rt_igmp_filters("source-address-filter")
 	count(_rt_igmp_ifs) > 0
 	is_boolean(input.declared.multicast_asm)
+	count(groups_r_juex_rt_000790) == 0
 }
 
 default na_r_juex_rt_000790 := false
@@ -7924,6 +11112,7 @@ fna_r_juex_rt_000790 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juex_rt_000790) == 0
 }
 
 status_r_juex_rt_000790 := "Open" if not _config_readable
@@ -7949,6 +11138,8 @@ else := "JUEX-RT-000790: Not_a_Finding" if r_juex_rt_000790
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000790", concat(", ", missing_r_juex_rt_000790)]) if count(missing_r_juex_rt_000790) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000790", concat(", ", sort([g | some g in groups_r_juex_rt_000790]))]) if count(groups_r_juex_rt_000790) > 0
+
 else := "JUEX-RT-000790: check failed — every IGMP/MLD interface must have a group-policy rejecting unapproved sources (source-address-filter) or accepting only approved ones"
 
 finding_r_juex_rt_000790 := {
@@ -7963,25 +11154,32 @@ finding_r_juex_rt_000790 := {
 
 # JUEX-RT-000800 | V-254052 | CAT II | machine
 # reads: protocols.msdp peers, lo0 / external inbound filters
-missing_r_juex_rt_000800 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000800 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000800 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000800 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000800 if {
 	count(missing_r_juex_rt_000800) == 0
+	_full
 	_rt_uses("msdp")
 	_ex_msdp_if(_ex_lo)
 	_rt_uses("msdp")
+	count(groups_r_juex_rt_000800) == 0
 }
 
 r_juex_rt_000800 if {
 	count(missing_r_juex_rt_000800) == 0
+	_full
 	_rt_uses("msdp")
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_msdp_if(n)
 	}
 	_rt_uses("msdp")
+	count(groups_r_juex_rt_000800) == 0
 }
 
 default fna_r_juex_rt_000800 := false
@@ -7992,6 +11190,7 @@ fna_r_juex_rt_000800 if {
 	_rt_proto_typed("msdp")
 	_rt_msdp_typed
 	not _rt_uses("msdp")
+	count(groups_r_juex_rt_000800) == 0
 }
 
 status_r_juex_rt_000800 := "Open" if not _config_readable
@@ -8013,6 +11212,8 @@ else := "JUEX-RT-000800: Not_a_Finding" if r_juex_rt_000800
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000800", concat(", ", missing_r_juex_rt_000800)]) if count(missing_r_juex_rt_000800) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000800", concat(", ", sort([g | some g in groups_r_juex_rt_000800]))]) if count(groups_r_juex_rt_000800) > 0
+
 else := "JUEX-RT-000800: check failed — with MSDP, the lo0 (or every external interface's) inbound filters must be deny by default and every term that may permit TCP 639 must name only MSDP peer sources"
 
 finding_r_juex_rt_000800 := {
@@ -8027,17 +11228,22 @@ finding_r_juex_rt_000800 := {
 
 # JUEX-RT-000810 | V-254053 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000810 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000810 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000810 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000810 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000810 if {
 	count(missing_r_juex_rt_000810) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["fragment"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000810) == 0
 }
 
 default na_r_juex_rt_000810 := false
@@ -8067,6 +11273,8 @@ else := "JUEX-RT-000810: Not_a_Finding" if r_juex_rt_000810
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000810", concat(", ", missing_r_juex_rt_000810)]) if count(missing_r_juex_rt_000810) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000810", concat(", ", sort([g | some g in groups_r_juex_rt_000810]))]) if count(groups_r_juex_rt_000810) > 0
+
 else := "JUEX-RT-000810: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop fragments (next-header fragment, is-fragment or fragment-flags) in a header-only term before any permit"
 
 finding_r_juex_rt_000810 := {
@@ -8081,17 +11289,22 @@ finding_r_juex_rt_000810 := {
 
 # JUEX-RT-000820 | V-254054 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000820 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000820 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000820 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000820 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000820 if {
 	count(missing_r_juex_rt_000820) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["routing"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000820) == 0
 }
 
 default na_r_juex_rt_000820 := false
@@ -8121,6 +11334,8 @@ else := "JUEX-RT-000820: Not_a_Finding" if r_juex_rt_000820
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000820", concat(", ", missing_r_juex_rt_000820)]) if count(missing_r_juex_rt_000820) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000820", concat(", ", sort([g | some g in groups_r_juex_rt_000820]))]) if count(groups_r_juex_rt_000820) > 0
+
 else := "JUEX-RT-000820: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header routing before any permit"
 
 finding_r_juex_rt_000820 := {
@@ -8135,17 +11350,22 @@ finding_r_juex_rt_000820 := {
 
 # JUEX-RT-000830 | V-254055 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000830 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000830 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000830 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000830 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000830 if {
 	count(missing_r_juex_rt_000830) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000830) == 0
 }
 
 default na_r_juex_rt_000830 := false
@@ -8175,6 +11395,8 @@ else := "JUEX-RT-000830: Not_a_Finding" if r_juex_rt_000830
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000830", concat(", ", missing_r_juex_rt_000830)]) if count(missing_r_juex_rt_000830) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000830", concat(", ", sort([g | some g in groups_r_juex_rt_000830]))]) if count(groups_r_juex_rt_000830) > 0
+
 else := "JUEX-RT-000830: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop headers before any permit"
 
 finding_r_juex_rt_000830 := {
@@ -8189,17 +11411,22 @@ finding_r_juex_rt_000830 := {
 
 # JUEX-RT-000840 | V-254056 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000840 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000840 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000840 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000840 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000840 if {
 	count(missing_r_juex_rt_000840) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000840) == 0
 }
 
 default na_r_juex_rt_000840 := false
@@ -8229,6 +11456,8 @@ else := "JUEX-RT-000840: Not_a_Finding" if r_juex_rt_000840
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000840", concat(", ", missing_r_juex_rt_000840)]) if count(missing_r_juex_rt_000840) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000840", concat(", ", sort([g | some g in groups_r_juex_rt_000840]))]) if count(groups_r_juex_rt_000840) > 0
+
 else := "JUEX-RT-000840: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop destination-options headers before any permit"
 
 finding_r_juex_rt_000840 := {
@@ -8243,17 +11472,22 @@ finding_r_juex_rt_000840 := {
 
 # JUEX-RT-000850 | V-254057 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000850 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000850 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000850 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000850 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000850 if {
 	count(missing_r_juex_rt_000850) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000850) == 0
 }
 
 default na_r_juex_rt_000850 := false
@@ -8283,6 +11517,8 @@ else := "JUEX-RT-000850: Not_a_Finding" if r_juex_rt_000850
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000850", concat(", ", missing_r_juex_rt_000850)]) if count(missing_r_juex_rt_000850) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000850", concat(", ", sort([g | some g in groups_r_juex_rt_000850]))]) if count(groups_r_juex_rt_000850) > 0
+
 else := "JUEX-RT-000850: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and destination-options headers before any permit"
 
 finding_r_juex_rt_000850 := {
@@ -8297,17 +11533,22 @@ finding_r_juex_rt_000850 := {
 
 # JUEX-RT-000860 | V-254058 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000860 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000860 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000860 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000860 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000860 if {
 	count(missing_r_juex_rt_000860) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000860) == 0
 }
 
 default na_r_juex_rt_000860 := false
@@ -8337,6 +11578,8 @@ else := "JUEX-RT-000860: Not_a_Finding" if r_juex_rt_000860
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000860", concat(", ", missing_r_juex_rt_000860)]) if count(missing_r_juex_rt_000860) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000860", concat(", ", sort([g | some g in groups_r_juex_rt_000860]))]) if count(groups_r_juex_rt_000860) > 0
+
 else := "JUEX-RT-000860: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop destination-options headers before any permit"
 
 finding_r_juex_rt_000860 := {
@@ -8351,17 +11594,22 @@ finding_r_juex_rt_000860 := {
 
 # JUEX-RT-000870 | V-254059 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000870 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000870 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000870 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000870 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000870 if {
 	count(missing_r_juex_rt_000870) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000870) == 0
 }
 
 default na_r_juex_rt_000870 := false
@@ -8391,6 +11639,8 @@ else := "JUEX-RT-000870: Not_a_Finding" if r_juex_rt_000870
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000870", concat(", ", missing_r_juex_rt_000870)]) if count(missing_r_juex_rt_000870) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000870", concat(", ", sort([g | some g in groups_r_juex_rt_000870]))]) if count(groups_r_juex_rt_000870) > 0
+
 else := "JUEX-RT-000870: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and destination-options headers before any permit"
 
 finding_r_juex_rt_000870 := {
@@ -8409,6 +11659,9 @@ missing_r_juex_rt_000880 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000880 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000880 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000880 if {
 	count(missing_r_juex_rt_000880) == 0
 	_full
@@ -8416,6 +11669,7 @@ r_juex_rt_000880 if {
 		_ex_ibgp_lo(x)
 	}
 	count(_rt_ibgp_nbrs) > 0
+	count(groups_r_juex_rt_000880) == 0
 }
 
 default fna_r_juex_rt_000880 := false
@@ -8426,6 +11680,7 @@ fna_r_juex_rt_000880 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ibgp_nbrs) == 0
+	count(groups_r_juex_rt_000880) == 0
 }
 
 status_r_juex_rt_000880 := "Open" if not _config_readable
@@ -8447,6 +11702,8 @@ else := "JUEX-RT-000880: Not_a_Finding" if r_juex_rt_000880
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000880", concat(", ", missing_r_juex_rt_000880)]) if count(missing_r_juex_rt_000880) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000880", concat(", ", sort([g | some g in groups_r_juex_rt_000880]))]) if count(groups_r_juex_rt_000880) > 0
+
 else := "JUEX-RT-000880: check failed — every iBGP neighbor's local-address must be a lo0 address (or local-interface a lo0 unit)"
 
 finding_r_juex_rt_000880 := {
@@ -8461,15 +11718,20 @@ finding_r_juex_rt_000880 := {
 
 # JUEX-RT-000890 | V-254061 | CAT III | machine
 # reads: protocols.ldp, routing-options.router-id, lo0 addresses
-missing_r_juex_rt_000890 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000890 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000890 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000890 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance", "routing-options/router-id"})
+
 r_juex_rt_000890 if {
 	count(missing_r_juex_rt_000890) == 0
+	_full
 	_rt_uses("ldp")
 	_rt_ldp_lo
 	_rt_uses("ldp")
+	count(groups_r_juex_rt_000890) == 0
 }
 
 default fna_r_juex_rt_000890 := false
@@ -8479,6 +11741,7 @@ fna_r_juex_rt_000890 if {
 	_rt_roots_ok
 	_rt_proto_typed("ldp")
 	not _rt_uses("ldp")
+	count(groups_r_juex_rt_000890) == 0
 }
 
 status_r_juex_rt_000890 := "Open" if not _config_readable
@@ -8500,6 +11763,8 @@ else := "JUEX-RT-000890: Not_a_Finding" if r_juex_rt_000890
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000890", concat(", ", missing_r_juex_rt_000890)]) if count(missing_r_juex_rt_000890) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000890", concat(", ", sort([g | some g in groups_r_juex_rt_000890]))]) if count(groups_r_juex_rt_000890) > 0
+
 else := "JUEX-RT-000890: check failed — with LDP: lo0 must have an inet address, routing-options router-id (if set) must be a lo0 address and LDP transport-address (if set) router-id or a lo0 address"
 
 finding_r_juex_rt_000890 := {
@@ -8518,6 +11783,9 @@ missing_r_juex_rt_000900 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000900 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000900 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000900 if {
 	count(missing_r_juex_rt_000900) == 0
 	_full
@@ -8525,6 +11793,7 @@ r_juex_rt_000900 if {
 		_ex_sync_if(i)
 	}
 	_rt_uses("ldp")
+	count(groups_r_juex_rt_000900) == 0
 }
 
 default fna_r_juex_rt_000900 := false
@@ -8534,6 +11803,7 @@ fna_r_juex_rt_000900 if {
 	_rt_roots_ok
 	_rt_proto_typed("ldp")
 	not _rt_uses("ldp")
+	count(groups_r_juex_rt_000900) == 0
 }
 
 status_r_juex_rt_000900 := "Open" if not _config_readable
@@ -8555,6 +11825,8 @@ else := "JUEX-RT-000900: Not_a_Finding" if r_juex_rt_000900
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000900", concat(", ", missing_r_juex_rt_000900)]) if count(missing_r_juex_rt_000900) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000900", concat(", ", sort([g | some g in groups_r_juex_rt_000900]))]) if count(groups_r_juex_rt_000900) > 0
+
 else := "JUEX-RT-000900: check failed — every OSPF / IS-IS interface that also runs LDP (or every one with LDP interface all) must have ldp-synchronization"
 
 finding_r_juex_rt_000900 := {
@@ -8573,11 +11845,15 @@ missing_r_juex_rt_000910 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000910 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000910 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000910 if {
 	count(missing_r_juex_rt_000910) == 0
 	_full
 	_rt_mpls_no_ttl
 	_rt_uses("mpls")
+	count(groups_r_juex_rt_000910) == 0
 }
 
 default fna_r_juex_rt_000910 := false
@@ -8587,6 +11863,7 @@ fna_r_juex_rt_000910 if {
 	_rt_roots_ok
 	_rt_proto_typed("mpls")
 	not _rt_uses("mpls")
+	count(groups_r_juex_rt_000910) == 0
 }
 
 status_r_juex_rt_000910 := "Open" if not _config_readable
@@ -8608,6 +11885,8 @@ else := "JUEX-RT-000910: Not_a_Finding" if r_juex_rt_000910
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000910", concat(", ", missing_r_juex_rt_000910)]) if count(missing_r_juex_rt_000910) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000910", concat(", ", sort([g | some g in groups_r_juex_rt_000910]))]) if count(groups_r_juex_rt_000910) > 0
+
 else := "JUEX-RT-000910: check failed — every MPLS stanza must have no-propagate-ttl"
 
 finding_r_juex_rt_000910 := {
@@ -8622,12 +11901,16 @@ finding_r_juex_rt_000910 := {
 
 # JUEX-RT-000920 | V-254064 | CAT I | machine
 # reads: routing-instances.instance[].interface, declared.vrf_plan
-missing_r_juex_rt_000920 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000920 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000920 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000920 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000920 if {
 	count(missing_r_juex_rt_000920) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -8635,6 +11918,7 @@ r_juex_rt_000920 if {
 		_ex_bound(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000920) == 0
 }
 
 default fna_r_juex_rt_000920 := false
@@ -8645,6 +11929,7 @@ fna_r_juex_rt_000920 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000920) == 0
 }
 
 status_r_juex_rt_000920 := "Open" if not _config_readable
@@ -8666,6 +11951,8 @@ else := "JUEX-RT-000920: Not_a_Finding" if r_juex_rt_000920
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000920", concat(", ", missing_r_juex_rt_000920)]) if count(missing_r_juex_rt_000920) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000920", concat(", ", sort([g | some g in groups_r_juex_rt_000920]))]) if count(groups_r_juex_rt_000920) > 0
+
 else := "JUEX-RT-000920: check failed — every VPN instance (any type but forwarding/no-forwarding; mgmt_junos excepted) must be in declared.vrf_plan, every planned instance configured, and its interfaces equal the plan"
 
 finding_r_juex_rt_000920 := {
@@ -8680,12 +11967,16 @@ finding_r_juex_rt_000920 := {
 
 # JUEX-RT-000930 | V-254065 | CAT I | machine
 # reads: routing-instances.instance[].vrf-target
-missing_r_juex_rt_000930 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000930 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000930 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000930 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000930 if {
 	count(missing_r_juex_rt_000930) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -8693,6 +11984,7 @@ r_juex_rt_000930 if {
 		_rt_rt_ok(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000930) == 0
 }
 
 default fna_r_juex_rt_000930 := false
@@ -8703,6 +11995,7 @@ fna_r_juex_rt_000930 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000930) == 0
 }
 
 status_r_juex_rt_000930 := "Open" if not _config_readable
@@ -8724,6 +12017,8 @@ else := "JUEX-RT-000930: Not_a_Finding" if r_juex_rt_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000930", concat(", ", missing_r_juex_rt_000930)]) if count(missing_r_juex_rt_000930) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000930", concat(", ", sort([g | some g in groups_r_juex_rt_000930]))]) if count(groups_r_juex_rt_000930) > 0
+
 else := "JUEX-RT-000930: check failed — every VPN instance's vrf-target (community, or import and export) must equal its declared route_target"
 
 finding_r_juex_rt_000930 := {
@@ -8738,12 +12033,16 @@ finding_r_juex_rt_000930 := {
 
 # JUEX-RT-000940 | V-254066 | CAT II | machine
 # reads: routing-instances.instance[].route-distinguisher
-missing_r_juex_rt_000940 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000940 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000940 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000940 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000940 if {
 	count(missing_r_juex_rt_000940) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -8751,6 +12050,7 @@ r_juex_rt_000940 if {
 		_rt_rd_ok(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000940) == 0
 }
 
 default fna_r_juex_rt_000940 := false
@@ -8761,6 +12061,7 @@ fna_r_juex_rt_000940 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000940) == 0
 }
 
 status_r_juex_rt_000940 := "Open" if not _config_readable
@@ -8782,6 +12083,8 @@ else := "JUEX-RT-000940: Not_a_Finding" if r_juex_rt_000940
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000940", concat(", ", missing_r_juex_rt_000940)]) if count(missing_r_juex_rt_000940) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000940", concat(", ", sort([g | some g in groups_r_juex_rt_000940]))]) if count(groups_r_juex_rt_000940) > 0
+
 else := "JUEX-RT-000940: check failed — every VPN instance's route-distinguisher must equal its declared route_distinguisher"
 
 finding_r_juex_rt_000940 := {
@@ -8800,6 +12103,9 @@ missing_r_juex_rt_000950 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000950 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000950 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000950 if {
 	count(missing_r_juex_rt_000950) == 0
 	_full
@@ -8809,6 +12115,7 @@ r_juex_rt_000950 if {
 	_rt_vc_ok
 	_ex_vc_unique
 	_ex_pe
+	count(groups_r_juex_rt_000950) == 0
 }
 
 default fna_r_juex_rt_000950 := false
@@ -8819,6 +12126,7 @@ fna_r_juex_rt_000950 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000950) == 0
 }
 
 status_r_juex_rt_000950 := "Open" if not _config_readable
@@ -8840,6 +12148,8 @@ else := "JUEX-RT-000950: Not_a_Finding" if r_juex_rt_000950
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000950", concat(", ", missing_r_juex_rt_000950)]) if count(missing_r_juex_rt_000950) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000950", concat(", ", sort([g | some g in groups_r_juex_rt_000950]))]) if count(groups_r_juex_rt_000950) > 0
+
 else := "JUEX-RT-000950: check failed — every l2circuit interface must match declared.l2circuit_plan (neighbor, VC ID), every planned circuit be configured and no VC ID repeat for a neighbor"
 
 finding_r_juex_rt_000950 := {
@@ -8854,12 +12164,16 @@ finding_r_juex_rt_000950 := {
 
 # JUEX-RT-000960 | V-254068 | CAT I | machine
 # reads: routing-instances vpls vpls-id, interface
-missing_r_juex_rt_000960 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000960 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000960 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000960 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000960 if {
 	count(missing_r_juex_rt_000960) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -8867,6 +12181,7 @@ r_juex_rt_000960 if {
 		_ex_vpls_ok(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000960) == 0
 }
 
 default fna_r_juex_rt_000960 := false
@@ -8877,6 +12192,7 @@ fna_r_juex_rt_000960 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000960) == 0
 }
 
 status_r_juex_rt_000960 := "Open" if not _config_readable
@@ -8898,13 +12214,15 @@ else := "JUEX-RT-000960: Not_a_Finding" if r_juex_rt_000960
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000960", concat(", ", missing_r_juex_rt_000960)]) if count(missing_r_juex_rt_000960) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000960", concat(", ", sort([g | some g in groups_r_juex_rt_000960]))]) if count(groups_r_juex_rt_000960) > 0
+
 else := "JUEX-RT-000960: check failed — every VPLS instance's vpls-id and attachment interfaces must equal the declared plan"
 
 finding_r_juex_rt_000960 := {
 	"vuln_id": "V-254068",
 	"stig_id": "JUEX-RT-000960",
 	"severity": "CAT I",
-	"rule_title": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each cu",
+	"rule_title": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each customer VLAN.",
 	"check_type": "machine",
 	"status": status_r_juex_rt_000960,
 	"detail": detail_r_juex_rt_000960,
@@ -8912,14 +12230,18 @@ finding_r_juex_rt_000960 := {
 
 # JUEX-RT-000970 | V-254069 | CAT III | machine
 # reads: routing-instances protocols vpls mesh-group
-missing_r_juex_rt_000970 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000970 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000970 := false
+
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000970 := _hidden_in_groups({"routing-instances/instance"})
 
 r_juex_rt_000970 if {
 	count(missing_r_juex_rt_000970) == 0
 	_full
 	_ex_no_local_switching
+	count(groups_r_juex_rt_000970) == 0
 }
 
 r_juex_rt_000970 if {
@@ -8943,6 +12265,8 @@ else := "JUEX-RT-000970: Not_a_Finding" if r_juex_rt_000970
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000970", concat(", ", missing_r_juex_rt_000970)]) if count(missing_r_juex_rt_000970) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000970", concat(", ", sort([g | some g in groups_r_juex_rt_000970]))]) if count(groups_r_juex_rt_000970) > 0
+
 else := "JUEX-RT-000970: check failed — no VPLS mesh-group may set local-switching unless attested required (H-VPLS)"
 
 finding_r_juex_rt_000970 := {
@@ -8961,6 +12285,9 @@ missing_r_juex_rt_000980 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000980 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000980 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000980 if {
 	count(missing_r_juex_rt_000980) == 0
 	_full
@@ -8968,6 +12295,7 @@ r_juex_rt_000980 if {
 		_rt_str(_rt_eff(x, "local-address")) in _ex_lo_addrs
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000980) == 0
 }
 
 default fna_r_juex_rt_000980 := false
@@ -8977,6 +12305,7 @@ fna_r_juex_rt_000980 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000980) == 0
 }
 
 status_r_juex_rt_000980 := "Open" if not _config_readable
@@ -8998,6 +12327,8 @@ else := "JUEX-RT-000980: Not_a_Finding" if r_juex_rt_000980
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000980", concat(", ", missing_r_juex_rt_000980)]) if count(missing_r_juex_rt_000980) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000980", concat(", ", sort([g | some g in groups_r_juex_rt_000980]))]) if count(groups_r_juex_rt_000980) > 0
+
 else := "JUEX-RT-000980: check failed — every MSDP peer's effective local-address (peer, group or msdp) must be a lo0 address"
 
 finding_r_juex_rt_000980 := {
@@ -9016,6 +12347,9 @@ missing_r_juex_rt_000990 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000990 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000990 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000990 if {
 	count(missing_r_juex_rt_000990) == 0
 	_full
@@ -9024,6 +12358,7 @@ r_juex_rt_000990 if {
 	}
 	_rt_uses("router-advertisement")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000990) == 0
 }
 
 default na_r_juex_rt_000990 := false
@@ -9041,6 +12376,7 @@ fna_r_juex_rt_000990 if {
 	_rt_roots_ok
 	_rt_proto_typed("router-advertisement")
 	not _rt_uses("router-advertisement")
+	count(groups_r_juex_rt_000990) == 0
 }
 
 status_r_juex_rt_000990 := "Open" if not _config_readable
@@ -9066,6 +12402,8 @@ else := "JUEX-RT-000990: Not_a_Finding" if r_juex_rt_000990
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000990", concat(", ", missing_r_juex_rt_000990)]) if count(missing_r_juex_rt_000990) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000990", concat(", ", sort([g | some g in groups_r_juex_rt_000990]))]) if count(groups_r_juex_rt_000990) > 0
+
 else := "JUEX-RT-000990: check failed — every router-advertisement interface's current-hop-limit must be 32..255 (absent means the Junos default 64)"
 
 finding_r_juex_rt_000990 := {
@@ -9084,10 +12422,14 @@ missing_r_juex_rt_001000 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_001000 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_001000 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_001000 if {
 	count(missing_r_juex_rt_001000) == 0
 	_full
 	_rt_no_site_local
+	count(groups_r_juex_rt_001000) == 0
 }
 
 status_r_juex_rt_001000 := "Open" if not _config_readable
@@ -9104,6 +12446,8 @@ detail_r_juex_rt_001000 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-001000: Not_a_Finding" if r_juex_rt_001000
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-001000", concat(", ", missing_r_juex_rt_001000)]) if count(missing_r_juex_rt_001000) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-001000", concat(", ", sort([g | some g in groups_r_juex_rt_001000]))]) if count(groups_r_juex_rt_001000) > 0
 
 else := "JUEX-RT-001000: check failed — no interface may have an inet6 address in FEC0::/10"
 
@@ -9123,6 +12467,9 @@ missing_r_juex_rt_001010 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_001010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_001010 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_001010 if {
 	count(missing_r_juex_rt_001010) == 0
 	_full
@@ -9132,6 +12479,7 @@ r_juex_rt_001010 if {
 		not _rt_ra_on(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_001010) == 0
 }
 
 default na_r_juex_rt_001010 := false
@@ -9160,6 +12508,8 @@ else := "JUEX-RT-001010: Not_Applicable — declared.dodin_backbone is true (DIS
 else := "JUEX-RT-001010: Not_a_Finding" if r_juex_rt_001010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-001010", concat(", ", missing_r_juex_rt_001010)]) if count(missing_r_juex_rt_001010) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-001010", concat(", ", sort([g | some g in groups_r_juex_rt_001010]))]) if count(groups_r_juex_rt_001010) > 0
 
 else := "JUEX-RT-001010: check failed — no declared external interface may be listed under protocols router-advertisement (and each must be configured)"
 

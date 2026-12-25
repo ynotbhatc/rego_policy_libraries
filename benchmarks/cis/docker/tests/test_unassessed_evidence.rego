@@ -33,5 +33,5 @@ test_all_null_facts_report_counts_no_unassessed_control_as_passed if {
 	r := data.cis_docker.compliance_report with input as _all_null(fixture)
 	r.compliant == false
 	r.failed_controls >= 1
-	r.passed_controls == 1
+	r.passed_controls == 0
 }

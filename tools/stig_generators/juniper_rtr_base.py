@@ -93,7 +93,7 @@ def rtr_interfaces():
         {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [unit(
             "inet", **{"rpf-check": N, "filter": {"input": {"filter-name": "INT_IN"}}, "address": nm("192.0.2.1/26")})]},
         {"name": "ge-0/2/0", "description": "customer 1", "unit": [unit(
-            "inet", **{"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": nm("192.0.2.65/30")})]},
+            "inet", **{"rpf-check": {"mode": {"loose": N}}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": nm("192.0.2.65/30")})]},
         {"name": "ge-0/3/0", "description": "OOBM", "unit": [unit(
             "inet", filter={"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, address=nm("192.0.2.129/26"))]},
         {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]},

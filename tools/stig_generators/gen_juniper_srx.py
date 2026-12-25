@@ -79,7 +79,7 @@ def srx_fw_base():
             "zones": {"security-zone": [
                 {"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}]},
                 {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]},
-            "policies": {"policy": [copy.deepcopy(POL), copy.deepcopy(POL_IN)], "default-policy": {"deny-all": [None]}}},
+            "policies": {"policy": [copy.deepcopy(POL), copy.deepcopy(POL_IN)], "default-policy": {"default-action": "deny-all"}}},
         "applications": {"application": [{"name": "app-tcp-8443", "protocol": "tcp", "destination-port": "8443",
                                           "inactivity-timeout": 900}]},
     }, "collection_status": {"config": "ok"},
@@ -174,12 +174,17 @@ def alg_rules():
         "JUSX-AG-000126": A("policies_allow_only_authorized_sources_destinations",
                             "no security policy permits traffic outside the authorized sources and destinations list"),
         "JUSX-AG-000127": A("srx_fails_closed", "architecture documentation and configuration show the SRX fails closed"),
-        "JUSX-AG-000128": M([['_on(["security", "policies", "default-policy", "deny-all"])'],
+        # default-policy deny-all is {"default-action": "deny-all"} from Junos 23.1 at the latest, {"deny-all": [null]} before
+        "JUSX-AG-000128": M([['_on(["security", "policies", "default-policy", "deny-all"])', 'not _set(["security", "policies", "default-policy", "default-action"])',
+                              'not _set(["security", "policies", "default-policy", "permit-all"])'],
+                             ['_str(["security", "policies", "default-policy", "default-action"]) == "deny-all"',
+                              'not _set(["security", "policies", "default-policy", "permit-all"])'],
                              ["_full", 'not _set(["security", "policies", "default-policy"])']],
                             "security policies default-policy must be deny-all (or unchanged from the deny-all default)",
-                            [S("security.policies.default-policy", {"permit-all": [None]}),
+                            [S("security.policies.default-policy", {"permit-all": [None]}), S("security.policies.default-policy", {"default-action": "permit-all"}),
+                             S("security.policies.default-policy", {"deny-all": [None], "permit-all": [None]}), S("security.policies.default-policy", {"default-action": "deny-all", "permit-all": [None]}),
                              seq(D("security.policies.default-policy"), lambda g: {**g, "collection_status": {"config": "partial"}})],
-                            reads="security.policies.default-policy", pass_cases=[D("security.policies.default-policy")]),
+                            reads="security.policies.default-policy", pass_cases=[S("security.policies.default-policy", {"deny-all": [None]}), D("security.policies.default-policy")]),
         "JUSX-AG-000132": A("icmp_filtering_meets_dod_requirements", "firewall family inet ICMP handling meets DoD requirements"),
         "JUSX-AG-000144": zones_monitored("inbound_zones", "from", "inbound"),
         "JUSX-AG-000145": zones_monitored("outbound_zones", "to", "outbound"),
@@ -479,9 +484,10 @@ def vpn_rules():
                              A("dynamic_vpn_split_tunneling_disabled", "x"),
                              expect="no dynamic-vpn configured, or split-tunneling attested disabled for the dynamic-vpn access profile",
                              kind="machine"),
-        "JUSX-VN-000031": M([['count(_ipsec_vpns) > 0', 'every v in _ipsec_vpns {\n\t\tnot _get(v, ["no-anti-replay"])\n\t}']],
+        "JUSX-VN-000031": M([['count(_ipsec_vpns) > 0', 'every v in _ipsec_vpns {\n\t\tnot _get(v, ["no-anti-replay"])\n\t\tnot _get(v, ["ike", "no-anti-replay"])\n\t}']],
                             "no IPsec VPN may set no-anti-replay (anti-replay is on by default)",
-                            [S("security.ipsec.vpn.vpn1.no-anti-replay", [None])], reads="security.ipsec.vpn[].no-anti-replay"),
+                            [S("security.ipsec.vpn.vpn1.ike.no-anti-replay", [None]), S("security.ipsec.vpn.vpn1.no-anti-replay", [None])],
+                            reads="security.ipsec.vpn[].ike.no-anti-replay"),
     }
     # a proposal-set (standard / compatible / basic / suiteb) brings Junos's built-in proposals, which the per-proposal
     # checks above cannot see: every IKE and IPsec policy must name explicit proposals
@@ -595,7 +601,7 @@ PLATFORMS["juniper_srx_sg_vpn"] = {"pkg": "juniper_srx_sg_vpn", "platform": "Jun
 # ── SRX IDPS V2R1 ─────────────────────────────────────────────────────────────────────────────────
 IDP_HELPERS = r'''
 # IDP policies in force: security idp active-policy / default-policy, and every idp-policy a security policy applies
-_appsvc(p) := object.get(p, ["then", "permit", "application-services"], {})
+_appsvc(p) := _get(p, ["then", "permit", "application-services"])
 
 _policy_idp_names := {n |
 	some x in _policies
@@ -619,11 +625,13 @@ _idp_in_force if {
 	_idp_bound(x)
 }
 
+# the one action in force of a rule; undefined (the rule then fails) when there is none, or more than one
 _action(r) := k if {
 	a := _get(r, ["then", "action"])
 	is_object(a)
-	some k in object.keys(a)
-	k != "@"
+	ks := _active_keys(a)
+	count(ks) == 1
+	some k in ks
 }
 
 _blocking := {"drop-packet", "drop-connection", "close-client", "close-server", "close-client-and-server"}
@@ -699,7 +707,7 @@ def idp_rules():
                             reads="security.alarms.potential-violation.idp"),
         "JUSX-IP-000002": A("idp_policies_block_ppsm_restricted_traffic",
                             "security/IDP policies block or restrict the traffic the PPSM CAL and vulnerability assessments identify as harmful"),
-        "JUSX-IP-000003": inforce(['every r in _idp_rules {\n\t\tnot _action(r) in {"no-action", "ignore-connection"}\n\t}'],
+        "JUSX-IP-000003": inforce(['every r in _idp_rules {\n\t\t_action(r)\n\t\tnot _action(r) in {"no-action", "ignore-connection"}\n\t}'],
                                   "active IDP rulebases must not use no-action or ignore-connection", [noaction,
                                   S(f"{RULE}.then.action", {"ignore-connection": [None]})]),
         "JUSX-IP-000004": inforce(['every r in _idp_rules {\n\t\t_str_in(r, ["then", "severity"])\n\t}'],
@@ -768,6 +776,27 @@ def idp_rules():
 def idp_probes():
     return [
         ("JUSX-IP-000003", S("security.idp.active-policy", "unused"), "Not_a_Finding"),     # policy still applied by a security policy
+        # an action that is deactivated (marker in any form), has no value, or is one of two is not an action in force
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"inactive": True}}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": {"@": {"inactive": True}}}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"junos-configuration-metadata:inactive": True}}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": None}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": ""}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"inactive:drop-connection": [None]}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "no-action": [None]}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"inactive": True}}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": {"@": {"inactive": True}}}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"junos-configuration-metadata:inactive": True}}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": None}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": ""}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"inactive:drop-connection": [None]}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "no-action": [None]}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": {}, "no-action": [None], "@no-action": {"inactive": True}}), "Not_a_Finding"),
+        # IDP applied by a deactivated permit clause is not applied
+        ("JUSX-IP-000003", Fx(lambda c: c["security"]["policies"]["policy"][0]["policy"][0]["then"]["permit"]["application-services"].update(
+            {"@": {"inactive": True}})), "Open"),
         ("JUSX-IP-000005", decl(outbound_zones=["trust"]), "Open"),
         ("JUSX-IP-000006", Fx(lambda c: c["security"]["idp"]["idp-policy"][0].update({"@": {"inactive": True}})), "Open"),
         ("JUSX-IP-000007", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.match.attacks",

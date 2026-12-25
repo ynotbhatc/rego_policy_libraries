@@ -26,14 +26,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 25
+#     checks: 28
 #     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_m365.exchange
 
 import rego.v1
@@ -125,6 +125,18 @@ violation_4_5_1 contains msg if {
 	msg := sprintf("CIS 4.5.1: evidence invalid — verified_domains %q is_initial is not a boolean (got %s); the domain is checked as customer-owned", [object.get(d, "id", "unknown"), type_name(d.is_initial)])
 }
 
+# a row that is not a domain cannot be checked for any record
+_domain_readable(d) if {
+	is_string(d.id)
+	trim_space(d.id) != ""
+}
+
+violation_4_5_1 contains msg if {
+	some i, d in input.verified_domains
+	not _domain_readable(d)
+	msg := sprintf("CIS 4.5.1: evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)", [i, type_name(d)])
+}
+
 violation_4_5_1 contains msg if {
 	not is_array(object.get(input, "verified_domains", null))
 	msg := "CIS 4.5.1: evidence missing — verified_domains not collected"
@@ -139,6 +151,12 @@ violation_4_5_1 contains msg if {
 # ── 4.6.1 — DKIM signing for every verified non-Microsoft domain ──
 
 violation_4_6_1 contains msg if {
+	some i, d in input.verified_domains
+	not _domain_readable(d)
+	msg := sprintf("CIS 4.6.1: evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)", [i, type_name(d)])
+}
+
+violation_4_6_1 contains msg if {
 	not is_array(object.get(input, "verified_domains", null))
 	msg := "CIS 4.6.1: evidence missing — verified_domains not collected"
 }
@@ -150,6 +168,12 @@ violation_4_6_1 contains msg if {
 }
 
 # ── 4.7.1 — DMARC policy for every verified non-Microsoft domain ──
+
+violation_4_7_1 contains msg if {
+	some i, d in input.verified_domains
+	not _domain_readable(d)
+	msg := sprintf("CIS 4.7.1: evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)", [i, type_name(d)])
+}
 
 violation_4_7_1 contains msg if {
 	not is_array(object.get(input, "verified_domains", null))

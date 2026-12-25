@@ -13,7 +13,7 @@
 #     tested: false
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.juniper_ex_switches_l2s.core
 
 # DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide
@@ -26,11 +26,16 @@ package stig.juniper_ex_switches_l2s.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance resolves apply-groups, so settings
-#                                    that live in groups are seen; without it they are not (and the rule fails).
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
+#                                    NOT readable: the output of `set system export-format json verbose` (every
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -72,9 +77,11 @@ _collected(path) if object.get(input, path, null) != null
 
 # ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
 # configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
-# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
-# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
-# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+# _read_shapes states what IS readable: for every path the rules of this module read, the kinds of value their readers
+# handle. Anything else at such a path makes the configuration unreadable; a path no rule reads does not matter. The table
+# is derived from the rules below at generation (tools/stig_generators/gen_juniper_shapes.py), not kept by hand.
+# Both documented forms are readable: `show configuration | display json` ([null] for a statement without a value, "@"
+# attributes) and the simplified object form (true or {} for a statement without a value).
 _config_readable if {
 	is_object(input.config)
 	count(_unreadable_paths) == 0
@@ -88,71 +95,123 @@ _unreadable_paths contains "config" if {
 	not is_object(c)
 }
 
-_unreadable_paths contains _cfg_path(p, k) if {
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, pattern, x] in _read_values
+	not _readable_at(pattern, x)
+}
+
+# Every value at a path the rules read, as [path, pattern, value]: found by going down from the configuration one level at
+# a time (_level_1, _level_2 ...), only where _read_shapes has the next step. A pattern is the steps joined with "/", with
+# 0 for any entry of a list and "*" for any key.
+_level_1 := [[[key], key, v] |
 	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
+	some key, v in input.config
+	_read_shapes[key]
+]
+
+_below(level) := array.concat(
+	array.concat(
+		[[array.concat(p, [key]), pattern, v] |
+			some [p, parent, x] in level
+			is_object(x)
+			some key, v in x
+			pattern := concat("/", [parent, key])
+			_read_shapes[pattern]
+		],
+		[[array.concat(p, [i]), pattern, v] |
+			some [p, parent, x] in level
+			is_array(x)
+			x != [null]
+			pattern := concat("/", [parent, "0"])
+			_read_shapes[pattern]
+			some i, v in x
+		],
+	),
+	[[array.concat(p, [key]), pattern, v] |
+		some [p, parent, x] in level
+		some step, except in _any_key_steps[parent]
+		is_object(x)
+		some key, v in x
+		not startswith(key, "@")
+		not key in except
+		pattern := concat("/", [parent, step])
+	],
+)
+
+# the usual case first: a value of a kind the rules read, with its identifier where they need one
+_readable_at(pattern, x) if {
+	not x in _special_values
+	type_name(x) in _read_shapes[pattern]
+	not _unnamed(pattern, x)
+	not _empty_row(pattern, x)
+}
+
+_readable_at(pattern, x) if _special_kinds[json.marshal(x)] in _read_shapes[pattern]
+
+# Values whose type does not say what they are: [null] is Junos' statement without a value, {} and [] hold nothing, and the
+# simplified form writes a statement without a value as true. Null, false and "" are never readable.
+_special_values := {null, false, true, "", [null], [], {}}
+
+_special_kinds := {"[null]": "flag", "[]": "empty array", "{}": "empty object", "true": "true"}
+
+# an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
+_unnamed(pattern, x) if {
+	ids := _entry_identifiers[pattern]
 	is_object(x)
-	some k, v in x
-	not startswith(k, "@")
-	_unreadable_member(k, v)
+	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
 }
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
-	is_array(x)
-	some i, v in x
-	_unreadable_element(x, v)
+# an entry of a list says something besides its "@" attributes
+_empty_row(pattern, x) if {
+	object.keys(x) == {"@"}
+	endswith(pattern, "/0")
 }
 
-# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
-# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
-_in_attr(p) if {
-	some s in p
-	is_string(s)
-	startswith(s, "@")
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
 }
 
-_unreadable_member(_, v) if v == null
+_ident_ok(v) if is_number(v)
 
-_unreadable_member(k, v) if {
-	is_boolean(v)
-	not k in {"inactive", "active"}
-}
-
-_unreadable_member(k, v) if {
-	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
-	not _ident_ok(v)
-	not _named_list(k, v)
-}
-
-# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
-_named_list("name", v) if {
-	is_array(v)
-	count(v) > 0
-	every e in v { _ident_ok(e.name) }
-}
-
-# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
-# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
-# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
+# Junos attribute objects ("@" inside a container, "@<leaf>" beside a leaf) are not configuration, but what they say about
+# activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
+# `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
+# rules read such a list whole, so one switched-off value leaves it unreadable for them.
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, pattern, x] in _read_containers
 	is_object(x)
-	not _in_attr(p)
 	some k, v in x
 	startswith(k, "@")
-	not _attribute_ok(k, v)
+	some marked in _marked(pattern, k)
+	not _attribute_ok(marked, k, v)
 }
 
-_attribute_ok(_, v) if _markers_ok(v)
+_read_containers := array.concat([[[], "", input.config]], _read_values)
 
-_attribute_ok(k, v) if {
+# the pattern of the statement an attribute object belongs to
+_marked(pattern, "@") := {pattern} if pattern != ""
+
+_marked("", k) := {key | key := substring(k, 1, -1); _read_shapes[key]} if k != "@"
+
+_marked(pattern, k) := {x |
+	some step in _steps_for(pattern, substring(k, 1, -1))
+	x := concat("/", [pattern, step])
+	_read_shapes[x]
+} if {
+	k != "@"
+	pattern != ""
+}
+
+_steps_for(pattern, key) := {key} | {step | some step, except in _any_key_steps[pattern]; not key in except}
+
+_attribute_ok(_, _, v) if _markers_ok(v)
+
+_attribute_ok(pattern, k, v) if {
+	k != "@"
+	"array" in _read_shapes[pattern]
 	is_array(v)
-	every e in v { _value_marker_ok(k, e) }
+	every e in v { _value_marker_ok(e) }
 }
 
 _markers_ok(v) if {
@@ -177,142 +236,499 @@ _marker_readable(k, w) if {
 	w == false
 }
 
-_value_marker_ok(_, e) if e == null
+_value_marker_ok(e) if e == null
 
-_value_marker_ok(k, e) if {
+_value_marker_ok(e) if {
 	_markers_ok(e)
-	not _switched_off_value(k, e)
+	object.get(e, "inactive", false) == false
 }
 
-_switched_off_value(k, e) if {
-	e.inactive == true
-	substring(k, 1, -1) in _value_list_keys
+_cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
+
+# derived from the rules of this module: path -> the kinds of value its readers handle
+_read_shapes := {
+	"access": {"empty object", "flag", "object"},
+	"access/profile": {"empty array", "array"},
+	"access/profile/0": {"object"},
+	"access/profile/0/name": {"number", "string"},
+	"access/profile/0/radius": {"empty object", "flag", "object"},
+	"access/profile/0/radius/authentication-server": {"empty array", "array", "string"},
+	"access/profile/0/radius/authentication-server/0": {"string"},
+	"access/profile/0/radius-server": {"empty array", "array"},
+	"access/profile/0/radius-server/0": {"object"},
+	"access/profile/0/radius-server/0/name": {"number", "string"},
+	"access/radius-server": {"empty array", "array"},
+	"access/radius-server/0": {"object"},
+	"access/radius-server/0/name": {"number", "string"},
+	"class-of-service": {"empty object", "flag", "object"},
+	"class-of-service/interfaces": {"empty array", "empty object", "flag", "array", "object"},
+	"class-of-service/interfaces/0": {"object"},
+	"class-of-service/interfaces/0/name": {"number", "string"},
+	"class-of-service/interfaces/0/scheduler-map": {"string"},
+	"class-of-service/interfaces/interface": {"empty array", "array"},
+	"class-of-service/interfaces/interface/0": {"object"},
+	"class-of-service/interfaces/interface/0/name": {"number", "string"},
+	"class-of-service/interfaces/interface/0/scheduler-map": {"string"},
+	"class-of-service/scheduler-maps": {"empty array", "array"},
+	"class-of-service/scheduler-maps/0": {"object"},
+	"class-of-service/scheduler-maps/0/name": {"number", "string"},
+	"class-of-service/schedulers": {"empty array", "array"},
+	"class-of-service/schedulers/0": {"object"},
+	"class-of-service/schedulers/0/name": {"number", "string"},
+	"forwarding-options": {"empty object", "flag", "object"},
+	"forwarding-options/analyzer": {"empty array", "array"},
+	"forwarding-options/analyzer/0": {"object"},
+	"forwarding-options/analyzer/0/name": {"number", "string"},
+	"forwarding-options/analyzer/0/input": {"empty object", "flag", "object"},
+	"forwarding-options/analyzer/0/input/egress": {"empty object", "flag", "object"},
+	"forwarding-options/analyzer/0/input/egress/interface/0": {"number", "object", "string"},
+	"forwarding-options/analyzer/0/input/egress/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"forwarding-options/analyzer/0/input/ingress": {"empty object", "flag", "object"},
+	"forwarding-options/analyzer/0/input/ingress/interface/0": {"number", "object", "string"},
+	"forwarding-options/analyzer/0/input/ingress/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"forwarding-options/analyzer/0/output": {"empty object", "flag", "object"},
+	"forwarding-options/analyzer/0/output/interface/0": {"number", "object", "string"},
+	"forwarding-options/analyzer/0/output/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"forwarding-options/analyzer/0/output/vlan/0": {"number", "object", "string"},
+	"forwarding-options/analyzer/0/output/vlan": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"forwarding-options/storm-control-profiles": {"empty array", "array"},
+	"forwarding-options/storm-control-profiles/0": {"object"},
+	"forwarding-options/storm-control-profiles/0/all": {"empty object", "flag", "object"},
+	"forwarding-options/storm-control-profiles/0/all/bandwidth-level": {"number", "string"},
+	"forwarding-options/storm-control-profiles/0/all/bandwidth-percentage": {"number", "string"},
+	"forwarding-options/storm-control-profiles/0/all/no-broadcast/0": {"number", "object", "string"},
+	"forwarding-options/storm-control-profiles/0/all/no-broadcast": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"forwarding-options/storm-control-profiles/0/name": {"number", "string"},
+	"interfaces": {"empty object", "flag", "object"},
+	"interfaces/interface": {"empty array", "array"},
+	"interfaces/interface/0": {"object"},
+	"interfaces/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/ether-options": {"empty object", "flag", "object"},
+	"interfaces/interface/0/ether-options/802.3ad": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/ether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface/0/ether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface/0/ether-options/ieee-802.3ad/bundle": {"string"},
+	"interfaces/interface/0/gigether-options": {"empty object", "flag", "object"},
+	"interfaces/interface/0/gigether-options/802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface/0/gigether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface/0/gigether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface/0/gigether-options/ieee-802.3ad/bundle": {"string"},
+	"interfaces/interface/0/member": {"empty array", "array"},
+	"interfaces/interface/0/member/0": {"object"},
+	"interfaces/interface/0/member/0/name": {"number", "string"},
+	"interfaces/interface/0/name": {"number", "string"},
+	"interfaces/interface/0/native-vlan-id": {"number", "string"},
+	"interfaces/interface/0/unit": {"empty array", "array"},
+	"interfaces/interface/0/unit/0": {"object"},
+	"interfaces/interface/0/unit/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/interface-mode": {"string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/port-mode": {"string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/storm-control": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/storm-control/profile-name": {"string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan/members": {"empty array", "array", "number", "string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan/members/0": {"number", "string"},
+	"interfaces/interface-range": {"empty array", "array"},
+	"interfaces/interface-range/0": {"object"},
+	"interfaces/interface-range/0/disable": {"empty object", "flag", "object", "true"},
+	"interfaces/interface-range/0/ether-options": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/ether-options/802.3ad": {"empty object", "flag", "object", "string"},
+	"interfaces/interface-range/0/ether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface-range/0/ether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/ether-options/ieee-802.3ad/bundle": {"string"},
+	"interfaces/interface-range/0/gigether-options": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/gigether-options/802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/gigether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface-range/0/gigether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/gigether-options/ieee-802.3ad/bundle": {"string"},
+	"interfaces/interface-range/0/member": {"empty array", "array"},
+	"interfaces/interface-range/0/member/0": {"object"},
+	"interfaces/interface-range/0/member/0/name": {"number", "string"},
+	"interfaces/interface-range/0/name": {"number", "string"},
+	"interfaces/interface-range/0/native-vlan-id": {"number", "string"},
+	"interfaces/interface-range/0/unit": {"empty array", "array"},
+	"interfaces/interface-range/0/unit/0": {"object"},
+	"interfaces/interface-range/0/unit/0/name": {"number", "string"},
+	"interfaces/interface-range/0/unit/0/family": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/interface-mode": {"string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/port-mode": {"string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/storm-control": {"empty object", "flag", "object", "string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/storm-control/profile-name": {"string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan/members": {"empty array", "array", "number", "string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan/members/0": {"number", "string"},
+	"protocols": {"empty object", "flag", "object"},
+	"protocols/dot1x": {"empty object", "flag", "object"},
+	"protocols/dot1x/authenticator": {"empty object", "flag", "object"},
+	"protocols/dot1x/authenticator/authentication-profile-name": {"string"},
+	"protocols/dot1x/authenticator/interface": {"empty array", "array"},
+	"protocols/dot1x/authenticator/interface/0": {"object"},
+	"protocols/dot1x/authenticator/interface/0/name": {"number", "string"},
+	"protocols/dot1x/authenticator/static": {"empty array", "array"},
+	"protocols/dot1x/authenticator/static/0": {"object"},
+	"protocols/dot1x/authenticator/static/0/name": {"number", "string"},
+	"protocols/dot1x/authenticator/static/0/interface": {"string"},
+	"protocols/igmp-snooping": {"empty object", "flag", "object"},
+	"protocols/igmp-snooping/vlan": {"empty array", "array"},
+	"protocols/igmp-snooping/vlan/0": {"object"},
+	"protocols/igmp-snooping/vlan/0/name": {"number", "string"},
+	"protocols/mld-snooping": {"empty object", "flag", "object"},
+	"protocols/mld-snooping/vlan": {"empty array", "array"},
+	"protocols/mld-snooping/vlan/0": {"object"},
+	"protocols/mld-snooping/vlan/0/name": {"number", "string"},
+	"protocols/mstp": {"empty object", "flag", "object"},
+	"protocols/mstp/bpdu-block-on-edge": {"empty object", "flag", "object", "true"},
+	"protocols/mstp/interface": {"empty array", "array"},
+	"protocols/mstp/interface/0": {"object"},
+	"protocols/mstp/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
+	"protocols/mstp/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
+	"protocols/mstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/mstp/interface/0/edge/0": {"number", "object", "string"},
+	"protocols/mstp/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/mstp/interface/0/name": {"number", "string"},
+	"protocols/mstp/interface/0/no-root-port/0": {"number", "object", "string"},
+	"protocols/mstp/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/mvrp/0": {"number", "object", "string"},
+	"protocols/mvrp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/oam": {"empty object", "flag", "object"},
+	"protocols/oam/ethernet": {"empty object", "flag", "object"},
+	"protocols/oam/ethernet/link-fault-management": {"empty object", "flag", "object"},
+	"protocols/oam/ethernet/link-fault-management/interface": {"empty array", "array"},
+	"protocols/oam/ethernet/link-fault-management/interface/0": {"object"},
+	"protocols/oam/ethernet/link-fault-management/interface/0/name": {"number", "string"},
+	"protocols/rstp": {"empty object", "flag", "object"},
+	"protocols/rstp/bpdu-block-on-edge": {"empty object", "flag", "object", "true"},
+	"protocols/rstp/interface": {"empty array", "array"},
+	"protocols/rstp/interface/0": {"object"},
+	"protocols/rstp/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
+	"protocols/rstp/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
+	"protocols/rstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/rstp/interface/0/edge/0": {"number", "object", "string"},
+	"protocols/rstp/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/rstp/interface/0/name": {"number", "string"},
+	"protocols/rstp/interface/0/no-root-port/0": {"number", "object", "string"},
+	"protocols/rstp/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/vstp": {"empty object", "flag", "object"},
+	"protocols/vstp/bpdu-block-on-edge": {"empty object", "flag", "object", "true"},
+	"protocols/vstp/interface": {"empty array", "array"},
+	"protocols/vstp/interface/0": {"object"},
+	"protocols/vstp/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
+	"protocols/vstp/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
+	"protocols/vstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/vstp/interface/0/edge/0": {"number", "object", "string"},
+	"protocols/vstp/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/vstp/interface/0/name": {"number", "string"},
+	"protocols/vstp/interface/0/no-root-port/0": {"number", "object", "string"},
+	"protocols/vstp/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/vstp/vlan": {"empty array", "array"},
+	"protocols/vstp/vlan/0": {"object"},
+	"protocols/vstp/vlan/0/name": {"number", "string"},
+	"protocols/vstp/vlan/0/interface": {"empty array", "array"},
+	"protocols/vstp/vlan/0/interface/0": {"object"},
+	"protocols/vstp/vlan/0/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
+	"protocols/vstp/vlan/0/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
+	"protocols/vstp/vlan/0/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/vstp/vlan/0/interface/0/edge/0": {"number", "object", "string"},
+	"protocols/vstp/vlan/0/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/vstp/vlan/0/interface/0/name": {"number", "string"},
+	"protocols/vstp/vlan/0/interface/0/no-root-port/0": {"number", "object", "string"},
+	"protocols/vstp/vlan/0/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system": {"empty object", "flag", "object"},
+	"system/services": {"empty object", "flag", "object"},
+	"system/services/finger/0": {"number", "object", "string"},
+	"system/services/finger": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/ftp/0": {"number", "object", "string"},
+	"system/services/ftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/rest": {"empty object", "flag", "object"},
+	"system/services/rest/http/0": {"number", "object", "string"},
+	"system/services/rest/http": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/rlogin/0": {"number", "object", "string"},
+	"system/services/rlogin": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/telnet/0": {"number", "object", "string"},
+	"system/services/telnet": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/tftp/0": {"number", "object", "string"},
+	"system/services/tftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/tftp-server/0": {"number", "object", "string"},
+	"system/services/tftp-server": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/web-management/0": {"number", "object", "string"},
+	"system/services/web-management": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/xnm-clear-text/0": {"number", "object", "string"},
+	"system/services/xnm-clear-text": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"vlans": {"empty object", "flag", "object"},
+	"vlans/vlan": {"empty array", "array"},
+	"vlans/vlan/0": {"object"},
+	"vlans/vlan/0/forwarding-options": {"empty object", "flag", "object"},
+	"vlans/vlan/0/forwarding-options/dhcp-security": {"empty object", "flag", "object"},
+	"vlans/vlan/0/forwarding-options/dhcp-security/arp-inspection/0": {"number", "object", "string"},
+	"vlans/vlan/0/forwarding-options/dhcp-security/arp-inspection": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"vlans/vlan/0/forwarding-options/dhcp-security/ip-source-guard/0": {"number", "object", "string"},
+	"vlans/vlan/0/forwarding-options/dhcp-security/ip-source-guard": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"vlans/vlan/0/l3-interface/0": {"number", "object", "string"},
+	"vlans/vlan/0/l3-interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"vlans/vlan/0/name": {"number", "string"},
+	"vlans/vlan/0/vlan-id": {"number", "string"},
 }
 
-_unreadable_member("key", v) if {
-	not is_array(v)
-	not is_object(v)
-	not _ident_ok(v)
+# entries that the rules find by an identifier: path -> the keys that can carry it
+_entry_identifiers := {
+	"access/profile/0": ["name"],
+	"forwarding-options/storm-control-profiles/0": ["name"],
+	"interfaces/interface/0": ["name"],
+	"interfaces/interface/0/member/0": ["name"],
+	"interfaces/interface-range/0": ["name"],
+	"interfaces/interface-range/0/member/0": ["name"],
+	"protocols/dot1x/authenticator/interface/0": ["name"],
+	"protocols/igmp-snooping/vlan/0": ["name"],
+	"protocols/mld-snooping/vlan/0": ["name"],
+	"protocols/mstp/interface/0": ["name"],
+	"protocols/oam/ethernet/link-fault-management/interface/0": ["name"],
+	"protocols/rstp/interface/0": ["name"],
+	"protocols/vstp/interface/0": ["name"],
+	"protocols/vstp/vlan/0/interface/0": ["name"],
+	"vlans/vlan/0": ["name"],
 }
 
-_unreadable_member("key", v) if v == {}
+# objects the rules read under every key: pattern -> {step: the keys it leaves out}
+_any_key_steps := {}
 
-_unreadable_member("key", v) if v == []
+_level_2 := _below(_level_1)
 
-_unreadable_element(x, v) if {
-	v == null
-	count(x) != 1
-}
+_level_3 := _below(_level_2)
 
-_unreadable_element(_, v) if is_boolean(v)
+_level_4 := _below(_level_3)
 
-_unreadable_element(_, v) if v == ""
+_level_5 := _below(_level_4)
 
-_unreadable_element(_, v) if {
-	is_object(v)
-	not _cfg_has_value(v)
-}
+_level_6 := _below(_level_5)
 
-_unreadable_element(x, v) if {
-	v != null
-	not is_object(v)
-	some w in x
-	is_object(w)
-}
+_level_7 := _below(_level_6)
 
-_ident_ok(v) if {
-	is_string(v)
-	v != ""
-}
+_level_8 := _below(_level_7)
 
-# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
-# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
-# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
-# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"authentication-order", "authentication-server", "destination-address", "input-list", "member", "protocol-version", "source-address", "trusted-key"}
+_level_9 := _below(_level_8)
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	count(p) > 0
-	not _in_attr(p)
-	p[count(p) - 1] in _value_list_keys
-	is_array(x)
-	some i, v in x
-	not _value_ok(v)
-	not _flag_null(p, x, v)
-}
+_level_10 := _below(_level_9)
 
-# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
-# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
-# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
-_flag_null_keys := {"infinity"}
-
-_flag_null_parents := {"source-nat", "protocols", "family"}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	p[count(p) - 1] in _flag_null_keys
-}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	_parent_key(p) in _flag_null_parents
-}
-
-_parent_key(p) := ks[count(ks) - 1] if {
-	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
-	count(ks) > 0
-}
-
-_value_ok(v) if {
-	is_string(v)
-	v != ""
-}
-
-_value_ok(v) if is_number(v)
-
-_value_ok(v) if {
-	is_object(v)
-	_ident_ok(object.get(v, "name", null))
-}
-
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "list_name", null))
-}
-
-# route-filter and source-address-filter entries carry their prefix as "address"
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "address", null))
-}
-
-_ident_ok(v) if is_number(v)
-
-# an object has a leaf that is not null
-_cfg_has_value(v) if {
-	walk(v, [_, y])
-	not is_object(y)
-	not is_array(y)
-	y != null
-}
-
-_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+_read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _level_5, _level_6, _level_7, _level_8, _level_9, _level_10]; some x in level]
 
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
-	is_object(_cfg.system)
-	count(object.keys(_cfg.system)) > 0
+	_has_statement(_at(["system"]))
 }
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
+} | _hidden_by_ranges(reads)
+
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
+
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
+
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
+	is_object(x)
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
+}
+
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
+}
+
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	walk(g, [p, v])
+	_says_something(p, v)
+	not _switched_off(g, p)
+}
+
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. Only a rule that expands ranges itself
+# can read one: every range where the module reads member-range, else one that lists its members by name and shares none of them with
+# an interface entry or another range (the statements of all of them belong together).
+_hidden_by_ranges(reads) := {name |
+	_overlap_interfaces(reads)
+	some r in _cfg.interfaces["interface-range"]
+	is_object(r)
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	not _expanded(reads, r)
+} | {"interface-range (unreadable)" |
+	_overlap_interfaces(reads)
+	some k, rs in _cfg.interfaces
+	k == "interface-range"
+	not _ranges_readable(rs)
+}
+
+_overlap_interfaces(reads) if {
+	some read in reads
+	_overlap("interfaces/interface", read)
+}
+
+_ranges_readable(rs) if {
+	is_array(rs)
+	every r in rs { is_object(r) }
+}
+
+_expanded(reads, r) if {
+	"interfaces/interface-range/0/member-range" in object.keys(_read_shapes)
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	spans := object.get(r, "member-range", [])
+	is_array(spans)
+	every s in spans { _span_on_one_card(s) }
+}
+
+_expanded(reads, r) if {
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	not "member-range" in object.keys(r)
+	members := object.get(r, "member", [])
+	is_array(members)
+	every m in members { _plain_member(m) }
+}
+
+# ge-0/0/5 to ge-0/0/10; a span over more than one card or slot is not expanded by any rule
+_span_on_one_card(s) if {
+	first := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "name", object.get(s, "list_name", null)), 1)
+	last := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "end-range", null), 1)
+	first[0][1] == last[0][1]
+}
+
+_plain_member(m) if {
+	name := object.get(m, "name", null)
+	is_string(name)
+	not regex.match(`[*?\[\]{}<>]`, name)
+	not _interface_named(name)
+	count([1 | some r in _ranges_in_force; some other in r.member; other.name == name]) == 1
+	every r in _ranges_in_force { _lists_members_by_name(r) }
+}
+
+_ranges_in_force := [r | some r in _cfg.interfaces["interface-range"]; not _entry_inactive(r)]
+
+# a range that could cover any interface makes every other one uncertain
+_lists_members_by_name(r) if {
+	not "member-range" in object.keys(r)
+	every m in object.get(r, "member", []) {
+		is_string(m.name)
+		not regex.match(`[*?\[\]{}<>]`, m.name)
+	}
+}
+
+_interface_named(name) if {
+	some e in _cfg.interfaces.interface
+	e.name == name
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
+	not is_object(v)
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
+}
+
+_switched_off(o, p) if {
+	some i, k in p
+	_inactive_step(o, array.slice(p, 0, i), k)
+}
+
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
+
+_group_step(k) := k if is_string(k)
+
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -321,10 +737,11 @@ _na_evidence if _full
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
 # ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
-# configured, so the value is undefined.
+# configured, so the value is undefined; nor is a list whose entries are all inactive.
 _get(obj, path) := v if {
 	v := object.get(obj, path, null)
 	v != null
+	not _all_inactive(v)
 	every i in numbers.range(0, count(path) - 1) {
 		not _inactive_step(obj, array.slice(path, 0, i), path[i])
 	}
@@ -335,6 +752,32 @@ _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat
 _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
 
 _at(path) := _get(_cfg, path)
+
+# The statements of an object that are in force: its keys without "@" attributes, without deactivated statements and without
+# lists whose entries are all deactivated. Every rule that asks WHICH keys an object has asks here; the gate then requires
+# each of those values to be readable, so a null or empty value is not taken for a statement.
+_active_keys(o) := {k |
+	some k in object.keys(o)
+	not startswith(k, "@")
+	not startswith(k, "inactive:")
+	not _inactive_step(o, [], k)
+	not _all_inactive(o[k])
+}
+
+_all_inactive(v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v {
+		is_object(e)
+		_entry_inactive(e)
+	}
+}
+
+# the object holds at least one statement with a value
+_has_statement(o) if {
+	some k in _active_keys(o)
+	not o[k] in [null, false, "", []]
+}
 
 # a Junos presence flag: [null] in display json (true / {} also accepted)
 _flagval(v) if v == [null]
@@ -475,7 +918,7 @@ _users := _entries(["system", "login", "user"])
 
 # every account is assigned a login class (a configured class or a Junos predefined class)
 _users_have_class if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		cl := _str_in(u, ["class"])
 		cl in (_class_names | _builtin_classes)
@@ -590,7 +1033,7 @@ _ntp_servers := _entries(["system", "ntp", "server"])
 
 _ntp_keys := _entries(["system", "ntp", "authentication-key"])
 
-_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+_ntp_trusted := {sprintf("%v", [k]) | some k in _get(_cfg, ["system", "ntp", "trusted-key"])}
 
 # every NTP server is authenticated with a trusted key of an allowed type
 _ntp_authenticated(types) if {
@@ -603,6 +1046,13 @@ _ntp_authenticated(types) if {
 		_str_in(key, ["type"]) in types
 	}
 }
+
+# class-of-service interfaces: {"interface": [...]} in display json, or the list itself in the simplified form
+_cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := [] if _at(["class-of-service", "interfaces"]) == [null]
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
@@ -796,9 +1246,14 @@ _storm_ok(n) if {
 	units := [e | some i in _if_objs(n); some u in _units(i); e := _esw(u)]
 	count(units) > 0
 	every e in units {
-		_storm_profile_ok(_str_in(e, ["storm-control"]))
+		_storm_profile_ok(_storm_profile(e))
 	}
 }
+
+# storm-control <profile> is {"profile-name": ...} in display json, the name itself in the simplified form
+_storm_profile(e) := p if {
+	p := _str_in(e, ["storm-control", "profile-name"])
+} else := _str_in(e, ["storm-control"])
 
 _storm_profile_ok(p) if p == "default"
 
@@ -826,7 +1281,9 @@ _oam_or_lag(n) if {
 
 _oam_or_lag(n) if {
 	some i in _if_objs(n)
-	startswith(_str_in(i, ["ether-options", "802.3ad", "bundle"]), "ae")
+	some opts in ["ether-options", "gigether-options"] # the statement 802.3ad is ieee-802.3ad in display json
+	some lag in ["ieee-802.3ad", "802.3ad"]
+	startswith(_str_in(i, [opts, lag, "bundle"]), "ae")
 }
 
 _oam_or_lag(n) if {
@@ -938,6 +1395,9 @@ missing_r_juex_l2_000010 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000010 := _hidden_in_groups({"system/services/finger", "system/services/ftp", "system/services/rest/http", "system/services/rlogin", "system/services/telnet", "system/services/tftp", "system/services/tftp-server", "system/services/web-management", "system/services/xnm-clear-text"})
+
 r_juex_l2_000010 if {
 	count(missing_r_juex_l2_000010) == 0
 	_full
@@ -951,6 +1411,7 @@ r_juex_l2_000010 if {
 	not _set(["system", "services", "rest", "http"])
 	not _set(["system", "services", "web-management"])
 	input.attest.unnecessary_services_disabled == true
+	count(groups_r_juex_l2_000010) == 0
 }
 
 status_r_juex_l2_000010 := "Open" if not _config_readable
@@ -968,6 +1429,8 @@ else := "JUEX-L2-000010: Not_a_Finding" if r_juex_l2_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000010", concat(", ", missing_r_juex_l2_000010)]) if count(missing_r_juex_l2_000010) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000010", concat(", ", sort([g | some g in groups_r_juex_l2_000010]))]) if count(groups_r_juex_l2_000010) > 0
+
 else := "JUEX-L2-000010: check failed — finger, ftp, rlogin, telnet, xnm-clear-text, tftp, rest http and web-management (J-Web) must not be enabled (an inactive stanza is not enabled); and input.attest.unnecessary_services_disabled must be true (no other unnecessary service is enabled)"
 
 finding_r_juex_l2_000010 := {
@@ -982,16 +1445,21 @@ finding_r_juex_l2_000010 := {
 
 # JUEX-L2-000020 | V-253949 | CAT I | machine
 # reads: protocols.dot1x.authenticator, access.radius-server / profile
-missing_r_juex_l2_000020 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_l2_000020 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_l2_000020 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000020 := _hidden_in_groups({"access/profile", "access/radius-server", "protocols/dot1x/authenticator/authentication-profile-name", "protocols/dot1x/authenticator/interface", "protocols/dot1x/authenticator/static"})
+
 r_juex_l2_000020 if {
 	count(missing_r_juex_l2_000020) == 0
+	_full
 	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_endpoint_auth(n)
 	}
+	count(groups_r_juex_l2_000020) == 0
 }
 
 default fna_r_juex_l2_000020 := false
@@ -1021,6 +1489,8 @@ else := "JUEX-L2-000020: Not_a_Finding" if r_juex_l2_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000020", concat(", ", missing_r_juex_l2_000020)]) if count(missing_r_juex_l2_000020) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000020", concat(", ", sort([g | some g in groups_r_juex_l2_000020]))]) if count(groups_r_juex_l2_000020) > 0
+
 else := "JUEX-L2-000020: check failed — every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry"
 
 finding_r_juex_l2_000020 := {
@@ -1039,10 +1509,14 @@ missing_r_juex_l2_000030 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000030 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000030 := _hidden_in_groups({"protocols/mvrp"})
+
 r_juex_l2_000030 if {
 	count(missing_r_juex_l2_000030) == 0
 	_full
 	not _set(["protocols", "mvrp"])
+	count(groups_r_juex_l2_000030) == 0
 }
 
 status_r_juex_l2_000030 := "Open" if not _config_readable
@@ -1059,6 +1533,8 @@ detail_r_juex_l2_000030 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000030: Not_a_Finding" if r_juex_l2_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000030", concat(", ", missing_r_juex_l2_000030)]) if count(missing_r_juex_l2_000030) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000030", concat(", ", sort([g | some g in groups_r_juex_l2_000030]))]) if count(groups_r_juex_l2_000030) > 0
 
 else := "JUEX-L2-000030: check failed — MVRP (the only dynamic VLAN registration protocol on Junos; it has no message authentication) must not be configured"
 
@@ -1082,7 +1558,7 @@ r_juex_l2_000040 if {
 	count(missing_r_juex_l2_000040) == 0
 	count(_entries(["class-of-service", "schedulers"])) > 0
 	count(_entries(["class-of-service", "scheduler-maps"])) > 0
-	some ci in _entries(["class-of-service", "interfaces"])
+	some ci in _cos_interfaces
 	_str_in(ci, ["scheduler-map"])
 	input.attest.qos_policy_meets_mission_priorities == true
 }
@@ -1204,16 +1680,21 @@ finding_r_juex_l2_000060 := {
 
 # JUEX-L2-000070 | V-253954 | CAT II | machine
 # reads: protocols.dot1x.authenticator, access.radius-server / profile
-missing_r_juex_l2_000070 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_l2_000070 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_l2_000070 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000070 := _hidden_in_groups({"access/profile", "access/radius-server", "protocols/dot1x/authenticator/authentication-profile-name", "protocols/dot1x/authenticator/interface", "protocols/dot1x/authenticator/static"})
+
 r_juex_l2_000070 if {
 	count(missing_r_juex_l2_000070) == 0
+	_full
 	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_endpoint_auth(n)
 	}
+	count(groups_r_juex_l2_000070) == 0
 }
 
 default fna_r_juex_l2_000070 := false
@@ -1242,6 +1723,8 @@ else := "JUEX-L2-000070: Not_Applicable — user-facing access interface (declar
 else := "JUEX-L2-000070: Not_a_Finding" if r_juex_l2_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000070", concat(", ", missing_r_juex_l2_000070)]) if count(missing_r_juex_l2_000070) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000070", concat(", ", sort([g | some g in groups_r_juex_l2_000070]))]) if count(groups_r_juex_l2_000070) > 0
 
 else := "JUEX-L2-000070: check failed — every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry"
 
@@ -1558,17 +2041,22 @@ finding_r_juex_l2_000140 := {
 
 # JUEX-L2-000150 | V-253962 | CAT III | machine+attestation
 # reads: interfaces ... ethernet-switching.storm-control, forwarding-options.storm-control-profiles
-missing_r_juex_l2_000150 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_l2_000150 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_l2_000150 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000150 := _hidden_in_groups({"forwarding-options/storm-control-profiles", "interfaces/interface", "interfaces/interface-range"})
+
 r_juex_l2_000150 if {
 	count(missing_r_juex_l2_000150) == 0
+	_full
 	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_storm_ok(n)
 	}
 	input.attest.storm_control_thresholds_appropriate == true
+	count(groups_r_juex_l2_000150) == 0
 }
 
 default fna_r_juex_l2_000150 := false
@@ -1598,6 +2086,8 @@ else := "JUEX-L2-000150: Not_a_Finding" if r_juex_l2_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000150", concat(", ", missing_r_juex_l2_000150)]) if count(missing_r_juex_l2_000150) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000150", concat(", ", sort([g | some g in groups_r_juex_l2_000150]))]) if count(groups_r_juex_l2_000150) > 0
+
 else := "JUEX-L2-000150: check failed — every ethernet-switching unit of each declared user-facing interface must apply a storm-control profile (configured with a bandwidth level/percentage for all traffic, broadcast not excluded, or the default profile); and input.attest.storm_control_thresholds_appropriate must be true (the storm-control thresholds suit the target network)"
 
 finding_r_juex_l2_000150 := {
@@ -1612,17 +2102,22 @@ finding_r_juex_l2_000150 := {
 
 # JUEX-L2-000160 | V-253963 | CAT III | machine
 # reads: protocols.igmp-snooping/mld-snooping vlan[], vlans.vlan[]
-missing_r_juex_l2_000160 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_l2_000160 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_l2_000160 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000160 := _hidden_in_groups({"protocols/igmp-snooping/vlan", "protocols/mld-snooping/vlan", "vlans/vlan"})
+
 r_juex_l2_000160 if {
 	count(missing_r_juex_l2_000160) == 0
+	_full
 	count(_vlans) > 0
 	every v in _vlans {
 		some p in ["igmp-snooping", "mld-snooping"]
 		_snoop_covers(p, _name(v))
 	}
+	count(groups_r_juex_l2_000160) == 0
 }
 
 status_r_juex_l2_000160 := "Open" if not _config_readable
@@ -1639,6 +2134,8 @@ detail_r_juex_l2_000160 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000160: Not_a_Finding" if r_juex_l2_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000160", concat(", ", missing_r_juex_l2_000160)]) if count(missing_r_juex_l2_000160) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000160", concat(", ", sort([g | some g in groups_r_juex_l2_000160]))]) if count(groups_r_juex_l2_000160) > 0
 
 else := "JUEX-L2-000160: check failed — every VLAN must be covered by igmp-snooping or mld-snooping (vlan all, or the VLAN by name)"
 
@@ -1762,10 +2259,14 @@ missing_r_juex_l2_000190 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000190 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000190 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range", "protocols/dot1x/authenticator/interface", "vlans/vlan"})
+
 r_juex_l2_000190 if {
 	count(missing_r_juex_l2_000190) == 0
 	_full
 	_disabled_access_ok
+	count(groups_r_juex_l2_000190) == 0
 }
 
 status_r_juex_l2_000190 := "Open" if not _config_readable
@@ -1782,6 +2283,8 @@ detail_r_juex_l2_000190 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000190: Not_a_Finding" if r_juex_l2_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000190", concat(", ", missing_r_juex_l2_000190)]) if count(missing_r_juex_l2_000190) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000190", concat(", ", sort([g | some g in groups_r_juex_l2_000190]))]) if count(groups_r_juex_l2_000190) > 0
 
 else := "JUEX-L2-000190: check failed — every disabled access interface not configured for 802.1X must be only in the declared unused VLAN, and that VLAN must not be on any trunk"
 
@@ -1801,6 +2304,9 @@ missing_r_juex_l2_000200 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000200 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000200 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range", "vlans/vlan"})
+
 r_juex_l2_000200 if {
 	count(missing_r_juex_l2_000200) == 0
 	count(_decl_list("l2_control_vlans")) > 0
@@ -1810,6 +2316,7 @@ r_juex_l2_000200 if {
 			not _member_in_list(m, _decl_list("l2_control_vlans"))
 		}
 	}
+	count(groups_r_juex_l2_000200) == 0
 }
 
 default fna_r_juex_l2_000200 := false
@@ -1839,6 +2346,8 @@ else := "JUEX-L2-000200: Not_a_Finding" if r_juex_l2_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000200", concat(", ", missing_r_juex_l2_000200)]) if count(missing_r_juex_l2_000200) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000200", concat(", ", sort([g | some g in groups_r_juex_l2_000200]))]) if count(groups_r_juex_l2_000200) > 0
+
 else := "JUEX-L2-000200: check failed — no access interface may be a member of a declared L2 control-traffic VLAN"
 
 finding_r_juex_l2_000200 := {
@@ -1857,6 +2366,9 @@ missing_r_juex_l2_000210 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000210 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000210 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range", "vlans/vlan"})
+
 r_juex_l2_000210 if {
 	count(missing_r_juex_l2_000210) == 0
 	count(_trunk_units) > 0
@@ -1864,6 +2376,7 @@ r_juex_l2_000210 if {
 	every x in _trunk_units {
 		_trunk_default_ok(x)
 	}
+	count(groups_r_juex_l2_000210) == 0
 }
 
 default fna_r_juex_l2_000210 := false
@@ -1875,6 +2388,7 @@ fna_r_juex_l2_000210 if {
 		is_array(_units(i))
 	}
 	count(_trunk_units) == 0
+	count(groups_r_juex_l2_000210) == 0
 }
 
 status_r_juex_l2_000210 := "Open" if not _config_readable
@@ -1896,6 +2410,8 @@ else := "JUEX-L2-000210: Not_a_Finding" if r_juex_l2_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000210", concat(", ", missing_r_juex_l2_000210)]) if count(missing_r_juex_l2_000210) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000210", concat(", ", sort([g | some g in groups_r_juex_l2_000210]))]) if count(groups_r_juex_l2_000210) > 0
+
 else := "JUEX-L2-000210: check failed — trunks not declared as needing the default VLAN must not carry it (default, VLAN 1 or all)"
 
 finding_r_juex_l2_000210 := {
@@ -1914,12 +2430,16 @@ missing_r_juex_l2_000220 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000220 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000220 := _hidden_in_groups({"vlans/vlan"})
+
 r_juex_l2_000220 if {
 	count(missing_r_juex_l2_000220) == 0
 	_full
 	every v in _vlans {
 		not _default_l3(v)
 	}
+	count(groups_r_juex_l2_000220) == 0
 }
 
 status_r_juex_l2_000220 := "Open" if not _config_readable
@@ -1937,6 +2457,8 @@ else := "JUEX-L2-000220: Not_a_Finding" if r_juex_l2_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000220", concat(", ", missing_r_juex_l2_000220)]) if count(missing_r_juex_l2_000220) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000220", concat(", ", sort([g | some g in groups_r_juex_l2_000220]))]) if count(groups_r_juex_l2_000220) > 0
+
 else := "JUEX-L2-000220: check failed — the default VLAN (default / vlan-id 1) must not have an l3-interface (management access)"
 
 finding_r_juex_l2_000220 := {
@@ -1951,16 +2473,21 @@ finding_r_juex_l2_000220 := {
 
 # JUEX-L2-000230 | V-253970 | CAT II | machine
 # reads: interfaces[].unit[].family.ethernet-switching.interface-mode
-missing_r_juex_l2_000230 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_l2_000230 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_l2_000230 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000230 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range"})
+
 r_juex_l2_000230 if {
 	count(missing_r_juex_l2_000230) == 0
+	_full
 	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_no_trunk(n)
 	}
+	count(groups_r_juex_l2_000230) == 0
 }
 
 default fna_r_juex_l2_000230 := false
@@ -1990,6 +2517,8 @@ else := "JUEX-L2-000230: Not_a_Finding" if r_juex_l2_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000230", concat(", ", missing_r_juex_l2_000230)]) if count(missing_r_juex_l2_000230) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000230", concat(", ", sort([g | some g in groups_r_juex_l2_000230]))]) if count(groups_r_juex_l2_000230) > 0
+
 else := "JUEX-L2-000230: check failed — no declared user-facing interface may be configured as a trunk"
 
 finding_r_juex_l2_000230 := {
@@ -2008,10 +2537,14 @@ missing_r_juex_l2_000240 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000240 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000240 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range", "vlans/vlan"})
+
 r_juex_l2_000240 if {
 	count(missing_r_juex_l2_000240) == 0
 	_full
 	count(_native_ids) == 0
+	count(groups_r_juex_l2_000240) == 0
 }
 
 r_juex_l2_000240 if {
@@ -2023,6 +2556,7 @@ r_juex_l2_000240 if {
 		_vlan_id(v) == id
 	}
 	input.attest.native_vlan_ids_unique == true
+	count(groups_r_juex_l2_000240) == 0
 }
 
 status_r_juex_l2_000240 := "Open" if not _config_readable
@@ -2039,6 +2573,8 @@ detail_r_juex_l2_000240 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000240: Not_a_Finding" if r_juex_l2_000240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000240", concat(", ", missing_r_juex_l2_000240)]) if count(missing_r_juex_l2_000240) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000240", concat(", ", sort([g | some g in groups_r_juex_l2_000240]))]) if count(groups_r_juex_l2_000240) > 0
 
 else := "JUEX-L2-000240: check failed — no native-vlan-id on trunks, or each native VLAN is configured, is not VLAN 1, and is attested unique"
 
@@ -2058,6 +2594,9 @@ missing_r_juex_l2_000250 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_l2_000250 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_l2_000250 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range", "vlans/vlan"})
+
 r_juex_l2_000250 if {
 	count(missing_r_juex_l2_000250) == 0
 	_full
@@ -2066,6 +2605,7 @@ r_juex_l2_000250 if {
 			not _unit_in_vlan_id(x[2], id)
 		}
 	}
+	count(groups_r_juex_l2_000250) == 0
 }
 
 status_r_juex_l2_000250 := "Open" if not _config_readable
@@ -2082,6 +2622,8 @@ detail_r_juex_l2_000250 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000250: Not_a_Finding" if r_juex_l2_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000250", concat(", ", missing_r_juex_l2_000250)]) if count(missing_r_juex_l2_000250) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-L2-000250", concat(", ", sort([g | some g in groups_r_juex_l2_000250]))]) if count(groups_r_juex_l2_000250) > 0
 
 else := "JUEX-L2-000250: check failed — no access interface may be in a VLAN configured as native on any trunk"
 

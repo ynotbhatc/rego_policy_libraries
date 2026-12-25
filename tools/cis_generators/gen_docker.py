@@ -121,7 +121,7 @@ def img(path, value):
 
 def host_ns(cid, kw, what, field):
     return per(cid, kw, f"containers must not share the host's {what} namespace", "containers",
-               [[f"is_string(c.HostConfig.{field})", f'c.HostConfig.{field} != "host"']], con(0, f"HostConfig/{field}", "host"))
+               [[f"is_string(c.HostConfig.{field})", f'lower(trim_space(c.HostConfig.{field})) != "host"']], con(0, f"HostConfig/{field}", "host"))
 
 
 C = [
@@ -173,10 +173,11 @@ C = [
     daemon("2.4", "iptables", "the daemon must keep managing iptables rules",
            ['_d("iptables", true) == true'], rep("/docker/daemon/iptables", False)),
     fact("2.5", "insecure registries", "insecure registries must not be configured beyond loopback",
-         ["_daemon_collected", f"is_object({D}.info.RegistryConfig)"], "docker.daemon / docker.info.RegistryConfig",
+         ["_daemon_collected", f"is_array({D}.info.RegistryConfig.InsecureRegistryCIDRs)",
+          f"is_object({D}.info.RegistryConfig.IndexConfigs)"], "docker.daemon / docker.info.RegistryConfig",
          ['count(_as_list(_d("insecure-registries", []))) == 0',
-          f'every r in _as_list(object.get({D}.info.RegistryConfig, "InsecureRegistryCIDRs", [])) {{ r in _loopback_cidrs }}',
-          f'every _, x in object.get({D}.info.RegistryConfig, "IndexConfigs", {{}}) {{ object.get(x, "Secure", null) == true }}'],
+          f"every r in {D}.info.RegistryConfig.InsecureRegistryCIDRs {{ r in _loopback_cidrs }}",
+          f'every _, x in {D}.info.RegistryConfig.IndexConfigs {{ object.get(x, "Secure", null) == true }}'],
          rep("/docker/info/RegistryConfig/InsecureRegistryCIDRs/-", "10.0.0.0/8"), rm("/docker/info/RegistryConfig")),
     info("2.6", "aufs", "the storage driver must not be aufs", "Driver", "string",
          [f'lower({D}.info.Driver) != "aufs"'], rep("/docker/info/Driver", "aufs")),
@@ -205,10 +206,10 @@ C = [
            ['_d("cgroup-parent", "") == ""'], rep("/docker/daemon/cgroup-parent", "/custom"),
            ok2=attested("cgroup_parent_reviewed")),
     daemon("2.12", "base device size", "the devicemapper base device size must not be overridden",
-           ['every o in _as_list(_d("storage-opts", [])) { not startswith(lower(trim_space(o)), "dm.basesize") }'],
+           ['every o in _texts(_d("storage-opts", [])) { not startswith(lower(trim_space(o)), "dm.basesize") }'],
            rep("/docker/daemon/storage-opts", ["dm.basesize=50G"])),
     daemon("2.13", "authorization", "an authorization plugin must be configured for client commands",
-           ['count(_as_list(_d("authorization-plugins", []))) > 0'], rep("/docker/daemon/authorization-plugins", [])),
+           ['count(_texts(_d("authorization-plugins", []))) > 0'], rep("/docker/daemon/authorization-plugins", [])),
     info("2.14", "remote logging", "the daemon must use a remote logging driver or central log shipping must be attested",
          "LoggingDriver", "string", [f"lower({D}.info.LoggingDriver) in _remote_log_drivers"],
          rep("/docker/info/LoggingDriver", "json-file"), ok2=attested("central_logging_configured")),
@@ -260,7 +261,7 @@ C = [
         "images_scanned_and_rebuilt"),
     per("4.5", "healthcheck", "every image must define a health check", "images",
         [["is_array(i.Config.Healthcheck.Test)", "count(i.Config.Healthcheck.Test) > 0",
-          'upper(i.Config.Healthcheck.Test[0]) != "NONE"']], [{"op": "remove", "path": "/docker/images/0/Config/Healthcheck"}]),
+          'upper(i.Config.Healthcheck.Test[0]) in {"CMD", "CMD-SHELL"}']], [{"op": "remove", "path": "/docker/images/0/Config/Healthcheck"}]),
     per("4.6", "update instructions", "an image build step must not refresh the package index without installing in the same step",
         "images", [["is_array(i.history)", "every h in i.history { not _update_alone(h) }"]],
         img("history/-", "/bin/sh -c apt-get update")),
@@ -289,7 +290,7 @@ C = [
     per("5.5", "privileged containers", "containers must not run privileged", "containers",
         [["c.HostConfig.Privileged == false"]], con(0, "HostConfig/Privileged", True)),
     per("5.6", "sensitive host", "containers must not mount sensitive host system directories read-write", "containers",
-        [["is_array(c.Mounts)", "every m in c.Mounts { not _sensitive_mount(m) }"]],
+        [["is_array(c.Mounts)", "every m in c.Mounts { _mount_readable(m); not _sensitive_mount(m) }"]],
         con(0, "Mounts/-", {"Type": "bind", "Source": "/etc", "Destination": "/host/etc", "RW": True, "Propagation": "rprivate"})),
     per("5.7", "sshd", "running containers must not run an SSH server", "containers",
         [["is_array(c.runtime.processes)", "every p in c.runtime.processes { not _is_sshd(p) }"]],
@@ -316,14 +317,14 @@ C = [
     host_ns("5.16", "process namespace", "process", "PidMode"),
     host_ns("5.17", "ipc namespace", "IPC", "IpcMode"),
     per("5.18", "host devices", "containers must not be given host devices outside the allowed list", "containers",
-        [["is_object(c.HostConfig)", 'every d in _as_list(object.get(c.HostConfig, "Devices", [])) { d.PathOnHost in _allowed_devices }']],
+        [["is_object(c.HostConfig)", 'every d in _as_list(c.HostConfig.Devices) { d.PathOnHost in _allowed_devices }']],
         con(0, "HostConfig/Devices", [{"PathOnHost": "/dev/sda", "PathInContainer": "/dev/sda", "CgroupPermissions": "rwm"}])),
     per("5.19", "default ulimit", "containers must not override ulimits unless the overrides are attested as reviewed",
-        "containers", [["is_object(c.HostConfig)", 'count(_as_list(object.get(c.HostConfig, "Ulimits", []))) == 0'],
+        "containers", [["is_object(c.HostConfig)", 'count(_as_list(c.HostConfig.Ulimits)) == 0'],
                        ["is_object(c.HostConfig)", f"{D}.attest.container_ulimit_overrides_reviewed == true"]],
         con(0, "HostConfig/Ulimits", [{"Name": "nofile", "Soft": 1024, "Hard": 2048}])),
     per("5.20", "mount propagation", "container mounts must not use shared propagation", "containers",
-        [["is_array(c.Mounts)", 'every m in c.Mounts { not lower(object.get(m, "Propagation", "")) in {"shared", "rshared"} }']],
+        [["is_array(c.Mounts)", 'every m in c.Mounts { m.Propagation in {"", "private", "rprivate", "slave", "rslave"} }']],
         con(0, "Mounts/0/Propagation", "shared")),
     host_ns("5.21", "uts namespace", "UTS", "UTSMode"),
     per("5.22", "seccomp profile", "containers must not run with seccomp unconfined", "containers",
@@ -333,7 +334,7 @@ C = [
         [['c.HostConfig.CgroupParent == ""']], con(0, "HostConfig/CgroupParent", "/custom")),
     per("5.26", "additional privileges", "every container must run with no-new-privileges (its own option or the daemon default)",
         "containers", [["is_object(c.HostConfig)", "_nnp_on(c)"],
-                       ["is_object(c.HostConfig)", "not _nnp_off(c)", '_d("no-new-privileges", false) == true']],
+                       ["is_object(c.HostConfig)", "_nnp_unset(c)", '_d("no-new-privileges", false) == true']],
         [{"op": "add", "path": "/docker/containers/0/HostConfig/SecurityOpt", "value": ["no-new-privileges=false", "label=type:container_t"]}]),
     per("5.27", "health", "every running container must report a health status", "containers",
         [['lower(c.State.Health.Status) in {"healthy", "unhealthy", "starting"}']],
@@ -344,7 +345,7 @@ C = [
         [["is_number(c.HostConfig.PidsLimit)", "c.HostConfig.PidsLimit > 0"]], con(0, "HostConfig/PidsLimit", -1), scope="_running"),
     host_ns("5.31", "user namespaces", "user", "UsernsMode"),
     per("5.32", "docker socket", "containers must not mount the Docker socket", "containers",
-        [["is_array(c.Mounts)", "every m in c.Mounts { not _is_docker_sock(m) }"]],
+        [["is_array(c.Mounts)", "every m in c.Mounts { _mount_readable(m); not _is_docker_sock(m) }"]],
         con(0, "Mounts/-", {"Type": "bind", "Source": "/var/run/docker.sock", "Destination": "/var/run/docker.sock", "RW": True})),
     per("5.3", "selinux", "every container must run with SELinux labels", "containers",
         [["is_object(c.HostConfig)", "_nonempty(c.ProcessLabel)", "_nonempty(c.MountLabel)",
@@ -389,7 +390,8 @@ C = [
     fact("7.7", "node certificates", "the swarm node certificate lifetime must be within the allowed maximum (90 days unless set)",
          [f"is_number({D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry)"],
          "docker.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry",
-         [f"{D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry > 0",
+         [f"is_number({D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry)",
+          f"{D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry > 0",
           f"{D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry <= _max_node_cert_ns"],
          rep("/docker/info/Swarm/Cluster/Spec/CAConfig/NodeCertExpiry", 31536000000000000),
          rm("/docker/info/Swarm/Cluster/Spec/CAConfig")),
@@ -753,6 +755,7 @@ _failed := bench.compliance_report.failed_controls
 default _pct := 0
 
 _pct := round(((_total - _failed) * 100000) / _total) / 1000 if {{
+	is_number(_total)
 	_total > 0
 	not _pct_withheld
 }}
@@ -761,11 +764,13 @@ _pct := round(((_total - _failed) * 100000) / _total) / 1000 if {{
 # profile level is absent or invalid): passed + failed == total stays true, and the percentage is null with a
 # stated reason instead of 100 beside compliant == false.
 _pct := null if {{
+	is_number(_total)
 	_total > 0
 	_pct_withheld
 }}
 
 _pct_withheld if {{
+	is_number(_total)
 	_total > 0
 	_failed == 0
 	not bench.compliant
@@ -909,9 +914,16 @@ test_level_absent_is_not_selected_and_never_compliant if {{
 		r.profile.level == 2
 		r.profile.level_defaulted == true
 		r.compliant == false
+
+		# nothing is known to be in scope without a level: no recommendation counts as passed, and a report that is
+		# not compliant states failed controls (it said failed 0, passed 117 of 117 beside compliant == false)
 		r.failed_controls == r.total_controls
 		r.passed_controls == 0
-		data.cis_docker.main.compliance_report.compliance_percentage < 100 with input as inp
+
+		# the percentage is 0: nothing was passed
+		m := data.cis_docker.main.compliance_report with input as inp
+		m.compliance_percentage == 0
+		m.passed_controls + m.failed_controls == m.total_controls
 		count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED: ")]) == 1
 		not main_compliant(inp)
 	}}
@@ -920,6 +932,7 @@ test_level_absent_is_not_selected_and_never_compliant if {{
 		r.compliant == true
 		count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED")]) == 0
 	}}
+
 	# an unusable level is reported the same way, next to the per-recommendation findings
 	r := b.compliance_report with input as object.union(green, {{"cis_profile": {{"level": "2"}}}})
 	count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED: evidence invalid")]) == 1

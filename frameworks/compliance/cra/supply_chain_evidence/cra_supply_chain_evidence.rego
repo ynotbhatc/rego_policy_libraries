@@ -144,7 +144,7 @@ _deps_evidence_absent if {
 
 violation contains msg if {
 	_deps_evidence_absent
-	msg := "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none"
+	msg := "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the third-party components (dependencies.packages: name, version and vulnerabilities of each) were not collected, or not completely, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none"
 }
 
 violation contains msg if {

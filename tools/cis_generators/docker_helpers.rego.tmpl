@@ -153,8 +153,14 @@ _networks_collected if {
 	every n in input.docker.networks {
 		_nonempty(n.Name)
 		is_string(n.Driver)
+		_options_readable(n)
 	}
 }
+
+# docker prints {} or null for a network without options
+_options_readable(n) if object.get(n, "Options", null) == null
+
+_options_readable(n) if is_object(n.Options)
 
 default _containers_collected := false
 
@@ -186,6 +192,14 @@ _nonempty(s) if {
 _as_list(x) := x if is_array(x)
 
 _as_list(x) := [] if is_null(x)
+
+# a list of texts, none of them blank; undefined when an entry says nothing
+_texts(x) := xs if {
+	xs := _as_list(x)
+	every v in xs {
+		_nonempty(v)
+	}
+}
 
 _policy(name, dflt) := object.get(input, ["docker", "policy", name], dflt)
 
@@ -223,7 +237,8 @@ _strip_slash(p) := trim_right(p, "/") if p != "/"
 
 _fpath(k, _) := input.docker.files[k].path if _nonempty(input.docker.files[k].path)
 
-_fpath(k, dflt) := dflt if not _nonempty(object.get(input, ["docker", "files", k, "path"], ""))
+# the default location when no path was sent; a path of another type or a blank one names nothing
+_fpath(k, dflt) := dflt if object.get(input, ["docker", "files", k, "path"], null) == null
 
 _absent(k) if input.docker.files[k].exists == false
 
@@ -276,9 +291,18 @@ mode_readable(m) if octal(m) >= 0
 # ── daemon ───────────────────────────────────────────────────────────────────
 _d(k, dflt) := object.get(input.docker.daemon, k, dflt)
 
+# no hosts set: the daemon listens on the unix socket only. Hosts that cannot be read may hold a TCP listener.
+_daemon_tcp if not _texts(_d("hosts", []))
+
 _daemon_tcp if {
-	some h in _as_list(_d("hosts", []))
-	startswith(lower(trim_space(h)), "tcp://")
+	some h in _texts(_d("hosts", []))
+	not _local_listener(h)
+}
+
+# dockerd reads a host without a scheme ("0.0.0.0:2375", ":2375") as TCP: only these three are not
+_local_listener(h) if {
+	some scheme in ["unix://", "fd://", "npipe://"]
+	startswith(h, scheme)
 }
 
 _loopback_cidrs := {"127.0.0.0/8", "::1/128"}
@@ -358,7 +382,9 @@ _iname(i) := "unnamed image" if {
 	not _nonempty(object.get(i, "Id", ""))
 }
 
-_caps(hc, k) := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in _as_list(object.get(hc, k, []))}
+# docker inspect always prints CapAdd, CapDrop, Devices, SecurityOpt and Ulimits in HostConfig (null when unset), so a key
+# that is absent was not collected and leaves the value undefined
+_caps(hc, k) := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in xs} if xs := _texts(hc[k])
 
 _allowed_caps := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in _policy("allowed_added_capabilities", [])}
 
@@ -386,9 +412,17 @@ _under_sensitive(s) if {
 	startswith(s, concat("", [d, "/"]))
 }
 
+# docker inspect prints Source for every mount, blank only where the mount has no host path
+_mount_readable(m) if {
+	is_string(m.Source)
+	lower(m.Type) != "bind"
+}
+
+_mount_readable(m) if _nonempty(m.Source)
+
 _is_docker_sock(m) if regex.match(`(^|/)docker\.sock$`, m.Source)
 
-_is_sshd(p) if not is_string(p)
+_is_sshd(p) if not _nonempty(p)
 
 _is_sshd(p) if regex.match(`(^|[/\s])sshd([\s:]|$)`, p)
 
@@ -397,7 +431,17 @@ _bindings(c) := [b |
 	some _, bs in c.NetworkSettings.Ports
 	is_array(bs)
 	some b in bs
-] if is_object(c.NetworkSettings.Ports)
+] if {
+	is_object(c.NetworkSettings.Ports)
+	every _, bs in c.NetworkSettings.Ports {
+		_port_bindings_readable(bs)
+	}
+}
+
+# null: the port is exposed and not published
+_port_bindings_readable(null)
+
+_port_bindings_readable(bs) if is_array(bs)
 
 _host_port_ok(b) if {
 	regex.match(`^[0-9]+$`, b.HostPort)
@@ -416,30 +460,48 @@ _addr_specific(a) if {
 	not lower(trim_space(a)) in _wildcard_addrs
 }
 
-_host_ip_specific(b) if _addr_specific(b.HostIp)
+# the address the port is published on, as docker prints it: one IP address
+_host_ip_specific(b) if {
+	_addr_specific(b.HostIp)
+	some suffix in ["/32", "/128"]
+	net.cidr_is_valid(concat("", [trim_suffix(trim_prefix(b.HostIp, "["), "]"), suffix]))
+	not regex.match(`^\[?[0:.]+\]?$`, b.HostIp)
+}
 
-_secopts(c) := _as_list(object.get(c.HostConfig, "SecurityOpt", []))
+_secopts(c) := _texts(c.HostConfig.SecurityOpt)
 
-# "seccomp=unconfined", "seccomp:unconfined", "label=disable", "label:disable"
+# "seccomp=unconfined", "seccomp:unconfined", "label=disable", "label:disable"; the bare "disable" is label=disable
+_opt_is(o, "label", "disable") if lower(trim_space(o)) == "disable"
+
 _opt_is(o, k, v) if {
 	ps := regex.split(`[=:]`, lower(trim_space(o)))
 	ps[0] == k
 	ps[1] == v
 }
 
-_nnp_on(c) if {
-	some o in _secopts(c)
-	lower(trim_space(o)) == "no-new-privileges"
-}
+# What each no-new-privileges entry says. dockerd reads the bare option as true and the value after "=" (or the deprecated
+# ":") with Go's strconv.ParseBool; the last entry wins (moby daemon/daemon_unix.go, parseSecurityOpt). An entry with
+# any other value is "invalid": dockerd refuses it, so a report that carries one cannot be read as set or as unset.
+_nnp_values(c) := {_nnp_value(o) | some o in _secopts(c); contains(lower(o), "no-new-privileges")}
 
-_nnp_on(c) if {
-	some o in _secopts(c)
-	_opt_is(o, "no-new-privileges", "true")
-}
+_go_true := {"1", "t", "T", "TRUE", "true", "True"}
 
-_nnp_off(c) if {
-	some o in _secopts(c)
-	_opt_is(o, "no-new-privileges", "false")
+_go_false := {"0", "f", "F", "FALSE", "false", "False"}
+
+_nnp_spellings(values) := {concat("", ["no-new-privileges", sep, v]) | some sep in ["=", ":"]; some v in values}
+
+_nnp_value(o) := "true" if o in ({"no-new-privileges"} | _nnp_spellings(_go_true))
+
+_nnp_value(o) := "false" if o in _nnp_spellings(_go_false)
+
+_nnp_value(o) := "invalid" if not o in (({"no-new-privileges"} | _nnp_spellings(_go_true)) | _nnp_spellings(_go_false))
+
+# every entry says true: one that says otherwise beside it is a contradiction, whatever its place in the list
+_nnp_on(c) if _nnp_values(c) == {"true"}
+
+_nnp_unset(c) if {
+	is_array(_secopts(c))
+	_nnp_values(c) == set()
 }
 
 # a build step that refreshes the package index (apt, apk) without installing or upgrading in the same step

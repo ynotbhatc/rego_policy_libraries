@@ -1,0 +1,13 @@
+# Variant slsa_rows_problem__slsa_governance: first registered from enforcement/supply_chain/slsa_governance.rego (root rule _slsa_rows_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.slsa_rows_problem__slsa_governance
+
+import rego.v1
+
+_slsa_rows_problem(rows) := type_name(rows) if {
+	not is_array(rows)
+} else := sprintf("a row that is %s", [type_name(bad[0])]) if {
+	bad := [r | some r in rows; not is_object(r)]
+	count(bad) > 0
+}

@@ -11,32 +11,23 @@ enforcement/aap/naming_and_source.rego	_nm_violations	neg-call	not regex.match(_
 enforcement/terraform/sentinel_terraform.rego	_change_problem	neg-call	not is_object(object.get(change.change, "after", null))
 enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.from_port <= port
 enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.to_port >= port
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
+
+# reason: a change without a type is a finding of its own (AAC-TF-000, _change_problems "has no type"), so the plan is denied whatever the tag rule does with it
+enforcement/terraform/terraform_plan_validation.rego	_type_without_tags	neg-call	not startswith(c.type, "google_")
 
 # reason: Terraform plan semantics: the plan carries only configured attributes; an unset one has the provider's default (RDS publicly_accessible false) or a subnet-derived value that a plan cannot show; the rule reports an explicit true / the explicit statement only
-enforcement/terraform/sentinel_terraform.rego	violations	get-default	object.get(change.change.after, "type", "") == "ingress"
 enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(_after(c), "associate_public_ip_address", false) == true
 enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(_after(c), "publicly_accessible", false) == true
-enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(after, "type", "") == "ingress"
-enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(stmt, "Effect", "") == "Allow"
 
 # reason: documented as optional: the check applies when the fact is recorded; its absence is reported by the module's evidence-missing rule for the same fact, or the standard accepts its absence
-enforcement/dockerfile/sentinel_dockerfile.rego	violation_df_001	neg-in	not image_name in input.approved_base_images
 
 # reason: evaluated only when the section it reads is present (a _present(...) / is_object(...) gate in the same clause family); an absent section is reported by the module's attestation / evidence rule
-enforcement/kubernetes/sentinel_kubernetes.rego	pod_spec	neg-in	not input.kind in {"Pod", "CronJob"}
 
 
 # reason: left for the next pass: not read individually in round 3 (the classifier could not tell a guard from a hole); listed in r3-notf-frameworks.md under 'baselined, not individually proven'
 enforcement/aap/owner_scope.rego	_cs_violations	neg-call	not _cred_exempt(cred.name)
 enforcement/aap/owner_scope.rego	_cs_violations	neg-call	not _cred_exempt(cred.name)
 enforcement/aap/owner_scope.rego	_su_violations	get-default	object.get(input, ["created_by", "is_superuser"], false) == true
-enforcement/ansible/sentinel_ansible.rego	violations	neg-var	not startswith(var_value, "{{")
-enforcement/cicd/cicd_pipeline.rego	violations	neg-partial-fn	not has_required_reviewers(environment_name(job))
 
 # reason: held back: the file belongs to another round-3 agent (or is the protected enforcement/git path); not reviewed or changed here. The integrator keeps or deletes this entry when that agent's change lands (r3-notf-frameworks.md, 'hits in files I did not touch')
 enforcement/git/playbook_documentation.rego	_check_author_contact	neg-var	not contains(author, "@")
@@ -45,3 +36,33 @@ enforcement/git/playbook_documentation.rego	_check_version_format	neg-var	not re
 enforcement/git/playbook_documentation.rego	staleness_violations	to-number	month := to_number(parts[1])
 enforcement/git/playbook_documentation.rego	staleness_violations	to-number	year := to_number(parts[0])
 
+# reason: the operand is always defined: every row of the lists read here holds text, and an instruction that cannot be read is a finding of its own (evidence invalid)
+enforcement/dockerfile/sentinel_dockerfile.rego	violation_df_001	neg-in	not _image_name(image) in input.approved_base_images
+enforcement/dockerfile/sentinel_dockerfile.rego	_unpinned_sources	neg-call	not regex.match(`(^|\s)--checksum=(sha256:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(\s|$)`, add_instr.value)
+enforcement/dockerfile/sentinel_dockerfile.rego	violation_df_011	neg-partial-fn	not regex.match(`:.`, _last_segment(image))
+
+# reason: the line before binds the kind to a member of workload_kinds, so it is defined here
+enforcement/kubernetes/sentinel_kubernetes.rego	pod_spec	neg-in	not input.kind in {"Pod", "CronJob", "PodTemplate"}
+
+# reason: a container without an image text has a finding of its own in the same rule set, so the undefined case is never silent
+enforcement/kubernetes/sentinel_kubernetes.rego	violation_k8s_007	neg-call	not contains(segments[count(segments) - 1], ":")
+
+# reason: fails closed: an undefined type makes the negation true, so the rule judges the block as ingress
+
+# reason: fails closed: an undefined tag lookup makes the negation true, so the tag is reported missing
+enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not _tag_present(object.get(_after(c), "tags", {}), t)
+enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not _tag_present(object.get(_after(c), "tags_all", {}), t)
+enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not t in _tag_block_keys(_after(c))
+
+# reason: both bounds are tested as numbers on the lines before; a bound that is not a number is read as covering the port by the rule after it
+enforcement/terraform/terraform_plan_validation.rego	_rule_covers_port	cmp	rule.from_port <= port
+enforcement/terraform/terraform_plan_validation.rego	_rule_covers_port	cmp	rule.to_port >= port
+
+# reason: only for a delete or no-op, where nothing is planned; on a write a missing list is denied (PC-000)
+enforcement/provider/provider_change.rego	_unknown_paths_ok	get-default	object.get(input, "unknown_paths", null) == null
+
+# reason: config is bound on the first line of the rule, so it is defined here; a missing config is judged by the rules that need it
+enforcement/provider/provider_change.rego	deny	neg-var	not is_object(config)
+
+# reason: object.keys of a bound object; a change whose after is no object has a finding of its own (AAC-TF-000)
+enforcement/terraform/terraform_plan_validation.rego	_global_type	neg-in	not "region" in object.keys(c.change.after)

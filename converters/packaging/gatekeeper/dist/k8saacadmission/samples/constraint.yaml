@@ -6,5 +6,5 @@ spec:
   enforcementAction: deny
   match:
     kinds:
-      - apiGroups: ["", "apps", "batch"]
-        kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob", "Service", "Namespace"]
+      - apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+        kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController", "PodTemplate", "Job", "CronJob", "Service", "Ingress", "Namespace"]

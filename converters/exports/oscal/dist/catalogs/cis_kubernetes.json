@@ -3169,7 +3169,7 @@
      },
      {
       "id": "cis_kubernetes-4.2.2",
-      "title": "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
+      "title": "kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
       "props": [
        {
         "name": "label",
@@ -3195,7 +3195,7 @@
        {
         "id": "cis_kubernetes-4.2.2_stmt",
         "name": "statement",
-        "prose": "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)"
+        "prose": "kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)"
        }
       ],
       "class": "security"

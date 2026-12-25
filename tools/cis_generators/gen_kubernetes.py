@@ -333,10 +333,10 @@ C = [
             [[f'_flag_false("{KUBELET}", "anonymous-auth")'],
              [f'_unset("{KUBELET}", "anonymous-auth")', '_kcv(["authentication", "anonymous", "enabled"]) == false']],
             kcfg("authentication/anonymous/enabled", True)),
-    kubelet("4.2.2", "alwaysallow", "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
-            [[f'_nonempty_flag("{KUBELET}", "authorization-mode")', f'_fl("{KUBELET}", "authorization-mode") != "AlwaysAllow"'],
+    kubelet("4.2.2", "alwaysallow", "kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
+            [[f'_fl("{KUBELET}", "authorization-mode") == "Webhook"'],
              [f'_unset("{KUBELET}", "authorization-mode")', '_nonempty(_kcv(["authorization", "mode"]))',
-              '_kcv(["authorization", "mode"]) != "AlwaysAllow"']],
+              '_kcv(["authorization", "mode"]) == "Webhook"']],
             kflag("authorization-mode", "AlwaysAllow")),
     kubelet("4.2.3", "--client-ca-file", "kubelet client CA file must be given (--client-ca-file or authentication.x509.clientCAFile)",
             [[f'_nonempty_flag("{KUBELET}", "client-ca-file")'],
@@ -961,11 +961,15 @@ _kube_proxy_config_metrics_ok if object.get(input.kube_proxy.config, "metricsBin
 _kube_proxy_config_metrics_ok if _loopback_hostport(input.kube_proxy.config.metricsBindAddress)
 
 # ── files ────────────────────────────────────────────────────────────────────
-# a collected, non-empty file list (an empty list proves nothing)
+# a collected, non-empty file list (an empty list proves nothing). The rules pick entries by path, so an entry without one
+# would leave the check unseen: the list is then not collected.
 _files(g) := fs if {
 	fs := object.get(input, ["files", g], null)
 	is_array(fs)
 	count(fs) > 0
+	every x in fs {
+		_nonempty(x.path)
+	}
 }
 
 _base(p) := b if {
@@ -991,8 +995,8 @@ _pki_certs(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, "
 
 _pki_keys(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, ".key")]
 
-default _etcd_data_dir := "/var/lib/etcd"
-
+# etcd has no fixed default directory ("${name}.etcd" in its working directory): without a readable --data-dir the
+# directory to check is not known.
 _etcd_data_dir := d if {
 	d := trim_right(trim_space(_fl("etcd", "data-dir")), "/")
 	d != ""

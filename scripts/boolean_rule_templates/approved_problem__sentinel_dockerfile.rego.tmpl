@@ -1,0 +1,12 @@
+# Variant approved_problem__sentinel_dockerfile: first registered from enforcement/dockerfile/sentinel_dockerfile.rego (root rule _approved_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.approved_problem__sentinel_dockerfile
+
+import rego.v1
+
+_approved_problem(v) := type_name(v) if {
+	not is_array(v)
+} else := sprintf("a list that holds a %v", [type_name(bad[0])]) if {
+	bad := [x | some x in v; not is_string(x)]
+}
