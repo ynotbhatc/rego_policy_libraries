@@ -10,7 +10,7 @@
   "frameworks/critical_infrastructure/ami/nist_ir_7628/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.ami_nist_ir7628.all_pass_test.all_pass_ami",
+ "x-fixture": "data.ami.nist_ir7628.cipher_names_test._fx",
  "type": "object",
  "properties": {
   "access_control": {
@@ -862,7 +862,7 @@
        "type": "array",
        "x-type-source": "fixture",
        "items": {
-        "description": "Read in nist_ir7628_system_comms.rego.",
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "string",
         "x-type-source": "fixture",
         "examples": [

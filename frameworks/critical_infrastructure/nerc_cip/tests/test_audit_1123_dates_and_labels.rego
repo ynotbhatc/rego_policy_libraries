@@ -166,7 +166,7 @@ recency_cases := [
 	},
 	{
 		"mod": "cip_013",
-		"rule": "vendor_risk_assessments_performed",
+		"rule": "vendor_reassessed_within_three_years", # advisory since 2026-12-25: R1.1 sets no interval
 		"base": {"vendors": [{"vendor_id": "V1", "criticality_level": "high"}], "vendor_risk_assessments": {"V1": {"completed": true, "risks_identified": true, "mitigation_plan_exists": true}}},
 		"ptr": "/vendor_risk_assessments/V1/completion_date",
 		"path": "vendor_risk_assessments[V1].completion_date",
@@ -207,8 +207,10 @@ with_date(c, d) := json.patch(c.base, [{"op": "add", "path": c.ptr, "value": d}]
 rule_holds(c, i) if data.nerc_cip[c.mod][c.rule] == true with input as i with time.now_ns as now
 
 # Descriptions of the findings that name the case's date path.
+# CIP-014 reports the dates of its advisory checks in advisory_findings (validation 2026-12-25).
 date_findings(c, i) := {v.description |
-	some v in data.nerc_cip[c.mod].violations with input as i with time.now_ns as now
+	m := data.nerc_cip[c.mod] with input as i with time.now_ns as now
+	some v in array.concat([x | some x in m.violations], [x | some x in object.get(m, "advisory_findings", set())])
 	contains(v.description, sprintf("input.%s ", [c.path]))
 }
 
@@ -341,7 +343,8 @@ insm(review, doc_review) := {"insm": {
 	"documentation_review": {"documented": true, "reviewer": "A. Reviewer", "last_review_date": doc_review},
 }}
 
-cip015_descriptions(i) := {v.description | some v in data.nerc_cip_cip015.cip_015_violations with input as i with time.now_ns as now}
+# The review dates are supporting checks (validation 2026-12-25): their findings are in supporting_findings.
+cip015_descriptions(i) := {v.description | some v in data.nerc_cip_cip015.supporting_findings with input as i with time.now_ns as now}
 
 test_cip_015_review_dates if {
 	ok := insm("2026-06-01T00:00:00Z", "2026-01-01T00:00:00Z")
@@ -359,17 +362,17 @@ test_cip_015_review_dates if {
 	"evidence missing — input.insm.documentation_review.last_review_date not collected or not an RFC 3339 date" in cip015_descriptions(bad)
 }
 
-# CIP-015-1 has R1 (Parts 1.1-1.3), R2 retention and R3 protection. The module
-# checks R1 only, and says so.
+# CIP-015-1 has R1 (Parts 1.1-1.3), R2 retention and R3 protection; the module checks all three (validation
+# 2026-12-25) and every finding cites one of them.
 test_cip_015_findings_cite_cip_015_1_parts if {
 	i := {"insm": {"systems": [{"system_id": "S1", "impact_categorization": "high", "has_external_routable_connectivity": true, "esp_name": "ESP-1"}]}}
 	vs := data.nerc_cip_cip015.cip_015_violations with input as i with time.now_ns as now
-	{v.requirement | some v in vs} == {"R1"}
-	{v.sub_requirement | some v in vs; v.system_id == "S1"} == {"R1.2", "R1.3"}
+	{v.requirement | some v in vs} == {"R1", "R2", "R3"}
+	{v.sub_requirement | some v in vs; v.system_id == "S1"} == {"R1.1", "R1.2", "R1.3"}
 	r := data.nerc_cip_cip015.cip_015_compliance_report with input as i with time.now_ns as now
 	r.standard == "CIP-015-1"
 	r.metadata.us_effective_date == "2028-10-01"
-	"R2 retention of INSM data" in r.not_implemented
+	r.not_implemented == []
 }
 
 # ---- requirement labels exist in the cited standard version ------------------------

@@ -2065,39 +2065,6 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-social_scoring",
-      "title": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "social_scoring"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "social_scoring"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "eu_ai_act.prohibited"
-       }
-      ],
-      "links": [
-       {
-        "href": "#823a6638-2095-5989-b6e3-087e8a48e9e4",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "eu_ai_act-social_scoring_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body."
-       }
-      ],
-      "class": "governance"
-     },
-     {
       "id": "eu_ai_act-realtime_biometric_id",
       "title": "Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
       "props": [
@@ -2421,7 +2388,7 @@
      },
      {
       "id": "eu_ai_act-Article-5.1-c",
-      "title": "Public authority AI system evaluates or classifies persons based on social behavior or personal characteristics leading to detrimental or unfavorable treatment",
+      "title": "AI system evaluates or classifies persons based on social behavior or personal characteristics leading to detrimental or unfavorable treatment",
       "props": [
        {
         "name": "label",
@@ -2447,7 +2414,7 @@
        {
         "id": "eu_ai_act-Article-5.1-c_stmt",
         "name": "statement",
-        "prose": "Public authority AI system evaluates or classifies persons based on social behavior or personal characteristics leading to detrimental or unfavorable treatment"
+        "prose": "AI system evaluates or classifies persons based on social behavior or personal characteristics leading to detrimental or unfavorable treatment"
        },
        {
         "id": "eu_ai_act-Article-5.1-c_obj.1",
@@ -2457,22 +2424,22 @@
        {
         "id": "eu_ai_act-Article-5.1-c_obj.2",
         "name": "assessment-objective",
-        "prose": "AI system by public authority causes disproportionate detrimental treatment compared to the gravity of the social behavior assessed"
+        "prose": "AI system causes disproportionate detrimental treatment compared to the gravity of the social behavior assessed"
        }
       ],
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-5.1-d",
+      "id": "eu_ai_act-Article-5.1-h",
       "title": "Real-time remote biometric identification system deployed in publicly accessible spaces by law enforcement without applicable exception",
       "props": [
        {
         "name": "label",
-        "value": "Article 5.1(d)"
+        "value": "Article 5.1(h)"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 5.1(d)"
+        "value": "Article 5.1(h)"
        },
        {
         "name": "rego-package",
@@ -2488,22 +2455,22 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-5.1-d_stmt",
+        "id": "eu_ai_act-Article-5.1-h_stmt",
         "name": "statement",
         "prose": "Real-time remote biometric identification system deployed in publicly accessible spaces by law enforcement without applicable exception"
        },
        {
-        "id": "eu_ai_act-Article-5.1-d_obj.1",
+        "id": "eu_ai_act-Article-5.1-h_obj.1",
         "name": "assessment-objective",
         "prose": "Real-time remote biometric identification deployed under exception without required prior judicial or independent body authorization"
        },
        {
-        "id": "eu_ai_act-Article-5.1-d_obj.2",
+        "id": "eu_ai_act-Article-5.1-h_obj.2",
         "name": "assessment-objective",
         "prose": "Real-time remote biometric identification under exception not limited to specific criminal offenses listed in Annex II"
        },
        {
-        "id": "eu_ai_act-Article-5.1-d_obj.3",
+        "id": "eu_ai_act-Article-5.1-h_obj.3",
         "name": "assessment-objective",
         "prose": "Real-time remote biometric identification deployment is not geographically and temporally limited as required for authorized exceptions"
        }
@@ -2511,16 +2478,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-5.1-e",
+      "id": "eu_ai_act-Article-5.1-g",
       "title": "AI system categorizes individuals by race inferred from biometric data without meeting strict law enforcement conditions",
       "props": [
        {
         "name": "label",
-        "value": "Article 5.1(e)"
+        "value": "Article 5.1(g)"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 5.1(e)"
+        "value": "Article 5.1(g)"
        },
        {
         "name": "rego-package",
@@ -2536,27 +2503,27 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-5.1-e_stmt",
+        "id": "eu_ai_act-Article-5.1-g_stmt",
         "name": "statement",
         "prose": "AI system categorizes individuals by race inferred from biometric data without meeting strict law enforcement conditions"
        },
        {
-        "id": "eu_ai_act-Article-5.1-e_obj.1",
+        "id": "eu_ai_act-Article-5.1-g_obj.1",
         "name": "assessment-objective",
         "prose": "AI system categorizes individuals by political opinion inferred from biometric data without meeting strict law enforcement conditions"
        },
        {
-        "id": "eu_ai_act-Article-5.1-e_obj.2",
+        "id": "eu_ai_act-Article-5.1-g_obj.2",
         "name": "assessment-objective",
         "prose": "AI system categorizes individuals by religion or philosophical belief inferred from biometric data without meeting strict law enforcement conditions"
        },
        {
-        "id": "eu_ai_act-Article-5.1-e_obj.3",
+        "id": "eu_ai_act-Article-5.1-g_obj.3",
         "name": "assessment-objective",
         "prose": "AI system categorizes individuals by trade union membership inferred from biometric data without meeting strict law enforcement conditions"
        },
        {
-        "id": "eu_ai_act-Article-5.1-e_obj.4",
+        "id": "eu_ai_act-Article-5.1-g_obj.4",
         "name": "assessment-objective",
         "prose": "AI system categorizes individuals by sexual orientation or gender identity inferred from biometric data without meeting strict law enforcement conditions"
        }
@@ -2607,16 +2574,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-5.1-g",
+      "id": "eu_ai_act-Article-5.1-e",
       "title": "Facial recognition database created or expanded through untargeted scraping of facial images from internet or CCTV footage",
       "props": [
        {
         "name": "label",
-        "value": "Article 5.1(g)"
+        "value": "Article 5.1(e)"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 5.1(g)"
+        "value": "Article 5.1(e)"
        },
        {
         "name": "rego-package",
@@ -2632,12 +2599,12 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-5.1-g_stmt",
+        "id": "eu_ai_act-Article-5.1-e_stmt",
         "name": "statement",
         "prose": "Facial recognition database created or expanded through untargeted scraping of facial images from internet or CCTV footage"
        },
        {
-        "id": "eu_ai_act-Article-5.1-g_obj.1",
+        "id": "eu_ai_act-Article-5.1-e_obj.1",
         "name": "assessment-objective",
         "prose": "Facial recognition database creation via scraping lacks documented legal basis and targeted scope justification"
        }
@@ -2645,16 +2612,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-5.1-h",
+      "id": "eu_ai_act-Article-5.1-d",
       "title": "AI system assesses risk of criminal offense by individual persons based solely on profiling without objective factual basis relating to that person",
       "props": [
        {
         "name": "label",
-        "value": "Article 5.1(h)"
+        "value": "Article 5.1(d)"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 5.1(h)"
+        "value": "Article 5.1(d)"
        },
        {
         "name": "rego-package",
@@ -2670,17 +2637,17 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-5.1-h_stmt",
+        "id": "eu_ai_act-Article-5.1-d_stmt",
         "name": "statement",
         "prose": "AI system assesses risk of criminal offense by individual persons based solely on profiling without objective factual basis relating to that person"
        },
        {
-        "id": "eu_ai_act-Article-5.1-h_obj.1",
+        "id": "eu_ai_act-Article-5.1-d_obj.1",
         "name": "assessment-objective",
         "prose": "Predictive policing system uses only group-level characteristics or statistical profiling without individual objective factual basis"
        },
        {
-        "id": "eu_ai_act-Article-5.1-h_obj.2",
+        "id": "eu_ai_act-Article-5.1-d_obj.2",
         "name": "assessment-objective",
         "prose": "Predictive policing system produces crime risk assessments for individuals without meaningful human review before any enforcement action"
        }

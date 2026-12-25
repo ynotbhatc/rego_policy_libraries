@@ -146,8 +146,10 @@ test_future_dates_are_findings if {
 	]
 	every path in paths {
 		i := json.patch(good, [{"op": "replace", "path": path, "value": "2027-06-01T00:00:00Z"}])
-		not c.compliant with input as i with time.now_ns as now
-		vs := c.violations with input as i with time.now_ns as now
+
+		# supporting checks since 2026-12-25: a finding, not a failed verdict
+		c.compliant with input as i with time.now_ns as now
+		vs := c.supporting_findings with input as i with time.now_ns as now
 		count([v | some v in vs; contains(v.description, "later than the evaluation time")]) == 1
 	}
 }
@@ -161,13 +163,14 @@ test_future_log_review_date_fails_the_rule if {
 test_unparseable_date_is_evidence_missing if {
 	i := json.patch(good, [{"op": "replace", "path": "/control_center_communications/last_review_date", "value": "01/03/2026"}])
 	not c.communication_plan_current with input as i with time.now_ns as now
-	vs := c.violations with input as i with time.now_ns as now
+	vs := c.supporting_findings with input as i with time.now_ns as now
 	"evidence missing — input.control_center_communications.last_review_date not collected or not an RFC 3339 date" in {v.description | some v in vs}
 }
 
 test_stale_dates_still_fail if {
 	i := json.patch(good, [{"op": "replace", "path": "/communication_monitoring/last_review_date", "value": "2026-10-01T00:00:00Z"}])
 	not c.communication_log_review with input as i with time.now_ns as now
-	vs := c.violations with input as i with time.now_ns as now
+	vs := c.supporting_findings with input as i with time.now_ns as now
 	count(vs) == 1
+	c.compliant with input as i with time.now_ns as now
 }

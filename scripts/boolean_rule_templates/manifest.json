@@ -924,16 +924,6 @@
     "variant": "bool_problem__cip_005_electronic_security"
    }
   ],
-  "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego": [
-   {
-    "root": "_bool_problem",
-    "variant": "bool_problem__nerc_cip_main"
-   },
-   {
-    "root": "_in_esp_problem",
-    "variant": "in_esp_problem__nerc_cip_main"
-   }
-  ],
   "frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego": [
    {
     "root": "_finding",

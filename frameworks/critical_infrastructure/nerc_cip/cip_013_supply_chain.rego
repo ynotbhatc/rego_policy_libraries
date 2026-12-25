@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 31
+#     checks: 32
 #     cited: 12
 #     density: sized
 #     basis: size
@@ -175,11 +175,24 @@ vendor_risk_assessment_current(vendor) if {
 	assessment := input.vendor_risk_assessments[vendor.vendor_id]
 	assessment.completed == true
 
-	# 3 years is an interval of this library: CIP-013-2 R1.1 requires the plan to identify and assess the risks
-	# and sets no reassessment interval (R3 is the 15-calendar-month review of the plan itself)
-	age_days(assessment.completion_date) <= 1095
+	# CIP-013-2 R1.1 requires the plan's process to identify and assess the risks and sets no reassessment interval
+	# (R3 is the 15-calendar-month review of the plan itself). The completion date must be a real date, not in the
+	# future; how old it may be is the advisory check vendor_reassessed_within_three_years (validation 2026-12-25,
+	# finding #20: the 3-year limit used to decide compliance).
+	is_number(age_days(assessment.completion_date))
 	assessment.risks_identified == true
 	assessment.mitigation_plan_exists == true
+}
+
+# Advisory, an interval of this library and not of CIP-013-2: every high/medium criticality vendor reassessed within
+# 3 years (1095 days). Reported under an "advisory" key, not scored, and no finding.
+default vendor_reassessed_within_three_years := false
+
+vendor_reassessed_within_three_years if {
+	is_array(input.vendors)
+	every vendor in [v | some v in input.vendors; _in_scope(v)] {
+		age_days(object.get(input, ["vendor_risk_assessments", vendor.vendor_id, "completion_date"], null)) <= 1095
+	}
 }
 
 # Vendor risk assessment covers supply chain factors
@@ -355,8 +368,8 @@ _findings contains v if {
 		"standard": "CIP-013",
 		"requirement": "R1.1",
 		"severity": "high",
-		"description": "Vendor risk assessments not current for one or more high/medium criticality vendors",
-		"remediation": "Conduct comprehensive vendor risk assessments for all critical vendors and keep them no older than 3 years (an interval of this library: CIP-013-2 sets no reassessment interval)",
+		"description": "Vendor risk assessments not completed (with a completion date, identified risks and a mitigation plan) for one or more high/medium criticality vendors",
+		"remediation": "Conduct and record a vendor risk assessment for every high and medium criticality vendor (CIP-013-2 R1.1 sets no reassessment interval)",
 	}
 }
 
@@ -537,6 +550,7 @@ report := {
 		"R1_plan_implemented": supply_chain_cyber_security_plan_implemented,
 		"R1_1_vendor_risk_assessments": vendor_risk_assessments_performed,
 		"R1_1_vendor_assessments_comprehensive": vendor_assessments_comprehensive,
+		"R1_1_advisory_reassessed_within_3_years": vendor_reassessed_within_three_years,
 		"R1_2_1_incident_notification": vendor_incident_notification_process,
 		"R1_2_2_incident_coordination": incident_coordination_process,
 		"R1_2_2_ir_coordination": incident_response_coordination_established,
@@ -632,6 +646,10 @@ _rated_higher_elsewhere if {
 	walk(input, [path, node])
 	count(path) > 0
 	path[0] != "bes_cyber_systems"
+
+	# CIP-014 Transmission station records carry an impact_level of the station, not the rating of a BES Cyber System:
+	# they never end the 4.2.3.5 / 4.2.3.6 exemptions (validation 2026-12-25)
+	not path[0] in {"applicable_transmission_stations", "station_security_plans", "transmission_risk_assessment", "transmission_topology_changes"}
 	is_object(node)
 	some key in ["impact_categorization", "impact_level"]
 	is_string(node[key])

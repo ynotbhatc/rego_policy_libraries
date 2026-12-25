@@ -6,8 +6,8 @@
 #   source: tsa
 #   domains: [ot, pipeline]
 #   coverage:
-#     checks: 21
-#     cited: 8
+#     checks: 23
+#     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
@@ -65,7 +65,8 @@ import rego.v1
 #           "description":              string,
 #           "duration_days":            number,   # >= 45 makes it "permanent"
 #           "days_since_effective":     number,   # request due within 50 days
-#           "amendment_filed":          boolean
+#           "amendment_filed":          boolean,
+#           "days_to_file":             number    # when filed: days from taking effect to filing (<= 50)
 #       } ],
 #       "denials": [ {
 #           "description":                string,
@@ -205,6 +206,16 @@ violations contains msg if {
 }
 
 # ── VI.C / VI.D — Permanent change definition and 50-day filing deadline ─────
+# VI.C: a change "intended to be in effect for 45 or more calendar days" is permanent. VI.D: "file the request for an
+# amendment ... no later than 50 calendar days after the permanent change takes effect, unless TSA allows a longer
+# time period". Validation 2026-12-25: the request was reported missing on the day the change took effect, and every
+# filed change older than 50 days was reported late. Now:
+#   not filed, more than 50 days since the change took effect   -> VI.D finding (deadline passed, nothing filed)
+#   not filed, 50 days or fewer                                  -> no finding (still inside the window)
+#   filed, days_to_file (days from taking effect to filing) > 50 -> VI.D finding (filed late)
+#   filed, days_to_file not a number >= 0                        -> evidence-missing finding
+# A missing days_since_effective is an evidence-missing finding (rule further down), so an unfiled change whose age
+# is unknown never passes silently.
 
 violations contains msg if {
 	some c in pending_changes
@@ -212,7 +223,11 @@ violations contains msg if {
 	is_number(duration)
 	duration >= 45
 	not object.get(c, "amendment_filed", null) == true
-	finding := sprintf("TSA SD Pipeline-2021-02G VI.C: Change '%s' is intended to be in effect for %v days, making it a permanent change requiring a Cybersecurity Implementation Plan amendment — none has been filed", [object.get(c, "description", "unnamed"), duration])
+	elapsed := object.get(c, "days_since_effective", null)
+	_measured(elapsed)
+	is_number(elapsed)
+	elapsed > 50
+	finding := sprintf("TSA SD Pipeline-2021-02G VI.C/VI.D: Change '%s' is intended to be in effect for %v days, making it a permanent change; the change took effect %v days ago and no Cybersecurity Implementation Plan amendment request has been filed (due no later than 50 calendar days after it took effect)", [object.get(c, "description", "unnamed"), duration, elapsed])
 	msg := concat("", [finding, _ev_item(c, "amendment_filed")])
 }
 
@@ -221,10 +236,34 @@ violations contains msg if {
 	duration := object.get(c, "duration_days", 0)
 	is_number(duration)
 	duration >= 45
-	elapsed := object.get(c, "days_since_effective", 0)
-	is_number(elapsed)
-	elapsed > 50
-	msg := sprintf("TSA SD Pipeline-2021-02G VI.D: The amendment request for permanent change '%s' is %v days past the change taking effect — it must be filed with TSA no later than 50 calendar days", [object.get(c, "description", "unnamed"), elapsed])
+	object.get(c, "amendment_filed", null) == true
+	days := object.get(c, "days_to_file", null)
+	_measured(days)
+	is_number(days)
+	days > 50
+	msg := sprintf("TSA SD Pipeline-2021-02G VI.D: The amendment request for permanent change '%s' was filed %v days after the change took effect — it must be filed with TSA no later than 50 calendar days (unless TSA allowed a longer period)", [object.get(c, "description", "unnamed"), days])
+}
+
+# Whether the request was filed is stated as true or false; anything else is evidence missing, also inside the window.
+violations contains msg if {
+	some c in pending_changes
+	duration := object.get(c, "duration_days", 0)
+	is_number(duration)
+	duration >= 45
+	value := object.get(c, "amendment_filed", null)
+	not is_boolean(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G VI.D: evidence missing - permanent change '%s' does not state amendment_filed as true or false (got %s)", [object.get(c, "description", "unnamed"), _got(value)])
+}
+
+violations contains msg if {
+	some c in pending_changes
+	duration := object.get(c, "duration_days", 0)
+	is_number(duration)
+	duration >= 45
+	object.get(c, "amendment_filed", null) == true
+	value := object.get(c, "days_to_file", null)
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G VI.D: evidence missing - the amendment request for permanent change '%s' is filed but days_to_file (days from the change taking effect to filing) is not measured (got %s), so the 50-day limit cannot be checked", [object.get(c, "description", "unnamed"), _got(value)])
 }
 
 # ── VI.F — Petition for reconsideration (30 days) ────────────────────────────

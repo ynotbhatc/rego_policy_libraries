@@ -1019,6 +1019,14 @@
            10
           ]
          },
+         "days_to_file": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           5
+          ]
+         },
          "description": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "string",
@@ -2069,6 +2077,7 @@
   "implementation_plan.amendments.pending_permanent_changes",
   "implementation_plan.amendments.pending_permanent_changes[].amendment_filed",
   "implementation_plan.amendments.pending_permanent_changes[].days_since_effective",
+  "implementation_plan.amendments.pending_permanent_changes[].days_to_file",
   "implementation_plan.amendments.pending_permanent_changes[].description",
   "implementation_plan.amendments.pending_permanent_changes[].duration_days",
   "implementation_plan.covers_sections_iii_a_to_iii_e",

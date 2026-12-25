@@ -82,7 +82,7 @@ test_parts_are_labelled_as_in_the_standard if {
 	label_of({"user_accounts": [{"shared": true}]}, "shared accounts") == {"R5.3"}
 	label_of({}, "default passwords") == {"R5.4"}
 	label_of({}, "Password policy") == {"R5.5"}
-	label_of({}, "login attempt limiting") == {"R5.7"}
+	label_of({}, "unsuccessful authentication attempts") == {"R5.7"}
 
 	# 3.1 malicious code prevention, 4.1 logging with 4.3 retention
 	label_of({}, "Malicious code prevention") == {"R3.1"}

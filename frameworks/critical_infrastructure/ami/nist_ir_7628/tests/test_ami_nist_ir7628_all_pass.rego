@@ -125,26 +125,26 @@ test_all_pass_ami_session_timeout_as_string_names_the_control if {
 	r := main.compliance_report with input as _patched("/access_control/sessions/timeout_minutes", "30")
 	r.compliant == false
 	some v in r.violations
-	startswith(v, "SG.AC-11")
+	startswith(v, "SG.AC-12")
 }
 
 test_all_pass_ami_prohibited_cipher_names_the_control if {
 	r := main.compliance_report with input as _patched("/system_comms/encryption/enabled_ciphers", ["AES-256-GCM", "RC4"])
 	r.compliant == false
 	some v in r.violations
-	startswith(v, "SG.SC-8")
+	startswith(v, "SG.SC-9")
 }
 
 test_all_pass_ami_missing_certificate_inventory_names_the_control if {
 	r := main.compliance_report with input as json.patch(all_pass_ami, [{"op": "remove", "path": "/identification_auth/pki/device_certificates"}])
 	r.compliant == false
 	some v in r.violations
-	startswith(v, "SG.IA-5")
+	startswith(v, "SG.IA-3")
 }
 
 test_all_pass_ami_uncovered_ir_scenario_names_the_control if {
 	r := main.compliance_report with input as _patched("/incident_response/plan/scenarios_covered", ["head_end_breach"])
 	r.compliant == false
 	some v in r.violations
-	startswith(v, "SG.IR-8")
+	startswith(v, "SG.IR-1")
 }

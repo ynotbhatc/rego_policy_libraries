@@ -9,7 +9,7 @@ import data.nerc_cip.cip_014 as c
 test_unassessed_topology_change_violation if {
 	i := {"transmission_topology_changes": [{"assessment_triggered": false}]}
 	not c.assessment_updated_after_changes with input as i
-	count([v | some v in c.violations with input as i; contains(v.description, "60 days")]) == 1
+	count([v | some v in c.advisory_findings with input as i; contains(v.description, "60 days")]) == 1
 	not c.compliant with input as i
 }
 
@@ -19,5 +19,5 @@ test_assessed_topology_change_passes if {
 }
 
 test_undeclared_topology_changes_violation if {
-	count([v | some v in c.violations with input as {}; contains(v.description, "60 days")]) == 1
+	count([v | some v in c.advisory_findings with input as {}; contains(v.description, "60 days")]) == 1
 }

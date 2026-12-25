@@ -60,8 +60,8 @@ part_facts := {
 	"R1_3_eap_controls": ["/electronic_access_points/0/access_control/inbound_filtering"],
 	"R1_3_deny_by_default": ["/electronic_access_points/0/access_control/default_deny"],
 	"R1_5_esp_monitoring": ["/electronic_security_perimeters/ESP-1/monitoring/alerting_configured"],
-	"R1_supporting_unused_ports_disabled": ["/network_port_management/ESP-1/unused_ports_disabled"],
-	"R1_supporting_access_logging": ["/electronic_access_points/0/logging/failed_access_logged"],
+	"R1_advisory_unused_ports_disabled": ["/network_port_management/ESP-1/unused_ports_disabled"],
+	"R1_advisory_access_logging": ["/electronic_access_points/0/logging/failed_access_logged"],
 	"R2_1_intermediate_system": [
 		"/remote_access/uses_intermediary_device",
 		"/remote_access/intermediary_device/in_esp",
@@ -70,8 +70,8 @@ part_facts := {
 	],
 	"R2_2_remote_access_encrypted": ["/remote_access_sessions/0/encryption_enabled"],
 	"R2_3_remote_access_mfa": ["/remote_access/authentication/multi_factor"],
-	"R2_supporting_session_timeout": ["/remote_access/session_management/timeout_implemented"],
-	"R2_supporting_session_monitoring": ["/remote_access_sessions/0/session_monitoring"],
+	"R2_advisory_session_timeout": ["/remote_access/session_management/timeout_implemented"],
+	"R2_advisory_session_monitoring": ["/remote_access_sessions/0/session_monitoring"],
 }
 
 test_all_pass_meets_every_part if {
@@ -105,8 +105,7 @@ test_each_part_fails_when_only_its_fact_breaks if {
 				doc := set_leaf(path, value)
 				r := c.report with input as doc
 				r.requirements[key] == false
-				r.compliant == false
-				count(r.violations) > 0
+				_fails_or_advises(key, r)
 			}
 		}
 	}
@@ -121,8 +120,8 @@ test_r2_1_fails_without_intermediate_system if {
 		r.requirements.R2_1_intermediate_system == false
 		r.requirements.R2_2_remote_access_encrypted == true
 		r.requirements.R2_3_remote_access_mfa == true
-		r.requirements.R2_supporting_session_timeout == true
-		r.requirements.R2_supporting_session_monitoring == true
+		r.requirements.R2_advisory_session_timeout == true
+		r.requirements.R2_advisory_session_monitoring == true
 		r.compliant == false
 		some v in r.violations
 		v.requirement == "R2.1"
@@ -161,4 +160,28 @@ test_report_defined_and_failing_on_null_lists if {
 	}
 	r := c.report with input as {}
 	r.compliant == false
+}
+
+# An advisory check (validation 2026-12-25: not a CIP-005-7 part) is reported and does not decide compliance.
+_fails_or_advises(key, r) if {
+	not contains(key, "advisory")
+	r.compliant == false
+	count(r.violations) > 0
+}
+
+_fails_or_advises(key, r) if {
+	contains(key, "advisory")
+	r.compliant == true
+}
+
+test_advisory_checks_do_not_decide_compliance if {
+	advisory := {k: p | some k, p in part_facts; contains(k, "advisory")}
+	count(advisory) == 4
+	every key, paths in advisory {
+		every path in paths {
+			r := c.report with input as set_leaf(path, false)
+			r.requirements[key] == false
+			r.compliant == true
+		}
+	}
 }

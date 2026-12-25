@@ -845,41 +845,8 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.AC-2",
-      "title": "Formal account provisioning/deprovisioning process not implemented",
-      "props": [
-       {
-        "name": "label",
-        "value": "SG.AC-2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SG.AC-2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ami.nist_ir7628.access_control"
-       }
-      ],
-      "links": [
-       {
-        "href": "#edea2bb7-d39d-5ac1-9a9d-d95a612c24f8",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ami-SG.AC-2_stmt",
-        "name": "statement",
-        "prose": "Formal account provisioning/deprovisioning process not implemented"
-       }
-      ],
-      "class": "ot"
-     },
-     {
       "id": "ami-SG.AC-3",
-      "title": "Default-deny access enforcement not configured",
+      "title": "Formal account provisioning/deprovisioning process not implemented",
       "props": [
        {
         "name": "label",
@@ -905,22 +872,22 @@
        {
         "id": "ami-SG.AC-3_stmt",
         "name": "statement",
-        "prose": "Default-deny access enforcement not configured"
+        "prose": "Formal account provisioning/deprovisioning process not implemented"
        }
       ],
       "class": "ot"
      },
      {
-      "id": "ami-SG.AC-6",
-      "title": "Least privilege and privilege separation not enforced",
+      "id": "ami-SG.AC-4",
+      "title": "Default-deny access enforcement not configured",
       "props": [
        {
         "name": "label",
-        "value": "SG.AC-6"
+        "value": "SG.AC-4"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.AC-6"
+        "value": "SG.AC-4"
        },
        {
         "name": "rego-package",
@@ -936,7 +903,40 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.AC-6_stmt",
+        "id": "ami-SG.AC-4_stmt",
+        "name": "statement",
+        "prose": "Default-deny access enforcement not configured"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "ami-SG.AC-7",
+      "title": "Least privilege and privilege separation not enforced",
+      "props": [
+       {
+        "name": "label",
+        "value": "SG.AC-7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SG.AC-7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ami.nist_ir7628.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#edea2bb7-d39d-5ac1-9a9d-d95a612c24f8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ami-SG.AC-7_stmt",
         "name": "statement",
         "prose": "Least privilege and privilege separation not enforced"
        }
@@ -944,16 +944,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.AC-11",
+      "id": "ami-SG.AC-12",
       "title": "Session management does not enforce secure tokens or 30-minute timeout",
       "props": [
        {
         "name": "label",
-        "value": "SG.AC-11"
+        "value": "SG.AC-12"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.AC-11"
+        "value": "SG.AC-12"
        },
        {
         "name": "rego-package",
@@ -969,7 +969,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.AC-11_stmt",
+        "id": "ami-SG.AC-12_stmt",
         "name": "statement",
         "prose": "Session management does not enforce secure tokens or 30-minute timeout"
        }
@@ -977,16 +977,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.AC-17",
+      "id": "ami-SG.AC-15",
       "title": "Remote access does not require MFA, VPN, and encrypted channel",
       "props": [
        {
         "name": "label",
-        "value": "SG.AC-17"
+        "value": "SG.AC-15"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.AC-17"
+        "value": "SG.AC-15"
        },
        {
         "name": "rego-package",
@@ -1002,7 +1002,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.AC-17_stmt",
+        "id": "ami-SG.AC-15_stmt",
         "name": "statement",
         "prose": "Remote access does not require MFA, VPN, and encrypted channel"
        }
@@ -1128,10 +1128,38 @@
         "id": "ami-SG.AU-5_stmt",
         "name": "statement",
         "prose": "Audit subsystem failure alerting not enabled"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "ami-SG.AU-10",
+      "title": "Audit log retention is %d days — minimum 365 required",
+      "props": [
+       {
+        "name": "label",
+        "value": "SG.AU-10"
        },
        {
-        "id": "ami-SG.AU-5_obj.1",
-        "name": "assessment-objective",
+        "name": "alt-identifier",
+        "value": "SG.AU-10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ami.nist_ir7628.audit"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a4b204c6-5353-5beb-863b-232864c15c17",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ami-SG.AU-10_stmt",
+        "name": "statement",
         "prose": "Audit log retention is %d days — minimum 365 required"
        }
       ],
@@ -1171,16 +1199,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.AU-11",
+      "id": "ami-SG.AU-6",
       "title": "SIEM integration or real-time alerting not configured",
       "props": [
        {
         "name": "label",
-        "value": "SG.AU-11"
+        "value": "SG.AU-6"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.AU-11"
+        "value": "SG.AU-6"
        },
        {
         "name": "rego-package",
@@ -1196,7 +1224,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.AU-11_stmt",
+        "id": "ami-SG.AU-6_stmt",
         "name": "statement",
         "prose": "SIEM integration or real-time alerting not configured"
        }
@@ -1479,41 +1507,8 @@
     ],
     "controls": [
      {
-      "id": "ami-SG.IA-3",
-      "title": "Device identification and authentication not enforced for all AMI devices",
-      "props": [
-       {
-        "name": "label",
-        "value": "SG.IA-3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SG.IA-3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ami.nist_ir7628.identification_auth"
-       }
-      ],
-      "links": [
-       {
-        "href": "#63df1390-0c19-5520-9981-737ae79f076c",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ami-SG.IA-3_stmt",
-        "name": "statement",
-        "prose": "Device identification and authentication not enforced for all AMI devices"
-       }
-      ],
-      "class": "ot"
-     },
-     {
       "id": "ami-SG.IA-5",
-      "title": "PKI certificate configuration is invalid — verify CA trust, algorithm strength, and CRL checking",
+      "title": "Device identification and authentication not enforced for all AMI devices",
       "props": [
        {
         "name": "label",
@@ -1539,25 +1534,58 @@
        {
         "id": "ami-SG.IA-5_stmt",
         "name": "statement",
+        "prose": "Device identification and authentication not enforced for all AMI devices"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "ami-SG.IA-3",
+      "title": "PKI certificate configuration is invalid — verify CA trust, algorithm strength, and CRL checking",
+      "props": [
+       {
+        "name": "label",
+        "value": "SG.IA-3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SG.IA-3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ami.nist_ir7628.identification_auth"
+       }
+      ],
+      "links": [
+       {
+        "href": "#63df1390-0c19-5520-9981-737ae79f076c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ami-SG.IA-3_stmt",
+        "name": "statement",
         "prose": "PKI certificate configuration is invalid — verify CA trust, algorithm strength, and CRL checking"
        },
        {
-        "id": "ami-SG.IA-5_obj.1",
+        "id": "ami-SG.IA-3_obj.1",
         "name": "assessment-objective",
         "prose": "evidence missing — pki.device_certificates not collected (certificate expiry cannot be assessed)"
        },
        {
-        "id": "ami-SG.IA-5_obj.2",
+        "id": "ami-SG.IA-3_obj.2",
         "name": "assessment-objective",
         "prose": "Device certificates expiring within 30 days (or with unreadable expiry_date): %v"
        },
        {
-        "id": "ami-SG.IA-5_obj.3",
+        "id": "ami-SG.IA-3_obj.3",
         "name": "assessment-objective",
         "prose": "evidence missing — devices.credential_inventory not collected (key rotation cannot be assessed)"
        },
        {
-        "id": "ami-SG.IA-5_obj.4",
+        "id": "ami-SG.IA-3_obj.4",
         "name": "assessment-objective",
         "prose": "Key rotation overdue (>90 days) or last_key_rotation_date unreadable for devices: %v"
        }
@@ -1565,16 +1593,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.IA-7",
+      "id": "ami-SG.SC-12",
       "title": "Cryptographic modules are not FIPS 140-2/3 validated at Level 2 or higher",
       "props": [
        {
         "name": "label",
-        "value": "SG.IA-7"
+        "value": "SG.SC-12"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.IA-7"
+        "value": "SG.SC-12"
        },
        {
         "name": "rego-package",
@@ -1590,7 +1618,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.IA-7_stmt",
+        "id": "ami-SG.SC-12_stmt",
         "name": "statement",
         "prose": "Cryptographic modules are not FIPS 140-2/3 validated at Level 2 or higher"
        }
@@ -1598,16 +1626,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.IA-8",
+      "id": "ami-SG.IA-4",
       "title": "Multi-Factor Authentication not enforced for privileged head-end users",
       "props": [
        {
         "name": "label",
-        "value": "SG.IA-8"
+        "value": "SG.IA-4"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.IA-8"
+        "value": "SG.IA-4"
        },
        {
         "name": "rego-package",
@@ -1623,7 +1651,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.IA-8_stmt",
+        "id": "ami-SG.IA-4_stmt",
         "name": "statement",
         "prose": "Multi-Factor Authentication not enforced for privileged head-end users"
        }
@@ -1688,46 +1716,18 @@
         "id": "ami-SG.IR-1_obj.1",
         "name": "assessment-objective",
         "prose": "Incident response policy has not been reviewed within the past 365 days"
-       }
-      ],
-      "class": "ot"
-     },
-     {
-      "id": "ami-SG.IR-2",
-      "title": "Incident response training (including AMI scenarios) not completed within 365 days",
-      "props": [
-       {
-        "name": "label",
-        "value": "SG.IR-2"
        },
        {
-        "name": "alt-identifier",
-        "value": "SG.IR-2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ami.nist_ir7628.incident_response"
-       }
-      ],
-      "links": [
-       {
-        "href": "#e0fb6e4d-109d-5924-9bf2-dd0bffcbfa0d",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ami-SG.IR-2_stmt",
-        "name": "statement",
-        "prose": "Incident response training (including AMI scenarios) not completed within 365 days"
+        "id": "ami-SG.IR-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "AMI-specific IR scenarios not covered in plan: %v"
        }
       ],
       "class": "ot"
      },
      {
       "id": "ami-SG.IR-3",
-      "title": "Incident response procedures not tested (tabletop or simulation) within the past 365 days",
+      "title": "Incident response training (including AMI scenarios) not completed within 365 days",
       "props": [
        {
         "name": "label",
@@ -1753,14 +1753,14 @@
        {
         "id": "ami-SG.IR-3_stmt",
         "name": "statement",
-        "prose": "Incident response procedures not tested (tabletop or simulation) within the past 365 days"
+        "prose": "Incident response training (including AMI scenarios) not completed within 365 days"
        }
       ],
       "class": "ot"
      },
      {
       "id": "ami-SG.IR-4",
-      "title": "Automated AMI incident detection (tamper alerts, anomaly detection) not enabled",
+      "title": "Incident response procedures not tested (tabletop or simulation) within the past 365 days",
       "props": [
        {
         "name": "label",
@@ -1786,22 +1786,55 @@
        {
         "id": "ami-SG.IR-4_stmt",
         "name": "statement",
+        "prose": "Incident response procedures not tested (tabletop or simulation) within the past 365 days"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "ami-SG.IR-5",
+      "title": "Automated AMI incident detection (tamper alerts, anomaly detection) not enabled",
+      "props": [
+       {
+        "name": "label",
+        "value": "SG.IR-5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SG.IR-5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ami.nist_ir7628.incident_response"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e0fb6e4d-109d-5924-9bf2-dd0bffcbfa0d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ami-SG.IR-5_stmt",
+        "name": "statement",
         "prose": "Automated AMI incident detection (tamper alerts, anomaly detection) not enabled"
        }
       ],
       "class": "ot"
      },
      {
-      "id": "ami-SG.IR-6",
+      "id": "ami-SG.IR-7",
       "title": "Incident reporting chain or external contacts not current; reporting timeframe must be <= 24 hours",
       "props": [
        {
         "name": "label",
-        "value": "SG.IR-6"
+        "value": "SG.IR-7"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.IR-6"
+        "value": "SG.IR-7"
        },
        {
         "name": "rego-package",
@@ -1817,42 +1850,9 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.IR-6_stmt",
+        "id": "ami-SG.IR-7_stmt",
         "name": "statement",
         "prose": "Incident reporting chain or external contacts not current; reporting timeframe must be <= 24 hours"
-       }
-      ],
-      "class": "ot"
-     },
-     {
-      "id": "ami-SG.IR-8",
-      "title": "AMI-specific IR scenarios not covered in plan: %v",
-      "props": [
-       {
-        "name": "label",
-        "value": "SG.IR-8"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SG.IR-8"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ami.nist_ir7628.incident_response"
-       }
-      ],
-      "links": [
-       {
-        "href": "#e0fb6e4d-109d-5924-9bf2-dd0bffcbfa0d",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ami-SG.IR-8_stmt",
-        "name": "statement",
-        "prose": "AMI-specific IR scenarios not covered in plan: %v"
        }
       ],
       "class": "ot"
@@ -1915,16 +1915,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.SC-4",
+      "id": "ami-SG.SC-7",
       "title": "AMI network not properly segmented from IT networks and internet",
       "props": [
        {
         "name": "label",
-        "value": "SG.SC-4"
+        "value": "SG.SC-7"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.SC-4"
+        "value": "SG.SC-7"
        },
        {
         "name": "rego-package",
@@ -1940,7 +1940,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.SC-4_stmt",
+        "id": "ami-SG.SC-7_stmt",
         "name": "statement",
         "prose": "AMI network not properly segmented from IT networks and internet"
        }
@@ -1948,16 +1948,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.SC-8",
+      "id": "ami-SG.SC-9",
       "title": "TLS version '%v' is not approved — use TLS 1.2 or TLS 1.3",
       "props": [
        {
         "name": "label",
-        "value": "SG.SC-8"
+        "value": "SG.SC-9"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.SC-8"
+        "value": "SG.SC-9"
        },
        {
         "name": "rego-package",
@@ -1973,22 +1973,22 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.SC-8_stmt",
+        "id": "ami-SG.SC-9_stmt",
         "name": "statement",
         "prose": "TLS version '%v' is not approved — use TLS 1.2 or TLS 1.3"
        },
        {
-        "id": "ami-SG.SC-8_obj.1",
+        "id": "ami-SG.SC-9_obj.1",
         "name": "assessment-objective",
         "prose": "Prohibited cipher suites are enabled: %v"
        },
        {
-        "id": "ami-SG.SC-8_obj.2",
+        "id": "ami-SG.SC-9_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — system_comms.encryption.enabled_ciphers not collected"
        },
        {
-        "id": "ami-SG.SC-8_obj.3",
+        "id": "ami-SG.SC-9_obj.3",
         "name": "assessment-objective",
         "prose": "RF mesh network does not use AES-based encryption (CCM or GCM mode required)"
        }
@@ -1996,16 +1996,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.SC-12",
+      "id": "ami-SG.SC-11",
       "title": "Cryptographic key management does not use HSM or lacks rotation policy",
       "props": [
        {
         "name": "label",
-        "value": "SG.SC-12"
+        "value": "SG.SC-11"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.SC-12"
+        "value": "SG.SC-11"
        },
        {
         "name": "rego-package",
@@ -2021,7 +2021,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.SC-12_stmt",
+        "id": "ami-SG.SC-11_stmt",
         "name": "statement",
         "prose": "Cryptographic key management does not use HSM or lacks rotation policy"
        }
@@ -2029,16 +2029,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.SC-17",
+      "id": "ami-SG.SC-15",
       "title": "PKI hierarchy invalid — offline root CA, online intermediate CA, and CRL/OCSP required",
       "props": [
        {
         "name": "label",
-        "value": "SG.SC-17"
+        "value": "SG.SC-15"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.SC-17"
+        "value": "SG.SC-15"
        },
        {
         "name": "rego-package",
@@ -2054,7 +2054,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.SC-17_stmt",
+        "id": "ami-SG.SC-15_stmt",
         "name": "statement",
         "prose": "PKI hierarchy invalid — offline root CA, online intermediate CA, and CRL/OCSP required"
        }
@@ -2062,16 +2062,16 @@
       "class": "ot"
      },
      {
-      "id": "ami-SG.SC-28",
+      "id": "ami-SG.SC-26",
       "title": "MDMS data at rest is not encrypted with AES-128 or AES-256",
       "props": [
        {
         "name": "label",
-        "value": "SG.SC-28"
+        "value": "SG.SC-26"
        },
        {
         "name": "alt-identifier",
-        "value": "SG.SC-28"
+        "value": "SG.SC-26"
        },
        {
         "name": "rego-package",
@@ -2087,7 +2087,7 @@
       ],
       "parts": [
        {
-        "id": "ami-SG.SC-28_stmt",
+        "id": "ami-SG.SC-26_stmt",
         "name": "statement",
         "prose": "MDMS data at rest is not encrypted with AES-128 or AES-256"
        }

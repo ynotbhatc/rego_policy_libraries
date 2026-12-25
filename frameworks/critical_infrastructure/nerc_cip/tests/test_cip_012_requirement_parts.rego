@@ -174,8 +174,22 @@ mutation_wrong(key, path, value) if {
 
 mutation_right(r, expected) if {
 	failed_parts(r) == expected
+	some k in expected
+	k in object.keys(r.requirements)
 	r.compliant == false
 	labels(r) == {label[k] | some k in expected}
+}
+
+# A supporting check (not a CIP-012-2 part) fails on its own without deciding compliance; its finding is in
+# supporting_findings (validation 2026-12-25).
+mutation_right(r, expected) if {
+	failed_parts(r) == expected
+	every k in expected {
+		k in object.keys(r.supporting)
+	}
+	r.compliant == true
+	count(r.violations) == 0
+	{v.requirement | some v in r.supporting_findings} == {label[k] | some k in expected}
 }
 
 bool_failures contains [key, path, value] if {

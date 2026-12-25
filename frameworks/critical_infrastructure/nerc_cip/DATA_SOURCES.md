@@ -30,12 +30,49 @@ Each section below maps to one or more keys in that object.
 
 ### Product entrypoint contract (`nerc_cip_main`, framework key `nerc_cip`)
 
-`nerc_cip_main` evaluates its own, smaller set of facts; it does not read the section
-modules' reports (CIP-015 excepted, through `nerc_cip_cip015`). Shapes it requires (audit
-2026-11-28 M5: wrong-typed values used to pass):
+Since 2026-12-25 (validation decision 2) `nerc_cip_main` takes every verdict from the section
+modules: CIP-002 to CIP-014 from `nerc_cip.cip_002` ... `nerc_cip.cip_014` and CIP-015 from
+`nerc_cip_cip015`. The section rules below are therefore what the product judges; the old
+reduced fact set (a few booleans per standard) is no longer read. Each standard is reported
+with one `status`:
 
-| Fact | Shape | Standard |
-|---|---|---|
+| Status | When |
+|---|---|
+| `not_applicable` | The section module says the standard does not apply: CIP-004 to CIP-011 and CIP-013 with every system rated low (section 4.2.3.5); CIP-015 with no high system and no medium system with External Routable Connectivity (section 4.2.3.6); CIP-012 when `control_center_communications.entity_has_control_centers` is `false`; CIP-014 when `transmission_risk_assessment.registered_transmission_owner` and `.notified_transmission_operator` are both `false`. The CIP-012 and CIP-014 modules decide this themselves, so a direct query agrees. CIP-014 station rows are not BES Cyber System ratings and never end an exemption. |
+| `not_assessed` | None of the input keys the standard owns was sent (`_owned_keys` in `nerc_cip_main.rego`). It is not passed: it counts as failed, with one finding naming the keys. |
+| `compliant` / `non_compliant` | The section module's verdict; its findings are the standard's findings. |
+
+A system whose impact rating cannot be read keeps every standard in scope (decision 6). The
+keys each standard owns:
+
+| Standard | Keys |
+|---|---|
+| CIP-002 | `bes_cyber_systems`, `attachment1`, `categorization_documentation`, `bes_environment_changes` |
+| CIP-003 | `cybersecurity_organization`, `cybersecurity_policies`, `information_sharing_plan`, `low_impact_plan`, `removable_media` |
+| CIP-004 | `personnel`, `bcsi_access`, `cyber_security_training`, `personnel_role_changes`, `security_awareness` |
+| CIP-005 | `electronic_access_points`, `electronic_security_perimeter_ids`, `electronic_security_perimeters`, `remote_access`, `remote_access_sessions` |
+| CIP-006 | `physical_security_perimeters`, `physical_access_alerting`, `physical_access_controls`, `physical_locations`, `physical_security_plan`, `protected_cyber_assets`, `standalone_bes_cyber_assets`, `visitor_control_program` |
+| CIP-007 | `patch_management`, `malicious_code_protection`, `malicious_code_response`, `password_policy`, `ports_and_services`, `security_event_alerting`, `security_monitoring`, `security_patches`, `system_access_controls`, `system_configurations`, `user_accounts` |
+| CIP-008 | `incident_response_plan`, `incident_identification`, `incident_response_team`, `incident_response_testing`, `reportable_cyber_incidents` |
+| CIP-009 | `recovery_plans`, `backup_procedures`, `qualifying_recovery_events`, `recovery_team`, `recovery_testing` |
+| CIP-010 | `baseline_configurations`, `configuration_change_management`, `configuration_changes`, `configuration_monitoring`, `software_integrity`, `vulnerability_assessments`, `vulnerability_monitoring` |
+| CIP-011 | `information_protection`, `bcsi_access_list`, `bcsi_storage`, `bcsi_third_party_sharing`, `bcsi_transmissions`, `bes_cyber_system_information`, `information_access`, `information_disposal`, `media_disposals`, `system_redeployments` |
+| CIP-012 | `control_center_communications`, `communication_contingency`, `communication_monitoring` |
+| CIP-013 | `supply_chain_plan`, `supply_chain_incident_response`, `supply_chain_monitoring`, `vendor_contracts`, `vendor_risk_assessments`, `vendors` |
+| CIP-014 | `transmission_risk_assessment`, `applicable_transmission_stations`, `station_security_plans`, `transmission_topology_changes` |
+| CIP-015 | `insm` |
+
+Shared keys (`electronic_access_control_systems`, `physical_access_control_systems`,
+`transient_cyber_assets`, `network_port_management`) are read by several sections and do not
+make a standard assessed on their own. The names the product playbook read before
+(`organization_violations`, `personnel_violations`, `system_security_management_compliant`,
+`nerc_cip_compliance_level` ...) are kept and now carry the section verdicts and findings;
+findings are objects (`standard`, `requirement`, `severity`, `description`, `remediation`), no
+longer strings. The low impact vendor remote access fact is read where CIP-003 reads it:
+`low_impact_plan.vendor_electronic_remote_access` (the old
+`cybersecurity_organization.low_impact_vendor_remote_access` is not read).
+
+---|---|---|
 | `bes_cyber_systems` | non-empty list of objects, each `impact_level` (or `impact_categorization`) high/medium/low | CIP-002 (and CIP-003 Section 6 scope) |
 | `personnel` | non-empty list of objects: `training_completed`, `risk_assessment_completed` | CIP-004 |
 | `electronic_access_points` | non-empty list of objects: `deny_by_default`, `authenticated` | CIP-005 R1 |
@@ -283,7 +320,9 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `system_access_controls[system_id].shared_accounts` | list | IAM / AD | AD query for shared accounts on system | **Stubbed** |
 | `system_access_controls[system_id].default_accounts_disabled` | bool | Ansible facts | Check `/etc/passwd` or Windows local users | **Partial** |
 | `user_accounts` | list (required) | IAM / AD | Declared list: `[]` = no accounts; absent or not a list = evidence missing (R5.3). `user_accounts[].shared`: only `false` is an unshared account | **Stubbed** |
-| `password_policy.lockout_threshold` | number 1-5 | IAM / AD | R5.5/R5.7: 0 or less (never lock out) fails | **Stubbed** |
+| `system_access_controls[system_id].account_lockout_configured` | bool | AD GPO / PAM | R5.7: limits unsuccessful login attempts on this system; only `true` counts | **Stubbed** |
+| `system_access_controls[system_id].unsuccessful_attempt_alerting` | bool | SIEM | R5.7: alerts after a threshold of unsuccessful attempts; either this or `account_lockout_configured` passes R5.7 | **Stubbed** |
+| `password_policy.lockout_threshold` | number | IAM / AD | Reported only; CIP-007-6 sets no number, and R5.5 does not read it | **Stubbed** |
 | `user_accounts[].account_id` | string | IAM / AD | AD user query scoped to BES systems | **Stubbed** |
 | `user_accounts[].has_access_to_bes_systems` | bool | IAM / PAM | AD group or PAM vault entitlement | **Stubbed** |
 | `password_policy.minimum_length` | int | AD Group Policy / system config | `community.windows.win_security_policy` or `ansible_facts` pam config | **Stubbed** |
@@ -500,7 +539,10 @@ and testing are kept as R1 supporting checks (implementation evidence).
 | `transmission_risk_assessment.third_party_verification.performed` | bool | GRC | Third-party verifier engagement record | **Stubbed** |
 | `transmission_risk_assessment.third_party_verification.unaffiliated` | bool | GRC / procurement | Verifier independence certification | **Stubbed** |
 | `transmission_risk_assessment.third_party_verification.timely` | bool | GRC | Verification date within 90 days of assessment | **Stubbed** |
-| `transmission_risk_assessment.third_party_verification.rc_notified` | bool | GRC / correspondence | Reliability Coordinator notification record | **Stubbed** |
+| `transmission_risk_assessment.third_party_verification.rc_notified` | bool | GRC / correspondence | Reliability Coordinator notification record (advisory, not a CIP-014-3 part) | **Stubbed** |
+| `transmission_risk_assessment.control_center_notification.required` | bool | GRC | R3: false only when no identified station has a primary control center outside the TO's operational control | **Stubbed** |
+| `transmission_risk_assessment.control_center_notification.transmission_operator_notified` | bool | GRC / correspondence | R3 notice to the Transmission Operator | **Stubbed** |
+| `transmission_risk_assessment.control_center_notification.notification_date` | RFC 3339 | GRC / correspondence | R3: 0 to 7 days after the R2 verification | **Stubbed** |
 | `station_security_plans[station_id].documented` | bool | GRC | Station physical security plan existence | **Stubbed** |
 | `station_security_plans[station_id].law_enforcement_coordination` | bool | GRC / correspondence | Law enforcement coordination record | **Stubbed** |
 | `transmission_topology_changes[]` | list | Change management / EMS | Network topology change events | **Stubbed** |
@@ -517,8 +559,11 @@ and testing are kept as R1 supporting checks (implementation evidence).
 CIP-015-1 is approved (FERC order 2025-06-26, Docket RM24-7-000) and not yet enforceable
 in the United States. Its requirements are R1 (Parts 1.1 data feeds, 1.2 detection of
 anomalous activity, 1.3 evaluation), R2 (retention of INSM data) and R3 (protection of
-INSM data). The module checks R1 Parts 1.2 and 1.3 plus supporting scope and
-documentation checks; Part 1.1, R2 and R3 are not implemented.
+INSM data). Since 2026-12-25 the verdict rests on all of them: R1 (applicable systems,
+documented process, Parts 1.1 to 1.3), R2 and R3. The network baseline, malicious
+communication tools and the two review dates are supporting checks (`supporting_checks`,
+`supporting_findings`) that do not decide the verdict. Section 4.2.3.6: with every system
+low, or medium with `has_external_routable_connectivity: false`, the standard does not apply.
 
 | Input field | Type | Source system | Collection method | Status |
 |---|---|---|---|---|
@@ -535,7 +580,14 @@ documentation checks; Part 1.1, R2 and R3 are not implemented.
 | `insm.systems[].response_process.includes_notification` | bool | GRC / IRP | Notification section in procedure | **Stubbed** |
 | `insm.categorization_review_date` | ISO-8601 | GRC | Last CIP-015 categorization review | **Stubbed** |
 | `insm.documentation_review.documented` | bool | GRC | Documentation review record | **Stubbed** |
-| `insm.documentation_review.last_review_date` | ISO-8601 | GRC | Review date (must be within 15 months) | **Stubbed** |
+| `insm.documentation_review.last_review_date` | ISO-8601 | GRC | Review date (supporting check, 15 months) | **Stubbed** |
+| `insm.systems[].network_data_feeds.implemented` | bool | INSM platform | Feeds monitoring connections, devices, communications (R1.1) | **Stubbed** |
+| `insm.systems[].network_data_feeds.risk_based_rationale_documented` | bool | GRC | Documented risk-based rationale for the feeds (R1.1) | **Stubbed** |
+| `insm.data_retention.process_documented` | bool | GRC / INSM | INSM data retention process (R2) | **Stubbed** |
+| `insm.data_retention.retains_anomalous_data_until_action_complete` | bool | INSM platform | Retention configuration (R2) | **Stubbed** |
+| `insm.data_protection.process_documented` | bool | GRC | INSM data protection process (R3) | **Stubbed** |
+| `insm.data_protection.mitigates_unauthorized_deletion_or_modification` | bool | INSM platform | Access control / immutability of INSM data (R3) | **Stubbed** |
+| `bes_cyber_systems[].has_external_routable_connectivity` | bool | Network inventory | Section 4.2.3.6 exemption for medium systems | **Stubbed** |
 
 **Ansible approach:**
 - Claroty: `community.general.uri` against Claroty Platform REST API (`/api/v3/assets`, `/api/v3/alerts`)

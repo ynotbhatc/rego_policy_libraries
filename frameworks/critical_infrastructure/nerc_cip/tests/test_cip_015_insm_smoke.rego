@@ -13,13 +13,13 @@ test_cip_015_insm_loads_on_empty_input if {
 test_cip_015_insm_fail_closed_on_empty_input if {
 	data.nerc_cip_cip015.cip_015_compliance_report.compliant == false with input as {}
 	data.nerc_cip_cip015.cip_015_compliant == false with input as {}
-	data.nerc_cip_cip015.r1_compliant == false with input as {}
-	data.nerc_cip_cip015.r2_1_compliant == false with input as {}
+	data.nerc_cip_cip015.supporting_r1_scope_checks == false with input as {}
+	data.nerc_cip_cip015.supporting_network_baseline == false with input as {}
 	data.nerc_cip_cip015.r2_2_compliant == false with input as {}
-	data.nerc_cip_cip015.r2_3_compliant == false with input as {}
+	data.nerc_cip_cip015.supporting_malicious_comm_detection == false with input as {}
 	data.nerc_cip_cip015.r2_4_compliant == false with input as {}
-	data.nerc_cip_cip015.r2_compliant == false with input as {}
-	data.nerc_cip_cip015.r3_compliant == false with input as {}
+	data.nerc_cip_cip015.supporting_r1_implementation_checks == false with input as {}
+	data.nerc_cip_cip015.supporting_r1_documentation_checks == false with input as {}
 }
 
 test_cip_015_insm_violations_on_empty_input if {

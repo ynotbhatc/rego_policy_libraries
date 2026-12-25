@@ -26,8 +26,12 @@ test_ns_vendor_assessment_date_is_current if {
 	c.vendor_risk_assessments_performed with input as vendor_input(time.now_ns())
 }
 
-test_old_iso_vendor_assessment_date_fails if {
-	not c.vendor_risk_assessments_performed with input as vendor_input("2015-01-01T00:00:00Z")
+# CIP-013-2 sets no reassessment interval (validation 2026-12-25): an old assessment meets R1.1, and only the
+# advisory 3-year check of this library is false.
+test_old_iso_vendor_assessment_date_is_advisory_only if {
+	c.vendor_risk_assessments_performed with input as vendor_input("2015-01-01T00:00:00Z")
+	not c.vendor_reassessed_within_three_years with input as vendor_input("2015-01-01T00:00:00Z")
+	c.vendor_reassessed_within_three_years with input as vendor_input(now_rfc)
 }
 
 test_iso_plan_review_date_is_current if {

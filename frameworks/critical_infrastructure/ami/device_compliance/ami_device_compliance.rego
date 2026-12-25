@@ -136,9 +136,22 @@ strong_encryption_only(device) if {
 		is_string(alg)
 		not lower(trim_space(alg)) in {"", "true", "false", "yes", "no", "null", "none"} # a yes/no word is not an algorithm name
 	}
-	device_algorithms := {alg | alg := device.communications.encryption_algorithms[_]}
-	count(device_algorithms & prohibited_algorithms) == 0
+	every alg in device.communications.encryption_algorithms {
+		not prohibited_algorithm(alg)
+	}
 }
+
+# An algorithm is prohibited when its name, or one part of it, is a weak algorithm: "SHA-1", "RSA-SHA1", "3DES-CBC"
+# and "RC4-128" were not in the exact-match set and passed (validation 2026-12-25). "SHA-1" and "SHA_1" are read as SHA1.
+_algorithm_parts(name) := {p | some p in regex.split(`[_\-\s/]+`, regex.replace(upper(trim_space(name)), `SHA[-_ ]1\b`, "SHA1")); p != ""}
+
+prohibited_algorithm(name) if {
+	is_string(name)
+	some p in _algorithm_parts(name)
+	p in prohibited_algorithms
+}
+
+prohibited_algorithm(name) if not is_string(name)
 
 mutual_auth_enabled(device) if {
 	device.communications.mutual_authentication == true

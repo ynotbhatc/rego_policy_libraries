@@ -23,8 +23,10 @@ _stable(v, requirement, severity) if {
 test_unused_ports_disabled_has_violation if {
 	inp := {}
 	not c.unused_ports_disabled with input as inp
-	base := c.violations with input as inp
-	fixed := c.violations with input as inp with c.unused_ports_disabled as true
+
+	# advisory since 2026-12-25 (not a CIP-005-7 part): its finding is in advisory_findings
+	base := c.advisory_findings with input as inp
+	fixed := c.advisory_findings with input as inp with c.unused_ports_disabled as true
 	fixed - base == set()
 	gone := base - fixed
 	count(gone) == 1
@@ -32,11 +34,11 @@ test_unused_ports_disabled_has_violation if {
 	_stable(v, "R1", "medium")
 }
 
-test_remote_access_managed_has_violation if {
+test_remote_access_required_parts_has_violation if {
 	inp := {}
-	not c.remote_access_managed with input as inp
+	not c.remote_access_required_parts with input as inp
 	base := c.violations with input as inp
-	fixed := c.violations with input as inp with c.remote_access_managed as true
+	fixed := c.violations with input as inp with c.remote_access_required_parts as true
 	fixed - base == set()
 	gone := base - fixed
 	count(gone) == 1
@@ -47,8 +49,10 @@ test_remote_access_managed_has_violation if {
 test_access_attempt_logging_has_violation if {
 	inp := {}
 	not c.access_attempt_logging with input as inp
-	base := c.violations with input as inp
-	fixed := c.violations with input as inp with c.access_attempt_logging as true
+
+	# advisory since 2026-12-25 (not a CIP-005-7 part): its finding is in advisory_findings
+	base := c.advisory_findings with input as inp
+	fixed := c.advisory_findings with input as inp with c.access_attempt_logging as true
 	fixed - base == set()
 	gone := base - fixed
 	count(gone) == 1

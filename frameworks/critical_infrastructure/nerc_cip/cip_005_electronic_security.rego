@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 30
+#     checks: 31
 #     cited: 11
 #     density: sized
 #     basis: size
@@ -379,7 +379,7 @@ _findings contains v if {
 	}
 }
 
-_findings contains v if {
+_advisory_findings contains v if {
 	not remote_access_session_timeout
 	v := {
 		"standard": "CIP-005",
@@ -402,7 +402,7 @@ _findings contains v if {
 }
 
 # decisions 2026-10-19: every rule that gates compliant has a matching violation.
-_findings contains v if {
+_advisory_findings contains v if {
 	not unused_ports_disabled
 	v := {
 		"standard": "CIP-005",
@@ -414,17 +414,17 @@ _findings contains v if {
 }
 
 _findings contains v if {
-	not remote_access_managed
+	not remote_access_required_parts
 	v := {
 		"standard": "CIP-005",
 		"requirement": "R2",
 		"severity": "medium",
-		"description": "CIP-005 R2: remote access managed requirement not met",
+		"description": "CIP-005 R2: Interactive Remote Access requirements (Parts 2.1 to 2.3) not met",
 		"remediation": "Satisfy and evidence the remote access management requirement (CIP-005 R2)",
 	}
 }
 
-_findings contains v if {
+_advisory_findings contains v if {
 	not access_attempt_logging
 	v := {
 		"standard": "CIP-005",
@@ -445,6 +445,12 @@ _findings contains v if {
 # (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-005-7.pdf). With an inventory in which
 # every system is readable and rated low, no requirement of this standard applies. One system without a readable
 # rating, or an empty or missing inventory, keeps all of them in scope.
+# Advisory checks (not CIP-005-7 parts), reported apart; none when the standard does not apply.
+advisory_findings contains v if {
+	some v in _advisory_findings
+	not _every_system_rated_low
+}
+
 violations contains v if {
 	some v in _findings
 	not _every_system_rated_low
@@ -454,15 +460,25 @@ default compliant := false
 
 compliant if _every_system_rated_low
 
+# The supporting checks (unused ports, which is CIP-007-6 R1; access-attempt logging; the 15-minute idle timeout; session
+# monitoring) are not parts of CIP-005-7. They are reported under keys that say "advisory", with their findings in
+# advisory_findings, and do not decide compliance (validation 2026-12-25).
 compliant if {
 	all_applicable_systems_in_esp
 	electronic_security_perimeters_documented
 	electronic_access_points_controlled
 	deny_by_default_implemented
-	unused_ports_disabled
-	remote_access_managed
+	remote_access_required_parts
 	esp_monitoring_enabled
-	access_attempt_logging
+}
+
+# CIP-005-7 R2 Parts 2.1 to 2.3.
+default remote_access_required_parts := false
+
+remote_access_required_parts if {
+	remote_access_authentication_implemented
+	remote_access_encrypted
+	controlled_intermediary
 }
 
 # The summary counts read lists only, so a null, a non-list or no input at all leaves the report
@@ -522,13 +538,13 @@ report := {
 		"R1_3_eap_controls": electronic_access_points_controlled,
 		"R1_3_deny_by_default": deny_by_default_implemented,
 		"R1_5_esp_monitoring": esp_monitoring_enabled,
-		"R1_supporting_unused_ports_disabled": unused_ports_disabled,
-		"R1_supporting_access_logging": access_attempt_logging,
+		"R1_advisory_unused_ports_disabled": unused_ports_disabled,
+		"R1_advisory_access_logging": access_attempt_logging,
 		"R2_1_intermediate_system": controlled_intermediary,
 		"R2_2_remote_access_encrypted": remote_access_encrypted,
 		"R2_3_remote_access_mfa": remote_access_authentication_implemented,
-		"R2_supporting_session_timeout": remote_access_session_timeout,
-		"R2_supporting_session_monitoring": remote_access_monitored,
+		"R2_advisory_session_timeout": remote_access_session_timeout,
+		"R2_advisory_session_monitoring": remote_access_monitored,
 	},
 	"esp_summary": {
 		"total_esps": count(_list_at("electronic_security_perimeter_ids")),
@@ -538,6 +554,7 @@ report := {
 	},
 	"violations": violations,
 	"violation_count": count(violations),
+	"advisory_findings": advisory_findings,
 }
 
 # The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
@@ -607,6 +624,10 @@ _rated_higher_elsewhere if {
 	walk(input, [path, node])
 	count(path) > 0
 	path[0] != "bes_cyber_systems"
+
+	# CIP-014 Transmission station records carry an impact_level of the station, not the rating of a BES Cyber System:
+	# they never end the 4.2.3.5 / 4.2.3.6 exemptions (validation 2026-12-25)
+	not path[0] in {"applicable_transmission_stations", "station_security_plans", "transmission_risk_assessment", "transmission_topology_changes"}
 	is_object(node)
 	some key in ["impact_categorization", "impact_level"]
 	is_string(node[key])

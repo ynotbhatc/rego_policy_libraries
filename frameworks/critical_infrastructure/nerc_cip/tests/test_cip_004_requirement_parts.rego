@@ -146,7 +146,6 @@ bool_facts := {
 co_flip := {}
 
 date_facts := {
-	"R1_1_awareness_current": {"/security_awareness/last_reinforcement_date": 92},
 	"R2_3_training_completed": {"/personnel/0/cyber_security_training/last_completion_date": 455},
 	"R3_5_pra_current": {"/personnel/0/risk_assessment/completion_date": 2555},
 	"R4_3_access_reviewed": {"/personnel/0/access_authorization/last_review_date": 455},
@@ -154,7 +153,7 @@ date_facts := {
 }
 
 # R6.3 is calendar-day based and is tested by name below.
-covered_by_named_tests := {"R6_3_bcsi_access_removed_on_termination"}
+covered_by_named_tests := {"R6_3_bcsi_access_removed_on_termination", "R1_1_awareness_current"}
 
 bool_bad := [false, "false", "true", 1, null, "<absent>"]
 
@@ -357,3 +356,17 @@ all_pass_dated_from_today := json.patch(all_pass, [{"op": "replace", "path": pat
 	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$`, value)
 	moved := time.format([time.parse_rfc3339_ns(value) + (time.now_ns() - now), "UTC", "2006-01-02T15:04:05Z07:00"])
 ])
+
+# Finding #24 (validation 2026-12-25): R1.1 is "at least once each calendar quarter", not every 92 days. At the fixture
+# clock (2026-11-29, Q4) a reinforcement in Q3 or Q4 meets it, also early in Q3 (151 days back, which "92 days"
+# failed); one in Q2 or earlier, a future date or no date does not.
+test_r1_1_awareness_by_calendar_quarter if {
+	every d in ["2026-11-28T00:00:00Z", "2026-10-01T00:00:00Z", "2026-07-01T00:00:00Z"] {
+		parts(rep(set_leaf(all_pass, "/security_awareness/last_reinforcement_date", d))).R1_1_awareness_current == true
+	}
+	every d in ["2026-06-30T23:59:59Z", "2025-12-31T00:00:00Z", "2026-12-15T00:00:00Z", "not-a-date", null, "<absent>"] {
+		r := rep(set_leaf(all_pass, "/security_awareness/last_reinforcement_date", d))
+		parts(r).R1_1_awareness_current == false
+		r.compliant == false
+	}
+}

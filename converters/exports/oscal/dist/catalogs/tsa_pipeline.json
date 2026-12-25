@@ -2929,16 +2929,16 @@
       "class": "ot"
      },
      {
-      "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C",
-      "title": "Change '%s' is intended to be in effect for %v days, making it a permanent change requiring a Cybersecurity Implementation Plan amendment — none has been filed",
+      "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C-VI.D",
+      "title": "Change '%s' is intended to be in effect for %v days, making it a permanent change; the change took effect %v days ago and no Cybersecurity Implementation Plan amendment request has been filed (due no ",
       "props": [
        {
         "name": "label",
-        "value": "TSA SD Pipeline-2021-02G VI.C"
+        "value": "TSA SD Pipeline-2021-02G VI.C/VI.D"
        },
        {
         "name": "alt-identifier",
-        "value": "TSA SD Pipeline-2021-02G VI.C"
+        "value": "TSA SD Pipeline-2021-02G VI.C/VI.D"
        },
        {
         "name": "rego-package",
@@ -2954,21 +2954,16 @@
       ],
       "parts": [
        {
-        "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C_stmt",
+        "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C-VI.D_stmt",
         "name": "statement",
-        "prose": "Change '%s' is intended to be in effect for %v days, making it a permanent change requiring a Cybersecurity Implementation Plan amendment — none has been filed"
-       },
-       {
-        "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C_obj.1",
-        "name": "assessment-objective",
-        "prose": "evidence missing - change '%s' has no measured duration_days (got %s), so the limit cannot be checked"
+        "prose": "Change '%s' is intended to be in effect for %v days, making it a permanent change; the change took effect %v days ago and no Cybersecurity Implementation Plan amendment request has been filed (due no later than 50 calendar days after it took effect)"
        }
       ],
       "class": "ot"
      },
      {
       "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.D",
-      "title": "The amendment request for permanent change '%s' is %v days past the change taking effect — it must be filed with TSA no later than 50 calendar days",
+      "title": "The amendment request for permanent change '%s' was filed %v days after the change took effect — it must be filed with TSA no later than 50 calendar days (unless TSA allowed a longer period)",
       "props": [
        {
         "name": "label",
@@ -2994,10 +2989,20 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.D_stmt",
         "name": "statement",
-        "prose": "The amendment request for permanent change '%s' is %v days past the change taking effect — it must be filed with TSA no later than 50 calendar days"
+        "prose": "The amendment request for permanent change '%s' was filed %v days after the change took effect — it must be filed with TSA no later than 50 calendar days (unless TSA allowed a longer period)"
        },
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.D_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing - permanent change '%s' does not state amendment_filed as true or false (got %s)"
+       },
+       {
+        "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.D_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing - the amendment request for permanent change '%s' is filed but days_to_file (days from the change taking effect to filing) is not measured (got %s), so the 50-day limit cannot be checked"
+       },
+       {
+        "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.D_obj.3",
         "name": "assessment-objective",
         "prose": "evidence missing - permanent change '%s' has no measured days_since_effective (got %s), so the limit cannot be checked"
        }
@@ -3081,6 +3086,39 @@
         "id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-2_stmt",
         "name": "statement",
         "prose": "TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C",
+      "title": "evidence missing - change '%s' has no measured duration_days (got %s), so the limit cannot be checked",
+      "props": [
+       {
+        "name": "label",
+        "value": "TSA SD Pipeline-2021-02G VI.C"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TSA SD Pipeline-2021-02G VI.C"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "tsa_pipeline.sd02_implementation_plan"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f03c4e16-3099-54e1-b34d-9aaa3c9872cf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-VI.C_stmt",
+        "name": "statement",
+        "prose": "evidence missing - change '%s' has no measured duration_days (got %s), so the limit cannot be checked"
        }
       ],
       "class": "ot"
@@ -4416,7 +4454,7 @@
        {
         "id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-IV.C.2.e.ii_obj.1",
         "name": "assessment-objective",
-        "prose": "Packet capture is configured for a %v-hour period — captures produced for TSA must not exceed a period of twenty-four hours"
+        "prose": "Packet capture can cover only %v hours — a capture of up to twenty-four hours, as directed by TSA, cannot be produced"
        }
       ],
       "class": "ot"

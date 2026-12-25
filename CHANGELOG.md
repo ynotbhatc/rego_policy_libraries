@@ -8,6 +8,64 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: NERC CIP entry point takes the section verdicts; OT, TSA and EU AI Act corrections (validation 2026-12-25)
+
+- **`nerc_cip.main` / `nerc_cip_main` judges every standard with its section module** (decision 2): CIP-002 to CIP-014
+  from `nerc_cip.cip_002` ... `cip_014`, CIP-015 from `nerc_cip_cip015`. Each standard has a `status`: `not_applicable`,
+  `not_assessed` (none of its own input keys was sent; counted as failed, one finding), `compliant` or `non_compliant`.
+  The report adds `standards_not_assessed`, `assessed_controls` and `standard_total`. Findings are objects now, not
+  strings. A low system's records are no longer judged under CIP-007 in a mixed inventory; an unrated system keeps
+  every standard in scope (decision 6). **Stored NERC scores will fall** for callers that sent only the old reduced facts.
+- **CIP-015-1:** the verdict needs R1 Part 1.1 (network data feeds with a risk-based rationale), R1.2, R1.3, R2
+  (retention) and R3 (protection). Network baseline, malicious-communication tools and the 365-day / 15-month reviews are
+  supporting checks (`supporting_checks`, `supporting_findings`). Section 4.2.3.6: not applicable with no high system and
+  no medium system with External Routable Connectivity. The rules `r1_compliant`, `r2_compliant`, `r3_compliant`,
+  `r2_1_compliant`, `r2_3_compliant` are renamed `supporting_r1_scope_checks`, `supporting_r1_implementation_checks`,
+  `supporting_r1_documentation_checks`, `supporting_network_baseline`, `supporting_malicious_comm_detection`.
+- **CIP-014-3:** a documented "no stations" result is no longer compliant on its own; R1, its 60-month cycle and the R2
+  verification are required. R3 (notify the Transmission Operator within seven days of R2) is checked. The RC notice,
+  plan-review interval and topology updates are advisory (`advisory_findings`).
+- **CIP-002:** a record that rates a system high or medium which the inventory does not hold as high or medium is an R1
+  finding (moved here from the old main). **CIP-005:** unused ports, access logging, idle timeout and session monitoring
+  are advisory. **CIP-012:** monitoring, log review, plan review and testing are supporting checks
+  (`supporting_findings`) and do not decide compliance.
+- **CIP-007 R5:** Part 5.5 no longer requires an account lockout or a threshold of 1 to 5; Part 5.7 accepts a limit
+  (`system_access_controls[id].account_lockout_configured`) or alerts after a threshold (`.unsuccessful_attempt_alerting`).
+  **CIP-013 R1.1:** an assessment needs a real completion date but no age limit; the 3-year reassessment is the advisory
+  `R1_1_advisory_reassessed_within_3_years`. **CIP-004 R1.1:** the reinforcement must fall in the current or the previous
+  calendar quarter (it was "within 92 days").
+- **Exemptions:** a CIP-014 station row (`applicable_transmission_stations[].impact_level` and the other CIP-014 records)
+  no longer counts as a BES Cyber System rating in the cross-record checks, so it does not end the 4.2.3.5 / 4.2.3.6
+  exemptions. **CIP-006** reads `electronic_access_control_systems: false` and `physical_access_control_systems: false`
+  as "none", as CIP-002 does: R1.2 / R1.6 are then not applicable; absent or any other value is still a finding.
+  **CIP-012 and CIP-014** honour the declared `false` not-applicable facts themselves (`applicable: false`, every control
+  not applicable), and `nerc_cip_main` takes that verdict from them.
+- **TSA SD Pipeline-2021-02G VI.C/VI.D:** an unfiled permanent change is a finding only after the 50-day window; a filed
+  one is late only when `days_to_file` exceeds 50. **IV.C.2.e.ii:** a packet capture capacity under 24 hours is the
+  finding (the 24 hours cap what TSA may direct).
+- **NISTIR 7628 (AMI):** control ids follow Rev 1 (SG.AC-3 account management, SG.AC-12 session lock, SG.AC-15 remote
+  access, SG.AU-10 retention, SG.IA-3/-4/-5, SG.IR-3/-4/-5/-7, SG.SC-7/-9/-11/-12/-15/-26); SG.IA-7 and SG.IA-8, which do
+  not exist, are SG.SC-12 and SG.IA-4. Weak cipher suites and algorithms are matched by the parts of their names
+  (TLS_RSA_WITH_3DES_EDE_CBC_SHA, DES-CBC3-SHA, SHA-1), in the SG.SC module and in the AMI device policy.
+- **EU AI Act Art. 5(1):** social scoring is prohibited for any actor, not only public authorities; points (d) to (h) carry
+  the letters of Regulation (EU) 2024/1689 ((d) profiling-based crime risk, (e) facial scraping, (g) biometric
+  categorisation, (h) real-time remote biometric identification).
+
+**What callers must send (NERC CIP):** the section facts of `frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md`
+for each standard (the owned keys are listed there); a standard without them is not assessed. New facts:
+`insm.systems[].network_data_feeds.{implemented, risk_based_rationale_documented}`,
+`insm.data_retention.{process_documented, retains_anomalous_data_until_action_complete}`,
+`insm.data_protection.{process_documented, mitigates_unauthorized_deletion_or_modification}`,
+`bes_cyber_systems[].has_external_routable_connectivity` (for the CIP-015 exemption),
+`transmission_risk_assessment.control_center_notification.{required, transmission_operator_notified, notification_date}`,
+optional `control_center_communications.entity_has_control_centers: false` and
+`transmission_risk_assessment.{registered_transmission_owner, notified_transmission_operator}: false` to declare CIP-012
+or CIP-014 not applicable. The low impact vendor remote access fact is `low_impact_plan.vendor_electronic_remote_access`.
+**TSA:** `implementation_plan.amendments.pending_permanent_changes[].days_to_file` when `amendment_filed` is true.
+**EU AI Act:** `social_scoring.evaluates_persons_based_on_social_behavior` (or the treatment facts) now decides;
+`deployed_by_public_authority` alone no longer assesses the practice.
+
+
 ### Changed — read first: STIG and NIST fixes from the 2026-12-25 validation (stored scores will fall)
 
 - **STIG reports on partial coverage (decision 1):** the STIG `compliance_report` of Windows 11 and Server 2016/2019/2022/2025,

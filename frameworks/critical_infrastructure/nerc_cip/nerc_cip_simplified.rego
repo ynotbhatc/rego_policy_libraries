@@ -20,7 +20,8 @@ import rego.v1
 
 # NERC CIP (Critical Infrastructure Protection) Standards Implementation
 # Simplified version for demonstration and testing
-# Covers key CIP-002 through CIP-013 standards
+# Covers CIP-002 to CIP-006 only (five checks; nerc_cip_compliant says nothing about CIP-007 to CIP-015). A
+# demonstration module, not wired to an entry point: the product evaluates NERC CIP through nerc_cip_main.
 
 # Evidence shapes (audit 2026-11-28 M5): a record list must be a list; count() of a string
 # is its length and iterating a string checks nothing, so "false" passed as evidence.

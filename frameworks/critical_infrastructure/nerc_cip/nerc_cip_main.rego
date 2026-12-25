@@ -6,8 +6,8 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 83
-#     cited: 16
+#     checks: 16
+#     cited: 2
 #     density: orchestrator
 #     basis: role
 #     tested: true
@@ -18,872 +18,548 @@ package nerc_cip_main
 
 import rego.v1
 
-# NERC CIP (Critical Infrastructure Protection) Standards — Self-Contained Evaluator
-# Covers CIP-002 through CIP-015 (all active standards)
+# NERC CIP (Critical Infrastructure Protection) Standards — product entrypoint (framework key nerc_cip)
+# Covers CIP-002 through CIP-015.
 #
 # Regulatory Authority: North American Electric Reliability Corporation (NERC)
 # Enforced by: FERC (US), applicable provincial regulators (Canada)
-# Penalties: Up to $1,000,000 per violation per day
 #
-# This policy evaluates all CIP standards inline from input data.
-# CIP-015 is also evaluated by nerc_cip_cip015 for detailed INSM reporting.
+# Each standard's verdict is taken from its section module (validation 2026-12-25, decision 2): CIP-002 to CIP-014
+# from nerc_cip.cip_002 ... nerc_cip.cip_014 and CIP-015 from nerc_cip_cip015. This package reads those modules'
+# rules (it calls no function of another package, so every file still loads on its own). Until 2026-12-25 it judged
+# each standard on a few booleans of its own and the reviewed section logic (CIP-004 R5, CIP-007 35/15 days, CIP-008
+# R4, CIP-009/010 15 months, CIP-014 30 months ...) never ran for the product.
+#
+# For each standard, in this order:
+#   not applicable  the section module says the standard does not apply (CIP-004 to CIP-011 and CIP-013 section
+#                   4.2.3.5: every system rated low; CIP-015 section 4.2.3.6: no high and no medium with ERC)
+#   not assessed    none of the input keys the standard owns (_owned_keys) was supplied. Not assessed is not passed:
+#                   the standard counts as failed and gets one finding naming the keys.
+#   compliant / non_compliant   the section module's verdict and findings.
+# An impact rating that cannot be read keeps a system in scope (decision 6), as in every section module.
+import data.nerc_cip.cip_002 as _s002
+import data.nerc_cip.cip_003 as _s003
+import data.nerc_cip.cip_004 as _s004
+import data.nerc_cip.cip_005 as _s005
+import data.nerc_cip.cip_006 as _s006
+import data.nerc_cip.cip_007 as _s007
+import data.nerc_cip.cip_008 as _s008
+import data.nerc_cip.cip_009 as _s009
+import data.nerc_cip.cip_010 as _s010
+import data.nerc_cip.cip_011 as _s011
+import data.nerc_cip.cip_012 as _s012
+import data.nerc_cip.cip_013 as _s013
+import data.nerc_cip.cip_014 as _s014
 
 import data.nerc_cip_cip015
 
-# Evidence shapes (audit 2026-11-28 M5). A record list must be a non-empty list and a
-# per-system map a non-empty object: count() of a string is its length, and iterating a
-# string, a number or the wrong collection type checks nothing, so a wrong-typed value
-# passed as "evidence present, no findings". An id for a finding is read only from an
-# object (object.get on a string is an error, which dropped the finding).
-_nonempty_list(x) if {
-	is_array(x)
-	count(x) > 0
+# The input keys each standard owns (the top-level keys its section module reads that no other standard needs most).
+# Keys several sections read (bes_cyber_systems is CIP-002's, personnel CIP-004's; electronic_access_control_systems,
+# physical_access_control_systems, transient_cyber_assets and network_port_management are not listed) do not make
+# a standard assessed on their own.
+_owned_keys := {
+	"CIP-002": ["bes_cyber_systems", "attachment1", "categorization_documentation", "bes_environment_changes"],
+	"CIP-003": ["cybersecurity_organization", "cybersecurity_policies", "information_sharing_plan", "low_impact_plan", "removable_media"],
+	"CIP-004": ["personnel", "bcsi_access", "cyber_security_training", "personnel_role_changes", "security_awareness"],
+	"CIP-005": ["electronic_access_points", "electronic_security_perimeter_ids", "electronic_security_perimeters", "remote_access", "remote_access_sessions"],
+	"CIP-006": ["physical_security_perimeters", "physical_access_alerting", "physical_access_controls", "physical_locations", "physical_security_plan", "protected_cyber_assets", "standalone_bes_cyber_assets", "visitor_control_program"],
+	"CIP-007": ["patch_management", "malicious_code_protection", "malicious_code_response", "password_policy", "ports_and_services", "security_event_alerting", "security_monitoring", "security_patches", "system_access_controls", "system_configurations", "user_accounts"],
+	"CIP-008": ["incident_response_plan", "incident_identification", "incident_response_team", "incident_response_testing", "reportable_cyber_incidents"],
+	"CIP-009": ["recovery_plans", "backup_procedures", "qualifying_recovery_events", "recovery_team", "recovery_testing"],
+	"CIP-010": ["baseline_configurations", "configuration_change_management", "configuration_changes", "configuration_monitoring", "software_integrity", "vulnerability_assessments", "vulnerability_monitoring"],
+	"CIP-011": ["information_protection", "bcsi_access_list", "bcsi_storage", "bcsi_third_party_sharing", "bcsi_transmissions", "bes_cyber_system_information", "information_access", "information_disposal", "media_disposals", "system_redeployments"],
+	"CIP-012": ["control_center_communications", "communication_contingency", "communication_monitoring"],
+	"CIP-013": ["supply_chain_plan", "supply_chain_incident_response", "supply_chain_monitoring", "vendor_contracts", "vendor_risk_assessments", "vendors"],
+	"CIP-014": ["transmission_risk_assessment", "applicable_transmission_stations", "station_security_plans", "transmission_topology_changes"],
+	"CIP-015": ["insm"],
 }
 
-_nonempty_object(x) if {
-	is_object(x)
-	count(x) > 0
+_supplied(k) if {
+	is_object(input)
+	object.get(input, k, null) != null
 }
 
-_in(path) := object.get(input, path, null)
-
-_id(record, key) := _id_or(record, key, "unknown")
-
-_id_or(record, key, fallback) := object.get(record, key, fallback) if is_object(record)
-
-else := fallback
-
-# =============================================================================
-# Entities without high or medium impact BES Cyber Systems
-# =============================================================================
-
-# CIP-004-7, CIP-005-7, CIP-006-6, CIP-007-6, CIP-008-6, CIP-009-6, CIP-010-4, CIP-011-3 and CIP-013-2, section
-# 4.2.3.5, exempt "Responsible Entities that identify that they have no BES Cyber Systems categorized as high impact or
-# medium impact" (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-0NN-N.pdf, section 4.2.3.5
-# of each). With every system of the inventory readable and rated low, and no system rated high or medium anywhere
-# else in the input, these nine standards are not applicable: no finding, and counted apart from the standards that
-# pass. CIP-002, CIP-003 (Attachment 1 for low impact), CIP-012, CIP-014 and CIP-015 are judged as before.
-default _every_system_rated_low := false
-
-_every_system_rated_low if {
-	_nonempty_list(_in(["bes_cyber_systems"]))
-	every s in input.bes_cyber_systems {
-		_rating(s) == "low"
-	}
-	not _rated_higher_elsewhere
+_assessed(std) if {
+	some k in _owned_keys[std]
+	_supplied(k)
 }
 
-# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
-# ...) contradicts an inventory that rates every system low: the exemption is not granted, and CIP-002 names the
-# system when the inventory does not hold it as high or medium.
-_rated_higher_elsewhere if count(_higher_elsewhere) > 0
-
-_higher_elsewhere contains [concat(".", [sprintf("%v", [x]) | some x in path]), _named(node)] if {
-	walk(input, [path, node])
-	count(path) > 0
-	path[0] != "bes_cyber_systems"
-	is_object(node)
-	_rating(node) in {"high", "medium"}
+_not_assessed_finding(std) := {
+	"standard": std,
+	"requirement": "(all)",
+	"severity": "high",
+	"status": "not_assessed",
+	"description": sprintf("%s not assessed — none of its facts (%s) were supplied; a standard that is not assessed is not passed", [std, concat(", ", [sprintf("input.%s", [k]) | some k in _owned_keys[std]])]),
+	"remediation": sprintf("Collect the %s facts listed in frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md", [std]),
 }
 
-_named(node) := id if {
-	some k in ["system_id", "associated_bes_system_id", "bes_cyber_system_id"]
-	id := _system_id_of(node[k])
-} else := "<no system id>"
-
-_system_id_of(v) := trim_space(v) if {
-	is_string(v)
-	trim_space(v) != ""
-}
-
-standards_not_applicable := ["CIP-004", "CIP-005", "CIP-006", "CIP-007", "CIP-008", "CIP-009", "CIP-010", "CIP-011", "CIP-013"] if {
-	_every_system_rated_low
-} else := []
-
-security_perimeter_violations contains msg if {
-	some msg in _security_perimeter_violations
-	not _every_system_rated_low
-}
-
-physical_security_violations contains msg if {
-	some msg in _physical_security_violations
-	not _every_system_rated_low
-}
-
-system_security_violations contains msg if {
-	some msg in _system_security_violations
-	not _every_system_rated_low
-}
-
-recovery_plan_violations contains msg if {
-	some msg in _recovery_plan_violations
-	not _every_system_rated_low
-}
-
-config_management_violations contains msg if {
-	some msg in _config_management_violations
-	not _every_system_rated_low
-}
-
-personnel_violations contains msg if {
-	some msg in _personnel_violations
-	not _every_system_rated_low
-}
-
-incident_response_violations contains msg if {
-	some msg in _incident_response_violations
-	not _every_system_rated_low
-}
-
-information_protection_violations contains msg if {
-	some msg in _information_protection_violations
-	not _every_system_rated_low
-}
-
-supply_chain_violations contains msg if {
-	some msg in _supply_chain_violations
-	not _every_system_rated_low
-}
-
-# =============================================================================
 # CIP-002: BES Cyber System Categorization
-# =============================================================================
+default _na_002 := false
 
-# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
-# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
-# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
-_rating(row) := r if {
-	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
-	count(stated) == 1
-	some r in stated
-} else := null
+default cip_002_status := "not_assessed"
 
-_rating_word(v) := lower(trim_space(v)) if {
-	is_string(v)
-} else := null
+cip_002_status := "not_applicable" if _na_002
 
-_valid_impact(s) if {
-	is_object(s)
-	_rating(s) in {"high", "medium", "low"}
-}
-
-all_bes_cyber_systems_categorized if {
-	_nonempty_list(_in(["bes_cyber_systems"]))
-	every s in input.bes_cyber_systems {
-		_valid_impact(s)
-	}
-}
-
-# Findings for every CIP-002 gate, so compliant=false never has an empty list.
-cip_002_violations contains "CIP-002: evidence missing — bes_cyber_systems not collected (not a non-empty list)" if {
-	not _nonempty_list(_in(["bes_cyber_systems"]))
-}
-
-cip_002_violations contains msg if {
-	_nonempty_list(_in(["bes_cyber_systems"]))
-	some s in input.bes_cyber_systems
-	not _valid_impact(s)
-	msg := sprintf("CIP-002: BES Cyber System %v has no valid impact categorization (high/medium/low)", [_id(s, "system_id")])
-}
-
-# Every row names its system: the per-system records of CIP-007, CIP-009 and CIP-010 are keyed by system_id, so a row
-# without one cannot be tied to its records.
-cip_002_violations contains msg if {
-	_nonempty_list(_in(["bes_cyber_systems"]))
-	some i, s in input.bes_cyber_systems
-	not _system_id_of(object.get(s, "system_id", null))
-	msg := sprintf("CIP-002: BES Cyber System at bes_cyber_systems[%d] has no system_id, so its records cannot be found", [i])
-}
-
-cip_002_violations contains msg if {
-	some [where, id] in _higher_elsewhere
-	id != "<no system id>" # a record that names no system is reported by its own standard (CIP-015 for insm.systems)
-	not id in _inventory_high_medium_ids
-	msg := sprintf("CIP-002: system %v is rated high or medium in %v but not in bes_cyber_systems", [id, where])
-}
-
-_inventory_high_medium_ids contains id if {
-	some s in _in_scope_rows
-	id := _system_id_of(object.get(s, "system_id", null))
-}
-
-cip_002_violations contains "CIP-002: Categorization criteria not defined" if {
-	not input.categorization_documentation.criteria_defined == true
-}
-
-cip_002_violations contains "CIP-002: Categorization methodology not documented" if {
-	not input.categorization_documentation.methodology_documented == true
-}
+else := "compliant" if {
+	_assessed("CIP-002")
+	_s002.compliant == true
+} else := "non_compliant" if _assessed("CIP-002")
 
 default cip_002_compliant := false
 
-cip_002_compliant if {
-	all_bes_cyber_systems_categorized
-	every s in input.bes_cyber_systems {
-		_system_id_of(object.get(s, "system_id", null))
-	}
-	every pair in _higher_elsewhere {
-		pair[1] in (_inventory_high_medium_ids | {"<no system id>"})
-	}
-	input.categorization_documentation.criteria_defined == true
-	input.categorization_documentation.methodology_documented == true
+cip_002_compliant if cip_002_status in {"compliant", "not_applicable"}
+
+_violations_002 contains v if {
+	cip_002_status == "non_compliant"
+	some v in _s002.violations
 }
 
-# =============================================================================
+_violations_002 contains _not_assessed_finding("CIP-002") if cip_002_status == "not_assessed"
+
 # CIP-003: Security Management Controls
-# =============================================================================
+default _na_003 := false
 
-organization_violations contains msg if {
-	not input.cybersecurity_organization.senior_manager.designated == true
-	msg := "CIP-003: No designated CIP Senior Manager"
-}
+default cip_003_status := "not_assessed"
 
-organization_violations contains msg if {
-	not input.cybersecurity_organization.policies.documented == true
-	msg := "CIP-003: Cybersecurity policies not documented"
-}
+cip_003_status := "not_applicable" if _na_003
 
-organization_violations contains msg if {
-	not input.cybersecurity_organization.policies.approved == true
-	msg := "CIP-003: Cybersecurity policies not approved"
-}
-
-# CIP-003-9 (US enforceable 2026-04-01), Attachment 1 Section 6: vendor electronic
-# remote access to assets containing low impact BES Cyber Systems. Applies when
-# the inventory holds a low impact system or one without a readable rating, and also when there is no inventory
-# (absence of an inventory is not absence of low impact systems). Not allowing
-# vendor remote access must be stated with `allowed: false`.
-low_impact_systems_possible if not _nonempty_list(_in(["bes_cyber_systems"]))
-
-low_impact_systems_possible if {
-	_nonempty_list(_in(["bes_cyber_systems"]))
-	some s in input.bes_cyber_systems
-	not _rating(s) in {"high", "medium"}
-}
-
-organization_violations contains msg if {
-	low_impact_systems_possible
-	not is_boolean(object.get(input, ["cybersecurity_organization", "low_impact_vendor_remote_access", "allowed"], null))
-	msg := "CIP-003: evidence missing — cybersecurity_organization.low_impact_vendor_remote_access.allowed not declared (CIP-003-9 Attachment 1 Section 6)"
-}
-
-organization_violations contains msg if {
-	low_impact_systems_possible
-	input.cybersecurity_organization.low_impact_vendor_remote_access.allowed == true
-	some method, section in {"determine_method": "6.1", "disable_method": "6.2", "malicious_communications_detection": "6.3"}
-	not input.cybersecurity_organization.low_impact_vendor_remote_access[method] == true
-	msg := sprintf("CIP-003: Vendor electronic remote access to low impact BES Cyber Systems is allowed but %s is not in place (CIP-003-9 Attachment 1 Section %s)", [method, section])
-}
+else := "compliant" if {
+	_assessed("CIP-003")
+	_s003.compliant == true
+} else := "non_compliant" if _assessed("CIP-003")
 
 default cip_003_compliant := false
 
-cip_003_compliant if {
-	count(organization_violations) == 0
-	input.cybersecurity_organization.senior_manager.designated == true
-	input.cybersecurity_organization.policies.documented == true
+cip_003_compliant if cip_003_status in {"compliant", "not_applicable"}
+
+_violations_003 contains v if {
+	cip_003_status == "non_compliant"
+	some v in _s003.violations
 }
 
-# =============================================================================
+_violations_003 contains _not_assessed_finding("CIP-003") if cip_003_status == "not_assessed"
+
 # CIP-004: Personnel and Training
-# =============================================================================
+default _na_004 := false
 
-_personnel_violations contains msg if {
-	_nonempty_list(_in(["personnel"]))
-	some person in input.personnel
-	not person.training_completed == true
-	msg := sprintf("CIP-004: Person %v has not completed CIP training", [_id(person, "person_id")])
-}
+_na_004 if _s004.report.applicable == false
 
-_personnel_violations contains msg if {
-	_nonempty_list(_in(["personnel"]))
-	some person in input.personnel
-	not person.risk_assessment_completed == true
-	msg := sprintf("CIP-004: Person %v has no completed risk assessment", [_id(person, "person_id")])
-}
+default cip_004_status := "not_assessed"
 
-_personnel_violations contains "CIP-004: evidence missing — personnel records not collected (not a non-empty list)" if {
-	not _nonempty_list(_in(["personnel"]))
-}
+cip_004_status := "not_applicable" if _na_004
+
+else := "compliant" if {
+	_assessed("CIP-004")
+	_s004.compliant == true
+} else := "non_compliant" if _assessed("CIP-004")
 
 default cip_004_compliant := false
 
-cip_004_compliant if _every_system_rated_low
+cip_004_compliant if cip_004_status in {"compliant", "not_applicable"}
 
-cip_004_compliant if {
-	count(personnel_violations) == 0
-	_nonempty_list(_in(["personnel"]))
+_violations_004 contains v if {
+	cip_004_status == "non_compliant"
+	some v in _s004.violations
 }
 
-# =============================================================================
+_violations_004 contains _not_assessed_finding("CIP-004") if cip_004_status == "not_assessed"
+
 # CIP-005: Electronic Security Perimeters
-# =============================================================================
+default _na_005 := false
 
-_security_perimeter_violations contains msg if {
-	_nonempty_list(_in(["electronic_access_points"]))
-	some eap in input.electronic_access_points
-	not eap.deny_by_default == true
-	msg := sprintf("CIP-005: EAP %v does not enforce deny-by-default", [_id(eap, "eap_id")])
-}
+_na_005 if _s005.report.applicable == false
 
-_security_perimeter_violations contains msg if {
-	_nonempty_list(_in(["electronic_access_points"]))
-	some eap in input.electronic_access_points
-	not eap.authenticated == true
-	msg := sprintf("CIP-005: EAP %v does not require authentication", [_id(eap, "eap_id")])
-}
+default cip_005_status := "not_assessed"
 
-_security_perimeter_violations contains "CIP-005: evidence missing — electronic_access_points not collected (not a non-empty list)" if {
-	not _nonempty_list(_in(["electronic_access_points"]))
-}
+cip_005_status := "not_applicable" if _na_005
 
-# CIP-005-7 R2: Interactive Remote Access (audit 2026-11-28 M5: the entrypoint read only
-# the EAPs, so a document with no remote-access facts passed CIP-005). Same facts and the
-# same rule as cip_005_electronic_security.rego: each fact below passes only as boolean true;
-# false, missing or another type is a finding.
-#   R2.1 Intermediate System: remote_access.uses_intermediary_device and
-#        remote_access.intermediary_device.{access_controlled, monitored} as true, and
-#        remote_access.intermediary_device.in_esp as boolean false (rule further down): the
-#        NERC Glossary definition of Intermediate System (RM13-5-000, effective 2016-07-01)
-#        says it must not be located inside the Electronic Security Perimeter.
-#   R2.2 encryption: remote_access_sessions, a list ([] = no sessions), each session
-#        encryption_enabled
-#   R2.3 multi-factor authentication: remote_access.policy_documented and
-#        remote_access.authentication.{multi_factor, implemented}
-_remote_access_facts := {
-	"R2.1": [
-		["uses_intermediary_device"],
-		["intermediary_device", "access_controlled"],
-		["intermediary_device", "monitored"],
-	],
-	"R2.3": [
-		["policy_documented"],
-		["authentication", "multi_factor"],
-		["authentication", "implemented"],
-	],
-}
-
-_bool_problem(v) := "is false" if v == false
-
-else := "not collected (evidence missing)" if v == null
-
-else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
-
-_in_esp_problem(v) := "is true (the Intermediate System must not be located inside the Electronic Security Perimeter)" if v == true
-
-else := "not collected (evidence missing)" if v == null
-
-else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
-
-_security_perimeter_violations contains msg if {
-	v := object.get(input, ["remote_access", "intermediary_device", "in_esp"], null)
-	not v == false
-	msg := sprintf("CIP-005: R2.1 remote_access.intermediary_device.in_esp %s", [_in_esp_problem(v)])
-}
-
-_security_perimeter_violations contains msg if {
-	some part, paths in _remote_access_facts
-	some path in paths
-	v := object.get(input, array.concat(["remote_access"], path), null)
-	not v == true
-	msg := sprintf("CIP-005: R%s remote_access.%s %s", [trim_prefix(part, "R"), concat(".", path), _bool_problem(v)])
-}
-
-_security_perimeter_violations contains "CIP-005: R2.2 evidence missing — remote_access_sessions not collected (a list; [] when there are no sessions)" if {
-	not is_array(_in(["remote_access_sessions"]))
-}
-
-_security_perimeter_violations contains msg if {
-	is_array(_in(["remote_access_sessions"]))
-	some i, session in input.remote_access_sessions
-	not session.encryption_enabled == true
-	msg := sprintf("CIP-005: R2.2 Interactive Remote Access session %v is not encrypted", [_id_or(session, "session_id", i)])
-}
+else := "compliant" if {
+	_assessed("CIP-005")
+	_s005.compliant == true
+} else := "non_compliant" if _assessed("CIP-005")
 
 default cip_005_compliant := false
 
-cip_005_compliant if _every_system_rated_low
+cip_005_compliant if cip_005_status in {"compliant", "not_applicable"}
 
-cip_005_compliant if {
-	count(security_perimeter_violations) == 0
-	_nonempty_list(_in(["electronic_access_points"]))
-	is_array(_in(["remote_access_sessions"]))
+_violations_005 contains v if {
+	cip_005_status == "non_compliant"
+	some v in _s005.violations
 }
 
-# =============================================================================
-# CIP-006: Physical Security
-# =============================================================================
+_violations_005 contains _not_assessed_finding("CIP-005") if cip_005_status == "not_assessed"
 
-_physical_security_violations contains msg if {
-	not input.visitor_control_program.documented == true
-	msg := "CIP-006: Visitor control program is not documented"
-}
+# CIP-006: Physical Security of BES Cyber Systems
+default _na_006 := false
 
-_physical_security_violations contains msg if {
-	not input.visitor_control_program.escort_procedures == true
-	msg := "CIP-006: Visitor escort procedures not defined"
-}
+_na_006 if _s006.report.applicable == false
 
-# Each Physical Security Perimeter states that its boundary is defined, the fact
-# cip_006_physical_security.rego and nerc.cip.simplified read (audit 2026-11-28 M5: the
-# entrypoint read only that the map was non-empty, so {"PSP-1": false} passed).
-_physical_security_violations contains msg if {
-	_nonempty_object(_in(["physical_security_perimeters"]))
-	some psp_id, psp in input.physical_security_perimeters
-	not psp.boundary_defined == true
-	msg := sprintf("CIP-006: Physical Security Perimeter %v boundary not defined (boundary_defined is not true)", [psp_id])
-}
+default cip_006_status := "not_assessed"
 
-_physical_security_violations contains "CIP-006: evidence missing — physical_security_perimeters not collected (not a non-empty object)" if {
-	not _nonempty_object(_in(["physical_security_perimeters"]))
-}
+cip_006_status := "not_applicable" if _na_006
+
+else := "compliant" if {
+	_assessed("CIP-006")
+	_s006.compliant == true
+} else := "non_compliant" if _assessed("CIP-006")
 
 default cip_006_compliant := false
 
-cip_006_compliant if _every_system_rated_low
+cip_006_compliant if cip_006_status in {"compliant", "not_applicable"}
 
-cip_006_compliant if {
-	count(physical_security_violations) == 0
-	_nonempty_object(_in(["physical_security_perimeters"]))
-	input.visitor_control_program.documented == true
+_violations_006 contains v if {
+	cip_006_status == "non_compliant"
+	some v in _s006.violations
 }
 
-# =============================================================================
+_violations_006 contains _not_assessed_finding("CIP-006") if cip_006_status == "not_assessed"
+
 # CIP-007: Systems Security Management
-# =============================================================================
+default _na_007 := false
 
-_system_security_violations contains msg if {
-	_nonempty_object(_in(["patch_management"]))
-	some sys_id, pm in input.patch_management
-	not pm.patches_applied_or_mitigated == true
-	msg := sprintf("CIP-007: %v has unapplied/unmitigated patches", [sys_id])
-}
+_na_007 if _s007.report.applicable == false
 
-_system_security_violations contains msg if {
-	_nonempty_object(_in(["malicious_code_protection"]))
-	some sys_id, mcp in input.malicious_code_protection
-	not mcp.deployed == true
-	msg := sprintf("CIP-007: %v missing malicious code protection", [sys_id])
-}
+default cip_007_status := "not_assessed"
 
-_system_security_violations contains msg if {
-	_nonempty_object(_in(["system_access_controls"]))
-	some sys_id, sac in input.system_access_controls
-	not sac.authentication_required == true
-	msg := sprintf("CIP-007: %v does not require authentication", [sys_id])
-}
+cip_007_status := "not_applicable" if _na_007
 
-# system_access_controls is evidence too: when it was absent the R5 authentication check
-# was skipped and CIP-007 passed (audit 2026-11-28 M5).
-_cip_007_maps := ["patch_management", "malicious_code_protection", "system_access_controls"]
-
-_system_security_violations contains msg if {
-	some k in _cip_007_maps
-	not _nonempty_object(_in([k]))
-	msg := sprintf("CIP-007: evidence missing — %s not collected (not a non-empty object keyed by system id)", [k])
-}
-
-system_security_management_compliant if {
-	count(system_security_violations) == 0
-	every k in _cip_007_maps {
-		_nonempty_object(_in([k]))
-	}
-}
+else := "compliant" if {
+	_assessed("CIP-007")
+	_s007.compliant == true
+} else := "non_compliant" if _assessed("CIP-007")
 
 default cip_007_compliant := false
 
-cip_007_compliant if _every_system_rated_low
+cip_007_compliant if cip_007_status in {"compliant", "not_applicable"}
 
-cip_007_compliant if {
-	system_security_management_compliant
+_violations_007 contains v if {
+	cip_007_status == "non_compliant"
+	some v in _s007.violations
 }
 
-# =============================================================================
-# Per-system records of the high and medium impact systems
-# =============================================================================
+_violations_007 contains _not_assessed_finding("CIP-007") if cip_007_status == "not_assessed"
 
-# A system that is not readably low may be high or medium impact (CIP-002 reports the rating). Each such system needs
-# a record in every per-system map its standards read; a map that lists other systems only says nothing about it.
-_in_scope_rows contains s if {
-	_nonempty_list(_in(["bes_cyber_systems"]))
-	some s in input.bes_cyber_systems
-	not _rating(s) == "low"
-}
-
-_record_gaps(standard, maps) := {msg |
-	some s in _in_scope_rows
-	some k in maps
-	not is_object(object.get(input, [k, _named_row(s)], null))
-	msg := sprintf("%s: evidence missing — high or medium impact system %v has no record in %s", [standard, _named_row(s), k])
-}
-
-_named_row(s) := id if {
-	id := _system_id_of(object.get(s, "system_id", null))
-} else := "<no system_id>"
-
-_system_security_violations contains msg if some msg in _record_gaps("CIP-007", _cip_007_maps)
-
-_recovery_plan_violations contains msg if some msg in _record_gaps("CIP-009", ["recovery_plans", "backup_procedures"])
-
-_config_management_violations contains msg if some msg in _record_gaps("CIP-010", ["baseline_configurations", "vulnerability_assessments"])
-
-# =============================================================================
 # CIP-008: Incident Reporting and Response Planning
-# =============================================================================
+default _na_008 := false
 
-_incident_response_violations contains msg if {
-	not input.incident_response_plan.documented == true
-	msg := "CIP-008: Incident response plan is not documented"
-}
+_na_008 if _s008.report.applicable == false
 
-_incident_response_violations contains msg if {
-	not input.incident_response_plan.approved == true
-	msg := "CIP-008: Incident response plan is not approved"
-}
+default cip_008_status := "not_assessed"
 
-_incident_response_violations contains msg if {
-	not input.incident_reporting.procedures_documented == true
-	msg := "CIP-008: Incident reporting procedures not documented"
-}
+cip_008_status := "not_applicable" if _na_008
+
+else := "compliant" if {
+	_assessed("CIP-008")
+	_s008.compliant == true
+} else := "non_compliant" if _assessed("CIP-008")
 
 default cip_008_compliant := false
 
-cip_008_compliant if _every_system_rated_low
+cip_008_compliant if cip_008_status in {"compliant", "not_applicable"}
 
-cip_008_compliant if {
-	count(incident_response_violations) == 0
-	input.incident_response_plan.documented == true
+_violations_008 contains v if {
+	cip_008_status == "non_compliant"
+	some v in _s008.violations
 }
 
-# =============================================================================
+_violations_008 contains _not_assessed_finding("CIP-008") if cip_008_status == "not_assessed"
+
 # CIP-009: Recovery Plans for BES Cyber Systems
-# =============================================================================
+default _na_009 := false
 
-_recovery_plan_violations contains msg if {
-	_nonempty_object(_in(["recovery_plans"]))
-	some sys_id, rp in input.recovery_plans
-	not rp.documented == true
-	msg := sprintf("CIP-009: %v recovery plan is not documented", [sys_id])
-}
+_na_009 if _s009.report.applicable == false
 
-_recovery_plan_violations contains msg if {
-	_nonempty_object(_in(["recovery_plans"]))
-	some sys_id, rp in input.recovery_plans
-	not rp.conditions_defined == true
-	msg := sprintf("CIP-009: %v recovery plan missing conditions", [sys_id])
-}
+default cip_009_status := "not_assessed"
 
-_recovery_plan_violations contains msg if {
-	_nonempty_object(_in(["backup_procedures"]))
-	some sys_id, bp in input.backup_procedures
-	not bp.documented == true
-	msg := sprintf("CIP-009: %v backup procedures not documented", [sys_id])
-}
+cip_009_status := "not_applicable" if _na_009
 
-_recovery_plan_violations contains msg if {
-	some k in ["recovery_plans", "backup_procedures"]
-	not _nonempty_object(_in([k]))
-	msg := sprintf("CIP-009: evidence missing — %s not collected (not a non-empty object keyed by system id)", [k])
-}
-
-recovery_plans_compliant if {
-	count(recovery_plan_violations) == 0
-	_nonempty_object(_in(["recovery_plans"]))
-	_nonempty_object(_in(["backup_procedures"]))
-}
+else := "compliant" if {
+	_assessed("CIP-009")
+	_s009.compliant == true
+} else := "non_compliant" if _assessed("CIP-009")
 
 default cip_009_compliant := false
 
-cip_009_compliant if _every_system_rated_low
+cip_009_compliant if cip_009_status in {"compliant", "not_applicable"}
 
-cip_009_compliant if {
-	recovery_plans_compliant
+_violations_009 contains v if {
+	cip_009_status == "non_compliant"
+	some v in _s009.violations
 }
 
-# =============================================================================
-# CIP-010: Configuration Change Management and Vulnerability Assessments
-# =============================================================================
+_violations_009 contains _not_assessed_finding("CIP-009") if cip_009_status == "not_assessed"
 
-_config_management_violations contains msg if {
-	_nonempty_object(_in(["baseline_configurations"]))
-	some sys_id, bc in input.baseline_configurations
-	not bc.documented == true
-	msg := sprintf("CIP-010: %v baseline configuration not documented", [sys_id])
-}
+# CIP-010: Configuration Change Management
+default _na_010 := false
 
-_config_management_violations contains msg if {
-	_nonempty_object(_in(["vulnerability_assessments"]))
-	some sys_id, va in input.vulnerability_assessments
-	not va.performed == true
-	msg := sprintf("CIP-010: %v vulnerability assessment not performed", [sys_id])
-}
+_na_010 if _s010.report.applicable == false
 
-_config_management_violations contains msg if {
-	some k in ["baseline_configurations", "vulnerability_assessments"]
-	not _nonempty_object(_in([k]))
-	msg := sprintf("CIP-010: evidence missing — %s not collected (not a non-empty object keyed by system id)", [k])
-}
+default cip_010_status := "not_assessed"
 
-configuration_change_management_compliant if {
-	count(config_management_violations) == 0
-	_nonempty_object(_in(["baseline_configurations"]))
-	_nonempty_object(_in(["vulnerability_assessments"]))
-}
+cip_010_status := "not_applicable" if _na_010
+
+else := "compliant" if {
+	_assessed("CIP-010")
+	_s010.compliant == true
+} else := "non_compliant" if _assessed("CIP-010")
 
 default cip_010_compliant := false
 
-cip_010_compliant if _every_system_rated_low
+cip_010_compliant if cip_010_status in {"compliant", "not_applicable"}
 
-cip_010_compliant if {
-	configuration_change_management_compliant
+_violations_010 contains v if {
+	cip_010_status == "non_compliant"
+	some v in _s010.violations
 }
 
-# =============================================================================
+_violations_010 contains _not_assessed_finding("CIP-010") if cip_010_status == "not_assessed"
+
 # CIP-011: Information Protection
-# =============================================================================
+default _na_011 := false
 
-_information_protection_violations contains msg if {
-	not input.bes_cyber_system_information.inventory_maintained == true
-	msg := "CIP-011: BES Cyber System information inventory not maintained"
-}
+_na_011 if _s011.report.applicable == false
 
-_information_protection_violations contains msg if {
-	not input.information_protection.procedures_documented == true
-	msg := "CIP-011: Information protection procedures not documented"
-}
+default cip_011_status := "not_assessed"
 
-_information_protection_violations contains msg if {
-	not input.information_protection.access_controls_enforced == true
-	msg := "CIP-011: Information access controls not enforced"
-}
+cip_011_status := "not_applicable" if _na_011
 
-_information_protection_violations contains msg if {
-	not input.information_disposal.procedures_documented == true
-	msg := "CIP-011: Information disposal procedures not documented"
-}
+else := "compliant" if {
+	_assessed("CIP-011")
+	_s011.compliant == true
+} else := "non_compliant" if _assessed("CIP-011")
 
 default cip_011_compliant := false
 
-cip_011_compliant if _every_system_rated_low
+cip_011_compliant if cip_011_status in {"compliant", "not_applicable"}
 
-cip_011_compliant if {
-	count(information_protection_violations) == 0
-	input.information_protection.procedures_documented == true
+_violations_011 contains v if {
+	cip_011_status == "non_compliant"
+	some v in _s011.violations
 }
 
-# =============================================================================
+_violations_011 contains _not_assessed_finding("CIP-011") if cip_011_status == "not_assessed"
+
 # CIP-012: Communications Between Control Centers
-# =============================================================================
+default _na_012 := false
 
-comms_protection_violations contains msg if {
-	not input.control_center_communications.inventory_maintained == true
-	msg := "CIP-012: Control center communications inventory not maintained"
-}
+# CIP-012-2 section 4.1: nerc_cip.cip_012 is not applicable when control_center_communications
+# .entity_has_control_centers is false (finding #17); the section decides, so a direct query agrees.
+_na_012 if _s012.report.applicable == false
 
-comms_protection_violations contains msg if {
-	_nonempty_list(_in(["control_center_communications", "links"]))
-	some link in input.control_center_communications.links
-	not link.encrypted == true
-	msg := sprintf("CIP-012: Link %v is not encrypted", [_id(link, "link_id")])
-}
+default cip_012_status := "not_assessed"
 
-comms_protection_violations contains msg if {
-	_nonempty_list(_in(["control_center_communications", "links"]))
-	some link in input.control_center_communications.links
-	not link.authenticated == true
-	msg := sprintf("CIP-012: Link %v is not authenticated", [_id(link, "link_id")])
-}
+cip_012_status := "not_applicable" if _na_012
 
-# CIP-012-2 (US enforceable 2026-07-01) adds loss of availability: R1 Part 1.2
-# (methods against the loss of the ability to communicate) and Part 1.3 (methods
-# to initiate the recovery of communication links).
-comms_protection_violations contains msg if {
-	_nonempty_list(_in(["control_center_communications", "links"]))
-	some link in input.control_center_communications.links
-	not link.availability_protected == true
-	msg := sprintf("CIP-012: Link %v has no method against the loss of the ability to communicate (CIP-012-2 R1 Part 1.2)", [_id(link, "link_id")])
-}
-
-comms_protection_violations contains msg if {
-	not input.control_center_communications.recovery_methods_documented == true
-	msg := "CIP-012: Methods to initiate the recovery of communication links not documented (CIP-012-2 R1 Part 1.3)"
-}
-
-comms_protection_violations contains "CIP-012: evidence missing — control_center_communications.links not collected (not a non-empty list)" if {
-	not _nonempty_list(_in(["control_center_communications", "links"]))
-}
-
-communication_protection_implemented if {
-	count(comms_protection_violations) == 0
-	input.control_center_communications.inventory_maintained == true
-	_nonempty_list(_in(["control_center_communications", "links"]))
-}
+else := "compliant" if {
+	_assessed("CIP-012")
+	_s012.compliant == true
+} else := "non_compliant" if _assessed("CIP-012")
 
 default cip_012_compliant := false
 
-cip_012_compliant if {
-	communication_protection_implemented
+cip_012_compliant if cip_012_status in {"compliant", "not_applicable"}
+
+_violations_012 contains v if {
+	cip_012_status == "non_compliant"
+	some v in _s012.violations
 }
 
-# =============================================================================
+_violations_012 contains _not_assessed_finding("CIP-012") if cip_012_status == "not_assessed"
+
 # CIP-013: Supply Chain Risk Management
-# =============================================================================
+default _na_013 := false
 
-_supply_chain_violations contains msg if {
-	not input.supply_chain_management.plan_documented == true
-	msg := "CIP-013: Supply chain risk management plan not documented"
-}
+_na_013 if _s013.report.applicable == false
 
-_supply_chain_violations contains msg if {
-	not input.supply_chain_management.plan_approved == true
-	msg := "CIP-013: Supply chain risk management plan not approved"
-}
+default cip_013_status := "not_assessed"
 
-_supply_chain_violations contains msg if {
-	not input.supply_chain_management.software_integrity_verification == true
-	msg := "CIP-013: Software integrity verification not implemented"
-}
+cip_013_status := "not_applicable" if _na_013
+
+else := "compliant" if {
+	_assessed("CIP-013")
+	_s013.compliant == true
+} else := "non_compliant" if _assessed("CIP-013")
 
 default cip_013_compliant := false
 
-cip_013_compliant if _every_system_rated_low
+cip_013_compliant if cip_013_status in {"compliant", "not_applicable"}
 
-cip_013_compliant if {
-	count(supply_chain_violations) == 0
-	input.supply_chain_management.plan_documented == true
+_violations_013 contains v if {
+	cip_013_status == "non_compliant"
+	some v in _s013.violations
 }
 
-# =============================================================================
-# CIP-014: Physical Security of Transmission Stations and Substations
-# =============================================================================
+_violations_013 contains _not_assessed_finding("CIP-013") if cip_013_status == "not_assessed"
 
-# CIP-014 requires transmission security assessments by an unaffiliated third party
-# If no assessment data is provided, default to non-compliant
+# CIP-014: Physical Security of Transmission Stations
+default _na_014 := false
+
+# CIP-014-3 section 4.1: nerc_cip.cip_014 is not applicable when transmission_risk_assessment
+# .registered_transmission_owner and .notified_transmission_operator are both false (finding #17). A Transmission
+# Owner whose risk assessment identified no station is not exempt.
+_na_014 if _s014.report.applicable == false
+
+default cip_014_status := "not_assessed"
+
+cip_014_status := "not_applicable" if _na_014
+
+else := "compliant" if {
+	_assessed("CIP-014")
+	_s014.compliant == true
+} else := "non_compliant" if _assessed("CIP-014")
 
 default cip_014_compliant := false
 
-cip_014_violations contains "CIP-014: Transmission station security assessment not completed (or not collected)" if {
-	not input.transmission_security_assessments.completed == true
+cip_014_compliant if cip_014_status in {"compliant", "not_applicable"}
+
+_violations_014 contains v if {
+	cip_014_status == "non_compliant"
+	some v in _s014.violations
 }
 
-cip_014_violations contains "CIP-014: Transmission security assessment not verified by an unaffiliated third party (or not collected)" if {
-	not input.transmission_security_assessments.third_party_verified == true
-}
+_violations_014 contains _not_assessed_finding("CIP-014") if cip_014_status == "not_assessed"
 
-cip_014_compliant if {
-	input.transmission_security_assessments.completed == true
-	input.transmission_security_assessments.third_party_verified == true
-}
-
-# =============================================================================
 # CIP-015: Internal Network Security Monitoring
-# =============================================================================
+default _na_015 := false
+
+_na_015 if nerc_cip_cip015.not_applicable == true
+
+default cip_015_status := "not_assessed"
+
+cip_015_status := "not_applicable" if _na_015
+
+else := "compliant" if {
+	_assessed("CIP-015")
+	nerc_cip_cip015.cip_015_compliant == true
+} else := "non_compliant" if _assessed("CIP-015")
 
 default cip_015_compliant := false
 
-cip_015_violations contains "CIP-015: Internal Network Security Monitoring requirements not met — see nerc_cip_cip015 findings" if {
-	not nerc_cip_cip015.cip_015_compliant
+cip_015_compliant if cip_015_status in {"compliant", "not_applicable"}
+
+_violations_015 contains v if {
+	cip_015_status == "non_compliant"
+	some v in nerc_cip_cip015.cip_015_violations
 }
 
-cip_015_compliant if {
-	nerc_cip_cip015.cip_015_compliant
-}
+_violations_015 contains _not_assessed_finding("CIP-015") if cip_015_status == "not_assessed"
+
+# =============================================================================
+# Names kept for existing readers of /v1/data/nerc_cip_main (the product playbook reads these): each now carries the
+# section module's findings for its standard, or the not-assessed finding, so an empty set still means "no finding".
+# =============================================================================
+
+organization_violations := _violations_003
+
+personnel_violations := _violations_004
+
+security_perimeter_violations := _violations_005
+
+physical_security_violations := _violations_006
+
+system_security_violations := _violations_007
+
+incident_response_violations := _violations_008
+
+recovery_plan_violations := _violations_009
+
+config_management_violations := _violations_010
+
+information_protection_violations := _violations_011
+
+comms_protection_violations := _violations_012
+
+supply_chain_violations := _violations_013
+
+cip_002_violations := _violations_002
+
+cip_014_violations := _violations_014
+
+cip_015_violations := _violations_015
+
+default all_bes_cyber_systems_categorized := false
+
+all_bes_cyber_systems_categorized if _s002.all_bes_cyber_systems_categorized == true
+
+default system_security_management_compliant := false
+
+system_security_management_compliant if cip_007_compliant
+
+default recovery_plans_compliant := false
+
+recovery_plans_compliant if cip_009_compliant
+
+default configuration_change_management_compliant := false
+
+configuration_change_management_compliant if cip_010_compliant
+
+default communication_protection_implemented := false
+
+communication_protection_implemented if cip_012_compliant
 
 # =============================================================================
 # OVERALL COMPLIANCE
 # =============================================================================
 
+_status := {
+	"CIP-002": cip_002_status,
+	"CIP-003": cip_003_status,
+	"CIP-004": cip_004_status,
+	"CIP-005": cip_005_status,
+	"CIP-006": cip_006_status,
+	"CIP-007": cip_007_status,
+	"CIP-008": cip_008_status,
+	"CIP-009": cip_009_status,
+	"CIP-010": cip_010_status,
+	"CIP-011": cip_011_status,
+	"CIP-012": cip_012_status,
+	"CIP-013": cip_013_status,
+	"CIP-014": cip_014_status,
+	"CIP-015": cip_015_status,
+}
+
+standards_not_applicable := sort([std | some std, st in _status; st == "not_applicable"])
+
+standards_not_assessed := sort([std | some std, st in _status; st == "not_assessed"])
+
 default nerc_cip_compliant := false
 
 nerc_cip_compliant if {
-	cip_002_compliant
-	cip_003_compliant
-	cip_004_compliant
-	cip_005_compliant
-	cip_006_compliant
-	cip_007_compliant
-	cip_008_compliant
-	cip_009_compliant
-	cip_010_compliant
-	cip_011_compliant
-	cip_012_compliant
-	cip_013_compliant
-	cip_014_compliant
-	cip_015_compliant
+	every _, st in _status {
+		st in {"compliant", "not_applicable"}
+	}
 }
 
 # =============================================================================
 # COMPLIANCE SCORING
 # =============================================================================
 
-# the standards that pass on their own evidence; the ones that do not apply are counted apart
-standards_passing := _standards_met - count(standards_not_applicable)
+standards_total := count(_status)
 
-_standards_met := count([1 |
-	some s in [
-		cip_002_compliant,
-		cip_003_compliant,
-		cip_004_compliant,
-		cip_005_compliant,
-		cip_006_compliant,
-		cip_007_compliant,
-		cip_008_compliant,
-		cip_009_compliant,
-		cip_010_compliant,
-		cip_011_compliant,
-		cip_012_compliant,
-		cip_013_compliant,
-		cip_014_compliant,
-		cip_015_compliant,
-	]
-	s == true
-])
+# the standards that pass on their own evidence; the ones that do not apply are counted apart, and a standard that
+# was not assessed is never counted as passing
+standards_passing := count([std | some std, st in _status; st == "compliant"])
 
-nerc_cip_compliance_score := (standards_passing * 100) / (14 - count(standards_not_applicable))
+# applicable standards that were assessed (decision 1: report how much of the standard was assessed)
+assessed_controls := (standards_total - count(standards_not_applicable)) - count(standards_not_assessed)
+
+_applicable_total := standards_total - count(standards_not_applicable)
+
+nerc_cip_compliance_score := (standards_passing * 100) / _applicable_total if _applicable_total > 0
+
+else := 100
 
 # =============================================================================
 # VIOLATION AGGREGATION
 # =============================================================================
 
-all_violations := array.concat(
-	array.concat(
-		array.concat(
-			array.concat(
-				array.concat(
-					array.concat(
-						[v | v := organization_violations[_]],
-						[v | v := personnel_violations[_]],
-					),
-					array.concat(
-						[v | v := security_perimeter_violations[_]],
-						[v | v := physical_security_violations[_]],
-					),
-				),
-				array.concat(
-					[v | v := system_security_violations[_]],
-					[v | v := incident_response_violations[_]],
-				),
-			),
-			array.concat(
-				[v | v := recovery_plan_violations[_]],
-				[v | v := config_management_violations[_]],
-			),
-		),
-		array.concat(
-			[v | v := information_protection_violations[_]],
-			array.concat(
-				[v | v := comms_protection_violations[_]],
-				[v | v := supply_chain_violations[_]],
-			),
-		),
-	),
-	array.concat(
-		[v | v := cip_002_violations[_]],
-		array.concat(
-			[v | v := cip_014_violations[_]],
-			[v | v := cip_015_violations[_]],
-		),
-	),
-)
+_ordered := [
+	_violations_002, _violations_003, _violations_004, _violations_005, _violations_006, _violations_007,
+	_violations_008, _violations_009, _violations_010, _violations_011, _violations_012, _violations_013,
+	_violations_014, _violations_015,
+]
+
+all_violations := [v | some vs in _ordered; some v in vs]
 
 nerc_cip_violations := all_violations
 
@@ -892,32 +568,52 @@ nerc_cip_violations := all_violations
 # =============================================================================
 
 nerc_cip_compliance_level := "COMPLIANT" if {
-	is_number(nerc_cip_compliance_score)
-	nerc_cip_compliance_score >= 95
-	cip_002_compliant
-	cip_003_compliant
-}
-
-nerc_cip_compliance_level := "SUBSTANTIALLY_COMPLIANT" if {
+	nerc_cip_compliant
+} else := "SUBSTANTIALLY_COMPLIANT" if {
 	is_number(nerc_cip_compliance_score)
 	nerc_cip_compliance_score >= 85
-	nerc_cip_compliance_score < 95
-}
-
-nerc_cip_compliance_level := "PARTIALLY_COMPLIANT" if {
+} else := "PARTIALLY_COMPLIANT" if {
 	is_number(nerc_cip_compliance_score)
 	nerc_cip_compliance_score >= 70
-	nerc_cip_compliance_score < 85
-}
-
-nerc_cip_compliance_level := "NON_COMPLIANT" if {
-	is_number(nerc_cip_compliance_score)
-	nerc_cip_compliance_score < 70
-}
+} else := "NON_COMPLIANT"
 
 # =============================================================================
 # FULL COMPLIANCE REPORT
 # =============================================================================
+
+_titles := {
+	"CIP-002": "BES Cyber System Categorization",
+	"CIP-003": "Security Management Controls",
+	"CIP-004": "Personnel and Training",
+	"CIP-005": "Electronic Security Perimeters",
+	"CIP-006": "Physical Security of BES Cyber Systems",
+	"CIP-007": "Systems Security Management",
+	"CIP-008": "Incident Reporting and Response Planning",
+	"CIP-009": "Recovery Plans for BES Cyber Systems",
+	"CIP-010": "Configuration Change Management",
+	"CIP-011": "Information Protection",
+	"CIP-012": "Communications Between Control Centers",
+	"CIP-013": "Supply Chain Risk Management",
+	"CIP-014": "Physical Security of Transmission Stations",
+	"CIP-015": "Internal Network Security Monitoring",
+}
+
+_findings_count := {
+	"CIP-002": count(_violations_002),
+	"CIP-003": count(_violations_003),
+	"CIP-004": count(_violations_004),
+	"CIP-005": count(_violations_005),
+	"CIP-006": count(_violations_006),
+	"CIP-007": count(_violations_007),
+	"CIP-008": count(_violations_008),
+	"CIP-009": count(_violations_009),
+	"CIP-010": count(_violations_010),
+	"CIP-011": count(_violations_011),
+	"CIP-012": count(_violations_012),
+	"CIP-013": count(_violations_013),
+	"CIP-014": count(_violations_014),
+	"CIP-015": count(_violations_015),
+}
 
 report := {
 	"standard": "NERC CIP — Critical Infrastructure Protection",
@@ -926,30 +622,25 @@ report := {
 	"compliance_score": nerc_cip_compliance_score,
 	"compliance_level": nerc_cip_compliance_level,
 	"standards_passing": standards_passing,
-	"standards_total": 14,
+	"standards_total": standards_total,
+	"standard_total": standards_total,
+	"assessed_controls": assessed_controls,
 	"standards_not_applicable": standards_not_applicable,
-	"standards": {
-		"CIP-002": {"title": "BES Cyber System Categorization", "compliant": cip_002_compliant},
-		"CIP-003": {"title": "Security Management Controls", "compliant": cip_003_compliant},
-		"CIP-004": {"title": "Personnel and Training", "compliant": cip_004_compliant},
-		"CIP-005": {"title": "Electronic Security Perimeters", "compliant": cip_005_compliant},
-		"CIP-006": {"title": "Physical Security of BES Cyber Systems", "compliant": cip_006_compliant},
-		"CIP-007": {"title": "Systems Security Management", "compliant": cip_007_compliant},
-		"CIP-008": {"title": "Incident Reporting and Response Planning", "compliant": cip_008_compliant},
-		"CIP-009": {"title": "Recovery Plans for BES Cyber Systems", "compliant": cip_009_compliant},
-		"CIP-010": {"title": "Configuration Change Management", "compliant": cip_010_compliant},
-		"CIP-011": {"title": "Information Protection", "compliant": cip_011_compliant},
-		"CIP-012": {"title": "Communications Between Control Centers", "compliant": cip_012_compliant},
-		"CIP-013": {"title": "Supply Chain Risk Management", "compliant": cip_013_compliant},
-		"CIP-014": {"title": "Physical Security of Transmission Stations", "compliant": cip_014_compliant},
-		"CIP-015": {"title": "Internal Network Security Monitoring", "compliant": cip_015_compliant},
+	"standards_not_assessed": standards_not_assessed,
+	"standards": {std: {
+		"title": _titles[std],
+		"status": st,
+		"compliant": st in {"compliant", "not_applicable"},
+		"finding_count": _findings_count[std],
+	} |
+		some std, st in _status
 	},
+	"evaluated_by": "section modules nerc_cip.cip_002 to nerc_cip.cip_014 and nerc_cip_cip015",
 	"violation_summary": {"total": count(all_violations)},
 	"metadata": {
 		"policy_name": "NERC CIP Critical Infrastructure Protection Standards",
-		"version": "3.0",
+		"version": "4.0",
 		"regulatory_authority": "North American Electric Reliability Corporation (NERC)",
 		"enforced_by": "FERC (US) / Provincial Regulators (Canada)",
-		"penalties": "Up to $1,000,000 per violation per day",
 	},
 }

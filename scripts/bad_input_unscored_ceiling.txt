@@ -119,6 +119,10 @@ nerc_cip.cip_005 1
 nerc_cip.cip_007 1
 nerc_cip.cip_009 1
 nerc_cip.cip_010 1
+nerc_cip.cip_012 6
+nerc_cip.main 3
+nerc_cip_cip015/cip_015_compliance_report 7
+nerc_cip_main 2
 nist.sp800_171.system_communications 7
 nist.sp800_53.main 3
 nist_800_171.main 24

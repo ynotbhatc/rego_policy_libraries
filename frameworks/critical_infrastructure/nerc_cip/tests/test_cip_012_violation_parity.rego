@@ -59,8 +59,8 @@ test_backup_communication_protected_has_violation if {
 test_communication_protection_tested_has_violation if {
 	inp := {}
 	not c.communication_protection_tested with input as inp
-	base := c.violations with input as inp
-	fixed := c.violations with input as inp with c.communication_protection_tested as true
+	base := c.supporting_findings with input as inp
+	fixed := c.supporting_findings with input as inp with c.communication_protection_tested as true
 	fixed - base == set()
 	gone := base - fixed
 	count(gone) == 1

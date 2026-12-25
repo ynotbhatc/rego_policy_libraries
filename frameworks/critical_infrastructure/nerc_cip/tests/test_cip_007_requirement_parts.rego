@@ -181,7 +181,6 @@ bool_facts := {
 	"R5_5_password_policy": [
 		"/password_policy/complexity_required",
 		"/password_policy/expiration_configured",
-		"/password_policy/account_lockout_configured",
 	],
 	"R5_7_login_limiting": ["/system_access_controls/S1/account_lockout_configured"],
 }
@@ -270,7 +269,6 @@ test_each_date_fact_passes_on_the_boundary if {
 # boolean or an absent value is a finding.
 numeric_facts := {
 	"/password_policy/minimum_length": {"part": "R5_5_password_policy", "ok": [8, 12], "bad": [7, 0, -8]},
-	"/password_policy/lockout_threshold": {"part": "R5_5_password_policy", "ok": [5, 1], "bad": [6, 0, -1]},
 	# Part 5.6: a password change at least once every 15 calendar months (455 days). Before 2026-12-16 only the
 	# yes/no fact expiration_configured was read, so 456 days, five years (1825) and "never" (0) all passed.
 	# The fact is read by the R5_5_password_policy part of the report; its own finding is labelled R5.6 (the part
@@ -431,4 +429,29 @@ test_r5_5_length_failure_has_no_r5_6_finding if {
 	i := json.patch(all_pass, [{"op": "replace", "path": "/password_policy/minimum_length", "value": 6}])
 	v := c.violations with input as i
 	{f.requirement | some f in v} == {"R5.5"}
+}
+
+# Finding #8 (validation 2026-12-25): Part 5.5 sets no lockout, and Part 5.7 allows alerting instead of a limit with
+# no threshold number.
+test_password_policy_needs_no_lockout_threshold if {
+	every v in [0, 10, 100, null, "<absent>"] {
+		r := rep(set_leaf(all_pass, "/password_policy/lockout_threshold", v))
+		r.requirements.R5_5_password_policy == true
+	}
+	r2 := rep(set_leaf(all_pass, "/password_policy/account_lockout_configured", false))
+	r2.requirements.R5_5_password_policy == true
+}
+
+test_r5_7_accepts_alerting_instead_of_a_limit if {
+	alerting := json.patch(all_pass, [
+		{"op": "replace", "path": "/system_access_controls/S1/account_lockout_configured", "value": false},
+		{"op": "add", "path": "/system_access_controls/S1/unsuccessful_attempt_alerting", "value": true},
+	])
+	rep(alerting).requirements.R5_7_login_limiting == true
+	every v in [false, "true", null] {
+		neither := json.patch(alerting, [{"op": "replace", "path": "/system_access_controls/S1/unsuccessful_attempt_alerting", "value": v}])
+		r := rep(neither)
+		r.requirements.R5_7_login_limiting == false
+		r.compliant == false
+	}
 }

@@ -172,8 +172,20 @@ security_awareness_program if {
 	input.security_awareness.methods_documented == true # newsletters, email, posters, etc.
 }
 
+# R1.1 - "at least once each calendar quarter". One date can show that only the quarters up to the last one are
+# covered: the reinforcement must fall in the current calendar quarter or in the one before it (the current quarter
+# may still be running). Until 2026-12-26 this was "within 92 days", which failed a reinforcement early in one
+# quarter followed by one late in the next (validation 2026-12-25, finding #24). A future date is no evidence.
+_quarter_index(ns) := (y * 4) + floor((m - 1) / 3) if {
+	[y, m, _] := time.date(ns)
+}
+
 security_awareness_current if {
-	age_days(input.security_awareness.last_reinforcement_date) <= 92 # roughly 1 quarter
+	d := date_ns(input.security_awareness.last_reinforcement_date)
+	d <= now_ns
+	q := _quarter_index(d)
+	now_q := _quarter_index(now_ns)
+	now_q - q <= 1
 }
 
 # =============================================================================
@@ -933,6 +945,10 @@ _rated_higher_elsewhere if {
 	walk(input, [path, node])
 	count(path) > 0
 	path[0] != "bes_cyber_systems"
+
+	# CIP-014 Transmission station records carry an impact_level of the station, not the rating of a BES Cyber System:
+	# they never end the 4.2.3.5 / 4.2.3.6 exemptions (validation 2026-12-25)
+	not path[0] in {"applicable_transmission_stations", "station_security_plans", "transmission_risk_assessment", "transmission_topology_changes"}
 	is_object(node)
 	some key in ["impact_categorization", "impact_level"]
 	is_string(node[key])

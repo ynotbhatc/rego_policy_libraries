@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 31
-#     cited: 9
+#     checks: 35
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package nerc_cip.cip_014
 
 import rego.v1
@@ -65,20 +65,26 @@ default third_party_verification_timely := false
 # Source: https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-014-3.pdf
 #
 # Requirements of CIP-014-3 and the checks that read them:
-#   R1  risk assessment; 1.1 subsequent assessments every 30 calendar months (60
-#       where none was identified; the 60-month cycle is not implemented), 1.2
+#   R1  risk assessment; 1.1 subsequent assessments every 30 calendar months, or
+#       every 60 calendar months where the previous assessment identified none, 1.2
 #       primary control center
 #   R2  unaffiliated third party verification; 2.2 within 90 calendar days
-#   R3  notify the Transmission Operator of the control center (not implemented)
+#   R3  notify the Transmission Operator of the primary control center within seven
+#       calendar days of completing R2 (transmission_risk_assessment
+#       .control_center_notification); 3.1 (removal notice) is not implemented
 #   R4  evaluation of potential threats and vulnerabilities (4.1-4.3)
 #   R5  physical security plan (5.1-5.4), developed within 120 calendar days of
 #       R2 and executed to its own timeline
 #   R6  unaffiliated third party review of the R4 evaluation and R5 plan; 6.2
 #       within 90 calendar days of completing the plan
 #
-# Reassessment after a topology change, the 36 calendar month plan review and
-# the plan update after topology changes are not in CIP-014-3; they are kept as
-# supporting checks and say so. The 12-month implementation window is this
+# Reassessment after a topology change, the 36 calendar month plan review, the
+# plan update after topology changes and the Reliability Coordinator notice are not
+# in CIP-014-3; they are reported as advisory checks (keys with "advisory", findings
+# in advisory_findings) and do not decide compliance (validation 2026-12-25).
+# A Transmission Owner whose risk assessment identified no station is judged on R1
+# (the assessment, its methodology, the 60-month cycle) and R2 (the unaffiliated
+# verification): a documented "no stations" flag alone is not compliance. The 12-month implementation window is this
 # library's reading of "executed according to the timeline" in R5.
 
 # =============================================================================
@@ -137,9 +143,19 @@ date_problem(v) := "future" if date_ns(v) > now_ns
 
 date_problem(v) := "missing" if not date_ns(v)
 
-# R1.1 - Re-perform the assessment within 30 calendar months of last assessment
+# R1.1 - Re-perform the assessment at least once every 30 calendar months, or every 60 calendar months when the
+# previous assessment (as verified under R2) identified no station.
+reassessment_months := 60 if no_applicable_stations
+
+else := 30
+
+# 30 calendar months = 912 days, 60 calendar months = 1826 days
+reassessment_days := 1826 if reassessment_months == 60
+
+else := 912
+
 risk_assessment_current if {
-	age_days(input.transmission_risk_assessment.last_assessment_date) <= 912 # 30 calendar months
+	age_days(input.transmission_risk_assessment.last_assessment_date) <= reassessment_days
 }
 
 # R1 (supporting) - Update assessment within 60 days of qualifying changes to
@@ -169,15 +185,41 @@ third_party_verification_performed if {
 
 # R2.2 - Third-party verification completed within 90 calendar days following
 # the completion of the R1 risk assessment (the `timely` flag), and no older than
-# the 30-month assessment cycle
+# the R1.1 assessment cycle (30 or 60 calendar months)
 third_party_verification_timely if {
 	input.transmission_risk_assessment.third_party_verification.timely == true
-	age_days(input.transmission_risk_assessment.third_party_verification.last_verification_date) <= 912
+	age_days(input.transmission_risk_assessment.third_party_verification.last_verification_date) <= reassessment_days
 }
 
-# Not gating, not a CIP-014-3 part: notification of verification completion.
-# (R3 of the standard is notifying the Transmission Operator that controls the
-# primary control center, within seven calendar days of completing R2.)
+# R3 - "within seven calendar days following completion of Requirement R2, notify the Transmission Operator that has
+# operational control of the primary control center" of an identified station when that control center is not under
+# the Transmission Owner's operational control. Facts, under transmission_risk_assessment.control_center_notification:
+#   required                        boolean; false only when no identified station has such a control center
+#   transmission_operator_notified  boolean true when required
+#   notification_date               RFC 3339 or epoch ns, 0 to 7 days after third_party_verification.last_verification_date
+# With no station identified there is nothing to notify. Any other value of `required` (absent, null, a string) is
+# evidence missing and fails.
+default transmission_operator_notified := false
+
+transmission_operator_notified if no_applicable_stations
+
+transmission_operator_notified if {
+	not no_applicable_stations
+	input.transmission_risk_assessment.control_center_notification.required == false
+}
+
+transmission_operator_notified if {
+	not no_applicable_stations
+	cn := input.transmission_risk_assessment.control_center_notification
+	cn.required == true
+	cn.transmission_operator_notified == true
+	days := days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, cn.notification_date)
+	is_number(days)
+	days >= 0
+	days <= 7
+}
+
+# Advisory, not a CIP-014-3 part: notice of verification completion to the Reliability Coordinator.
 rc_notified_of_verification if {
 	input.transmission_risk_assessment.third_party_verification.rc_notified == true
 	input.transmission_risk_assessment.third_party_verification.rc_notification_date
@@ -188,6 +230,9 @@ rc_notified_of_verification if {
 # =============================================================================
 
 # R1 - Stations identified by the risk assessment
+
+# A risk assessment that identified no station, documented as such, is a complete identification.
+applicable_stations_identified if no_applicable_stations
 
 applicable_stations_identified if {
 	count(object.get(input, ["applicable_transmission_stations"], [])) > 0
@@ -439,8 +484,9 @@ dated_evidence contains {
 	"value": object.get(input, ["transmission_risk_assessment", "third_party_verification", "last_verification_date"], null),
 }
 
-dated_evidence contains {
-	"requirement": "R5",
+# Advisory: the 36-month plan review is not a CIP-014-3 part, so its date findings go to advisory_findings.
+advisory_dated_evidence contains {
+	"requirement": "R5 (advisory)",
 	"path": sprintf("station_security_plans[%v].last_review_date", [station.station_id]),
 	"value": object.get(input, ["station_security_plans", station.station_id, "last_review_date"], null),
 } if {
@@ -482,7 +528,7 @@ dated_evidence contains {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not risk_assessment_performed
 	v := {
 		"standard": "CIP-014",
@@ -493,18 +539,18 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not risk_assessment_current
 	v := {
 		"standard": "CIP-014",
 		"requirement": "R1.1",
 		"severity": "high",
-		"description": "Transmission risk assessment not updated within 30 calendar months",
-		"remediation": "Re-perform risk assessment within 30 calendar months of last assessment",
+		"description": sprintf("Transmission risk assessment not updated within %v calendar months (R1.1: 30 months, or 60 when the previous assessment identified no station)", [reassessment_months]),
+		"remediation": sprintf("Re-perform the risk assessment at least once every %v calendar months", [reassessment_months]),
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not third_party_verification_performed
 	v := {
 		"standard": "CIP-014",
@@ -515,7 +561,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not station_physical_security_plans
 	v := {
 		"standard": "CIP-014",
@@ -526,7 +572,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_security_plans_developed
 	v := {
 		"standard": "CIP-014",
@@ -537,7 +583,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_threat_assessments_performed
 	v := {
 		"standard": "CIP-014",
@@ -548,7 +594,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not plan_development_timely
 	v := {
 		"standard": "CIP-014",
@@ -559,7 +605,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not plan_implementation_timely
 	v := {
 		"standard": "CIP-014",
@@ -570,7 +616,19 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
+	not transmission_operator_notified
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R3",
+		"severity": "medium",
+		"description": "Transmission Operator of the primary control center not notified within seven calendar days of completing R2, or not stated whether a notice is required (transmission_risk_assessment.control_center_notification.required, .transmission_operator_notified, .notification_date)",
+		"remediation": "Notify the Transmission Operator that has operational control of the primary control center within seven calendar days of the R2 verification, or record required: false when no identified station has such a control center",
+	}
+}
+
+# Advisory checks (not CIP-014-3 parts): reported apart from the findings that decide compliance.
+_advisory_findings contains v if {
 	not security_plans_reviewed
 	v := {
 		"standard": "CIP-014",
@@ -581,7 +639,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_security_plan_third_party_reviewed
 	v := {
 		"standard": "CIP-014",
@@ -592,7 +650,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_advisory_findings contains v if {
 	not assessment_updated_after_changes
 	v := {
 		"standard": "CIP-014",
@@ -606,7 +664,7 @@ violations contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -618,8 +676,32 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
+	date_problem(e.value) == "future"
+	v := {
+		"standard": "CIP-014",
+		"requirement": e.requirement,
+		"severity": "high",
+		"description": sprintf("input.%s (%v) is later than the evaluation time — a future date is not evidence of a completed activity", [e.path, e.value]),
+		"remediation": sprintf("Record in input.%s the date the activity was actually completed", [e.path]),
+	}
+}
+
+_advisory_findings contains v if {
+	some e in advisory_dated_evidence
+	date_problem(e.value) == "missing"
+	v := {
+		"standard": "CIP-014",
+		"requirement": e.requirement,
+		"severity": "medium",
+		"description": sprintf("evidence missing — input.%s not collected or not an RFC 3339 date", [e.path]),
+		"remediation": sprintf("Collect input.%s as an RFC 3339 timestamp", [e.path]),
+	}
+}
+
+_advisory_findings contains v if {
+	some e in advisory_dated_evidence
 	date_problem(e.value) == "future"
 	v := {
 		"standard": "CIP-014",
@@ -636,32 +718,52 @@ violations contains v if {
 
 default compliant := false
 
-compliant if {
-	no_applicable_stations # No applicable stations = fully compliant
-	assessment_updated_after_changes
+# CIP-014-3 section 4.1: the standard applies to Transmission Owners (4.1.1) and to the Transmission Operators they
+# notify (4.1.2). An entity that is neither declares transmission_risk_assessment.registered_transmission_owner: false
+# and .notified_transmission_operator: false (only those booleans). The standard is then not applicable: compliant, no
+# findings, every control not applicable. A Transmission Owner whose assessment identified no station is not exempt.
+# nerc_cip_main reads the same facts (validation 2026-12-25), so a direct query and the entry point agree.
+default declared_not_applicable := false
+
+declared_not_applicable if {
+	input.transmission_risk_assessment.registered_transmission_owner == false
+	input.transmission_risk_assessment.notified_transmission_operator == false
 }
 
+violations contains v if {
+	some v in _findings
+	not declared_not_applicable
+}
+
+advisory_findings contains v if {
+	some v in _advisory_findings
+	not declared_not_applicable
+}
+
+compliant if declared_not_applicable
+
+# One rule for both cases: with no station identified, R4 to R6 and R1.2 are met by that documented identification,
+# and R1, R1.1 (60 months) and R2 are still required (validation 2026-12-25: a "no stations" flag with a 2005
+# assessment passed).
 compliant if {
 	risk_assessment_performed
 	risk_assessment_methodology_adequate
 	risk_assessment_current
 	third_party_verification_performed
 	third_party_verification_timely
-	rc_notified_of_verification
+	transmission_operator_notified
 	applicable_stations_identified
 	station_physical_security_plans
 	physical_security_plans_developed
 	physical_threat_assessments_performed
 	plan_development_timely
 	plan_implementation_timely
-	security_plans_reviewed
-	plan_updated_after_topology_changes
 	physical_security_plan_third_party_reviewed
 }
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_stations) == 0
 	not no_applicable_stations
 	v := {
@@ -732,30 +834,34 @@ report := {
 	"standard": "CIP-014-3",
 	"title": "Physical Security of Transmission Stations and Substations",
 	"compliant": compliant,
+	"applicable": declared_not_applicable == false,
 	"requirements": {
 		"R1_risk_assessment_performed": risk_assessment_performed,
 		"R1_methodology_adequate": risk_assessment_methodology_adequate,
 		"R1_1_assessment_current": risk_assessment_current,
 		"R1_stations_identified": applicable_stations_identified,
-		"R1_supporting_assessment_updated_after_changes": assessment_updated_after_changes,
+		"R1_advisory_assessment_updated_after_changes": assessment_updated_after_changes,
 		"R2_third_party_verification": third_party_verification_performed,
 		"R2_2_verification_timely": third_party_verification_timely,
-		"R2_supporting_rc_notified": rc_notified_of_verification,
+		"R2_advisory_rc_notified": rc_notified_of_verification,
+		"R3_transmission_operator_notified": transmission_operator_notified,
 		"R4_threat_assessments": physical_threat_assessments_performed,
 		"R5_security_plans_in_place": station_physical_security_plans,
 		"R5_security_plans_adequate": physical_security_plans_developed,
 		"R5_development_timely": plan_development_timely,
 		"R5_implementation_timely": plan_implementation_timely,
-		"R5_supporting_plans_reviewed": security_plans_reviewed,
-		"R5_supporting_updated_after_changes": plan_updated_after_topology_changes,
+		"R5_advisory_plans_reviewed": security_plans_reviewed,
+		"R5_advisory_updated_after_changes": plan_updated_after_topology_changes,
 		"R6_third_party_review": physical_security_plan_third_party_reviewed,
 	},
 	"station_summary": {
 		"total_applicable_stations": count(_stations),
 		"stations_with_plans": count([s | some s in _stations; input.station_security_plans[s.station_id].documented == true]),
 	},
+	"reassessment_cycle_months": reassessment_months,
 	"violations": violations,
 	"violation_count": count(violations),
+	"advisory_findings": advisory_findings,
 }
 
 # The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
@@ -776,7 +882,13 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+not_applicable_controls := total_controls if declared_not_applicable
+
+else := 0
+
+_requirements_not_met := 0 if declared_not_applicable
+
+else := count([k | some k, ok in _scored_requirements; ok != true])
 
 default failed_controls := 0
 
@@ -795,5 +907,6 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
