@@ -84,14 +84,39 @@ _detail(missing, unmet) := _missing_txt(missing) if {
 	count(missing) > 0
 } else := concat("; ", sort(unmet))
 
-violation contains msg if {
-	not is_boolean(_get("policy.documented"))
-	msg := sprintf("NIST IR-1: %s", [_missing_txt({_path("policy.documented")})])
+# Organization-defined frequency at a dotted base (the MA-1 shape): <base>.days_since_last against
+# <base>.odp.frequency_days.
+_base_freq_missing(base) := {_path(concat(".", [base, k])) |
+	some k in ["days_since_last", "odp.frequency_days"]
+	not _quantity(k, _get(concat(".", [base, k])))
 }
 
+_overdue(base, what) := {sprintf("%s %v days ago; the organization-defined frequency is %v days", [what, obs, odp]) |
+	obs := _get(concat(".", [base, "days_since_last"]))
+	odp := _get(concat(".", [base, "odp.frequency_days"]))
+	is_number(obs)
+	is_number(odp)
+	obs > odp
+}
+
+# IR-1 Policy and Procedures (the MA-1 shape): a. policy and procedures documented; b. an official designated to
+# manage them; c. policy and procedures each reviewed and updated at the organization-defined frequency.
+# Facts: policy.documented, procedures.documented, policy.official_designated (booleans);
+#        policy.review.days_since_last + policy.review.odp.frequency_days;
+#        procedures.review.days_since_last + procedures.review.odp.frequency_days.
+_ir1_checks := [
+	["policy.documented", "Incident response policy not documented"],
+	["procedures.documented", "incident response procedures not documented"],
+	["policy.official_designated", "no official designated to manage the incident response policy and procedures"],
+]
+
+_ir1_missing := (_bool_missing(_paths(_ir1_checks)) | _base_freq_missing("policy.review")) | _base_freq_missing("procedures.review")
+
+_ir1_unmet := (_bool_false(_ir1_checks) | _overdue("policy.review", "incident response policy last reviewed")) | _overdue("procedures.review", "incident response procedures last reviewed")
+
 violation contains msg if {
-	input.ir_controls.policy.documented == false
-	msg := "NIST IR-1: Incident response policy and procedures not documented"
+	count(_ir1_missing | _ir1_unmet) > 0
+	msg := sprintf("NIST IR-1: %s", [_detail(_ir1_missing, _ir1_unmet)])
 }
 
 # IR-2 and IR-3 frequencies are organization-defined (IR-2 "[frequency] thereafter"; IR-3 "[frequency]").
@@ -109,19 +134,27 @@ _section(name) := object.get(_input, ["ir_controls", name], {}) if {
 	is_object(object.get(_input, ["ir_controls", name], {}))
 } else := {}
 
+# IR-2 Incident Response Training (the CP-3 shape): a.1 within the organization-defined period of assuming an
+# incident response role or responsibility or acquiring system access (training.max_days_to_initial_training against
+# training.odp.initial_training_days); a.2 when required by system changes (training.training_on_system_changes);
+# a.3 at the organization-defined frequency thereafter (training.days_since_last + training.odp.frequency_days);
+# b. training content reviewed and updated at the organization-defined frequency
+# (training.content_update.days_since_last + training.content_update.odp.frequency_days).
 _ir2 := _section("training")
 
-_ir2_missing := _freq_missing("training", object.get(_ir2, "days_since_last", null), object.get(_ir2, ["odp", "frequency_days"], null))
+_ir2_missing := (((_freq_missing("training", object.get(_ir2, "days_since_last", null), object.get(_ir2, ["odp", "frequency_days"], null)) | _bool_missing(["training.training_on_system_changes"])) | {_path("training.max_days_to_initial_training") | not _measured(object.get(_ir2, "max_days_to_initial_training", null))}) | {_path("training.odp.initial_training_days") | not _quantity("odp.initial_training_days", object.get(_ir2, ["odp", "initial_training_days"], null))}) | _base_freq_missing("training.content_update")
+
+_ir2_unmet := ((_overdue("training", "Incident response training last provided") | _bool_false([["training.training_on_system_changes", "incident response training not provided when system changes require it"]])) | {sprintf("incident response training given up to %v days after a role was assumed or access acquired; the organization-defined period is %v days", [n, m]) |
+	n := object.get(_ir2, "max_days_to_initial_training", null)
+	m := object.get(_ir2, ["odp", "initial_training_days"], null)
+	is_number(n)
+	is_number(m)
+	n > m
+}) | _overdue("training.content_update", "incident response training content last reviewed and updated")
 
 violation contains msg if {
-	count(_ir2_missing) > 0
-	msg := sprintf("NIST IR-2: evidence missing — %s not collected", [concat(", ", sort(_ir2_missing))])
-}
-
-violation contains msg if {
-	count(_ir2_missing) == 0
-	_ir2.days_since_last > _ir2.odp.frequency_days
-	msg := sprintf("NIST IR-2: Incident response training last provided %v days ago; the organization-defined frequency is %v days", [_ir2.days_since_last, _ir2.odp.frequency_days])
+	count(_ir2_missing | _ir2_unmet) > 0
+	msg := sprintf("NIST IR-2: %s", [_detail(_ir2_missing, _ir2_unmet)])
 }
 
 _ir3 := _section("testing")
@@ -162,14 +195,23 @@ violation contains msg if {
 	msg := "NIST IR-5: Incidents not evidenced as tracked and documented (input.ir_controls.incident_tracking.tracked_and_documented)"
 }
 
-violation contains msg if {
-	not is_boolean(_get("reporting.timely"))
-	msg := sprintf("NIST IR-6: %s", [_missing_txt({_path("reporting.timely")})])
+# IR-6 Incident Reporting: a. personnel report suspected incidents to the incident response capability within the
+# organization-defined time period (reporting.max_hours_to_report, the longest observed time, against
+# reporting.odp.max_hours_to_report); b. incident information is reported to the organization-defined authorities
+# (reporting.reported_to_authorities). The old reporting.timely flag named no period and is no longer read.
+_ir6_missing := ({_path("reporting.max_hours_to_report") | not _measured(_get("reporting.max_hours_to_report"))} | {_path("reporting.odp.max_hours_to_report") | not _quantity("odp.max_hours_to_report", _get("reporting.odp.max_hours_to_report"))}) | _bool_missing(["reporting.reported_to_authorities"])
+
+_ir6_unmet := _bool_false([["reporting.reported_to_authorities", "incident information not reported to the organization-defined authorities"]]) | {sprintf("suspected incidents reported up to %v hours after discovery; the organization-defined period is %v hours", [n, m]) |
+	n := _get("reporting.max_hours_to_report")
+	m := _get("reporting.odp.max_hours_to_report")
+	is_number(n)
+	is_number(m)
+	n > m
 }
 
 violation contains msg if {
-	input.ir_controls.reporting.timely == false
-	msg := "NIST IR-6: Incident reporting to internal/external parties not timely"
+	count(_ir6_missing | _ir6_unmet) > 0
+	msg := sprintf("NIST IR-6: %s", [_detail(_ir6_missing, _ir6_unmet)])
 }
 
 violation contains msg if {
@@ -182,14 +224,21 @@ violation contains msg if {
 	msg := "NIST IR-7: Incident response assistance/coordination resources not available"
 }
 
-violation contains msg if {
-	not is_boolean(_get("plan.documented"))
-	msg := sprintf("NIST IR-8: %s", [_missing_txt({_path("plan.documented")})])
-}
+# IR-8 Incident Response Plan: a. a plan exists (plan.documented) and is reviewed and approved at the
+# organization-defined frequency (plan.review.days_since_last + plan.review.odp.frequency_days); b. copies are
+# distributed to the organization-defined personnel (plan.distributed).
+_ir8_checks := [
+	["plan.documented", "Documented incident response plan does not exist"],
+	["plan.distributed", "incident response plan not distributed to the organization-defined personnel"],
+]
+
+_ir8_missing := _bool_missing(_paths(_ir8_checks)) | _base_freq_missing("plan.review")
+
+_ir8_unmet := _bool_false(_ir8_checks) | _overdue("plan.review", "incident response plan last reviewed and approved")
 
 violation contains msg if {
-	input.ir_controls.plan.documented == false
-	msg := "NIST IR-8: Documented incident response plan does not exist"
+	count(_ir8_missing | _ir8_unmet) > 0
+	msg := sprintf("NIST IR-8: %s", [_detail(_ir8_missing, _ir8_unmet)])
 }
 
 violation contains msg if {

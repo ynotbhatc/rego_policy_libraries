@@ -43,7 +43,7 @@ test_au_one_finding_per_evaluated_id_on_empty_input if {
 
 # AU-8: UTC / offset, not synchronisation (AU-8(1) withdrawn, moved to SC-45(1)).
 test_au8_utc_passes if {
-	rr5 := au.compliance_report with input as {"au_controls": {"time_stamps": {"utc_or_offset_recorded": true}}}
+	rr5 := au.compliance_report with input as {"au_controls": {"time_stamps": {"utc_or_offset_recorded": true, "granularity_ms": 1, "odp": {"granularity_ms": 1000}}}}
 	count(_finding(rr5, "AU-8")) == 0
 }
 
@@ -62,8 +62,9 @@ test_au8_false_fails if {
 _ids(r) := {trim_prefix(split(v, ":")[0], "NIST ") | some v in r.violations}
 
 _pass_base := {"au_controls": {
-	"policy": {"documented": true},
-	"event_logging": {"enabled": true},
+	"policy": {"documented": true, "official_designated": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
+	"procedures": {"documented": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
+	"event_logging": {"enabled": true, "review": {"days_since_last": 30, "odp": {"frequency_days": 365}}},
 	"content_of_records": {
 		"adequate": true,
 		"additional_information": {"fields_present": ["session_id", "source_ip", "user"], "odp": {"fields": ["session_id", "source_ip"]}},
@@ -81,7 +82,9 @@ _pass_base := {"au_controls": {
 		},
 	},
 	"review_and_analysis": {
-		"regular": true,
+		"days_since_last": 3,
+		"odp": {"frequency_days": 7},
+		"findings_reported": true,
 		"automated_integration": {"mechanisms_integrated": ["siem"], "odp": {"mechanisms": ["siem"]}},
 		"correlation": {"correlation_enabled": true, "uncorrelated_repositories": 0},
 		"central_review": {"enabled": true, "components_not_centralized": 0},
@@ -93,7 +96,7 @@ _pass_base := {"au_controls": {
 		"tools_available": true,
 		"automatic_processing": {"searchable_fields": ["user", "event_type", "time"], "sort_supported": true, "odp": {"fields": ["user", "event_type"]}},
 	},
-	"time_stamps": {"utc_or_offset_recorded": true},
+	"time_stamps": {"utc_or_offset_recorded": true, "granularity_ms": 1, "odp": {"granularity_ms": 1000}},
 	"protection_of_records": {
 		"tamper_resistant": true,
 		"management_access": {"accounts_outside_authorized_roles": 0, "odp": {"authorized_roles": ["audit-admin"]}},
@@ -343,4 +346,77 @@ test_privacy_au3_3_evidence_missing_2 if {
 	{trim_prefix(split(x, ":")[0], "NIST ") | some x in v} == {"AU-3(3)"}
 	some x in v
 	contains(x, "evidence missing")
+}
+
+# --- Validation 2026-12-25: AU-1 elements, AU-2(e) review, AU-6 frequency and reporting, AU-8 granularity -----
+
+test_val_au1_policy_documented_alone_fails if {
+	r := au.compliance_report with input as {"au_controls": {"policy": {"documented": true}}}
+	f := _finding(r, "AU-1")
+	count(f) == 1
+	contains(f[0], "procedures.documented")
+	contains(f[0], "policy.official_designated")
+	contains(f[0], "policy.review.days_since_last")
+}
+
+test_val_au1_overdue_review_fails if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/au_controls/procedures/review/days_since_last", "value": 400}])
+	r := au.compliance_report with input as fx
+	_ids(r) == {"AU-1"}
+	contains(concat("", r.violations), "procedures last reviewed 400 days ago")
+}
+
+test_val_au1_no_official_fails if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/au_controls/policy/official_designated", "value": false}])
+	_ids(au.compliance_report) == {"AU-1"} with input as fx
+}
+
+test_val_au2_event_review_overdue_fails if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/au_controls/event_logging/review/days_since_last", "value": 366}])
+	_ids(au.compliance_report) == {"AU-2"} with input as fx
+}
+
+test_val_au2_event_review_missing_is_evidence_missing if {
+	fx := json.patch(_pass, [{"op": "remove", "path": "/au_controls/event_logging/review"}])
+	r := au.compliance_report with input as fx
+	_ids(r) == {"AU-2"}
+	contains(concat("", r.violations), "evidence missing")
+}
+
+test_val_au6_regular_flag_alone_fails if {
+	r := au.compliance_report with input as {"au_controls": {"review_and_analysis": {"regular": true}}}
+	f := _finding(r, "AU-6")
+	count(f) == 1
+	contains(f[0], "review_and_analysis.days_since_last")
+}
+
+test_val_au6_overdue_review_fails if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/au_controls/review_and_analysis/days_since_last", "value": 30}])
+	r := au.compliance_report with input as fx
+	_ids(r) == {"AU-6"}
+	contains(concat("", r.violations), "30 days ago; the organization-defined frequency is 7 days")
+}
+
+test_val_au6_findings_not_reported_fails if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/au_controls/review_and_analysis/findings_reported", "value": false}])
+	_ids(au.compliance_report) == {"AU-6"} with input as fx
+}
+
+test_val_au8_coarse_granularity_fails if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/au_controls/time_stamps/granularity_ms", "value": 2000}])
+	r := au.compliance_report with input as fx
+	_ids(r) == {"AU-8"}
+	contains(concat("", r.violations), "2000 ms granularity")
+}
+
+test_val_au8_granularity_odp_zero_is_evidence_missing if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/au_controls/time_stamps/odp/granularity_ms", "value": 0}])
+	r := au.compliance_report with input as fx
+	_ids(r) == {"AU-8"}
+	contains(concat("", r.violations), "evidence missing")
+}
+
+test_val_au_pass_fixture_still_compliant if {
+	r := au.compliance_report with input as _pass
+	r.compliant == true
 }

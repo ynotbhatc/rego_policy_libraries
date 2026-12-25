@@ -6,7 +6,7 @@ import rego.v1
 # `with input as`, which the wasm build rejects); each failing case changes one fact of the all-pass fixture
 # and must flip exactly that control id.
 
-_pass := {"ra_controls": {"policy": {"documented": true, "official_designated": true, "days_since_last": 30, "odp": {"frequency_days": 365}}, "procedures": {"documented": true, "days_since_last": 30, "odp": {"frequency_days": 365}}, "categorization": {"performed": true, "documented_in_security_plan": true, "approved_by_authorizing_official": true}, "risk_assessment": {"conducted": true, "results_documented": true, "results_disseminated": true, "review": {"days_since_last": 30, "odp": {"frequency_days": 365}}, "update": {"days_since_last": 30, "odp": {"frequency_days": 365}}, "supply_chain": {"performed": true, "unassessed_components": 0, "days_since_last": 100, "odp": {"frequency_days": 365}}}, "vulnerability_scanning": {"days_since_last": 7, "odp": {"frequency_days": 30}, "standards_based_tools": true, "reports_analyzed": true, "results_shared": true, "scanner_updatable": true, "overdue_remediations": 0, "vulnerability_updates": {"days_since_last": 1, "odp": {"frequency_days": 7}, "updated_before_last_scan": true}, "privileged_access": {"authorized": true, "targets_without_privileged_scan": 0}, "public_disclosure": {"channel_published": true}, "coverage": {"breadth_depth_defined": true}, "discoverable_information": {"assessed": true, "findings_without_corrective_action": 0}, "historic_log_review": {"vulnerabilities_not_reviewed": 0, "lookback_days": 365, "odp": {"time_period_days": 90}}}, "tscm_survey": {"attestation": {"attested": true, "by": "Privacy Officer", "date": "2026-11-01"}}, "risk_response": {"per_risk_tolerance": true, "unaddressed_findings": 0}, "privacy_impact_assessment": {"attestation": {"attested": true, "by": "Privacy Officer", "date": "2026-11-01"}}, "criticality_analysis": {"performed": true, "critical_components_identified": true}, "threat_hunting": {"capability_established": true, "days_since_last": 10, "odp": {"frequency_days": 90}}}}
+_pass := {"ra_controls": {"policy": {"documented": true, "official_designated": true, "days_since_last": 30, "odp": {"frequency_days": 365}}, "procedures": {"documented": true, "days_since_last": 30, "odp": {"frequency_days": 365}}, "categorization": {"performed": true, "documented_in_security_plan": true, "approved_by_authorizing_official": true}, "risk_assessment": {"conducted": true, "integrated_with_organizational_risk": true, "results_documented": true, "results_disseminated": true, "update_on_significant_change": true, "review": {"days_since_last": 30, "odp": {"frequency_days": 365}}, "update": {"days_since_last": 30, "odp": {"frequency_days": 365}}, "supply_chain": {"performed": true, "unassessed_components": 0, "days_since_last": 100, "odp": {"frequency_days": 365}}}, "vulnerability_scanning": {"days_since_last": 7, "odp": {"frequency_days": 30}, "scan_on_new_vulnerability": true, "standards_based_tools": true, "reports_analyzed": true, "results_shared": true, "scanner_updatable": true, "overdue_remediations": 0, "vulnerability_updates": {"days_since_last": 1, "odp": {"frequency_days": 7}, "updated_before_last_scan": true}, "privileged_access": {"authorized": true, "targets_without_privileged_scan": 0}, "public_disclosure": {"channel_published": true}, "coverage": {"breadth_depth_defined": true}, "discoverable_information": {"assessed": true, "findings_without_corrective_action": 0}, "historic_log_review": {"vulnerabilities_not_reviewed": 0, "lookback_days": 365, "odp": {"time_period_days": 90}}}, "tscm_survey": {"attestation": {"attested": true, "by": "Privacy Officer", "date": "2026-11-01"}}, "risk_response": {"per_risk_tolerance": true, "unaddressed_findings": 0}, "privacy_impact_assessment": {"attestation": {"attested": true, "by": "Privacy Officer", "date": "2026-11-01"}}, "criticality_analysis": {"performed": true, "critical_components_identified": true}, "threat_hunting": {"capability_established": true, "days_since_last": 10, "odp": {"frequency_days": 90}}}}
 
 _flagged(v, id) := [x | some x in v; startswith(x, concat("", ["NIST ", id, ":"]))]
 
@@ -488,4 +488,29 @@ test_ra5_8_odp_null_is_evidence_missing if {
 	v := data.nist.sp800_53.risk_assessment.violation with input as inp
 	count(v) == 1
 	contains(_flagged(v, "RA-5(8)")[0], "evidence missing — input.ra_controls.vulnerability_scanning.historic_log_review.odp.time_period_days")
+}
+
+# --- Validation 2026-12-25: RA-3 integration and update on change, RA-5 scan on new vulnerabilities --------------
+
+_val_ids(r) := {trim_prefix(split(v, ":")[0], "NIST ") | some v in r.violations}
+
+test_val_ra3_not_updated_on_change_fails if {
+	inp := object.union(_pass, {"ra_controls": {"risk_assessment": {"update_on_significant_change": false}}})
+	r := data.nist.sp800_53.risk_assessment.compliance_report with input as inp
+	_val_ids(r) == {"RA-3"}
+	contains(concat("", r.violations), "significant changes")
+}
+
+test_val_ra3_integration_absent_is_evidence_missing if {
+	inp := json.remove(_pass, ["ra_controls/risk_assessment/integrated_with_organizational_risk"])
+	r := data.nist.sp800_53.risk_assessment.compliance_report with input as inp
+	_val_ids(r) == {"RA-3"}
+	contains(concat("", r.violations), "evidence missing")
+}
+
+test_val_ra5_no_scan_on_new_vulnerability_fails if {
+	inp := object.union(_pass, {"ra_controls": {"vulnerability_scanning": {"scan_on_new_vulnerability": false}}})
+	r := data.nist.sp800_53.risk_assessment.compliance_report with input as inp
+	_val_ids(r) == {"RA-5"}
+	contains(concat("", r.violations), "new vulnerabilities")
 }

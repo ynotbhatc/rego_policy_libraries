@@ -221,7 +221,7 @@ test_bridge_failed_controls_bounded if {
 }
 
 test_bridge_partial_input_failed_is_distinct_ids if {
-	inp := object.union(fully_compliant_input, {"sc_controls": object.union(fully_compliant_input.sc_controls, {"secure_dns": {"dnssec_enforced": false}})})
+	inp := object.union(fully_compliant_input, {"sc_controls": object.union(fully_compliant_input.sc_controls, {"secure_dns": {"authoritative_signed": false, "resolver_validates": false}})})
 	r := data.nist_800_53.main.compliance_report with input as inp
 	r.failed_controls == 2
 	r.compliant == false

@@ -66,7 +66,7 @@ test_partial_input_passes_only_what_it_proves if {
 }
 
 test_single_failure_fails_its_rows_only if {
-	inp := object.union(fully_compliant_input, {"sc_controls": object.union(fully_compliant_input.sc_controls, {"secure_dns": {"dnssec_enforced": false}})})
+	inp := object.union(fully_compliant_input, {"sc_controls": object.union(fully_compliant_input.sc_controls, {"secure_dns": {"authoritative_signed": false, "resolver_validates": false}})})
 	r := main.compliance_report with input as inp
 	r.control_result_counts.pass == 544
 	r.control_result_counts.fail == 2
