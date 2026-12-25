@@ -280,7 +280,7 @@ _ia7_missing contains "input.ia_controls.cryptographic_module_auth.standards_met
 	not is_array(object.get(_ia7, "standards_met", null))
 }
 
-ia7_unmet contains s if {
+_ia7_unmet contains s if {
 	count(_ia7_missing) == 0
 	some s in _ia7.odp.required_standards
 	not s in _ia7.standards_met
@@ -292,8 +292,8 @@ violation contains msg if {
 }
 
 violation contains msg if {
-	count(ia7_unmet) > 0
-	msg := sprintf("NIST IA-7: Cryptographic module authentication does not meet the applicable standards: %v", [sort(ia7_unmet)])
+	count(_ia7_unmet) > 0
+	msg := sprintf("NIST IA-7: Cryptographic module authentication does not meet the applicable standards: %v", [sort(_ia7_unmet)])
 }
 
 # ---------------------------------------------------------------------------------------------------------------

@@ -1403,6 +1403,9 @@ _findings contains {"control": "data.deadline_passed", "msg": msg} if {
 }
 
 # CNSSP 15 as reported in the NSA CNSA 2.0 FAQ Ver. 2.2: CNSA 2.0 algorithms mandated for use by 2031-12-31.
+# A generic outer bound for every nss row (2026-12-25 validation): NSA's CNSA 2.0 timeline sets earlier exclusive-use
+# dates by category (software and firmware signing, traditional networking equipment: 2030) and later ones (web
+# browsers and servers, cloud services, operating systems: 2033). Those are not modelled: a row carries no category.
 _findings contains {"control": "data.deadline_passed", "msg": msg} if {
 	_nss_profile
 	_after("2031-12-31")
