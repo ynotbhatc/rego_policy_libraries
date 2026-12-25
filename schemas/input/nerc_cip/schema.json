@@ -10,7 +10,7 @@
   "frameworks/critical_infrastructure/nerc_cip/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.nerc_cip.cip_006_declared_none_test._fx",
+ "x-fixture": "data.nerc_cip_main_parts_test.all_pass",
  "type": "object",
  "properties": {
   "applicable_transmission_stations": {
