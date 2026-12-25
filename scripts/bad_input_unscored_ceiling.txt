@@ -4,14 +4,12 @@
 # fact nothing scores, a rule that stopped scoring one) and when it has fewer (lower the line in the same change with
 # --lower-ceilings, which never raises one). A higher line takes --raise-ceilings, and the pull request says why.
 # See the facts: python3 scripts/check_bad_input_fails.py --only <package> --verbose
-aac.aap.policy/credential_scope 1
 aac.aap.policy/deny_all 1
 aac.aap.policy/maintenance_mode 2
 aac.aap.policy/maintenance_window 2
 aac.aap.policy/naming_standard 1
-aac.aap.policy/owner_scope 3
 aac.aap.policy/required_labels 2
-aac.aap.policy/team_extra_vars 2
+aac.aap.policy/team_extra_vars 1
 ai_governance.authorization/authorization_report 6
 as9100d.performance 1
 ccpa.main 2

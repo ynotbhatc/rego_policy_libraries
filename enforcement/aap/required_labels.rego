@@ -125,6 +125,8 @@ _lbl_violations contains msg if {
 	)
 }
 
+_lbl_violations contains m if some m in _job_unreadable
+
 required_labels := {
 	"allowed": count(_lbl_violations) == 0,
 	"violations": [v | some v in _lbl_violations],

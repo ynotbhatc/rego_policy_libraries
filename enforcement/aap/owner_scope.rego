@@ -126,6 +126,34 @@ _os_violations contains msg if {
 	)
 }
 
+_os_violations contains m if some m in _job_unreadable
+
+# The inventory and the job template are what this gate decides on: each an object with a non-empty name. AAP 2.7 sends neither organization (see tests/test_aap27_real_input.rego), so an absent
+# organization is the product's shape and the org match is not evaluated; an organization that is sent
+# must be a number.
+_os_violations contains m if m := _field_object_unreadable("inventory")
+
+_os_violations contains m if m := _field_object_unreadable("job_template")
+
+_os_violations contains msg if {
+	some key in ["inventory", "job_template"]
+	o := object.get(input, key, null)
+	is_object(o)
+	n := object.get(o, "name", null)
+	not _nonempty_string(n)
+	msg := sprintf("job context cannot be read: %s.name must be a non-empty string (got %s).", [key, type_name(n)])
+}
+
+_os_violations contains msg if {
+	some key in ["inventory", "job_template"]
+	o := object.get(input, key, null)
+	is_object(o)
+	"organization" in object.keys(o)
+	org := o.organization
+	not is_number(org)
+	msg := sprintf("job context cannot be read: %s.organization must be a number (got %s).", [key, type_name(org)])
+}
+
 owner_scope := {
 	"allowed": count(_os_violations) == 0,
 	"violations": [v | some v in _os_violations],
@@ -157,6 +185,8 @@ _su_violations contains msg if {
 		[_username],
 	)
 }
+
+_su_violations contains m if some m in _job_unreadable
 
 superuser_restriction := {
 	"allowed": count(_su_violations) == 0,
@@ -225,6 +255,48 @@ _cs_violations contains msg if {
 		"Credential '%s' (prefix '%s') does not match inventory '%s' (prefix '%s') — likely an environment mismatch.",
 		[cred.name, cp, _inv_name, ip],
 	)
+}
+
+_cs_violations contains m if some m in _job_unreadable
+
+# The credentials and the inventory are what this gate decides on: credentials a list (empty when the
+# job uses none) of objects, each with a non-empty name and an organization that is a number, an object
+# with a numeric id (AAP 2.7) or null (a global credential); the inventory an object with a non-empty name.
+_cs_violations contains msg if {
+	is_object(input)
+	c := object.get(input, "credentials", null)
+	not is_array(c)
+	msg := sprintf("job context cannot be read: credentials must be a list (got %s).", [type_name(c)])
+}
+
+_cs_violations contains msg if {
+	some i, cred in object.get(input, "credentials", [])
+	not _credential_readable(cred)
+	msg := sprintf("job context cannot be read: credentials[%d] must be an object with a non-empty name and an organization that is a number, an object with a numeric id, or null.", [i])
+}
+
+_credential_readable(cred) if {
+	is_object(cred)
+	_nonempty_string(object.get(cred, "name", null))
+	"organization" in object.keys(cred)
+	_org_number_or_null(cred.organization)
+}
+
+_org_number_or_null(o) if is_number(o)
+
+_org_number_or_null(null)
+
+# AAP 2.7 sends a credential's organization as {"id": 3, "name": ...}.
+_org_number_or_null(o) if is_number(object.get(o, "id", null))
+
+_cs_violations contains m if m := _field_object_unreadable("inventory")
+
+_cs_violations contains msg if {
+	inv := object.get(input, "inventory", null)
+	is_object(inv)
+	n := object.get(inv, "name", null)
+	not _nonempty_string(n)
+	msg := sprintf("job context cannot be read: inventory.name must be a non-empty string (got %s).", [type_name(n)])
 }
 
 credential_scope := {

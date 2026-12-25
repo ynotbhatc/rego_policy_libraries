@@ -98,14 +98,28 @@ so the override is itself evidence.
 opa test enforcement/aap/ -v
 ```
 
-47 tests cover allow and deny paths for every decision, plus a contract test asserting all eleven
+The tests cover allow and deny paths for every decision, the fail-closed input checks of all eleven
+gates (`tests/test_fail_closed.rego`), plus a contract test asserting all eleven
 return `{allowed: bool, violations: []}`.
 
 ## Input contract
 
 Consumes AAP's job-context input: `id`, `name`, `created`, `created_by` (`username`,
 `is_superuser`, `teams`), `credentials[]`, `execution_environment`, `extra_vars`, `inventory`,
-`job_template`, `labels[]`, `project`, and the rest of the documented payload. Fields absent from a
-given deployment degrade gracefully — a rule that cannot see its subject does not fire.
+`job_template`, `labels[]`, `project`, and the rest of the documented payload.
+
+**The gates fail closed** (decision 2026-12-25): a gate that cannot read what it decides on denies,
+and its violation says which field cannot be read. Every gate needs the input to be an object with
+`created_by.username` (a non-empty string) and `created_by.is_superuser` (a boolean); no input at
+all, or any other document, is denied by all eleven. Each gate also needs its own subject:
+
+| Gate | Must be readable |
+|---|---|
+| `extra_vars_control`, `team_extra_vars` | `extra_vars`: an object, or YAML/JSON text that is a mapping (`{}` or `""` when the job sets none); absent or null is denied |
+| `owner_scope` | `inventory` and `job_template`: objects with a non-empty `name`; an `organization` that is sent must be a number (AAP 2.7 sends none, and the org match is then not evaluated) |
+| `credential_scope` | `credentials`: a list (`[]` when none), each an object with a non-empty `name` and an `organization` that is a number, an object with a numeric `id`, or null (global); `inventory` with a non-empty `name` |
+| `source_control` | `project`: an object with a non-empty `scm_url` and a string `scm_branch` (`""` is the default branch) |
+
+The real AAP 2.7 payload (`tests/test_aap27_real_input.rego`) carries all of these.
 
 `extra_vars` is accepted as either an object or a JSON string.

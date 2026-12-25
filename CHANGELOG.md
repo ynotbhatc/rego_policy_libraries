@@ -8,6 +8,52 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: AAP gates deny on unreadable input; financial, privacy and governance modules corrected against the text (validation 2026-12-25)
+
+- **AAP job gates (`aac.aap.policy`, all eleven) fail closed** (decision #7): a gate that cannot read what it decides on
+  denies, and the violation names the field. They allowed a job with no input at all.
+  **What callers must send:** `created_by.username` (non-empty string) and `created_by.is_superuser` (boolean) on every
+  request; `extra_vars` (`{}` when none; absent or null is denied); for `owner_scope` an `inventory` and `job_template`
+  object with a `name`; for `credential_scope` a `credentials` list (`[]` when none) of objects with `name` and
+  `organization` (number, `{"id": n}` or null); for `source_control` a `project` with `scm_url` and a string `scm_branch`.
+  The AAP 2.7 payload already carries all of these (`enforcement/aap/README.md`, Input contract).
+- **GLBA:** the 314.6 small-institution exemption no longer switches off 314.4(b)(2) periodic reassessment; new checks
+  for 314.4(d)(1) testing or monitoring of key controls and (e)(3) security updates and training (36 controls, 9 exempt).
+  Callers send `testing.key_controls_tested` (or `testing.continuous_monitoring`) and
+  `personnel.security_updates_and_training`.
+- **DORA:** Art.45 is permissive: no sharing arrangement is not a breach; a participant must have notified its
+  authority (Art.45(3)). Callers send `information_sharing.arrangements.in_place` (boolean) and, when true,
+  `authority_notified`. The initial notification also needs `incident_reporting.initial_notification.within_24_hours_of_awareness`
+  (Delegated Regulation 2025/301 Art.5(1)(a)).
+- **HKMA TRM:** TM-C-1 4.3 (STDB) and 5.1 (CISP) are HKMA initiatives, not AI duties: reported under `advisory`, not failed
+  (65 controls).
+- **SEC cyber disclosure:** nine posture checks Item 106 and Item 1.05 do not require (CISO, framework, formal program,
+  risk assessments, IR plan, board-reporting frequency, national-security delay process, incident register, expertise)
+  moved to `advisories`; 14 controls. Effective dates in the header corrected; `section_summary` no longer double-counts.
+- **NY DFS 500:** new checks for 500.16(b), (c), (d)(1) BCDR testing, (d)(2) restore testing, (e) backups, 500.17(a)(2)
+  and 500.17(c) extortion payments (53 controls). BREAKING: `mfa.third_party_access.enforced` is now
+  `mfa.third_party_applications.enforced` (500.12(a)(2), remote access to third-party applications). Callers send
+  `business_continuity.plan.tested_annually`, `backups.restore_tested_annually`, `backups.protected`,
+  `incident_response.plans.distributed_and_accessible`, `incident_response.plans.role_training_provided`,
+  `superintendent_notice.process.updates_and_requested_information`, `superintendent_notice.extortion_payment.process`.
+- **PCI DSS Requirements 1 and 3:** the OpenShift, cloud and network-monitoring checks are platform advisories and no longer
+  gate the requirement or its score. 3.5.1 accepts keyed hashes, truncation or index tokens
+  (`pci.pan_protection.<keyed_one_way_hash|truncation|index_tokens>.used`) besides strong cryptography; 3.6.1.2 accepts
+  an HSM, a key-encrypting key stored apart, or split components (`pci.key_storage.split_components.used`); 1.4.5 accepts
+  `pci.network.internal_address_disclosure.limited_to_authorized` instead of NAT; 3.2.1 no longer asks for automated
+  discovery tools.
+- **GDPR:** an Art.45 adequacy decision covers a transfer without SCCs (`international_transfers.adequacy_decision.covers_all_destinations`);
+  Art.9(2) conditions other than consent are accepted (`special_category_data.art9_2_condition`, "b" to "j") and the DPIA
+  is required only for large-scale processing (`special_category_data.large_scale`, boolean); Art.32 pseudonymisation is
+  "as appropriate" (`technical_measures.pseudonymisation.assessed_not_appropriate`) and anonymisation no longer gates;
+  consent checks apply only when `lawful_basis.consent_relied_on` is true (a new gate, stated as a boolean); retention
+  no longer needs automated deletion. `gdpr.data_transfers` is compliant when `international_transfers.occur` is false;
+  the adequacy list adds Brazil and the European Patent Organisation, and Canada needs
+  `transfers.adequacy.canada_recipients_commercial`.
+- **CCPA data practices:** the invented "72-hour report to the CPPA" check is removed; citations corrected (1798.100(e),
+  Civil Code 1798.82(a), 11 CCR 7155(a)(2)). BREAKING: `data_protection_assessments.reviewed_annually` is now
+  `reviewed_at_least_every_three_years`; automated deletion is an advisory.
+
 ### Changed — read first: STIG and CIS product modules report evidence they cannot read
 
 - **49 DISA STIG modules derive their guard from their rules** (`tools/stig_generators/evidence_guard.py`): a rule whose

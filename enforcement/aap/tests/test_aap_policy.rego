@@ -377,7 +377,7 @@ test_ssh_scheme_checked_against_allowlist_when_https_not_required if {
 }
 
 test_https_url_still_allowed if {
-	r := policy.source_control with input as {"project": {"scm_url": "https://github.com/org/repo.git", "scm_branch": "main"}}
+	r := policy.source_control with input as {"created_by": {"username": "a", "is_superuser": false}, "project": {"scm_url": "https://github.com/org/repo.git", "scm_branch": "main"}}
 		with data.aac.aap.config.source_control as {"require_https": true, "allowed_repos": ["github.com/org/*"]}
 	r.allowed == true
 }

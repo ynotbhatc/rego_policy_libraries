@@ -5,7 +5,7 @@ import rego.v1
 
 import data.aac.aap.policy
 
-_user := {"created_by": {"username": "a", "teams": []}}
+_user := {"created_by": {"username": "a", "is_superuser": false, "teams": []}}
 
 _secret_found(text) if {
 	r := policy.extra_vars_control with input as object.union(_user, {"extra_vars": text})
@@ -31,12 +31,20 @@ test_unreadable_extra_vars_are_denied if {
 }
 
 test_ordinary_or_absent_extra_vars_are_allowed if {
-	every ok in [null, "", "---", "---\n# none for this job\n", "# none", "null", "~", "{}", {}, "app_version: 1.2.3", "{\"app_version\": \"1.2.3\"}", {"app_version": "1.2.3"}] {
+	every ok in ["", "---", "---\n# none for this job\n", "# none", "null", "~", "{}", {}, "app_version: 1.2.3", "{\"app_version\": \"1.2.3\"}", {"app_version": "1.2.3"}] {
 		a := policy.extra_vars_control with input as object.union(_user, {"extra_vars": ok})
 		a.allowed == true
 		b := policy.team_extra_vars with input as object.union(_user, {"extra_vars": ok})
 		b.allowed == true
 	}
-	r := policy.extra_vars_control with input as _user
-	r.allowed == true
+}
+
+# Decision 2026-12-25 (#7): absent or null extra_vars cannot be told from "not sent"; both controls refuse.
+test_absent_or_null_extra_vars_are_denied if {
+	every inp in [_user, object.union(_user, {"extra_vars": null})] {
+		a := policy.extra_vars_control with input as inp
+		a.allowed == false
+		b := policy.team_extra_vars with input as inp
+		b.allowed == false
+	}
 }
