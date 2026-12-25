@@ -10,7 +10,7 @@
   "frameworks/critical_infrastructure/nerc_cip/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.nerc_cip_main_parts_test.all_pass",
+ "x-fixture": "data.nerc_cip.cip_006_declared_none_test._fx",
  "type": "object",
  "properties": {
   "applicable_transmission_stations": {
@@ -1176,7 +1176,7 @@
    "x-variable-key": "<system.system_id>"
   },
   "control_center_communications": {
-   "description": "Read in cip_012_communications.rego, nerc_cip_main.rego.",
+   "description": "Read in cip_012_communications.rego.",
    "type": "object",
    "properties": {
     "criticality_assessed": {
@@ -1188,7 +1188,7 @@
      ]
     },
     "entity_has_control_centers": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in cip_012_communications.rego."
     },
     "inventory_maintained": {
      "description": "Read in cip_012_communications.rego.",
@@ -3132,7 +3132,7 @@
    "type": "object",
    "properties": {
     "account_lockout_configured": {
-     "description": "Read in cip_007_systems_security.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -3156,7 +3156,7 @@
      ]
     },
     "lockout_threshold": {
-     "description": "Read in cip_007_systems_security.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "number",
      "x-type-source": "fixture",
      "examples": [
@@ -5086,7 +5086,11 @@
       }
      }
     }
-   }
+   },
+   "additionalProperties": {
+    "description": "Read in cip_007_systems_security.rego."
+   },
+   "x-variable-key": "<system.system_id>"
   },
   "system_configurations": {
    "description": "Read in cip_007_systems_security.rego.",
@@ -5244,7 +5248,7 @@
    }
   },
   "transmission_risk_assessment": {
-   "description": "Read in cip_014_physical_security_transmission.rego, nerc_cip_main.rego.",
+   "description": "Read in cip_014_physical_security_transmission.rego.",
    "type": "object",
    "properties": {
     "control_center_notification": {
@@ -5343,7 +5347,7 @@
      "description": "Read in cip_014_physical_security_transmission.rego."
     },
     "notified_transmission_operator": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in cip_014_physical_security_transmission.rego."
     },
     "performed": {
      "description": "Read in cip_014_physical_security_transmission.rego.",
@@ -5354,7 +5358,7 @@
      ]
     },
     "registered_transmission_owner": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in cip_014_physical_security_transmission.rego."
     },
     "third_party_verification": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
