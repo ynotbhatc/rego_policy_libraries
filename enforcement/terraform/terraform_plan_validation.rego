@@ -796,13 +796,14 @@ _azure_tag_present(state, tag) if {
 
 # A plan that Terraform wrote (format_version) renders every argument of a resource, an unset one as null. A resource
 # with no tags, tags_all or labels in either half has no such argument (aws_iam_role_policy, aws_s3_bucket_acl).
-# An empty change.after renders no argument at all, so it proves nothing of the kind either.
+# Terraform leaves an unknown value out of after and marks it in after_unknown, so a resource whose every argument is
+# unknown has an empty after; with both halves empty, nothing is rendered and nothing is shown.
 # A document without format_version proves nothing of the kind: there a missing tags map is missing tags.
 _type_without_tags(c) if {
 	is_string(_input.format_version)
 	is_object(c.change.after)
-	count(c.change.after) > 0
 	is_object(c.change.after_unknown)
+	count(c.change.after) + count(c.change.after_unknown) > 0
 	not startswith(c.type, "google_")
 	count({"tags", "tags_all", "labels", "tag"} & (object.keys(c.change.after) | object.keys(c.change.after_unknown))) == 0
 }
@@ -811,8 +812,8 @@ _type_without_tags(c) if {
 	startswith(c.type, "google_")
 	is_string(_input.format_version)
 	is_object(c.change.after)
-	count(c.change.after) > 0
 	is_object(c.change.after_unknown)
+	count(c.change.after) + count(c.change.after_unknown) > 0
 	count(_google_label_maps(c.change.after)) == 0
 	count(_google_label_fields & object.keys(c.change.after_unknown)) == 0
 }

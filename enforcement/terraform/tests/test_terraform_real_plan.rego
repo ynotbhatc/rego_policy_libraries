@@ -751,15 +751,18 @@ test_changed_resource_missing_from_the_configuration_is_refused if {
 	_allowed(json.patch(_plans[0], [{"op": "add", "path": "/resource_changes/-", "value": deleted}]))
 }
 
-# an empty change.after shows no argument, so it does not show that the type has no tags
-_role_policy(after) := json.patch(_plans[0], [
-	{"op": "add", "path": "/resource_changes/-", "value": {"address": "aws_iam_role_policy_attachment.p", "mode": "managed", "type": "aws_iam_role_policy_attachment", "change": {"actions": ["create"], "before": null, "after": after, "after_unknown": {"id": true}}}},
-	{"op": "add", "path": "/configuration/root_module/resources/-", "value": {"address": "aws_iam_role_policy_attachment.p", "mode": "managed", "type": "aws_iam_role_policy_attachment", "name": "p", "expressions": {}}},
+# Terraform leaves an unknown value out of change.after and marks it in after_unknown: a resource whose every argument is
+# unknown has an empty after, and its marks still show that the type has no tags. With both halves empty nothing does.
+_attachment(after, unknown) := json.patch(_plans[0], [
+	{"op": "add", "path": "/resource_changes/-", "value": {"address": "aws_iam_role_policy_attachment.p", "mode": "managed", "type": "aws_iam_role_policy_attachment", "change": {"actions": ["create"], "before": null, "after": after, "after_unknown": unknown}}},
+	{"op": "add", "path": "/configuration/root_module/resources/-", "value": {"address": "aws_iam_role_policy_attachment.p", "mode": "managed", "type": "aws_iam_role_policy_attachment", "name": "p", "expressions": {"role": {"references": ["aws_iam_role.app.name", "aws_iam_role.app"]}, "policy_arn": {"references": ["aws_iam_policy.p.arn", "aws_iam_policy.p"]}}}},
 ])
 
-test_empty_after_does_not_prove_a_type_without_tags if {
-	_ids(_role_policy({})) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
+test_resource_of_unknown_arguments_without_tags_is_allowed if {
+	_allowed(_attachment({}, {"id": true, "role": true, "policy_arn": true}))
+	_allowed(_attachment({"role": "app", "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"}, {"id": true}))
+}
 
-	# with its arguments rendered, a type without tags has no tag finding
-	_allowed(_role_policy({"role": "app", "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"}))
+test_resource_with_nothing_rendered_does_not_prove_a_type_without_tags if {
+	_ids(_attachment({}, {})) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
 }

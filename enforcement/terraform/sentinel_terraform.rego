@@ -305,12 +305,13 @@ _data_read(change) if {
 
 # A plan that Terraform wrote (format_version) renders every argument of a resource, an unset one as null: a resource
 # with no tags, tags_all or labels in either half has no such argument (aws_iam_role_policy, aws_s3_bucket_acl).
-# An empty change.after renders no argument at all, so it proves nothing of the kind either.
+# Terraform leaves an unknown value out of after and marks it in after_unknown, so a resource whose every argument is
+# unknown has an empty after; with both halves empty, nothing is rendered and nothing is shown.
 _type_without_tags(change) if {
 	is_string(_input.format_version)
 	is_object(change.change.after)
-	count(change.change.after) > 0
 	is_object(change.change.after_unknown)
+	count(change.change.after) + count(change.change.after_unknown) > 0
 	not startswith(change.type, "google_")
 	count({"tags", "tags_all", "labels", "tag"} & (object.keys(change.change.after) | object.keys(change.change.after_unknown))) == 0
 }
@@ -319,8 +320,8 @@ _type_without_tags(change) if {
 	startswith(change.type, "google_")
 	is_string(_input.format_version)
 	is_object(change.change.after)
-	count(change.change.after) > 0
 	is_object(change.change.after_unknown)
+	count(change.change.after) + count(change.change.after_unknown) > 0
 	count(_google_label_maps(change.change.after)) == 0
 	count(_google_label_fields & object.keys(change.change.after_unknown)) == 0
 }

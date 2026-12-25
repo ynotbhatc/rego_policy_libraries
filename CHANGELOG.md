@@ -99,7 +99,8 @@ the supply-chain substrate.
     calls hold no `module` object), and a created or updated resource that a sent `configuration` does not hold. Such a
     configuration read as one that sets nothing. Send `terraform show -json` output whole: a hand-trimmed `configuration`
     is denied, and a plan without one still has its unknown values denied.
-  - An empty `change.after` no longer shows that a resource type has no tags: the tag rules judge it.
+  - A resource change whose `after` and `after_unknown` are both empty no longer shows that its type has no tags: the tag
+    rules judge it. (A resource whose every argument is unknown, an empty `after` with marks, is still judged by its marks.)
   - `enforcement.terraform.plan` refuses an action Terraform does not write (`""`, `"banana"`), as `sentinel.terraform` did.
 - **Provider gate 1.2.0** (`provider_change`): delete and replace need `prior_state`; create, update and replace need
   `unknown_paths` (an empty list when everything is known). Masked, mistyped or missing governing values are denied, and so
