@@ -86,7 +86,8 @@ set_leaf(doc, path, value) := json.patch(doc, [{"op": "remove", "path": path}]) 
 
 else := json.patch(doc, [{"op": "replace", "path": path, "value": value}])
 
-failed_parts(r) := {k | some k, v in r.requirements; v != true}
+# an "advisory" entry is reported and not scored (validation 2026-12-25): it is not a failed part
+failed_parts(r) := {k | some k, v in r.requirements; v != true; not contains(k, "advisory")}
 
 labels(r) := {v.requirement | some v in r.violations}
 
@@ -95,6 +96,7 @@ label := {
 	"R1_plan_implemented": "R1",
 	"R1_1_vendor_risk_assessments": "R1.1",
 	"R1_1_vendor_assessments_comprehensive": "R1.1",
+	"R1_1_advisory_reassessed_within_3_years": "R1.1",
 	"R1_2_1_incident_notification": "R1.2.1",
 	"R1_2_2_incident_coordination": "R1.2.2",
 	"R1_2_2_ir_coordination": "R1.2.2",
@@ -194,7 +196,6 @@ co_flip := {concat("/", [plan, "cip_senior_manager_approved"]): {"R1_plan_implem
 
 # requirement key -> dated facts and the age in days the part allows
 date_facts := {
-	"R1_1_vendor_risk_assessments": {concat("/", [vra, "completion_date"]): 1095},
 	"R3_plan_review_current": {concat("/", [plan, "last_review_date"]): 455},
 	"R3_senior_manager_approved": {concat("/", [plan, "approval_date"]): 455},
 }
@@ -253,7 +254,7 @@ test_all_pass_meets_every_part if {
 test_every_evaluated_part_has_a_mutation if {
 	r := rep(all_pass)
 	object.keys(r.requirements) == object.keys(label)
-	object.keys(r.requirements) == object.keys(bool_facts) | object.keys(date_facts)
+	object.keys(r.requirements) == (object.keys(bool_facts) | object.keys(date_facts)) | _named_parts
 }
 
 # Each boolean fact broken alone (false, "false", "true", 1, null, absent) fails its part and
@@ -318,3 +319,26 @@ all_pass_dated_from_today := json.patch(all_pass, [{"op": "replace", "path": pat
 	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$`, value)
 	moved := time.format([time.parse_rfc3339_ns(value) + (time.now_ns() - now), "UTC", "2006-01-02T15:04:05Z07:00"])
 ])
+
+# Tested by name below: the R1.1 completion date (no interval) and the advisory 3-year reassessment.
+_named_parts := {"R1_1_vendor_risk_assessments", "R1_1_advisory_reassessed_within_3_years"}
+
+_vra_date := concat("/", [vra, "completion_date"])
+
+# Finding #20 (validation 2026-12-25): CIP-013-2 R1.1 sets no reassessment interval. An old assessment still meets
+# R1.1; only the advisory 3-year check of this library reports it.
+test_r1_1_old_assessment_is_advisory_only if {
+	r := rep(set_leaf(all_pass, _vra_date, "2015-01-01T00:00:00Z"))
+	r.requirements.R1_1_vendor_risk_assessments == true
+	r.requirements.R1_1_advisory_reassessed_within_3_years == false
+	r.compliant == true
+	count(r.violations) == 0
+}
+
+test_r1_1_completion_date_must_be_a_past_date if {
+	every value in ["<absent>", null, "false", "not-a-date", true, now + ns_per_day] {
+		r := rep(set_leaf(all_pass, _vra_date, value))
+		r.requirements.R1_1_vendor_risk_assessments == false
+		r.compliant == false
+	}
+}

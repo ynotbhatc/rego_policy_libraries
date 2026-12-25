@@ -528,7 +528,7 @@ dated_evidence contains {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not risk_assessment_performed
 	v := {
 		"standard": "CIP-014",
@@ -539,7 +539,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not risk_assessment_current
 	v := {
 		"standard": "CIP-014",
@@ -550,7 +550,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not third_party_verification_performed
 	v := {
 		"standard": "CIP-014",
@@ -561,7 +561,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not station_physical_security_plans
 	v := {
 		"standard": "CIP-014",
@@ -572,7 +572,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_security_plans_developed
 	v := {
 		"standard": "CIP-014",
@@ -583,7 +583,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_threat_assessments_performed
 	v := {
 		"standard": "CIP-014",
@@ -594,7 +594,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not plan_development_timely
 	v := {
 		"standard": "CIP-014",
@@ -605,7 +605,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not plan_implementation_timely
 	v := {
 		"standard": "CIP-014",
@@ -616,7 +616,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not transmission_operator_notified
 	v := {
 		"standard": "CIP-014",
@@ -628,7 +628,7 @@ violations contains v if {
 }
 
 # Advisory checks (not CIP-014-3 parts): reported apart from the findings that decide compliance.
-advisory_findings contains v if {
+_advisory_findings contains v if {
 	not security_plans_reviewed
 	v := {
 		"standard": "CIP-014",
@@ -639,7 +639,7 @@ advisory_findings contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_security_plan_third_party_reviewed
 	v := {
 		"standard": "CIP-014",
@@ -650,7 +650,7 @@ violations contains v if {
 	}
 }
 
-advisory_findings contains v if {
+_advisory_findings contains v if {
 	not assessment_updated_after_changes
 	v := {
 		"standard": "CIP-014",
@@ -664,7 +664,7 @@ advisory_findings contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -676,7 +676,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -688,7 +688,7 @@ violations contains v if {
 	}
 }
 
-advisory_findings contains v if {
+_advisory_findings contains v if {
 	some e in advisory_dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -700,7 +700,7 @@ advisory_findings contains v if {
 	}
 }
 
-advisory_findings contains v if {
+_advisory_findings contains v if {
 	some e in advisory_dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -717,6 +717,30 @@ advisory_findings contains v if {
 # =============================================================================
 
 default compliant := false
+
+# CIP-014-3 section 4.1: the standard applies to Transmission Owners (4.1.1) and to the Transmission Operators they
+# notify (4.1.2). An entity that is neither declares transmission_risk_assessment.registered_transmission_owner: false
+# and .notified_transmission_operator: false (only those booleans). The standard is then not applicable: compliant, no
+# findings, every control not applicable. A Transmission Owner whose assessment identified no station is not exempt.
+# nerc_cip_main reads the same facts (validation 2026-12-25), so a direct query and the entry point agree.
+default declared_not_applicable := false
+
+declared_not_applicable if {
+	input.transmission_risk_assessment.registered_transmission_owner == false
+	input.transmission_risk_assessment.notified_transmission_operator == false
+}
+
+violations contains v if {
+	some v in _findings
+	not declared_not_applicable
+}
+
+advisory_findings contains v if {
+	some v in _advisory_findings
+	not declared_not_applicable
+}
+
+compliant if declared_not_applicable
 
 # One rule for both cases: with no station identified, R4 to R6 and R1.2 are met by that documented identification,
 # and R1, R1.1 (60 months) and R2 are still required (validation 2026-12-25: a "no stations" flag with a 2005
@@ -739,7 +763,7 @@ compliant if {
 
 # A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
 # 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
-violations contains v if {
+_findings contains v if {
 	count(_stations) == 0
 	not no_applicable_stations
 	v := {
@@ -810,6 +834,7 @@ report := {
 	"standard": "CIP-014-3",
 	"title": "Physical Security of Transmission Stations and Substations",
 	"compliant": compliant,
+	"applicable": declared_not_applicable == false,
 	"requirements": {
 		"R1_risk_assessment_performed": risk_assessment_performed,
 		"R1_methodology_adequate": risk_assessment_methodology_adequate,
@@ -857,7 +882,13 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+not_applicable_controls := total_controls if declared_not_applicable
+
+else := 0
+
+_requirements_not_met := 0 if declared_not_applicable
+
+else := count([k | some k, ok in _scored_requirements; ok != true])
 
 default failed_controls := 0
 
@@ -876,5 +907,6 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })

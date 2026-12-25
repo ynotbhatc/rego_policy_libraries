@@ -177,7 +177,6 @@ _low_inventory := json.patch(all_pass, [{"op": "replace", "path": "/bes_cyber_sy
 _low_only := json.patch(object.remove(_low_inventory, ["insm"]), [
 	{"op": "replace", "path": "/electronic_access_control_systems/0/impact_categorization", "value": "low"},
 	{"op": "replace", "path": "/physical_access_control_systems/0/impact_categorization", "value": "low"},
-	{"op": "replace", "path": "/applicable_transmission_stations/0/impact_level", "value": "low"},
 ])
 
 _exempt_when_low := {"CIP-004", "CIP-005", "CIP-006", "CIP-007", "CIP-008", "CIP-009", "CIP-010", "CIP-011", "CIP-013", "CIP-015"}
@@ -275,4 +274,20 @@ test_cip_012_and_cip_014_declared_not_applicable if {
 	}
 	only_to := object.union(object.remove(all_pass, _owned["CIP-014"]), {"transmission_risk_assessment": {"registered_transmission_owner": false}})
 	not "CIP-014" in main(only_to).standards_not_applicable
+}
+
+# A CIP-014 station row rated high (the station's impact_level) is not a BES Cyber System rating: an entity whose
+# systems are all low keeps the 4.2.3.5 and 4.2.3.6 exemptions (the fixture's station T1 is rated high).
+test_station_rating_does_not_end_the_exemptions if {
+	_low_only.applicable_transmission_stations[0].impact_level == "high"
+	r := main(_low_only)
+	{s | some s in r.standards_not_applicable} == _exempt_when_low
+	every pkg in ["cip_004", "cip_005", "cip_006", "cip_007", "cip_008", "cip_009", "cip_010", "cip_011", "cip_013"] {
+		data.nerc_cip[pkg].report.applicable == false with input as _low_only
+	}
+	data.nerc_cip_cip015.not_applicable with input as _low_only
+
+	# a BES Cyber System rated high in another record still ends them
+	with_insm := object.union(_low_only, {"insm": {"systems": [{"system_id": "S1", "impact_categorization": "high", "has_external_routable_connectivity": true}]}})
+	main(with_insm).standards_not_applicable == []
 }

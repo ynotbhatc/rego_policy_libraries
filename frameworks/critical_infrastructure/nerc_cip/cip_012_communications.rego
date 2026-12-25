@@ -294,7 +294,7 @@ communication_protection_tested if {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not control_center_communications_identified
 	v := {
 		"standard": "CIP-012",
@@ -305,7 +305,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_data_classified
 	v := {
 		"standard": "CIP-012",
@@ -316,7 +316,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_protection_implemented
 	v := {
 		"standard": "CIP-012",
@@ -327,7 +327,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_encryption
 	v := {
 		"standard": "CIP-012",
@@ -338,7 +338,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_authentication
 	v := {
 		"standard": "CIP-012",
@@ -349,7 +349,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not backup_communication_protected
 	v := {
 		"standard": "CIP-012",
@@ -360,7 +360,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_contingency_plans_established
 	v := {
 		"standard": "CIP-012",
@@ -371,7 +371,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_availability_protected
 	v := {
 		"standard": "CIP-012",
@@ -382,7 +382,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_recovery_methods_identified
 	v := {
 		"standard": "CIP-012",
@@ -393,7 +393,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not communication_responsibilities_identified
 	v := {
 		"standard": "CIP-012",
@@ -405,7 +405,7 @@ violations contains v if {
 }
 
 # Supporting checks: implementation evidence for the R1 plan, not numbered parts.
-supporting_findings contains v if {
+_supporting_findings contains v if {
 	not communication_monitoring_enabled
 	v := {
 		"standard": "CIP-012",
@@ -416,7 +416,7 @@ supporting_findings contains v if {
 	}
 }
 
-supporting_findings contains v if {
+_supporting_findings contains v if {
 	not communication_log_review
 	v := {
 		"standard": "CIP-012",
@@ -427,7 +427,7 @@ supporting_findings contains v if {
 	}
 }
 
-supporting_findings contains v if {
+_supporting_findings contains v if {
 	not communication_plan_current
 	v := {
 		"standard": "CIP-012",
@@ -438,7 +438,7 @@ supporting_findings contains v if {
 	}
 }
 
-supporting_findings contains v if {
+_supporting_findings contains v if {
 	not communication_protection_tested
 	v := {
 		"standard": "CIP-012",
@@ -471,7 +471,7 @@ dated_evidence contains {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-supporting_findings contains v if {
+_supporting_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -483,7 +483,7 @@ supporting_findings contains v if {
 	}
 }
 
-supporting_findings contains v if {
+_supporting_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -500,6 +500,26 @@ supporting_findings contains v if {
 # =============================================================================
 
 default compliant := false
+
+# CIP-012-2 section 4.1: the standard applies to Responsible Entities that own or operate a Control Center. An entity
+# without one declares control_center_communications.entity_has_control_centers: false (only that boolean). The
+# standard is then not applicable: compliant, no findings, every control not applicable. nerc_cip_main reads the same
+# fact (validation 2026-12-25), so a direct query and the entry point agree.
+default declared_not_applicable := false
+
+declared_not_applicable if input.control_center_communications.entity_has_control_centers == false
+
+violations contains v if {
+	some v in _findings
+	not declared_not_applicable
+}
+
+supporting_findings contains v if {
+	some v in _supporting_findings
+	not declared_not_applicable
+}
+
+compliant if declared_not_applicable
 
 compliant if {
 	control_center_communications_identified
@@ -524,6 +544,7 @@ report := {
 	"standard": "CIP-012-2",
 	"title": "Communications Between Control Centers",
 	"compliant": compliant,
+	"applicable": declared_not_applicable == false,
 	"requirements": {
 		"R1_data_classified": communication_data_classified,
 		"R1_1_protection_implemented": communication_protection_implemented,
@@ -571,7 +592,13 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+not_applicable_controls := total_controls if declared_not_applicable
+
+else := 0
+
+_requirements_not_met := 0 if declared_not_applicable
+
+else := count([k | some k, ok in _scored_requirements; ok != true])
 
 default failed_controls := 0
 
@@ -590,5 +617,6 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })

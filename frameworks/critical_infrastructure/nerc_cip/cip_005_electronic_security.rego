@@ -624,6 +624,10 @@ _rated_higher_elsewhere if {
 	walk(input, [path, node])
 	count(path) > 0
 	path[0] != "bes_cyber_systems"
+
+	# CIP-014 Transmission station records carry an impact_level of the station, not the rating of a BES Cyber System:
+	# they never end the 4.2.3.5 / 4.2.3.6 exemptions (validation 2026-12-25)
+	not path[0] in {"applicable_transmission_stations", "station_security_plans", "transmission_risk_assessment", "transmission_topology_changes"}
 	is_object(node)
 	some key in ["impact_categorization", "impact_level"]
 	is_string(node[key])

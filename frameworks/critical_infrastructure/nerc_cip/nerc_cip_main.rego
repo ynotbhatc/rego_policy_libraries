@@ -342,10 +342,9 @@ _violations_011 contains _not_assessed_finding("CIP-011") if cip_011_status == "
 # CIP-012: Communications Between Control Centers
 default _na_012 := false
 
-# CIP-012-2 applies to Responsible Entities that own or operate a Control Center (section 4.1). An entity without one
-# says so with control_center_communications.entity_has_control_centers: false (only that boolean; validation
-# 2026-12-25, finding #17). Absent or anything else keeps the standard in scope.
-_na_012 if input.control_center_communications.entity_has_control_centers == false
+# CIP-012-2 section 4.1: nerc_cip.cip_012 is not applicable when control_center_communications
+# .entity_has_control_centers is false (finding #17); the section decides, so a direct query agrees.
+_na_012 if _s012.report.applicable == false
 
 default cip_012_status := "not_assessed"
 
@@ -395,14 +394,10 @@ _violations_013 contains _not_assessed_finding("CIP-013") if cip_013_status == "
 # CIP-014: Physical Security of Transmission Stations
 default _na_014 := false
 
-# CIP-014-3 applies to Transmission Owners (section 4.1.1) and the Transmission Operators they notify (4.1.2). An entity
-# that is neither says so with transmission_risk_assessment.registered_transmission_owner: false and
-# transmission_risk_assessment.notified_transmission_operator: false (only those booleans). A Transmission Owner whose
-# risk assessment identified no station is NOT exempt: R1 and R2 still apply (see nerc_cip.cip_014).
-_na_014 if {
-	input.transmission_risk_assessment.registered_transmission_owner == false
-	input.transmission_risk_assessment.notified_transmission_operator == false
-}
+# CIP-014-3 section 4.1: nerc_cip.cip_014 is not applicable when transmission_risk_assessment
+# .registered_transmission_owner and .notified_transmission_operator are both false (finding #17). A Transmission
+# Owner whose risk assessment identified no station is not exempt.
+_na_014 if _s014.report.applicable == false
 
 default cip_014_status := "not_assessed"
 

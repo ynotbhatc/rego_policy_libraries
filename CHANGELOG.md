@@ -29,6 +29,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   finding (moved here from the old main). **CIP-005:** unused ports, access logging, idle timeout and session monitoring
   are advisory. **CIP-012:** monitoring, log review, plan review and testing are supporting checks
   (`supporting_findings`) and do not decide compliance.
+- **CIP-007 R5:** Part 5.5 no longer requires an account lockout or a threshold of 1 to 5; Part 5.7 accepts a limit
+  (`system_access_controls[id].account_lockout_configured`) or alerts after a threshold (`.unsuccessful_attempt_alerting`).
+  **CIP-013 R1.1:** an assessment needs a real completion date but no age limit; the 3-year reassessment is the advisory
+  `R1_1_advisory_reassessed_within_3_years`. **CIP-004 R1.1:** the reinforcement must fall in the current or the previous
+  calendar quarter (it was "within 92 days").
+- **Exemptions:** a CIP-014 station row (`applicable_transmission_stations[].impact_level` and the other CIP-014 records)
+  no longer counts as a BES Cyber System rating in the cross-record checks, so it does not end the 4.2.3.5 / 4.2.3.6
+  exemptions. **CIP-006** reads `electronic_access_control_systems: false` and `physical_access_control_systems: false`
+  as "none", as CIP-002 does: R1.2 / R1.6 are then not applicable; absent or any other value is still a finding.
+  **CIP-012 and CIP-014** honour the declared `false` not-applicable facts themselves (`applicable: false`, every control
+  not applicable), and `nerc_cip_main` takes that verdict from them.
 - **TSA SD Pipeline-2021-02G VI.C/VI.D:** an unfiled permanent change is a finding only after the 50-day window; a filed
   one is late only when `days_to_file` exceeds 50. **IV.C.2.e.ii:** a packet capture capacity under 24 hours is the
   finding (the 24 hours cap what TSA may direct).

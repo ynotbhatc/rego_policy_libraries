@@ -242,8 +242,21 @@ standalone_assets_protected if {
 # R1 Parts 1.2 and 1.6: Physical protection of EACMS, PCA and PACS
 # =============================================================================
 
+# The EACMS and PACS lists are read as CIP-002 reads them (cip_002 eacms_classified / pacs_classified): a list of
+# records, or the boolean false for "the entity has none". With false the part does not apply (not applicable, not
+# passed); an absent list, null, a string or any other value is evidence missing (validation 2026-12-25: CIP-006
+# failed the false that CIP-002 accepts).
+_declared_none(key) if object.get(input, key, null) == false
+
+_not_applicable contains "R1_2_eacms_protected" if _declared_none("electronic_access_control_systems")
+
+_not_applicable contains "R1_6_pacs_protected" if _declared_none("physical_access_control_systems")
+
 # R1.2 - Electronic Access Control or Monitoring Systems inside a PSP
+eacms_physically_protected if _declared_none("electronic_access_control_systems")
+
 eacms_physically_protected if {
+	is_array(input.electronic_access_control_systems)
 	every eacm in input.electronic_access_control_systems {
 		eacm.physical_protection.in_psp == true
 		eacm.physical_protection.access_controlled == true
@@ -252,7 +265,10 @@ eacms_physically_protected if {
 
 # R1.6 - Physical Access Control Systems protected against and monitored for
 # unauthorized physical access
+pacs_physically_protected if _declared_none("physical_access_control_systems")
+
 pacs_physically_protected if {
+	is_array(input.physical_access_control_systems)
 	every pac in input.physical_access_control_systems {
 		pac.physical_protection.access_controlled == true
 		pac.physical_protection.tampering_detection == true
@@ -668,6 +684,10 @@ _rated_higher_elsewhere if {
 	walk(input, [path, node])
 	count(path) > 0
 	path[0] != "bes_cyber_systems"
+
+	# CIP-014 Transmission station records carry an impact_level of the station, not the rating of a BES Cyber System:
+	# they never end the 4.2.3.5 / 4.2.3.6 exemptions (validation 2026-12-25)
+	not path[0] in {"applicable_transmission_stations", "station_security_plans", "transmission_risk_assessment", "transmission_topology_changes"}
 	is_object(node)
 	some key in ["impact_categorization", "impact_level"]
 	is_string(node[key])

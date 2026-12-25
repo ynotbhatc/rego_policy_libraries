@@ -379,8 +379,10 @@ access_controls_adequate(system) if {
 }
 
 # R5.5 - Password length (5.5.1) and complexity (5.5.2) for password-only
-# authentication; the same record carries Part 5.6 (password change) and Part 5.7
-# (limit or alert on unsuccessful attempts)
+# authentication; the same record carries Part 5.6 (password change). Part 5.7 is
+# login_attempt_limiting below. Until 2026-12-26 this rule also required an account
+# lockout with a threshold of 1 to 5: Part 5.5 asks for neither, and Part 5.7 allows
+# alerting instead of a limit and sets no number (validation 2026-12-25, finding #8).
 #
 # Part 5.6 (CIP-007-6 Table R5): "either technically or procedurally enforce password changes or an obligation
 # to change the password at least once every 15 calendar months."
@@ -403,12 +405,6 @@ password_policy_enforced if {
 	input.password_policy.minimum_length >= 8
 	input.password_policy.complexity_required == true
 	password_change_interval_met
-	input.password_policy.account_lockout_configured == true
-	is_number(input.password_policy.lockout_threshold)
-
-	# 0 (or less) is "never lock out", not a limit (audit 2026-11-28 M5: it passed <= 5)
-	input.password_policy.lockout_threshold >= 1
-	input.password_policy.lockout_threshold <= 5
 }
 
 # R5.4 - Change known default passwords, per Cyber Asset capability
@@ -435,12 +431,21 @@ shared_accounts_minimized if {
 }
 
 # R5.7 - Limit the number of unsuccessful authentication attempts (or alert)
+# R5.7 - "Where technically feasible, either: limit the number of unsuccessful authentication attempts; or generate
+# alerts after a threshold of unsuccessful authentication attempts." Per in-scope system:
+#   system_access_controls[id].account_lockout_configured        true when the attempts are limited, or
+#   system_access_controls[id].unsuccessful_attempt_alerting       true when alerts are generated after a threshold
+# CIP-007-6 sets no threshold number.
 login_attempt_limiting if {
 	bes_inventory_present
 	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
-		input.system_access_controls[system.system_id].account_lockout_configured == true
+		_limits_or_alerts(object.get(input, ["system_access_controls", system.system_id], {}))
 	}
 }
+
+_limits_or_alerts(ac) if ac.account_lockout_configured == true
+
+_limits_or_alerts(ac) if ac.unsuccessful_attempt_alerting == true
 
 # =============================================================================
 # VIOLATIONS
@@ -544,8 +549,8 @@ _findings contains v if {
 		"standard": "CIP-007",
 		"requirement": "R5.5",
 		"severity": "high",
-		"description": "Password policy does not meet minimum requirements (Parts 5.5-5.7)",
-		"remediation": "Enforce password policy with minimum length, complexity, a password change at least once every 15 calendar months (maximum_age_days from 1 to 455), and lockout requirements",
+		"description": "Password policy does not meet minimum requirements (Parts 5.5 and 5.6)",
+		"remediation": "Enforce password policy with minimum length and complexity (Part 5.5) and a password change at least once every 15 calendar months (Part 5.6, maximum_age_days from 1 to 455)",
 	}
 }
 
@@ -622,8 +627,8 @@ _findings contains v if {
 		"standard": "CIP-007",
 		"requirement": "R5.7",
 		"severity": "medium",
-		"description": "CIP-007 R5.7: login attempt limiting requirement not met",
-		"remediation": "Satisfy and evidence the login attempt limiting requirement (CIP-007 R5.7)",
+		"description": "CIP-007 R5.7: unsuccessful authentication attempts are neither limited nor alerted on for every high or medium impact system (system_access_controls[id].account_lockout_configured or .unsuccessful_attempt_alerting)",
+		"remediation": "Limit unsuccessful authentication attempts, or generate alerts after a threshold of them, on every applicable system (CIP-007-6 R5.7)",
 	}
 }
 
@@ -800,6 +805,10 @@ _rated_higher_elsewhere if {
 	walk(input, [path, node])
 	count(path) > 0
 	path[0] != "bes_cyber_systems"
+
+	# CIP-014 Transmission station records carry an impact_level of the station, not the rating of a BES Cyber System:
+	# they never end the 4.2.3.5 / 4.2.3.6 exemptions (validation 2026-12-25)
+	not path[0] in {"applicable_transmission_stations", "station_security_plans", "transmission_risk_assessment", "transmission_topology_changes"}
 	is_object(node)
 	some key in ["impact_categorization", "impact_level"]
 	is_string(node[key])

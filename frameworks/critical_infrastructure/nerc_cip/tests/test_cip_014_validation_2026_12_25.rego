@@ -143,3 +143,25 @@ test_r3_required_must_be_stated if {
 _patch_required(v) := {"op": "remove", "path": "/transmission_risk_assessment/control_center_notification/required"} if v == "<absent>"
 
 else := {"op": "replace", "path": "/transmission_risk_assessment/control_center_notification/required", "value": v}
+
+# The section honours the declared not-applicable facts, as nerc_cip_main does (validation 2026-12-25).
+test_declared_not_a_transmission_owner_is_not_applicable if {
+	na := {"transmission_risk_assessment": {"registered_transmission_owner": false, "notified_transmission_operator": false}}
+	r := c.compliance_report with input as na with time.now_ns as now
+	r.compliant == true
+	r.applicable == false
+	count(r.violations) == 0
+	r.not_applicable_controls == r.total_controls
+	r.failed_controls == 0
+	every doc in [
+		{"transmission_risk_assessment": {"registered_transmission_owner": false}},
+		{"transmission_risk_assessment": {"registered_transmission_owner": false, "notified_transmission_operator": "false"}},
+		{"transmission_risk_assessment": {"registered_transmission_owner": null, "notified_transmission_operator": false}},
+	] {
+		r2 := c.compliance_report with input as doc with time.now_ns as now
+		r2.compliant == false
+		r2.applicable == true
+		r2.not_applicable_controls == 0
+	}
+	data.nerc_cip_main.report.standards["CIP-014"].status == "not_applicable" with input as na
+}

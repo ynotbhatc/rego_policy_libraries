@@ -38,7 +38,7 @@ with one `status`:
 
 | Status | When |
 |---|---|
-| `not_applicable` | The section module says the standard does not apply: CIP-004 to CIP-011 and CIP-013 with every system rated low (section 4.2.3.5); CIP-015 with no high system and no medium system with External Routable Connectivity (section 4.2.3.6); CIP-012 when `control_center_communications.entity_has_control_centers` is `false`; CIP-014 when `transmission_risk_assessment.registered_transmission_owner` and `.notified_transmission_operator` are both `false`. |
+| `not_applicable` | The section module says the standard does not apply: CIP-004 to CIP-011 and CIP-013 with every system rated low (section 4.2.3.5); CIP-015 with no high system and no medium system with External Routable Connectivity (section 4.2.3.6); CIP-012 when `control_center_communications.entity_has_control_centers` is `false`; CIP-014 when `transmission_risk_assessment.registered_transmission_owner` and `.notified_transmission_operator` are both `false`. The CIP-012 and CIP-014 modules decide this themselves, so a direct query agrees. CIP-014 station rows are not BES Cyber System ratings and never end an exemption. |
 | `not_assessed` | None of the input keys the standard owns was sent (`_owned_keys` in `nerc_cip_main.rego`). It is not passed: it counts as failed, with one finding naming the keys. |
 | `compliant` / `non_compliant` | The section module's verdict; its findings are the standard's findings. |
 

@@ -166,7 +166,7 @@ recency_cases := [
 	},
 	{
 		"mod": "cip_013",
-		"rule": "vendor_risk_assessments_performed",
+		"rule": "vendor_reassessed_within_three_years", # advisory since 2026-12-25: R1.1 sets no interval
 		"base": {"vendors": [{"vendor_id": "V1", "criticality_level": "high"}], "vendor_risk_assessments": {"V1": {"completed": true, "risks_identified": true, "mitigation_plan_exists": true}}},
 		"ptr": "/vendor_risk_assessments/V1/completion_date",
 		"path": "vendor_risk_assessments[V1].completion_date",
