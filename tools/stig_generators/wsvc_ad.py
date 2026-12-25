@@ -318,11 +318,17 @@ _mode_rank := {
 
 _dfl := _mode_rank[input.ad.domain.domain_mode]
 
-# the object classes of a user account: user, and inetOrgPerson, a subclass of user ([MS-ADSC])
+# the object classes of a personnel user account: user, and inetOrgPerson, a subclass of user ([MS-ADSC]); AD.0017
+# (Protected Users) is about these only, service accounts excluded
 _user_classes := {"user", "inetOrgPerson"}
 
-# user account SIDs in a group (recursive membership as collected); undefined when the group was not collected
-_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class in _user_classes} if is_array(input.ad.groups[g])
+# every account a privileged group can hold besides computers (AD.0018) and foreign principals: the user classes and the
+# managed service accounts. AD.0001-AD.0005 judge "accounts" and "all privileged accounts", so a gMSA counts. A member
+# of any other class is evidence that cannot be read (the object_class enumeration in the evidence guard)
+_account_classes := _user_classes | {"msDS-ManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-DelegatedManagedServiceAccount"}
+
+# account SIDs in a group (recursive membership as collected); undefined when the group was not collected
+_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class in _account_classes} if is_array(input.ad.groups[g])
 
 _all_sids(g) := {m.sid | some m in input.ad.groups[g]} if is_array(input.ad.groups[g])
 
@@ -354,7 +360,7 @@ _disjoint(a, b) if count(a & b) == 0
 _privileged_groups := {"Enterprise Admins", "Domain Admins", "Schema Admins", "Administrators", "Account Operators",
 	"Backup Operators", "Server Operators", "Print Operators"} | _srv_groups | _wks_groups
 
-_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class in _user_classes]
+_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class in _account_classes]
 
 _protected_scope := {"Enterprise Admins", "Domain Admins", "Schema Admins", "Administrators", "Account Operators", "Backup Operators"}
 

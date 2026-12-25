@@ -78,3 +78,31 @@ test_an_inetorgperson_admin_outside_protected_users_is_open if {
 	f.status == "Open"
 	not contains(f.detail, "evidence invalid")
 }
+
+# a managed service account is a privileged account like any other (AD.0005: "all privileged accounts"; AD.0002: Domain
+# Admins restricted to accounts that manage the domain), but it is no personnel account for Protected Users (AD.0017)
+test_a_delegable_gmsa_in_domain_admins_is_open if {
+	f := _status(core.findings, "AD.0005") with input as _with_member("Domain Admins", _member("msDS-GroupManagedServiceAccount", false))
+	f.status == "Open"
+	not contains(f.detail, "evidence invalid")
+}
+
+test_a_gmsa_in_domain_admins_and_enterprise_admins_is_open if {
+	m := _member("msDS-GroupManagedServiceAccount", true)
+	doc := json.patch(_with_member("Domain Admins", m), [{"op": "add", "path": "/ad/groups/Enterprise Admins/-", "value": m}])
+	f := _status(core.findings, "AD.0002") with input as doc
+	f.status == "Open"
+}
+
+test_a_non_delegable_gmsa_is_not_held_to_protected_users if {
+	f := _status(core.findings, "AD.0017") with input as _with_member("Domain Admins", _member("msDS-GroupManagedServiceAccount", true))
+	f.status == "Not_a_Finding"
+}
+
+test_an_unknown_class_in_domain_admins_is_open if {
+	every id in ["AD.0001", "AD.0002", "AD.0005", "AD.0017"] {
+		f := _status(core.findings, id) with input as _with_member("Domain Admins", _member("banana", true))
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
