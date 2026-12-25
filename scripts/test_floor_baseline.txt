@@ -616,7 +616,7 @@ dora.rts_ict_risk 3
 dora.rts_subcontracting 3
 dora.rts_tlpt 3
 dpdp.main 14
-enforcement.terraform.plan 89
+enforcement.terraform.plan 90
 ens.main 75
 eo_14028.main 21
 essential_eight.application_control 8
