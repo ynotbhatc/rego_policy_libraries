@@ -82,3 +82,13 @@ test_val_whole_standard_assessed_and_clean_is_compliant if {
 	ubuntu_22_04.whole_standard_compliant with input as green_fixture
 		with ubuntu_22_04.standard_total as count(core.findings)
 }
+
+test_val_telnet_server_providers_are_open if {
+	every p in ["telnetd:amd64", "inetutils-telnetd", "telnetd-ssl", " telnetd "] {
+		_status("UBTU-22-215035", json.patch(green_fixture, [{"op": "add", "path": "/packages/-", "value": p}])) == "Open"
+	}
+}
+
+test_val_telnet_client_with_arch_passes if {
+	_status("UBTU-22-215035", json.patch(green_fixture, [{"op": "add", "path": "/packages/-", "value": "telnet:amd64"}])) == "Not_a_Finding"
+}

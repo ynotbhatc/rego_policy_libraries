@@ -345,8 +345,9 @@ NA_CLAUSES = [
     (r"(write events|send audit records) directly to an audit server",
      "systems that write events directly to an audit server", ["input.system_info.events_written_to_audit_server == true"]),
     (r"applicable to unclassified systems[;,]? for other systems,? this is (NA|not applicable)",
-     "systems that are not unclassified", ["is_string(input.system_info.classification)",
-                                           'lower(input.system_info.classification) != "unclassified"']),
+     # a positive allowlist of classified levels: "", "unknown" or any other word is not NA and goes to the registry logic
+     "classified systems", ["is_string(input.system_info.classification)",
+                            'lower(trim_space(input.system_info.classification)) in {"confidential", "secret", "top secret"}']),
     (r"if (\S+-00-000(380|160)|V-73299)\s*is configured, this is (NA|not applicable)",
      "systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured)",
      ["input.system_info.smb1_feature_removed == true"]),

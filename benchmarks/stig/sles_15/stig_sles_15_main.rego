@@ -9,15 +9,6 @@
 #   framework: stig_sles_15
 #   source: disa
 #   domains: [linux, sles]
-#   coverage:
-#     checks: 0
-#     cited: 0
-#     density: orchestrator
-#     basis: role
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.8.0
 package stig.sles_15.main
 
 import data.stig.sles_15

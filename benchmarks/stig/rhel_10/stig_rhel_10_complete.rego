@@ -194,5 +194,20 @@ compliance_report := {
 	"open_findings": open_findings,
 	"passed_controls": count(all_findings) - count(open_findings),
 	"failed_controls": count(open_findings),
-	"compliant": fully_compliant,
+	# the rules this module assesses against the rules the STIG release holds; compliant needs both equal
+	"assessed_controls": count(all_findings),
+	"standard_total": standard_total,
+	"compliant": whole_standard_compliant,
+}
+
+# V1R3 (30 Sep 2026) holds 435 rules; the rules no module implements are not assessed
+standard_total := 435
+
+# true only when every rule of the release is assessed and none is open: a pass on a subset is not a
+# STIG pass (partial coverage is reported through assessed_controls and standard_total)
+default whole_standard_compliant := false
+
+whole_standard_compliant if {
+	fully_compliant
+	count(all_findings) == standard_total
 }

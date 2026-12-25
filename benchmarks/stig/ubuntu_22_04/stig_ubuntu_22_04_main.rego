@@ -9,15 +9,6 @@
 #   framework: stig_ubuntu_22_04
 #   source: disa
 #   domains: [linux, ubuntu]
-#   coverage:
-#     checks: 0
-#     cited: 0
-#     density: orchestrator
-#     basis: role
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.8.0
 package stig.ubuntu_22_04.main
 
 import data.stig.ubuntu_22_04

@@ -19,12 +19,28 @@ package stig.ms_sql_2016.core
 # DISA STIG — MS SQL Server 2016 Instance Security Technical Implementation Guide
 # V3R6 | Release: 6 Benchmark Date: 05 Jan 2026
 # 13 rules (all CAT I + selected CAT II); IDs/severities/titles
-# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03.
+# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03; re-stamped from the
+# October 2026 SRG-STIG library XCCDF on 2026-12-25.
 # Organizational rules are explicit attestation booleans — named for what
 # a human verified, never silently passed. Input contract:
 #   input.sql.*                        : instance facts + attestation booleans
+# CALLER ATTESTATIONS (2026-12-25 validation, finding 46): the rules below read one boolean the caller
+# sets after its own review; the module does not evaluate the check's query, registry value or setting
+# for them, so a pass is the caller's judgment, not evidence. Rules that read the value the check
+# queries: SQL6-D0-008300, SQL6-D0-016200.
+#   SQL6-D0-003700, SQL6-D0-003900, SQL6-D0-006700, SQL6-D0-007900, SQL6-D0-008200, SQL6-D0-008400, SQL6-D0-008700, SQL6-D0-009500, SQL6-D0-018100, SQL6-D0-018200, SQL6-D0-018300
 
 import rego.v1
+
+# a SCHANNEL protocol key holds the check's DisabledByDefault and Enabled DWORDs under both its
+# Client and Server subkeys (an absent key or value is a finding)
+_schannel_ok(proto, disabled_by_default, enabled) if {
+	every side in ["Client", "Server"] {
+		k := input.registry[concat("\\", ["HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols", proto, side])]
+		k.DisabledByDefault == disabled_by_default
+		k.Enabled == enabled
+	}
+}
 
 # SQL6-D0-003700 | V-213930 | CAT I
 default r_sql6_d0_003700 := false
@@ -120,7 +136,11 @@ status_r_sql6_d0_008200 := "Open" if not r_sql6_d0_008200
 default r_sql6_d0_008300 := false
 
 r_sql6_d0_008300 if {
-	input.sql.tls_for_transmission == true
+	_schannel_ok("TLS 1.2", 0, 1)
+	_schannel_ok("TLS 1.0", 1, 0)
+	_schannel_ok("TLS 1.1", 1, 0)
+	_schannel_ok("SSL 2.0", 1, 0)
+	_schannel_ok("SSL 3.0", 1, 0)
 }
 
 finding_r_sql6_d0_008300 := {
@@ -192,7 +212,11 @@ status_r_sql6_d0_009500 := "Open" if not r_sql6_d0_009500
 default r_sql6_d0_016200 := false
 
 r_sql6_d0_016200 if {
-	input.sql.sa_account_disabled == true
+	input.sql.sa_login.is_disabled == 1
+}
+
+r_sql6_d0_016200 if {
+	input.sql.sa_login.is_disabled == true
 }
 
 finding_r_sql6_d0_016200 := {
@@ -260,20 +284,61 @@ finding_r_sql6_d0_018300 := {
 status_r_sql6_d0_018300 := "Not_a_Finding" if r_sql6_d0_018300
 status_r_sql6_d0_018300 := "Open" if not r_sql6_d0_018300
 
-findings := [
-	finding_r_sql6_d0_003700,
-	finding_r_sql6_d0_003900,
-	finding_r_sql6_d0_006700,
-	finding_r_sql6_d0_007900,
-	finding_r_sql6_d0_008200,
-	finding_r_sql6_d0_008300,
-	finding_r_sql6_d0_008400,
-	finding_r_sql6_d0_008700,
-	finding_r_sql6_d0_009500,
-	finding_r_sql6_d0_016200,
-	finding_r_sql6_d0_018100,
-	finding_r_sql6_d0_018200,
-	finding_r_sql6_d0_018300,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "registry[]" if {
+	some v1 in input.registry
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "registry[].DisabledByDefault" if {
+	some v1 in input.registry
+	not "DisabledByDefault" in object.keys(v1)
+}
+
+_unreadable contains "registry[].Enabled" if {
+	some v1 in input.registry
+	not "Enabled" in object.keys(v1)
+}
+
+# the rules that read each of those places
+_readers := {
+	"registry[]": {"SQL6-D0-008300"},
+	"registry[].DisabledByDefault": {"SQL6-D0-008300"},
+	"registry[].Enabled": {"SQL6-D0-008300"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_sql6_d0_003700,
+		finding_r_sql6_d0_003900,
+		finding_r_sql6_d0_006700,
+		finding_r_sql6_d0_007900,
+		finding_r_sql6_d0_008200,
+		finding_r_sql6_d0_008300,
+		finding_r_sql6_d0_008400,
+		finding_r_sql6_d0_008700,
+		finding_r_sql6_d0_009500,
+		finding_r_sql6_d0_016200,
+		finding_r_sql6_d0_018100,
+		finding_r_sql6_d0_018200,
+		finding_r_sql6_d0_018300,
+	]
 ]
 
 default compliant := false

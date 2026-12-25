@@ -57,3 +57,9 @@ test_val_subset_pass_is_not_compliant if {
 	r.assessed_controls < r.standard_total
 	r.compliant == false
 }
+
+test_val_telnet_server_providers_are_open if {
+	every p in ["telnetd:amd64", "inetutils-telnetd", "telnetd-ssl"] {
+		_status("UBTU-24-100030", json.patch(green_fixture, [{"op": "add", "path": "/packages/-", "value": p}])) == "Open"
+	}
+}

@@ -67,3 +67,7 @@ test_val_subset_pass_is_not_compliant if {
 	r.compliant == false
 	r.standard_total == 220
 }
+
+test_val_telnet_server_with_arch_is_open if {
+	_status("SLES-15-010180", json.patch(green_fixture, [{"op": "add", "path": "/packages/-", "value": "telnet-server:x86_64"}])) == "Open"
+}

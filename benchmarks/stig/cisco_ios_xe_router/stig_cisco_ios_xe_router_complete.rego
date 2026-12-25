@@ -19,7 +19,7 @@ package stig.cisco_ios_xe_router
 # DISA STIG — Cisco IOS XE Router NDM Security Technical Implementation Guide — Master Aggregator
 # V3R7 | Release: 7 Benchmark Date: 01 Apr 2026
 # Coverage: 10 of 42 rules (8 of 8 CAT I).
-# Rule IDs verified against the July 2026 SRG-STIG library on 2026-09-03.
+# Rule IDs verified against the July 2026 SRG-STIG library on 2026-09-03; re-stamped from the October 2026 SRG-STIG library on 2026-12-25.
 
 import rego.v1
 
@@ -66,5 +66,20 @@ compliance_report := {
 	"open_findings": open_findings,
 	"passed_controls": count(all_findings) - count(open_findings),
 	"failed_controls": count(open_findings),
-	"compliant": fully_compliant,
+	# the rules this module assesses against the rules the STIG release holds; compliant needs both equal
+	"assessed_controls": count(all_findings),
+	"standard_total": standard_total,
+	"compliant": whole_standard_compliant,
+}
+
+# V3R7 holds 42 rules (8 CAT I); the rules not in core.rego are not assessed
+standard_total := 42
+
+# true only when every rule of the release is assessed and none is open: a pass on a subset is not a
+# STIG pass (partial coverage is reported through assessed_controls and standard_total)
+default whole_standard_compliant := false
+
+whole_standard_compliant if {
+	fully_compliant
+	count(all_findings) == standard_total
 }

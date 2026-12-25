@@ -5,15 +5,6 @@
 #   framework: stig_ubuntu_22_04
 #   source: disa
 #   domains: [linux, ubuntu]
-#   coverage:
-#     checks: 22
-#     cited: 22
-#     density: sized
-#     basis: size
-#     tested: true
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.8.0
 package stig.ubuntu_22_04.core
 
 # DISA STIG — Canonical Ubuntu 22.04 LTS Security Technical Implementation Guide
@@ -132,7 +123,7 @@ r_ubtu_22_215030 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "rsh-server" in input.packages
+	every n in input.packages { not split(trim_space(n), ":")[0] in {"rsh-server"} }
 }
 
 finding_r_ubtu_22_215030 := {
@@ -153,7 +144,7 @@ r_ubtu_22_215035 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "telnetd" in input.packages
+	every n in input.packages { not split(trim_space(n), ":")[0] in {"telnetd", "inetutils-telnetd", "telnetd-ssl"} }
 }
 
 finding_r_ubtu_22_215035 := {

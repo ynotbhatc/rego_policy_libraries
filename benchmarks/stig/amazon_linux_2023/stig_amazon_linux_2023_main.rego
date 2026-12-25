@@ -9,15 +9,6 @@
 #   framework: stig_amazon_linux_2023
 #   source: disa
 #   domains: [linux, amazon-linux]
-#   coverage:
-#     checks: 0
-#     cited: 0
-#     density: orchestrator
-#     basis: role
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.8.0
 package stig.amazon_linux_2023.main
 
 import data.stig.amazon_linux_2023

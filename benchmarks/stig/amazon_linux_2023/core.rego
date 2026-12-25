@@ -5,15 +5,6 @@
 #   framework: stig_amazon_linux_2023
 #   source: disa
 #   domains: [linux, amazon-linux]
-#   coverage:
-#     checks: 23
-#     cited: 23
-#     density: sized
-#     basis: size
-#     tested: true
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.8.0
 package stig.amazon_linux_2023.core
 
 # DISA STIG — Amazon Linux 2023 Security Technical Implementation Guide
@@ -191,7 +182,7 @@ r_azlx_23_000300 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "vsftpd" in input.packages
+	every n in input.packages { not split(trim_space(n), ":")[0] in {"vsftpd"} }
 }
 
 finding_r_azlx_23_000300 := {
@@ -336,7 +327,7 @@ default r_azlx_23_001225 := false
 
 r_azlx_23_001225 if {
 	is_string(input.sshd_config.RekeyLimit)
-	regex.match(`^\s*[0-9]+[KMGkmg]?\s+[0-9]+[sSmMhHdDwW]?\s*$`, input.sshd_config.RekeyLimit)
+	regex.match(`^\s*[1-9][0-9]*[KMGkmg]?\s+[1-9][0-9]*[sSmMhHdDwW]?\s*$`, input.sshd_config.RekeyLimit)
 }
 
 finding_r_azlx_23_001225 := {

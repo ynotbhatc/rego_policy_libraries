@@ -5,18 +5,6 @@
 #   framework: stig_ubuntu_24_04
 #   source: disa
 #   domains: [linux, ubuntu]
-#   coverage:
-#     checks: 2
-#     cited: 2
-#     expected: 195
-#     found: 22
-#     scope: directory
-#     density: sparse
-#     basis: declared-total
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.8.0
 package stig.ubuntu_24_04
 
 # DISA STIG — Canonical Ubuntu 24.04 LTS Security Technical Implementation Guide — Master Aggregator

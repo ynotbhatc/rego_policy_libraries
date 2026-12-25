@@ -5,18 +5,6 @@
 #   framework: stig_amazon_linux_2023
 #   source: disa
 #   domains: [linux, amazon-linux]
-#   coverage:
-#     checks: 2
-#     cited: 2
-#     expected: 187
-#     found: 23
-#     scope: directory
-#     density: sparse
-#     basis: declared-total
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.8.0
 package stig.amazon_linux_2023
 
 # DISA STIG — Amazon Linux 2023 Security Technical Implementation Guide — Master Aggregator

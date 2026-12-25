@@ -63,3 +63,9 @@ test_val_subset_pass_is_not_compliant if {
 	r.compliant == false
 	r.standard_total == 187
 }
+
+test_val_rekeylimit_zero_amounts_are_open if {
+	every v in ["1G 0", "0 1h", "0 0"] {
+		_status("AZLX-23-001225", json.patch(green_fixture, [{"op": "replace", "path": "/sshd_config/RekeyLimit", "value": v}])) == "Open"
+	}
+}

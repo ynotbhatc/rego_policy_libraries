@@ -16,6 +16,8 @@ expected_keys := {
 	"violations",
 	"violation_count",
 	"facts_supplied",
+	"assessed_controls",
+	"standard_total",
 }
 
 # Phase 1 contract smoke test: the live orchestrator endpoint
@@ -89,6 +91,9 @@ test_one_open_rule_scores_99_not_100 if {
 
 test_green_fixture_scores_100 if {
 	report := main.compliance_report with input as data.stig.almalinux_9.green_test.green_fixture
-	report.compliant == true
+	report.failed_controls == 0
 	report.compliance_percentage == 100
+
+	# 393 of the 439 rules are implemented: not compliant until the whole release is assessed (decision 1)
+	report.compliant == false
 }

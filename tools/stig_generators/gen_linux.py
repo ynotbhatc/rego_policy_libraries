@@ -50,9 +50,13 @@ FIPS_SSH_CIPHERS = "aes256-ctr,aes192-ctr,aes128-ctr"
 FIPS_SSH_MACS = "hmac-sha2-512,hmac-sha2-256"
 
 # semantic logic → (rego body lines builder, fixture contribution)
-def pkg_absent(p):
-    # an absence is only shown by an inventory that was collected: a list of package names, never empty on a host
-    return (['is_array(input.packages)', 'count(input.packages) > 0', 'every n in input.packages { is_string(n) }', f'not "{p}" in input.packages'], {})
+def pkg_absent(p, *also):
+    # an absence is only shown by an inventory that was collected: a list of package names, never empty on a host.
+    # A name is compared without its ":<arch>" suffix (dpkg -l prints telnetd:amd64); `also` names other packages
+    # that provide the same server (Ubuntu: inetutils-telnetd, telnetd-ssl provide a telnet server too).
+    names = ", ".join(f'"{n}"' for n in (p,) + also)
+    return (['is_array(input.packages)', 'count(input.packages) > 0', 'every n in input.packages { is_string(n) }',
+             f'every n in input.packages {{ not split(trim_space(n), ":")[0] in {{{names}}} }}'], {})
 def pkg_present(p):
     return ([f'"{p}" in input.packages'], ("packages", p))
 def sshd(k, v):
@@ -103,7 +107,8 @@ def sshd_list_subset(k, allowed):
 def sshd_rekeylimit():
     # a maximum data amount AND a maximum time (sshd_config(5): RekeyLimit <size>[K|M|G] <time>)
     return (['is_string(input.sshd_config.RekeyLimit)',
-             r'regex.match(`^\s*[0-9]+[KMGkmg]?\s+[0-9]+[sSmMhHdDwW]?\s*$`, input.sshd_config.RekeyLimit)'],
+             # both non-zero: a 0 time turns time-based rekeying off; the check names no upper bound (1G 1h is its example)
+             r'regex.match(`^\s*[1-9][0-9]*[KMGkmg]?\s+[1-9][0-9]*[sSmMhHdDwW]?\s*$`, input.sshd_config.RekeyLimit)'],
             ("sshd_config", "RekeyLimit", "1G 1h"))
 def svc_enabled_active(name):
     return ([f'input.services["{name}"].enabled == true', f'input.services["{name}"].active == true'],
@@ -132,7 +137,7 @@ PLATFORMS = {
       "UBTU-22-211015": boolfact("systemd.ctrl_alt_del_masked"),
       "UBTU-22-212010": boolfact("grub.password_required"),
       "UBTU-22-215030": pkg_absent("rsh-server"),
-      "UBTU-22-215035": pkg_absent("telnetd"),
+      "UBTU-22-215035": pkg_absent("telnetd", "inetutils-telnetd", "telnetd-ssl"),
       "UBTU-22-255010": pkg_present("openssh-server"),
       "UBTU-22-255015": svc_enabled_active("ssh"),
       "UBTU-22-255025": (['input.sshd_config.PermitEmptyPasswords == "no"',

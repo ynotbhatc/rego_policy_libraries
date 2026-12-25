@@ -604,13 +604,13 @@ finding_r_wn25_cc_000300 := {
 	"status": status_r_wn25_cc_000300,
 }
 
-# Check text: the rule is NA for systems that are not unclassified. Not_Applicable needs
+# Check text: the rule is NA for classified systems. Not_Applicable needs
 # the typed fact (input.system_info); without it the registry logic decides.
 default na_r_wn25_cc_000300 := false
 
 na_r_wn25_cc_000300 if {
 	is_string(input.system_info.classification)
-	lower(input.system_info.classification) != "unclassified"
+	lower(trim_space(input.system_info.classification)) in {"confidential", "secret", "top secret"}
 }
 
 status_r_wn25_cc_000300 := "Not_Applicable" if na_r_wn25_cc_000300

@@ -78,7 +78,7 @@ test_na_wn25_dc_000320_5_other_fact_is_evaluated if {
 	_status("WN25-DC-000320", inp) != "Not_Applicable"
 }
 
-# WN25-CC-000300: NA for systems that are not unclassified
+# WN25-CC-000300: NA for classified systems
 test_na_wn25_cc_000300_6_fact_says_na if {
 	inp := object.union(data.stig.windows_server_2025_test.green_fixture, {"registry": {}, "system_info": {"classification": "secret"}})
 	_status("WN25-CC-000300", inp) == "Not_Applicable"
@@ -123,4 +123,17 @@ test_na_subset_pass_is_not_compliant if {
 	r.failed_controls == 0
 	r.assessed_controls < r.standard_total
 	r.compliant == false
+}
+
+# 2026-12-25 security review: Not_Applicable only for a classified level on the allowlist
+test_na_classification_allowlist if {
+	every c in ["secret", " SECRET ", "Top Secret", "confidential"] {
+		_status("WN25-CC-000300", object.union(data.stig.windows_server_2025_test.green_fixture, {"registry": {}, "system_info": {"classification": c}})) == "Not_Applicable"
+	}
+}
+
+test_na_classification_other_words_are_evaluated if {
+	every c in ["", "unknown", "unclassified ", "UNCLASSIFIED", "cui"] {
+		_status("WN25-CC-000300", object.union(data.stig.windows_server_2025_test.green_fixture, {"registry": {}, "system_info": {"classification": c}})) != "Not_Applicable"
+	}
 }
