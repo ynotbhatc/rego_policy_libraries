@@ -2455,65 +2455,75 @@
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.1",
         "name": "assessment-objective",
-        "prose": "RSA key in %v is %v bits (user: %v) — NIST SP 800-131A minimum is 2048 bits"
+        "prose": "evidence invalid — %v holds a key of type %s, which is not an OpenSSH key type (user: %v): its strength cannot be judged"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — RSA key bits in %v is not a number (user: %v)"
+        "prose": "RSA key in %v is %v bits (user: %v) — NIST SP 800-131A minimum is 2048 bits"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — authorized_keys.files[%d].keys is not a list (got %s)"
+        "prose": "evidence missing — RSA key bits in %v is not a number (user: %v)"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — authorized_keys.files[%d].keys[%d] is not an object (got %s)"
+        "prose": "evidence missing — authorized_keys.files[%d].keys is not a list (got %s)"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence missing — authorized_keys.files[%d].keys[%d].type %s"
+        "prose": "evidence missing — authorized_keys.files[%d].keys[%d] is not an object (got %s)"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.6",
         "name": "assessment-objective",
-        "prose": "evidence missing — Certificate '%v' has no key_bits"
+        "prose": "evidence missing — authorized_keys.files[%d].keys[%d].type %s"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.7",
         "name": "assessment-objective",
-        "prose": "Certificate '%v' uses weak %v key (%v bits) — minimum: RSA 2048, EC P-256"
+        "prose": "evidence missing — Certificate '%v' has no key_bits"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.8",
         "name": "assessment-objective",
-        "prose": "evidence missing — certificate '%v' key_bits is not a number"
+        "prose": "evidence invalid — certificate '%v' key_type %s is not a known key algorithm (RSA, rsassaPss, EC, DSA, ED25519, ED448): its strength cannot be judged"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.9",
         "name": "assessment-objective",
-        "prose": "Certificate '%v' uses deprecated signature algorithm '%v' — use SHA-256 or stronger"
+        "prose": "Certificate '%v' uses weak %v key (%v bits) — minimum: RSA 2048, EC P-256"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.10",
         "name": "assessment-objective",
-        "prose": "evidence missing — certificates.system_certs[%d].%s %s"
+        "prose": "evidence missing — certificate '%v' key_bits is not a number"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.11",
         "name": "assessment-objective",
-        "prose": "System crypto policy is LEGACY — permits MD5, RC4, DES. Upgrade to DEFAULT or FUTURE."
+        "prose": "Certificate '%v' uses deprecated signature algorithm '%v' — use SHA-256 or stronger"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.12",
         "name": "assessment-objective",
-        "prose": "LUKS volume %v uses weak cipher '%v' — use aes-xts-plain64 with SHA-256 or stronger"
+        "prose": "evidence missing — certificates.system_certs[%d].%s %s"
        },
        {
         "id": "cis_rhel_9-NIST-SC-13_obj.13",
+        "name": "assessment-objective",
+        "prose": "System crypto policy is LEGACY — permits MD5, RC4, DES. Upgrade to DEFAULT or FUTURE."
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.14",
+        "name": "assessment-objective",
+        "prose": "LUKS volume %v uses weak cipher '%v' — use aes-xts-plain64 with SHA-256 or stronger"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-13_obj.15",
         "name": "assessment-objective",
         "prose": "evidence missing — storage_encryption.luks_volumes[%d].cipher not collected"
        }
@@ -14920,6 +14930,11 @@
        },
        {
         "id": "cis_rhel_9-NIST-SC-28_obj.13",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — storage_encryption.fstab_entries[%d].mountpoint %s is not a mount point (an absolute path, none or swap)"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.14",
         "name": "assessment-objective",
         "prose": "evidence missing — storage_encryption.fstab_entries[%d] is not an object (got %s)"
        }

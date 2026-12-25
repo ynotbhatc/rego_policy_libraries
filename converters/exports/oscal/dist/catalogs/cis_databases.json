@@ -2175,10 +2175,15 @@
        {
         "id": "cis_databases-CIS-3.6_obj.4",
         "name": "assessment-objective",
-        "prose": "Dangerous privilege '%s' is granted to PUBLIC (should be revoked)"
+        "prose": "evidence invalid — public_privileges.%s[%d] is not a privilege name (got %s)"
        },
        {
         "id": "cis_databases-CIS-3.6_obj.5",
+        "name": "assessment-objective",
+        "prose": "Dangerous privilege '%s' is granted to PUBLIC (should be revoked)"
+       },
+       {
+        "id": "cis_databases-CIS-3.6_obj.6",
         "name": "assessment-objective",
         "prose": "CRITICAL: '%s' is granted to PUBLIC"
        }
@@ -2187,7 +2192,7 @@
      },
      {
       "id": "cis_databases-CIS-3.3",
-      "title": "evidence missing — sysdba_privilege of account '%s' not collected",
+      "title": "evidence missing — authentication_type of SYSDBA account '%s' not collected",
       "props": [
        {
         "name": "label",
@@ -2213,25 +2218,30 @@
        {
         "id": "cis_databases-CIS-3.3_stmt",
         "name": "statement",
-        "prose": "evidence missing — sysdba_privilege of account '%s' not collected"
+        "prose": "evidence missing — authentication_type of SYSDBA account '%s' not collected"
        },
        {
         "id": "cis_databases-CIS-3.3_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence invalid — sysdba_privilege of account '%s' is not a boolean (got %s)"
+        "prose": "evidence missing — sysdba_privilege of account '%s' not collected"
        },
        {
         "id": "cis_databases-CIS-3.3_obj.2",
         "name": "assessment-objective",
-        "prose": "Privileged account '%s' has old password (last changed: %s)%s"
+        "prose": "evidence invalid — sysdba_privilege of account '%s' is not a boolean (got %s)"
        },
        {
         "id": "cis_databases-CIS-3.3_obj.3",
         "name": "assessment-objective",
-        "prose": "Account '%s' has DBA role granted directly (should use custom roles)"
+        "prose": "Privileged account '%s' has old password (last changed: %s)%s"
        },
        {
         "id": "cis_databases-CIS-3.3_obj.4",
+        "name": "assessment-objective",
+        "prose": "Account '%s' has DBA role granted directly (should use custom roles)"
+       },
+       {
+        "id": "cis_databases-CIS-3.3_obj.5",
         "name": "assessment-objective",
         "prose": "Account '%s' has SYSDBA using password authentication (should use OS or certificate auth)"
        }

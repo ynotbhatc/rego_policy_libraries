@@ -62,7 +62,7 @@
 #   source: aac
 #   domains: [iac, terraform, cloud, aws, azure, gcp]
 #   coverage:
-#     checks: 52
+#     checks: 53
 #     cited: 18
 #     density: gate
 #     basis: role

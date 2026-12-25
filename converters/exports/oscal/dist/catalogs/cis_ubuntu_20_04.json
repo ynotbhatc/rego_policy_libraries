@@ -4043,6 +4043,39 @@
       "class": "security"
      },
      {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-4",
+      "title": "CIS %s: evidence missing — initial_setup.%s[%d] is not a name (got %s %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.initial_setup#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.initial_setup#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.initial_setup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#287d097b-2eb5-5b82-afe3-97f1807d68d8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-4_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing — initial_setup.%s[%d] is not a name (got %s %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_ubuntu_20_04-CIS-1.2.1",
       "title": "No apt package repositories are enabled",
       "props": [
@@ -4549,39 +4582,6 @@
       "class": "security"
      },
      {
-      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-4",
-      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "cis_ubuntu_20_04.initial_setup#4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cis_ubuntu_20_04.initial_setup#4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_ubuntu_20_04.initial_setup"
-       }
-      ],
-      "links": [
-       {
-        "href": "#287d097b-2eb5-5b82-afe3-97f1807d68d8",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-4_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
-       }
-      ],
-      "class": "security"
-     },
-     {
       "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-5",
       "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
       "props": [
@@ -4674,6 +4674,39 @@
       "parts": [
        {
         "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-7_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-8",
+      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.initial_setup#8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.initial_setup#8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.initial_setup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#287d097b-2eb5-5b82-afe3-97f1807d68d8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-8_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
        }

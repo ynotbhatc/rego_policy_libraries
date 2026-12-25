@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28109,
+ "controls": 28117,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -161,7 +161,7 @@
   {
    "framework": "cis_debian_11",
    "file": "catalogs/cis_debian_11.json",
-   "controls": 259,
+   "controls": 260,
    "modules": 15,
    "uuid": "45fbe989-eb4a-52e9-98a7-e9f808148d62"
   },
@@ -196,7 +196,7 @@
   {
    "framework": "cis_gcp",
    "file": "catalogs/cis_gcp.json",
-   "controls": 150,
+   "controls": 152,
    "modules": 2,
    "uuid": "77a1b63b-0b89-5da0-9db9-263483c08cd8"
   },
@@ -378,7 +378,7 @@
   {
    "framework": "cis_ubuntu_20_04",
    "file": "catalogs/cis_ubuntu_20_04.json",
-   "controls": 259,
+   "controls": 260,
    "modules": 15,
    "uuid": "63b8915f-1bc7-557d-9f61-082361c537d3"
   },
@@ -609,7 +609,7 @@
   {
    "framework": "enforcement_cicd",
    "file": "catalogs/enforcement_cicd.json",
-   "controls": 34,
+   "controls": 37,
    "modules": 1,
    "uuid": "315f118d-6b89-5bb7-9881-568e18c621b6"
   },
@@ -637,7 +637,7 @@
   {
    "framework": "enforcement_provider",
    "file": "catalogs/enforcement_provider.json",
-   "controls": 22,
+   "controls": 23,
    "modules": 1,
    "uuid": "94bf172c-7203-566f-94d5-74141a1c6bdb"
   },

@@ -6,7 +6,7 @@
 #   source: aac
 #   domains: [cicd]
 #   coverage:
-#     checks: 34
+#     checks: 37
 #     cited: 0
 #     density: gate
 #     basis: role

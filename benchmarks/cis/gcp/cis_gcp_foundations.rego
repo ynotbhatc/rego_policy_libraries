@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [cloud, gcp]
 #   coverage:
-#     checks: 149
+#     checks: 151
 #     cited: 93
 #     density: sized
 #     basis: size
