@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 10
-#     cited: 3
+#     checks: 16
+#     cited: 4
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package nerc_cip_cip015
 
 import rego.v1

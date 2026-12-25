@@ -6,8 +6,8 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 83
-#     cited: 16
+#     checks: 16
+#     cited: 2
 #     density: orchestrator
 #     basis: role
 #     tested: true

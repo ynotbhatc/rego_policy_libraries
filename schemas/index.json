@@ -821,7 +821,7 @@
   "eu_ai_act": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/eu_ai_act/schema.json",
-   "known_paths": 240,
+   "known_paths": 239,
    "required_paths": 0,
    "source": [
     "governance/eu_ai_act/"
@@ -1082,7 +1082,7 @@
   "nerc_cip": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nerc_cip/schema.json",
-   "known_paths": 487,
+   "known_paths": 756,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/nerc_cip/"
@@ -2474,7 +2474,7 @@
   "tsa_pipeline": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/tsa_pipeline/schema.json",
-   "known_paths": 239,
+   "known_paths": 240,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/tsa_pipeline/"

@@ -6,8 +6,8 @@
 #   source: eu
 #   domains: [ai, eu]
 #   coverage:
-#     checks: 40
-#     cited: 15
+#     checks: 39
+#     cited: 14
 #     density: sized
 #     basis: size
 #     tested: true

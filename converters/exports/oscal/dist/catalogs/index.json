@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28118,
+ "controls": 28127,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -693,7 +693,7 @@
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
-   "controls": 75,
+   "controls": 74,
    "modules": 6,
    "uuid": "664eaf22-15be-5ee7-870a-f34275d28775"
   },
@@ -903,7 +903,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 266,
+   "controls": 275,
    "modules": 15,
    "uuid": "ad799b32-7fd7-5292-b094-e397287f7666"
   },
@@ -1645,7 +1645,7 @@
   {
    "framework": "tsa_pipeline",
    "file": "catalogs/tsa_pipeline.json",
-   "controls": 120,
+   "controls": 121,
    "modules": 12,
    "uuid": "d47db7ef-442c-578c-bb1c-45d402d6952f"
   },

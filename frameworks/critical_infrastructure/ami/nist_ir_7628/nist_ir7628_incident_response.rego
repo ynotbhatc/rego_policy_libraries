@@ -7,13 +7,13 @@
 #   domains: [ot, energy, smart-grid]
 #   coverage:
 #     checks: 7
-#     cited: 6
+#     cited: 5
 #     density: section
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package ami.nist_ir7628.incident_response
 
 import rego.v1
