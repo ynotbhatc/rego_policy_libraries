@@ -160,14 +160,6 @@ _nonempty_string(v) if {
 	trim_space(v) != ""
 }
 
-# The object at input.<key>, or the problem that it cannot be read.
-_field_object_problem(key) := msg if {
-	is_object(input)
-	v := object.get(input, key, null)
-	not is_object(v)
-	msg := sprintf("%s must be an object (got %s)", [key, type_name(v)])
-}
-
 _ev_violations contains m if some m in _job_unreadable
 
 _tev_violations contains m if some m in _job_unreadable

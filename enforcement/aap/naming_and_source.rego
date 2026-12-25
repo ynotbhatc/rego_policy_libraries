@@ -186,7 +186,12 @@ _sc_violations contains msg if {
 
 # The project is what this gate decides on: it must be an object whose scm_url is a non-empty string and
 # whose scm_branch is a string ("" is the project's default branch).
-_sc_input_problems contains m if m := _field_object_problem("project")
+_sc_input_problems contains msg if {
+	is_object(input)
+	v := object.get(input, "project", null)
+	not is_object(v)
+	msg := sprintf("project must be an object (got %s)", [type_name(v)])
+}
 
 _sc_input_problems contains msg if {
 	pr := object.get(input, "project", null)

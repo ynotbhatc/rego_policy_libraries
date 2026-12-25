@@ -136,9 +136,19 @@ _os_violations contains msg if {
 # The inventory and the job template are what this gate decides on: each an object with a non-empty name. AAP 2.7 sends neither organization (see tests/test_aap27_real_input.rego), so an absent
 # organization is the product's shape and the org match is not evaluated; an organization that is sent
 # must be a number.
-_os_input_problems contains m if m := _field_object_problem("inventory")
+_os_input_problems contains msg if {
+	is_object(input)
+	v := object.get(input, "inventory", null)
+	not is_object(v)
+	msg := sprintf("inventory must be an object (got %s)", [type_name(v)])
+}
 
-_os_input_problems contains m if m := _field_object_problem("job_template")
+_os_input_problems contains msg if {
+	is_object(input)
+	v := object.get(input, "job_template", null)
+	not is_object(v)
+	msg := sprintf("job_template must be an object (got %s)", [type_name(v)])
+}
 
 _os_input_problems contains msg if {
 	some key in ["inventory", "job_template"]
@@ -299,7 +309,12 @@ _org_number_or_null(null)
 # AAP 2.7 sends a credential's organization as {"id": 3, "name": ...}.
 _org_number_or_null(o) if is_number(object.get(o, "id", null))
 
-_cs_input_problems contains m if m := _field_object_problem("inventory")
+_cs_input_problems contains msg if {
+	is_object(input)
+	v := object.get(input, "inventory", null)
+	not is_object(v)
+	msg := sprintf("inventory must be an object (got %s)", [type_name(v)])
+}
 
 _cs_input_problems contains msg if {
 	inv := object.get(input, "inventory", null)
