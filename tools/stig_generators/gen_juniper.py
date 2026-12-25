@@ -270,6 +270,27 @@ _valueless(p, null) if {
 	count(object.get(green_fixture.config, array.slice(p, 0, count(p) - 1), [])) == 1
 }
 
+# ── entries written as an object ({"0": entry}: a list, or a statement without a value, as an object) are named ──
+_numbered(depth) := [[p, {"0": v[0]}] |
+	some [p, _] in _read_paths
+	count(p) == depth
+	v := object.get(green_fixture.config, p, null)
+	is_array(v)
+	count(v) > 0
+]
+
+_numbered_named(depth) if {
+	damage := _numbered(depth)
+	paths := data.stig.@KEY@.core._unreadable_paths with input as _damaged(damage)
+	every d in damage { concat(".", [_name(d[0]), "0"]) in paths }
+}
+
+# here the depth of the pass fixture with the most lists; every depth: scripts/tests/test_juniper_shapes.py
+test_entries_written_as_an_object_are_named if {
+	count(_numbered(@NUMBERED@)) > 0
+	_numbered_named(@NUMBERED@)
+}
+
 # ── a finding stays a finding when a container around it is wrong ────────────────────────────────
 # the findings of the 2026-12-20 review: Open as configured, every rule Open once wrapped in a list
 _hidden := @HIDDEN@
@@ -500,7 +521,18 @@ def unreadable_test(key, green, rules, group_reads):
     waits = lambda s: all(any(x.startswith("count(groups_") for x in a) for a in s["alts"])
     absence = [sid for sid in group_reads if waits(rules[sid])]
     table = lambda xs: "[\n" + "".join(f"\t{json.dumps(x)},\n" for x in xs) + "]"
-    return _UT_HEAD.replace("@KEY@", key).replace("@HIDDEN@", table(hidden)).replace("@ABSENCE@", json.dumps(sorted(absence)).replace("[", "{").replace("]", "}") if absence else "set()")
+    with open(os.path.join(REPO, key, "core.rego")) as f:
+        read = set(SH.derive(f.read()))
+    lists = {}
+
+    def walk(v, path):                                   # the lists of the pass fixture at a path the rules read, by depth
+        if isinstance(v, list) and v and path in read:
+            lists[len(path)] = lists.get(len(path), 0) + 1
+        for k, x in (v.items() if isinstance(v, dict) else enumerate(v) if isinstance(v, list) else ()):
+            walk(x, path + (SH.ROW if isinstance(v, list) else k,))
+    walk(green["config"], ())
+    numbered = max(sorted(lists), key=lambda d: lists[d])
+    return _UT_HEAD.replace("@NUMBERED@", str(numbered)).replace("@KEY@", key).replace("@HIDDEN@", table(hidden)).replace("@ABSENCE@", json.dumps(sorted(absence)).replace("[", "{").replace("]", "}") if absence else "set()")
 
 
 _GATED = re.compile(r"^(?P<call>(?:\t\w+ := |\t)(?P<core>\w+\.core)\.(?:status|finding)_\w+(?: == \"\w+\")?) with input as (?P<doc>.+)$", re.M)

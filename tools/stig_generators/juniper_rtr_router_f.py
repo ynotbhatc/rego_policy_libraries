@@ -199,6 +199,9 @@ RULES = {
 RULES["JUNI-RT-000750"]["partial_exempt"] = True
 
 PROBES = [
+    # a declared interface that cannot be read is not an interface in scope
+    ("JUNI-RT-000770", decl(core_facing_interfaces=[None]), "Open"),
+    ("JUNI-RT-000770", decl(core_facing_interfaces=[""]), "Open"),
     # the documented forms and the simplified ones: loose mode, and strict mode (no mode statement), which is not enough
     ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": "loose"}), "Not_a_Finding"),
     ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": {"loose": N}, "fail-filter": "RPF_FAIL"}), "Not_a_Finding"),

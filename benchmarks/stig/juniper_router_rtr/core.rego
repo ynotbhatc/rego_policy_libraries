@@ -181,6 +181,15 @@ _empty_row(pattern, x) if {
 	endswith(pattern, "/0")
 }
 
+# a key of digits only is no Junos statement (a YANG identifier begins with a letter or "_", RFC 7950 section 6.2): an
+# object keyed "0", "1" ... is a list or a value written as an object, which no rule reads as what it stands for
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, _, x] in _read_containers
+	is_object(x)
+	some k in object.keys(x)
+	regex.match(`^[0-9]+$`, k)
+}
+
 _ident_ok(v) if {
 	is_string(v)
 	v != ""
@@ -276,8 +285,8 @@ _read_shapes := {
 	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-point/0/name": {"number", "string"},
 	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-point/list_name": {"number", "string"},
 	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-point/name": {"number", "string"},
-	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-points": {"empty array", "array", "number", "object", "string"},
-	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-points/0": {"number", "object", "string"},
+	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-points": {"empty array", "array", "number", "string"},
+	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-points/0": {"number", "string"},
 	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-points/0/list_name": {"number", "string"},
 	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-points/0/name": {"number", "string"},
 	"class-of-service/classifiers/dscp/0/forwarding-class/0/loss-priority/0/code-points/list_name": {"number", "string"},
@@ -334,13 +343,13 @@ _read_shapes := {
 	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp/list_name": {"number", "string"},
 	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp/name": {"number", "string"},
 	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp-ipv6/0": {"number", "object", "string"},
-	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp-ipv6": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/dscp-ipv6": {"array", "number", "object", "string"},
 	"class-of-service/interfaces/interface/0/unit/0/classifiers/exp/0": {"number", "object", "string"},
-	"class-of-service/interfaces/interface/0/unit/0/classifiers/exp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/exp": {"empty object", "flag", "object", "true"},
 	"class-of-service/interfaces/interface/0/unit/0/classifiers/ieee-802.1/0": {"number", "object", "string"},
-	"class-of-service/interfaces/interface/0/unit/0/classifiers/ieee-802.1": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/ieee-802.1": {"empty object", "flag", "object", "true"},
 	"class-of-service/interfaces/interface/0/unit/0/classifiers/inet-precedence/0": {"number", "object", "string"},
-	"class-of-service/interfaces/interface/0/unit/0/classifiers/inet-precedence": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"class-of-service/interfaces/interface/0/unit/0/classifiers/inet-precedence": {"empty object", "flag", "object", "true"},
 	"class-of-service/interfaces/interface/0/unit/0/name": {"number", "string"},
 	"class-of-service/interfaces/interface/0/unit/0/rewrite-rules": {"empty object", "flag", "object"},
 	"class-of-service/interfaces/interface/0/unit/0/rewrite-rules/dscp": {"empty array", "array", "number", "object", "string"},
@@ -391,26 +400,26 @@ _read_shapes := {
 	"firewall/family/*/filter/0/term/0": {"object"},
 	"firewall/family/*/filter/0/term/0/name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from": {"empty object", "flag", "object"},
-	"firewall/family/*/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/*/filter/0/term/0/from/destination-port/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "string"},
+	"firewall/family/*/filter/0/term/0/from/destination-port/0": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/destination-port/0/list_name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/destination-port/0/name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/destination-port/list_name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/destination-port/name": {"number", "string"},
-	"firewall/family/*/filter/0/term/0/from/dscp": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/*/filter/0/term/0/from/dscp/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/dscp": {"empty array", "array", "number", "string"},
+	"firewall/family/*/filter/0/term/0/from/dscp/0": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/dscp/0/list_name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/dscp/0/name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/dscp/list_name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/dscp/name": {"number", "string"},
-	"firewall/family/*/filter/0/term/0/from/port": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/*/filter/0/term/0/from/port/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/port": {"empty array", "array", "number", "string"},
+	"firewall/family/*/filter/0/term/0/from/port/0": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/port/0/list_name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/port/0/name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/port/list_name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/port/name": {"number", "string"},
-	"firewall/family/*/filter/0/term/0/from/source-port": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/*/filter/0/term/0/from/source-port/0": {"number", "object", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port": {"empty array", "array", "number", "string"},
+	"firewall/family/*/filter/0/term/0/from/source-port/0": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/source-port/0/list_name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/source-port/0/name": {"number", "string"},
 	"firewall/family/*/filter/0/term/0/from/source-port/list_name": {"number", "string"},
@@ -419,10 +428,10 @@ _read_shapes := {
 	"firewall/family/*/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
 	"firewall/family/*/filter/0/term/0/then/forwarding-class": {"string"},
 	"firewall/family/*/filter/0/term/0/then/ipsec-sa": {"string"},
-	"firewall/family/*/filter/0/term/0/then/log": {"empty object", "flag", "object", "true"},
+	"firewall/family/*/filter/0/term/0/then/log": {"empty object", "flag", "true"},
 	"firewall/family/*/filter/0/term/0/then/reject/0": {"number", "object", "string"},
-	"firewall/family/*/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"firewall/family/*/filter/0/term/0/then/syslog": {"empty object", "flag", "object", "true"},
+	"firewall/family/*/filter/0/term/0/then/reject": {"empty object", "flag", "object", "true"},
+	"firewall/family/*/filter/0/term/0/then/syslog": {"empty object", "flag", "true"},
 	"firewall/family/inet": {"empty object", "flag", "object"},
 	"firewall/family/inet/filter": {"empty array", "array"},
 	"firewall/family/inet/filter/0": {"object"},
@@ -436,25 +445,25 @@ _read_shapes := {
 	"firewall/family/inet/filter/0/term/0/from/address": {"empty array", "array", "object"},
 	"firewall/family/inet/filter/0/term/0/from/address/0": {"object"},
 	"firewall/family/inet/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/address/0/except": {"empty object", "flag", "true"},
 	"firewall/family/inet/filter/0/term/0/from/address/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/address/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/address/except/0": {"number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/address/except": {"empty object", "flag", "true"},
 	"firewall/family/inet/filter/0/term/0/from/address/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/address/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address": {"empty array", "array", "object"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address/0": {"object"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address/0/except/0": {"number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "true"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address/except/0": {"number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "true"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-address/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/destination-port/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/destination-port/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-port/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-port/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-port/list_name": {"number", "string"},
@@ -465,33 +474,33 @@ _read_shapes := {
 	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/destination-prefix-list/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/dscp": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/dscp/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/dscp": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/dscp/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/dscp/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/dscp/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/dscp/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/dscp/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/icmp-type": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/icmp-type/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/icmp-type/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/icmp-type/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/icmp-type/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/icmp-type/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/icmp-type/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/ip-options": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/ip-options/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ip-options/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/ip-options/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/ip-options/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/ip-options/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/ip-options/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/is-fragment": {"empty object", "flag", "object", "true"},
-	"firewall/family/inet/filter/0/term/0/from/port": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/port/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/is-fragment": {"empty object", "flag", "true"},
+	"firewall/family/inet/filter/0/term/0/from/port": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/port/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/port/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/port/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/port/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/port/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/protocol": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/protocol/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/protocol/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/protocol/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/protocol/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/protocol/list_name": {"number", "string"},
@@ -499,15 +508,15 @@ _read_shapes := {
 	"firewall/family/inet/filter/0/term/0/from/source-address": {"empty array", "array", "object"},
 	"firewall/family/inet/filter/0/term/0/from/source-address/0": {"object"},
 	"firewall/family/inet/filter/0/term/0/from/source-address/0/except/0": {"number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "true"},
 	"firewall/family/inet/filter/0/term/0/from/source-address/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-address/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-address/except/0": {"number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/source-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet/filter/0/term/0/from/source-address/except": {"empty object", "flag", "true"},
 	"firewall/family/inet/filter/0/term/0/from/source-address/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-address/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/source-port": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/source-port/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/source-port/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-port/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-port/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-port/list_name": {"number", "string"},
@@ -518,8 +527,8 @@ _read_shapes := {
 	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/source-prefix-list/name": {"number", "string"},
-	"firewall/family/inet/filter/0/term/0/from/ttl-except": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/from/ttl-except/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except": {"empty array", "array", "number", "string"},
+	"firewall/family/inet/filter/0/term/0/from/ttl-except/0": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/ttl-except/0/list_name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/ttl-except/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from/ttl-except/list_name": {"number", "string"},
@@ -528,13 +537,13 @@ _read_shapes := {
 	"firewall/family/inet/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
 	"firewall/family/inet/filter/0/term/0/then/forwarding-class": {"string"},
 	"firewall/family/inet/filter/0/term/0/then/ipsec-sa": {"string"},
-	"firewall/family/inet/filter/0/term/0/then/log": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet/filter/0/term/0/then/log": {"empty object", "flag", "true"},
 	"firewall/family/inet/filter/0/term/0/then/next/0": {"number", "object", "string"},
 	"firewall/family/inet/filter/0/term/0/then/next": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"firewall/family/inet/filter/0/term/0/then/policer": {"string"},
 	"firewall/family/inet/filter/0/term/0/then/reject/0": {"number", "object", "string"},
-	"firewall/family/inet/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"firewall/family/inet/filter/0/term/0/then/syslog": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet/filter/0/term/0/then/reject": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet/filter/0/term/0/then/syslog": {"empty object", "flag", "true"},
 	"firewall/family/inet6": {"empty object", "flag", "object"},
 	"firewall/family/inet6/filter": {"empty array", "array"},
 	"firewall/family/inet6/filter/0": {"object"},
@@ -548,31 +557,31 @@ _read_shapes := {
 	"firewall/family/inet6/filter/0/term/0/from/address": {"empty array", "array", "object"},
 	"firewall/family/inet6/filter/0/term/0/from/address/0": {"object"},
 	"firewall/family/inet6/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/address/0/except": {"empty object", "flag", "true"},
 	"firewall/family/inet6/filter/0/term/0/from/address/0/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/address/0/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/address/except/0": {"number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/address/except": {"empty object", "flag", "true"},
 	"firewall/family/inet6/filter/0/term/0/from/address/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/address/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address": {"empty array", "array", "object"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address/0": {"object"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/except/0": {"number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "true"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address/0/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address/except/0": {"number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "true"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/destination-address/name": {"number", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/extension-header": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/extension-header/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header": {"empty array", "array", "number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/extension-header/0": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/extension-header/0/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/extension-header/0/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/extension-header/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/extension-header/name": {"number", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/next-header": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/next-header/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header": {"empty array", "array", "number", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/next-header/0": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/next-header/0/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/next-header/0/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/next-header/list_name": {"number", "string"},
@@ -586,19 +595,19 @@ _read_shapes := {
 	"firewall/family/inet6/filter/0/term/0/from/source-address": {"empty array", "array", "object"},
 	"firewall/family/inet6/filter/0/term/0/from/source-address/0": {"object"},
 	"firewall/family/inet6/filter/0/term/0/from/source-address/0/except/0": {"number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "true"},
 	"firewall/family/inet6/filter/0/term/0/from/source-address/0/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/source-address/0/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/source-address/except/0": {"number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/from/source-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/from/source-address/except": {"empty object", "flag", "true"},
 	"firewall/family/inet6/filter/0/term/0/from/source-address/list_name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from/source-address/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/then": {"empty object", "flag", "object"},
-	"firewall/family/inet6/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
+	"firewall/family/inet6/filter/0/term/0/then/discard": {"empty object", "flag", "true"},
 	"firewall/family/inet6/filter/0/term/0/then/next/0": {"number", "object", "string"},
 	"firewall/family/inet6/filter/0/term/0/then/next": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"firewall/family/inet6/filter/0/term/0/then/reject/0": {"number", "object", "string"},
-	"firewall/family/inet6/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/family/inet6/filter/0/term/0/then/reject": {"empty object", "flag", "object", "true"},
 	"firewall/family/vpls": {"empty object", "flag", "object"},
 	"firewall/family/vpls/filter": {"empty array", "array"},
 	"firewall/family/vpls/filter/0": {"object"},
@@ -607,8 +616,8 @@ _read_shapes := {
 	"firewall/family/vpls/filter/0/term/0": {"object"},
 	"firewall/family/vpls/filter/0/term/0/name": {"number", "string"},
 	"firewall/family/vpls/filter/0/term/0/from": {"empty object", "flag", "object"},
-	"firewall/family/vpls/filter/0/term/0/from/traffic-type": {"empty array", "array", "number", "object", "string"},
-	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0": {"number", "object", "string"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type": {"empty array", "array", "number", "string"},
+	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0": {"number", "string"},
 	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0/list_name": {"number", "string"},
 	"firewall/family/vpls/filter/0/term/0/from/traffic-type/0/name": {"number", "string"},
 	"firewall/family/vpls/filter/0/term/0/from/traffic-type/list_name": {"number", "string"},
@@ -627,25 +636,25 @@ _read_shapes := {
 	"firewall/filter/0/term/0/from/address": {"empty array", "array", "object"},
 	"firewall/filter/0/term/0/from/address/0": {"object"},
 	"firewall/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
-	"firewall/filter/0/term/0/from/address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/address/0/except": {"empty object", "flag", "true"},
 	"firewall/filter/0/term/0/from/address/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/address/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/address/except/0": {"number", "object", "string"},
-	"firewall/filter/0/term/0/from/address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/address/except": {"empty object", "flag", "true"},
 	"firewall/filter/0/term/0/from/address/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/address/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-address": {"empty array", "array", "object"},
 	"firewall/filter/0/term/0/from/destination-address/0": {"object"},
 	"firewall/filter/0/term/0/from/destination-address/0/except/0": {"number", "object", "string"},
-	"firewall/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/destination-address/0/except": {"empty object", "flag", "true"},
 	"firewall/filter/0/term/0/from/destination-address/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-address/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-address/except/0": {"number", "object", "string"},
-	"firewall/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/destination-address/except": {"empty object", "flag", "true"},
 	"firewall/filter/0/term/0/from/destination-address/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-address/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/destination-port/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/destination-port": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/destination-port/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-port/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-port/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-port/list_name": {"number", "string"},
@@ -656,33 +665,33 @@ _read_shapes := {
 	"firewall/filter/0/term/0/from/destination-prefix-list/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-prefix-list/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/destination-prefix-list/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/dscp": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/dscp/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/dscp": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/dscp/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/dscp/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/dscp/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/dscp/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/dscp/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/icmp-type": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/icmp-type/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/icmp-type": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/icmp-type/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/icmp-type/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/icmp-type/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/icmp-type/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/icmp-type/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/ip-options": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/ip-options/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/ip-options": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/ip-options/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/ip-options/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/ip-options/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/ip-options/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/ip-options/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/is-fragment": {"empty object", "flag", "object", "true"},
-	"firewall/filter/0/term/0/from/port": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/port/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/is-fragment": {"empty object", "flag", "true"},
+	"firewall/filter/0/term/0/from/port": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/port/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/port/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/port/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/port/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/port/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/protocol": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/protocol/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/protocol": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/protocol/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/protocol/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/protocol/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/protocol/list_name": {"number", "string"},
@@ -690,15 +699,15 @@ _read_shapes := {
 	"firewall/filter/0/term/0/from/source-address": {"empty array", "array", "object"},
 	"firewall/filter/0/term/0/from/source-address/0": {"object"},
 	"firewall/filter/0/term/0/from/source-address/0/except/0": {"number", "object", "string"},
-	"firewall/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/source-address/0/except": {"empty object", "flag", "true"},
 	"firewall/filter/0/term/0/from/source-address/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-address/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-address/except/0": {"number", "object", "string"},
-	"firewall/filter/0/term/0/from/source-address/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall/filter/0/term/0/from/source-address/except": {"empty object", "flag", "true"},
 	"firewall/filter/0/term/0/from/source-address/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-address/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/source-port": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/source-port/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/source-port": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/source-port/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-port/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-port/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-port/list_name": {"number", "string"},
@@ -709,8 +718,8 @@ _read_shapes := {
 	"firewall/filter/0/term/0/from/source-prefix-list/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-prefix-list/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/source-prefix-list/name": {"number", "string"},
-	"firewall/filter/0/term/0/from/ttl-except": {"empty array", "array", "number", "object", "string"},
-	"firewall/filter/0/term/0/from/ttl-except/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/ttl-except": {"empty array", "array", "number", "string"},
+	"firewall/filter/0/term/0/from/ttl-except/0": {"number", "string"},
 	"firewall/filter/0/term/0/from/ttl-except/0/list_name": {"number", "string"},
 	"firewall/filter/0/term/0/from/ttl-except/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from/ttl-except/list_name": {"number", "string"},
@@ -719,13 +728,13 @@ _read_shapes := {
 	"firewall/filter/0/term/0/then/discard": {"empty object", "flag", "object", "true"},
 	"firewall/filter/0/term/0/then/forwarding-class": {"string"},
 	"firewall/filter/0/term/0/then/ipsec-sa": {"string"},
-	"firewall/filter/0/term/0/then/log": {"empty object", "flag", "object", "true"},
+	"firewall/filter/0/term/0/then/log": {"empty object", "flag", "true"},
 	"firewall/filter/0/term/0/then/next/0": {"number", "object", "string"},
 	"firewall/filter/0/term/0/then/next": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"firewall/filter/0/term/0/then/policer": {"string"},
 	"firewall/filter/0/term/0/then/reject/0": {"number", "object", "string"},
-	"firewall/filter/0/term/0/then/reject": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"firewall/filter/0/term/0/then/syslog": {"empty object", "flag", "object", "true"},
+	"firewall/filter/0/term/0/then/reject": {"empty object", "flag", "object", "true"},
+	"firewall/filter/0/term/0/then/syslog": {"empty object", "flag", "true"},
 	"firewall/policer": {"empty array", "array"},
 	"firewall/policer/0": {"object"},
 	"firewall/policer/0/if-exceeding": {"empty object", "flag", "object"},
@@ -735,8 +744,8 @@ _read_shapes := {
 	"interfaces": {"empty object", "flag", "object"},
 	"interfaces/interface": {"empty array", "array"},
 	"interfaces/interface/0": {"object"},
-	"interfaces/interface/0/disable": {"empty object", "flag", "object", "true"},
-	"interfaces/interface/0/gratuitous-arp-reply": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/disable": {"empty object", "flag", "true"},
+	"interfaces/interface/0/gratuitous-arp-reply": {"empty object", "flag", "true"},
 	"interfaces/interface/0/name": {"number", "string"},
 	"interfaces/interface/0/unit": {"empty array", "array"},
 	"interfaces/interface/0/unit/0": {"object"},
@@ -751,24 +760,24 @@ _read_shapes := {
 	"interfaces/interface/0/unit/0/family/inet/filter": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input": {"empty object", "flag", "object", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input/filter-name": {"string"},
-	"interfaces/interface/0/unit/0/family/inet/filter/input-list": {"empty array", "array", "number", "object", "string"},
-	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list": {"empty array", "array", "number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0/list_name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input-list/list_name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input-list/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/output": {"empty object", "flag", "object", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/output/filter-name": {"string"},
-	"interfaces/interface/0/unit/0/family/inet/filter/output-list": {"empty array", "array", "number", "object", "string"},
-	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list": {"empty array", "array", "number", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0/list_name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/output-list/0/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/output-list/list_name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/output-list/name": {"number", "string"},
-	"interfaces/interface/0/unit/0/family/inet/no-redirects": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/unit/0/family/inet/no-redirects": {"empty object", "flag", "true"},
 	"interfaces/interface/0/unit/0/family/inet/rpf-check": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/inet/rpf-check/mode": {"empty object", "flag", "object", "string"},
-	"interfaces/interface/0/unit/0/family/inet/rpf-check/mode/loose": {"empty object", "flag", "object", "true"},
+	"interfaces/interface/0/unit/0/family/inet/rpf-check/mode/loose": {"empty object", "flag", "true"},
 	"interfaces/interface/0/unit/0/family/inet6": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/inet6/address": {"empty array", "array", "number", "object", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/address/0": {"number", "object", "string"},
@@ -779,23 +788,23 @@ _read_shapes := {
 	"interfaces/interface/0/unit/0/family/inet6/filter": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input": {"empty object", "flag", "object", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input/filter-name": {"string"},
-	"interfaces/interface/0/unit/0/family/inet6/filter/input-list": {"empty array", "array", "number", "object", "string"},
-	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0": {"number", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list": {"empty array", "array", "number", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0/list_name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/list_name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/proxy-arp/0": {"number", "object", "string"},
-	"interfaces/interface/0/unit/0/proxy-arp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"interfaces/interface/0/unit/0/proxy-arp": {"empty object", "flag", "object", "true"},
 	"policy-options": {"empty object", "flag", "object"},
 	"policy-options/policy-statement": {"empty array", "array"},
 	"policy-options/policy-statement/0": {"object"},
 	"policy-options/policy-statement/0/from": {"empty object", "flag", "object"},
 	"policy-options/policy-statement/0/from/*/0": {"number", "object", "string"},
 	"policy-options/policy-statement/0/from/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"policy-options/policy-statement/0/from/as-path": {"empty array", "array", "number", "object", "string"},
-	"policy-options/policy-statement/0/from/as-path/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/as-path": {"empty array", "array", "number", "string"},
+	"policy-options/policy-statement/0/from/as-path/0": {"number", "string"},
 	"policy-options/policy-statement/0/from/as-path/0/list_name": {"number", "string"},
 	"policy-options/policy-statement/0/from/as-path/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/from/as-path/list_name": {"number", "string"},
@@ -806,8 +815,8 @@ _read_shapes := {
 	"policy-options/policy-statement/0/from/prefix-list/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/from/prefix-list/list_name": {"number", "string"},
 	"policy-options/policy-statement/0/from/prefix-list/name": {"number", "string"},
-	"policy-options/policy-statement/0/from/protocol": {"empty array", "array", "number", "object", "string"},
-	"policy-options/policy-statement/0/from/protocol/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/protocol": {"empty array", "array", "number", "string"},
+	"policy-options/policy-statement/0/from/protocol/0": {"number", "string"},
 	"policy-options/policy-statement/0/from/protocol/0/list_name": {"number", "string"},
 	"policy-options/policy-statement/0/from/protocol/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/from/protocol/list_name": {"number", "string"},
@@ -817,11 +826,11 @@ _read_shapes := {
 	"policy-options/policy-statement/0/from/route-filter/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/from/route-filter/0/address": {"string"},
 	"policy-options/policy-statement/0/from/route-filter/0/prefix-length-range": {"string"},
-	"policy-options/policy-statement/0/from/route-filter/0/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/route-filter/0/reject": {"empty object", "flag", "true"},
 	"policy-options/policy-statement/0/from/route-filter/address": {"string"},
 	"policy-options/policy-statement/0/from/route-filter/prefix-length-range": {"string"},
-	"policy-options/policy-statement/0/from/route-filter/reject": {"empty object", "flag", "object", "true"},
-	"policy-options/policy-statement/0/from/source-address-filter": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/route-filter/reject": {"empty object", "flag", "true"},
+	"policy-options/policy-statement/0/from/source-address-filter": {"empty array", "array", "number", "object", "string"},
 	"policy-options/policy-statement/0/from/source-address-filter/0": {"number", "object", "string"},
 	"policy-options/policy-statement/0/from/source-address-filter/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/name": {"number", "string"},
@@ -831,8 +840,8 @@ _read_shapes := {
 	"policy-options/policy-statement/0/term/0/from": {"empty object", "flag", "object"},
 	"policy-options/policy-statement/0/term/0/from/*/0": {"number", "object", "string"},
 	"policy-options/policy-statement/0/term/0/from/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"policy-options/policy-statement/0/term/0/from/as-path": {"empty array", "array", "number", "object", "string"},
-	"policy-options/policy-statement/0/term/0/from/as-path/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/as-path": {"empty array", "array", "number", "string"},
+	"policy-options/policy-statement/0/term/0/from/as-path/0": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/as-path/0/list_name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/as-path/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/as-path/list_name": {"number", "string"},
@@ -843,8 +852,8 @@ _read_shapes := {
 	"policy-options/policy-statement/0/term/0/from/prefix-list/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/prefix-list/list_name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/prefix-list/name": {"number", "string"},
-	"policy-options/policy-statement/0/term/0/from/protocol": {"empty array", "array", "number", "object", "string"},
-	"policy-options/policy-statement/0/term/0/from/protocol/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/protocol": {"empty array", "array", "number", "string"},
+	"policy-options/policy-statement/0/term/0/from/protocol/0": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/protocol/0/list_name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/protocol/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/protocol/list_name": {"number", "string"},
@@ -854,19 +863,19 @@ _read_shapes := {
 	"policy-options/policy-statement/0/term/0/from/route-filter/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from/route-filter/0/address": {"string"},
 	"policy-options/policy-statement/0/term/0/from/route-filter/0/prefix-length-range": {"string"},
-	"policy-options/policy-statement/0/term/0/from/route-filter/0/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/0/reject": {"empty object", "flag", "true"},
 	"policy-options/policy-statement/0/term/0/from/route-filter/address": {"string"},
 	"policy-options/policy-statement/0/term/0/from/route-filter/prefix-length-range": {"string"},
-	"policy-options/policy-statement/0/term/0/from/route-filter/reject": {"empty object", "flag", "object", "true"},
-	"policy-options/policy-statement/0/term/0/from/source-address-filter": {"empty array", "empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/route-filter/reject": {"empty object", "flag", "true"},
+	"policy-options/policy-statement/0/term/0/from/source-address-filter": {"empty array", "array", "number", "object", "string"},
 	"policy-options/policy-statement/0/term/0/from/source-address-filter/0": {"number", "object", "string"},
 	"policy-options/policy-statement/0/term/0/from/source-address-filter/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/then": {"empty object", "flag", "object"},
-	"policy-options/policy-statement/0/term/0/then/accept": {"empty object", "flag", "object", "true"},
-	"policy-options/policy-statement/0/term/0/then/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/then/accept": {"empty object", "flag", "true"},
+	"policy-options/policy-statement/0/term/0/then/reject": {"empty object", "flag", "true"},
 	"policy-options/policy-statement/0/then": {"empty object", "flag", "object"},
-	"policy-options/policy-statement/0/then/accept": {"empty object", "flag", "object", "true"},
-	"policy-options/policy-statement/0/then/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/then/accept": {"empty object", "flag", "true"},
+	"policy-options/policy-statement/0/then/reject": {"empty object", "flag", "true"},
 	"policy-options/prefix-list": {"empty array", "array"},
 	"policy-options/prefix-list/0": {"object"},
 	"policy-options/prefix-list/0/name": {"number", "string"},
@@ -882,9 +891,9 @@ _read_shapes := {
 	"protocols/bgp/authentication-key/0": {"number", "object", "string"},
 	"protocols/bgp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/bgp/authentication-key-chain": {"number", "string"},
-	"protocols/bgp/enforce-first-as": {"empty object", "flag", "object", "true"},
-	"protocols/bgp/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/bgp/export/0": {"number", "object", "string"},
+	"protocols/bgp/enforce-first-as": {"empty object", "flag", "true"},
+	"protocols/bgp/export": {"empty array", "array", "number", "string"},
+	"protocols/bgp/export/0": {"number", "string"},
 	"protocols/bgp/export/0/list_name": {"number", "string"},
 	"protocols/bgp/export/0/name": {"number", "string"},
 	"protocols/bgp/export/list_name": {"number", "string"},
@@ -909,9 +918,9 @@ _read_shapes := {
 	"protocols/bgp/group/0/authentication-key/0": {"number", "object", "string"},
 	"protocols/bgp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/bgp/group/0/authentication-key-chain": {"number", "string"},
-	"protocols/bgp/group/0/enforce-first-as": {"empty object", "flag", "object", "true"},
-	"protocols/bgp/group/0/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/bgp/group/0/export/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/enforce-first-as": {"empty object", "flag", "true"},
+	"protocols/bgp/group/0/export": {"empty array", "array", "number", "string"},
+	"protocols/bgp/group/0/export/0": {"number", "string"},
 	"protocols/bgp/group/0/export/0/list_name": {"number", "string"},
 	"protocols/bgp/group/0/export/0/name": {"number", "string"},
 	"protocols/bgp/group/0/export/list_name": {"number", "string"},
@@ -929,8 +938,8 @@ _read_shapes := {
 	"protocols/bgp/group/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
 	"protocols/bgp/group/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
 	"protocols/bgp/group/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
-	"protocols/bgp/group/0/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/bgp/group/0/import/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/import": {"empty array", "array", "number", "string"},
+	"protocols/bgp/group/0/import/0": {"number", "string"},
 	"protocols/bgp/group/0/import/0/list_name": {"number", "string"},
 	"protocols/bgp/group/0/import/0/name": {"number", "string"},
 	"protocols/bgp/group/0/import/list_name": {"number", "string"},
@@ -942,9 +951,9 @@ _read_shapes := {
 	"protocols/bgp/group/0/neighbor/0/authentication-key/0": {"number", "object", "string"},
 	"protocols/bgp/group/0/neighbor/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/bgp/group/0/neighbor/0/authentication-key-chain": {"number", "string"},
-	"protocols/bgp/group/0/neighbor/0/enforce-first-as": {"empty object", "flag", "object", "true"},
-	"protocols/bgp/group/0/neighbor/0/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/bgp/group/0/neighbor/0/export/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/enforce-first-as": {"empty object", "flag", "true"},
+	"protocols/bgp/group/0/neighbor/0/export": {"empty array", "array", "number", "string"},
+	"protocols/bgp/group/0/neighbor/0/export/0": {"number", "string"},
 	"protocols/bgp/group/0/neighbor/0/export/0/list_name": {"number", "string"},
 	"protocols/bgp/group/0/neighbor/0/export/0/name": {"number", "string"},
 	"protocols/bgp/group/0/neighbor/0/export/list_name": {"number", "string"},
@@ -962,8 +971,8 @@ _read_shapes := {
 	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
 	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
 	"protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
-	"protocols/bgp/group/0/neighbor/0/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/bgp/group/0/neighbor/0/import/0": {"number", "object", "string"},
+	"protocols/bgp/group/0/neighbor/0/import": {"empty array", "array", "number", "string"},
+	"protocols/bgp/group/0/neighbor/0/import/0": {"number", "string"},
 	"protocols/bgp/group/0/neighbor/0/import/0/list_name": {"number", "string"},
 	"protocols/bgp/group/0/neighbor/0/import/0/name": {"number", "string"},
 	"protocols/bgp/group/0/neighbor/0/import/list_name": {"number", "string"},
@@ -978,8 +987,8 @@ _read_shapes := {
 	"protocols/bgp/group/0/peer-as/list_name": {"number", "string"},
 	"protocols/bgp/group/0/peer-as/name": {"number", "string"},
 	"protocols/bgp/group/0/type": {"string"},
-	"protocols/bgp/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/bgp/import/0": {"number", "object", "string"},
+	"protocols/bgp/import": {"empty array", "array", "number", "string"},
+	"protocols/bgp/import/0": {"number", "string"},
 	"protocols/bgp/import/0/list_name": {"number", "string"},
 	"protocols/bgp/import/0/name": {"number", "string"},
 	"protocols/bgp/import/list_name": {"number", "string"},
@@ -993,17 +1002,17 @@ _read_shapes := {
 	"protocols/igmp/interface": {"empty array", "array"},
 	"protocols/igmp/interface/0": {"object"},
 	"protocols/igmp/interface/0/name": {"number", "string"},
-	"protocols/igmp/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/igmp/interface/0/disable": {"empty object", "flag", "true"},
 	"protocols/igmp/interface/0/group-limit": {"number", "string"},
-	"protocols/igmp/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
-	"protocols/igmp/interface/0/group-policy/0": {"number", "object", "string"},
+	"protocols/igmp/interface/0/group-policy": {"empty array", "array", "number", "string"},
+	"protocols/igmp/interface/0/group-policy/0": {"number", "string"},
 	"protocols/igmp/interface/0/group-policy/0/list_name": {"number", "string"},
 	"protocols/igmp/interface/0/group-policy/0/name": {"number", "string"},
 	"protocols/igmp/interface/0/group-policy/list_name": {"number", "string"},
 	"protocols/igmp/interface/0/group-policy/name": {"number", "string"},
 	"protocols/isis": {"empty object", "flag", "object"},
-	"protocols/isis/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/isis/export/0": {"number", "object", "string"},
+	"protocols/isis/export": {"empty array", "array", "number", "string"},
+	"protocols/isis/export/0": {"number", "string"},
 	"protocols/isis/export/0/list_name": {"number", "string"},
 	"protocols/isis/export/0/name": {"number", "string"},
 	"protocols/isis/export/list_name": {"number", "string"},
@@ -1011,7 +1020,7 @@ _read_shapes := {
 	"protocols/isis/interface": {"empty array", "array"},
 	"protocols/isis/interface/0": {"object"},
 	"protocols/isis/interface/0/ldp-synchronization/0": {"number", "object", "string"},
-	"protocols/isis/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/isis/interface/0/ldp-synchronization": {"empty object", "flag", "object", "true"},
 	"protocols/isis/interface/0/name": {"number", "string"},
 	"protocols/isis/level": {"empty array", "array"},
 	"protocols/isis/level/0": {"object"},
@@ -1019,7 +1028,7 @@ _read_shapes := {
 	"protocols/isis/level/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/isis/level/0/authentication-key-chain": {"string"},
 	"protocols/isis/level/0/authentication-type": {"string"},
-	"protocols/isis/level/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/isis/level/0/disable": {"empty object", "flag", "true"},
 	"protocols/isis/level/0/name": {"number", "string"},
 	"protocols/isis/level/0/name/list_name": {"number", "string"},
 	"protocols/isis/level/0/name/name": {"number", "string"},
@@ -1047,35 +1056,35 @@ _read_shapes := {
 	"protocols/ldp/transport-address": {"empty object", "flag", "object", "string"},
 	"protocols/ldp/transport-address/address": {"string"},
 	"protocols/ldp/transport-address/interface/0": {"number", "object", "string"},
-	"protocols/ldp/transport-address/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"protocols/ldp/transport-address/router-id": {"empty object", "flag", "object", "true"},
+	"protocols/ldp/transport-address/interface": {"empty object", "flag", "true"},
+	"protocols/ldp/transport-address/router-id": {"empty object", "flag", "true"},
 	"protocols/lldp": {"empty object", "flag", "object"},
-	"protocols/lldp/disable": {"empty object", "flag", "object", "true"},
+	"protocols/lldp/disable": {"empty object", "flag", "true"},
 	"protocols/lldp/interface": {"empty array", "array"},
 	"protocols/lldp/interface/0": {"object"},
-	"protocols/lldp/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/lldp/interface/0/disable": {"empty object", "flag", "true"},
 	"protocols/lldp/interface/0/name": {"number", "string"},
 	"protocols/mld": {"empty object", "flag", "object"},
 	"protocols/mld/interface": {"empty array", "array"},
 	"protocols/mld/interface/0": {"object"},
 	"protocols/mld/interface/0/name": {"number", "string"},
-	"protocols/mld/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/mld/interface/0/disable": {"empty object", "flag", "true"},
 	"protocols/mld/interface/0/group-limit": {"number", "string"},
-	"protocols/mld/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
-	"protocols/mld/interface/0/group-policy/0": {"number", "object", "string"},
+	"protocols/mld/interface/0/group-policy": {"empty array", "array", "number", "string"},
+	"protocols/mld/interface/0/group-policy/0": {"number", "string"},
 	"protocols/mld/interface/0/group-policy/0/list_name": {"number", "string"},
 	"protocols/mld/interface/0/group-policy/0/name": {"number", "string"},
 	"protocols/mld/interface/0/group-policy/list_name": {"number", "string"},
 	"protocols/mld/interface/0/group-policy/name": {"number", "string"},
 	"protocols/mpls": {"empty object", "flag", "object"},
-	"protocols/mpls/no-propagate-ttl": {"empty object", "flag", "object", "true"},
+	"protocols/mpls/no-propagate-ttl": {"empty object", "flag", "true"},
 	"protocols/msdp": {"empty object", "flag", "object"},
 	"protocols/msdp/active-source-limit": {"empty object", "flag", "object"},
 	"protocols/msdp/active-source-limit/maximum": {"number", "string"},
 	"protocols/msdp/authentication-key/0": {"number", "object", "string"},
 	"protocols/msdp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"protocols/msdp/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/export/0": {"number", "object", "string"},
+	"protocols/msdp/export": {"empty array", "array", "number", "string"},
+	"protocols/msdp/export/0": {"number", "string"},
 	"protocols/msdp/export/0/list_name": {"number", "string"},
 	"protocols/msdp/export/0/name": {"number", "string"},
 	"protocols/msdp/export/list_name": {"number", "string"},
@@ -1087,14 +1096,14 @@ _read_shapes := {
 	"protocols/msdp/group/0/active-source-limit/maximum": {"number", "string"},
 	"protocols/msdp/group/0/authentication-key/0": {"number", "object", "string"},
 	"protocols/msdp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"protocols/msdp/group/0/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/group/0/export/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/export": {"empty array", "array", "number", "string"},
+	"protocols/msdp/group/0/export/0": {"number", "string"},
 	"protocols/msdp/group/0/export/0/list_name": {"number", "string"},
 	"protocols/msdp/group/0/export/0/name": {"number", "string"},
 	"protocols/msdp/group/0/export/list_name": {"number", "string"},
 	"protocols/msdp/group/0/export/name": {"number", "string"},
-	"protocols/msdp/group/0/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/group/0/import/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/import": {"empty array", "array", "number", "string"},
+	"protocols/msdp/group/0/import/0": {"number", "string"},
 	"protocols/msdp/group/0/import/0/list_name": {"number", "string"},
 	"protocols/msdp/group/0/import/0/name": {"number", "string"},
 	"protocols/msdp/group/0/import/list_name": {"number", "string"},
@@ -1106,22 +1115,22 @@ _read_shapes := {
 	"protocols/msdp/group/0/peer/0/active-source-limit/maximum": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/authentication-key/0": {"number", "object", "string"},
 	"protocols/msdp/group/0/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"protocols/msdp/group/0/peer/0/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/group/0/peer/0/export/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/export": {"empty array", "array", "number", "string"},
+	"protocols/msdp/group/0/peer/0/export/0": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/export/0/list_name": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/export/0/name": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/export/list_name": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/export/name": {"number", "string"},
-	"protocols/msdp/group/0/peer/0/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/group/0/peer/0/import/0": {"number", "object", "string"},
+	"protocols/msdp/group/0/peer/0/import": {"empty array", "array", "number", "string"},
+	"protocols/msdp/group/0/peer/0/import/0": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/import/0/list_name": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/import/0/name": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/import/list_name": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/import/name": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/local-address": {"number", "string"},
 	"protocols/msdp/group/0/peer/0/name": {"number", "string"},
-	"protocols/msdp/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/import/0": {"number", "object", "string"},
+	"protocols/msdp/import": {"empty array", "array", "number", "string"},
+	"protocols/msdp/import/0": {"number", "string"},
 	"protocols/msdp/import/0/list_name": {"number", "string"},
 	"protocols/msdp/import/0/name": {"number", "string"},
 	"protocols/msdp/import/list_name": {"number", "string"},
@@ -1133,14 +1142,14 @@ _read_shapes := {
 	"protocols/msdp/peer/0/active-source-limit/maximum": {"number", "string"},
 	"protocols/msdp/peer/0/authentication-key/0": {"number", "object", "string"},
 	"protocols/msdp/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"protocols/msdp/peer/0/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/peer/0/export/0": {"number", "object", "string"},
+	"protocols/msdp/peer/0/export": {"empty array", "array", "number", "string"},
+	"protocols/msdp/peer/0/export/0": {"number", "string"},
 	"protocols/msdp/peer/0/export/0/list_name": {"number", "string"},
 	"protocols/msdp/peer/0/export/0/name": {"number", "string"},
 	"protocols/msdp/peer/0/export/list_name": {"number", "string"},
 	"protocols/msdp/peer/0/export/name": {"number", "string"},
-	"protocols/msdp/peer/0/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/msdp/peer/0/import/0": {"number", "object", "string"},
+	"protocols/msdp/peer/0/import": {"empty array", "array", "number", "string"},
+	"protocols/msdp/peer/0/import/0": {"number", "string"},
 	"protocols/msdp/peer/0/import/0/list_name": {"number", "string"},
 	"protocols/msdp/peer/0/import/0/name": {"number", "string"},
 	"protocols/msdp/peer/0/import/list_name": {"number", "string"},
@@ -1156,16 +1165,16 @@ _read_shapes := {
 	"protocols/ospf/area/0/interface/0/authentication": {"empty object", "flag", "object"},
 	"protocols/ospf/area/0/interface/0/authentication/keychain": {"string"},
 	"protocols/ospf/area/0/interface/0/authentication/md5/0": {"number", "object", "string"},
-	"protocols/ospf/area/0/interface/0/authentication/md5": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ospf/area/0/interface/0/authentication/md5": {"array", "number", "object", "string"},
 	"protocols/ospf/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
 	"protocols/ospf/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/ospf/area/0/interface/0/ipsec-sa": {"string"},
 	"protocols/ospf/area/0/interface/0/ldp-synchronization/0": {"number", "object", "string"},
-	"protocols/ospf/area/0/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ospf/area/0/interface/0/ldp-synchronization": {"empty object", "flag", "object", "true"},
 	"protocols/ospf/area/0/interface/0/name": {"number", "string"},
 	"protocols/ospf/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
-	"protocols/ospf/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/ospf/export/0": {"number", "object", "string"},
+	"protocols/ospf/export": {"empty array", "array", "number", "string"},
+	"protocols/ospf/export/0": {"number", "string"},
 	"protocols/ospf/export/0/list_name": {"number", "string"},
 	"protocols/ospf/export/0/name": {"number", "string"},
 	"protocols/ospf/export/list_name": {"number", "string"},
@@ -1179,51 +1188,51 @@ _read_shapes := {
 	"protocols/ospf3/area/0/interface/0/authentication": {"empty object", "flag", "object"},
 	"protocols/ospf3/area/0/interface/0/authentication/keychain": {"string"},
 	"protocols/ospf3/area/0/interface/0/authentication/md5/0": {"number", "object", "string"},
-	"protocols/ospf3/area/0/interface/0/authentication/md5": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ospf3/area/0/interface/0/authentication/md5": {"array", "number", "object", "string"},
 	"protocols/ospf3/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
 	"protocols/ospf3/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/ospf3/area/0/interface/0/ipsec-sa": {"string"},
 	"protocols/ospf3/area/0/interface/0/name": {"number", "string"},
 	"protocols/ospf3/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
-	"protocols/ospf3/export": {"empty array", "array", "number", "object", "string"},
-	"protocols/ospf3/export/0": {"number", "object", "string"},
+	"protocols/ospf3/export": {"empty array", "array", "number", "string"},
+	"protocols/ospf3/export/0": {"number", "string"},
 	"protocols/ospf3/export/0/list_name": {"number", "string"},
 	"protocols/ospf3/export/0/name": {"number", "string"},
 	"protocols/ospf3/export/list_name": {"number", "string"},
 	"protocols/ospf3/export/name": {"number", "string"},
 	"protocols/pim": {"empty object", "flag", "object"},
-	"protocols/pim/import": {"empty array", "array", "number", "object", "string"},
-	"protocols/pim/import/0": {"number", "object", "string"},
+	"protocols/pim/import": {"empty array", "array", "number", "string"},
+	"protocols/pim/import/0": {"number", "string"},
 	"protocols/pim/import/0/list_name": {"number", "string"},
 	"protocols/pim/import/0/name": {"number", "string"},
 	"protocols/pim/import/list_name": {"number", "string"},
 	"protocols/pim/import/name": {"number", "string"},
 	"protocols/pim/interface": {"empty array", "array"},
 	"protocols/pim/interface/0": {"object"},
-	"protocols/pim/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"protocols/pim/interface/0/disable": {"empty object", "flag", "true"},
 	"protocols/pim/interface/0/name": {"number", "string"},
-	"protocols/pim/interface/0/neighbor-policy": {"empty array", "array", "number", "object", "string"},
-	"protocols/pim/interface/0/neighbor-policy/0": {"number", "object", "string"},
+	"protocols/pim/interface/0/neighbor-policy": {"empty array", "array", "number", "string"},
+	"protocols/pim/interface/0/neighbor-policy/0": {"number", "string"},
 	"protocols/pim/interface/0/neighbor-policy/0/list_name": {"number", "string"},
 	"protocols/pim/interface/0/neighbor-policy/0/name": {"number", "string"},
 	"protocols/pim/interface/0/neighbor-policy/list_name": {"number", "string"},
 	"protocols/pim/interface/0/neighbor-policy/name": {"number", "string"},
 	"protocols/pim/rp": {"empty object", "flag", "object"},
 	"protocols/pim/rp/local/0": {"number", "object", "string"},
-	"protocols/pim/rp/local": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/pim/rp/local": {"empty object", "flag", "object", "true"},
 	"protocols/pim/rp/register-limit": {"empty object", "flag", "object"},
 	"protocols/pim/rp/register-limit/maximum": {"number", "string"},
-	"protocols/pim/rp/rp-register-policy": {"empty array", "array", "number", "object", "string"},
-	"protocols/pim/rp/rp-register-policy/0": {"number", "object", "string"},
+	"protocols/pim/rp/rp-register-policy": {"empty array", "array", "number", "string"},
+	"protocols/pim/rp/rp-register-policy/0": {"number", "string"},
 	"protocols/pim/rp/rp-register-policy/0/list_name": {"number", "string"},
 	"protocols/pim/rp/rp-register-policy/0/name": {"number", "string"},
 	"protocols/pim/rp/rp-register-policy/list_name": {"number", "string"},
 	"protocols/pim/rp/rp-register-policy/name": {"number", "string"},
 	"protocols/pim/rp/static/0": {"number", "object", "string"},
-	"protocols/pim/rp/static": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/pim/rp/static": {"empty object", "flag", "object", "true"},
 	"protocols/pim/spt-threshold": {"empty object", "flag", "object"},
-	"protocols/pim/spt-threshold/infinity": {"empty array", "array", "number", "object", "string"},
-	"protocols/pim/spt-threshold/infinity/0": {"number", "object", "string"},
+	"protocols/pim/spt-threshold/infinity": {"empty array", "array", "number", "string"},
+	"protocols/pim/spt-threshold/infinity/0": {"number", "string"},
 	"protocols/pim/spt-threshold/infinity/0/list_name": {"number", "string"},
 	"protocols/pim/spt-threshold/infinity/0/name": {"number", "string"},
 	"protocols/pim/spt-threshold/infinity/list_name": {"number", "string"},
@@ -1255,8 +1264,8 @@ _read_shapes := {
 	"protocols/rsvp/interface": {"empty array", "array"},
 	"protocols/rsvp/interface/0": {"object"},
 	"protocols/rsvp/interface/0/name": {"number", "string"},
-	"protocols/rsvp/interface/0/aggregate": {"empty object", "flag", "object", "true"},
-	"protocols/rsvp/interface/0/reliable": {"empty object", "flag", "object", "true"},
+	"protocols/rsvp/interface/0/aggregate": {"empty object", "flag", "true"},
+	"protocols/rsvp/interface/0/reliable": {"empty object", "flag", "true"},
 	"routing-instances": {"empty object", "flag", "object"},
 	"routing-instances/instance": {"empty array", "array"},
 	"routing-instances/instance/0": {"object"},
@@ -1276,9 +1285,9 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/bgp/authentication-key/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/bgp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"routing-instances/instance/0/protocols/bgp/authentication-key-chain": {"number", "string"},
-	"routing-instances/instance/0/protocols/bgp/enforce-first-as": {"empty object", "flag", "object", "true"},
-	"routing-instances/instance/0/protocols/bgp/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/bgp/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/enforce-first-as": {"empty object", "flag", "true"},
+	"routing-instances/instance/0/protocols/bgp/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/bgp/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/export/list_name": {"number", "string"},
@@ -1303,9 +1312,9 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/bgp/group/0/authentication-key/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"routing-instances/instance/0/protocols/bgp/group/0/authentication-key-chain": {"number", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/enforce-first-as": {"empty object", "flag", "object", "true"},
-	"routing-instances/instance/0/protocols/bgp/group/0/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/enforce-first-as": {"empty object", "flag", "true"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/export/list_name": {"number", "string"},
@@ -1323,8 +1332,8 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/bgp/group/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/import/list_name": {"number", "string"},
@@ -1336,9 +1345,9 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/authentication-key/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/authentication-key-chain": {"number", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/enforce-first-as": {"empty object", "flag", "object", "true"},
-	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/enforce-first-as": {"empty object", "flag", "true"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/export/list_name": {"number", "string"},
@@ -1356,8 +1365,8 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast/accepted-prefix-limit/maximum": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/family/inet6/unicast/prefix-limit/maximum": {"number", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/neighbor/0/import/list_name": {"number", "string"},
@@ -1372,8 +1381,8 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/bgp/group/0/peer-as/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/peer-as/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/group/0/type": {"string"},
-	"routing-instances/instance/0/protocols/bgp/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/bgp/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/bgp/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/bgp/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/bgp/import/list_name": {"number", "string"},
@@ -1387,17 +1396,17 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/igmp/interface": {"empty array", "array"},
 	"routing-instances/instance/0/protocols/igmp/interface/0": {"object"},
 	"routing-instances/instance/0/protocols/igmp/interface/0/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/igmp/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/disable": {"empty object", "flag", "true"},
 	"routing-instances/instance/0/protocols/igmp/interface/0/group-limit": {"number", "string"},
-	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/igmp/interface/0/group-policy/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/isis": {"empty object", "flag", "object"},
-	"routing-instances/instance/0/protocols/isis/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/isis/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/isis/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/isis/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/isis/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/isis/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/isis/export/list_name": {"number", "string"},
@@ -1405,7 +1414,7 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/isis/interface": {"empty array", "array"},
 	"routing-instances/instance/0/protocols/isis/interface/0": {"object"},
 	"routing-instances/instance/0/protocols/isis/interface/0/ldp-synchronization/0": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/isis/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/isis/interface/0/ldp-synchronization": {"empty object", "flag", "object", "true"},
 	"routing-instances/instance/0/protocols/isis/interface/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/isis/level": {"empty array", "array"},
 	"routing-instances/instance/0/protocols/isis/level/0": {"object"},
@@ -1413,7 +1422,7 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/isis/level/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"routing-instances/instance/0/protocols/isis/level/0/authentication-key-chain": {"string"},
 	"routing-instances/instance/0/protocols/isis/level/0/authentication-type": {"string"},
-	"routing-instances/instance/0/protocols/isis/level/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/isis/level/0/disable": {"empty object", "flag", "true"},
 	"routing-instances/instance/0/protocols/isis/level/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/isis/level/0/name/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/isis/level/0/name/name": {"number", "string"},
@@ -1441,29 +1450,29 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/ldp/transport-address": {"empty object", "flag", "object", "string"},
 	"routing-instances/instance/0/protocols/ldp/transport-address/address": {"string"},
 	"routing-instances/instance/0/protocols/ldp/transport-address/interface/0": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/ldp/transport-address/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"routing-instances/instance/0/protocols/ldp/transport-address/router-id": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/interface": {"empty object", "flag", "true"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/router-id": {"empty object", "flag", "true"},
 	"routing-instances/instance/0/protocols/mld": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/mld/interface": {"empty array", "array"},
 	"routing-instances/instance/0/protocols/mld/interface/0": {"object"},
 	"routing-instances/instance/0/protocols/mld/interface/0/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/mld/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/mld/interface/0/disable": {"empty object", "flag", "true"},
 	"routing-instances/instance/0/protocols/mld/interface/0/group-limit": {"number", "string"},
-	"routing-instances/instance/0/protocols/mld/interface/0/group-policy": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/mpls": {"empty object", "flag", "object"},
-	"routing-instances/instance/0/protocols/mpls/no-propagate-ttl": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/mpls/no-propagate-ttl": {"empty object", "flag", "true"},
 	"routing-instances/instance/0/protocols/msdp": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/msdp/active-source-limit": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/msdp/active-source-limit/maximum": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/authentication-key/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/msdp/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"routing-instances/instance/0/protocols/msdp/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/export/list_name": {"number", "string"},
@@ -1475,14 +1484,14 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/msdp/group/0/active-source-limit/maximum": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/authentication-key/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"routing-instances/instance/0/protocols/msdp/group/0/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/group/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/export/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/export/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/msdp/group/0/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/group/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/import/list_name": {"number", "string"},
@@ -1494,22 +1503,22 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/active-source-limit/maximum": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/authentication-key/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/export/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/import/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/local-address": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/group/0/peer/0/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/msdp/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/import/list_name": {"number", "string"},
@@ -1521,14 +1530,14 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/msdp/peer/0/active-source-limit/maximum": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/authentication-key/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"routing-instances/instance/0/protocols/msdp/peer/0/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/peer/0/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/export/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/export/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/msdp/peer/0/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/msdp/peer/0/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/msdp/peer/0/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/msdp/peer/0/import/list_name": {"number", "string"},
@@ -1544,16 +1553,16 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/keychain": {"string"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5/0": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/md5": {"array", "number", "object", "string"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/ipsec-sa": {"string"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/ldp-synchronization/0": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/ldp-synchronization": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/ldp-synchronization": {"empty object", "flag", "object", "true"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
-	"routing-instances/instance/0/protocols/ospf/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/ospf/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/ospf/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf/export/list_name": {"number", "string"},
@@ -1567,51 +1576,51 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/keychain": {"string"},
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5/0": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/md5": {"array", "number", "object", "string"},
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/simple-password/0": {"number", "object", "string"},
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/authentication/simple-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/ipsec-sa": {"string"},
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf3/area/0/interface/0/passive": {"empty object", "flag", "object", "true"},
-	"routing-instances/instance/0/protocols/ospf3/export": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/ospf3/export/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ospf3/export": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/ospf3/export/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf3/export/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf3/export/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf3/export/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/ospf3/export/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim": {"empty object", "flag", "object"},
-	"routing-instances/instance/0/protocols/pim/import": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/pim/import/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/import": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/pim/import/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/import/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/import/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/import/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/import/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/interface": {"empty array", "array"},
 	"routing-instances/instance/0/protocols/pim/interface/0": {"object"},
-	"routing-instances/instance/0/protocols/pim/interface/0/disable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/pim/interface/0/disable": {"empty object", "flag", "true"},
 	"routing-instances/instance/0/protocols/pim/interface/0/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/interface/0/neighbor-policy/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/rp": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/pim/rp/local/0": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/pim/rp/local": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/pim/rp/local": {"empty object", "flag", "object", "true"},
 	"routing-instances/instance/0/protocols/pim/rp/register-limit": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/pim/rp/register-limit/maximum": {"number", "string"},
-	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/rp/rp-register-policy/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/rp/static/0": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/pim/rp/static": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/pim/rp/static": {"empty object", "flag", "object", "true"},
 	"routing-instances/instance/0/protocols/pim/spt-threshold": {"empty object", "flag", "object"},
-	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/0/name": {"number", "string"},
 	"routing-instances/instance/0/protocols/pim/spt-threshold/infinity/list_name": {"number", "string"},
@@ -1641,8 +1650,8 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/rsvp/interface": {"empty array", "array"},
 	"routing-instances/instance/0/protocols/rsvp/interface/0": {"object"},
 	"routing-instances/instance/0/protocols/rsvp/interface/0/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/rsvp/interface/0/aggregate": {"empty object", "flag", "object", "true"},
-	"routing-instances/instance/0/protocols/rsvp/interface/0/reliable": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/aggregate": {"empty object", "flag", "true"},
+	"routing-instances/instance/0/protocols/rsvp/interface/0/reliable": {"empty object", "flag", "true"},
 	"routing-instances/instance/0/protocols/vpls": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/vpls/mac-table-size": {"empty object", "flag", "number", "object", "string"},
 	"routing-instances/instance/0/protocols/vpls/mac-table-size/limit": {"number", "string"},
@@ -1661,16 +1670,16 @@ _read_shapes := {
 	"routing-instances/instance/0/route-distinguisher/rd-type/name": {"number", "string"},
 	"routing-instances/instance/0/routing-options": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/routing-options/auto-export/0": {"number", "object", "string"},
-	"routing-instances/instance/0/routing-options/auto-export": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"routing-instances/instance/0/routing-options/instance-export/0": {"number", "object", "string"},
-	"routing-instances/instance/0/routing-options/instance-export": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"routing-instances/instance/0/routing-options/instance-import/0": {"number", "object", "string"},
-	"routing-instances/instance/0/routing-options/instance-import": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/routing-options/auto-export": {"empty object", "flag", "object", "true"},
+	"routing-instances/instance/0/routing-options/instance-export/0": {"number", "string"},
+	"routing-instances/instance/0/routing-options/instance-export": {"array", "number", "string"},
+	"routing-instances/instance/0/routing-options/instance-import/0": {"number", "string"},
+	"routing-instances/instance/0/routing-options/instance-import": {"array", "number", "string"},
 	"routing-instances/instance/0/routing-options/rib-groups": {"empty array", "array"},
 	"routing-instances/instance/0/routing-options/rib-groups/0": {"object"},
 	"routing-instances/instance/0/routing-options/rib-groups/0/name": {"number", "string"},
-	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib": {"empty array", "array", "number", "object", "string"},
-	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0": {"number", "object", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib": {"empty array", "array", "number", "string"},
+	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0": {"number", "string"},
 	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0/list_name": {"number", "string"},
 	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/0/name": {"number", "string"},
 	"routing-instances/instance/0/routing-options/rib-groups/0/import-rib/list_name": {"number", "string"},
@@ -1687,8 +1696,8 @@ _read_shapes := {
 	"routing-options/multicast/scope": {"empty array", "array"},
 	"routing-options/multicast/scope/0": {"object"},
 	"routing-options/multicast/scope/0/name": {"number", "string"},
-	"routing-options/multicast/scope/0/interface": {"empty array", "array", "number", "object", "string"},
-	"routing-options/multicast/scope/0/interface/0": {"number", "object", "string"},
+	"routing-options/multicast/scope/0/interface": {"empty array", "array", "number", "string"},
+	"routing-options/multicast/scope/0/interface/0": {"number", "string"},
 	"routing-options/multicast/scope/0/interface/0/list_name": {"number", "string"},
 	"routing-options/multicast/scope/0/interface/0/name": {"number", "string"},
 	"routing-options/multicast/scope/0/interface/list_name": {"number", "string"},
@@ -1702,8 +1711,8 @@ _read_shapes := {
 	"routing-options/rib-groups": {"empty array", "array"},
 	"routing-options/rib-groups/0": {"object"},
 	"routing-options/rib-groups/0/name": {"number", "string"},
-	"routing-options/rib-groups/0/import-rib": {"empty array", "array", "number", "object", "string"},
-	"routing-options/rib-groups/0/import-rib/0": {"number", "object", "string"},
+	"routing-options/rib-groups/0/import-rib": {"empty array", "array", "number", "string"},
+	"routing-options/rib-groups/0/import-rib/0": {"number", "string"},
 	"routing-options/rib-groups/0/import-rib/0/list_name": {"number", "string"},
 	"routing-options/rib-groups/0/import-rib/0/name": {"number", "string"},
 	"routing-options/rib-groups/0/import-rib/list_name": {"number", "string"},
@@ -1713,8 +1722,8 @@ _read_shapes := {
 	"routing-options/static/route": {"empty array", "array"},
 	"routing-options/static/route/0": {"object"},
 	"routing-options/static/route/0/name": {"number", "string"},
-	"routing-options/static/route/0/next-hop": {"empty array", "array", "number", "object", "string"},
-	"routing-options/static/route/0/next-hop/0": {"number", "object", "string"},
+	"routing-options/static/route/0/next-hop": {"empty array", "array", "number", "string"},
+	"routing-options/static/route/0/next-hop/0": {"number", "string"},
 	"routing-options/static/route/0/next-hop/0/list_name": {"number", "string"},
 	"routing-options/static/route/0/next-hop/0/name": {"number", "string"},
 	"routing-options/static/route/0/next-hop/list_name": {"number", "string"},
@@ -1744,37 +1753,37 @@ _read_shapes := {
 	"system/ddos-protection": {"empty object", "flag", "object"},
 	"system/ddos-protection/protocols": {"empty object", "flag", "object"},
 	"system/ddos-protection/protocols/*/0": {"number", "object", "string"},
-	"system/ddos-protection/protocols/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"system/no-redirects": {"empty object", "flag", "object", "true"},
+	"system/ddos-protection/protocols/*": {"empty object", "flag", "object", "true"},
+	"system/no-redirects": {"empty object", "flag", "true"},
 	"system/ports": {"empty object", "flag", "object"},
 	"system/ports/auxiliary": {"empty object", "flag", "object"},
-	"system/ports/auxiliary/disable": {"empty object", "flag", "object", "true"},
+	"system/ports/auxiliary/disable": {"empty object", "flag", "true"},
 	"system/services": {"empty object", "flag", "object"},
 	"system/services/dhcp-local-server/0": {"number", "object", "string"},
-	"system/services/dhcp-local-server": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/dhcp-local-server": {"empty object", "flag", "object", "true"},
 	"system/services/finger/0": {"number", "object", "string"},
-	"system/services/finger": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/finger": {"empty object", "flag", "object", "true"},
 	"system/services/ftp/0": {"number", "object", "string"},
-	"system/services/ftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/ftp": {"empty object", "flag", "object", "true"},
 	"system/services/telnet/0": {"number", "object", "string"},
-	"system/services/telnet": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/telnet": {"empty object", "flag", "object", "true"},
 	"system/services/web-management/0": {"number", "object", "string"},
-	"system/services/web-management": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/web-management": {"empty object", "flag", "object", "true"},
 	"system/syslog": {"empty object", "flag", "object"},
 	"system/syslog/file": {"empty array", "array"},
 	"system/syslog/file/0": {"object"},
 	"system/syslog/file/0/name": {"number", "string"},
 	"system/syslog/file/0/contents": {"empty array", "array"},
 	"system/syslog/file/0/contents/0": {"object"},
-	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "object", "true"},
-	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "true"},
+	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "true"},
 	"system/syslog/file/0/contents/0/name": {"number", "string"},
 	"system/syslog/host": {"empty array", "array"},
 	"system/syslog/host/0": {"object"},
 	"system/syslog/host/0/contents": {"empty array", "array"},
 	"system/syslog/host/0/contents/0": {"object"},
-	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "object", "true"},
-	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "true"},
+	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "true"},
 	"system/syslog/host/0/contents/0/name": {"number", "string"},
 	"system/syslog/host/0/name": {"number", "string"},
 }
@@ -2728,10 +2737,28 @@ _dod_banner := _banner_norm("You are accessing a U.S. Government (USG) Informati
 _banner_ok(path) if _banner_norm(_str(path)) == _dod_banner
 
 # ── RTR: declarations and roles ───────────────────────────────────────────────────────────────────
+# a declared list holds values only: one null, "", object or list in it leaves the whole declaration unread (a role or an
+# interface that cannot be read is not "not held"); router_roles holds the roles the module header names
 _rt_decl_list(k) := v if {
 	v := input.declared[k]
 	is_array(v)
+	every x in v {
+		_rt_decl_value(k, x)
+	}
 }
+
+_rt_decl_value(k, x) if {
+	k != "router_roles"
+	is_string(x)
+	x != ""
+}
+
+_rt_decl_value(k, x) if {
+	k != "router_roles"
+	is_number(x)
+}
+
+_rt_decl_value("router_roles", x) if x in {"perimeter", "pe", "p", "oobm_gateway", "multicast_edge", "noc_inband"}
 
 _rt_role(r) if {
 	some x in _rt_decl_list("router_roles")
@@ -4662,7 +4689,7 @@ groups_r_juni_rt_000060 := _hidden_in_groups({"interfaces/interface"})
 r_juni_rt_000060 if {
 	count(missing_r_juni_rt_000060) == 0
 	_full
-	is_array(input.declared.unused_interfaces)
+	_rt_decl_list("unused_interfaces")
 	every n in _rt_decl_list("unused_interfaces") {
 		_rt_unused_off(n)
 	}
@@ -4674,7 +4701,7 @@ default fna_r_juni_rt_000060 := false
 
 fna_r_juni_rt_000060 if {
 	_na_evidence
-	is_array(input.declared.unused_interfaces)
+	_rt_decl_list("unused_interfaces")
 	count(input.declared.unused_interfaces) == 0
 }
 
@@ -5643,7 +5670,7 @@ groups_r_juni_rt_000290 := _hidden_in_groups({"protocols", "routing-instances/in
 r_juni_rt_000290 if {
 	count(missing_r_juni_rt_000290) == 0
 	_full
-	is_array(input.declared.gateway_provider_as)
+	_rt_decl_list("gateway_provider_as")
 	every x in _rt_bgp_nbrs {
 		not _rt_gw_peer(x)
 	}
@@ -6631,7 +6658,7 @@ groups_r_juni_rt_000390 := _hidden_in_groups({"firewall/family", "firewall/filte
 r_juni_rt_000390 if {
 	count(missing_r_juni_rt_000390) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport == "ipsec"
 	_rt_ipsec_mgmt
@@ -6642,7 +6669,7 @@ r_juni_rt_000390 if {
 
 r_juni_rt_000390 if {
 	count(missing_r_juni_rt_000390) == 0
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport in {"dedicated_circuit", "mpls_vpn"}
 	input.attest.oobm_transport_dedicated_or_mpls_vpn == true
@@ -6660,7 +6687,7 @@ default fna_r_juni_rt_000390 := false
 
 fna_r_juni_rt_000390 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("oobm_gateway")
 }
 
@@ -6713,7 +6740,7 @@ groups_r_juni_rt_000400 := _hidden_in_groups({"firewall/family/inet/filter", "fi
 r_juni_rt_000400 if {
 	count(missing_r_juni_rt_000400) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
@@ -6735,7 +6762,7 @@ default fna_r_juni_rt_000400 := false
 
 fna_r_juni_rt_000400 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("oobm_gateway")
 }
 
@@ -6788,7 +6815,7 @@ groups_r_juni_rt_000410 := _hidden_in_groups({"protocols/isis/interface", "proto
 r_juni_rt_000410 if {
 	count(missing_r_juni_rt_000410) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
@@ -6809,7 +6836,7 @@ default fna_r_juni_rt_000410 := false
 
 fna_r_juni_rt_000410 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("oobm_gateway")
 }
 
@@ -6862,7 +6889,7 @@ groups_r_juni_rt_000420 := _hidden_in_groups({"routing-instances/instance", "rou
 r_juni_rt_000420 if {
 	count(missing_r_juni_rt_000420) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("oobm_gateway")
 	_rt_no_leak
 	_rt_role("oobm_gateway")
@@ -6880,7 +6907,7 @@ default fna_r_juni_rt_000420 := false
 
 fna_r_juni_rt_000420 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("oobm_gateway")
 }
 
@@ -6933,7 +6960,7 @@ groups_r_juni_rt_000430 := _hidden_in_groups({"firewall/family/inet/filter", "fi
 r_juni_rt_000430 if {
 	count(missing_r_juni_rt_000430) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("oobm_gateway")
 	_rt_lo_src_restricted
 	input.attest.lo0_sources_oobm_or_noc == true
@@ -6952,7 +6979,7 @@ default fna_r_juni_rt_000430 := false
 
 fna_r_juni_rt_000430 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("oobm_gateway")
 }
 
@@ -7064,7 +7091,7 @@ groups_r_juni_rt_000450 := _hidden_in_groups({"firewall/family", "firewall/filte
 r_juni_rt_000450 if {
 	count(missing_r_juni_rt_000450) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("noc_inband")
 	_rt_ipsec_mgmt
 	input.attest.all_inband_mgmt_via_ipsec == true
@@ -7083,7 +7110,7 @@ default fna_r_juni_rt_000450 := false
 
 fna_r_juni_rt_000450 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("noc_inband")
 }
 
@@ -7328,6 +7355,7 @@ r_juni_rt_000490 if {
 	count(missing_r_juni_rt_000490) == 0
 	_full
 	every x in _rt_ebgp_nbrs {
+		count(_rt_decl_list("local_prefixes")) > 0
 		_rt_rejects_all(_rt_pols(x, "import"), {p | some p in _rt_decl_list("local_prefixes")})
 	}
 	count(_rt_ebgp_nbrs) > 0
@@ -7403,7 +7431,7 @@ default fna_r_juni_rt_000500 := false
 
 fna_r_juni_rt_000500 if {
 	_na_evidence
-	is_array(input.declared.ce_bgp_neighbors)
+	_rt_decl_list("ce_bgp_neighbors")
 	count(input.declared.ce_bgp_neighbors) == 0
 }
 
@@ -7673,7 +7701,7 @@ default fna_r_juni_rt_000535 := false
 
 fna_r_juni_rt_000535 if {
 	_na_evidence
-	is_array(input.declared.ce_bgp_neighbors)
+	_rt_decl_list("ce_bgp_neighbors")
 	count(input.declared.ce_bgp_neighbors) == 0
 }
 
@@ -8166,7 +8194,7 @@ groups_r_juni_rt_000610 := _hidden_in_groups({"protocols", "routing-instances/in
 r_juni_rt_000610 if {
 	count(missing_r_juni_rt_000610) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	_rt_vrf_bound
 	_rt_pe
@@ -8177,7 +8205,7 @@ default fna_r_juni_rt_000610 := false
 
 fna_r_juni_rt_000610 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8229,7 +8257,7 @@ groups_r_juni_rt_000620 := _hidden_in_groups({"protocols", "routing-instances/in
 r_juni_rt_000620 if {
 	count(missing_r_juni_rt_000620) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	_rt_plan_covers
 	every ri in _rt_vpn_ris {
@@ -8243,7 +8271,7 @@ default fna_r_juni_rt_000620 := false
 
 fna_r_juni_rt_000620 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8295,7 +8323,7 @@ groups_r_juni_rt_000630 := _hidden_in_groups({"protocols", "routing-instances/in
 r_juni_rt_000630 if {
 	count(missing_r_juni_rt_000630) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	_rt_plan_covers
 	every ri in _rt_vpn_ris {
@@ -8309,7 +8337,7 @@ default fna_r_juni_rt_000630 := false
 
 fna_r_juni_rt_000630 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8421,7 +8449,7 @@ groups_r_juni_rt_000650 := _hidden_in_groups({"protocols", "routing-instances/in
 r_juni_rt_000650 if {
 	count(missing_r_juni_rt_000650) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	_rt_l2c_plan
 	_rt_vc_ok
@@ -8433,7 +8461,7 @@ default fna_r_juni_rt_000650 := false
 
 fna_r_juni_rt_000650 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8485,7 +8513,7 @@ groups_r_juni_rt_000660 := _hidden_in_groups({"protocols", "routing-instances/in
 r_juni_rt_000660 if {
 	count(missing_r_juni_rt_000660) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	_rt_plan_covers
 	every ri in _rt_vpls_ris {
@@ -8500,7 +8528,7 @@ default fna_r_juni_rt_000660 := false
 
 fna_r_juni_rt_000660 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8735,7 +8763,7 @@ groups_r_juni_rt_000710 := _hidden_in_groups({"firewall/family/inet/filter", "fi
 r_juni_rt_000710 if {
 	count(missing_r_juni_rt_000710) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
@@ -8749,7 +8777,7 @@ default fna_r_juni_rt_000710 := false
 
 fna_r_juni_rt_000710 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8801,7 +8829,7 @@ groups_r_juni_rt_000720 := _hidden_in_groups({"interfaces/interface", "protocols
 r_juni_rt_000720 if {
 	count(missing_r_juni_rt_000720) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
@@ -8815,7 +8843,7 @@ default fna_r_juni_rt_000720 := false
 
 fna_r_juni_rt_000720 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8867,7 +8895,7 @@ groups_r_juni_rt_000730 := _hidden_in_groups({"firewall/family/inet/filter", "fi
 r_juni_rt_000730 if {
 	count(missing_r_juni_rt_000730) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
@@ -8881,7 +8909,7 @@ default fna_r_juni_rt_000730 := false
 
 fna_r_juni_rt_000730 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8933,7 +8961,7 @@ groups_r_juni_rt_000740 := _hidden_in_groups({"class-of-service/interfaces", "in
 r_juni_rt_000740 if {
 	count(missing_r_juni_rt_000740) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	_rt_ba_all
 	input.attest.qos_per_gtp_0009 == true
@@ -8945,7 +8973,7 @@ default fna_r_juni_rt_000740 := false
 
 fna_r_juni_rt_000740 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
@@ -8997,7 +9025,7 @@ groups_r_juni_rt_000750 := _hidden_in_groups({"class-of-service/interfaces", "in
 r_juni_rt_000750 if {
 	count(missing_r_juni_rt_000750) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("p")
 	_rt_ba_all
 	input.attest.qos_per_gtp_0009 == true
@@ -9009,7 +9037,7 @@ default fna_r_juni_rt_000750 := false
 
 fna_r_juni_rt_000750 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("p")
 }
 
@@ -9058,7 +9086,7 @@ groups_r_juni_rt_000770 := _hidden_in_groups({"class-of-service/classifiers/dscp
 r_juni_rt_000770 if {
 	count(missing_r_juni_rt_000770) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_pe
 	_rt_scavenger_pe
 	_rt_pe_or_p
@@ -9068,7 +9096,7 @@ r_juni_rt_000770 if {
 r_juni_rt_000770 if {
 	count(missing_r_juni_rt_000770) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_pe
 	_rt_role("p")
 	_rt_scavenger_p
@@ -9080,7 +9108,7 @@ default fna_r_juni_rt_000770 := false
 
 fna_r_juni_rt_000770 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe_or_p
@@ -9252,7 +9280,7 @@ groups_r_juni_rt_000800 := _hidden_in_groups({"routing-options/multicast/scope"}
 r_juni_rt_000800 if {
 	count(missing_r_juni_rt_000800) == 0
 	_full
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	_rt_role("multicast_edge")
 	_rt_admin_scope
 	_rt_role("multicast_edge")
@@ -9263,7 +9291,7 @@ default fna_r_juni_rt_000800 := false
 
 fna_r_juni_rt_000800 if {
 	_na_evidence
-	is_array(input.declared.router_roles)
+	_rt_decl_list("router_roles")
 	not _rt_role("multicast_edge")
 }
 

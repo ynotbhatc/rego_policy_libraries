@@ -146,6 +146,15 @@ _empty_row(pattern, x) if {
 	endswith(pattern, "/0")
 }
 
+# a key of digits only is no Junos statement (a YANG identifier begins with a letter or "_", RFC 7950 section 6.2): an
+# object keyed "0", "1" ... is a list or a value written as an object, which no rule reads as what it stands for
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, _, x] in _read_containers
+	is_object(x)
+	some k in object.keys(x)
+	regex.match(`^[0-9]+$`, k)
+}
+
 _ident_ok(v) if {
 	is_string(v)
 	v != ""
@@ -250,7 +259,7 @@ _read_shapes := {
 	"security/policies/global/policy/0/name": {"number", "string"},
 	"security/policies/global/policy/0/then": {"empty object", "flag", "object"},
 	"security/policies/global/policy/0/then/log/0": {"number", "object", "string"},
-	"security/policies/global/policy/0/then/log": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/policies/global/policy/0/then/log": {"empty object", "flag", "object", "true"},
 	"security/policies/policy": {"empty array", "array"},
 	"security/policies/policy/0": {"object"},
 	"security/policies/policy/0/name": {"number", "string"},
@@ -263,7 +272,7 @@ _read_shapes := {
 	"security/policies/policy/0/policy/0/match/source-identity/0": {"string"},
 	"security/policies/policy/0/policy/0/then": {"empty object", "flag", "object"},
 	"security/policies/policy/0/policy/0/then/log/0": {"number", "object", "string"},
-	"security/policies/policy/0/policy/0/then/log": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/policies/policy/0/policy/0/then/log": {"empty object", "flag", "object", "true"},
 	"security/policies/policy/0/to-zone-name": {"string"},
 	"security/screen": {"empty object", "flag", "object"},
 	"security/screen/ids-option": {"empty array", "array"},
@@ -276,7 +285,7 @@ _read_shapes := {
 	"security/zones/security-zone/0/host-inbound-traffic/system-services": {"empty array", "array"},
 	"security/zones/security-zone/0/host-inbound-traffic/system-services/0": {"object"},
 	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except/0": {"number", "object", "string"},
-	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "true"},
 	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
 	"security/zones/security-zone/0/interfaces": {"empty array", "array"},
 	"security/zones/security-zone/0/interfaces/0": {"object"},
@@ -285,26 +294,26 @@ _read_shapes := {
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services": {"empty array", "array"},
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0": {"object"},
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except/0": {"number", "object", "string"},
-	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "true"},
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
 	"security/zones/security-zone/0/name": {"number", "string"},
 	"security/zones/security-zone/0/screen": {"string"},
 	"system": {"empty object", "flag", "object"},
 	"system/services": {"empty object", "flag", "object"},
 	"system/services/dhcp/0": {"number", "object", "string"},
-	"system/services/dhcp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/dhcp": {"empty object", "flag", "object", "true"},
 	"system/services/dhcp-local-server/0": {"number", "object", "string"},
-	"system/services/dhcp-local-server": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/dhcp-local-server": {"empty object", "flag", "object", "true"},
 	"system/services/dns/0": {"number", "object", "string"},
-	"system/services/dns": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/dns": {"empty object", "flag", "object", "true"},
 	"system/syslog": {"empty object", "flag", "object"},
 	"system/syslog/file": {"empty array", "array"},
 	"system/syslog/file/0": {"object"},
 	"system/syslog/file/0/name": {"number", "string"},
 	"system/syslog/file/0/contents": {"empty array", "array"},
 	"system/syslog/file/0/contents/0": {"object"},
-	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "object", "true"},
-	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "true"},
+	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "true"},
 	"system/syslog/file/0/contents/0/name": {"number", "string"},
 	"system/syslog/file/0/match": {"string"},
 	"system/syslog/file/0/match-strings": {"empty array", "array", "string"},

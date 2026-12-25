@@ -102,8 +102,8 @@ def _router():
             extra += importlib.import_module(f"juniper_rtr_router_{p}").HELPERS
         except (ModuleNotFoundError, AttributeError):
             pass
-    from juniper_rtr_common import apply_feature_na
-    rules = apply_feature_na(rules, ROUTER_FEATURE_NA)
+    from juniper_rtr_common import apply_feature_na, typed_decls
+    rules = typed_decls(apply_feature_na(rules, ROUTER_FEATURE_NA))
     return {"pkg": "juniper_router_rtr", "platform": "Juniper Router (RTR)", "domains": "[network]",
             "helpers": RT_FILTERS + RT_ROUTING + extra, "rules": rules, "base": rtr_base(), "probes": probes,
             "partial_exempt": [s for s, r in rules.items() if r.get("partial_exempt")],

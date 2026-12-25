@@ -5,15 +5,6 @@
 #   framework: stig_juniper_ex_switches_ndm
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 55
-#     cited: 55
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_ex_switches_ndm.core
 
 # DISA STIG — Juniper EX Series Switches Network Device Management Security Technical Implementation Guide
@@ -154,6 +145,15 @@ _empty_row(pattern, x) if {
 	endswith(pattern, "/0")
 }
 
+# a key of digits only is no Junos statement (a YANG identifier begins with a letter or "_", RFC 7950 section 6.2): an
+# object keyed "0", "1" ... is a list or a value written as an object, which no rule reads as what it stands for
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, _, x] in _read_containers
+	is_object(x)
+	some k in object.keys(x)
+	regex.match(`^[0-9]+$`, k)
+}
+
 _ident_ok(v) if {
 	is_string(v)
 	v != ""
@@ -240,7 +240,7 @@ _read_shapes := {
 	"chassis/disk-partition/0/level": {"empty array", "array"},
 	"chassis/disk-partition/0/level/0": {"object"},
 	"chassis/disk-partition/0/level/0/free-space": {"empty object", "flag", "object"},
-	"chassis/disk-partition/0/level/0/free-space/percent": {"empty object", "flag", "object", "true"},
+	"chassis/disk-partition/0/level/0/free-space/percent": {"empty object", "flag", "true"},
 	"chassis/disk-partition/0/level/0/free-space/thres-free": {"number", "string"},
 	"chassis/disk-partition/0/level/0/free-space/value": {"number", "string"},
 	"chassis/disk-partition/0/level/0/name": {"number", "string"},
@@ -301,28 +301,28 @@ _read_shapes := {
 	"snmp/v3/usm/local-engine/user/0": {"object"},
 	"snmp/v3/usm/local-engine/user/0/name": {"number", "string"},
 	"snmp/v3/usm/local-engine/user/0/authentication-md5/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-md5": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-md5": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-none/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-none": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-none": {"empty object", "flag", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha224/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha224": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha224": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha256/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha256": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha256": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha384/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha384": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha384": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha512/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/remote-engine/0": {"number", "object", "string"},
-	"snmp/v3/usm/remote-engine": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/remote-engine": {"array", "number", "object", "string"},
 	"system": {"empty object", "flag", "object"},
 	"system/archival": {"empty object", "flag", "object"},
 	"system/archival/configuration": {"empty object", "flag", "object"},
 	"system/archival/configuration/archive-sites": {"empty array", "array"},
 	"system/archival/configuration/archive-sites/0": {"object"},
 	"system/archival/configuration/archive-sites/0/name": {"number", "string"},
-	"system/archival/configuration/transfer-on-commit": {"empty object", "flag", "object", "true"},
+	"system/archival/configuration/transfer-on-commit": {"empty object", "flag", "true"},
 	"system/authentication-order": {"empty array", "array", "string"},
 	"system/authentication-order/0": {"string"},
 	"system/login": {"empty object", "flag", "object"},
@@ -367,7 +367,7 @@ _read_shapes := {
 	"system/radius-server/0": {"object"},
 	"system/radius-server/0/name": {"number", "string"},
 	"system/rng": {"empty object", "flag", "object"},
-	"system/rng/hmac-drbg": {"empty object", "flag", "object", "true"},
+	"system/rng/hmac-drbg": {"empty object", "flag", "true"},
 	"system/root-authentication": {"empty object", "flag", "object"},
 	"system/root-authentication/encrypted-password": {"string"},
 	"system/root-authentication/plain-text-password/0": {"number", "object", "string"},
@@ -376,9 +376,9 @@ _read_shapes := {
 	"system/root-authentication/plain-text-password-value": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services": {"empty object", "flag", "object"},
 	"system/services/finger/0": {"number", "object", "string"},
-	"system/services/finger": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/finger": {"empty object", "flag", "object", "true"},
 	"system/services/ftp/0": {"number", "object", "string"},
-	"system/services/ftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/ftp": {"empty object", "flag", "object", "true"},
 	"system/services/netconf": {"empty object", "flag", "object"},
 	"system/services/netconf/ssh": {"empty object", "flag", "object"},
 	"system/services/netconf/ssh/connection-limit": {"number", "string"},
@@ -400,42 +400,42 @@ _read_shapes := {
 	"system/services/ssh/rate-limit": {"number", "string"},
 	"system/services/ssh/root-login": {"string"},
 	"system/services/telnet/0": {"number", "object", "string"},
-	"system/services/telnet": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/telnet": {"empty object", "flag", "object", "true"},
 	"system/services/tftp-server/0": {"number", "object", "string"},
-	"system/services/tftp-server": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/tftp-server": {"empty object", "flag", "object", "true"},
 	"system/services/web-management": {"empty object", "flag", "object"},
 	"system/services/web-management/http/0": {"number", "object", "string"},
 	"system/services/web-management/http": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/xnm-clear-text/0": {"number", "object", "string"},
-	"system/services/xnm-clear-text": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/xnm-clear-text": {"empty object", "flag", "object", "true"},
 	"system/syslog": {"empty object", "flag", "object"},
 	"system/syslog/archive": {"empty object", "flag", "object"},
-	"system/syslog/archive/no-world-readable": {"empty object", "flag", "object", "true"},
+	"system/syslog/archive/no-world-readable": {"empty object", "flag", "true"},
 	"system/syslog/file": {"empty array", "array"},
 	"system/syslog/file/0": {"object"},
 	"system/syslog/file/0/name": {"number", "string"},
 	"system/syslog/file/0/archive": {"empty object", "flag", "object"},
 	"system/syslog/file/0/archive/world-readable/0": {"number", "object", "string"},
-	"system/syslog/file/0/archive/world-readable": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/syslog/file/0/archive/world-readable": {"empty object", "flag", "true"},
 	"system/syslog/file/0/contents": {"empty array", "array"},
 	"system/syslog/file/0/contents/0": {"object"},
-	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "object", "true"},
-	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "true"},
+	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "true"},
 	"system/syslog/file/0/contents/0/name": {"number", "string"},
 	"system/syslog/file/0/structured-data/0": {"number", "object", "string"},
-	"system/syslog/file/0/structured-data": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/syslog/file/0/structured-data": {"empty object", "flag", "object", "true"},
 	"system/syslog/host": {"empty array", "array"},
 	"system/syslog/host/0": {"object"},
 	"system/syslog/host/0/contents": {"empty array", "array"},
 	"system/syslog/host/0/contents/0": {"object"},
-	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "object", "true"},
-	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "true"},
+	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "true"},
 	"system/syslog/host/0/contents/0/name": {"number", "string"},
 	"system/syslog/host/0/name": {"number", "string"},
 	"system/syslog/host/0/structured-data/0": {"number", "object", "string"},
-	"system/syslog/host/0/structured-data": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/syslog/host/0/structured-data": {"empty object", "flag", "object", "true"},
 	"system/syslog/time-format": {"empty object", "flag", "object"},
-	"system/syslog/time-format/year": {"empty object", "flag", "object", "true"},
+	"system/syslog/time-format/year": {"empty object", "flag", "true"},
 	"system/tacplus-server": {"empty array", "array"},
 	"system/tacplus-server/0": {"object"},
 	"system/tacplus-server/0/name": {"number", "string"},

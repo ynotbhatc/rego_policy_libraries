@@ -146,6 +146,15 @@ _empty_row(pattern, x) if {
 	endswith(pattern, "/0")
 }
 
+# a key of digits only is no Junos statement (a YANG identifier begins with a letter or "_", RFC 7950 section 6.2): an
+# object keyed "0", "1" ... is a list or a value written as an object, which no rule reads as what it stands for
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, _, x] in _read_containers
+	is_object(x)
+	some k in object.keys(x)
+	regex.match(`^[0-9]+$`, k)
+}
+
 _ident_ok(v) if {
 	is_string(v)
 	v != ""
@@ -229,14 +238,14 @@ _read_shapes := {
 	"security": {"empty object", "flag", "object"},
 	"security/alarms": {"empty object", "flag", "object"},
 	"security/alarms/potential-violation": {"empty object", "flag", "object"},
-	"security/alarms/potential-violation/idp": {"empty object", "flag", "object", "true"},
+	"security/alarms/potential-violation/idp": {"empty object", "flag", "true"},
 	"security/idp": {"empty object", "flag", "object"},
 	"security/idp/active-policy": {"string"},
 	"security/idp/custom-attack": {"empty array", "array"},
 	"security/idp/custom-attack/0": {"object"},
 	"security/idp/custom-attack/0/attack-type": {"empty object", "flag", "object"},
 	"security/idp/custom-attack/0/attack-type/anomaly/0": {"number", "object", "string"},
-	"security/idp/custom-attack/0/attack-type/anomaly": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/idp/custom-attack/0/attack-type/anomaly": {"empty object", "flag", "object", "true"},
 	"security/idp/custom-attack/0/name": {"number", "string"},
 	"security/idp/default-policy": {"string"},
 	"security/idp/dynamic-attack-group": {"empty array", "array"},
@@ -251,28 +260,28 @@ _read_shapes := {
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/name": {"number", "string"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/match": {"empty object", "flag", "object"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks": {"empty object", "flag", "object"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attack-groups/0": {"number", "object", "string"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attack-groups": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attack-groups/0": {"number", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attack-groups": {"array", "number", "string"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attacks": {"empty array", "array", "string"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attacks/0": {"string"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/dynamic-attack-groups/0": {"number", "object", "string"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/dynamic-attack-groups": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/dynamic-attack-groups/0": {"number", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/dynamic-attack-groups": {"array", "number", "string"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attack-groups": {"empty array", "array", "string"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attack-groups/0": {"string"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attacks/0": {"number", "object", "string"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attacks": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attacks/0": {"number", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attacks": {"array", "number", "string"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/then": {"empty object", "flag", "object"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/action": {"empty object", "flag", "object"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/action/*/0": {"number", "object", "string"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/action/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/action/*": {"empty object", "flag", "object", "true"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification": {"empty object", "flag", "object"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification/log-attacks": {"empty object", "flag", "object"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification/log-attacks/alert/0": {"number", "object", "string"},
-	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification/log-attacks/alert": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification/log-attacks/alert": {"empty object", "flag", "true"},
 	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/severity": {"string"},
 	"security/idp/security-package": {"empty object", "flag", "object"},
 	"security/idp/security-package/automatic": {"empty object", "flag", "object"},
-	"security/idp/security-package/automatic/enable": {"empty object", "flag", "object", "true"},
+	"security/idp/security-package/automatic/enable": {"empty object", "flag", "true"},
 	"security/policies": {"empty object", "flag", "object"},
 	"security/policies/global": {"empty object", "flag", "object"},
 	"security/policies/global/policy": {"empty array", "array"},
@@ -281,7 +290,7 @@ _read_shapes := {
 	"security/policies/global/policy/0/then": {"empty object", "flag", "object"},
 	"security/policies/global/policy/0/then/permit": {"empty object", "flag", "object"},
 	"security/policies/global/policy/0/then/permit/application-services": {"empty object", "flag", "object"},
-	"security/policies/global/policy/0/then/permit/application-services/idp": {"empty object", "flag", "object", "true"},
+	"security/policies/global/policy/0/then/permit/application-services/idp": {"empty object", "flag", "true"},
 	"security/policies/global/policy/0/then/permit/application-services/idp-policy": {"string"},
 	"security/policies/policy": {"empty array", "array"},
 	"security/policies/policy/0": {"object"},
@@ -293,13 +302,13 @@ _read_shapes := {
 	"security/policies/policy/0/policy/0/then": {"empty object", "flag", "object"},
 	"security/policies/policy/0/policy/0/then/permit": {"empty object", "flag", "object"},
 	"security/policies/policy/0/policy/0/then/permit/application-services": {"empty object", "flag", "object"},
-	"security/policies/policy/0/policy/0/then/permit/application-services/idp": {"empty object", "flag", "object", "true"},
+	"security/policies/policy/0/policy/0/then/permit/application-services/idp": {"empty object", "flag", "true"},
 	"security/policies/policy/0/policy/0/then/permit/application-services/idp-policy": {"string"},
 	"security/policies/policy/0/to-zone-name": {"string"},
 	"security/utm": {"empty object", "flag", "object"},
 	"security/utm/feature-profile": {"empty object", "flag", "object"},
 	"security/utm/feature-profile/anti-virus/0": {"number", "object", "string"},
-	"security/utm/feature-profile/anti-virus": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/utm/feature-profile/anti-virus": {"empty object", "flag", "object", "true"},
 	"security/utm/utm-policy": {"empty array", "array"},
 	"security/utm/utm-policy/0": {"object"},
 	"security/utm/utm-policy/0/name": {"number", "string"},
@@ -1197,7 +1206,7 @@ r_jusx_ip_000004 if {
 	_full
 	_idp_in_force
 	every r in _idp_rules {
-		_str_in(r, ["then", "severity"])
+		_str_in(r, ["then", "severity"]) in {"info", "warning", "minor", "major", "critical"}
 	}
 	count(groups_r_jusx_ip_000004) == 0
 }
