@@ -141,3 +141,12 @@ test_empty_input_section_distribution if {
 	report.section_summary["4"] == 19
 	report.section_summary["5"] == 17
 }
+
+# Validation 2026-12-25: the report states that it is a partial cover.
+test_report_states_partial_scope if {
+	r := data.cis_gke.main.compliance_report with input as compliant_input
+	r.scope == "partial"
+	r.assessed_controls == r.total_controls
+	r.standard_total == null
+	contains(r.scope_note, "Partial cover")
+}

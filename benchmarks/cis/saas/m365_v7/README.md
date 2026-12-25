@@ -1,6 +1,6 @@
 # CIS Microsoft 365 Foundations Benchmark v7.0.0 — Rego Library
 
-**Version:** v1.3
+**Version:** v1.4
 **Benchmark:** CIS Microsoft 365 Foundations Benchmark **v7.0.0** (released 2026-05-20)
 **Coverage:** 144 of 160 recommendations evaluated (90%); the remaining 16
 are each claimed by a named bucket — see [COVERAGE.md](COVERAGE.md)
@@ -17,12 +17,12 @@ labelled.
 | 1 | Microsoft 365 admin center | `cis_m365_v7.admin_center` | `admin_center_validation.rego` |
 | 2 | Microsoft Defender | `cis_m365_v7.defender` | `defender_validation.rego` |
 | 3 | Microsoft Purview | `cis_m365_v7.purview` | `purview_validation.rego` |
-| 4 | Microsoft Intune admin center | — | not evaluated |
+| 4 | Microsoft Intune admin center | `cis_m365_v7.intune` | `intune_validation.rego` |
 | 5 | Microsoft Entra admin center | `cis_m365_v7.entra` | `entra_validation.rego` |
 | 6 | Exchange admin center | `cis_m365_v7.exchange` | `exchange_validation.rego` |
 | 7 | SharePoint admin center | `cis_m365_v7.sharepoint` | `sharepoint_validation.rego` |
-| 8 | Microsoft Teams admin center | — | not evaluated |
-| 9 | Microsoft Fabric | — | not evaluated |
+| 8 | Microsoft Teams admin center | `cis_m365_v7.teams` | `teams_validation.rego` |
+| 9 | Microsoft Fabric | `cis_m365_v7.fabric` | `fabric_validation.rego` |
 
 Note that **SPF, DKIM and DMARC are section 2 (Defender)** controls in
 v7.0.0, not Exchange controls.

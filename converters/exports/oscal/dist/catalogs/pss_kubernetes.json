@@ -1090,7 +1090,7 @@
      },
      {
       "id": "pss_kubernetes-k8s_pss.main-32",
-      "title": "PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level)",
+      "title": "PSS restricted (run-as-nonroot): pod securityContext.runAsNonRoot=%v is not allowed (only true, or unset)",
       "props": [
        {
         "name": "label",
@@ -1116,14 +1116,14 @@
        {
         "id": "pss_kubernetes-k8s_pss.main-32_stmt",
         "name": "statement",
-        "prose": "PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level)"
+        "prose": "PSS restricted (run-as-nonroot): pod securityContext.runAsNonRoot=%v is not allowed (only true, or unset)"
        }
       ],
       "class": "security"
      },
      {
       "id": "pss_kubernetes-k8s_pss.main-33",
-      "title": "PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed",
+      "title": "PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level)",
       "props": [
        {
         "name": "label",
@@ -1149,14 +1149,14 @@
        {
         "id": "pss_kubernetes-k8s_pss.main-33_stmt",
         "name": "statement",
-        "prose": "PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed"
+        "prose": "PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level)"
        }
       ],
       "class": "security"
      },
      {
       "id": "pss_kubernetes-k8s_pss.main-34",
-      "title": "PSS restricted (run-as-user): container %q sets runAsUser=0 (root)",
+      "title": "PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed",
       "props": [
        {
         "name": "label",
@@ -1182,14 +1182,14 @@
        {
         "id": "pss_kubernetes-k8s_pss.main-34_stmt",
         "name": "statement",
-        "prose": "PSS restricted (run-as-user): container %q sets runAsUser=0 (root)"
+        "prose": "PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed"
        }
       ],
       "class": "security"
      },
      {
       "id": "pss_kubernetes-k8s_pss.main-35",
-      "title": "PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile",
+      "title": "PSS restricted (run-as-user): container %q sets runAsUser=0 (root)",
       "props": [
        {
         "name": "label",
@@ -1215,14 +1215,14 @@
        {
         "id": "pss_kubernetes-k8s_pss.main-35_stmt",
         "name": "statement",
-        "prose": "PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile"
+        "prose": "PSS restricted (run-as-user): container %q sets runAsUser=0 (root)"
        }
       ],
       "class": "security"
      },
      {
       "id": "pss_kubernetes-k8s_pss.main-36",
-      "title": "PSS restricted (capabilities): container %q must drop ALL capabilities",
+      "title": "PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile",
       "props": [
        {
         "name": "label",
@@ -1248,14 +1248,14 @@
        {
         "id": "pss_kubernetes-k8s_pss.main-36_stmt",
         "name": "statement",
-        "prose": "PSS restricted (capabilities): container %q must drop ALL capabilities"
+        "prose": "PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile"
        }
       ],
       "class": "security"
      },
      {
       "id": "pss_kubernetes-k8s_pss.main-37",
-      "title": "PSS restricted (capabilities): container %q adds capability %q (only NET_BIND_SERVICE may be added back)",
+      "title": "PSS restricted (capabilities): container %q must drop ALL capabilities",
       "props": [
        {
         "name": "label",
@@ -1280,6 +1280,39 @@
       "parts": [
        {
         "id": "pss_kubernetes-k8s_pss.main-37_stmt",
+        "name": "statement",
+        "prose": "PSS restricted (capabilities): container %q must drop ALL capabilities"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "pss_kubernetes-k8s_pss.main-38",
+      "title": "PSS restricted (capabilities): container %q adds capability %q (only NET_BIND_SERVICE may be added back)",
+      "props": [
+       {
+        "name": "label",
+        "value": "k8s_pss.main#38"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "k8s_pss.main#38"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "k8s_pss.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ce4ee139-cdb9-53a0-b754-66a00ddb6c08",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pss_kubernetes-k8s_pss.main-38_stmt",
         "name": "statement",
         "prose": "PSS restricted (capabilities): container %q adds capability %q (only NET_BIND_SERVICE may be added back)"
        }

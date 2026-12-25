@@ -1,6 +1,9 @@
 # METADATA
-# title: "CIS Kubernetes Benchmark"
+# title: "CIS Kubernetes Benchmark (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis_kubernetes.main
+#   oscal_export: false
 #   class: security
 #   framework: cis_containers
 #   source: cis
@@ -15,6 +18,11 @@
 #     guard: n/a
 #     as_of: v2.4.2
 package cis.kubernetes.master
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/kubernetes/ (CIS Kubernetes Benchmark v2.1.0).
+# No caller found in the compliance, Portal or demos repos, so it is left out of the OSCAL export (oscal_export: false).
 
 import rego.v1
 
@@ -150,30 +158,42 @@ kubelet_certificate_authority_set if {
 # CIS 1.2.7 - the --authorization-mode argument must not be AlwaysAllow
 default authorization_mode_not_always_allow := false
 
+# The kube-apiserver default --authorization-mode is AlwaysAllow, so the flag must be set and AlwaysAllow must not
+# be one of its comma-separated modes (validation 2026-12-25: "Node,AlwaysAllow,RBAC" passed the old text match).
 authorization_mode_not_always_allow if {
+	modes := _flag_values("authorization-mode")
+	count(modes) > 0
+	not "AlwaysAllow" in modes
+}
+
+# Values of a kube-apiserver flag: every --<name>=<v1>,<v2> occurrence, split on commas. Matching a value inside
+# the flag's own argument only, so "--authorization-mode=AlwaysAllow --foo=Node" does not read Node as a mode.
+_flag_values(name) := {v |
 	is_string(input.kube_apiserver_args)
-	not contains(input.kube_apiserver_args, "--authorization-mode=AlwaysAllow")
+	some m in regex.find_all_string_submatch_n(sprintf(`(?:^|\s)--%s=(\S*)`, [name]), input.kube_apiserver_args, -1)
+	some v in split(m[1], ",")
+	v != ""
 }
 
 # CIS 1.2.8 - checked condition — the --authorization-mode argument includes Node
 default authorization_mode_includes_node := false
 
 authorization_mode_includes_node if {
-	regex.match("--authorization-mode=.*Node", input.kube_apiserver_args)
+	"Node" in _flag_values("authorization-mode")
 }
 
 # CIS 1.2.9 - checked condition — the --authorization-mode argument includes RBAC
 default authorization_mode_includes_rbac := false
 
 authorization_mode_includes_rbac if {
-	regex.match("--authorization-mode=.*RBAC", input.kube_apiserver_args)
+	"RBAC" in _flag_values("authorization-mode")
 }
 
 # CIS 1.2.10 - the admission control plugin EventRateLimit must be set
 default admission_control_event_rate_limit := false
 
 admission_control_event_rate_limit if {
-	regex.match("--enable-admission-plugins=.*EventRateLimit", input.kube_apiserver_args)
+	"EventRateLimit" in _flag_values("enable-admission-plugins")
 }
 
 # CIS 1.2.11 - the admission control plugin AlwaysAdmit must be unset
@@ -181,52 +201,52 @@ default admission_control_not_always_admit := false
 
 admission_control_not_always_admit if {
 	is_string(input.kube_apiserver_args)
-	not regex.match("--enable-admission-plugins=.*AlwaysAdmit", input.kube_apiserver_args)
+	not "AlwaysAdmit" in _flag_values("enable-admission-plugins")
 }
 
 # CIS 1.2.12 - the admission control plugin AlwaysPullImages must be set
 default admission_control_always_pull_images := false
 
 admission_control_always_pull_images if {
-	regex.match("--enable-admission-plugins=.*AlwaysPullImages", input.kube_apiserver_args)
+	"AlwaysPullImages" in _flag_values("enable-admission-plugins")
 }
 
 # CIS 1.2.13 - the admission control plugin SecurityContextDeny must be set, if PodSecurityPolicy is not used
 default admission_control_security_context_deny := false
 
 admission_control_security_context_deny if {
-	regex.match("--enable-admission-plugins=.*SecurityContextDeny", input.kube_apiserver_args)
+	"SecurityContextDeny" in _flag_values("enable-admission-plugins")
 }
 
 admission_control_security_context_deny if {
 	# Alternative: PodSecurityPolicy is used
-	regex.match("--enable-admission-plugins=.*PodSecurityPolicy", input.kube_apiserver_args)
+	"PodSecurityPolicy" in _flag_values("enable-admission-plugins")
 }
 
 # CIS 1.2.14 - the admission control plugin ServiceAccount must be set
 default admission_control_service_account := false
 
 admission_control_service_account if {
-	regex.match("--enable-admission-plugins=.*ServiceAccount", input.kube_apiserver_args)
+	"ServiceAccount" in _flag_values("enable-admission-plugins")
 }
 
 admission_control_service_account if {
 	# Default behavior if not explicitly disabled
 	is_string(input.kube_apiserver_args)
-	not regex.match("--disable-admission-plugins=.*ServiceAccount", input.kube_apiserver_args)
+	not "ServiceAccount" in _flag_values("disable-admission-plugins")
 }
 
 # CIS 1.2.15 - the admission control plugin NamespaceLifecycle must be set
 default admission_control_namespace_lifecycle := false
 
 admission_control_namespace_lifecycle if {
-	regex.match("--enable-admission-plugins=.*NamespaceLifecycle", input.kube_apiserver_args)
+	"NamespaceLifecycle" in _flag_values("enable-admission-plugins")
 }
 
 admission_control_namespace_lifecycle if {
 	# Default behavior if not explicitly disabled
 	is_string(input.kube_apiserver_args)
-	not regex.match("--disable-admission-plugins=.*NamespaceLifecycle", input.kube_apiserver_args)
+	not "NamespaceLifecycle" in _flag_values("disable-admission-plugins")
 }
 
 # Aggregate Kubernetes master node compliance

@@ -81,3 +81,45 @@ test_connection_limit_must_be_a_number if {
 	not data.cis.postgresql_14.database_connection_restricted with input as {"postgresql": {"databases": "true"}}
 	not data.cis.postgresql_14.database_connection_restricted with input as {"postgresql": {"databases": null}}
 }
+
+# Validation 2026-12-25: 3.6 truncate on rotation is ON, 3.7 rotation age takes PostgreSQL units,
+# 3.15 verbose only, 3.16 log_hostname OFF, 3.17 the prefix time stamp may be %m or %t.
+test_log_truncate_on_rotation_on_passes_off_fails if {
+	pkg.log_truncate_enabled with input as {"postgresql": {"logging": {"log_truncate_on_rotation": "on"}}}
+	not pkg.log_truncate_enabled with input as {"postgresql": {"logging": {"log_truncate_on_rotation": "off"}}}
+	not pkg.log_truncate_enabled with input as {"postgresql": {"logging": {}}}
+}
+
+test_log_rotation_age_units if {
+	pkg.log_rotation_age_correct with input as {"postgresql": {"logging": {"log_rotation_age": "1d"}}}
+	pkg.log_rotation_age_correct with input as {"postgresql": {"logging": {"log_rotation_age": "60min"}}}
+	pkg.log_rotation_age_correct with input as {"postgresql": {"logging": {"log_rotation_age": "24h"}}}
+	pkg.log_rotation_age_correct with input as {"postgresql": {"logging": {"log_rotation_age": "1440"}}}
+	not pkg.log_rotation_age_correct with input as {"postgresql": {"logging": {"log_rotation_age": "2d"}}}
+	not pkg.log_rotation_age_correct with input as {"postgresql": {"logging": {"log_rotation_age": "0"}}}
+	not pkg.log_rotation_age_correct with input as {"postgresql": {"logging": {"log_rotation_age": "soon"}}}
+}
+
+test_log_error_verbosity_verbose_only if {
+	pkg.log_error_verbosity_correct with input as {"postgresql": {"logging": {"log_error_verbosity": "verbose"}}}
+	not pkg.log_error_verbosity_correct with input as {"postgresql": {"logging": {"log_error_verbosity": "default"}}}
+}
+
+test_log_hostname_off_passes_on_fails if {
+	pkg.log_hostname_correct with input as {"postgresql": {"logging": {"log_hostname": "off"}}}
+	not pkg.log_hostname_correct with input as {"postgresql": {"logging": {"log_hostname": "on"}}}
+	not pkg.log_hostname_correct with input as {"postgresql": {"logging": {}}}
+}
+
+test_log_line_prefix_timestamp_m_or_t if {
+	pkg.log_line_prefix_correct with input as {"postgresql": {"logging": {"log_line_prefix": "%m [%p]: [%l-1] db=%d,user=%u,app=%a,client=%h "}}}
+	pkg.log_line_prefix_correct with input as {"postgresql": {"logging": {"log_line_prefix": "%t [%p] %u@%d "}}}
+	not pkg.log_line_prefix_correct with input as {"postgresql": {"logging": {"log_line_prefix": "[%p] %u@%d "}}}
+	not pkg.log_line_prefix_correct with input as {"postgresql": {"logging": {"log_line_prefix": "%m [%p] %d "}}}
+}
+
+test_report_states_module_numbering if {
+	r := pkg.compliance_report with input as {}
+	r.numbering == "module"
+	endswith(r.benchmark, "(module numbering)")
+}

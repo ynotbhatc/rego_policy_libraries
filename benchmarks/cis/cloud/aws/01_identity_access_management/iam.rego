@@ -1,6 +1,8 @@
 # METADATA
-# title: "CIS Amazon Web Services Foundations Benchmark"
+# title: "CIS Amazon Web Services Foundations Benchmark (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis_aws.main
 #   class: security
 #   framework: cis_cloud
 #   source: cis
@@ -15,6 +17,11 @@
 #     guard: n/a
 #     as_of: v2.4.2
 package cis.aws.iam
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/aws/ (CIS AWS Foundations Benchmark v7.1.0).
+# Still called from the compliance repo (examples, docs or deployment), so it stays in the OSCAL export for now.
 
 import rego.v1
 

@@ -1,6 +1,8 @@
 # METADATA
-# title: "CIS Google Android Benchmark"
+# title: "CIS Google Android Benchmark (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   oscal_export: false
 #   class: security
 #   framework: cis_mobile_devices
 #   source: cis
@@ -15,6 +17,11 @@
 #     guard: n/a
 #     as_of: v2.4.2
 package cis.mobile.android
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: none yet: a module built from the CIS Google Android workbook (as gen_ios_27.py did for iOS) is still to be written.
+# No caller found in the compliance, Portal or demos repos, so it is left out of the OSCAL export (oscal_export: false).
 
 import rego.v1
 

@@ -151,8 +151,10 @@ _percentage := round((_passed * 100000) / _total_controls) / 1000 if _total_cont
 compliance_report := {
 	"framework": "cis_debian_11",
 	"benchmark": "DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README)",
-	"version": "v3.0.0",
+	"version": "derived",
 	"derived": true,
+	"derived_from_version": "v3.0.0",
+	"numbering": "module",
 	"derived_from": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0",
 	"applied_to": "Debian 11",
 	"total_controls": _total_controls,

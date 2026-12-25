@@ -389,10 +389,17 @@ failed_controls := min([_total_controls, count(violations)])
 
 passed_controls := _total_controls - failed_controls
 
+# Partial cover (see the header): the report says so (validation 2026-12-25). `compliant` is the result for the
+# controls this module evaluates, not for the whole benchmark.
 compliance_report := {
 	"framework": "CIS Google GKE Benchmark",
 	"version": "v1.9.0",
 	"compliant": compliant,
+	"scope": "partial",
+	"scope_note": "Partial cover of CIS GKE v1.9.0: the controls of the kubescape cis-gke-v1.9.0 mapping only; section 2 and several ids of the benchmark are not evaluated",
+	"assessed_controls": _total_controls,
+	"standard_total": null,
+	"standard_total_source": "not known: the CIS GKE v1.9.0 text was not available to count",
 	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),

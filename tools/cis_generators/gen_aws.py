@@ -375,7 +375,7 @@ F("2.4", "root", ["account_summary"],
     ["not input.account_summary.AccountAccessKeysPresent == 0"])],
   add("/account_summary/AccountAccessKeysPresent", 1))
 F("2.5", "root", ["account_summary"],
-  [("the root user has no MFA device and still has a password, or the summary fields were not collected", [], ["not root_mfa_ok"])],
+  [("the root user has no MFA device, and it has a password or root access is not managed centrally (2.1.1), or the summary fields were not collected", [], ["not root_mfa_ok"])],
   [add("/account_summary/AccountMFAEnabled", 0), add("/account_summary/AccountPasswordPresent", 1)])
 F("2.8", "minimum length", ["password_policy"],
   [("the password policy sets no minimum length of 14 or more", [], ["not pw_min_length_ok"])],
@@ -509,12 +509,16 @@ F("4.7", "flow logging", ["vpcs", "flow_logs"],
   add("/flow_logs/0/FlowLogStatus", "INACTIVE"))
 for _cid, _kw, _dir in [("4.8", "write events", "write"), ("4.9", "read events", "read")]:
     F(_cid, _kw, ["cloudtrail_trails"],
+      # Account level (validation 2026-12-25): one multi-region trail that logs every S3 object event of the direction
+      # meets the recommendation; the other trails are not judged. The per-trail lines below explain a failure only.
       [("no trail was collected, so no S3 object-level events are recorded", [], ["count(input.cloudtrail_trails) == 0"]),
-       ("trail %s is not a multi-region trail", ['nm(x, "Name")'], [each("cloudtrail_trails"), "not is_true(object.get(x, \"IsMultiRegionTrail\", null))"]),
-       (f"trail %s does not log every S3 object {_dir} event", ['nm(x, "Name")'],
-        [each("cloudtrail_trails"), "trail_selectors_collected(x)", f'not trail_logs_s3(x, "{_dir}")']),
+       (f"no multi-region trail logs every S3 object {_dir} event", [],
+        ["count(input.cloudtrail_trails) > 0", f'not s3_logged_by_account("{_dir}")']),
+       (f"trail %s logs S3 object {_dir} events but is not a multi-region trail", ['nm(x, "Name")'],
+        [f'not s3_logged_by_account("{_dir}")', each("cloudtrail_trails"), "trail_selectors_collected(x)", f'trail_logs_s3(x, "{_dir}")',
+         "not is_true(object.get(x, \"IsMultiRegionTrail\", null))"]),
        ("trail %s: event selectors not collected", ['nm(x, "Name")'],
-        [each("cloudtrail_trails"), "not trail_selectors_collected(x)"])],
+        [f'not s3_logged_by_account("{_dir}")', each("cloudtrail_trails"), "not trail_selectors_collected(x)"])],
       add("/cloudtrail_trails/0/event_selectors", {"AdvancedEventSelectors": []}))
 F("5.16", "security hub", ["regions", "securityhub_hubs"],
   [("no regions were collected, so Security Hub coverage cannot be judged", [], ["count(input.regions) == 0"]),
@@ -1062,10 +1066,15 @@ import data.cis_aws as bench
 
 default compliant := false
 
+# Level 2 is judged only when the engine evaluated it (input.cis_profile.level 2, the default). With level 1 the
+# Level 2 recommendations were left out, so the view is "not evaluated" (l2_evaluated false), never a pass.
 compliant if {{
 	count(object.keys(input)) > 0
+	l2_evaluated
 	count(violations) == 0
 }}
+
+l2_evaluated := bench.level == 2
 
 l2_ids := {{id | some id, r in bench.recommendations; r.level == 2}}
 
@@ -1084,8 +1093,9 @@ compliance_report := {{
 	"l2_controls": count(l2_ids),
 	"l2_violations": count(failing_l2_controls),
 	"l2_compliant": compliant,
+	"l2_evaluated": l2_evaluated,
 	"l2_violation_list": sort([v | some v in violations]),
-	"note": "Level 2 recommendations supplement Level 1. With input.cis_profile.level 1 the engine leaves them out and this view is empty.",
+	"note": "Level 2 recommendations supplement Level 1. With input.cis_profile.level 1 the engine leaves them out: this view is not evaluated and l2_compliant is false.",
 }}
 '''
 
@@ -1225,6 +1235,9 @@ test_l2_view if {
 	g.l2_compliant == true
 	lvl1 := data.cis_aws.l2.compliance_report with input as object.union(green, {"cis_profile": {"level": 1}})
 	lvl1.l2_violations == 0
+	lvl1.l2_evaluated == false
+	lvl1.l2_compliant == false
+	g.l2_evaluated == true
 }
 """.replace("{n2}", str(n2))
 
@@ -1354,7 +1367,16 @@ def logic_tests():
         _case("trail_advanced_narrowed_by_arn_fails", _trail_sel({"AdvancedEventSelectors": [{"Name": "n", "FieldSelectors": [
             {"Field": "eventCategory", "Equals": ["Data"]}, {"Field": "resources.type", "Equals": ["AWS::S3::Object"]},
             {"Field": "resources.ARN", "StartsWith": ["arn:aws:s3:::one/"]}]}]}), ["4.8", "4.9"]),
+        _case("root_without_password_or_mfa_fails_unless_centralized", [add("/account_summary/AccountMFAEnabled", 0),
+              add("/account_summary/AccountPasswordPresent", 0), add("/attest/org_root_access_centralized", False)], ["2.5"]),
+        _case("root_without_password_centralized_passes", [add("/account_summary/AccountMFAEnabled", 0),
+              add("/account_summary/AccountPasswordPresent", 0), add("/attest/org_root_access_centralized", True)], [], ["2.5"]),
         _case("trail_single_region_fails", [add("/cloudtrail_trails/0/IsMultiRegionTrail", False)], ["4.8", "4.9"]),
+        _case("second_single_region_trail_without_selectors_passes", [add("/cloudtrail_trails/-", {
+            "Name": "extra", "IsMultiRegionTrail": False, "event_selectors": {"AdvancedEventSelectors": []}})], [], ["4.8", "4.9"]),
+        _case("second_trail_selectors_unread_passes", [add("/cloudtrail_trails/-", {"Name": "extra", "IsMultiRegionTrail": True})], [], ["4.8", "4.9"]),
+        _case("only_single_region_trail_logs_s3_fails", [add("/cloudtrail_trails/0/IsMultiRegionTrail", False), add("/cloudtrail_trails/-", {
+            "Name": "extra", "IsMultiRegionTrail": True, "event_selectors": {"AdvancedEventSelectors": []}})], ["4.8", "4.9"]),
         _case("kms_aws_managed_key_ignored", [add("/kms_keys/-", {"KeyId": "k2", "region": R, "KeySpec": "SYMMETRIC_DEFAULT",
                                                                   "KeyManager": "AWS", "KeyRotationEnabled": False})], [], ["4.6"]),
         _case("kms_asymmetric_key_ignored", [add("/kms_keys/-", {"KeyId": "k3", "region": R, "KeySpec": "RSA_2048",

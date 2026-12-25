@@ -252,8 +252,24 @@ anonymous_accounts_removed if {
 # CIS 4.2 - MySQL Root Password must be Set
 default root_password_set := false
 
+# MySQL 5.7 and later keep the credential in authentication_string (the password column was removed); a 5.6 row may
+# carry it in password. Every root row must have one, and at least one root row must be collected.
 root_password_set if {
-	count([user | user := input.mysql_users[_]; user.user == "root"; user.password != ""; user.authentication_string != ""]) > 0
+	roots := [user | some user in input.mysql_users; user.user == "root"]
+	count(roots) > 0
+	every user in roots {
+		_root_credential_set(user)
+	}
+}
+
+_root_credential_set(user) if {
+	is_string(user.authentication_string)
+	user.authentication_string != ""
+}
+
+_root_credential_set(user) if {
+	is_string(user.password)
+	user.password != ""
 }
 
 # CIS 4.3 - 'test' Database must be Removed

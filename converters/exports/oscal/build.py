@@ -57,6 +57,16 @@ THIRD_PARTY_REMARKS = {
 }
 
 
+# A deprecated module whose ids are not the benchmark's and that nothing calls carries `oscal_export: false` in its
+# METADATA custom block (validation 2026-12-25, decision 3): it stays in the library but is left out of the catalogs.
+OSCAL_EXCLUDE = re.compile(r"^#\s+oscal_export:\s*false\s*$", re.M)
+
+
+def excluded(e):
+    head = (ROOT / e["file"]).read_text(errors="ignore").split("\npackage ", 1)[0]
+    return bool(OSCAL_EXCLUDE.search(head))
+
+
 def build_catalog(fw, entries, version, stamp, blob):
     """entries: inventory rows for one framework. Controls with the same id across files are merged."""
     fw_tok = token(fw)
@@ -119,7 +129,7 @@ def main():
     a = ap.parse_args()
     version, stamp = version_and_date()
     blob = f"{REPO}/blob/v{version}"
-    inv = inventory(ROOT)
+    inv = [e for e in inventory(ROOT) if not excluded(e)]
     by = {}
     for e in inv:
         by.setdefault(e["framework"], []).append(e)

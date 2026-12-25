@@ -1,6 +1,7 @@
 # METADATA
-# title: "Cis Vcenter 8"
+# title: "Cis Vcenter 8 (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
 #   class: security
 #   framework: cis_vmware
 #   source: cis
@@ -15,6 +16,11 @@
 #     guard: self
 #     as_of: v2.4.2
 package cis_vcenter_8
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: none yet: the library carries no module built from a CIS vCenter benchmark text.
+# Still called from the compliance repo (examples, docs or deployment), so it stays in the OSCAL export for now.
 
 import rego.v1
 
