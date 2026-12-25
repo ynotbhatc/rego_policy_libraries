@@ -60,3 +60,21 @@ test_documented_trust_types_and_directions_are_readable if {
 		}
 	}
 }
+
+# inetOrgPerson is a subclass of user ([MS-ADSC]): an inetOrgPerson administrator is a user account to every rule
+test_a_delegable_inetorgperson_admin_is_open if {
+	f := _status(core.findings, "AD.0005") with input as _with_member("Backup Operators", _member("inetOrgPerson", false))
+	f.status == "Open"
+	not contains(f.detail, "evidence invalid")
+}
+
+test_a_non_delegable_inetorgperson_admin_passes if {
+	f := _status(core.findings, "AD.0005") with input as _with_member("Backup Operators", _member("inetOrgPerson", true))
+	f.status == "Not_a_Finding"
+}
+
+test_an_inetorgperson_admin_outside_protected_users_is_open if {
+	f := _status(core.findings, "AD.0017") with input as _with_member("Backup Operators", _member("inetOrgPerson", true))
+	f.status == "Open"
+	not contains(f.detail, "evidence invalid")
+}

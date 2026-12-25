@@ -368,6 +368,13 @@ def fields_read(m, f, sid, pat):
     return {p[len(pat)] for p in m.ids[f][sid] if len(p) > len(pat) and p[:len(pat)] == pat and p[len(pat)] != ANY}
 
 
+def enum_key(platform, pat):
+    for k in ENUMS:
+        if k[0] == platform and fnmatch.fnmatchcase(name_of(pat).replace("[", "<").replace("]", ">"), k[1].replace("[", "<").replace("]", ">")):
+            return k
+    return None
+
+
 def enum_of(platform, pat):
     """the values the product documents for a text at pat (ENUMS), or None"""
     for (p, glob), (values, _why, *sep) in ENUMS.items():
@@ -504,6 +511,12 @@ def derive(m, f, docs, used, verbose=False):
     kinds, blank = observed(m, f, docs, base)
     jobs = [j for j in cases(m, f, docs, base, kinds)]
     limits, readers, proofs, files, memo, total = {}, {}, {}, m.files, {}, len(jobs)
+    for pat in {p for ps in m.ids[f].values() for p in ps}:   # a documented enumeration holds wherever a rule reads it,
+        values = enum_of(m.name, pat)                          # whatever the tests happen to exercise
+        if values and pat[-1] != TREE:
+            limits.setdefault(pat, {})["enum"] = values
+            readers[pat] = {sid for sid, ps in m.ids[f].items() if any(p[:len(pat)] == pat or pat[:len(p)] == p for p in ps)}
+            m.enum_used.add(enum_key(m.name, pat))
     for rnd in range(6):
         got = m.statuses(f, files, [j[5] for j in jobs]) if jobs else []
         if rnd == 0:                                   # a list of one blank row is damage only where the empty list is Open
@@ -672,6 +685,7 @@ def guard(directory, check=False, verbose=False):
         print(f"evidence_guard {pathlib.Path(directory).name}: SKIPPED (EVIDENCE_GUARD=skip); run evidence_guard.py on it")
         return False
     m = Module(directory)
+    m.enum_used = set()
     docs, used, found, ok = m.inputs(), set(), {}, True
     m.trees = tree_keys(docs)
     for f in m.pkg:
@@ -701,6 +715,12 @@ def guard(directory, check=False, verbose=False):
         if r.returncode:
             print(r.stdout[-3000:])
             raise SystemExit(f"evidence_guard {m.name}: the module's tests fail with the derived guard")
+    for k in ENUMS:
+        if k[0] == m.name and k not in m.enum_used:
+            print(f"evidence_guard {m.name}: the enumeration of {k[1]} matches no place a rule reads")
+            ok = False
+            if not check:
+                raise SystemExit(1)
     for i, a in enumerate(ACCEPTED):
         if a[0] == m.name and i not in used:
             print(f"evidence_guard {m.name}: stale accepted line {a[:4]}")

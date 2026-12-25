@@ -6875,6 +6875,12 @@ _unreadable contains "macos.launchd.print_disabled" if {
 	count(input.macos.launchd.print_disabled) == 0
 }
 
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.AEServer\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.AEServer"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
 _unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]" if {
 	v := input.macos.launchd.print_disabled["com.apple.screensharing"]
 	not type_name(v) in {"string"}
@@ -6894,9 +6900,21 @@ _unreadable contains "macos.launchd.print_disabled[\"com.apple.screensharing\"]"
 	not "com.apple.screensharing" in object.keys(input.macos.launchd.print_disabled)
 }
 
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.smbd\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.smbd"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
+}
+
 _unreadable contains "macos.launchd.print_disabled[\"com.apple.tftpd\"]" if {
 	v := input.macos.launchd.print_disabled["com.apple.tftpd"]
 	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"com.apple.tftpd\"]" if {
+	v := input.macos.launchd.print_disabled["com.apple.tftpd"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
 }
 
 _unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
@@ -6917,6 +6935,12 @@ _unreadable contains "macos.launchd.print_disabled[\"com.apple.uucp\"]" if {
 _unreadable contains "macos.launchd.print_disabled[\"org.apache.httpd\"]" if {
 	v := input.macos.launchd.print_disabled["org.apache.httpd"]
 	not type_name(v) in {"string"}
+}
+
+_unreadable contains "macos.launchd.print_disabled[\"org.apache.httpd\"]" if {
+	v := input.macos.launchd.print_disabled["org.apache.httpd"]
+	is_string(v)
+	not v in {"disabled", "enabled"}
 }
 
 _unreadable contains "macos.launchd.system_loaded" if {
@@ -7178,7 +7202,9 @@ _readers := {
 	"macos.files.policy_banner_paths[]": {"APPL-26-000025"},
 	"macos.files_text.audit_warn_lines[]": {"APPL-26-001031"},
 	"macos.launchd.print_disabled": {"APPL-26-002001", "APPL-26-002006", "APPL-26-002008", "APPL-26-002022", "APPL-26-002038", "APPL-26-002050"},
+	"macos.launchd.print_disabled[\"com.apple.AEServer\"]": {"APPL-26-002022"},
 	"macos.launchd.print_disabled[\"com.apple.screensharing\"]": {"APPL-26-002050"},
+	"macos.launchd.print_disabled[\"com.apple.smbd\"]": {"APPL-26-002001"},
 	"macos.launchd.print_disabled[\"com.apple.tftpd\"]": {"APPL-26-002038"},
 	"macos.launchd.print_disabled[\"com.apple.uucp\"]": {"APPL-26-002006"},
 	"macos.launchd.print_disabled[\"org.apache.httpd\"]": {"APPL-26-002008"},

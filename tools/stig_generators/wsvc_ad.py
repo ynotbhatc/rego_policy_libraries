@@ -318,8 +318,11 @@ _mode_rank := {
 
 _dfl := _mode_rank[input.ad.domain.domain_mode]
 
+# the object classes of a user account: user, and inetOrgPerson, a subclass of user ([MS-ADSC])
+_user_classes := {"user", "inetOrgPerson"}
+
 # user account SIDs in a group (recursive membership as collected); undefined when the group was not collected
-_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class == "user"} if is_array(input.ad.groups[g])
+_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class in _user_classes} if is_array(input.ad.groups[g])
 
 _all_sids(g) := {m.sid | some m in input.ad.groups[g]} if is_array(input.ad.groups[g])
 
@@ -351,7 +354,7 @@ _disjoint(a, b) if count(a & b) == 0
 _privileged_groups := {"Enterprise Admins", "Domain Admins", "Schema Admins", "Administrators", "Account Operators",
 	"Backup Operators", "Server Operators", "Print Operators"} | _srv_groups | _wks_groups
 
-_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class == "user"]
+_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class in _user_classes]
 
 _protected_scope := {"Enterprise Admins", "Domain Admins", "Schema Admins", "Administrators", "Account Operators", "Backup Operators"}
 
@@ -362,7 +365,7 @@ _protected_sids := _all_sids("Protected Users")
 _needs_protected := {m.sid |
 	some g in _protected_scope
 	some m in input.ad.groups[g]
-	m.object_class == "user"
+	m.object_class in _user_classes
 	lower(m.domain) == lower(input.ad.domain.dns_root)
 	not lower(m.sam_account_name) in {lower(s) | some s in input.ad.designations.service_accounts}
 	not lower(m.sam_account_name) in {lower(s) | some s in input.ad.designations.availability_exclusion}
