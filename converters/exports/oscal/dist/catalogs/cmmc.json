@@ -1953,6 +1953,11 @@
        {
         "id": "cmmc-3.3.2_obj.3",
         "name": "assessment-objective",
+        "prose": "evidence invalid - input.audit.privileged_command_rules[%d] is not an audit rule (got %s)"
+       },
+       {
+        "id": "cmmc-3.3.2_obj.4",
+        "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
       ],
@@ -2188,10 +2193,15 @@
        {
         "id": "cmmc-3.3.7_obj.2",
         "name": "assessment-objective",
-        "prose": "Time synchronization service (chronyd/ntpd) is not active"
+        "prose": "evidence invalid - input.audit.ntp_servers[%d] is not a time source name (got %s)"
        },
        {
         "id": "cmmc-3.3.7_obj.3",
+        "name": "assessment-objective",
+        "prose": "Time synchronization service (chronyd/ntpd) is not active"
+       },
+       {
+        "id": "cmmc-3.3.7_obj.4",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -2279,20 +2289,25 @@
        {
         "id": "cmmc-3.3.9_obj.1",
         "name": "assessment-objective",
-        "prose": "'%v' manages audit logging but is not in the organisation-defined subset of privileged users"
+        "prose": "evidence invalid - input.org_defined.audit_logging_managers[%d] is not a user name (got %s)"
        },
        {
         "id": "cmmc-3.3.9_obj.2",
         "name": "assessment-objective",
-        "prose": "Audit log management is not restricted to privileged users"
+        "prose": "'%v' manages audit logging but is not in the organisation-defined subset of privileged users"
        },
        {
         "id": "cmmc-3.3.9_obj.3",
         "name": "assessment-objective",
-        "prose": "No designated privileged users for audit management"
+        "prose": "Audit log management is not restricted to privileged users"
        },
        {
         "id": "cmmc-3.3.9_obj.4",
+        "name": "assessment-objective",
+        "prose": "No designated privileged users for audit management"
+       },
+       {
+        "id": "cmmc-3.3.9_obj.5",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }

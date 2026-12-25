@@ -1432,7 +1432,11 @@ names_a_role(roles) if {
 
 support_role_attached if names_a_role(input.support_policy_entities.PolicyRoles)
 
-live(i) if lower(object.get(object.get(i, "State", {}), "Name", "")) != "terminated"
+# An instance is out of scope only when its state reads "terminated". A State that is not an object, or a Name that
+# is not a text, cannot say so: the instance is judged (2026-12-25; it used to drop out of 2.16 and 6.7).
+live(i) if not _terminated(i)
+
+_terminated(i) if lower(i.State.Name) == "terminated"
 
 profile_has_role(arn) if {
 	some p in input.iam_instance_profiles
@@ -1594,6 +1598,10 @@ source_arn_ok(r, s) if {
 strength_on(v) if upper(v) in {"LOW", "MEDIUM", "HIGH"}
 
 harmful_types := {"HATE", "INSULTS", "SEXUAL", "VIOLENCE", "MISCONDUCT"}
+
+# GuardrailContentFilter.type in the Bedrock API reference: a closed set. Any other text is no filter the harmful
+# categories can be matched against.
+bedrock_filter_types := harmful_types | {"PROMPT_ATTACK"}
 
 has_filters(g) if {
 	is_array(g.contentPolicy.filters)
@@ -2030,7 +2038,9 @@ _statement_readable(s, blocks) if {
 
 _block_readable(b, v) if {
 	b in {"Resource", "NotResource"}
-	_values(v, `\S`)
+
+	# IAM takes "*" or an ARN here (IAM JSON policy reference, Resource): any other text names no resource
+	_values(v, `^(\*|arn:\S+)$`)
 }
 
 _block_readable(b, "*") if b in {"Principal", "NotPrincipal"}
@@ -3524,6 +3534,15 @@ _messages contains sprintf("7.2.4: Guardrails apply content and prompt-attack fi
 	some x in input.bedrock_guardrails
 	some f in x.contentPolicy.filters
 	not has_str(f, "type")
+}
+
+_messages contains sprintf("7.2.4: Guardrails apply content and prompt-attack filtering — guardrail %s: a content filter has type %s, which is not a Bedrock content filter type (HATE, INSULTS, SEXUAL, VIOLENCE, MISCONDUCT, PROMPT_ATTACK)", [nm(x, "name"), f.type]) if {
+	_in_scope("7.2.4")
+	_ev_7_2_4
+	some x in input.bedrock_guardrails
+	some f in x.contentPolicy.filters
+	has_str(f, "type")
+	not upper(f.type) in bedrock_filter_types
 }
 
 _messages contains sprintf("7.2.4: Guardrails apply content and prompt-attack filtering — guardrail %s leaves %s unfiltered on input or output", [nm(x, "name"), f.type]) if {

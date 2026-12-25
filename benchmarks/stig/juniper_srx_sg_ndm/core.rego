@@ -3448,6 +3448,7 @@ r_jusx_dm_000115 if {
 
 r_jusx_dm_000115 if {
 	count(missing_r_jusx_dm_000115) == 0
+	count(_local_users) > 0
 	input.attest.additional_local_accounts_documented == true
 }
 
@@ -3468,7 +3469,7 @@ else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000115", 
 
 else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000115", concat(", ", sort([g | some g in groups_r_jusx_dm_000115]))]) if count(groups_r_jusx_dm_000115) > 0
 
-else := "JUSX-DM-000115: check failed — exactly one account with an authentication stanza, or the additional local accounts documented (attested)"
+else := "JUSX-DM-000115: check failed — exactly one account with an authentication stanza, or at least one and the additional local accounts documented (attested)"
 
 finding_r_jusx_dm_000115 := {
 	"vuln_id": "V-223215",

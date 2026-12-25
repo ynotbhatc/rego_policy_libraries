@@ -100,3 +100,27 @@ test_cra_bridge_good_practice_is_not_met_when_nothing_was_assessed if {
 	floating.good_practice_count == 1
 	floating.good_practice_met == false
 }
+
+# Review 2026-12-25: a present provenance whose source URI or expected prefix cannot be compared was traceable
+# to the bridge, which matched only "does not match".
+_prov(extra) := object.union({"provenance": {"present": true, "build_definition": {"external_parameters": {"source_uri": "https://github.com/org/repo"}}}, "policy": {"expected_source_uri_prefix": "https://github.com/org/"}}, extra)
+
+_unverifiable_hits(inp) := count([m |
+	some m in data.cra.supply_chain_evidence.violation with input as inp
+	contains(m, "source URI (provenance.build_definition.external_parameters.source_uri) could not be compared")
+])
+
+test_cra_bridge_source_uri_comparable_passes if {
+	_unverifiable_hits(_prov({})) == 0
+}
+
+test_cra_bridge_source_uri_unverifiable_is_a_finding if {
+	every inp in [
+		object.union(_prov({}), {"policy": null}),
+		object.union(_prov({}), {"policy": {"expected_source_uri_prefix": "https://"}}),
+		object.union(_prov({}), {"provenance": {"present": true, "build_definition": "x"}}),
+		object.union(_prov({}), {"provenance": {"present": true, "build_definition": {"external_parameters": {"source_uri": "https://github.com/org/../x"}}}}),
+	] {
+		_unverifiable_hits(inp) == 1
+	}
+}

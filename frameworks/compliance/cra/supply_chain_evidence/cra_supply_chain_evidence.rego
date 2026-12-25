@@ -6,7 +6,7 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 14
+#     checks: 15
 #     cited: 6
 #     density: sized
 #     basis: size
@@ -183,6 +183,22 @@ violation contains msg if {
 violation contains msg if {
 	slsa_finding("Provenance: Build source URI does not match")
 	msg := "CRA Annex VII(2)(c) (via SLSA): Build provenance source URI does not match the expected repository — traceability of the technical documentation chain is broken"
+}
+
+# The same check, reached through evidence that cannot be compared: SLSA reports the source URI missing from a
+# present provenance, the expected prefix not set, or either value unusable. Until 2026-12-25 the bridge matched
+# only "does not match", so a provenance without build_definition, or a document without policy, read as traceable.
+_source_unverifiable if slsa_finding("Provenance: Build source URI missing")
+
+_source_unverifiable if slsa_finding("Provenance: policy.expected_source_uri_prefix is not set")
+
+_source_unverifiable if slsa_finding("Provenance: evidence invalid - input.policy.expected_source_uri_prefix is")
+
+_source_unverifiable if slsa_finding("Provenance: evidence invalid - provenance.build_definition.external_parameters.source_uri is")
+
+violation contains msg if {
+	_source_unverifiable
+	msg := "CRA Annex VII(2)(c) (via SLSA): evidence missing: the build provenance source URI (provenance.build_definition.external_parameters.source_uri) could not be compared with the expected repository (policy.expected_source_uri_prefix): one is not sent or not usable, so traceability of the technical documentation chain could not be judged"
 }
 
 # ── Substantial-modification interaction (CRA Art.22) ───────────────────

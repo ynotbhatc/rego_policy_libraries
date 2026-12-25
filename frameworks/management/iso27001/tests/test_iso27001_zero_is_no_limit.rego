@@ -52,3 +52,11 @@ test_an_organization_defined_minimum_of_zero if {
 		not _compliant(module, sprintf("iso27001/org_defined/%s", [name]), 0)
 	}
 }
+
+# 2026-12-25: A.12.6.2 (A.8.19) and A.12.7.1 (A.8.34) were reported and took no part in the verdict.
+test_software_restriction_and_audit_controls_decide_operations_security if {
+	_compliant("operations_security", "software_restriction/code_signing_required", true)
+	not _compliant("operations_security", "software_restriction/code_signing_required", false)
+	not _compliant("operations_security", "audit_controls/scope_controlled", false)
+	not _compliant("operations_security", "audit_controls/logging/audit_log_protected", "true")
+}

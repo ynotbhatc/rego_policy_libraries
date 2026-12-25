@@ -171,6 +171,19 @@ the supply-chain substrate.
   is not a finding; the key must be sent.
 - **CIS FortiGate 4.5.x:** an application entry without `action` is read with FortiOS' default, block.
 - CIS Azure 5.4 and 7.2.2, CIS OPNsense rules without an action, CIS MCP Server 7.2.2, CIS VyOS SSH settings, CIS RHEL 9 1.4.5.
+- **CRA supply chain (Annex VII(2)(c)):** a provenance whose source URI or the expected prefix (`policy.expected_source_uri_prefix`)
+  is missing or unusable is a finding. Only a URI that did not match was reported.
+- **CIS AWS 2.14, 2.16, 6.7, 7.2.4:** an instance whose `State` cannot be read is judged, not skipped. A policy `Resource` must
+  be `*` or an ARN. A guardrail filter type outside the Bedrock list is a finding.
+- **CIS Kubernetes 3.2.1:** every audit policy rule needs a `level` (None, Metadata, Request, RequestResponse). A null or
+  text row counted as a rule.
+- **CMMC 3.3.2 and 3.3.7:** a null, object or blank row in `audit.privileged_command_rules` or `audit.ntp_servers` is a finding.
+- **ISO/IEC 27001 operations security:** A.12.6.2 (`software_restriction`) and A.12.7.1 (`audit_controls`) now count in
+  `compliant`. Callers must send both. Before, they were only reported.
+- **STIG Juniper router and EX RTR:** a PIM neighbor-policy needs a policy that accepts with some term. A routing key
+  chain counts only when every key has a secret. **SRX NDM JUSX-DM-000115:** the attestation needs at least one local account.
+- **STIG Office 365 ProPlus:** an installed program whose Office executable names another application (`winword.exe`
+  labelled `banana`) is unreadable evidence.
 
 - **Exports:** no control id is gone. The numbered ids of generic evidence messages in `cis_oci`, `cis_opnsense` and `cis_vyos`
   (`cis_oci.main#4` and later) moved by one or two places. The check count is 34,586.

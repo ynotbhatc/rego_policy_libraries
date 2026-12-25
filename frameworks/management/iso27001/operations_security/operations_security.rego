@@ -360,13 +360,17 @@ logging_monitoring if {
 	clock_synchronization
 }
 
+# A.12.6.2 (2022: A.8.19) and A.12.7.1 (2022: A.8.34) are controls this module names; until 2026-12-25 they were
+# reported in compliance_details and took no part in the verdict, so their facts could say anything.
 compliant if {
 	operational_procedures
 	malware_protection
 	backup_management
 	logging_monitoring
 	software_installation_control
+	software_restriction
 	vulnerability_management
+	audit_controls
 }
 
 # Detailed compliance reporting

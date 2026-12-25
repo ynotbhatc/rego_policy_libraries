@@ -250,6 +250,20 @@ _gate_all_true(c, name) if {
 	every v in vals { v == "true" }
 }
 
+# An audit Policy rule must name its level (audit.k8s.io/v1 PolicyRule.level, required): a row that is not an object, or
+# holds no such level, records nothing the check can count (2026-12-25; a null or text row used to count as a rule).
+_audit_levels := {"None", "Metadata", "Request", "RequestResponse"}
+
+_audit_rules_readable if {
+	rules := input.api_server.audit_policy.rules
+	is_array(rules)
+	count(rules) > 0
+	every r in rules {
+		is_object(r)
+		r.level in _audit_levels
+	}
+}
+
 # loopback is 127.0.0.0/8 or ::1; 0.0.0.0 and :: are wildcards
 _loopback_host(h) if regex.match(`^127\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$`, h)
 
@@ -2159,8 +2173,7 @@ default r_3_2_1 := false
 r_3_2_1 if {
 	_nonempty_flag("api_server", "audit-policy-file")
 	input.api_server.audit_policy.kind == "Policy"
-	is_array(input.api_server.audit_policy.rules)
-	count(input.api_server.audit_policy.rules) > 0
+	_audit_rules_readable
 }
 
 default e_3_2_1 := false

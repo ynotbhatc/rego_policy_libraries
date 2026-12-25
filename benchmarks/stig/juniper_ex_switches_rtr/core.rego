@@ -2183,6 +2183,7 @@ _read_shapes := {
 	"security/authentication-key-chains/key-chain/0/key/0": {"object"},
 	"security/authentication-key-chains/key-chain/0/key/0/name": {"number", "string"},
 	"security/authentication-key-chains/key-chain/0/key/0/algorithm": {"string"},
+	"security/authentication-key-chains/key-chain/0/key/0/secret": {"string"},
 	"security/authentication-key-chains/key-chain/0/key/0/start-time": {"string"},
 	"security/authentication-key-chains/key-chain/0/name": {"number", "string"},
 	"security/ipsec": {"empty object", "flag", "object"},
@@ -3863,11 +3864,19 @@ _rt_simple(o) if _str_in(o, ["authentication-type"]) == "simple"
 _rt_fips_tcp_alg := {"hmac-sha-1-96", "aes-128-cmac-96"}
 
 _rt_fips_chain(nm) if {
-	c := _rt_chain_named(nm)
-	ks := _entries_in(c, ["key"])
+	_rt_keyed_chain(nm)
+	every k in _entries_in(_rt_chain_named(nm), ["key"]) {
+		regex.match(`^hmac-sha`, _str_in(k, ["algorithm"]))
+	}
+}
+
+# a key chain authenticates only with keys that hold a secret: a key without one has nothing to sign with
+# (2026-12-25; a chain counted when it was configured, whatever its keys held)
+_rt_keyed_chain(nm) if {
+	ks := _entries_in(_rt_chain_named(nm), ["key"])
 	count(ks) > 0
 	every k in ks {
-		regex.match(`^hmac-sha`, _str_in(k, ["algorithm"]))
+		_str_in(k, ["secret"]) != ""
 	}
 }
 
@@ -3887,12 +3896,12 @@ _rt_ospf_fips(i) if _rt_fips_chain(_str_in(i, ["authentication", "keychain"]))
 
 _rt_tcp_fips(s) if {
 	_str_in(s, ["authentication-algorithm"]) in _rt_fips_tcp_alg
-	_rt_chain_named(_str_in(s, ["authentication-key-chain"]))
+	_rt_keyed_chain(_str_in(s, ["authentication-key-chain"]))
 }
 
 _rt_bgp_fips(x) if {
 	_rt_eff(x, "authentication-algorithm") in _rt_fips_tcp_alg
-	_rt_chain_named(_rt_eff(x, "authentication-key-chain"))
+	_rt_keyed_chain(_rt_eff(x, "authentication-key-chain"))
 }
 
 _rt_isis_lv_fips(x, lv) if _rt_isis_lv_off(x, lv)
@@ -4790,11 +4799,14 @@ _rt_pim_if_ok(e) if {
 	_rt_norm(n) == _rt_norm(_name(e))
 }
 
+# every named policy is configured and accepts by some term: a policy without an accept action (a term with no then)
+# selects no neighbor, and PIM keeps its default for every neighbor (2026-12-25; it used to pass on existence)
 _rt_pim_nbr_pol(e) if {
 	pols := _rt_items(e, ["neighbor-policy"])
 	count(pols) > 0
 	every nm in pols {
-		_rt_policy(nm)
+		some t in _rt_pterms(_rt_policy(nm))
+		_rt_paccept(t)
 	}
 }
 

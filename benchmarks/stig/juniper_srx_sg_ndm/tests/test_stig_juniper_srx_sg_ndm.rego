@@ -1712,6 +1712,12 @@ test_r_jusx_dm_000115_fail_1 if {
 	regex.match("check failed|evidence invalid", f.detail)
 }
 
+test_r_jusx_dm_000115_fail_2 if {
+	f := juniper_srx_sg_ndm.core.finding_r_jusx_dm_000115 with input as json.remove(green_fixture, ["config/system/login/user"]) with juniper_srx_sg_ndm.core._config_readable as true
+	f.status == "Open"
+	regex.match("check failed|evidence invalid", f.detail)
+}
+
 test_r_jusx_dm_000115_evidence_missing_1 if {
 	f := juniper_srx_sg_ndm.core.finding_r_jusx_dm_000115 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_ndm.core._config_readable as true
 	f.status == "Open"

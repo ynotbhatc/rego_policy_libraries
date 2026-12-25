@@ -1176,8 +1176,10 @@ def srx_rules():
         "JUSX-DM-000115": OR(M([["count(_local_users) == 1"]], "x",
                                [S("system.login.user.remote-auditor.authentication", {"encrypted-password": "$6$x"})],
                                reads="system.login.user[].authentication"),
-                             A("additional_local_accounts_documented", "x"),
-                             expect="exactly one account with an authentication stanza, or the additional local accounts documented (attested)",
+                             # the attestation documents accounts beyond the account of last resort: with no local
+                             # account there is none to document (2026-12-25; it passed with every user removed)
+                             MA(M([["count(_local_users) > 0"]], "x", []), "additional_local_accounts_documented", "x"),
+                             expect="exactly one account with an authentication stanza, or at least one and the additional local accounts documented (attested)",
                              kind="machine"),
         "JUSX-DM-000124": M([[f"count(_strs({P(SSH + '.macs')})) > 0"]], "system services ssh macs must be configured",
                             [D(f"{SSH}.macs"), S(f"{SSH}.macs", [])], reads="system.services.ssh.macs"),
@@ -1246,7 +1248,8 @@ def srx_rules():
     noatt = lambda key: (lambda g: {**g, "attest": {**g.get("attest", {}), key: False}})
     r["JUSX-DM-000099"]["bads"] = [seq(D("snmp.v3.notify-filter"), noatt("component_addition_alert_by_other_method"))]
     r["JUSX-DM-000115"]["bads"] = [seq(S("system.login.user.remote-auditor.authentication", {"encrypted-password": "$6$x"}),
-                                       noatt("additional_local_accounts_documented"))]
+                                       noatt("additional_local_accounts_documented")),
+                                   D("system.login.user")]
     return r
 
 

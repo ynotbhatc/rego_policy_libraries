@@ -373,6 +373,36 @@ test_terminated_instance_ignored if {
 	not _has_id(vs, "6.7")
 }
 
+test_unreadable_instance_state_is_judged if {
+	inp := json.patch(green, [{"op": "add", "path": "/ec2_instances/0/State", "value": "unreadable"}, {"op": "add", "path": "/ec2_instances/0/IamInstanceProfile", "value": null}])
+	vs := b.violations with input as inp
+	_has_id(vs, "2.16")
+}
+
+test_unreadable_state_name_is_judged if {
+	inp := json.patch(green, [{"op": "add", "path": "/ec2_instances/0/State", "value": {"Name": null}}, {"op": "add", "path": "/ec2_instances/0/IamInstanceProfile", "value": null}])
+	vs := b.violations with input as inp
+	_has_id(vs, "2.16")
+}
+
+test_guardrail_unknown_filter_type_fails if {
+	inp := json.patch(green, [{"op": "add", "path": "/bedrock_guardrails/0/contentPolicy/filters/0/type", "value": "banana"}])
+	vs := b.violations with input as inp
+	_has_id(vs, "7.2.4")
+}
+
+test_policy_resource_not_an_arn_fails if {
+	inp := json.patch(green, [{"op": "add", "path": "/iam_policies/0/DefaultVersionDocument/Statement/0/Resource", "value": "banana"}])
+	vs := b.violations with input as inp
+	_has_id(vs, "2.14")
+}
+
+test_policy_resource_arn_passes if {
+	inp := json.patch(green, [{"op": "add", "path": "/iam_policies/0/DefaultVersionDocument/Statement/0/Resource", "value": "arn:aws:s3:::app-data/*"}])
+	vs := b.violations with input as inp
+	not _has_id(vs, "2.14")
+}
+
 test_instance_profile_without_role if {
 	inp := json.patch(green, [{"op": "add", "path": "/iam_instance_profiles/0/Roles", "value": []}])
 	vs := b.violations with input as inp

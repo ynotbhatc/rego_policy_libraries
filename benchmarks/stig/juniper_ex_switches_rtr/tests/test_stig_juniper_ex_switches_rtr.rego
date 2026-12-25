@@ -5038,6 +5038,12 @@ test_r_juex_rt_000300_fail_4 if {
 	regex.match("check failed|evidence invalid", f.detail)
 }
 
+test_r_juex_rt_000300_fail_5 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000300 with input as object.union(green_fixture, {"config": {"security": {"authentication-key-chains": {"key-chain": [{"name": "BGP_KEY", "key": [{"name": 1, "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "BGP_KEY2", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "BGP_KEY3", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "LDP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "ISIS_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}]}]}}}}) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	regex.match("check failed|evidence invalid", f.detail)
+}
+
 test_r_juex_rt_000300_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000300 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"

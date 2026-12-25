@@ -1029,8 +1029,21 @@ programs_valid if {
 		nonempty_string(p.application)
 		is_string(p.executable)
 		endswith(lower(p.executable), ".exe")
+		app_matches_executable(p)
 	}
 }
+
+# The executable of an Office application names it: an entry whose executable is one of these and whose application
+# is another name is mislabelled, and the per-application keys would be looked up under the wrong name (2026-12-25).
+office_executables := {
+	"msaccess.exe": "access", "excel.exe": "excel", "infopath.exe": "infopath", "outlook.exe": "outlook",
+	"powerpnt.exe": "powerpoint", "winproj.exe": "project", "mspub.exe": "publisher", "visio.exe": "visio",
+	"winword.exe": "word", "onenote.exe": "onenote",
+}
+
+app_matches_executable(p) if not lower(p.executable) in object.keys(office_executables)
+
+app_matches_executable(p) if lower(trim_space(p.application)) == office_executables[lower(p.executable)]
 
 # "Disable UI extending from documents and templates" names nine applications; each writes its own subkey
 toolbar_apps := {@APPS@}

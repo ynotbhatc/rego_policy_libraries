@@ -112,7 +112,7 @@ cis_amazon_linux_2023.ssh 81
 cis_amazon_linux_2023.sudo 28
 cis_amazon_linux_2023.user_group 37
 cis_arista_eos 104
-cis_aws 427
+cis_aws 432
 cis_aws.l2 1
 cis_aws.main 7
 cis_azure 464
@@ -208,7 +208,7 @@ cis_gcp.main 30
 cis_gcp_foundations 338
 cis_gke.main 57
 cis_juniper_junos 18
-cis_kubernetes 441
+cis_kubernetes 442
 cis_m365.defender 20
 cis_m365.exchange 47
 cis_m365.fabric 4
@@ -527,7 +527,7 @@ cjis.security_awareness_training 4
 cjis.systems_communications_protection 4
 cmmc 60
 cmmc.access_control 30
-cmmc.audit_accountability 15
+cmmc.audit_accountability 17
 cmmc.awareness_training 5
 cmmc.configuration_management 8
 cmmc.identification_authentication 27
@@ -563,7 +563,7 @@ cra.manufacturer_obligations 26
 cra.online_marketplace 19
 cra.oss_steward 9
 cra.substantial_modification 3
-cra.supply_chain_evidence 9
+cra.supply_chain_evidence 11
 cra.technical_documentation 3
 cra.user_information 3
 cra.vulnerability_handling 6
@@ -700,7 +700,7 @@ irs_1075.reporting 4
 irs_1075.restricting_access 4
 irs_1075.secure_storage 4
 iso27001 9
-iso27001.access_control 5
+iso27001.access_control 6
 iso27001.communications_security 2
 iso27001.cryptography 92
 iso27001.main 26
@@ -938,17 +938,17 @@ stig.juniper_ex_switches_l2s 177
 stig.juniper_ex_switches_l2s.core 12
 stig.juniper_ex_switches_ndm 416
 stig.juniper_ex_switches_ndm.core 12
-stig.juniper_ex_switches_rtr 1188
+stig.juniper_ex_switches_rtr 1189
 stig.juniper_ex_switches_rtr.core 12
 stig.juniper_router_ndm 287
 stig.juniper_router_ndm.core 12
-stig.juniper_router_rtr 1042
-stig.juniper_router_rtr.core 12
+stig.juniper_router_rtr 1044
+stig.juniper_router_rtr.core 14
 stig.juniper_srx_sg_alg 115
 stig.juniper_srx_sg_alg.core 12
 stig.juniper_srx_sg_idps 153
 stig.juniper_srx_sg_idps.core 12
-stig.juniper_srx_sg_ndm 369
+stig.juniper_srx_sg_ndm 370
 stig.juniper_srx_sg_ndm.core 13
 stig.juniper_srx_sg_vpn 172
 stig.juniper_srx_sg_vpn.core 12
@@ -965,6 +965,7 @@ stig.ms_sql_2016 3
 stig.ms_sql_2016.core 3
 stig.ms_sql_2016.main 4
 stig.office_365_proplus 14
+stig.office_365_proplus.lib 2
 stig.office_365_proplus.rules_co 267
 stig.office_365_proplus.rules_ex 270
 stig.office_365_proplus.rules_other 154
