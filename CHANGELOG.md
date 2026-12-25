@@ -8,6 +8,51 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: CIS fixes from the 2026-12-25 validation against the published benchmarks
+
+- **CIS PostgreSQL 13, 14, 15:** 3.6 `log_truncate_on_rotation` must be `on` (the rule passed only `off`); 3.7
+  `log_rotation_age` takes PostgreSQL units (`1d`, `60min`, `24h`, a bare number is minutes), at most one day; 3.15
+  `log_error_verbosity` must be `verbose`; 3.16 `log_hostname` must be `off` (it passed only `on`); 3.17 the
+  `log_line_prefix` time stamp may be `%m` or `%t`. Hosts that passed 3.6 or 3.16 now fail them, and the reverse.
+- **CIS MySQL 8.0:** 2.9 no longer asks for `NO_AUTO_CREATE_USER`, which MySQL 8.0 removed (GRANT cannot create users; a
+  readable `sql_mode` is still needed); 4.3 passes when `old_passwords` is absent (removed in 5.7.5) or 0; 6.22 reads
+  `binlog_expire_logs_seconds` (1 to 2592000) first and the deprecated `expire_logs_days` only when that is 0 or not sent.
+  The report is labelled "(module numbering)". **Legacy CIS MySQL (`cis.server.mysql`) 4.2** reads `authentication_string`
+  and needs a credential on every root row.
+- **CIS AWS Foundations v7.1.0 4.8 / 4.9** are judged per account: one multi-region trail that logs every S3 object write
+  (read) event passes; other trails are not judged. **2.5:** a root user with no password and no MFA passes only when root
+  access is managed centrally (2.1.1 attested).
+- **CIS Azure Foundations v7.0.0 7.2.2:** every predefined Application Gateway SSL policy dated before
+  `AppGwSslPolicy20220101` is weak (`AppGwSslPolicy20170401S`, TLS 1.1 minimum, passed).
+- **CIS AWS and Azure Level 2 views:** with `cis_profile.level` 1 the Level 2 recommendations are not evaluated, so
+  `l2_compliant` is false and the new `l2_evaluated` is false. It was true.
+- **CIS Microsoft 365 v7.0.0:** 5.2.2.1, 5.2.2.2, 5.2.2.6, 5.2.2.7 and the other MFA checks count a Conditional Access
+  policy as requiring MFA only when MFA (or an authentication strength) is its only grant control or the operator is
+  `AND`; MFA OR a compliant device is not MFA. 1.1.4 is an allowlist: an administrator passes with no licence or only
+  `AAD_PREMIUM` / `AAD_PREMIUM_P2`; any other SKU fails (Business Premium, E1, F1/F3 and others passed). The README
+  lists the Intune, Teams and Fabric modules.
+- **CIS GCP v5.0.0 2.1** needs `ADMIN_READ` as well as `DATA_READ` and `DATA_WRITE` (the audit text names all three);
+  `cis_gcp.main` `violation_count` is the number of violation messages, as in the AWS and Azure reports.
+- **CIS GKE v1.9.0:** the report states that it is a partial cover (`scope`, `scope_note`, `assessed_controls`,
+  `standard_total` null).
+- **Kubernetes Pod Security Standards:** a pod-level `runAsNonRoot` other than true or unset fails Restricted; a container
+  value of null inherits the pod value; only the boolean true counts. Restricted capabilities and seccomp are their own
+  controls, so a pod failing every control reports 18 failed; with `pss_profile: baseline` the report counts 12 controls.
+- **CIS Ubuntu 20.04:** the report is labelled "(module numbering)" with `numbering`, `numbering_note` and
+  `standard_total` 304; `hmac-sha1-etm@openssh.com` is a weak MAC. **Debian 11 (derived):** `version` is `derived`, with
+  `derived_from_version` v3.0.0.
+- **Deprecated (decision 3), ids are not the benchmark's:** `cis.mobile.android`, `cis.kubernetes.master`,
+  `cis.azure.iam` (no caller found: left out of the OSCAL catalogs, `oscal_export: false`), `cis.docker.host`,
+  `cis.aws.iam`, `cis_vcenter_8`, `cis_windows_server_2022_legacy` (still called from the compliance repo: kept in the
+  OSCAL export for now). Each names its replacement. `cis.kubernetes.master` reads `--authorization-mode` and the
+  admission plugin flags as comma lists of the flag's own value: `Node,AlwaysAllow,RBAC` failed to fail, and an absent
+  `--authorization-mode` (default AlwaysAllow) now fails 1.2.7.
+
+What callers must send:
+- MySQL 8.0: `mysql.config.binlog_expire_logs_seconds` (number). `old_passwords` may be left out.
+- Microsoft 365: `grant_controls.operator` on every Conditional Access policy with more than one grant control.
+- AWS: `attest.org_root_access_centralized` true for a member account whose root user has no password and no MFA.
+
 ### Changed — read first: STIG and CIS product modules report evidence they cannot read
 
 - **49 DISA STIG modules derive their guard from their rules** (`tools/stig_generators/evidence_guard.py`): a rule whose

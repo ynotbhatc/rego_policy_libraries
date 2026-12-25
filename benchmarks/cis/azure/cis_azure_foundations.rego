@@ -13,7 +13,7 @@
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 
 package cis_azure
 
@@ -1854,7 +1854,12 @@ gateway_policy_collected(g) if {
 
 weak_ssl_policy(pol) if lower(pol.minProtocolVersion) in {"tlsv1_0", "tlsv1_1"}
 
-weak_ssl_policy(pol) if lower(pol.policyName) in {"appgwsslpolicy20150501", "appgwsslpolicy20170401"}
+# A predefined policy dated before AppGwSslPolicy20220101 allows TLS 1.0 or 1.1 (20150501: TLSv1_0; 20170401 and
+# 20170401S: TLSv1_1); 20220101 and 20220101S are the predefined policies with TLS 1.2 as the minimum.
+weak_ssl_policy(pol) if {
+	m := regex.find_all_string_submatch_n(`^appgwsslpolicy([0-9]{8})s?$`, lower(pol.policyName), 1)[0]
+	to_number(m[1]) < 20220101
+}
 
 _has_policy_values(pol) if {
 	some k in ["policyType", "policyName", "minProtocolVersion", "cipherSuites"]

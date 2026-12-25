@@ -170,8 +170,17 @@ test_sql_instance_without_settings_fails_flag_checks if {
 
 test_inherited_audit_config_satisfies_2_1 if not "2.1" in failing(patched([
 	{"op": "remove", "path": "/iam_policy/auditConfigs"},
-	{"op": "add", "path": "/inherited_audit_configs", "value": [{"service": "allServices", "auditLogConfigs": [{"logType": "DATA_READ"}, {"logType": "DATA_WRITE"}]}]},
+	{"op": "add", "path": "/inherited_audit_configs", "value": [{"service": "allServices", "auditLogConfigs": [{"logType": "ADMIN_READ"}, {"logType": "DATA_READ"}, {"logType": "DATA_WRITE"}]}]},
 ]))
+
+# 2.1 needs ADMIN_READ as well as DATA_READ and DATA_WRITE (validation 2026-12-25)
+test_audit_config_without_admin_read_fails_2_1 if "2.1" in failing(patched([{"op": "replace", "path": "/iam_policy/auditConfigs/0/auditLogConfigs", "value": [{"logType": "DATA_READ"}, {"logType": "DATA_WRITE"}]}]))
+
+# violation_count is the number of violation messages; one control can carry several
+test_violation_count_counts_messages if {
+	r := data.cis_gcp.main.compliance_report with input as {}
+	r.violation_count == count(r.violations)
+}
 
 test_exempted_members_fail_2_1 if "2.1" in failing(patched([{"op": "add", "path": "/iam_policy/auditConfigs/0/auditLogConfigs/1/exemptedMembers", "value": ["user:svc@example.com"]}]))
 

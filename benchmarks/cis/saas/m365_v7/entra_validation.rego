@@ -393,9 +393,24 @@ _strength_defined(p) if {
 	trim_space(id) != ""
 }
 
-requires_mfa(p) if "mfa" in _controls(p)
+# MFA is required only when the user cannot satisfy the policy without it: the grant names mfa or an
+# authentication strength, and either every grant control is required (operator AND) or that is the only grant
+# control. With operator OR and another control (a compliant device, a password change, ...) the other control
+# alone satisfies the policy (validation 2026-12-25). An operator that is missing or unknown is not AND.
+requires_mfa(p) if {
+	_mfa_grant(p)
+	_all_grants_required(p)
+}
 
-requires_mfa(p) if _strength_defined(p)
+_mfa_grant(p) if "mfa" in _controls(p)
+
+_mfa_grant(p) if _strength_defined(p)
+
+_all_grants_required(p) if upper(object.get(p, ["grant_controls", "operator"], "")) == "AND"
+
+_all_grants_required(p) if _grant_count(p) == 1
+
+_grant_count(p) := count(_controls(p)) + count({1 | _strength_defined(p)})
 
 _sif(p) := f if {
 	f := object.get(session(p), "signInFrequency", null)

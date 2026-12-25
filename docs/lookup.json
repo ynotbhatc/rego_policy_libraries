@@ -687,7 +687,7 @@
   },
   {
    "key": "cis_containers",
-   "title": "CIS Docker Benchmark",
+   "title": "CIS Docker Benchmark (deprecated: ids are not the benchmark's)",
    "internal": false,
    "standards": [
     {
@@ -2480,7 +2480,7 @@
   },
   {
    "key": "cis_windows_server_2022",
-   "title": "CIS Microsoft Windows Server 2022 Benchmark v5.0.0",
+   "title": "CIS Microsoft Windows Server 2022 Benchmark v5.0.0 (deprecated: ids are not the benchmark's)",
    "internal": false,
    "standards": [
     {

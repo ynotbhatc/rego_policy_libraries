@@ -69,3 +69,16 @@ test_log_error_verbosity_appropriate_number_type_traps if {
 	not data.cis.server.mysql.log_error_verbosity_appropriate with input as {"mysql_config": {"log_error_verbosity": null}}
 	not data.cis.server.mysql.log_error_verbosity_appropriate with input as {"mysql_config": {"log_error_verbosity": "not-a-number"}}
 }
+
+# Validation 2026-12-25: 4.2 reads authentication_string (MySQL 5.7/8.0 have no password column), every root row.
+test_root_password_authentication_string_passes if {
+	data.cis.server.mysql.root_password_set with input as {"mysql_users": [{"user": "root", "host": "localhost", "authentication_string": "*ABC"}]}
+	data.cis.server.mysql.root_password_set with input as {"mysql_users": [{"user": "root", "host": "localhost", "password": "*ABC"}]}
+}
+
+test_root_password_empty_or_missing_fails if {
+	not data.cis.server.mysql.root_password_set with input as {"mysql_users": [{"user": "root", "host": "localhost", "authentication_string": ""}]}
+	not data.cis.server.mysql.root_password_set with input as {"mysql_users": [{"user": "root", "host": "localhost", "authentication_string": "*ABC"}, {"user": "root", "host": "%", "authentication_string": ""}]}
+	not data.cis.server.mysql.root_password_set with input as {"mysql_users": [{"user": "app", "authentication_string": "*ABC"}]}
+	not data.cis.server.mysql.root_password_set with input as {}
+}

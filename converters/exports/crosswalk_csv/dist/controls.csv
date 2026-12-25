@@ -4385,7 +4385,7 @@ cis_mysql,2.5,cis_mysql-2.5,'symbolic-links' must be turned off,security,cis,dat
 cis_mysql,2.6,cis_mysql-2.6,'secure_file_priv' must be Not Empty,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,2.7,cis_mysql-2.7,checked condition — 'sql_mode' Contains 'STRICT_TRANS_TABLES',security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,2.8,cis_mysql-2.8,checked condition — 'sql_mode' Contains 'ERROR_FOR_DIVISION_BY_ZERO',security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
-cis_mysql,2.9,cis_mysql-2.9,checked condition — 'sql_mode' Contains 'NO_AUTO_CREATE_USER',security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
+cis_mysql,2.9,cis_mysql-2.9,checked condition — GRANT cannot create users implicitly (MySQL 8.0 removed 'NO_AUTO_CREATE_USER'); 'sql_mode' must be readable,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,2.10,cis_mysql-2.10,checked condition — 'sql_mode' Contains 'NO_ENGINE_SUBSTITUTION',security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,2.11,cis_mysql-2.11,checked condition — 'sql_mode' Contains 'ONLY_FULL_GROUP_BY',security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,2.12,cis_mysql-2.12,checked condition — 'sql_mode' Contains 'NO_AUTO_VALUE_ON_ZERO',security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
@@ -4478,7 +4478,7 @@ cis_mysql,6.18,cis_mysql-6.18,required value of 'log_throttle_queries_not_using_
 cis_mysql,6.19,cis_mysql-6.19,Binary Logging must be turned on,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,6.20,cis_mysql-6.20,required value of 'binlog_format' is 'ROW',security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,6.21,cis_mysql-6.21,required value of 'sync_binlog' is 1,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
-cis_mysql,6.22,cis_mysql-6.22,required value of 'expire_logs_days' is 30 or Less,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
+cis_mysql,6.22,cis_mysql-6.22,required value of 'binlog_expire_logs_seconds' (or the deprecated 'expire_logs_days') is 30 days or Less,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,6.23,cis_mysql-6.23,'max_binlog_size' must be populated,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,6.24,cis_mysql-6.24,audit plugin must be Active,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
 cis_mysql,7.1,cis_mysql-7.1,Password Validation Plugin must be Installed and Active,security,cis,database mysql,cis.mysql_8,benchmarks/cis/mysql/cis_mysql_8.rego
@@ -5867,7 +5867,7 @@ cis_postgresql,3.2,cis_postgresql-3.2,the logging collector must be turned on,se
 cis_postgresql,3.3,cis_postgresql-3.3,the log file destination directory must match the approved value,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
 cis_postgresql,3.4,cis_postgresql-3.4,the filename pattern for log files must match the approved value,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
 cis_postgresql,3.5,cis_postgresql-3.5,the log file permissions must match the approved value,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
-cis_postgresql,3.6,cis_postgresql-3.6,log_truncate_on_rotation must be turned off,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
+cis_postgresql,3.6,cis_postgresql-3.6,log_truncate_on_rotation must be turned on,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
 cis_postgresql,3.7,cis_postgresql-3.7,the maximum log file lifetime must match the approved value,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
 cis_postgresql,3.8,cis_postgresql-3.8,the maximum log file size must match the approved value,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
 cis_postgresql,3.9,cis_postgresql-3.9,the appropriate syslog facility must be selected,security,cis,database postgresql,cis.postgresql_13,benchmarks/cis/postgresql/cis_postgresql_13.rego
@@ -6031,7 +6031,7 @@ cis_postgresql,3.2,cis_postgresql-3.2,the logging collector must be turned on,se
 cis_postgresql,3.3,cis_postgresql-3.3,the log file destination directory must match the approved value,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
 cis_postgresql,3.4,cis_postgresql-3.4,the filename pattern for log files must match the approved value,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
 cis_postgresql,3.5,cis_postgresql-3.5,the log file permissions must match the approved value,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
-cis_postgresql,3.6,cis_postgresql-3.6,log_truncate_on_rotation must be turned off,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
+cis_postgresql,3.6,cis_postgresql-3.6,log_truncate_on_rotation must be turned on,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
 cis_postgresql,3.7,cis_postgresql-3.7,the maximum log file lifetime must match the approved value,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
 cis_postgresql,3.8,cis_postgresql-3.8,the maximum log file size must match the approved value,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
 cis_postgresql,3.9,cis_postgresql-3.9,the appropriate syslog facility must be selected,security,cis,database postgresql,cis.postgresql_14,benchmarks/cis/postgresql/cis_postgresql_14.rego
@@ -6199,7 +6199,7 @@ cis_postgresql,3.2,cis_postgresql-3.2,the logging collector must be turned on,se
 cis_postgresql,3.3,cis_postgresql-3.3,the log file destination directory must match the approved value,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
 cis_postgresql,3.4,cis_postgresql-3.4,the filename pattern for log files must match the approved value,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
 cis_postgresql,3.5,cis_postgresql-3.5,the log file permissions must match the approved value,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
-cis_postgresql,3.6,cis_postgresql-3.6,log_truncate_on_rotation must be turned off,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
+cis_postgresql,3.6,cis_postgresql-3.6,log_truncate_on_rotation must be turned on,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
 cis_postgresql,3.7,cis_postgresql-3.7,the maximum log file lifetime must match the approved value,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
 cis_postgresql,3.8,cis_postgresql-3.8,the maximum log file size must match the approved value,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
 cis_postgresql,3.9,cis_postgresql-3.9,the appropriate syslog facility must be selected,security,cis,database postgresql,cis.postgresql_15,benchmarks/cis/postgresql/cis_postgresql_15.rego
@@ -23543,12 +23543,13 @@ pss_kubernetes,k8s_pss.main#28,pss_kubernetes-k8s_pss.main-28,PSS baseline (secc
 pss_kubernetes,k8s_pss.main#29,pss_kubernetes-k8s_pss.main-29,PSS baseline (sysctls): sysctl %q is outside the safe set,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#30,pss_kubernetes-k8s_pss.main-30,PSS restricted (volume-types): volume %q uses disallowed type %q,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#31,pss_kubernetes-k8s_pss.main-31,PSS restricted (privilege-escalation): container %q must explicitly set allowPrivilegeEscalation=false,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
-pss_kubernetes,k8s_pss.main#32,pss_kubernetes-k8s_pss.main-32,PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level),security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
-pss_kubernetes,k8s_pss.main#33,pss_kubernetes-k8s_pss.main-33,PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
-pss_kubernetes,k8s_pss.main#34,pss_kubernetes-k8s_pss.main-34,PSS restricted (run-as-user): container %q sets runAsUser=0 (root),security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
-pss_kubernetes,k8s_pss.main#35,pss_kubernetes-k8s_pss.main-35,PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
-pss_kubernetes,k8s_pss.main#36,pss_kubernetes-k8s_pss.main-36,PSS restricted (capabilities): container %q must drop ALL capabilities,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
-pss_kubernetes,k8s_pss.main#37,pss_kubernetes-k8s_pss.main-37,PSS restricted (capabilities): container %q adds capability %q (only NET_BIND_SERVICE may be added back),security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
+pss_kubernetes,k8s_pss.main#32,pss_kubernetes-k8s_pss.main-32,"PSS restricted (run-as-nonroot): pod securityContext.runAsNonRoot=%v is not allowed (only true, or unset)",security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
+pss_kubernetes,k8s_pss.main#33,pss_kubernetes-k8s_pss.main-33,PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level),security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
+pss_kubernetes,k8s_pss.main#34,pss_kubernetes-k8s_pss.main-34,PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
+pss_kubernetes,k8s_pss.main#35,pss_kubernetes-k8s_pss.main-35,PSS restricted (run-as-user): container %q sets runAsUser=0 (root),security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
+pss_kubernetes,k8s_pss.main#36,pss_kubernetes-k8s_pss.main-36,PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
+pss_kubernetes,k8s_pss.main#37,pss_kubernetes-k8s_pss.main-37,PSS restricted (capabilities): container %q must drop ALL capabilities,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
+pss_kubernetes,k8s_pss.main#38,pss_kubernetes-k8s_pss.main-38,PSS restricted (capabilities): container %q adds capability %q (only NET_BIND_SERVICE may be added back),security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 sap_abap_baseline,sap_abap_baseline.main#1,sap_abap_baseline-sap_abap_baseline.main-1,"SAP-INPUT: unrecognized profile %v — must be one of critical, standard, extended (evaluated as extended)",security,sap,sap erp linux,sap_abap_baseline.main,benchmarks/sap/abap/sap_abap_baseline.rego
 sap_abap_baseline,summary,sap_abap_baseline-summary,,security,sap,sap erp linux,sap_abap_baseline.main,benchmarks/sap/abap/sap_abap_baseline.rego
 sap_abap_baseline,MSGSRV-A_d.1,sap_abap_baseline-MSGSRV-A_d.1,"Profile parameter: ms/acl_info path is maintained (Message Server Security, pointing to access control list file for Message Server (%s)",security,sap,sap erp linux,sap_abap_baseline.main,benchmarks/sap/abap/sap_abap_baseline_checks.rego

@@ -124,7 +124,7 @@ compliance_report := {
 	"failed_controls": _failed,
 	"compliance_percentage": _percentage,
 	"violations": _violations,
-	"violation_count": _failed,
+	"violation_count": count(_violations),
 	"section_results": {
 		"iam": _section(1),
 		"logging": _section(2),

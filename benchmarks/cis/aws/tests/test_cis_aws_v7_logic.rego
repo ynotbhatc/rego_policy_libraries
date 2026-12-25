@@ -347,8 +347,41 @@ test_trail_advanced_narrowed_by_arn_fails if {
 	_has_id(vs, "4.9")
 }
 
+test_root_without_password_or_mfa_fails_unless_centralized if {
+	inp := json.patch(green, [{"op": "add", "path": "/account_summary/AccountMFAEnabled", "value": 0}, {"op": "add", "path": "/account_summary/AccountPasswordPresent", "value": 0}, {"op": "add", "path": "/attest/org_root_access_centralized", "value": false}])
+	vs := b.violations with input as inp
+	_has_id(vs, "2.5")
+}
+
+test_root_without_password_centralized_passes if {
+	inp := json.patch(green, [{"op": "add", "path": "/account_summary/AccountMFAEnabled", "value": 0}, {"op": "add", "path": "/account_summary/AccountPasswordPresent", "value": 0}, {"op": "add", "path": "/attest/org_root_access_centralized", "value": true}])
+	vs := b.violations with input as inp
+	not _has_id(vs, "2.5")
+}
+
 test_trail_single_region_fails if {
 	inp := json.patch(green, [{"op": "add", "path": "/cloudtrail_trails/0/IsMultiRegionTrail", "value": false}])
+	vs := b.violations with input as inp
+	_has_id(vs, "4.8")
+	_has_id(vs, "4.9")
+}
+
+test_second_single_region_trail_without_selectors_passes if {
+	inp := json.patch(green, [{"op": "add", "path": "/cloudtrail_trails/-", "value": {"Name": "extra", "IsMultiRegionTrail": false, "event_selectors": {"AdvancedEventSelectors": []}}}])
+	vs := b.violations with input as inp
+	not _has_id(vs, "4.8")
+	not _has_id(vs, "4.9")
+}
+
+test_second_trail_selectors_unread_passes if {
+	inp := json.patch(green, [{"op": "add", "path": "/cloudtrail_trails/-", "value": {"Name": "extra", "IsMultiRegionTrail": true}}])
+	vs := b.violations with input as inp
+	not _has_id(vs, "4.8")
+	not _has_id(vs, "4.9")
+}
+
+test_only_single_region_trail_logs_s3_fails if {
+	inp := json.patch(green, [{"op": "add", "path": "/cloudtrail_trails/0/IsMultiRegionTrail", "value": false}, {"op": "add", "path": "/cloudtrail_trails/-", "value": {"Name": "extra", "IsMultiRegionTrail": true, "event_selectors": {"AdvancedEventSelectors": []}}}])
 	vs := b.violations with input as inp
 	_has_id(vs, "4.8")
 	_has_id(vs, "4.9")

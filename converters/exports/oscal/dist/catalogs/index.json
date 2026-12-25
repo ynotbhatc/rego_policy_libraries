@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28118,
+ "controls": 28041,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -133,15 +133,15 @@
   {
    "framework": "cis_cloud",
    "file": "catalogs/cis_cloud.json",
-   "controls": 39,
-   "modules": 3,
+   "controls": 15,
+   "modules": 2,
    "uuid": "50a61d2d-64d0-5c1f-a7a2-b27a5e33346e"
   },
   {
    "framework": "cis_containers",
    "file": "catalogs/cis_containers.json",
-   "controls": 37,
-   "modules": 2,
+   "controls": 14,
+   "modules": 1,
    "uuid": "ac2b6459-0833-519b-98fb-2a7bc7883d17"
   },
   {
@@ -231,8 +231,8 @@
   {
    "framework": "cis_mobile_devices",
    "file": "catalogs/cis_mobile_devices.json",
-   "controls": 136,
-   "modules": 2,
+   "controls": 105,
+   "modules": 1,
    "uuid": "f1d31fa3-047a-53e3-a560-2ee8a52a0947"
   },
   {
@@ -1092,7 +1092,7 @@
   {
    "framework": "pss_kubernetes",
    "file": "catalogs/pss_kubernetes.json",
-   "controls": 37,
+   "controls": 38,
    "modules": 1,
    "uuid": "ed0ae5a0-569c-54b8-bc3c-0d7ec8576f57"
   },

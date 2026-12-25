@@ -1,6 +1,9 @@
 # METADATA
-# title: "CIS Microsoft Azure Foundations Benchmark"
+# title: "CIS Microsoft Azure Foundations Benchmark (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis_azure.main
+#   oscal_export: false
 #   class: security
 #   framework: cis_cloud
 #   source: cis
@@ -15,6 +18,11 @@
 #     guard: n/a
 #     as_of: v2.4.2
 package cis.azure.iam
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/azure/ (CIS Microsoft Azure Foundations Benchmark v7.0.0).
+# No caller found in the compliance, Portal or demos repos, so it is left out of the OSCAL export (oscal_export: false).
 
 import rego.v1
 

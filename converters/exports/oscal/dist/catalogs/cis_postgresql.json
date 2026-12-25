@@ -2176,7 +2176,7 @@
      },
      {
       "id": "cis_postgresql-3.6",
-      "title": "log_truncate_on_rotation must be turned off",
+      "title": "log_truncate_on_rotation must be turned on",
       "props": [
        {
         "name": "label",
@@ -2210,17 +2210,17 @@
        {
         "id": "cis_postgresql-3.6_stmt",
         "name": "statement",
-        "prose": "log_truncate_on_rotation must be turned off"
+        "prose": "log_truncate_on_rotation must be turned on"
        },
        {
         "id": "cis_postgresql-3.6_obj.1",
         "name": "assessment-objective",
-        "prose": "log_truncate_on_rotation must be turned off"
+        "prose": "log_truncate_on_rotation must be turned on"
        },
        {
         "id": "cis_postgresql-3.6_obj.2",
         "name": "assessment-objective",
-        "prose": "log_truncate_on_rotation must be turned off"
+        "prose": "log_truncate_on_rotation must be turned on"
        }
       ],
       "class": "security"

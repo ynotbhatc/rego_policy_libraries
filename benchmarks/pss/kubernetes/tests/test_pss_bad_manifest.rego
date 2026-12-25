@@ -122,7 +122,7 @@ test_apparmor_annotation_is_a_baseline_control if {
 	key := "container.apparmor.security.beta.kubernetes.io/app"
 	inp := object.union(json.patch(restricted_pod, [{"op": "add", "path": "/pod/metadata/annotations", "value": {key: "unconfined"}}]), {"pss_profile": "baseline"})
 	main.compliance_report.compliant == false with input as inp
-	main.compliance_report.total_controls == 18 with input as inp
+	main.compliance_report.total_controls == 12 with input as inp
 	some v in main.compliance_report.violations with input as inp
 	startswith(v, "PSS baseline (apparmor): annotation")
 }
@@ -144,4 +144,37 @@ test_unreadable_security_context_fails_baseline if {
 			not _baseline_passes(inp)
 		}
 	}
+}
+
+# Validation 2026-12-25: pod-level runAsNonRoot must be true or unset; a null container value inherits the pod value.
+test_pod_level_run_as_nonroot_false_fails if {
+	inp := json.patch(restricted_pod, [
+		{"op": "replace", "path": "/pod/spec/securityContext/runAsNonRoot", "value": false},
+		{"op": "add", "path": "/pod/spec/containers/0/securityContext/runAsNonRoot", "value": true},
+	])
+	not _passes(inp)
+	_passes(json.patch(inp, [{"op": "remove", "path": "/pod/spec/securityContext/runAsNonRoot"}]))
+}
+
+test_container_run_as_nonroot_null_inherits_pod_true if {
+	inp := json.patch(restricted_pod, [
+		{"op": "add", "path": "/pod/spec/securityContext/runAsNonRoot", "value": true},
+		{"op": "add", "path": "/pod/spec/containers/0/securityContext/runAsNonRoot", "value": null},
+	])
+	_passes(inp)
+	not _passes(json.patch(inp, [{"op": "replace", "path": "/pod/spec/securityContext/runAsNonRoot", "value": "true"}]))
+	not _passes(json.patch(inp, [{"op": "replace", "path": "/pod/spec/containers/0/securityContext/runAsNonRoot", "value": "yes"}]))
+}
+
+# Baseline and restricted capabilities / seccomp are separate controls; a baseline target counts 12 controls.
+test_control_keys_carry_the_profile if {
+	inp := json.patch(restricted_pod, [{"op": "add", "path": "/pod/spec/containers/0/securityContext/capabilities", "value": {"add": ["SYS_ADMIN"]}}])
+	r := main.compliance_report with input as inp
+	r.total_controls == 18
+	r.failed_controls == 2
+	r.passed_controls == 16
+	b := main.compliance_report with input as object.union(inp, {"pss_profile": "baseline"})
+	b.total_controls == 12
+	b.failed_controls == 1
+	b.passed_controls == 11
 }

@@ -6547,7 +6547,7 @@
    {
     "id": "cis_vmware-cis_vcenter_8",
     "class": "rego-module",
-    "title": "Cis Vcenter 8",
+    "title": "Cis Vcenter 8 (deprecated: ids are not the benchmark's)",
     "props": [
      {
       "name": "rego-package",
@@ -7135,7 +7135,7 @@
     },
     {
      "uuid": "b722a89a-5259-5b31-aaef-5c05a1386465",
-     "title": "Cis Vcenter 8",
+     "title": "Cis Vcenter 8 (deprecated: ids are not the benchmark's)",
      "props": [
       {
        "name": "rego-package",

@@ -27,10 +27,15 @@ import data.cis_aws as bench
 
 default compliant := false
 
+# Level 2 is judged only when the engine evaluated it (input.cis_profile.level 2, the default). With level 1 the
+# Level 2 recommendations were left out, so the view is "not evaluated" (l2_evaluated false), never a pass.
 compliant if {
 	count(object.keys(input)) > 0
+	l2_evaluated
 	count(violations) == 0
 }
+
+l2_evaluated := bench.level == 2
 
 l2_ids := {id | some id, r in bench.recommendations; r.level == 2}
 
@@ -49,6 +54,7 @@ compliance_report := {
 	"l2_controls": count(l2_ids),
 	"l2_violations": count(failing_l2_controls),
 	"l2_compliant": compliant,
+	"l2_evaluated": l2_evaluated,
 	"l2_violation_list": sort([v | some v in violations]),
-	"note": "Level 2 recommendations supplement Level 1. With input.cis_profile.level 1 the engine leaves them out and this view is empty.",
+	"note": "Level 2 recommendations supplement Level 1. With input.cis_profile.level 1 the engine leaves them out: this view is not evaluated and l2_compliant is false.",
 }

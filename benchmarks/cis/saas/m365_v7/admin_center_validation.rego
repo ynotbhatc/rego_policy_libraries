@@ -143,15 +143,19 @@ violation contains msg if {
 	msg := sprintf("CIS 1.1.3: %d global admins designated; more than four widens standing privilege beyond what the benchmark permits", [_admin_count])
 }
 
-# CIS 1.1.4 -- administrative accounts use reduced licences.
-BROAD_LICENSE_MARKERS := {"ENTERPRISEPACK", "ENTERPRISEPREMIUM", "SPE_E3", "SPE_E5", "O365_BUSINESS_PREMIUM"}
+# CIS 1.1.4 -- administrative accounts use reduced licences: no licence, or only a Microsoft Entra ID P1 / P2
+# licence (SKU part numbers AAD_PREMIUM, AAD_PREMIUM_P2; Microsoft licensing service plan reference). An allowlist
+# (validation 2026-12-25): any other SKU -- Microsoft 365 / Office 365 E1-E5, Business, F1/F3, Apps, the GCC and
+# no-Teams variants -- carries the productivity surface and is a finding.
+REDUCED_FOOTPRINT_SKUS := {"AAD_PREMIUM", "AAD_PREMIUM_P2"}
 
 violation contains msg if {
 	available("admin_licenses")
 	some a in _admins
 	is_array(a.licenses)
 	some l in a.licenses
-	l.sku_part_number in BROAD_LICENSE_MARKERS
+	is_string(l.sku_part_number)
+	not upper(l.sku_part_number) in REDUCED_FOOTPRINT_SKUS
 	msg := sprintf("CIS 1.1.4: administrative account '%s' holds licenses '%s', which is not a reduced application footprint -- privileged accounts should not carry the full productivity surface", [object.get(a, "user_principal_name", "(unnamed)"), l.sku_part_number])
 }
 
