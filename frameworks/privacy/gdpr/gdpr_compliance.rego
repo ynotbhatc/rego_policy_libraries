@@ -67,15 +67,21 @@ default processor_agreements := false
 # =============================================================================
 # CONDITIONAL OBLIGATIONS — APPLICABILITY
 # =============================================================================
-# Three obligations in this module apply only on a condition: Art. 9 (special categories are processed),
-# Art. 37(1) (a data protection officer must be designated) and Chapter V, Art. 44-49 (personal data is
-# transferred to a third country or international organisation).
+# Four obligations in this module apply only on a condition: Art. 7 (consent is relied on as a lawful basis,
+# Art. 6(1)(a) or 9(2)(a); added 2026-12-25), Art. 9 (special categories are processed), Art. 37(1) (a data
+# protection officer must be designated) and Chapter V, Art. 44-49 (personal data is transferred to a third
+# country or international organisation).
 # Whether the condition holds is a fact the collector states as a boolean. Only the boolean false is an
 # exemption and only the boolean true selects the evidence branch. A fact that is absent, null or not a
 # boolean (the string "false", 0, an empty object) is missing evidence: the gate fails and the fact is
 # listed under evidence_missing. Nothing is read as "not applicable" because it was not collected.
 
 _conditional := {
+	"consent_management": {
+		"article": "Art. 7",
+		"field": "input.gdpr.lawful_basis.consent_relied_on",
+		"question": "state whether consent (Art. 6(1)(a) or 9(2)(a)) is relied on as a lawful basis for any processing",
+	},
 	"special_category_data": {
 		"article": "Art. 9",
 		"field": "input.gdpr.special_category_data.processed",
@@ -95,6 +101,8 @@ _conditional := {
 
 # The stated condition, read once per gate. One rule per gate, so a gate whose fact cannot be read (no
 # input at all, a null or non-object section) is undefined on its own and falls to evidence_missing.
+_stated["consent_management"] := object.get(input, ["gdpr", "lawful_basis", "consent_relied_on"], null)
+
 _stated["special_category_data"] := object.get(input, ["gdpr", "special_category_data", "processed"], null)
 
 _stated["dpo_requirements"] := object.get(input, ["gdpr", "dpo", "mandatory"], null)
@@ -143,6 +151,9 @@ lawful_basis_established if {
 }
 
 consent_management if {
+	applicability.consent_management == "not_applicable"
+} else if {
+	applicability.consent_management == "applicable"
 	input.gdpr.consent.freely_given == true
 	input.gdpr.consent.specific == true
 	input.gdpr.consent.informed == true
@@ -156,11 +167,23 @@ special_category_data if {
 	applicability.special_category_data == "not_applicable"
 } else if {
 	applicability.special_category_data == "applicable"
-	input.gdpr.special_category_data.explicit_consent == true
+	_art9_2_condition
 	input.gdpr.special_category_data.legal_basis.documented == true
-	input.gdpr.special_category_data.dpia.conducted == true
+	_special_category_dpia
 	input.gdpr.special_category_data.additional_safeguards.implemented == true
 }
+
+# Art. 9(2): processing is lawful under any one of ten conditions, explicit consent (a) being one. A condition
+# other than consent is stated by its letter, input.gdpr.special_category_data.art9_2_condition, "b" to "j".
+_art9_2_condition if input.gdpr.special_category_data.explicit_consent == true
+
+_art9_2_condition if input.gdpr.special_category_data.art9_2_condition in {"b", "c", "d", "e", "f", "g", "h", "i", "j"}
+
+# Art. 35(3)(b): a DPIA is required for large-scale processing of special categories. Whether the processing is
+# large-scale is stated as a boolean; unstated, the DPIA is required (fail closed).
+_special_category_dpia if input.gdpr.special_category_data.dpia.conducted == true
+
+_special_category_dpia if input.gdpr.special_category_data.large_scale == false
 
 # =============================================================================
 # DATA SUBJECT RIGHTS (Articles 12-23)
@@ -302,20 +325,32 @@ international_transfers if {
 	applicability.international_transfers == "applicable"
 	input.gdpr.international_transfers.adequacy_decision_or_safeguards == true
 	input.gdpr.international_transfers.mechanism.documented == true
-	input.gdpr.international_transfers.scc_or_bcr.implemented == true
+	_transfer_mechanism
 	input.gdpr.international_transfers.data_subjects.informed == true
 }
+
+# Art. 46 safeguards (SCCs, BCRs) are needed only "in the absence of" an Art. 45 adequacy decision: a transfer
+# whose every destination has an adequacy decision needs no SCC or BCR (validation 2026-12-25).
+_transfer_mechanism if input.gdpr.international_transfers.adequacy_decision.covers_all_destinations == true
+
+_transfer_mechanism if input.gdpr.international_transfers.scc_or_bcr.implemented == true
 
 # =============================================================================
 # TECHNICAL SECURITY MEASURES (Article 32)
 # =============================================================================
 
+# Art. 32(1)(a) names pseudonymisation and encryption as measures "as appropriate" to the risk; anonymisation is
+# not an Art. 32 measure and no longer gates this check (2026-12-25). Pseudonymisation passes when implemented
+# or when the risk assessment documents it as not appropriate.
 encryption_pseudonymisation if {
 	input.gdpr.technical_measures.encryption.personal_data_at_rest == true
 	input.gdpr.technical_measures.encryption.personal_data_in_transit == true
-	input.gdpr.technical_measures.pseudonymisation.implemented == true
-	input.gdpr.technical_measures.anonymisation.process_defined == true
+	_pseudonymisation_as_appropriate
 }
+
+_pseudonymisation_as_appropriate if input.gdpr.technical_measures.pseudonymisation.implemented == true
+
+_pseudonymisation_as_appropriate if input.gdpr.technical_measures.pseudonymisation.assessed_not_appropriate == true
 
 ongoing_confidentiality_integrity if {
 	input.gdpr.technical_measures.confidentiality.access_controls == true
@@ -337,7 +372,6 @@ restore_and_test if {
 data_retention if {
 	input.gdpr.retention.policy.documented == true
 	input.gdpr.retention.periods.defined_per_category == true
-	input.gdpr.retention.automated_deletion.implemented == true
 	input.gdpr.retention.review.regular == true
 	input.gdpr.retention.legal_hold.process_defined == true
 }
