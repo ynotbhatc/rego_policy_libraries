@@ -10,7 +10,7 @@
   "benchmarks/cis/saas/m365_v7/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.cis_m365_v7.admin_licence_allowlist_test._fx",
+ "x-fixture": "data.cis_m365_v7.control_results_test.fixture_compliant",
  "type": "object",
  "properties": {
   "admin_center": {
