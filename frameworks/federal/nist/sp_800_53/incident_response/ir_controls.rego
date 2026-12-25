@@ -6,14 +6,14 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 35
+#     checks: 31
 #     cited: 26
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nist.sp800_53.incident_response
 
 import rego.v1

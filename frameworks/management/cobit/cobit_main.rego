@@ -8,8 +8,11 @@
 #   coverage:
 #     checks: 18
 #     cited: 18
-#     density: sized
-#     basis: size
+#     expected: 40
+#     found: 18
+#     scope: directory
+#     density: sparse
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self

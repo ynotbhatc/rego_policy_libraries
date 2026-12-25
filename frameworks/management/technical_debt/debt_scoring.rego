@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [technical-debt]
 #   coverage:
-#     checks: 172
-#     cited: 172
+#     checks: 162
+#     cited: 162
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package technical_debt.scoring
 
 import rego.v1

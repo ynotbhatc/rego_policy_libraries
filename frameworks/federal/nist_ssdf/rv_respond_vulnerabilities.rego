@@ -6,14 +6,14 @@
 #   source: nist
 #   domains: [us-federal, secure-development]
 #   coverage:
-#     checks: 9
+#     checks: 10
 #     cited: 9
-#     density: section
-#     basis: role
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package nist_ssdf.rv
 
 # NIST SSDF (SP 800-218 v1.1) — Practice Group: Respond to Vulnerabilities (RV)

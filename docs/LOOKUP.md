@@ -320,7 +320,7 @@ python3 policy_lookup.py get pci_dss --ref main --tar pci_dss.tar.gz
 
 | Standard | Version | Key | Entrypoint | Label | Sample |
 |---|---|---|---|---|---|
-| [HITRUST CSF](../frameworks/management/hitrust/)<br><sub>HITRUST Common Security Framework (CSF) v11.3.0</sub> | v11.3.0 | `hitrust` | `data.hitrust.main.compliance_report` | experimental | — |
+| [HITRUST CSF](../frameworks/management/hitrust/)<br><sub>HIPAA-oriented healthcare checks (HITRUST-style) — not an assessment against the HITRUST CSF</sub> | v11.3.0 | `hitrust` | `data.hitrust.main.compliance_report` | experimental | — |
 
 ### HKMA
 

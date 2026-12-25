@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28079,
+ "controls": 28071,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -553,7 +553,7 @@
   {
    "framework": "cyber_essentials",
    "file": "catalogs/cyber_essentials.json",
-   "controls": 33,
+   "controls": 34,
    "modules": 5,
    "uuid": "f6871c7a-7174-586f-866e-45dec384a9c5"
   },
@@ -1001,7 +1001,7 @@
   {
    "framework": "nist_sp_800_172",
    "file": "catalogs/nist_sp_800_172.json",
-   "controls": 141,
+   "controls": 142,
    "modules": 1,
    "uuid": "38575642-590f-58db-a33a-fe16382c38f0"
   },
@@ -1631,7 +1631,7 @@
   {
    "framework": "technical_debt",
    "file": "catalogs/technical_debt.json",
-   "controls": 172,
+   "controls": 162,
    "modules": 1,
    "uuid": "39f22199-30d0-550f-8912-65b485b9af64"
   },

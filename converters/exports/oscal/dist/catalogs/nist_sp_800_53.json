@@ -5105,7 +5105,7 @@
     "controls": [
      {
       "id": "nist_sp_800_53-NIST-CM-1",
-      "title": "Configuration management policy not documented",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -5131,11 +5131,6 @@
        {
         "id": "nist_sp_800_53-NIST-CM-1_stmt",
         "name": "statement",
-        "prose": "Configuration management policy not documented"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-CM-1_obj.1",
-        "name": "assessment-objective",
         "prose": "%s"
        }
       ],
@@ -5143,7 +5138,7 @@
      },
      {
       "id": "nist_sp_800_53-NIST-CM-2",
-      "title": "Baseline configuration not established or maintained for the system",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -5169,11 +5164,6 @@
        {
         "id": "nist_sp_800_53-NIST-CM-2_stmt",
         "name": "statement",
-        "prose": "Baseline configuration not established or maintained for the system"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-CM-2_obj.1",
-        "name": "assessment-objective",
         "prose": "%s"
        }
       ],
@@ -5295,7 +5285,7 @@
      },
      {
       "id": "nist_sp_800_53-NIST-CM-6",
-      "title": "Mandatory configuration settings not documented or applied",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -5321,11 +5311,6 @@
        {
         "id": "nist_sp_800_53-NIST-CM-6_stmt",
         "name": "statement",
-        "prose": "Mandatory configuration settings not documented or applied"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-CM-6_obj.1",
-        "name": "assessment-objective",
         "prose": "%s"
        }
       ],
@@ -5485,7 +5470,7 @@
      },
      {
       "id": "nist_sp_800_53-NIST-CM-11",
-      "title": "User-installed software is not restricted by policy",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -5511,11 +5496,6 @@
        {
         "id": "nist_sp_800_53-NIST-CM-11_stmt",
         "name": "statement",
-        "prose": "User-installed software is not restricted by policy"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-CM-11_obj.1",
-        "name": "assessment-objective",
         "prose": "%s"
        }
       ],
@@ -7622,7 +7602,7 @@
     "controls": [
      {
       "id": "nist_sp_800_53-NIST-IA-1",
-      "title": "evidence missing — input.ia_controls.policy.documented not collected",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -7648,12 +7628,7 @@
        {
         "id": "nist_sp_800_53-NIST-IA-1_stmt",
         "name": "statement",
-        "prose": "evidence missing — input.ia_controls.policy.documented not collected"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-IA-1_obj.1",
-        "name": "assessment-objective",
-        "prose": "Identification and authentication policy not documented"
+        "prose": "%s"
        }
       ],
       "class": "compliance"
@@ -8785,7 +8760,7 @@
     "controls": [
      {
       "id": "nist_sp_800_53-NIST-IR-1",
-      "title": "Incident response policy and procedures not documented",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -8811,11 +8786,6 @@
        {
         "id": "nist_sp_800_53-NIST-IR-1_stmt",
         "name": "statement",
-        "prose": "Incident response policy and procedures not documented"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-IR-1_obj.1",
-        "name": "assessment-objective",
         "prose": "%s"
        }
       ],
@@ -8823,7 +8793,7 @@
      },
      {
       "id": "nist_sp_800_53-NIST-IR-2",
-      "title": "evidence missing — %s not collected",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -8849,12 +8819,7 @@
        {
         "id": "nist_sp_800_53-NIST-IR-2_stmt",
         "name": "statement",
-        "prose": "evidence missing — %s not collected"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-IR-2_obj.1",
-        "name": "assessment-objective",
-        "prose": "Incident response training last provided %v days ago; the organization-defined frequency is %v days"
+        "prose": "%s"
        }
       ],
       "class": "compliance"
@@ -8975,7 +8940,7 @@
      },
      {
       "id": "nist_sp_800_53-NIST-IR-6",
-      "title": "Incident reporting to internal/external parties not timely",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -9001,11 +8966,6 @@
        {
         "id": "nist_sp_800_53-NIST-IR-6_stmt",
         "name": "statement",
-        "prose": "Incident reporting to internal/external parties not timely"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-IR-6_obj.1",
-        "name": "assessment-objective",
         "prose": "%s"
        }
       ],
@@ -9051,7 +9011,7 @@
      },
      {
       "id": "nist_sp_800_53-NIST-IR-8",
-      "title": "Documented incident response plan does not exist",
+      "title": "%s",
       "props": [
        {
         "name": "label",
@@ -9077,11 +9037,6 @@
        {
         "id": "nist_sp_800_53-NIST-IR-8_stmt",
         "name": "statement",
-        "prose": "Documented incident response plan does not exist"
-       },
-       {
-        "id": "nist_sp_800_53-NIST-IR-8_obj.1",
-        "name": "assessment-objective",
         "prose": "%s"
        }
       ],

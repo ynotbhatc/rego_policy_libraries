@@ -25,7 +25,7 @@
       true
      ]
     },
-    "integrity_verified": {
+    "tool_configurations_approved": {
      "description": "Read in pw_produce_secured_software.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -383,7 +383,7 @@
       true
      ]
     },
-    "security_integrated": {
+    "specified": {
      "description": "Read in po_prepare_organization.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -391,7 +391,7 @@
       true
      ]
     },
-    "specified": {
+    "tools_securely_operated": {
      "description": "Read in po_prepare_organization.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -405,6 +405,14 @@
    "description": "Read in rv_respond_vulnerabilities.rego.",
    "type": "object",
    "properties": {
+    "code_reviewed_for_vulnerabilities": {
+     "description": "Read in rv_respond_vulnerabilities.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "disclosure_program": {
      "description": "Read in rv_respond_vulnerabilities.rego.",
      "type": "boolean",
@@ -484,7 +492,7 @@
  "x-known-paths": [
   "build",
   "build.hardening_flags",
-  "build.integrity_verified",
+  "build.tool_configurations_approved",
   "code_review",
   "code_review.peer_review_required",
   "coding",
@@ -532,9 +540,10 @@
   "toolchain",
   "toolchain.artifacts_collected",
   "toolchain.security_check_data_collected",
-  "toolchain.security_integrated",
   "toolchain.specified",
+  "toolchain.tools_securely_operated",
   "vulnerability_management",
+  "vulnerability_management.code_reviewed_for_vulnerabilities",
   "vulnerability_management.disclosure_program",
   "vulnerability_management.monitoring_enabled",
   "vulnerability_management.process_improvement",

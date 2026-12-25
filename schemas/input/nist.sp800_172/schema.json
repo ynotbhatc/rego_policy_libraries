@@ -2716,6 +2716,9 @@
        ]
       }
      }
+    },
+    "selected_requirements": {
+     "description": "Read in nist_800_172_main.rego."
     }
    }
   }
@@ -3060,6 +3063,7 @@
   "nist_sp_800_172.requirements[\"ES-03.17.03E-a\"]",
   "nist_sp_800_172.requirements[\"ES-03.17.03E-b\"]",
   "nist_sp_800_172.requirements[\"ES-03.17.04E\"]",
-  "nist_sp_800_172.requirements[\"ES-03.17.05E\"]"
+  "nist_sp_800_172.requirements[\"ES-03.17.05E\"]",
+  "nist_sp_800_172.selected_requirements"
  ]
 }

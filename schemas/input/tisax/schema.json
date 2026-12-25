@@ -2302,6 +2302,9 @@
        }
       }
      }
+    },
+    "org_defined": {
+     "description": "Read in tisax_main.rego."
     }
    }
   }
@@ -2616,6 +2619,7 @@
   "tisax.evidence.transport.tls_min_version",
   "tisax.evidence.vulnerabilities",
   "tisax.evidence.vulnerabilities.critical_past_due",
-  "tisax.evidence.vulnerabilities.last_scan_age_days"
+  "tisax.evidence.vulnerabilities.last_scan_age_days",
+  "tisax.org_defined"
  ]
 }

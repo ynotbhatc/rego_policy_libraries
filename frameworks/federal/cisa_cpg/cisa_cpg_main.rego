@@ -6,7 +6,7 @@
 #   source: cisa
 #   domains: [us-federal, critical-infrastructure]
 #   coverage:
-#     checks: 35
+#     checks: 38
 #     cited: 25
 #     density: sized
 #     basis: size

@@ -136,14 +136,14 @@
 #   source: iso
 #   domains: [isms]
 #   coverage:
-#     checks: 115
+#     checks: 119
 #     cited: 100
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package iso27001
 
 import rego.v1

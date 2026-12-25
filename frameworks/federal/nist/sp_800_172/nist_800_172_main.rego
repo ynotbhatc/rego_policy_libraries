@@ -73,10 +73,13 @@
 #   source: nist
 #   domains: [us-federal, cui]
 #   coverage:
-#     checks: 144
+#     checks: 146
 #     cited: 140
-#     density: sized
-#     basis: size
+#     expected: 137
+#     found: 140
+#     scope: directory
+#     density: over
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
