@@ -1102,10 +1102,15 @@ import data.cis_azure as bench
 
 default compliant := false
 
+# Level 2 is judged only when the engine evaluated it (input.cis_profile.level 2, the default). With level 1 the
+# Level 2 recommendations were left out, so the view is "not evaluated" (l2_evaluated false), never a pass.
 compliant if {{
 	count(object.keys(input)) > 0
+	l2_evaluated
 	count(violations) == 0
 }}
+
+l2_evaluated := bench.level == 2
 
 l2_ids := {{id | some id, r in bench.recommendations; r.level == 2}}
 
@@ -1124,8 +1129,9 @@ compliance_report := {{
 	"l2_controls": count(l2_ids),
 	"l2_violations": count(failing_l2_controls),
 	"l2_compliant": compliant,
+	"l2_evaluated": l2_evaluated,
 	"l2_violation_list": sort([v | some v in violations]),
-	"note": "Level 2 recommendations supplement Level 1. With input.cis_profile.level 1 the engine leaves them out and this view is empty.",
+	"note": "Level 2 recommendations supplement Level 1. With input.cis_profile.level 1 the engine leaves them out: this view is not evaluated and l2_compliant is false.",
 }}
 '''
 
@@ -1266,6 +1272,9 @@ test_l2_view if {
 	g.l2_compliant == true
 	lvl1 := data.cis_azure.l2.compliance_report with input as object.union(green, {"cis_profile": {"level": 1}})
 	lvl1.l2_violations == 0
+	lvl1.l2_evaluated == false
+	lvl1.l2_compliant == false
+	g.l2_evaluated == true
 }
 """.replace("{n2}", str(n2))
 
@@ -1368,6 +1377,19 @@ test_owner_count_bounds if {
 test_ddos_skips_nat_gateway_ip if {
 	inp := json.patch(green, [{"op": "add", "path": "/public_ip_addresses/-", "value": {"name": "pip-bare"}}])
 	_has_id(b.violations, "8.5") with input as inp
+}
+
+# 7.2.2: every predefined policy dated before AppGwSslPolicy20220101 allows TLS below 1.2 (20170401S: TLSv1_1).
+test_predefined_ssl_policy_before_2022_fails_7_2_2 if {
+	inp := json.patch(green, [{"op": "add", "path": "/application_gateways/0/sslProfiles/0/sslPolicy", "value": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20170401S"}}])
+	_has_id(b.violations, "7.2.2") with input as inp
+	old := json.patch(green, [{"op": "add", "path": "/application_gateways/0/sslPolicy", "value": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20150501"}}])
+	_has_id(b.violations, "7.2.2") with input as old
+}
+
+test_predefined_ssl_policy_2022_passes_7_2_2 if {
+	inp := json.patch(green, [{"op": "add", "path": "/application_gateways/0/sslProfiles/0/sslPolicy", "value": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20220101S"}}])
+	not _has_id(b.violations, "7.2.2") with input as inp
 }
 
 test_flow_log_retention_zero_is_unlimited if {

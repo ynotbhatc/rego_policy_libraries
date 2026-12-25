@@ -1,6 +1,8 @@
 # METADATA
-# title: "CIS Microsoft Windows Server 2022 Benchmark v5.0.0"
+# title: "CIS Microsoft Windows Server 2022 Benchmark v5.0.0 (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis_windows_server_2022.main
 #   class: security
 #   framework: cis_windows_server_2022
 #   source: cis
@@ -15,6 +17,11 @@
 #     guard: self
 #     as_of: v2.4.2
 package cis_windows_server_2022_legacy
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/windows_server_2022_modular/ (CIS Windows Server 2022 Benchmark v5.1.0, generated from the workbook).
+# Still called from the compliance repo (examples, docs or deployment), so it stays in the OSCAL export for now.
 
 # CIS Microsoft Windows Server 2022 Benchmark v5.0.0
 # Center for Internet Security (CIS) Benchmark for Windows Server 2022
@@ -326,22 +333,27 @@ bitlocker_removable_recovery_configured if {
 }
 
 # Compliance summary for reporting
+# Totals count the checks this module evaluates (one finding per check, 25 in all), not the benchmark's
+# recommendations: the summary said 264 and reported about 90 % for a host failing every check (validation
+# 2026-12-25). An empty input fails every check, which the tests pin.
+_checks_evaluated := 25
+
 compliance_summary := {
-	"total_controls": 264,
-	"passing_controls": 264 - count(violations),
+	"total_controls": _checks_evaluated,
+	"passing_controls": max([0, _checks_evaluated - count(violations)]),
 	"failing_controls": count(violations),
-	"compliance_percentage": ((264 - count(violations)) * 100) / 264,
+	"compliance_percentage": (max([0, _checks_evaluated - count(violations)]) * 100) / _checks_evaluated,
 	"sections": {
 		"account_policies": {
-			"total": 14,
+			"total": 3,
 			"violations": count(account_policy_violations),
 		},
 		"local_policies": {
-			"total": 26,
+			"total": 3,
 			"violations": count(local_policy_violations),
 		},
 		"event_log": {
-			"total": 8,
+			"total": 4,
 			"violations": count(event_log_violations),
 		},
 		"restricted_groups": {
@@ -349,27 +361,27 @@ compliance_summary := {
 			"violations": count(restricted_groups_violations),
 		},
 		"system_services": {
-			"total": 30,
+			"total": 1,
 			"violations": count(system_services_violations),
 		},
 		"registry": {
-			"total": 18,
+			"total": 1,
 			"violations": count(registry_violations),
 		},
 		"security_options": {
-			"total": 20,
+			"total": 1,
 			"violations": count(security_options_violations),
 		},
 		"advanced_audit": {
-			"total": 73,
+			"total": 9,
 			"violations": count(advanced_audit_violations),
 		},
 		"windows_defender": {
-			"total": 8,
+			"total": 1,
 			"violations": count(windows_defender_violations),
 		},
 		"bitlocker": {
-			"total": 16,
+			"total": 1,
 			"violations": count(bitlocker_violations),
 		},
 	},

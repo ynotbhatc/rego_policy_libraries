@@ -605,7 +605,7 @@
      },
      {
       "id": "cis_mysql-2.9",
-      "title": "checked condition — 'sql_mode' Contains 'NO_AUTO_CREATE_USER'",
+      "title": "checked condition — GRANT cannot create users implicitly (MySQL 8.0 removed 'NO_AUTO_CREATE_USER'); 'sql_mode' must be readable",
       "props": [
        {
         "name": "label",
@@ -631,7 +631,7 @@
        {
         "id": "cis_mysql-2.9_stmt",
         "name": "statement",
-        "prose": "checked condition — 'sql_mode' Contains 'NO_AUTO_CREATE_USER'"
+        "prose": "checked condition — GRANT cannot create users implicitly (MySQL 8.0 removed 'NO_AUTO_CREATE_USER'); 'sql_mode' must be readable"
        }
       ],
       "class": "security"
@@ -3684,7 +3684,7 @@
      },
      {
       "id": "cis_mysql-6.22",
-      "title": "required value of 'expire_logs_days' is 30 or Less",
+      "title": "required value of 'binlog_expire_logs_seconds' (or the deprecated 'expire_logs_days') is 30 days or Less",
       "props": [
        {
         "name": "label",
@@ -3710,7 +3710,7 @@
        {
         "id": "cis_mysql-6.22_stmt",
         "name": "statement",
-        "prose": "required value of 'expire_logs_days' is 30 or Less"
+        "prose": "required value of 'binlog_expire_logs_seconds' (or the deprecated 'expire_logs_days') is 30 days or Less"
        }
       ],
       "class": "security"

@@ -23,4 +23,7 @@ test_l2_view if {
 	g.l2_compliant == true
 	lvl1 := data.cis_azure.l2.compliance_report with input as object.union(green, {"cis_profile": {"level": 1}})
 	lvl1.l2_violations == 0
+	lvl1.l2_evaluated == false
+	lvl1.l2_compliant == false
+	g.l2_evaluated == true
 }

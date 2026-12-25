@@ -33,3 +33,26 @@ test_report_fully_populated_on_empty_input if {
 	r.overall_compliant == false
 	count(r) == 24
 }
+
+# Validation 2026-12-25: flag values are a comma list read from the flag's own argument.
+test_always_allow_inside_mode_list_fails if {
+	not data.cis.kubernetes.master.authorization_mode_not_always_allow with input as {"kube_apiserver_args": "kube-apiserver --authorization-mode=Node,AlwaysAllow,RBAC"}
+	not data.cis.kubernetes.master.authorization_mode_not_always_allow with input as {"kube_apiserver_args": "kube-apiserver --anonymous-auth=false"}
+	data.cis.kubernetes.master.authorization_mode_not_always_allow with input as {"kube_apiserver_args": "kube-apiserver --authorization-mode=Node,RBAC"}
+}
+
+test_mode_from_other_flag_not_counted if {
+	args := {"kube_apiserver_args": "kube-apiserver --authorization-mode=AlwaysAllow --foo=Node --bar=RBAC"}
+	not data.cis.kubernetes.master.authorization_mode_includes_node with input as args
+	not data.cis.kubernetes.master.authorization_mode_includes_rbac with input as args
+	ok := {"kube_apiserver_args": "kube-apiserver --authorization-mode=Node,RBAC"}
+	data.cis.kubernetes.master.authorization_mode_includes_node with input as ok
+	data.cis.kubernetes.master.authorization_mode_includes_rbac with input as ok
+}
+
+test_admission_plugin_list_exact_names if {
+	not data.cis.kubernetes.master.admission_control_not_always_admit with input as {"kube_apiserver_args": "kube-apiserver --enable-admission-plugins=NodeRestriction,AlwaysAdmit"}
+	data.cis.kubernetes.master.admission_control_not_always_admit with input as {"kube_apiserver_args": "kube-apiserver --enable-admission-plugins=NodeRestriction"}
+	not data.cis.kubernetes.master.admission_control_always_pull_images with input as {"kube_apiserver_args": "kube-apiserver --enable-admission-plugins=NodeRestriction --x=AlwaysPullImages"}
+	data.cis.kubernetes.master.admission_control_always_pull_images with input as {"kube_apiserver_args": "kube-apiserver --enable-admission-plugins=NodeRestriction,AlwaysPullImages"}
+}

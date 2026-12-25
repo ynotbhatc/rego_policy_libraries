@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "2a4ab5f5-83ed-5eaf-848f-fbbbcb9b34a9",
   "metadata": {
-   "title": "Rego Policy Libraries — cis_windows_server_2022 (CIS Microsoft Windows Server 2022 Benchmark v5.0.0)",
+   "title": "Rego Policy Libraries — cis_windows_server_2022 (CIS Microsoft Windows Server 2022 Benchmark v5.0.0 (deprecated: ids are not the benchmark's))",
    "last-modified": "2026-12-16T00:00:00Z",
    "version": "2.8.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cis_windows_server_2022-cis_windows_server_2022",
     "class": "rego-module",
-    "title": "CIS Microsoft Windows Server 2022 Benchmark v5.0.0",
+    "title": "CIS Microsoft Windows Server 2022 Benchmark v5.0.0 (deprecated: ids are not the benchmark's)",
     "props": [
      {
       "name": "rego-package",
@@ -402,7 +402,7 @@
    "resources": [
     {
      "uuid": "ef36d2e8-729c-557b-aff8-bcb0c53f75e1",
-     "title": "CIS Microsoft Windows Server 2022 Benchmark v5.0.0",
+     "title": "CIS Microsoft Windows Server 2022 Benchmark v5.0.0 (deprecated: ids are not the benchmark's)",
      "props": [
       {
        "name": "rego-package",

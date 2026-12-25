@@ -369,6 +369,14 @@ trail_logs_s3(t, direction) if {
 
 trail_selectors_collected(t) if is_object(object.get(t, "event_selectors", null))
 
+# 4.8 / 4.9 are account-level: at least one multi-region trail logs every S3 object event of the direction.
+s3_logged_by_account(direction) if {
+	some t in input.cloudtrail_trails
+	is_true(object.get(t, "IsMultiRegionTrail", null))
+	trail_selectors_collected(t)
+	trail_logs_s3(t, direction)
+}
+
 bedrock_types_logged(t) := {ty |
 	some sel in advanced_selectors(t)
 	adv_field(sel, "eventCategory") == {"data"}
@@ -410,7 +418,12 @@ bedrock_regions := {r | some r in input.bedrock_regions}
 
 root_mfa_ok if input.account_summary.AccountMFAEnabled == 1
 
-root_mfa_ok if input.account_summary.AccountPasswordPresent == 0
+# A member account with no root password counts only when root access is managed centrally from the organization
+# (2.1.1 attested): otherwise the root password can be set again through a reset on the root e-mail address.
+root_mfa_ok if {
+	input.account_summary.AccountPasswordPresent == 0
+	input.attest.org_root_access_centralized == true
+}
 
 key_active(x, n) if truthy(x[sprintf("access_key_%s_active", [n])])
 

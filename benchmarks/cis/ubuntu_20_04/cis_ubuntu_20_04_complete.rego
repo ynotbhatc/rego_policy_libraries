@@ -26,8 +26,8 @@ package cis_ubuntu_20_04
 # maintenance under 7. Measured against the v3.0.0 contents on 2026-12-16: of the 163 numbers this directory
 # cites, 44 are recommendation numbers in v3.0.0 and 119 are not; v3.0.0 lists 304 recommendations. An equal
 # number is not evidence of the same recommendation. The ids were not renumbered; value bounds that were
-# checked against the v3.0.0 text say so in the file that holds them. The reports still print "v3.0.0" as the
-# benchmark version.
+# checked against the v3.0.0 text say so in the file that holds them. The reports print "v3.0.0 (module numbering)"
+# and carry numbering: "module" with a note (validation 2026-12-25), so a reader of the report alone is told.
 
 import rego.v1
 
@@ -170,7 +170,8 @@ module_status := [
 
 compliance_assessment := {
 	"assessment_metadata": {
-		"benchmark": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0",
+		"benchmark": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 (module numbering)",
+		"numbering": "module",
 		"target_platform": "Ubuntu 20.04 LTS",
 		"assessment_time": time.now_ns(),
 		# Defaulted: a bare dereference here collapsed the whole report to {}
