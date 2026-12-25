@@ -25,15 +25,8 @@ from check_bad_input_fails import TEST_RE, TREES, strip_rego  # noqa: E402
 # a rule head at the start of a line: test_x if / test_x := / test_x = / test_x contains / test_x { / test_x(
 HEAD = re.compile(r"^(?:default\s+)?(test_[A-Za-z0-9_]*)\s*(?=if\b|:=|=|contains\b|\{|\(|\[|$)", re.M)
 
-_PROTECTED = ("enforcement/git/ is a protected path (Approved-By trailer): moving these five self-tests to "
-              "enforcement/git/tests/ needs the owner's go")
-ALLOWED = {
-    ("enforcement/git/approval_policy.rego", "test_approved_change"): _PROTECTED,
-    ("enforcement/git/approval_policy.rego", "test_placeholder_approver_is_rejected"): _PROTECTED,
-    ("enforcement/git/approval_policy.rego", "test_any_example_com_address_is_rejected"): _PROTECTED,
-    ("enforcement/git/approval_policy.rego", "test_unapproved_change"): _PROTECTED,
-    ("enforcement/git/approval_policy.rego", "test_non_protected_change"): _PROTECTED,
-}
+# (file, rule): reason. Empty: no library file holds a test rule.
+ALLOWED = {}
 
 
 def test_rules(text):

@@ -45,26 +45,54 @@ authorized_approvers := {"ynotbha@aisle-five.com"}
 default approved := false
 
 # Changes are approved if:
-# 1. Commit message contains "Approved-By:" with authorized approver
-# 2. Changes don't affect protected paths, OR
-# 3. Pull request has required approvals
+# 1. the commit message carries an "Approved-By:" trailer of an authorized approver, or
+# 2. the list of changed files can be read and none of them is in a protected path.
+#
+# Input: commit_message (text) and changed_files, a non-empty list of paths relative to the repository root as
+# `git diff --name-only` prints them. A list that is missing, null, empty or not a list, or that holds an entry
+# that cannot be compared with the protected paths, says nothing about what changed: approval is then required.
 approved if {
-	input.commit_message
 	some approver in extract_approvers(input.commit_message)
 	approver in authorized_approvers
 }
 
-# Allow changes to non-protected paths without approval
 approved if {
+	changed_files_readable
 	not affects_protected_paths
 }
 
-# Check if changes affect protected paths
-affects_protected_paths if {
-	some file in input.changed_files
+affects_protected_paths if count(affected_protected_paths) > 0
+
+default changed_files_readable := false
+
+changed_files_readable if {
+	is_array(input.changed_files)
+	count(input.changed_files) > 0
+	count(unreadable_entries) == 0
+}
+
+# Entries that cannot be compared with a protected path: not text, empty, or not a plain path from the repository
+# root ("./policies/x", "/policies/x", "docs/../policies/x", "docs//x", and the quoted form git prints for a name
+# with special characters). Pass such names with `git -c core.quotePath=false diff --name-only`.
+unreadable_entries := [file | some file in input.changed_files; not _plain_path(file)]
+
+_plain_path(file) if {
+	is_string(file)
+	trim_space(file) == file
+	not startswith(file, "\"")
+	not contains(file, "\\")
+	every segment in split(file, "/") {
+		not segment in {"", ".", ".."}
+	}
+}
+
+# A protected directory covers what is below it and the path itself: git lists a submodule update as "policies".
+_protected(file) if {
 	some path in protected_paths
 	startswith(file, path)
 }
+
+_protected(file) if sprintf("%v/", [file]) in protected_paths
 
 # Extract every approver email from the commit message.
 #
@@ -84,80 +112,39 @@ extract_approvers(msg) := {approver |
 	approver := trim_space(substring(trimmed, count("Approved-By:"), -1))
 }
 
-# Validation: Check if approval is required but missing
+# Approval is required and missing
 default requires_approval := false
 
-requires_approval if {
-	affects_protected_paths
-	not approved
+requires_approval if not approved
+
+# Why approval is required
+approval_message := sprintf("Changes to protected paths require approval: %v", [affected_protected_paths]) if {
+	requires_approval
+	changed_files_readable
 }
 
-# Generate approval requirement message
-approval_message := msg if {
+approval_message := sprintf("The list of changed files cannot be read, so approval is required: %v", [_unreadable]) if {
 	requires_approval
-	affected := [file |
-		some file in input.changed_files
-		some path in protected_paths
-		startswith(file, path)
-	]
-	msg := sprintf("Changes to protected paths require approval: %v", [affected])
+	not changed_files_readable
 }
+
+_unreadable := unreadable_entries if {
+	is_array(input.changed_files)
+	count(unreadable_entries) > 0
+} else := "changed_files must be a non-empty list of paths"
 
 # Policy decision
 decision := {
 	"approved": approved,
 	"requires_approval": requires_approval,
 	"affected_protected_paths": affected_protected_paths,
-	"message": "Check complete",
+	"message": _message,
 }
 
-# Helper: Get affected protected paths
+default _message := "Check complete"
+
+_message := approval_message if requires_approval
+
 default affected_protected_paths := []
 
-affected_protected_paths := paths if {
-	paths := [file |
-		some file in input.changed_files
-		some path in protected_paths
-		startswith(file, path)
-	]
-}
-
-# Test data helpers
-test_approved_change if {
-	approved with input as {
-		"commit_message": "Update policies\n\nApproved-By: ynotbha@aisle-five.com",
-		"changed_files": ["policies/cis_rhel9/test.rego"],
-	}
-}
-
-# Regression. This exact input returned `true` until 2026-08-29, because the
-# approver set carried example.com placeholders and any trailer matching the
-# set was sufficient. A reserved address that can never belong to anyone was
-# therefore a working approval key on every protected path.
-test_placeholder_approver_is_rejected if {
-	not approved with input as {
-		"commit_message": "Update policies\n\nApproved-By: john.doe@example.com",
-		"changed_files": ["policies/cis_rhel9/test.rego"],
-	}
-}
-
-test_any_example_com_address_is_rejected if {
-	not approved with input as {
-		"commit_message": "Update policies\n\nApproved-By: security-team@example.com",
-		"changed_files": [".github/workflows/ci.yml"],
-	}
-}
-
-test_unapproved_change if {
-	requires_approval with input as {
-		"commit_message": "Update policies",
-		"changed_files": ["policies/cis_rhel9/test.rego"],
-	}
-}
-
-test_non_protected_change if {
-	approved with input as {
-		"commit_message": "Update documentation",
-		"changed_files": ["docs/README.md"],
-	}
-}
+affected_protected_paths := [file | some file in input.changed_files; _protected(file)] if is_array(input.changed_files)
