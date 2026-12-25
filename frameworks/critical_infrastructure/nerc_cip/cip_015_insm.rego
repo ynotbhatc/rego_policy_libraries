@@ -36,17 +36,34 @@ import rego.v1
 #   R2 - retain INSM data associated with anomalous activity
 #   R3 - protect INSM data from unauthorized deletion or modification
 #
-# What this module checks, and under which part it reports:
-#   r1_*   scoping of the systems that need INSM and a yearly review of that
-#          scope: supporting checks for R1 (CIP-015-1 has no categorization or
-#          annual review requirement)
-#   r2_1, r2_2, r2_3   network baseline, anomaly detection, malicious
-#          communication detection: R1 Part 1.2
-#   r2_4   response process for anomalous or malicious communications: R1 Part 1.3
-#   r3_*   INSM documentation exists (R1, "documented process(es)") and was
-#          reviewed within 15 calendar months (supporting check)
-# The rule names keep their historical r1/r2/r3 prefixes; the findings carry the
-# CIP-015-1 part. Not implemented: R1 Part 1.1, R2 (retention), R3 (protection).
+# What decides compliance (cip_015_compliant), by CIP-015-1 part:
+#   R1      requirement_r1: applicable systems identified (r1_systems_identified), a
+#           documented process (r3_documentation_exists: insm.documentation_review
+#           .documented and .reviewer), and, for every applicable system:
+#   R1.1    part_1_1: network_data_feeds.implemented and
+#           network_data_feeds.risk_based_rationale_documented
+#   R1.2    r2_2_compliant: anomaly_detection.implemented and .covers_esp
+#   R1.3    r2_4_compliant: response_process.documented, .includes_notification,
+#           .includes_investigation
+#   R2      requirement_r2: insm.data_retention.process_documented and
+#           .retains_anomalous_data_until_action_complete
+#   R3      requirement_r3: insm.data_protection.process_documented and
+#           .mitigates_unauthorized_deletion_or_modification
+# Supporting checks, reported in supporting_checks and supporting_findings and not
+# part of the verdict (CIP-015-1 does not require them; validation 2026-12-25):
+# the network baseline (r2_1, one example of R1.2 evidence in M1), malicious
+# communication tools (r2_3), the 365-day scope review (r1_annual_review_current)
+# and the 15-month documentation review (r3_review_current).
+# The rule names keep their historical r1/r2/r3 prefixes; requirement_r1/r2/r3 and
+# the findings carry the CIP-015-1 numbering.
+#
+# Section 4.2.3.6 exempts "Responsible Entities that identify that they have no BES
+# Cyber Systems categorized as high impact or medium impact with External Routable
+# Connectivity (ERC)". not_applicable is true only when bes_cyber_systems is a
+# non-empty list in which every row is rated low, or medium with
+# has_external_routable_connectivity: false, and no other record in the input
+# rates a system high, or medium without that boolean false. An unrated row keeps
+# the standard in scope.
 
 # -----------------------------------------------------------------------------
 # Dated evidence
@@ -241,8 +258,9 @@ r2_violations := violations if {
 		v := {
 			"system_id": object.get(system, "system_id", "unknown"),
 			"sub_requirement": "R1.2",
-			"finding": "Network baseline not established and documented for ESP",
+			"finding": "Network baseline not established and documented for ESP (supporting check: one example of R1.2 evidence in M1, not a requirement)",
 			"esp": object.get(system, "esp_name", "unknown"),
+			"supporting": true,
 		}
 	]
 	r2_2_v := [v |
@@ -254,6 +272,7 @@ r2_violations := violations if {
 			"sub_requirement": "R1.2",
 			"finding": "Anomaly detection not implemented across the ESP",
 			"esp": object.get(system, "esp_name", "unknown"),
+			"supporting": false,
 		}
 	]
 	r2_3_v := [v |
@@ -263,8 +282,9 @@ r2_violations := violations if {
 		v := {
 			"system_id": object.get(system, "system_id", "unknown"),
 			"sub_requirement": "R1.2",
-			"finding": "Malicious communication detection capability not documented or no tools identified",
+			"finding": "Malicious communication detection capability not documented or no tools identified (supporting check, not a part of CIP-015-1)",
 			"esp": object.get(system, "esp_name", "unknown"),
+			"supporting": true,
 		}
 	]
 	r2_4_v := [v |
@@ -276,6 +296,7 @@ r2_violations := violations if {
 			"sub_requirement": "R1.3",
 			"finding": "Response process for anomalous/malicious communications not fully documented (documented, notification, investigation)",
 			"esp": object.get(system, "esp_name", "unknown"),
+			"supporting": false,
 		}
 	]
 	v_1_2 := array.concat(r2_1_v, r2_2_v)
@@ -328,10 +349,85 @@ default r1_systems_identified := false
 
 default r1_annual_review_current := false
 
+# CIP-015-1 R1 Part 1.1: network data feed(s), chosen with a risk-based rationale, for every applicable system.
+default part_1_1 := false
+
+part_1_1_ok(system) if {
+	system.network_data_feeds.implemented == true
+	system.network_data_feeds.risk_based_rationale_documented == true
+}
+
+part_1_1 if {
+	insm_systems_present
+	every system in [s | some s in input.insm.systems; r2_applicable(s)] {
+		part_1_1_ok(system)
+	}
+}
+
+# CIP-015-1 R1: documented process(es) with Parts 1.1, 1.2 (anomaly detection) and 1.3 (evaluation).
+default requirement_r1 := false
+
+requirement_r1 if {
+	r1_systems_identified
+	r3_documentation_exists
+	part_1_1
+	r2_2_compliant
+	r2_4_compliant
+}
+
+# CIP-015-1 R2: retain INSM data associated with anomalous activity until the action is complete.
+default requirement_r2 := false
+
+requirement_r2 if {
+	input.insm.data_retention.process_documented == true
+	input.insm.data_retention.retains_anomalous_data_until_action_complete == true
+}
+
+# CIP-015-1 R3: protect INSM data (R1) and retained data (R2) against unauthorized deletion or modification.
+default requirement_r3 := false
+
+requirement_r3 if {
+	input.insm.data_protection.process_documented == true
+	input.insm.data_protection.mitigates_unauthorized_deletion_or_modification == true
+}
+
+# Section 4.2.3.6 exemption (see the header).
+default not_applicable := false
+
+not_applicable if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every s in input.bes_cyber_systems {
+		_exempt_row(s)
+	}
+	count(_in_scope_elsewhere) == 0
+}
+
+_exempt_row(s) if _rating(s) == "low"
+
+_exempt_row(s) if {
+	_rating(s) == "medium"
+	s.has_external_routable_connectivity == false
+}
+
+# Any other record that carries a rating and is not itself exempt (high, medium with ERC true or not stated, or a
+# rating that cannot be read) keeps the standard in scope.
+_in_scope_elsewhere contains path if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	some k in ["impact_categorization", "impact_level"]
+	object.get(node, k, null) != null
+	not _exempt_row(node)
+}
+
+cip_015_compliant if not_applicable
+
 cip_015_compliant if {
-	r1_compliant
-	r2_compliant
-	r3_compliant
+	requirement_r1
+	requirement_r2
+	requirement_r3
 }
 
 default cip_015_compliant := false
@@ -374,6 +470,7 @@ r2_agg_violations := [violation |
 		"description": v.finding,
 		"system_id": v.system_id,
 		"esp": v.esp,
+		"supporting": v.supporting,
 		"remediation": "Implement required INSM capability within the Electronic Security Perimeter",
 	}
 ]
@@ -426,12 +523,65 @@ date_violations := [violation |
 	}
 ]
 
-cip_015_violations := violations if {
-	v_r1 := array.concat(r1_violations, r1_review_violations)
-	v_r1_r2 := array.concat(v_r1, r2_agg_violations)
-	v_r1_r2_r3 := array.concat(v_r1_r2, r3_violations)
-	v_reviews := array.concat(v_r1_r2_r3, r3_review_violations)
-	violations := array.concat(v_reviews, date_violations)
+part_1_1_violations := [violation |
+	some system in input.insm.systems
+	r2_applicable(system)
+	not part_1_1_ok(system)
+	violation := {
+		"standard": "CIP-015",
+		"requirement": "R1",
+		"sub_requirement": "R1.1",
+		"severity": "critical",
+		"description": "Network data feed(s) not implemented, or no documented risk-based rationale for selecting them (network_data_feeds.implemented, .risk_based_rationale_documented)",
+		"system_id": object.get(system, "system_id", "unknown"),
+		"esp": object.get(system, "esp_name", "unknown"),
+		"remediation": "Implement network data feed(s) monitoring connections, devices and network communications, and document the risk-based rationale used to select them",
+	}
+]
+
+r2_retention_violations := [violation |
+	not requirement_r2
+	violation := {
+		"standard": "CIP-015",
+		"requirement": "R2",
+		"sub_requirement": "R2",
+		"severity": "high",
+		"description": "No documented process to retain INSM data associated with anomalous network activity until the action is complete (insm.data_retention.process_documented, .retains_anomalous_data_until_action_complete)",
+		"remediation": "Document and implement retention of INSM data for anomalous activity at a minimum until the R1 Part 1.3 action is complete",
+	}
+]
+
+r3_protection_violations := [violation |
+	not requirement_r3
+	violation := {
+		"standard": "CIP-015",
+		"requirement": "R3",
+		"sub_requirement": "R3",
+		"severity": "high",
+		"description": "No documented process to protect INSM data against unauthorized deletion or modification (insm.data_protection.process_documented, .mitigates_unauthorized_deletion_or_modification)",
+		"remediation": "Document and implement protection of collected and retained INSM data against unauthorized deletion or modification",
+	}
+]
+
+_gating_r2_agg := [v | some v in r2_agg_violations; v.supporting == false]
+
+_supporting_r2_agg := [v | some v in r2_agg_violations; v.supporting == true]
+
+# Findings that decide the verdict. Empty when the standard is not applicable.
+cip_015_violations := [] if not_applicable
+
+else := violations if {
+	v_r1 := array.concat(r1_violations, r3_violations)
+	v_r1_parts := array.concat(v_r1, array.concat(part_1_1_violations, _gating_r2_agg))
+	violations := array.concat(v_r1_parts, array.concat(r2_retention_violations, r3_protection_violations))
+}
+
+# Supporting checks (not part of CIP-015-1): reported, never part of the verdict.
+supporting_findings := [] if not_applicable
+
+else := findings if {
+	v_reviews := array.concat(r1_review_violations, r3_review_violations)
+	findings := array.concat(array.concat(v_reviews, _supporting_r2_agg), date_violations)
 }
 
 # ---------------------------------------------------------------------------
@@ -440,16 +590,17 @@ cip_015_violations := violations if {
 
 default cip_015_score := 0
 
-cip_015_score := score if {
+cip_015_score := 100 if not_applicable
+
+else := score if {
 	checks := [
 		r1_systems_identified,
-		r1_annual_review_current,
-		r2_1_compliant,
-		r2_2_compliant,
-		r2_3_compliant,
-		r2_4_compliant,
 		r3_documentation_exists,
-		r3_review_current,
+		part_1_1,
+		r2_2_compliant,
+		r2_4_compliant,
+		requirement_r2,
+		requirement_r3,
 	]
 	passed := count([c | c := checks[_]; c == true])
 	score := (passed * 100) / count(checks)
@@ -469,18 +620,27 @@ cip_015_compliance_report := {
 	"title": "Internal Network Security Monitoring (INSM)",
 	"compliant": cip_015_compliant,
 	"score": cip_015_score,
+	"applicable": not_applicable == false,
 	"requirements": {
-		"R1_supporting_insm_scope": r1_compliant,
-		"R1_insm_implementation": r2_compliant,
-		"R1_documentation_management": r3_compliant,
+		"R1_documented_insm_process": requirement_r1,
+		"R2_retention_of_insm_data": requirement_r2,
+		"R3_protection_of_insm_data": requirement_r3,
 	},
 	"sub_requirements": {
-		"R1_2_network_baseline": r2_1_compliant,
+		"R1_applicable_systems_identified": r1_systems_identified,
+		"R1_documented_process": r3_documentation_exists,
+		"R1_1_network_data_feeds": part_1_1,
 		"R1_2_anomaly_detection": r2_2_compliant,
-		"R1_2_malicious_comm_detection": r2_3_compliant,
 		"R1_3_response_process": r2_4_compliant,
 	},
-	"not_implemented": ["R1.1 network data feeds", "R2 retention of INSM data", "R3 protection of INSM data"],
+	"supporting_checks": {
+		"network_baseline": r2_1_compliant,
+		"malicious_comm_detection": r2_3_compliant,
+		"scope_review_within_365_days": r1_annual_review_current,
+		"documentation_review_within_15_months": r3_review_current,
+	},
+	"not_implemented": [],
+	"supporting_findings": supporting_findings,
 	"violations": cip_015_violations,
 	"violation_count": count(cip_015_violations),
 	"systems_assessed": count(_systems_list),
