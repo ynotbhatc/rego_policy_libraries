@@ -34,7 +34,7 @@ expected := {
 	"third_party.contracts.prompt_notification_required": "23 NYCRR 500.11(b)(3): Third-party contracts do not require notice to the covered entity of cybersecurity events",
 	"third_party.assessment.periodic_due_diligence": "23 NYCRR 500.11(a)(4): Periodic assessment of third-party service providers not conducted",
 	"mfa.remote_access.enforced": "23 NYCRR 500.12(a)(1): MFA not implemented for remote access to information systems",
-	"mfa.third_party_access.enforced": "23 NYCRR 500.12(a): MFA not implemented for third-party access to internal networks",
+	"mfa.third_party_applications.enforced": "23 NYCRR 500.12(a)(2): MFA not implemented for remote access to third-party applications, cloud-based ones included, from which nonpublic information is accessible",
 	"mfa.privileged_accounts.enforced": "23 NYCRR 500.12(a)(3): MFA not implemented for privileged account access",
 	"asset_inventory.tracks_required_fields": "23 NYCRR 500.13(a)(1): asset inventory does not track the required fields — owner, location, classification/sensitivity, support expiration date, recovery time objectives",
 	"data_retention.policy.documented": "23 NYCRR 500.13(b): Data retention and disposal policy not documented",
@@ -49,6 +49,13 @@ expected := {
 	"business_continuity.plan.documented": "23 NYCRR 500.16(a)(2): Business continuity and disaster recovery plan not established for cybersecurity-related disruptions",
 	"incident_response.plan.tested_annually": "23 NYCRR 500.16(d)(1): Incident response plan not tested at least annually",
 	"superintendent_notice.process.within_72_hours": "23 NYCRR 500.17(a)(1): Process not established to notify DFS Superintendent within 72 hours of determining that a cybersecurity incident has occurred",
+	"business_continuity.plan.tested_annually": "23 NYCRR 500.16(d)(1): Business continuity and disaster recovery plan not tested at least annually with the staff and management critical to the response",
+	"backups.restore_tested_annually": "23 NYCRR 500.16(d)(2): Ability to restore critical data and information systems from backups not tested at least annually",
+	"backups.protected": "23 NYCRR 500.16(e): Backups necessary to restore material operations not maintained, or not adequately protected from unauthorized alteration or destruction",
+	"incident_response.plans.distributed_and_accessible": "23 NYCRR 500.16(b): Current copies of the incident response and BCDR plans not distributed or otherwise accessible, including during a cybersecurity event, to all employees needed to implement them",
+	"incident_response.plans.role_training_provided": "23 NYCRR 500.16(c): Employees responsible for implementing the incident response and BCDR plans not trained in their roles and responsibilities",
+	"superintendent_notice.process.updates_and_requested_information": "23 NYCRR 500.17(a)(2): Process not established to promptly provide information the superintendent requests about a notified incident and to update and supplement it",
+	"superintendent_notice.extortion_payment.process": "23 NYCRR 500.17(c): Process not established to notify the superintendent within 24 hours of an extortion payment made in connection with a cybersecurity event, and to give within 30 days a written description of why the payment was necessary, the alternatives and diligence considered, and compliance with applicable rules",
 	"superintendent_notice.annual_certification.filed": "23 NYCRR 500.17(b)(1): Annual certification of material compliance, or acknowledgment of noncompliance, not filed with DFS Superintendent by April 15",
 }
 
@@ -59,7 +66,7 @@ _findings(inp) := v if {
 _with(path, value) := json.patch(fx, [{"op": "replace", "path": split(path, "."), "value": value}])
 
 test_each_fact_maps_to_its_paragraph_and_obligation if {
-	count(expected) == 39
+	count(expected) == 46
 	every path, sentence in expected {
 		_findings(_with(path, false)) == {sentence}
 	}
@@ -108,9 +115,10 @@ test_old_retention_fact_names_are_not_read if {
 }
 
 # Paragraphs the amended text does not have, or uses for a different duty, and the superseded sentences.
+# 500.16(b) left this list on 2026-12-25: in the amended text it is the distribution of the plans (checked).
 _retired := [
 	"500.7(c)", "500.7(d)", "500.9(a)(2)", "500.10(b)", "500.11(a)(1)", "500.11(a)(3)", "500.12(c)",
-	"500.14(a):", "500.14(b):", "500.16(b)", "Bi-annual", "minimum 3 years", "minimum 5 years",
+	"500.14(a):", "500.14(b):", "Bi-annual", "minimum 3 years", "minimum 5 years",
 ]
 
 test_no_finding_uses_a_retired_citation_or_sentence if {

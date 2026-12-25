@@ -74,6 +74,12 @@ import rego.v1
 #                                                          fixed interval
 #   personnel.training.cybersecurity.updates_and_training_provided  was ...cybersecurity.annual; 500.10(a)(2)
 #                                                          has no annual interval
+# BREAKING (2026-12-25): mfa.third_party_access.enforced is now mfa.third_party_applications.enforced.
+# 500.12(a)(2) is remote access to third-party applications (cloud-based included) from which nonpublic
+# information is accessible, not third-party access to internal networks; the old name is no longer read.
+# Not checked one by one (validation 2026-12-25): 500.5(b) monitoring for new vulnerabilities, 500.7(a)(2)
+# and (a)(3) limiting the number and use of privileged accounts, 500.7(a)(5) remote control protocols,
+# 500.14(a)(2) malicious-code controls and 500.14(b)(2) centralized logging (class A).
 # Not modelled: the 500.19 exemptions and the class A company test (500.1). Every check applies to every
 # entity, including the 500.14(b)(1) check that the text requires of class A companies only.
 #
@@ -274,8 +280,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	note := _unmet(_root, ["mfa", "third_party_access", "enforced"])
-	text := "23 NYCRR 500.12(a): MFA not implemented for third-party access to internal networks"
+	note := _unmet(_root, ["mfa", "third_party_applications", "enforced"])
+	text := "23 NYCRR 500.12(a)(2): MFA not implemented for remote access to third-party applications, cloud-based ones included, from which nonpublic information is accessible"
 	msg := concat("", [text, note])
 }
 
@@ -468,6 +474,36 @@ violations contains msg if {
 	msg := concat("", [text, note])
 }
 
+violations contains msg if {
+	note := _unmet(_root, ["business_continuity", "plan", "tested_annually"])
+	text := "23 NYCRR 500.16(d)(1): Business continuity and disaster recovery plan not tested at least annually with the staff and management critical to the response"
+	msg := concat("", [text, note])
+}
+
+violations contains msg if {
+	note := _unmet(_root, ["backups", "restore_tested_annually"])
+	text := "23 NYCRR 500.16(d)(2): Ability to restore critical data and information systems from backups not tested at least annually"
+	msg := concat("", [text, note])
+}
+
+violations contains msg if {
+	note := _unmet(_root, ["backups", "protected"])
+	text := "23 NYCRR 500.16(e): Backups necessary to restore material operations not maintained, or not adequately protected from unauthorized alteration or destruction"
+	msg := concat("", [text, note])
+}
+
+violations contains msg if {
+	note := _unmet(_root, ["incident_response", "plans", "distributed_and_accessible"])
+	text := "23 NYCRR 500.16(b): Current copies of the incident response and BCDR plans not distributed or otherwise accessible, including during a cybersecurity event, to all employees needed to implement them"
+	msg := concat("", [text, note])
+}
+
+violations contains msg if {
+	note := _unmet(_root, ["incident_response", "plans", "role_training_provided"])
+	text := "23 NYCRR 500.16(c): Employees responsible for implementing the incident response and BCDR plans not trained in their roles and responsibilities"
+	msg := concat("", [text, note])
+}
+
 # ── 500.17 — Notices to Superintendent ───────────────────────────────────────
 
 violations contains msg if {
@@ -479,6 +515,18 @@ violations contains msg if {
 violations contains msg if {
 	note := _unmet(_root, ["superintendent_notice", "annual_certification", "filed"])
 	text := "23 NYCRR 500.17(b)(1): Annual certification of material compliance, or acknowledgment of noncompliance, not filed with DFS Superintendent by April 15"
+	msg := concat("", [text, note])
+}
+
+violations contains msg if {
+	note := _unmet(_root, ["superintendent_notice", "process", "updates_and_requested_information"])
+	text := "23 NYCRR 500.17(a)(2): Process not established to promptly provide information the superintendent requests about a notified incident and to update and supplement it"
+	msg := concat("", [text, note])
+}
+
+violations contains msg if {
+	note := _unmet(_root, ["superintendent_notice", "extortion_payment", "process"])
+	text := "23 NYCRR 500.17(c): Process not established to notify the superintendent within 24 hours of an extortion payment made in connection with a cybersecurity event, and to give within 30 days a written description of why the payment was necessary, the alternatives and diligence considered, and compliance with applicable rules"
 	msg := concat("", [text, note])
 }
 
@@ -522,7 +570,9 @@ compliance_report := {
 # ── Counting ─────────────────────────────────────────────────────────────────
 # 46 controls, one finding each. By section of 23 NYCRR 500:
 #   .2: 2 · .3: 3 · .4: 3 · .5: 3 · .6: 3 · .7: 4 · .9: 3 · .10: 2 · .11: 4 · .12: 4 · .13: 3
-#   .14: 3 · .15: 3 · .16: 4 · .17: 2  = 46
+#   .14: 3 · .15: 3 · .16: 9 · .17: 4  = 53
+# 500.16(b), (c), (d)(1) BCDR testing, (d)(2) restore testing and (e) backups, and 500.17(a)(2) and (c),
+# were added on 2026-12-25 (validation against the regulation text); the total was 46 before.
 # One of them (under .15) is the optional cryptographic inventory evidence check toward 500.15(a), which reads
 # input.pqc.* and reports every problem with that evidence in one finding. It is evaluated only when the caller
 # supplies input.pqc; otherwise it is out of scope, counted once in not_applicable_controls, listed in
@@ -534,7 +584,7 @@ compliance_report := {
 # control is one finding. The total was declared as 44, from before the 2025-11-01 tranche added the
 # 500.12 all-individuals check: 45 findings sat beside 44 and failed_controls was capped (audit
 # 2026-11-24).
-total_controls := 46
+total_controls := 53
 
 default not_applicable_controls := 1
 

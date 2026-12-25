@@ -28,7 +28,7 @@ _level1_pass := {
 	},
 	"incident_reporting": {
 		"classification_process": {"documented": true},
-		"initial_notification": {"within_4_hours": true},
+		"initial_notification": {"within_4_hours": true, "within_24_hours_of_awareness": true},
 		"intermediate_report": {"within_72_hours": true},
 		"final_report": {"within_1_month": true},
 		"incident_register": {"maintained": true},
@@ -47,7 +47,7 @@ _level1_pass := {
 		"critical_providers": {"identified": true},
 		"due_diligence": {"performed": true},
 	},
-	"information_sharing": {"arrangements": {"in_place": true}},
+	"information_sharing": {"arrangements": {"in_place": true, "authority_notified": true}},
 }
 
 # The cryptographic inventory evidence the three dora.crypto_inventory checks read (the PQC module's input).

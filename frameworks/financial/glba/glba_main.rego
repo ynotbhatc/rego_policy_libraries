@@ -51,9 +51,10 @@ import rego.v1
 #        unencrypted customer information — 2024 amendment)
 #
 # Exemption note: institutions maintaining customer information on
-# fewer than 5,000 consumers are exempt from (b) written risk
-# assessment, (d)(2) specified testing cadence, (h) written IR plan,
-# and (i) annual board report. Pass input.small_institution_exemption
+# fewer than 5,000 consumers are exempt (16 CFR 314.6) from (b)(1)
+# written risk assessment, (d)(2) specified testing cadence, (h)
+# written IR plan, and (i) annual board report. (b)(2) periodic
+# reassessment and (d)(1) testing of key controls still apply. Pass input.small_institution_exemption
 # = true to suppress those violations.
 #
 # Input contract: entity-level attestation + technical facts, same
@@ -155,8 +156,8 @@ violations contains msg if {
 	msg := sprintf("16 CFR 314.4(b)(1): Risk assessment lacks documented criteria for evaluating and categorizing security risks and threats%s", [_evidence(facts)])
 }
 
+# 314.4(b)(2) is not exempt: 314.6 exempts only (b)(1), (d)(2), (h) and (i).
 violations contains msg if {
-	not small_exempt
 	facts := [["risk_assessment", "periodic_reassessment"]]
 	_unmet(facts)
 	msg := sprintf("16 CFR 314.4(b)(2): Risk assessment not periodically re-performed to reexamine reasonably foreseeable risks%s", [_evidence(facts)])
@@ -272,6 +273,15 @@ violations contains msg if {
 # Either continuous monitoring OR (annual pen test + semi-annual vuln
 # assessments). Continuous monitoring satisfies the whole element.
 
+# 314.4(d)(1) applies to every institution (314.6 exempts only (d)(2)): regularly test or otherwise
+# monitor the effectiveness of the safeguards' key controls, systems and procedures. Continuous
+# monitoring is one way to meet it; a regular test of the key controls is the other.
+violations contains msg if {
+	facts := [["testing", "continuous_monitoring"], ["testing", "key_controls_tested"]]
+	_unmet(facts)
+	msg := sprintf("16 CFR 314.4(d)(1): Effectiveness of the safeguards' key controls, systems and procedures is neither regularly tested nor otherwise monitored%s", [_evidence(facts)])
+}
+
 violations contains msg if {
 	not small_exempt
 	facts := [["testing", "continuous_monitoring"], ["testing", "penetration_test", "annual"]]
@@ -298,6 +308,12 @@ violations contains msg if {
 	facts := [["personnel", "qualified_infosec_staff"]]
 	_unmet(facts)
 	msg := sprintf("16 CFR 314.4(e)(2): Qualified information security personnel not employed or engaged%s", [_evidence(facts)])
+}
+
+violations contains msg if {
+	facts := [["personnel", "security_updates_and_training"]]
+	_unmet(facts)
+	msg := sprintf("16 CFR 314.4(e)(3): Information security personnel not provided with security updates and training sufficient to address relevant security risks%s", [_evidence(facts)])
 }
 
 violations contains msg if {
@@ -417,33 +433,37 @@ compliance_report := {
 	"small_institution_exemption": small_exempt,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 34,
+	"total_controls": total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": count(_control_findings) + _unattributed,
 	"passed_controls": ((total_controls - count(_control_findings)) - not_applicable_controls) - _unattributed,
 	"not_applicable_controls": not_applicable_controls,
 	"input_contract_findings": count(_contract_findings),
-	"counting": "total_controls counts the 34 checks of 16 CFR 314.4(a)-(j), one finding each; the 314.1(b) applicability finding is an input-contract finding, counted in violation_count; when it is the only finding, one control counts as failed, because a report that is not compliant has a failed control",
+	"counting": "total_controls counts the 36 checks of 16 CFR 314.4(a)-(j), one finding each; the 314.1(b) applicability finding is an input-contract finding, counted in violation_count; when it is the only finding, one control counts as failed, because a report that is not compliant has a failed control",
 }
 
 # ── Counting ─────────────────────────────────────────────────────────────────
 # One control per check rule above, one finding per control. By paragraph of 16 CFR 314.4:
 #   (a) 1 · (b) 3 · (c)(1) 3 · (c)(2) 2 · (c)(3) 2 · (c)(4) 2 · (c)(5) 1 · (c)(6) 2 · (c)(7) 1 · (c)(8) 2
-#   (d) 2 · (e) 3 · (f) 3 · (g) 1 · (h) 3 · (i) 2 · (j) 1  = 34
+#   (d) 3 · (e) 4 · (f) 3 · (g) 1 · (h) 3 · (i) 2 · (j) 1  = 36
+# (d)(1) and (e)(3) were added on 2026-12-25 (validation against the eCFR text); the 34 before
+# had no rule for either. Not checked one by one: the service-provider duties of the Qualified
+# Individual in (a)(1)-(3), (b)(1)(i)-(iii) beyond the written assessment and its criteria, and
+# the seven content items of the (h) plan beyond the three rules below.
 # The total was declared as 33 while 34 rules reported: on empty input 34 control findings sat beside a
 # total of 33 and failed_controls was capped. No two rules test the same requirement, so the rule set is
 # right and the declared total was one short (audit 2026-11-24).
-total_controls := 34
+total_controls := 36
 
-# The rules the small-institution exemption switches off: (b) 3, (d) 2, (h) 3, (i) 2.
-_exemptible_controls := 10
+# The rules the small-institution exemption (314.6) switches off: (b)(1) 2, (d)(2) 2, (h) 3, (i) 2.
+_exemptible_controls := 9
 
 default not_applicable_controls := 0
 
 not_applicable_controls := _exemptible_controls if small_exempt
 
-# The applicability finding (314.1(b)) is about the input, not one of the 34 controls.
+# The applicability finding (314.1(b)) is about the input, not one of the 36 controls.
 _contract_findings := {v | some v in violations; startswith(v, "GLBA input contract")}
 
 _control_findings := violations - _contract_findings

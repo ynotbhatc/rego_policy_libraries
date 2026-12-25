@@ -23,7 +23,8 @@ import rego.v1
 
 # SEC Cybersecurity Disclosure Rules
 # Final Rule: "Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure"
-# Effective: December 18, 2023 (incident disclosure); June 15, 2023 (annual disclosures)
+# Release 33-11216, effective September 5, 2023. Form 8-K Item 1.05 compliance from December 18, 2023;
+# Regulation S-K Item 106 (Form 10-K) for fiscal years ending on or after December 15, 2023.
 #
 # Key requirements for SEC-registered public companies:
 #   1. Material incident disclosure — Form 8-K Item 1.05 within 4 business days
@@ -97,18 +98,6 @@ violations contains msg if {
 	msg := _finding(finding, ["incident_disclosure", "form_8k", "includes_material_impact"])
 }
 
-violations contains msg if {
-	finding := "SEC Cyber Rule Item 1.05(c): No process to request disclosure delay when national security exception applies"
-	_not_true(["incident_disclosure", "delay_request", "national_security_process"])
-	msg := _finding(finding, ["incident_disclosure", "delay_request", "national_security_process"])
-}
-
-violations contains msg if {
-	finding := "SEC Cyber Rule §229.106: Cybersecurity incident register not maintained for materiality review"
-	_not_true(["incident_disclosure", "incident_register", "maintained"])
-	msg := _finding(finding, ["incident_disclosure", "incident_register", "maintained"])
-}
-
 # ── Form 10-K — Annual Cybersecurity Disclosures ────────────────────────────
 
 violations contains msg if {
@@ -150,12 +139,6 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	finding := "SEC Cyber Rule §229.106(c)(1): Board not informed of cybersecurity risks at required frequency"
-	_not_true(["governance", "board", "informed_of_risks_frequency"])
-	msg := _finding(finding, ["governance", "board", "informed_of_risks_frequency"])
-}
-
-violations contains msg if {
 	finding := "SEC Cyber Rule §229.106(c)(1): Board cybersecurity oversight process not disclosed in annual report"
 	_not_true(["governance", "board", "oversight_process_disclosed"])
 	msg := _finding(finding, ["governance", "board", "oversight_process_disclosed"])
@@ -170,47 +153,34 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	finding := "SEC Cyber Rule §229.106(c)(2): Management lacks cybersecurity expertise or access to expertise"
-	_not_true(["governance", "management", "expertise_or_expertise_access"])
-	msg := _finding(finding, ["governance", "management", "expertise_or_expertise_access"])
-}
-
-violations contains msg if {
 	finding := "SEC Cyber Rule §229.106(c)(2): Management reporting process to board on cybersecurity risks not established"
 	_not_true(["governance", "management", "reports_to_board"])
 	msg := _finding(finding, ["governance", "management", "reports_to_board"])
 }
 
-violations contains msg if {
-	finding := "SEC Cyber Rule §229.106(c)(2): No CISO or equivalent role with cybersecurity responsibility designated"
-	_not_true(["governance", "management", "ciso_or_equivalent"])
-	msg := _finding(finding, ["governance", "management", "ciso_or_equivalent"])
-}
+# ── Library criteria (advisory) ──────────────────────────────────────────────
+# Item 106 is a disclosure rule: 229.106(b)(1) asks the registrant to "describe [its] processes, if any",
+# and 106(c) asks whether and which positions are responsible and their expertise. It does not require a
+# CISO, a framework, a formal program, a set board-reporting frequency or a written IR plan, and Item
+# 1.05(c) lets the Attorney General (not the registrant) seek a delay. A registrant that lawfully
+# discloses it has none of these is not in breach (validation 2026-12-25). These checks are kept as good
+# practice: reported in `advisories`, outside `violations`, `compliant` and the control counts.
+_advisory_checks := [
+	{"path": ["incident_disclosure", "delay_request", "national_security_process"], "finding": "SEC Cyber library criterion (good practice, not a duty of Item 1.05(c)): No process to request disclosure delay when national security exception applies"},
+	{"path": ["incident_disclosure", "incident_register", "maintained"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106): Cybersecurity incident register not maintained for materiality review"},
+	{"path": ["governance", "board", "informed_of_risks_frequency"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106(c)(1)): Board not informed of cybersecurity risks at a defined frequency (Item 106 sets none)"},
+	{"path": ["governance", "management", "expertise_or_expertise_access"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106(c)(2)): Management lacks cybersecurity expertise or access to expertise"},
+	{"path": ["governance", "management", "ciso_or_equivalent"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106(c)(2)): No CISO or equivalent role with cybersecurity responsibility designated"},
+	{"path": ["risk_management", "program", "formal_program_exists"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): Formal cybersecurity risk management program not established"},
+	{"path": ["risk_management", "standards", "framework_adopted"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): No recognized cybersecurity framework (NIST CSF, ISO 27001, etc.) adopted"},
+	{"path": ["risk_management", "assessments", "regular_risk_assessments"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): Regular cybersecurity risk assessments not conducted"},
+	{"path": ["risk_management", "incident_response", "plan_exists"], "finding": "SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): Cybersecurity incident response plan not established"},
+]
 
-# ── Cybersecurity Risk Management Program ────────────────────────────────────
-
-violations contains msg if {
-	finding := "SEC Cyber Rule §229.106(b)(1): Formal cybersecurity risk management program not established"
-	_not_true(["risk_management", "program", "formal_program_exists"])
-	msg := _finding(finding, ["risk_management", "program", "formal_program_exists"])
-}
-
-violations contains msg if {
-	finding := "SEC Cyber Rule §229.106(b)(1): No recognized cybersecurity framework (NIST CSF, ISO 27001, etc.) adopted"
-	_not_true(["risk_management", "standards", "framework_adopted"])
-	msg := _finding(finding, ["risk_management", "standards", "framework_adopted"])
-}
-
-violations contains msg if {
-	finding := "SEC Cyber Rule §229.106(b)(1): Regular cybersecurity risk assessments not conducted"
-	_not_true(["risk_management", "assessments", "regular_risk_assessments"])
-	msg := _finding(finding, ["risk_management", "assessments", "regular_risk_assessments"])
-}
-
-violations contains msg if {
-	finding := "SEC Cyber Rule §229.106(b)(1): Cybersecurity incident response plan not established"
-	_not_true(["risk_management", "incident_response", "plan_exists"])
-	msg := _finding(finding, ["risk_management", "incident_response", "plan_exists"])
+advisories contains msg if {
+	some c in _advisory_checks
+	_not_true(c.path)
+	msg := _finding(c.finding, c.path)
 }
 
 # ── Compliance Report ────────────────────────────────────────────────────────
@@ -248,22 +218,28 @@ compliance_report := {
 	"failed_controls": count(violations),
 	"passed_controls": total_controls - count(violations),
 	"not_applicable_controls": 0,
+	"advisories": advisories,
+	"advisory_count": count(advisories),
 	"section_summary": {
-		"item_105_8k_disclosure": [v | some v in violations; contains(v, "Item 1.05")],
+		"item_105_8k_disclosure": [v | some v in violations; _incident_section(v)],
 		"annual_10k_disclosure": [v | some v in violations; contains(v, "§229.106(b)")],
 		"board_oversight": [v | some v in violations; contains(v, "§229.106(c)(1)")],
 		"management_expertise": [v | some v in violations; contains(v, "§229.106(c)(2)")],
-		"risk_management_program": [v | some v in violations; contains(v, "§229.106(b)(1)")],
 	},
 }
 
+# Incident disclosure: the Item 1.05 checks and the materiality process behind them ("§229.106:").
+_incident_section(v) if contains(v, "Item 1.05")
+
+_incident_section(v) if startswith(v, "SEC Cyber Rule §229.106:")
+
 # ── Counting ─────────────────────────────────────────────────────────────────
 # One control per check rule above, one finding per control, each reading its own fact. By section:
-#   incident disclosure (Form 8-K Item 1.05 and the materiality process behind it) 7
-#   annual disclosure, Regulation S-K Item 106(b) 5 · board oversight, 106(c)(1) 3
-#   management's role, 106(c)(2) 4 · risk management program, 106(b)(1) 4  = 23
-# The total was declared as 22 while 23 rules reported: on empty input 23 findings sat beside a total
-# of 22 and failed_controls was capped. No two rules read the same fact, so the rule set stands and
-# the declared total was one short (audit 2026-11-24). No check is ever out of scope, so
-# not_applicable_controls is 0 and passed + failed = 23 on every input.
-total_controls := 23
+#   incident disclosure (Form 8-K Item 1.05 and the materiality process behind it) 5
+#   annual disclosure, Regulation S-K Item 106(b) 5 · board oversight, 106(c)(1) 2
+#   management's role, 106(c)(2) 2  = 14
+# It was 23 until 2026-12-25: nine posture checks that Item 106 and Item 1.05 do not require (CISO,
+# expertise, framework, formal program, risk assessments, IR plan, board-reporting frequency, the
+# national-security delay process and the incident register) moved to `advisories`. No check is ever
+# out of scope, so not_applicable_controls is 0 and passed + failed = 14 on every input.
+total_controls := 14
