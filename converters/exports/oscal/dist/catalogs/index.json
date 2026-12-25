@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28079,
+ "controls": 28136,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -63,7 +63,7 @@
   {
    "framework": "ccpa",
    "file": "catalogs/ccpa.json",
-   "controls": 159,
+   "controls": 163,
    "modules": 8,
    "uuid": "9ce7aa2f-25dd-5b2a-937f-d300825673dd"
   },
@@ -518,7 +518,7 @@
   {
    "framework": "coppa",
    "file": "catalogs/coppa.json",
-   "controls": 19,
+   "controls": 17,
    "modules": 1,
    "uuid": "27e15fd3-2a84-502c-aba5-a63bc0aca582"
   },
@@ -532,7 +532,7 @@
   {
    "framework": "cra",
    "file": "catalogs/cra.json",
-   "controls": 138,
+   "controls": 146,
    "modules": 16,
    "uuid": "53f1720d-a612-5234-b987-ed44132b9f29"
   },
@@ -693,7 +693,7 @@
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
-   "controls": 75,
+   "controls": 79,
    "modules": 6,
    "uuid": "664eaf22-15be-5ee7-870a-f34275d28775"
   },
@@ -903,7 +903,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 280,
+   "controls": 316,
    "modules": 15,
    "uuid": "ad799b32-7fd7-5292-b094-e397287f7666"
   },
@@ -1078,7 +1078,7 @@
   {
    "framework": "pci_dss",
    "file": "catalogs/pci_dss.json",
-   "controls": 211,
+   "controls": 218,
    "modules": 14,
    "uuid": "cd73d606-de2d-52d9-ba2d-2af828cf3939"
   },

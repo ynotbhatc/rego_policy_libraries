@@ -1712,12 +1712,20 @@
         true
        ]
       },
-      "documentation_available_10_years": {
+      "declaration_retention_years": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
+       "type": "number",
        "x-type-source": "fixture",
        "examples": [
-        true
+        10
+       ]
+      },
+      "support_period_years": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        5
        ]
       }
      }
@@ -1935,7 +1943,7 @@
      ]
     },
     "early_warning_sent": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in cra_incident_reporting.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -1943,7 +1951,7 @@
      ]
     },
     "final_vuln_report_sent": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in cra_incident_reporting.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -1966,8 +1974,11 @@
       10
      ]
     },
+    "incident_early_warning_sent": {
+     "description": "Read in cra_incident_reporting.rego."
+    },
     "incident_final_report_sent": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in cra_incident_reporting.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -2034,7 +2045,7 @@
      ]
     },
     "vulnerability_notification_sent": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in cra_incident_reporting.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -3440,12 +3451,20 @@
         true
        ]
       },
-      "maintained_10_years": {
+      "support_period_years": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
+       "type": "number",
        "x-type-source": "fixture",
        "examples": [
-        true
+        5
+       ]
+      },
+      "years": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        10
        ]
       }
      }
@@ -4215,7 +4234,8 @@
   "importer.assumed_manufacturer_obligations",
   "importer.cooperation",
   "importer.cooperation.cooperate_with_authorities",
-  "importer.cooperation.documentation_available_10_years",
+  "importer.cooperation.declaration_retention_years",
+  "importer.cooperation.support_period_years",
   "importer.corrective_action",
   "importer.corrective_action.severity",
   "importer.corrective_action.taken_immediately",
@@ -4248,6 +4268,7 @@
   "incident_reporting.final_vuln_report_sent",
   "incident_reporting.hours_since_aware_of_incident",
   "incident_reporting.hours_since_aware_of_vuln",
+  "incident_reporting.incident_early_warning_sent",
   "incident_reporting.incident_final_report_sent",
   "incident_reporting.incident_notification_date",
   "incident_reporting.incident_notification_sent",
@@ -4450,7 +4471,8 @@
   "technical_documentation.product_description.support_period_declared",
   "technical_documentation.retention",
   "technical_documentation.retention.available_on_request",
-  "technical_documentation.retention.maintained_10_years",
+  "technical_documentation.retention.support_period_years",
+  "technical_documentation.retention.years",
   "technical_documentation.risk_assessment",
   "technical_documentation.risk_assessment.documented",
   "technical_documentation.risk_assessment.mitigations_documented",

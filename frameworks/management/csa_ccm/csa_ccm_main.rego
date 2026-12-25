@@ -9,14 +9,14 @@
 #     checks: 16
 #     cited: 16
 #     expected: 197
-#     found: 565
+#     found: 16
 #     scope: directory
-#     density: over
+#     density: sparse
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package csa_ccm.main
 
 import rego.v1

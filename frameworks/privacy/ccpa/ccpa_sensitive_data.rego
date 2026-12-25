@@ -6,14 +6,14 @@
 #   source: us-state
 #   domains: [privacy, us-state]
 #   coverage:
-#     checks: 15
-#     cited: 2
-#     density: sized
-#     basis: size
+#     checks: 7
+#     cited: 6
+#     density: section
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package ccpa.sensitive_data
 
 import rego.v1

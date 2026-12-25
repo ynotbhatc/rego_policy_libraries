@@ -5,7 +5,8 @@
  "by_derivation": {
   "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 263
+  "static-scan+fixture": 261,
+  "paths-only": 2
  },
  "schemas": {
   "aca_155_260": {
@@ -20,7 +21,7 @@
   "ai_governance": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/ai_governance/schema.json",
-   "known_paths": 22,
+   "known_paths": 23,
    "required_paths": 0,
    "source": [
     "governance/ai/"
@@ -101,7 +102,7 @@
   "ccpa": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/ccpa/schema.json",
-   "known_paths": 243,
+   "known_paths": 227,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/ccpa/"
@@ -695,7 +696,7 @@
   "coppa": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/coppa/schema.json",
-   "known_paths": 33,
+   "known_paths": 30,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/coppa/"
@@ -704,7 +705,7 @@
   "cra": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cra/schema.json",
-   "known_paths": 539,
+   "known_paths": 542,
    "required_paths": 0,
    "source": [
     "frameworks/compliance/cra/"
@@ -767,7 +768,7 @@
   "dora": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/dora/schema.json",
-   "known_paths": 474,
+   "known_paths": 476,
    "required_paths": 0,
    "source": [
     "frameworks/financial/dora/"
@@ -999,9 +1000,9 @@
    ]
   },
   "iso_42001": {
-   "derivation": "static-scan+fixture",
+   "derivation": "paths-only",
    "schema": "schemas/input/iso_42001/schema.json",
-   "known_paths": 54,
+   "known_paths": 3,
    "required_paths": 0,
    "source": [
     "governance/iso_42001/"
@@ -1071,7 +1072,7 @@
    ]
   },
   "ncsc_caf": {
-   "derivation": "static-scan+fixture",
+   "derivation": "paths-only",
    "schema": "schemas/input/ncsc_caf/schema.json",
    "known_paths": 139,
    "required_paths": 0,
@@ -1091,7 +1092,7 @@
   "nis2": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nis2/schema.json",
-   "known_paths": 106,
+   "known_paths": 107,
    "required_paths": 0,
    "source": [
     "frameworks/compliance/nis2/"
@@ -1325,7 +1326,7 @@
   "pci_dss": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/pci_dss/schema.json",
-   "known_paths": 1550,
+   "known_paths": 1560,
    "required_paths": 0,
    "source": [
     "frameworks/financial/pci_dss/"

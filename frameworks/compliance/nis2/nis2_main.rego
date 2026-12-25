@@ -6,17 +6,17 @@
 #   source: eu
 #   domains: [eu, critical-infrastructure]
 #   coverage:
-#     checks: 37
+#     checks: 40
 #     cited: 15
 #     expected: 37
-#     found: 37
+#     found: 40
 #     scope: directory
-#     density: full
+#     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nis2.main
 
 import rego.v1

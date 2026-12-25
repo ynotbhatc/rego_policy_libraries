@@ -685,7 +685,7 @@
      },
      {
       "id": "ami-HEADEND-NET-2",
-      "title": "AMI head-end is internet-facing without DMZ protection",
+      "title": "AMI head-end is internet-facing without DMZ protection, or mdms.network.internet_facing / dmz_used not stated as booleans",
       "props": [
        {
         "name": "label",
@@ -711,7 +711,7 @@
        {
         "id": "ami-HEADEND-NET-2_stmt",
         "name": "statement",
-        "prose": "AMI head-end is internet-facing without DMZ protection"
+        "prose": "AMI head-end is internet-facing without DMZ protection, or mdms.network.internet_facing / dmz_used not stated as booleans"
        }
       ],
       "class": "ot"

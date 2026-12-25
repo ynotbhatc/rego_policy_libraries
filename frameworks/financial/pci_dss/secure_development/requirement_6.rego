@@ -8,14 +8,14 @@
 #   source: pci-ssc
 #   domains: [financial, payment-cards]
 #   coverage:
-#     checks: 21
+#     checks: 24
 #     cited: 6
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package pci_dss.secure_development.requirement_6
 
 import rego.v1

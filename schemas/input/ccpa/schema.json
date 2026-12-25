@@ -466,6 +466,14 @@
          "examples": [
           true
          ]
+        },
+        "ten_million_consumers_threshold_met": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
@@ -1645,20 +1653,6 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "account_credentials": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "not_stored_in_plaintext": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
       "automated_decisions": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -1681,11 +1675,33 @@
         }
        }
       },
-      "biometric_data": {
+      "collected": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "notice_at_collection": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
-        "consent_obtained": {
+        "spi_categories_and_purposes_listed": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "right_to_limit": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "link_or_alternative_provided": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -1693,7 +1709,7 @@
           true
          ]
         },
-        "retention_limited": {
+        "requests_honored": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -1703,139 +1719,13 @@
         }
        }
       },
-      "genetic_data": {
+      "use_limited_to_permitted_purposes": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "access_controls_implemented": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        },
-        "not_sold": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "government_ids": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "access_limited_and_encrypted": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "health_information": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "hipaa_aligned_controls": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "mail_email_text": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "not_accessed_except_for_delivery": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "precise_geolocation": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "explicit_purpose_limitation": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "racial_ethnic_origin": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "dpias_conducted": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "religious_beliefs": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "collection_minimized": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "sex_life_orientation": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "not_collected_unless_necessary": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
-      },
-      "union_membership": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "collection_minimized": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        }
-       }
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
       }
      }
     }
@@ -1904,6 +1794,7 @@
   "ccpa.business_obligations.record_keeping",
   "ccpa.business_obligations.record_keeping.annual_metrics_reported",
   "ccpa.business_obligations.record_keeping.requests_retained_24_months",
+  "ccpa.business_obligations.record_keeping.ten_million_consumers_threshold_met",
   "ccpa.business_obligations.service_provider_contracts",
   "ccpa.business_obligations.service_provider_contracts.prohibition_on_selling",
   "ccpa.business_obligations.service_provider_contracts.subprocessor_restrictions",
@@ -2060,32 +1951,15 @@
   "ccpa.risk_assessments.timing.reviewed_at_least_every_three_years",
   "ccpa.risk_assessments.timing.updated_within_45_days_of_material_change",
   "ccpa.sensitive_data",
-  "ccpa.sensitive_data.account_credentials",
-  "ccpa.sensitive_data.account_credentials.not_stored_in_plaintext",
   "ccpa.sensitive_data.automated_decisions",
   "ccpa.sensitive_data.automated_decisions.logic_explanation_available",
   "ccpa.sensitive_data.automated_decisions.opt_out_available",
-  "ccpa.sensitive_data.biometric_data",
-  "ccpa.sensitive_data.biometric_data.consent_obtained",
-  "ccpa.sensitive_data.biometric_data.retention_limited",
-  "ccpa.sensitive_data.genetic_data",
-  "ccpa.sensitive_data.genetic_data.access_controls_implemented",
-  "ccpa.sensitive_data.genetic_data.not_sold",
-  "ccpa.sensitive_data.government_ids",
-  "ccpa.sensitive_data.government_ids.access_limited_and_encrypted",
-  "ccpa.sensitive_data.health_information",
-  "ccpa.sensitive_data.health_information.hipaa_aligned_controls",
-  "ccpa.sensitive_data.mail_email_text",
-  "ccpa.sensitive_data.mail_email_text.not_accessed_except_for_delivery",
-  "ccpa.sensitive_data.precise_geolocation",
-  "ccpa.sensitive_data.precise_geolocation.explicit_purpose_limitation",
-  "ccpa.sensitive_data.racial_ethnic_origin",
-  "ccpa.sensitive_data.racial_ethnic_origin.dpias_conducted",
-  "ccpa.sensitive_data.religious_beliefs",
-  "ccpa.sensitive_data.religious_beliefs.collection_minimized",
-  "ccpa.sensitive_data.sex_life_orientation",
-  "ccpa.sensitive_data.sex_life_orientation.not_collected_unless_necessary",
-  "ccpa.sensitive_data.union_membership",
-  "ccpa.sensitive_data.union_membership.collection_minimized"
+  "ccpa.sensitive_data.collected",
+  "ccpa.sensitive_data.notice_at_collection",
+  "ccpa.sensitive_data.notice_at_collection.spi_categories_and_purposes_listed",
+  "ccpa.sensitive_data.right_to_limit",
+  "ccpa.sensitive_data.right_to_limit.link_or_alternative_provided",
+  "ccpa.sensitive_data.right_to_limit.requests_honored",
+  "ccpa.sensitive_data.use_limited_to_permitted_purposes"
  ]
 }

@@ -202,7 +202,7 @@
        {
         "id": "cra-CRA-Art.18-3-a_obj.2",
         "name": "assessment-objective",
-        "prose": "Authorised representative's retention period for documentation is below the 10-year requirement"
+        "prose": "Authorised representative does not keep the documentation for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s"
        }
       ],
       "class": "compliance"
@@ -430,16 +430,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-4-Art.8-1",
-      "title": "Critical products require certification under a European cybersecurity certification scheme",
+      "id": "cra-CRA-Art.32-4",
+      "title": "applicability not determined — %s",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32(4) / Art.8(1)"
+        "value": "CRA Art.32(4)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32(4) / Art.8(1)"
+        "value": "CRA Art.32(4)"
        },
        {
         "name": "rego-package",
@@ -455,9 +455,75 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-4-Art.8-1_stmt",
+        "id": "cra-CRA-Art.32-4_stmt",
         "name": "statement",
-        "prose": "Critical products require certification under a European cybersecurity certification scheme"
+        "prose": "applicability not determined — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-CRA-Art.32-4-a-Art.8-1",
+      "title": "Critical products require certification under the European cybersecurity certification scheme the Article 8(1) act makes mandatory",
+      "props": [
+       {
+        "name": "label",
+        "value": "CRA Art.32(4)(a) / Art.8(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CRA Art.32(4)(a) / Art.8(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.conformity_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#eeee991b-0fc6-55be-8769-1633b6834f1f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-CRA-Art.32-4-a-Art.8-1_stmt",
+        "name": "statement",
+        "prose": "Critical products require certification under the European cybersecurity certification scheme the Article 8(1) act makes mandatory"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-CRA-Art.32-4-b",
+      "title": "with no Article 8(1) certification in force, a critical product needs module B+C, module H or a European cybersecurity certification scheme (procedure_used: %v)",
+      "props": [
+       {
+        "name": "label",
+        "value": "CRA Art.32(4)(b)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CRA Art.32(4)(b)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.conformity_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#eeee991b-0fc6-55be-8769-1633b6834f1f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-CRA-Art.32-4-b_stmt",
+        "name": "statement",
+        "prose": "with no Article 8(1) certification in force, a critical product needs module B+C, module H or a European cybersecurity certification scheme (procedure_used: %v)"
        }
       ],
       "class": "compliance"
@@ -2483,7 +2549,7 @@
      },
      {
       "id": "cra-CRA-Art.19-6",
-      "title": "Importer does not retain a copy of the Declaration of Conformity for 10 years",
+      "title": "Importer does not keep a copy of the EU declaration of conformity for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support ",
       "props": [
        {
         "name": "label",
@@ -2509,7 +2575,7 @@
        {
         "id": "cra-CRA-Art.19-6_stmt",
         "name": "statement",
-        "prose": "Importer does not retain a copy of the Declaration of Conformity for 10 years"
+        "prose": "Importer does not keep a copy of the EU declaration of conformity for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s"
        }
       ],
       "class": "compliance"
@@ -2909,6 +2975,204 @@
         "id": "cra-CRA-Art.14-4-c_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — days_since_incident_notification not collected; final report timeliness cannot be verified"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.incident_reporting-1",
+      "title": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.incident_reporting#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.incident_reporting#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.incident_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#585fed86-0d6a-5076-95bc-2373c2cb52a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.incident_reporting-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.incident_reporting-2",
+      "title": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.incident_reporting#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.incident_reporting#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.incident_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#585fed86-0d6a-5076-95bc-2373c2cb52a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.incident_reporting-2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.incident_reporting-3",
+      "title": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.incident_reporting#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.incident_reporting#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.incident_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#585fed86-0d6a-5076-95bc-2373c2cb52a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.incident_reporting-3_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.incident_reporting-4",
+      "title": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.incident_reporting#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.incident_reporting#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.incident_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#585fed86-0d6a-5076-95bc-2373c2cb52a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.incident_reporting-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.incident_reporting-5",
+      "title": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.incident_reporting#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.incident_reporting#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.incident_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#585fed86-0d6a-5076-95bc-2373c2cb52a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.incident_reporting-5_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.incident_reporting-6",
+      "title": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.incident_reporting#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.incident_reporting#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.incident_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#585fed86-0d6a-5076-95bc-2373c2cb52a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.incident_reporting-6_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body."
        }
       ],
       "class": "compliance"
@@ -4778,7 +5042,7 @@
      },
      {
       "id": "cra-CRA-Art.13-13",
-      "title": "Technical documentation not retained for 10 years after product placed on market",
+      "title": "Technical documentation not kept for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s",
       "props": [
        {
         "name": "label",
@@ -4804,7 +5068,7 @@
        {
         "id": "cra-CRA-Art.13-13_stmt",
         "name": "statement",
-        "prose": "Technical documentation not retained for 10 years after product placed on market"
+        "prose": "Technical documentation not kept for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s"
        },
        {
         "id": "cra-CRA-Art.13-13_obj.1",

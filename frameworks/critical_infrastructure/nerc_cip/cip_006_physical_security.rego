@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 30
+#     checks: 33
 #     cited: 9
 #     density: sized
 #     basis: size
