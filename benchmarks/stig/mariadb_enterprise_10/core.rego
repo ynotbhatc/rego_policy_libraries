@@ -4909,6 +4909,15 @@ _unreadable contains "mariadb.packages[][]" if {
 	not type_name(v2) in {"string"}
 }
 
+_unreadable contains "mariadb.packages[][]" if {
+	some v1 in input.mariadb.packages
+	count(v1) > 0
+	every x in v1 {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "mariadb.plugins" if {
 	v := input.mariadb.plugins
 	not type_name(v) in {"object"}

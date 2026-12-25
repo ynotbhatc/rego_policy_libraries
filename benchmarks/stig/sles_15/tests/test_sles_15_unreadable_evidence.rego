@@ -10,6 +10,7 @@ _core_base := {"accounts": {"root_only_uid0": true}, "crypto_policy": {"opensshs
 _core_cases := [
 	{"at": "packages", "damage": "as an object", "rule": "SLES-15-010035", "finding": "finding_r_sles_15_010035", "patch": [{"op": "replace", "path": "/packages", "value": {"0": "crypto-policies"}}]},
 	{"at": "packages[]", "damage": "blank", "rule": "SLES-15-010030", "finding": "finding_r_sles_15_010030", "patch": [{"op": "add", "path": "/packages/-", "value": ""}]},
+	{"at": "packages[]", "damage": "blank rows", "rule": "SLES-15-010030", "finding": "finding_r_sles_15_010030", "patch": [{"op": "replace", "path": "/packages/0", "value": ""}]},
 	{"at": "packages[]", "damage": "empty object", "rule": "SLES-15-010035", "finding": "finding_r_sles_15_010035", "patch": [{"op": "add", "path": "/packages/-", "value": {}}]},
 	{"at": "packages[]", "damage": "null", "rule": "SLES-15-010035", "finding": "finding_r_sles_15_010035", "patch": [{"op": "add", "path": "/packages/-", "value": null}]},
 	{"at": "packages[]", "damage": "number", "rule": "SLES-15-010035", "finding": "finding_r_sles_15_010035", "patch": [{"op": "add", "path": "/packages/-", "value": 7}]},

@@ -10,6 +10,7 @@ _core_base := {"fips": {"enabled": true}, "gdm": {"ctrl_alt_del_disabled": true}
 _core_cases := [
 	{"at": "packages", "damage": "as an object", "rule": "UBTU-22-255010", "finding": "finding_r_ubtu_22_255010", "patch": [{"op": "replace", "path": "/packages", "value": {"0": "openssh-server"}}]},
 	{"at": "packages[]", "damage": "blank", "rule": "UBTU-22-215030", "finding": "finding_r_ubtu_22_215030", "patch": [{"op": "add", "path": "/packages/-", "value": ""}]},
+	{"at": "packages[]", "damage": "blank rows", "rule": "UBTU-22-215030", "finding": "finding_r_ubtu_22_215030", "patch": [{"op": "replace", "path": "/packages/0", "value": ""}]},
 	{"at": "packages[]", "damage": "empty object", "rule": "UBTU-22-255010", "finding": "finding_r_ubtu_22_255010", "patch": [{"op": "add", "path": "/packages/-", "value": {}}]},
 	{"at": "packages[]", "damage": "null", "rule": "UBTU-22-255010", "finding": "finding_r_ubtu_22_255010", "patch": [{"op": "add", "path": "/packages/-", "value": null}]},
 	{"at": "packages[]", "damage": "number", "rule": "UBTU-22-255010", "finding": "finding_r_ubtu_22_255010", "patch": [{"op": "add", "path": "/packages/-", "value": 7}]},

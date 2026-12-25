@@ -705,10 +705,19 @@ _unreadable contains "ad_forest.directory_service.dsHeuristics" if {
 	not type_name(v) in {"number", "string"}
 }
 
+_unreadable contains "ad_forest.schema_acl[].rights" if {
+	some v1 in input.ad_forest.schema_acl
+	v := v1.rights
+	is_string(v)
+	some w in split(v, ",")
+	not trim_space(w) in {"AccessSystemSecurity", "CreateChild", "Delete", "DeleteChild", "DeleteTree", "ExtendedRight", "GenericAll", "GenericExecute", "GenericRead", "GenericWrite", "ListChildren", "ListObject", "ReadControl", "ReadProperty", "Self", "Synchronize", "WriteDacl", "WriteOwner", "WriteProperty"}
+}
+
 # the rules that read each of those places
 _readers := {
 	"ad_forest.approved_time_sources[]": {"AD.0295"},
 	"ad_forest.directory_service.dsHeuristics": {"AD.0230"},
+	"ad_forest.schema_acl[].rights": {"DS00.3140_AD"},
 }
 
 _judged(f) := object.union(f, {

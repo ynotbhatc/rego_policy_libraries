@@ -10,6 +10,7 @@ _core_base := {"fips": {"enabled": true}, "gdm": {"ctrl_alt_del_disabled": true}
 _core_cases := [
 	{"at": "packages", "damage": "as an object", "rule": "UBTU-24-100800", "finding": "finding_r_ubtu_24_100800", "patch": [{"op": "replace", "path": "/packages", "value": {"0": "openssh-server"}}]},
 	{"at": "packages[]", "damage": "blank", "rule": "UBTU-24-100030", "finding": "finding_r_ubtu_24_100030", "patch": [{"op": "add", "path": "/packages/-", "value": ""}]},
+	{"at": "packages[]", "damage": "blank rows", "rule": "UBTU-24-100030", "finding": "finding_r_ubtu_24_100030", "patch": [{"op": "replace", "path": "/packages/0", "value": ""}]},
 	{"at": "packages[]", "damage": "empty object", "rule": "UBTU-24-100800", "finding": "finding_r_ubtu_24_100800", "patch": [{"op": "add", "path": "/packages/-", "value": {}}]},
 	{"at": "packages[]", "damage": "null", "rule": "UBTU-24-100800", "finding": "finding_r_ubtu_24_100800", "patch": [{"op": "add", "path": "/packages/-", "value": null}]},
 	{"at": "packages[]", "damage": "number", "rule": "UBTU-24-100800", "finding": "finding_r_ubtu_24_100800", "patch": [{"op": "add", "path": "/packages/-", "value": 7}]},

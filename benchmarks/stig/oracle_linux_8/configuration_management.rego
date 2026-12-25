@@ -1100,11 +1100,20 @@ _unreadable contains "fstab[].options" if {
 	not "options" in object.keys(v1)
 }
 
+_unreadable contains "sshd_config_lines.Banner[]" if {
+	count(input.sshd_config_lines.Banner) > 0
+	every x in input.sshd_config_lines.Banner {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 # the rules that read each of those places
 _readers := {
 	"aide.schedule[]": {"OL08-00-010360"},
 	"boot_firmware": {"OL08-00-010140", "OL08-00-010150"},
 	"fstab[].options": {"OL08-00-010570", "OL08-00-010590"},
+	"sshd_config_lines.Banner[]": {"OL08-00-010040"},
 }
 
 _judged(f) := object.union(f, {

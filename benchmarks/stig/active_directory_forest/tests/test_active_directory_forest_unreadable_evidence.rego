@@ -12,6 +12,7 @@ _core_cases := [
 	{"at": "ad_forest.approved_time_sources[]", "damage": "number", "rule": "AD.0295", "finding": "finding_r_ad_0295", "patch": [{"op": "add", "path": "/ad_forest/approved_time_sources/-", "value": 7}]},
 	{"at": "ad_forest.approved_time_sources[]", "damage": "object", "rule": "AD.0295", "finding": "finding_r_ad_0295", "patch": [{"op": "add", "path": "/ad_forest/approved_time_sources/-", "value": {"name": "zz_unreadable"}}]},
 	{"at": "ad_forest.directory_service.dsHeuristics", "damage": "null", "rule": "AD.0230", "finding": "finding_r_ad_0230", "patch": [{"op": "replace", "path": "/ad_forest/directory_service/dsHeuristics", "value": null}]},
+	{"at": "ad_forest.schema_acl[].rights", "damage": "unknown", "rule": "DS00.3140_AD", "finding": "finding_r_ds00_3140_ad", "patch": [{"op": "replace", "path": "/ad_forest/schema_acl", "value": [{"access_type": "Allow", "identity": "NT AUTHORITY\\Authenticated Users", "rights": "GenericRead"}, {"access_type": "Allow", "identity": "NT AUTHORITY\\SYSTEM", "rights": "GenericAll"}, {"access_type": "Allow", "identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "object_type": "Replicating Directory Changes", "rights": "ExtendedRight"}, {"access_type": "Allow", "identity": "EXAMPLE\\Schema Admins", "rights": "banana"}]}]},
 ]
 
 test_core_unreadable_evidence_is_open_1 if {

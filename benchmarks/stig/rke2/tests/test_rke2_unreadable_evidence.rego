@@ -9,6 +9,7 @@ _core_base := {"attest": {"kube_system_resources_approved": true, "no_sensitive_
 
 _core_cases := [
 	{"at": "cluster.images[]", "damage": "blank", "rule": "CNTR-R2-001580", "finding": "finding_r_cntr_r2_001580", "patch": [{"op": "add", "path": "/cluster/images/-", "value": ""}]},
+	{"at": "cluster.images[]", "damage": "blank rows", "rule": "CNTR-R2-001580", "finding": "finding_r_cntr_r2_001580", "patch": [{"op": "replace", "path": "/cluster/images", "value": [""]}]},
 	{"at": "cluster.images[]", "damage": "empty object", "rule": "CNTR-R2-001580", "finding": "finding_r_cntr_r2_001580", "patch": [{"op": "add", "path": "/cluster/images/-", "value": {}}]},
 	{"at": "cluster.images[]", "damage": "in a list", "rule": "CNTR-R2-001580", "finding": "finding_r_cntr_r2_001580", "patch": [{"op": "replace", "path": "/cluster/images", "value": [["rancher/hardened-kubernetes:v1.30.2-rke2r1-build20240611", "rancher/hardened-etcd:v3.5.13-k3s1-build20240531"]]}]},
 	{"at": "cluster.images[]", "damage": "in an object", "rule": "CNTR-R2-001580", "finding": "finding_r_cntr_r2_001580", "patch": [{"op": "replace", "path": "/cluster/images/0", "value": {"name": "rancher/hardened-kubernetes:v1.30.2-rke2r1-build20240611"}}]},

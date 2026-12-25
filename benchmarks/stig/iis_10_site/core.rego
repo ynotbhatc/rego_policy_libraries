@@ -4449,6 +4449,15 @@ _unreadable contains "iis.app_pools[].recycling_conditions[]" if {
 	trim_space(v2) == ""
 }
 
+_unreadable contains "iis.app_pools[].recycling_conditions[]" if {
+	some v1 in input.iis.app_pools
+	count(v1.recycling_conditions) > 0
+	every x in v1.recycling_conditions {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "iis.app_pools[].recycling_log_events" if {
 	some v1 in input.iis.app_pools
 	v := v1.recycling_log_events
@@ -4465,6 +4474,15 @@ _unreadable contains "iis.app_pools[].recycling_log_events[]" if {
 	some v1 in input.iis.app_pools
 	some v2 in v1.recycling_log_events
 	trim_space(v2) == ""
+}
+
+_unreadable contains "iis.app_pools[].recycling_log_events[]" if {
+	some v1 in input.iis.app_pools
+	count(v1.recycling_log_events) > 0
+	every x in v1.recycling_log_events {
+		is_string(x)
+		trim_space(x) == ""
+	}
 }
 
 _unreadable contains "iis.designations.script_blacklist[]" if {
@@ -4731,6 +4749,14 @@ _unreadable contains "local_groups.Administrators[]" if {
 	trim_space(v1) == ""
 }
 
+_unreadable contains "local_groups.Administrators[]" if {
+	count(input.local_groups.Administrators) > 0
+	every x in input.local_groups.Administrators {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "local_groups.Replicator" if {
 	v := input.local_groups.Replicator
 	not type_name(v) in {"array"}
@@ -4896,6 +4922,15 @@ _unreadable contains "local_groups[][]" if {
 	some v1 in input.local_groups
 	some v2 in v1
 	trim_space(v2) == ""
+}
+
+_unreadable contains "local_groups[][]" if {
+	some v1 in input.local_groups
+	count(v1) > 0
+	every x in v1 {
+		is_string(x)
+		trim_space(x) == ""
+	}
 }
 
 # the rules that read each of those places

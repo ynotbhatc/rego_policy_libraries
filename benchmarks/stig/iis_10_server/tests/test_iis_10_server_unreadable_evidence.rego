@@ -30,6 +30,7 @@ _core_cases := [
 	{"at": "iis.features", "damage": "number", "rule": "IIST-SV-000134", "finding": "finding_r_iist_sv_000134", "patch": [{"op": "replace", "path": "/iis/features", "value": 7}]},
 	{"at": "iis.features", "damage": "text", "rule": "IIST-SV-000134", "finding": "finding_r_iist_sv_000134", "patch": [{"op": "replace", "path": "/iis/features", "value": "unreadable"}]},
 	{"at": "iis.features[]", "damage": "blank", "rule": "IIST-SV-000125", "finding": "finding_r_iist_sv_000125", "patch": [{"op": "add", "path": "/iis/features/-", "value": ""}]},
+	{"at": "iis.features[]", "damage": "blank rows", "rule": "IIST-SV-000125", "finding": "finding_r_iist_sv_000125", "patch": [{"op": "replace", "path": "/iis/features", "value": [""]}]},
 	{"at": "iis.features[]", "damage": "empty object", "rule": "IIST-SV-000134", "finding": "finding_r_iist_sv_000134", "patch": [{"op": "add", "path": "/iis/features/-", "value": {}}]},
 	{"at": "iis.features[]", "damage": "in a list", "rule": "IIST-SV-000134", "finding": "finding_r_iist_sv_000134", "patch": [{"op": "replace", "path": "/iis/features", "value": [["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service", "Print-Services"]]}]},
 	{"at": "iis.features[]", "damage": "in an object", "rule": "IIST-SV-000134", "finding": "finding_r_iist_sv_000134", "patch": [{"op": "replace", "path": "/iis/features/0", "value": {"name": "Web-Server"}}]},

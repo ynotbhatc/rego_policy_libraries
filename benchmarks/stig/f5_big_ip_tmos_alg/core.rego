@@ -2428,6 +2428,17 @@ _unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls[]"
 	trim_space(v4) == ""
 }
 
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	count(v3.acls) > 0
+	every x in v3.acls {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "bigip.apm.access_profiles[].agents[].type" if {
 	some v1 in input.bigip.apm.access_profiles
 	some v2 in v1.agents

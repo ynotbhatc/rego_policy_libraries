@@ -166,8 +166,17 @@ _mode_rank := {
 
 _dfl := _mode_rank[input.ad.domain.domain_mode]
 
-# user account SIDs in a group (recursive membership as collected); undefined when the group was not collected
-_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class == "user"} if is_array(input.ad.groups[g])
+# the object classes of a personnel user account: user, and inetOrgPerson, a subclass of user ([MS-ADSC]); AD.0017
+# (Protected Users) is about these only, service accounts excluded
+_user_classes := {"user", "inetOrgPerson"}
+
+# every account a privileged group can hold besides computers (AD.0018) and foreign principals: the user classes and the
+# managed service accounts. AD.0001-AD.0005 judge "accounts" and "all privileged accounts", so a gMSA counts. A member
+# of any other class is evidence that cannot be read (the object_class enumeration in the evidence guard)
+_account_classes := _user_classes | {"msDS-ManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-DelegatedManagedServiceAccount"}
+
+# account SIDs in a group (recursive membership as collected); undefined when the group was not collected
+_user_sids(g) := {m.sid | some m in input.ad.groups[g]; m.object_class in _account_classes} if is_array(input.ad.groups[g])
 
 _all_sids(g) := {m.sid | some m in input.ad.groups[g]} if is_array(input.ad.groups[g])
 
@@ -201,7 +210,7 @@ _privileged_groups := ({
 	"Backup Operators", "Server Operators", "Print Operators",
 } | _srv_groups) | _wks_groups
 
-_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class == "user"]
+_privileged_members := [m | some g in _privileged_groups; some m in input.ad.groups[g]; m.object_class in _account_classes]
 
 _protected_scope := {"Enterprise Admins", "Domain Admins", "Schema Admins", "Administrators", "Account Operators", "Backup Operators"}
 
@@ -212,7 +221,7 @@ _protected_sids := _all_sids("Protected Users")
 _needs_protected := {m.sid |
 	some g in _protected_scope
 	some m in input.ad.groups[g]
-	m.object_class == "user"
+	m.object_class in _user_classes
 	lower(m.domain) == lower(input.ad.domain.dns_root)
 	not lower(m.sam_account_name) in {lower(s) | some s in input.ad.designations.service_accounts}
 	not lower(m.sam_account_name) in {lower(s) | some s in input.ad.designations.availability_exclusion}
@@ -2472,6 +2481,10 @@ _unreadable contains "ad.domain.dns_root" if {
 	not type_name(v) in {"string"}
 }
 
+_unreadable contains "ad.domain.dns_root" if {
+	trim_space(input.ad.domain.dns_root) == ""
+}
+
 _unreadable contains "ad.domain.domain_mode" if {
 	v := input.ad.domain.domain_mode
 	not type_name(v) in {"string"}
@@ -2530,6 +2543,13 @@ _unreadable contains "ad.groups.Administrators[].object_class" if {
 
 _unreadable contains "ad.groups.Administrators[].object_class" if {
 	some v1 in input.ad.groups.Administrators
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
+}
+
+_unreadable contains "ad.groups.Administrators[].object_class" if {
+	some v1 in input.ad.groups.Administrators
 	not "object_class" in object.keys(v1)
 }
 
@@ -2557,6 +2577,13 @@ _unreadable contains "ad.groups[\"Account Operators\"][]" if {
 _unreadable contains "ad.groups[\"Account Operators\"][]" if {
 	some v1 in input.ad.groups["Account Operators"]
 	count(object.keys(v1) & {"domain", "object_class", "sam_account_name", "sid"}) == 0
+}
+
+_unreadable contains "ad.groups[\"Account Operators\"][].object_class" if {
+	some v1 in input.ad.groups["Account Operators"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
 }
 
 _unreadable contains "ad.groups[\"Backup Operators\"][]" if {
@@ -2591,6 +2618,13 @@ _unreadable contains "ad.groups[\"Backup Operators\"][].object_class" if {
 	trim_space(v1.object_class) == ""
 }
 
+_unreadable contains "ad.groups[\"Backup Operators\"][].object_class" if {
+	some v1 in input.ad.groups["Backup Operators"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
+}
+
 _unreadable contains "ad.groups[\"Backup Operators\"][].sam_account_name" if {
 	some v1 in input.ad.groups["Backup Operators"]
 	v := v1.sam_account_name
@@ -2617,6 +2651,18 @@ _unreadable contains "ad.groups[\"Domain Admins\"][].object_class" if {
 	some v1 in input.ad.groups["Domain Admins"]
 	v := v1.object_class
 	not type_name(v) in {"string"}
+}
+
+_unreadable contains "ad.groups[\"Domain Admins\"][].object_class" if {
+	some v1 in input.ad.groups["Domain Admins"]
+	trim_space(v1.object_class) == ""
+}
+
+_unreadable contains "ad.groups[\"Domain Admins\"][].object_class" if {
+	some v1 in input.ad.groups["Domain Admins"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
 }
 
 _unreadable contains "ad.groups[\"Domain Admins\"][].object_class" if {
@@ -2676,6 +2722,13 @@ _unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
 _unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
 	some v1 in input.ad.groups["Enterprise Admins"]
 	trim_space(v1.object_class) == ""
+}
+
+_unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
+	some v1 in input.ad.groups["Enterprise Admins"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
 }
 
 _unreadable contains "ad.groups[\"Enterprise Admins\"][].object_class" if {
@@ -2746,6 +2799,13 @@ _unreadable contains "ad.groups[\"Schema Admins\"][]" if {
 	count(object.keys(v1) & {"domain", "object_class", "sam_account_name", "sid"}) == 0
 }
 
+_unreadable contains "ad.groups[\"Schema Admins\"][].object_class" if {
+	some v1 in input.ad.groups["Schema Admins"]
+	v := v1.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
+}
+
 _unreadable contains "ad.groups[]" if {
 	some v1 in input.ad.groups
 	not type_name(v1) in {"array"}
@@ -2762,6 +2822,20 @@ _unreadable contains "ad.groups[][].object_class" if {
 	some v2 in v1
 	v := v2.object_class
 	not type_name(v) in {"string"}
+}
+
+_unreadable contains "ad.groups[][].object_class" if {
+	some v1 in input.ad.groups
+	some v2 in v1
+	trim_space(v2.object_class) == ""
+}
+
+_unreadable contains "ad.groups[][].object_class" if {
+	some v1 in input.ad.groups
+	some v2 in v1
+	v := v2.object_class
+	is_string(v)
+	not v in {"computer", "foreignSecurityPrincipal", "group", "inetOrgPerson", "msDS-DelegatedManagedServiceAccount", "msDS-GroupManagedServiceAccount", "msDS-ManagedServiceAccount", "user"}
 }
 
 _unreadable contains "ad.groups[][].object_class" if {
@@ -2827,6 +2901,13 @@ _unreadable contains "ad.trusts[].direction" if {
 
 _unreadable contains "ad.trusts[].direction" if {
 	some v1 in input.ad.trusts
+	v := v1.direction
+	is_string(v)
+	not v in {"BiDirectional", "Disabled", "Inbound", "Outbound"}
+}
+
+_unreadable contains "ad.trusts[].direction" if {
+	some v1 in input.ad.trusts
 	not "direction" in object.keys(v1)
 }
 
@@ -2850,6 +2931,13 @@ _unreadable contains "ad.trusts[].trust_type" if {
 _unreadable contains "ad.trusts[].trust_type" if {
 	some v1 in input.ad.trusts
 	trim_space(v1.trust_type) == ""
+}
+
+_unreadable contains "ad.trusts[].trust_type" if {
+	some v1 in input.ad.trusts
+	v := v1.trust_type
+	is_string(v)
+	not v in {"CrossLink", "External", "Forest", "Kerberos", "ParentChild", "Realm", "Shortcut", "TreeRoot"}
 }
 
 _unreadable contains "ad.trusts[].trust_type" if {
@@ -2904,6 +2992,7 @@ _readers := {
 	"ad.groups.Administrators[].sam_account_name": {"AD.0017"},
 	"ad.groups.Administrators[].sid": {"AD.0017"},
 	"ad.groups[\"Account Operators\"][]": {"AD.0017"},
+	"ad.groups[\"Account Operators\"][].object_class": {"AD.0017"},
 	"ad.groups[\"Backup Operators\"]": {"AD.0017"},
 	"ad.groups[\"Backup Operators\"][]": {"AD.0017"},
 	"ad.groups[\"Backup Operators\"][].domain": {"AD.0017"},
@@ -2926,6 +3015,7 @@ _readers := {
 	"ad.groups[\"Pre-Windows 2000 Compatible Access\"][].sid": {"AD.0220"},
 	"ad.groups[\"Protected Users\"][]": {"AD.0017"},
 	"ad.groups[\"Schema Admins\"][]": {"AD.0017", "DS00.3200_AD"},
+	"ad.groups[\"Schema Admins\"][].object_class": {"AD.0017"},
 	"ad.groups[]": {"AD.0001", "AD.0002", "AD.0003", "AD.0004", "AD.0005", "AD.0017"},
 	"ad.groups[][]": {"AD.0001", "AD.0002", "AD.0003", "AD.0004", "AD.0005", "AD.0017"},
 	"ad.groups[][].object_class": {"AD.0001", "AD.0002", "AD.0003", "AD.0004", "AD.0005", "AD.0017"},

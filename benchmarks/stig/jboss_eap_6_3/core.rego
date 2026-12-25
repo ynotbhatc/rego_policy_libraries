@@ -2716,6 +2716,15 @@ _unreadable contains "jboss.profiles[].syslog_handlers[]" if {
 	trim_space(v2) == ""
 }
 
+_unreadable contains "jboss.profiles[].syslog_handlers[]" if {
+	some v1 in input.jboss.profiles
+	count(v1.syslog_handlers) > 0
+	every x in v1.syslog_handlers {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "jboss.profiles[].web_connectors[]" if {
 	some v1 in input.jboss.profiles
 	some v2 in v1.web_connectors

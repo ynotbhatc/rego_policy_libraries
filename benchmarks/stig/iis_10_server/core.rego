@@ -2952,6 +2952,14 @@ _unreadable contains "iis.features[]" if {
 	trim_space(v1) == ""
 }
 
+_unreadable contains "iis.features[]" if {
+	count(input.iis.features) > 0
+	every x in input.iis.features {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "iis.files.inetmgr_acl" if {
 	v := input.iis.files.inetmgr_acl
 	not type_name(v) in {"array"}

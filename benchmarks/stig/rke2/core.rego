@@ -1134,6 +1134,14 @@ _unreadable contains "cluster.images[]" if {
 	trim_space(v1) == ""
 }
 
+_unreadable contains "cluster.images[]" if {
+	count(input.cluster.images) > 0
+	every x in input.cluster.images {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "rke2.args.kube_apiserver[]" if {
 	some v1 in input.rke2.args.kube_apiserver
 	not type_name(v1) in {"string"}

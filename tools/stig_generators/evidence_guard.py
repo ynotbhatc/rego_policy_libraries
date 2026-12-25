@@ -17,6 +17,11 @@ input a test writes). Three sweeps look for a rule that passes BECAUSE evidence 
             map it looks through. The rule must become Open.
   shape     a rule passes on a test input; each value it reads is replaced by a value of another kind, and each field of an
             entry is removed. The rule must become Open.
+  rows      a rule passes on a list of texts and is Open on the empty list; the list of one blank row must be Open too
+            (a blank row is no row).
+  unknown   a rule is Open on a test input; a text of a field that the module itself names (a value it compares with) is
+            replaced by one that no enumeration holds. The rule must stay Open: an unknown word must not hide the fault.
+            Only the places listed in ENUMS (evidence_accepted.py) are swept: there the guard gets the documented values.
 
 Every place where a rule passes gets a constraint (the kinds seen there when the rule passes on good evidence; not blank;
 required), the module is written again with the constraints and swept again, until nothing passes. A place that no
@@ -39,7 +44,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import bad_input_shapes as shapes  # noqa: E402
 import input_refs  # noqa: E402
-from evidence_accepted import ACCEPTED  # noqa: E402
+from evidence_accepted import ACCEPTED, ENUMS  # noqa: E402
 
 ANY = input_refs.ANY
 TREE = "**"                                          # any element of a recursive tree (a parsed XML file)
@@ -51,6 +56,13 @@ SLICE = 15                                           # cases per generated test
 BEGIN = "# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──"
 END = "# ── end of the evidence guard ──"
 KIND = {dict: "object", list: "array", str: "string", bool: "boolean", int: "number", float: "number", type(None): "null"}
+
+
+def is_json(x):
+    try:
+        return isinstance(json.loads(x), str)
+    except ValueError:
+        return False
 
 
 def kind(v):
@@ -172,6 +184,7 @@ class Module:
         self.tests = [f for f in regos if ("tests" in f.parts or f.name.startswith("test_")) and f != self.own]
         self.text = {f: f.read_text() for f in regos if f not in self.tests and f != self.own}
         self.bare = {f: strip_guard(t) for f, t in self.text.items()}
+        self.literals = {json.loads(x) for t in self.bare.values() for x in re.findall(r'"(?:[^"\\\n]|\\.)*"', t) if is_json(x)}
         self.tmp = tempfile.TemporaryDirectory()
         self.files = self.write(self.bare)
         asts = input_refs.parse_sources({str(f): t for f, t in self.bare.items()})
@@ -249,11 +262,11 @@ def cases(m, f, docs, base, kinds):
     """the damaged documents: [(rule, sweep, damage, pattern, test input, document)]"""
     out, seen = [], set()
 
-    def add(sid, how, damage, pat, n, doc, v):
+    def add(sid, how, damage, pat, n, doc, v, at=()):
         made = {"in a list": "array", "in an object": "object", "as an object": "object"}.get(damage)
         if made and made != kind(v) and made in kinds.get(pat, ()):
             return                                     # good evidence has that kind there as well: another valid form
-        key = (sid, how, damage, pat, json.dumps(v, sort_keys=True)[:200] if how == "masked" else "")
+        key = (sid, how, damage, pat, json.dumps(v, sort_keys=True)[:200] if how == "masked" else "", at if damage == "unknown" and how == "masked" else ())
         if key not in seen:
             seen.add(key)
             out.append((sid, how, damage, pat, n, doc))
@@ -275,23 +288,35 @@ def cases(m, f, docs, base, kinds):
                             if TREE in pat and (label == "empty object" or label == "blank" and pat[-1] == ANY):
                                 continue               # an element without attributes, an attribute set to ""
                             add(sid, "masked", label, pat, n, shapes.put(d, at, x), v)
+                        if enumerable(v, pat, m) and TREE not in pat:
+                            add(sid, "masked", "unknown", pat, n, shapes.put(d, at, shapes.UNKNOWN), v, at)     # it hides the fault
                     if pat[-1] not in (ANY, TREE):                 # an entry that is not there is another system, not damage
                         add(sid, "masked", "removed", pat, n, shapes.put(d, at, None, drop=True), v)
                 elif s in PASSING and not box and TREE not in pat and n.split("#")[0] not in m.wrong:
                     for label, x in replaced(v):
-                        if v is not None and label != "blank" and (sid, "shape", label, pat, "") not in seen:
+                        if v is not None and label != "blank" and (sid, "shape", label, pat, "", ()) not in seen:
                             add(sid, "shape", label, pat, n, shapes.put(d, at, x), v)
-                    if ANY in pat and pat[-1] != ANY and (sid, "shape", "removed", pat, "") not in seen:
+                    if ANY in pat and pat[-1] != ANY and (sid, "shape", "removed", pat, "", ()) not in seen:
                         add(sid, "shape", "removed", pat, n, shapes.put(d, at, None, drop=True), v)
                 elif s in PASSING and box and n.split("#")[0] not in m.wrong:
                     for label, x in replaced(v):
-                        if label != "empty object" and (sid, "shape", label, pat, "") not in seen:
+                        if label != "empty object" and (sid, "shape", label, pat, "", ()) not in seen:
                             add(sid, "shape", label, pat, n, shapes.put(d, at, x), v)
+                    if isinstance(v, list) and v and all(isinstance(x, str) for x in v) and (sid, "shape", "blank rows", pat + (ANY,), "", ()) not in seen:
+                        add(sid, "shape", "blank rows", pat + (ANY,), n, shapes.put(d, at, [""]), v)
+                        add(sid, "probe", "no rows", pat + (ANY,), n, shapes.put(d, at, []), v)
                     if through or isinstance(v, list):
                         for label, x, w in siblings(v):
-                            if (sid, "sibling", label, pat + (ANY,), "") not in seen:
+                            if (sid, "sibling", label, pat + (ANY,), "", ()) not in seen:
                                 add(sid, "sibling", label, pat + (ANY,), n, shapes.put(d, at, w), v)
     return out
+
+
+def enumerable(v, pat, m):
+    """a text that a field holds, that the module names (a value it compares with) and whose values the product documents
+    (ENUMS). A member of a list is a name (a package, a directive, an account), and another name is another thing; a field
+    without a documented enumeration is a name as well until someone writes its values down."""
+    return isinstance(v, str) and bool(v.strip()) and v in m.literals and pat[-1] not in (ANY, TREE) and enum_of(m.name, pat) is not None
 
 
 def ident(sid):
@@ -335,12 +360,27 @@ def shown(m, f, docs, base, kinds, blank, pat, damage, memo):
         if pat not in memo:
             memo[pat] = always(m, f, docs, base, pat[:-1], pat[-1])
         return not memo[pat]
-    return damage in ("blank", "empty object") and pat in blank
+    return damage in ("blank", "empty object", "blank rows") and pat in blank
 
 
 def fields_read(m, f, sid, pat):
     """the keys a rule reads of an object at pat"""
     return {p[len(pat)] for p in m.ids[f][sid] if len(p) > len(pat) and p[:len(pat)] == pat and p[len(pat)] != ANY}
+
+
+def enum_key(platform, pat):
+    for k in ENUMS:
+        if k[0] == platform and fnmatch.fnmatchcase(name_of(pat).replace("[", "<").replace("]", ">"), k[1].replace("[", "<").replace("]", ">")):
+            return k
+    return None
+
+
+def enum_of(platform, pat):
+    """the values the product documents for a text at pat (ENUMS), or None"""
+    for (p, glob), (values, _why, *sep) in ENUMS.items():
+        if p == platform and fnmatch.fnmatchcase(name_of(pat).replace("[", "<").replace("]", ">"), glob.replace("[", "<").replace("]", ">")):
+            return (tuple(sorted(values)), sep[0] if sep else None)
+    return None
 
 
 def is_accepted(platform, sid, pat, damage, used):
@@ -405,6 +445,16 @@ def guard_text(limits, readers):
             out += [head, *lines, f"\tcount({expr}) == 0", "}", ""]
         if lim.get("nonblank"):
             out += [head, *lines, f'\ttrim_space({expr}) == ""', "}", ""]
+        if lim.get("rows"):                            # a list whose only rows are blank texts
+            up, xs = binding(pat[:-1])
+            out += [head, *up, f"\tcount({xs}) > 0", f"\tevery x in {xs} {{", "\t\tis_string(x)", '\t\ttrim_space(x) == ""', "\t}", "}", ""]
+        if lim.get("enum"):                            # a text outside the values the product documents
+            body = lines if pat[-1] == ANY else lines + [f"\tv := {expr}"]
+            v = expr if pat[-1] == ANY else "v"
+            values, sep = lim["enum"]
+            each = [f"\tsome w in split({v}, {json.dumps(sep)})", "\tnot trim_space(w) in"] if sep else [f"\tnot {v} in"]
+            each[-1] += f" {{{', '.join(json.dumps(x) for x in values)}}}"
+            out += [head, *body, f"\tis_string({v})", *each, "}", ""]
         if lim.get("required"):
             lines, expr = binding(pat[:-1])
             out += [head, *lines, f"\tnot {json.dumps(pat[-1])} in object.keys({expr})", "}", ""]
@@ -461,9 +511,20 @@ def derive(m, f, docs, used, verbose=False):
     kinds, blank = observed(m, f, docs, base)
     jobs = [j for j in cases(m, f, docs, base, kinds)]
     limits, readers, proofs, files, memo, total = {}, {}, {}, m.files, {}, len(jobs)
+    for pat in {p for ps in m.ids[f].values() for p in ps}:   # a documented enumeration holds wherever a rule reads it,
+        values = enum_of(m.name, pat)                          # whatever the tests happen to exercise
+        if values and pat[-1] != TREE:
+            limits.setdefault(pat, {})["enum"] = values
+            readers[pat] = {sid for sid, ps in m.ids[f].items() if any(p[:len(pat)] == pat or pat[:len(p)] == p for p in ps)}
+            m.enum_used.add(enum_key(m.name, pat))
     for rnd in range(6):
         got = m.statuses(f, files, [j[5] for j in jobs]) if jobs else []
+        if rnd == 0:                                   # a list of one blank row is damage only where the empty list is Open
+            no_rows = {(j[0], j[3], j[4]) for j, st in zip(jobs, got) if j[1] == "probe" and st.get(j[0]) == "Open"}
+            jobs, got = [j for j in jobs if j[1] != "probe"], [st for j, st in zip(jobs, got) if j[1] != "probe"]
+            total = len(jobs)
         wrong = [(j, st[j[0]]) for j, st in zip(jobs, got) if st.get(j[0]) in PASSING
+                 and (j[2] != "blank rows" or (j[0], j[3], j[4]) in no_rows)
                  and not (j[2] == "object" and "object" in kinds.get(j[3], ()) and not fields_read(m, f, j[0], j[3]))
                  and not shown(m, f, docs, base, kinds, blank, j[3], j[2], memo) and not is_accepted(m.name, j[0], j[3], j[2], used)]
         if verbose:
@@ -487,6 +548,14 @@ def derive(m, f, docs, used, verbose=False):
                 ok = {"object"} if fields_read(m, f, sid, pat) else {"string"}
             if damage == "removed":
                 lim["required"] = True
+            elif damage == "blank rows":
+                lim["rows"] = True
+            elif damage == "unknown":
+                values = enum_of(m.name, pat)
+                if values:
+                    lim["enum"] = values
+                else:
+                    stuck.append((sid, how, damage, pat, n, s))
             elif damage == "blank" and ok and "string" in ok:
                 lim["nonblank"] = True
             elif damage == "in a list" and ok and "array" in ok:
@@ -616,6 +685,7 @@ def guard(directory, check=False, verbose=False):
         print(f"evidence_guard {pathlib.Path(directory).name}: SKIPPED (EVIDENCE_GUARD=skip); run evidence_guard.py on it")
         return False
     m = Module(directory)
+    m.enum_used = set()
     docs, used, found, ok = m.inputs(), set(), {}, True
     m.trees = tree_keys(docs)
     for f in m.pkg:
@@ -645,6 +715,12 @@ def guard(directory, check=False, verbose=False):
         if r.returncode:
             print(r.stdout[-3000:])
             raise SystemExit(f"evidence_guard {m.name}: the module's tests fail with the derived guard")
+    for k in ENUMS:
+        if k[0] == m.name and k not in m.enum_used:
+            print(f"evidence_guard {m.name}: the enumeration of {k[1]} matches no place a rule reads")
+            ok = False
+            if not check:
+                raise SystemExit(1)
     for i, a in enumerate(ACCEPTED):
         if a[0] == m.name and i not in used:
             print(f"evidence_guard {m.name}: stale accepted line {a[:4]}")

@@ -60,3 +60,29 @@ ACCEPTED = [
      "read only for a DOMAIN launch on a host that is not the domain controller, where only false passes; the CLI shows an "
      "undefined attribute as null"),
 ]
+# (platform directory, place): (the values the product documents for a text there, where they are documented[, the separator
+# of a text that lists several of them]). A text outside them is evidence that cannot be read: a rule that compares the text
+# with one of them must not pass on another.
+ENUMS = {
+    ("active_directory_domain", "ad.groups*[].object_class"): (
+        ["user", "inetOrgPerson", "computer", "group", "foreignSecurityPrincipal", "msDS-ManagedServiceAccount",
+         "msDS-GroupManagedServiceAccount", "msDS-DelegatedManagedServiceAccount"],
+        "the objectClass of an ADPrincipal returned by Get-ADGroupMember: the security-principal classes of the Active "
+        "Directory schema ([MS-ADSC] Active Directory Schema Classes)"),
+    ("active_directory_domain", "ad.trusts[].direction"): (
+        ["Disabled", "Inbound", "Outbound", "BiDirectional"],
+        "the Direction of Get-ADTrust (Microsoft.ActiveDirectory.Management.ADTrustDirection); input contract in core.rego"),
+    ("active_directory_domain", "ad.trusts[].trust_type"): (
+        ["External", "Forest", "Realm", "Kerberos", "ParentChild", "TreeRoot", "CrossLink", "Shortcut"],
+        "the trust types of System.DirectoryServices.ActiveDirectory.TrustType and of Active Directory Domains and Trusts "
+        "(Realm and Shortcut as that console names Kerberos and CrossLink trusts); input contract in core.rego"),
+    ("active_directory_forest", "ad_forest.*[].rights"): (
+        ["CreateChild", "DeleteChild", "ListChildren", "Self", "ReadProperty", "WriteProperty", "DeleteTree", "ListObject",
+         "ExtendedRight", "Delete", "ReadControl", "GenericExecute", "GenericWrite", "GenericRead", "WriteDacl", "WriteOwner",
+         "GenericAll", "Synchronize", "AccessSystemSecurity"],
+        "the names of System.DirectoryServices.ActiveDirectoryRights, as Get-Acl prints them comma-separated; input contract "
+        "in core.rego", ","),
+    ("apple_macos_26", "macos.launchd.print_disabled*"): (
+        ["enabled", "disabled"],
+        "launchctl print-disabled prints each label as \"<label>\" => enabled or disabled; input contract in core.rego"),
+}

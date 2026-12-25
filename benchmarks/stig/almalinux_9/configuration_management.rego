@@ -3782,6 +3782,14 @@ _unreadable contains "fstab[].fs_type" if {
 	trim_space(v1.fs_type) == ""
 }
 
+_unreadable contains "grub.kernel_args[]" if {
+	count(input.grub.kernel_args) > 0
+	every x in input.grub.kernel_args {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "grub.superusers" if {
 	v := input.grub.superusers
 	not type_name(v) in {"string"}
@@ -3856,6 +3864,14 @@ _unreadable contains "usbguard_rules[]" if {
 	not type_name(v1) in {"string"}
 }
 
+_unreadable contains "usbguard_rules[]" if {
+	count(input.usbguard_rules) > 0
+	every x in input.usbguard_rules {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "virtual_machine" if {
 	v := input.virtual_machine
 	not type_name(v) in {"boolean"}
@@ -3875,6 +3891,7 @@ _readers := {
 	"filesystem_mounts[].options": {"ALMA-09-014870", "ALMA-09-023780", "ALMA-09-025980", "ALMA-09-026090", "ALMA-09-026200", "ALMA-09-026310", "ALMA-09-026420", "ALMA-09-026530", "ALMA-09-026640", "ALMA-09-026750", "ALMA-09-026860", "ALMA-09-026970", "ALMA-09-027080", "ALMA-09-027190", "ALMA-09-027300", "ALMA-09-027410", "ALMA-09-027520", "ALMA-09-027630", "ALMA-09-027740", "ALMA-09-027850", "ALMA-09-027960", "ALMA-09-028070", "ALMA-09-028180"},
 	"filesystem_mounts[].options[]": {"ALMA-09-014870", "ALMA-09-023780", "ALMA-09-025980", "ALMA-09-026090", "ALMA-09-026200", "ALMA-09-026310", "ALMA-09-026420", "ALMA-09-026530", "ALMA-09-026640", "ALMA-09-026750", "ALMA-09-026860", "ALMA-09-026970", "ALMA-09-027080", "ALMA-09-027190", "ALMA-09-027300", "ALMA-09-027410", "ALMA-09-027520", "ALMA-09-027630", "ALMA-09-027740", "ALMA-09-027850", "ALMA-09-027960", "ALMA-09-028070", "ALMA-09-028180"},
 	"fstab[].fs_type": {"ALMA-09-023120", "ALMA-09-023230", "ALMA-09-023450"},
+	"grub.kernel_args[]": {"ALMA-09-013550", "ALMA-09-024110", "ALMA-09-025650", "ALMA-09-044680", "ALMA-09-047980"},
 	"grub.superusers": {"ALMA-09-006400"},
 	"gui_installed": {"ALMA-09-001120", "ALMA-09-001450", "ALMA-09-012230", "ALMA-09-014430", "ALMA-09-015420", "ALMA-09-021910", "ALMA-09-034890", "ALMA-09-035000"},
 	"limits_conf.core[].value": {"ALMA-09-011240"},

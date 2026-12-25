@@ -865,6 +865,15 @@ _unreadable contains "bigip.dns.dnssec_zones[].key_signing_keys[]" if {
 	trim_space(v2) == ""
 }
 
+_unreadable contains "bigip.dns.dnssec_zones[].key_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	count(v1.key_signing_keys) > 0
+	every x in v1.key_signing_keys {
+		is_string(x)
+		trim_space(x) == ""
+	}
+}
+
 _unreadable contains "bigip.dns.dnssec_zones[].zone_signing_keys[]" if {
 	some v1 in input.bigip.dns.dnssec_zones
 	some v2 in v1.zone_signing_keys
@@ -875,6 +884,15 @@ _unreadable contains "bigip.dns.dnssec_zones[].zone_signing_keys[]" if {
 	some v1 in input.bigip.dns.dnssec_zones
 	some v2 in v1.zone_signing_keys
 	trim_space(v2) == ""
+}
+
+_unreadable contains "bigip.dns.dnssec_zones[].zone_signing_keys[]" if {
+	some v1 in input.bigip.dns.dnssec_zones
+	count(v1.zone_signing_keys) > 0
+	every x in v1.zone_signing_keys {
+		is_string(x)
+		trim_space(x) == ""
+	}
 }
 
 _unreadable contains "bigip.dns.listeners[]" if {
