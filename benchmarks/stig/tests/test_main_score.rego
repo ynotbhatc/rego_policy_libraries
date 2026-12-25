@@ -16,7 +16,12 @@ _one_open_of_1000 := {"total_controls": 1000, "open_findings": [_open]}
 
 _one_open_of_200 := {"total_controls": 200, "open_findings": [_open]}
 
-_all_pass_of_1000 := {"total_controls": 1000, "open_findings": []}
+# an upstream report on the whole standard with nothing open: its own compliant is true (since 2026-12-25 the main
+# also needs the upstream compliant, which is false while a module assesses part of its STIG)
+_all_pass_of_1000 := {"total_controls": 1000, "open_findings": [], "compliant": true}
+
+# every control of a partial module passes: 100 % of what is assessed, never compliant (decision 1)
+_all_pass_partial := {"total_controls": 1000, "open_findings": [], "compliant": false, "assessed_controls": 1000, "standard_total": 1200}
 
 test_active_directory_domain_one_open_of_1000_scores_99 if {
 	rep := data.stig.active_directory_domain.main.compliance_report with data.stig.active_directory_domain.compliance_report as _one_open_of_1000 with input as _facts
@@ -1114,4 +1119,16 @@ test_windows_server_dns_all_pass_scores_100 if {
 	rep := data.stig.windows_server_dns.main.compliance_report with data.stig.windows_server_dns.compliance_report as _all_pass_of_1000 with input as _facts
 	rep.compliance_percentage == 100
 	rep.compliant == true
+}
+
+test_windows_server_2022_partial_all_pass_is_not_compliant if {
+	rep := data.stig.windows_server_2022.main.compliance_report with data.stig.windows_server_2022.compliance_report as _all_pass_partial with input as _facts
+	rep.compliance_percentage == 100
+	rep.compliant == false
+}
+
+test_rhel_8_partial_all_pass_is_not_compliant if {
+	rep := data.stig.rhel_8.main.compliance_report with data.stig.rhel_8.compliance_report as _all_pass_partial with input as _facts
+	rep.compliance_percentage == 100
+	rep.compliant == false
 }
