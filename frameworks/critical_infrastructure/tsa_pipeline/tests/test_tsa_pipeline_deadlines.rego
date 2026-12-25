@@ -145,25 +145,54 @@ test_change_of_44_days_is_not_permanent if {
 	not violation_matching(violations, "VI.D: The amendment request for permanent change 'temp firewall exception'")
 }
 
+_changes(c) := v if {
+	v := data.tsa_pipeline.sd02_implementation_plan.violations with input as {"implementation_plan": {"amendments": {"pending_permanent_changes": [c]}}}
+}
+
+_vi(c) := {m | some m in _changes(c); regex.match(`VI\.(C|D)`, m)}
+
+# Validation 2026-12-25: the request is due within 50 days of the change taking effect, not on the day it takes effect.
 test_change_of_45_days_is_permanent_and_requires_amendment if {
-	violations := data.tsa_pipeline.sd02_implementation_plan.violations with input as {"implementation_plan": {"amendments": {"pending_permanent_changes": [{
-		"description": "new SIEM",
-		"duration_days": 45,
-		"days_since_effective": 10,
-		"amendment_filed": false,
-	}]}}}
-	violation_matching(violations, "VI.C: Change 'new SIEM' is intended to be in effect for 45 days")
+	violation_matching(_changes({"description": "new SIEM", "duration_days": 45, "days_since_effective": 51, "amendment_filed": false}), "VI.C/VI.D: Change 'new SIEM' is intended to be in effect for 45 days")
+}
+
+test_unfiled_change_inside_the_50_day_window_is_not_a_finding if {
+	every elapsed in [0, 3, 50] {
+		_vi({"description": "new SIEM", "duration_days": 90, "days_since_effective": elapsed, "amendment_filed": false}) == set()
+	}
+}
+
+test_unfiled_change_without_its_age_is_evidence_missing if {
+	every elapsed in [null, "60", -1] {
+		v := _vi({"description": "new SIEM", "duration_days": 90, "days_since_effective": elapsed, "amendment_filed": false})
+		count(v) == 1
+		some m in v
+		contains(m, "evidence missing")
+	}
 }
 
 test_amendment_filed_after_50_days_violates if {
-	violations := data.tsa_pipeline.sd02_implementation_plan.violations with input as {"implementation_plan": {"amendments": {"pending_permanent_changes": [{
-		"description": "new SIEM",
-		"duration_days": 90,
-		"days_since_effective": 51,
-		"amendment_filed": true,
-	}]}}}
-	violation_matching(violations, "VI.D: The amendment request for permanent change 'new SIEM' is 51 days past")
+	violation_matching(_changes({"description": "new SIEM", "duration_days": 90, "days_since_effective": 200, "amendment_filed": true, "days_to_file": 51}), "VI.D: The amendment request for permanent change 'new SIEM' was filed 51 days after")
 }
+
+# A request filed in time stays good however old the change is (it failed every change older than 50 days).
+test_amendment_filed_in_time_passes_whatever_the_age if {
+	every age in [10, 51, 200] {
+		_vi({"description": "new SIEM", "duration_days": 90, "days_since_effective": age, "amendment_filed": true, "days_to_file": 50}) == set()
+	}
+}
+
+test_filed_amendment_without_days_to_file_is_evidence_missing if {
+	every days in [null, "10", -3, "<absent>"] {
+		c := {"description": "new SIEM", "duration_days": 90, "days_since_effective": 200, "amendment_filed": true, "days_to_file": days}
+		v := _vi(_drop_absent(c))
+		count(v) == 1
+		some m in v
+		contains(m, "days_to_file")
+	}
+}
+
+_drop_absent(c) := object.remove(c, [k | some k, v in c; v == "<absent>"])
 
 # ── SD-02G VI.F — 30-day petition for reconsideration ────────────────────────
 
@@ -254,16 +283,19 @@ test_plan_submitted_after_12_months_violates if {
 	violation_matching(violations, "III.G.3: The Cybersecurity Assessment Plan was submitted 13 months")
 }
 
-# ── SD-02G IV.C.2.e.ii — packet capture must not exceed 24 hours ─────────────
+# ── SD-02G IV.C.2.e.ii — a capture of up to 24 hours, as directed by TSA ───
 
-test_packet_capture_over_24_hours_violates if {
-	violations := data.tsa_pipeline.sd02_records.violations with input as {"records": {"activity_snapshot": {"packet_capture_max_hours": 25}}}
-	violation_matching(violations, "IV.C.2.e.ii: Packet capture is configured for a 25-hour period")
+test_packet_capture_under_24_hours_violates if {
+	violations := data.tsa_pipeline.sd02_records.violations with input as {"records": {"activity_snapshot": {"packet_capture_max_hours": 12}}}
+	violation_matching(violations, "IV.C.2.e.ii: Packet capture can cover only 12 hours")
 }
 
-test_packet_capture_at_24_hours_is_compliant if {
-	violations := data.tsa_pipeline.sd02_records.violations with input as {"records": {"activity_snapshot": {"packet_capture_max_hours": 24}}}
-	not violation_matching(violations, "IV.C.2.e.ii: Packet capture is configured")
+# The 24 hours limit what TSA may direct, not what the entity keeps (validation 2026-12-25).
+test_packet_capture_of_24_hours_or_more_is_compliant if {
+	every h in [24, 25, 72] {
+		violations := data.tsa_pipeline.sd02_records.violations with input as {"records": {"activity_snapshot": {"packet_capture_max_hours": h}}}
+		not violation_matching(violations, "IV.C.2.e.ii: Packet capture")
+	}
 }
 
 # ── SD-02G III.B.2.b — OT traffic over IT must be encrypted ──────────────────
@@ -375,4 +407,12 @@ test_all_pass_fixture_counts if {
 	r.passed_controls == 12
 	r.not_applicable_controls == 0
 	r.compliant == true
+}
+
+test_amendment_filed_must_be_stated if {
+	every v in [null, "true", 1, "<absent>"] {
+		c := _drop_absent({"description": "new SIEM", "duration_days": 90, "days_since_effective": 10, "amendment_filed": v})
+		some m in _vi(c)
+		contains(m, "amendment_filed")
+	}
 }

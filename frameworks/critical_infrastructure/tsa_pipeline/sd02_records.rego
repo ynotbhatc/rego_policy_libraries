@@ -51,7 +51,7 @@ import rego.v1
 #   "activity_snapshot": {                       # IV.C.2.e
 #       "log_files":              boolean,
 #       "packet_capture_capable": boolean,
-#       "packet_capture_max_hours": number,      # must be <= 24
+#       "packet_capture_max_hours": number,      # longest capture the entity can produce; at least 24
 #       "east_west_traffic":      boolean,
 #       "north_south_traffic":    boolean
 #   },
@@ -155,11 +155,16 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_input("records.activity_snapshot.packet_capture_capable")])
 }
 
+# "A capture of network traffic (i.e., packet capture (PCAPs)), not to exceed a period of twenty-four hours, as identified
+# and directed by TSA": twenty-four hours caps what TSA may direct, it does not cap what the entity may keep. The entity
+# must be able to produce a capture of the period TSA directs, up to 24 hours, so a capacity below 24 hours is the
+# finding (until 2026-12-25 a capacity above 24 hours was, validation 2026-12-25).
 violations contains msg if {
 	hours := object.get(facts, ["records", "activity_snapshot", "packet_capture_max_hours"], 0)
 	is_number(hours)
-	hours > 24
-	msg := sprintf("TSA SD Pipeline-2021-02G IV.C.2.e.ii: Packet capture is configured for a %v-hour period — captures produced for TSA must not exceed a period of twenty-four hours", [hours])
+	hours >= 0
+	hours < 24
+	msg := sprintf("TSA SD Pipeline-2021-02G IV.C.2.e.ii: Packet capture can cover only %v hours — a capture of up to twenty-four hours, as directed by TSA, cannot be produced", [hours])
 }
 
 violations contains msg if {

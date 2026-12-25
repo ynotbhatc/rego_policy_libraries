@@ -187,6 +187,7 @@ all_pass := {
 				{
 					"amendment_filed": true,
 					"days_since_effective": 10,
+					"days_to_file": 5,
 					"description": "new firewall",
 					"duration_days": 60,
 				},

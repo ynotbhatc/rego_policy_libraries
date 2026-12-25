@@ -71,8 +71,16 @@ test_a_negative_measurement_is_not_one if {
 		"cybersecurity_coordinator/days_since_information_change",
 	] {
 		_report({"op": "replace", "path": path, "value": -1}).compliant == false
-		_report({"op": "replace", "path": path, "value": 0}).compliant == true
+		_zero_ok(path, _report({"op": "replace", "path": path, "value": 0}).compliant)
 	}
+}
+
+# A packet capture capacity of 0 hours cannot produce the up-to-24-hour capture TSA may direct (validation 2026-12-25).
+_zero_ok("records/activity_snapshot/packet_capture_max_hours", c) if c == false
+
+_zero_ok(path, c) if {
+	path != "records/activity_snapshot/packet_capture_max_hours"
+	c == true
 }
 
 test_a_change_of_zero_days if {
