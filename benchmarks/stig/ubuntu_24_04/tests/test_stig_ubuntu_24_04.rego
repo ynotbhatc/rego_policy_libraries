@@ -13,6 +13,7 @@ test_report_wellformed_on_empty_input if {
 green_fixture := {
 	"packages": [
 		"openssh-server",
+		"kdump-tools",
 	],
 	"services": {
 		"ssh": {

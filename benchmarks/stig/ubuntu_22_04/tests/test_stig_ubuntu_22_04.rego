@@ -23,6 +23,10 @@ green_fixture := {
 	"sysctl": {
 		"kernel.dmesg_restrict": 1,
 	},
+	"packages": [
+		"kdump-tools",
+		"openssh-server",
+	],
 	"services": {
 		"kdump-tools": {
 			"masked": true,
@@ -33,9 +37,6 @@ green_fixture := {
 			"active": true,
 		},
 	},
-	"packages": [
-		"openssh-server",
-	],
 	"sshd_config": {
 		"PermitEmptyPasswords": "no",
 		"PermitUserEnvironment": "no",

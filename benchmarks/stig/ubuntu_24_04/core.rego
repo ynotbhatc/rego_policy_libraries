@@ -470,28 +470,10 @@ _unreadable contains "packages[]" if {
 	}
 }
 
-_unreadable contains "services" if {
-	v := input.services
-	not type_name(v) in {"object"}
-}
-
-_unreadable contains "services.kdump-tools" if {
-	v := input.services["kdump-tools"]
-	not type_name(v) in {"object"}
-}
-
-_unreadable contains "services.kdump-tools.active" if {
-	v := input.services["kdump-tools"].active
-	not type_name(v) in {"boolean"}
-}
-
 # the rules that read each of those places
 _readers := {
 	"packages": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800", "UBTU-24-600070"},
 	"packages[]": {"UBTU-24-100030", "UBTU-24-100040", "UBTU-24-100800", "UBTU-24-600070"},
-	"services": {"UBTU-24-100810", "UBTU-24-600070"},
-	"services.kdump-tools": {"UBTU-24-600070"},
-	"services.kdump-tools.active": {"UBTU-24-600070"},
 }
 
 _judged(f) := object.union(f, {

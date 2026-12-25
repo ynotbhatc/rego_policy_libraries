@@ -215,10 +215,6 @@ r_sql6_d0_016200 if {
 	input.sql.sa_login.is_disabled == 1
 }
 
-r_sql6_d0_016200 if {
-	input.sql.sa_login.is_disabled == true
-}
-
 finding_r_sql6_d0_016200 := {
 	"vuln_id": "V-214028",
 	"stig_id": "SQL6-D0-016200",

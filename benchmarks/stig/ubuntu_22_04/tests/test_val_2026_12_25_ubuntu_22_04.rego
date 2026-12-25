@@ -29,13 +29,12 @@ test_val_ssh_active_not_enabled_is_open if {
 }
 
 test_val_kdump_not_installed_passes if {
-	inp := json.patch(green_fixture, [{"op": "remove", "path": "/services/kdump-tools"}])
+	inp := object.union(json.patch(green_fixture, [{"op": "remove", "path": "/services/kdump-tools"}]), {"packages": [p | some p in green_fixture.packages; p != "kdump-tools"]})
 	_status("UBTU-22-213015", inp) == "Not_a_Finding"
 }
 
 test_val_kdump_active_undocumented_is_open if {
 	inp := json.patch(green_fixture, [
-		{"op": "add", "path": "/packages/-", "value": "kdump-tools"},
 		{"op": "replace", "path": "/services/kdump-tools", "value": {"active": true, "masked": false}},
 	])
 	_status("UBTU-22-213015", inp) == "Open"
@@ -43,7 +42,6 @@ test_val_kdump_active_undocumented_is_open if {
 
 test_val_kdump_active_documented_passes if {
 	inp := json.patch(green_fixture, [
-		{"op": "add", "path": "/packages/-", "value": "kdump-tools"},
 		{"op": "replace", "path": "/services/kdump-tools", "value": {"active": true, "use_documented": true}},
 	])
 	_status("UBTU-22-213015", inp) == "Not_a_Finding"

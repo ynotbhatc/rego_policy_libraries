@@ -23,6 +23,11 @@ test_val_sa_disabled_passes if {
 	_val_status("SQL6-D0-016200", green_fixture) == "Not_a_Finding"
 }
 
+test_val_sa_flag_as_boolean_is_open if {
+	inp := json.patch(green_fixture, [{"op": "replace", "path": "/sql/sa_login/is_disabled", "value": true}])
+	_val_status("SQL6-D0-016200", inp) == "Open"
+}
+
 test_val_sa_enabled_is_open if {
 	inp := json.patch(green_fixture, [{"op": "replace", "path": "/sql/sa_login/is_disabled", "value": 0}])
 	_val_status("SQL6-D0-016200", inp) == "Open"

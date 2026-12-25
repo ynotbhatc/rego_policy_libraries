@@ -148,7 +148,6 @@ stig.iis_10_site.main 1
 stig.jboss_eap_6_3 1
 stig.jboss_eap_6_3.core 1
 stig.mongodb_enterprise_7.core 1
-stig.rhel_8.network 1
 stig.rhel_9 1
 stig.windows_server_dns.core 2
 stig_iis_10_site.main 1

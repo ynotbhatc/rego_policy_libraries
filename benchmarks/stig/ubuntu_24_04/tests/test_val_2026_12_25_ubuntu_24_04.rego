@@ -28,13 +28,11 @@ test_val_ssh_inactive_is_open if {
 }
 
 test_val_kdump_inactive_passes if {
-	inp := json.patch(green_fixture, [{"op": "add", "path": "/packages/-", "value": "kdump-tools"}])
-	_status("UBTU-24-600070", inp) == "Not_a_Finding"
+	_status("UBTU-24-600070", green_fixture) == "Not_a_Finding"
 }
 
 test_val_kdump_active_undocumented_is_open if {
 	inp := json.patch(green_fixture, [
-		{"op": "add", "path": "/packages/-", "value": "kdump-tools"},
 		{"op": "replace", "path": "/services/kdump-tools", "value": {"active": true}},
 	])
 	_status("UBTU-24-600070", inp) == "Open"

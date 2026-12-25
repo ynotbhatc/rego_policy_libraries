@@ -76,7 +76,7 @@ PLATFORMS = {
       "SQL6-D0-008700": boolfact("sql.fips_modules_in_use"),
       "SQL6-D0-009500": boolfact("sql.data_at_rest_protected"),
       # SELECT name, is_disabled FROM sys.sql_logins WHERE principal_id = 1: is_disabled must be 1
-      "SQL6-D0-016200": ([['input.sql.sa_login.is_disabled == 1'], ['input.sql.sa_login.is_disabled == true']],
+      "SQL6-D0-016200": (['input.sql.sa_login.is_disabled == 1'],   # the bit column as the query returns it
                          ("BOOL", "sql.sa_login.is_disabled", 1)),
       "SQL6-D0-018100": boolfact("sql.sqlcmd_no_cleartext_credentials"),
       "SQL6-D0-018200": boolfact("sql.auth_feedback_obscured"),
@@ -165,7 +165,7 @@ def _write(path, text):
     coverage`) of the file on disk: it sits directly above the package line"""
     if os.path.exists(path):
         old = open(path).read()
-        m = re.search(r"(?ms)^# METADATA\n(?:#.*\n)*?(?=package )", old)
+        m = re.search(r"(?m)^# METADATA\n(?:#[^\n]*\n)*(?=package )", old)
         if m and "# METADATA" not in text:
             text = text.replace("package ", m.group(0) + "package ", 1)
     open(path, "w").write(text)

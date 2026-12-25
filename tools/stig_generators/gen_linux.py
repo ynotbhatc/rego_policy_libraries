@@ -124,7 +124,7 @@ def kdump_disabled(name):
                f'not "{name}" in input.packages'],
              [f'input.services["{name}"].active == false'],
              [f'input.services["{name}"].use_documented == true']],
-            ("services", name, {"masked": True, "active": False}))
+            ("MULTI", [("packages", name), ("services", name, {"masked": True, "active": False})]))
 def firewalld_ppsm():
     return (['input.services["firewalld"].enabled == true', 'input.services["firewalld"].active == true',
              'input.firewall.ppsm_clsa_matched == true'],
@@ -295,6 +295,8 @@ def build_fixture(entries):
                     for k3, v3 in v2.items():
                         if isinstance(v3, dict) and isinstance(fx[k2].get(k3), dict): fx[k2][k3].update(v3)
                         else: fx[k2][k3] = v3
+                elif isinstance(v2, list) and isinstance(fx.get(k2), list):
+                    fx[k2] += [x for x in v2 if x not in fx[k2]]
                 else: fx[k2] = v2
         elif kind == "EMPTYLIST":
             set_deep(fx, e[1], [])
