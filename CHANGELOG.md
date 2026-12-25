@@ -8,6 +8,57 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — CIS and STIG Medium findings of the validation (2026-12-25)
+
+- **CIS Linux, sshd (RHEL 8/9, Rocky 8/9, Amazon Linux 2023, SUSE 16, Ubuntu 22.04/24.04/26.04, Debian 12/13):** in a
+  raw `ssh.sshd_config_raw` the lines after the first `Match` belong to that block and are no longer read as the
+  host's global settings (`sshd -T` output has no Match block and is read as before). sshd time values take the full
+  sshd_config(5) grammar (`1m30s`, `1h`, `2d`, `1w`, upper case too); before, only `60`, `60s` and `1m` were read.
+  Generators `gen_rhel_9.py`, `gen_suse_16.py` and `gen_ubuntu_26_04.py` changed with them.
+- **CIS RHEL 8/9 and Rocky 8/9, 5.3.3.2.6:** a pwquality configuration that does not set `dictcheck` passes
+  (pwquality checks the dictionary by default; the audit rejects only an explicit `dictcheck=0`), as the Ubuntu,
+  Debian and SUSE modules already did. Any `dictcheck = 0` line or module argument, or a value that is not a number,
+  still fails.
+- **CIS RHEL 10:** `compliance_summary` counts failing control ids, not messages, so one control that raises a finding
+  per file (6.1.1) no longer drives `passing_controls` and `compliance_percentage` negative. It adds `findings`
+  (the message count) and a `failing_controls` per section. The bridge (`cis.rhel_10.main`) counts the
+  `UNMAPPED-RHEL10-*` ids once each too.
+- **CIS Cisco IOS (`cis_cisco_ios`):** the roll-up counts the 47 checks the module runs (it said 72, so 25 checks
+  nobody ran counted as passed); without `cisco_config` every check fails. `transport input ssh` (1.13), `logging
+  synchronous` (1.15) and an inbound `access-class` (1.16) are judged in every `line vty` block, as exec-timeout
+  already was; any `transport input` line in a block other than `ssh` fails. 1.8 needs `enable secret` with hash
+  type 5, 8 or 9 (as IOS XE 17 v2.2.2 1.4.1). Messages for 1.8, 1.13, 1.15 and 1.16 are reworded.
+- **CIS Juniper JunOS (`cis_juniper_junos`):** the roll-up counts the ten checks the module runs (it said 78) and a
+  check with a finding per interface counts once; sections report `failing_controls`.
+- **CIS Cisco, legacy `cis.network.cisco`:** vty access-class, exec-timeout and transport are judged in every
+  `line vty` block; exec-timeout must be above zero and 10 minutes or less (any value but `0 0` passed).
+- **Deprecated (decision 3), ids are not the benchmark's:** `cis_m365.identity`, `.defender`, `.exchange`, `.fabric`,
+  `.purview`, `.sharepoint`, `.teams` (replacement `cis_m365_v7.main`; still called from the compliance repo, kept in
+  the OSCAL export); `cis_oracle` and its four section modules (replacement `cis.oracle_19c`; still loaded by the
+  compliance repo, kept in the OSCAL export); `cis_rhel9.ssh_validation`, `.pam_validation`,
+  `.user_accounts_validation` in `benchmarks/cis/os/linux/rhel_9_legacy` (replacement `cis_rhel9.main`; no caller
+  found: `oscal_export: false`). METADATA, module header and a README say so. Ids unchanged.
+- **STIG RHEL 8:** RHEL-08-030000 needs all four execve rules of the check text (b32 and b64, `-C uid!=euid -F
+  euid=0` and `-C gid!=egid -F egid=0`); -030480 and -030490 need the full chown/chmod syscall lists for b32 and b64
+  with `-F auid>=1000 -F auid!=unset`; -030171 and -030150 need `-w <file> -p wa`; -030550 needs `-F perm=x -F
+  auid>=1000 -F auid!=unset` on the sudo rule. A rule narrowed by another field (uid=, exe=) or commented out does
+  not count. Before, a substring of one b64 rule passed.
+- **STIG Oracle Database 19c:** O19C-00-009900 reads the lsnrctl `Security` value of every running listener; only
+  `ON: Local OS Authentication` passes (`OFF` and `ON: Password or Local OS Authentication` are findings) and an
+  empty list (no listener runs) is not a finding, as the check text says. O19C-00-014800 also needs the attestation
+  of the review DISA asks for (files, scripts, environment and password stores hold no clear-text or reversibly
+  encrypted password). Generator `gen_oracle_db.py` changed with it.
+- **Documented, no logic change:** SCuBA MS.AAD.3.2v2 is its own fact (a collector that finds 3.1 met sends
+  `mfa_enforced_all_users` true as well); CIS Intune Defender Antivirus "Audit or higher" ASR rows accept 1 and 2
+  only, as the audit lists them (Warn, 6, does not pass).
+
+What callers must send:
+- Oracle Database 19c STIG: `oracle.listener.security_modes`, a list with the `Security` value lsnrctl status prints
+  for every running listener (`[]` when none runs). `oracle.listener.admin_authentication_required` is no longer read.
+  `oracle.attest.stored_passwords_not_clear_or_reversible` (boolean) for O19C-00-014800.
+- STIG RHEL 8: `audit_rules` as the full rule lines (`/etc/audit/audit.rules` or `auditctl -l`); the rules the check
+  text lists must be present in full.
+
 ### Changed — read first: NERC CIP entry point takes the section verdicts; OT, TSA and EU AI Act corrections (validation 2026-12-25)
 
 - **`nerc_cip.main` / `nerc_cip_main` judges every standard with its section module** (decision 2): CIP-002 to CIP-014

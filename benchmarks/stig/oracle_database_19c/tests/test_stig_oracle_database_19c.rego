@@ -21,7 +21,7 @@ green_fixture := {"oracle": {
 	}},
 	"listener": {
 		"rate_limit_configured": true,
-		"admin_authentication_required": true,
+		"security_modes": ["ON: Local OS Authentication"],
 		"extproc_configured": false,
 	},
 	"parameters": {
@@ -34,6 +34,7 @@ green_fixture := {"oracle": {
 		"dbfips_140": "TRUE",
 	},
 	"attest": {
+		"stored_passwords_not_clear_or_reversible": true,
 		"security_labeling_implemented_or_not_required": true,
 		"org_level_auth_integrated": true,
 		"authorizations_enforced": true,

@@ -3,8 +3,10 @@
 # Evaluates the facts emitted by aac.m365.m365_purview_facts.
 
 # METADATA
-# title: "CIS Microsoft 365 Foundations Benchmark — Section 3 (Microsoft Purview)"
+# title: "CIS Microsoft 365 Foundations Benchmark — Section 3 (Microsoft Purview) (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis_m365_v7.main
 #   class: security
 #   framework: cis_saas
 #   source: cis
@@ -19,6 +21,11 @@
 #     guard: self
 #     as_of: v2.5.0
 package cis_m365.purview
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/saas/m365_v7/ (CIS Microsoft 365 Foundations Benchmark v7.0.0).
+# Still called from the compliance repo (examples, docs or deployment), so it stays in the OSCAL export for now.
 
 import rego.v1
 

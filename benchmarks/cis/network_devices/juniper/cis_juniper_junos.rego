@@ -268,25 +268,42 @@ vlan_in_use(vlan_name) if {
 }
 
 # Compliance summary for reporting
+# The totals count the checks this module implements, not the size of a benchmark: a hard-coded 78 counted 69
+# checks nobody ran as passed. One check can raise several findings (3.1.1 raises one per interface): a section
+# counts its failing check ids, never more than it holds.
+section_totals := {
+	"management_plane": count(management_plane_checks) + 1,
+	"control_plane": 2,
+	"data_plane": count(data_plane_checks) + 1,
+}
+
+total_controls := sum([n | some n in section_totals])
+
+section_violations := {
+	"management_plane": management_plane_violations,
+	"control_plane": control_plane_violations,
+	"data_plane": data_plane_violations,
+}
+
+_id_re := `^((?:UNMAPPED-JUNOS-)?[0-9]+(?:\.[0-9]+)*):`
+
+violation_control_id(v) := m[0][1] if {
+	m := regex.find_all_string_submatch_n(_id_re, v, 1)
+	count(m) > 0
+}
+
+violation_control_id(v) := v if not regex.match(_id_re, v)
+
+section_failing := {s: min([section_totals[s], count({violation_control_id(v) | some v in vs})]) | some s, vs in section_violations}
+
+failing_controls := sum([n | some n in section_failing])
+
 compliance_summary := {
-	"total_controls": 78,
-	"passing_controls": 78 - count(violations),
-	"failing_controls": count(violations),
-	"compliance_percentage": ((78 - count(violations)) * 100) / 78,
-	"sections": {
-		"management_plane": {
-			"total": 44,
-			"violations": count(management_plane_violations),
-		},
-		"control_plane": {
-			"total": 18,
-			"violations": count(control_plane_violations),
-		},
-		"data_plane": {
-			"total": 16,
-			"violations": count(data_plane_violations),
-		},
-	},
+	"total_controls": total_controls,
+	"passing_controls": total_controls - failing_controls,
+	"failing_controls": failing_controls,
+	"compliance_percentage": ((total_controls - failing_controls) * 100) / total_controls,
+	"sections": {s: {"total": section_totals[s], "violations": count(section_violations[s]), "failing_controls": section_failing[s]} | some s, _ in section_totals},
 }
 
 # Detailed findings for remediation

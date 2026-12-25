@@ -104,15 +104,15 @@ management_plane_checks := [
 	{"msg": "UNMAPPED-CISCO-1.5: aaa accounting commands 15 must be explicitly configured", "ok": aaa_accounting_commands_configured},
 	{"msg": "UNMAPPED-CISCO-1.6: aaa accounting connection must be explicitly configured", "ok": aaa_accounting_connection_configured},
 	{"msg": "UNMAPPED-CISCO-1.7: aaa accounting system must be explicitly configured", "ok": aaa_accounting_system_configured},
-	{"msg": "UNMAPPED-CISCO-1.8: enable secret must be explicitly configured", "ok": enable_secret_configured},
+	{"msg": "UNMAPPED-CISCO-1.8: an enable secret of hash type 5, 8 or 9 must be set", "ok": enable_secret_configured},
 	{"msg": "UNMAPPED-CISCO-1.9: service password encryption must be explicitly configured", "ok": service_password_encryption_configured},
 	{"msg": "UNMAPPED-CISCO-1.10: banner motd must be explicitly configured", "ok": banner_motd_configured},
 	{"msg": "UNMAPPED-CISCO-1.11: banner login must be explicitly configured", "ok": banner_login_configured},
 	{"msg": "UNMAPPED-CISCO-1.12: banner exec must be explicitly configured", "ok": banner_exec_configured},
-	{"msg": "UNMAPPED-CISCO-1.13: checked condition — vty transport ssh only", "ok": vty_transport_ssh_only},
+	{"msg": "UNMAPPED-CISCO-1.13: every vty line must accept SSH only (transport input ssh)", "ok": vty_transport_ssh_only},
 	{"msg": "UNMAPPED-CISCO-1.14: vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)", "ok": vty_exec_timeout_configured},
-	{"msg": "UNMAPPED-CISCO-1.15: vty logging synchronous must be explicitly configured", "ok": vty_logging_synchronous_configured},
-	{"msg": "UNMAPPED-CISCO-1.16: vty access class must be explicitly configured", "ok": vty_access_class_configured},
+	{"msg": "UNMAPPED-CISCO-1.15: logging synchronous must be configured on every vty line", "ok": vty_logging_synchronous_configured},
+	{"msg": "UNMAPPED-CISCO-1.16: an inbound access-class must be configured on every vty line", "ok": vty_access_class_configured},
 	{"msg": "UNMAPPED-CISCO-1.17: console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)", "ok": console_exec_timeout_configured},
 	{"msg": "UNMAPPED-CISCO-1.18: console logging synchronous must be explicitly configured", "ok": console_logging_synchronous_configured},
 	{"msg": "UNMAPPED-CISCO-1.19: ssh version 2 must be explicitly configured", "ok": ssh_version_2_configured},
@@ -189,9 +189,11 @@ aaa_accounting_system_configured if {
 
 default enable_secret_configured := false
 
+# The running configuration shows the secret with its hash type: 5 (MD5), 8 (PBKDF2-SHA-256) or 9 (scrypt) as in
+# CIS Cisco IOS XE 17.x v2.2.2 1.4.1; type 0 (clear text) or a secret without a type fails.
 enable_secret_configured if {
-	config_line := input.cisco_config[_]
-	startswith(config_line, "enable secret")
+	some config_line in input.cisco_config
+	regex.match(`^\s*enable secret\s+(5|8|9)\s+\S+`, config_line)
 }
 
 default service_password_encryption_configured := false
@@ -223,10 +225,8 @@ banner_exec_configured if {
 
 default vty_transport_ssh_only := false
 
-vty_transport_ssh_only if {
-	vty_line := input.vty_config[_]
-	vty_line == "transport input ssh"
-}
+# Every vty block must say `transport input ssh` and no `transport input` line in it may allow anything else.
+vty_transport_ssh_only if vty_every_block_ok(input.vty_config, "transport")
 
 default vty_exec_timeout_configured := false
 
@@ -309,16 +309,60 @@ exec_timeout_line_ok(l) if {
 
 default vty_logging_synchronous_configured := false
 
-vty_logging_synchronous_configured if {
-	vty_line := input.vty_config[_]
-	vty_line == "logging synchronous"
-}
+vty_logging_synchronous_configured if vty_every_block_ok(input.vty_config, "logging_synchronous")
 
 default vty_access_class_configured := false
 
-vty_access_class_configured if {
-	vty_line := input.vty_config[_]
-	startswith(vty_line, "access-class")
+vty_access_class_configured if vty_every_block_ok(input.vty_config, "access_class")
+
+# The vty evidence split into its `line vty` blocks, read as exec_timeout_within_limit reads it: a list of strings
+# only; with headers, every header must be a vty header and each block is judged alone (one block's setting does
+# not cover another); without headers the list is one block. Lines before the first header belong to no block.
+vty_blocks(lines) := [lines] if {
+	is_array(lines)
+	every l in lines {
+		is_string(l)
+	}
+	count(line_headers(lines)) == 0
+}
+
+vty_blocks(lines) := [array.slice(lines, st + 1, ends[k]) | some k, st in starts] if {
+	is_array(lines)
+	every l in lines {
+		is_string(l)
+	}
+	starts := line_headers(lines)
+	count(starts) > 0
+	every st in starts {
+		regex.match(`^\s*line\s+vty(\s|$)`, lines[st])
+	}
+	ends := array.concat(array.slice(starts, 1, count(starts)), [count(lines)])
+}
+
+vty_every_block_ok(lines, setting) if {
+	blocks := vty_blocks(lines)
+	count(blocks) > 0
+	every b in blocks {
+		vty_block_ok(b, setting)
+	}
+}
+
+vty_block_ok(b, "transport") if {
+	transport := [l | some l in b; regex.match(`^\s*transport\s+input(\s|$)`, l)]
+	count(transport) > 0
+	every l in transport {
+		regex.match(`^\s*transport\s+input\s+ssh\s*$`, l)
+	}
+}
+
+vty_block_ok(b, "logging_synchronous") if {
+	some l in b
+	regex.match(`^\s*logging\s+synchronous\s*$`, l)
+}
+
+vty_block_ok(b, "access_class") if {
+	some l in b
+	regex.match(`^\s*access-class\s+\S+\s+in(\s|$)`, l)
 }
 
 default console_exec_timeout_configured := false
@@ -563,25 +607,35 @@ ip_source_route_disabled if {
 }
 
 # Compliance summary for reporting
+# The totals count the checks this module implements (one named check per section plus its check table), not the
+# size of a benchmark: a hard-coded 72 counted 25 checks nobody ran as passed. Without the running configuration
+# every check fails.
+section_totals := {
+	"management_plane": count(management_plane_checks) + 1,
+	"control_plane": count(control_plane_checks) + 1,
+	"data_plane": 1,
+}
+
+total_controls := sum([n | some n in section_totals])
+
+section_violations := {
+	"management_plane": management_plane_violations,
+	"control_plane": control_plane_violations,
+	"data_plane": data_plane_violations,
+}
+
+failing_controls := total_controls if count(evidence_violations) > 0
+
+failing_controls := min([total_controls, count({v | some vs in section_violations; some v in vs})]) if {
+	count(evidence_violations) == 0
+}
+
 compliance_summary := {
-	"total_controls": 72,
-	"passing_controls": 72 - count(violations),
-	"failing_controls": count(violations),
-	"compliance_percentage": ((72 - count(violations)) * 100) / 72,
-	"sections": {
-		"management_plane": {
-			"total": 45,
-			"violations": count(management_plane_violations),
-		},
-		"control_plane": {
-			"total": 12,
-			"violations": count(control_plane_violations),
-		},
-		"data_plane": {
-			"total": 15,
-			"violations": count(data_plane_violations),
-		},
-	},
+	"total_controls": total_controls,
+	"passing_controls": total_controls - failing_controls,
+	"failing_controls": failing_controls,
+	"compliance_percentage": ((total_controls - failing_controls) * 100) / total_controls,
+	"sections": {s: {"total": section_totals[s], "violations": count(section_violations[s])} | some s, _ in section_totals},
 }
 
 # Detailed findings for remediation

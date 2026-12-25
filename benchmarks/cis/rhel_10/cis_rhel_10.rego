@@ -719,43 +719,70 @@ section_totals := {
 
 total_controls := sum([t | some t in section_totals])
 
+# One control can raise several findings (6.1.1 raises one per file): the summary counts failing control ids, not
+# messages, and never more failing controls than the section holds. A message without a recognised id counts as its
+# own control.
+_id_re := `^(?:CIS\s+)?((?:UNMAPPED-RHEL10-)?[0-9]+(?:\.[0-9]+)*):`
+
+violation_control_id(v) := m[0][1] if {
+	m := regex.find_all_string_submatch_n(_id_re, v, 1)
+	count(m) > 0
+}
+
+violation_control_id(v) := v if not regex.match(_id_re, v)
+
+failing_control_ids := {violation_control_id(v) | some v in violations}
+
+_failing(vs, total) := min([total, count({violation_control_id(v) | some v in vs})])
+
+_failing_total := min([total_controls, count(failing_control_ids)])
+
 compliance_summary := {
 	"total_controls": total_controls,
-	"passing_controls": total_controls - count(violations),
-	"failing_controls": count(violations),
-	"compliance_percentage": ((total_controls - count(violations)) * 100) / total_controls,
+	"passing_controls": total_controls - _failing_total,
+	"failing_controls": _failing_total,
+	"findings": count(violations),
+	"compliance_percentage": ((total_controls - _failing_total) * 100) / total_controls,
 	"sections": {
 		"initial_setup": {
 			"total": section_totals.initial_setup,
 			"violations": count(initial_setup_violations),
+			"failing_controls": _failing(initial_setup_violations, section_totals.initial_setup),
 		},
 		"services": {
 			"total": section_totals.services,
 			"violations": count(services_violations),
+			"failing_controls": _failing(services_violations, section_totals.services),
 		},
 		"network": {
 			"total": section_totals.network,
 			"violations": count(network_violations),
+			"failing_controls": _failing(network_violations, section_totals.network),
 		},
 		"logging": {
 			"total": section_totals.logging,
 			"violations": count(logging_violations),
+			"failing_controls": _failing(logging_violations, section_totals.logging),
 		},
 		"access_auth": {
 			"total": section_totals.access_auth,
 			"violations": count(access_auth_violations),
+			"failing_controls": _failing(access_auth_violations, section_totals.access_auth),
 		},
 		"system_maintenance": {
 			"total": section_totals.system_maintenance,
 			"violations": count(system_maintenance_violations),
+			"failing_controls": _failing(system_maintenance_violations, section_totals.system_maintenance),
 		},
 		"container_security": {
 			"total": section_totals.container_security,
 			"violations": count(container_security_violations),
+			"failing_controls": _failing(container_security_violations, section_totals.container_security),
 		},
 		"systemd_security": {
 			"total": section_totals.systemd_security,
 			"violations": count(systemd_security_violations),
+			"failing_controls": _failing(systemd_security_violations, section_totals.systemd_security),
 		},
 	},
 }

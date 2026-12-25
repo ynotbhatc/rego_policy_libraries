@@ -784,7 +784,8 @@ status_r_o19c_00_009800 := "Open" if not r_o19c_00_009800
 default r_o19c_00_009900 := false
 
 r_o19c_00_009900 if {
-	input.oracle.listener.admin_authentication_required == true
+	is_array(input.oracle.listener.security_modes)
+	every m in input.oracle.listener.security_modes { is_string(m); regex.match(`(?i)^\s*ON:\s*Local OS Authentication\s*$`, m)}
 }
 
 finding_r_o19c_00_009900 := {
@@ -1400,6 +1401,7 @@ default r_o19c_00_014800 := false
 r_o19c_00_014800 if {
 	is_array(input.oracle.users_with_10g_password_verifier)
 	count(input.oracle.users_with_10g_password_verifier) == 0
+	input.oracle.attest.stored_passwords_not_clear_or_reversible == true
 }
 
 finding_r_o19c_00_014800 := {
