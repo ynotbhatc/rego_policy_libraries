@@ -205,7 +205,7 @@
      },
      {
       "id": "enforcement_aap-aac.aap.policy-3",
-      "title": "extra_var '%s' is explicitly denied.",
+      "title": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -247,7 +247,7 @@
        {
         "id": "enforcement_aap-aac.aap.policy-3_stmt",
         "name": "statement",
-        "prose": "extra_var '%s' is explicitly denied."
+        "prose": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-3_obj.1",
@@ -321,7 +321,7 @@
        {
         "id": "enforcement_aap-aac.aap.policy-4_obj.1",
         "name": "assessment-objective",
-        "prose": "Maintenance mode is active for inventory '%s' (reason: %s). Automation is blocked until it is cleared."
+        "prose": "Implemented by a Rego rule in enforcement/aap/maintenance_window.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-4_obj.2",
@@ -343,7 +343,7 @@
      },
      {
       "id": "enforcement_aap-aac.aap.policy-5",
-      "title": "extra_var '%s' is not in the approved allowlist %v.",
+      "title": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -362,6 +362,10 @@
       "links": [
        {
         "href": "#8e4448db-1a52-58ec-bbd2-eeae8af906f6",
+        "rel": "implementation"
+       },
+       {
+        "href": "#5b23999d-05cc-528f-bc39-7aedf240a9b0",
         "rel": "implementation"
        },
        {
@@ -381,20 +385,25 @@
        {
         "id": "enforcement_aap-aac.aap.policy-5_stmt",
         "name": "statement",
-        "prose": "extra_var '%s' is not in the approved allowlist %v."
+        "prose": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-5_obj.1",
         "name": "assessment-objective",
-        "prose": "Job template name '%s' contains the forbidden term '%s'."
+        "prose": "Maintenance mode is active for inventory '%s' (reason: %s). Automation is blocked until it is cleared."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-5_obj.2",
         "name": "assessment-objective",
-        "prose": "Superuser '%s' may not launch automation directly — use a scoped service account so the action is attributable."
+        "prose": "Job template name '%s' contains the forbidden term '%s'."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-5_obj.3",
+        "name": "assessment-objective",
+        "prose": "job context cannot be read: %s."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-5_obj.4",
         "name": "assessment-objective",
         "prose": "Exactly one of %v must be present; found %v."
        }
@@ -403,7 +412,7 @@
      },
      {
       "id": "enforcement_aap-aac.aap.policy-6",
-      "title": "extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
+      "title": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -425,6 +434,10 @@
         "rel": "implementation"
        },
        {
+        "href": "#5b23999d-05cc-528f-bc39-7aedf240a9b0",
+        "rel": "implementation"
+       },
+       {
         "href": "#75f6d2f6-6948-51f7-ae31-657e1e707c98",
         "rel": "implementation"
        },
@@ -441,20 +454,25 @@
        {
         "id": "enforcement_aap-aac.aap.policy-6_stmt",
         "name": "statement",
-        "prose": "extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars."
+        "prose": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-6_obj.1",
         "name": "assessment-objective",
-        "prose": "Project source '%s' does not use HTTPS (ssh://, git@ and http:// are rejected) — HTTPS is required so access is brokered by a managed credential."
+        "prose": "Implemented by a Rego rule in enforcement/aap/maintenance_window.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-6_obj.2",
         "name": "assessment-objective",
-        "prose": "Credential '%s' is global (no owning organization) — scope it to an organization before use."
+        "prose": "Implemented by a Rego rule in enforcement/aap/naming_and_source.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-6_obj.3",
+        "name": "assessment-objective",
+        "prose": "Superuser '%s' may not launch automation directly — use a scoped service account so the action is attributable."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-6_obj.4",
         "name": "assessment-objective",
         "prose": "Label '%s' value '%s' does not match the required format %s."
        }
@@ -463,7 +481,7 @@
      },
      {
       "id": "enforcement_aap-aac.aap.policy-7",
-      "title": "extra_var '%s' value '%s' does not match the required format %s.",
+      "title": "extra_var '%s' is explicitly denied.",
       "props": [
        {
         "name": "label",
@@ -501,17 +519,17 @@
        {
         "id": "enforcement_aap-aac.aap.policy-7_stmt",
         "name": "statement",
-        "prose": "extra_var '%s' value '%s' does not match the required format %s."
+        "prose": "extra_var '%s' is explicitly denied."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-7_obj.1",
         "name": "assessment-objective",
-        "prose": "Project repository '%s' is not an approved automation source (allowed: %v)."
+        "prose": "Project source '%s' does not use HTTPS (ssh://, git@ and http:// are rejected) — HTTPS is required so access is brokered by a managed credential."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-7_obj.2",
         "name": "assessment-objective",
-        "prose": "Credential '%s' (prefix '%s') does not match inventory '%s' (prefix '%s') — likely an environment mismatch."
+        "prose": "Implemented by a Rego rule in enforcement/aap/owner_scope.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-7_obj.3",
@@ -523,7 +541,7 @@
      },
      {
       "id": "enforcement_aap-aac.aap.policy-8",
-      "title": "extra_var '%s' is not permitted for teams %v (permitted: %v).",
+      "title": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -546,6 +564,14 @@
        },
        {
         "href": "#75f6d2f6-6948-51f7-ae31-657e1e707c98",
+        "rel": "implementation"
+       },
+       {
+        "href": "#50a729dc-1ae8-593f-ab91-3370381f0e7a",
+        "rel": "implementation"
+       },
+       {
+        "href": "#10683b4f-562b-5de0-8de9-62876cded8f5",
         "rel": "implementation"
        }
       ],
@@ -553,19 +579,29 @@
        {
         "id": "enforcement_aap-aac.aap.policy-8_stmt",
         "name": "statement",
-        "prose": "extra_var '%s' is not permitted for teams %v (permitted: %v)."
+        "prose": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-8_obj.1",
         "name": "assessment-objective",
-        "prose": "Project branch '%s' is not approved for execution (allowed: %v)."
+        "prose": "Project repository '%s' is not an approved automation source (allowed: %v)."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-8_obj.2",
+        "name": "assessment-objective",
+        "prose": "Credential '%s' is global (no owning organization) — scope it to an organization before use."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-8_obj.3",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in enforcement/aap/required_labels.rego (package aac.aap.policy); see the rule body."
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_aap-aac.aap.policy-9",
-      "title": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
+      "title": "extra_var '%s' is not in the approved allowlist %v.",
       "props": [
        {
         "name": "label",
@@ -588,6 +624,10 @@
        },
        {
         "href": "#75f6d2f6-6948-51f7-ae31-657e1e707c98",
+        "rel": "implementation"
+       },
+       {
+        "href": "#50a729dc-1ae8-593f-ab91-3370381f0e7a",
         "rel": "implementation"
        }
       ],
@@ -595,19 +635,24 @@
        {
         "id": "enforcement_aap-aac.aap.policy-9_stmt",
         "name": "statement",
-        "prose": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body."
+        "prose": "extra_var '%s' is not in the approved allowlist %v."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-9_obj.1",
         "name": "assessment-objective",
-        "prose": "Project is pinned to commit %s rather than a named branch — automation must run from a reviewable ref."
+        "prose": "Project branch '%s' is not approved for execution (allowed: %v)."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-9_obj.2",
+        "name": "assessment-objective",
+        "prose": "Credential '%s' (prefix '%s') does not match inventory '%s' (prefix '%s') — likely an environment mismatch."
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_aap-aac.aap.policy-10",
-      "title": "User's teams %v have no extra_vars binding and unbound use is disabled.",
+      "title": "extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
       "props": [
        {
         "name": "label",
@@ -631,18 +676,186 @@
        {
         "href": "#75f6d2f6-6948-51f7-ae31-657e1e707c98",
         "rel": "implementation"
+       },
+       {
+        "href": "#50a729dc-1ae8-593f-ab91-3370381f0e7a",
+        "rel": "implementation"
        }
       ],
       "parts": [
        {
         "id": "enforcement_aap-aac.aap.policy-10_stmt",
         "name": "statement",
-        "prose": "User's teams %v have no extra_vars binding and unbound use is disabled."
+        "prose": "extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars."
        },
        {
         "id": "enforcement_aap-aac.aap.policy-10_obj.1",
         "name": "assessment-objective",
+        "prose": "Project is pinned to commit %s rather than a named branch — automation must run from a reviewable ref."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-10_obj.2",
+        "name": "assessment-objective",
+        "prose": "job context cannot be read: %s."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_aap-aac.aap.policy-11",
+      "title": "extra_var '%s' value '%s' does not match the required format %s.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aac.aap.policy#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aac.aap.policy#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "aac.aap.policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8e4448db-1a52-58ec-bbd2-eeae8af906f6",
+        "rel": "implementation"
+       },
+       {
+        "href": "#75f6d2f6-6948-51f7-ae31-657e1e707c98",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_aap-aac.aap.policy-11_stmt",
+        "name": "statement",
+        "prose": "extra_var '%s' value '%s' does not match the required format %s."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-11_obj.1",
+        "name": "assessment-objective",
+        "prose": "job context cannot be read: %s."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_aap-aac.aap.policy-12",
+      "title": "extra_var '%s' is not permitted for teams %v (permitted: %v).",
+      "props": [
+       {
+        "name": "label",
+        "value": "aac.aap.policy#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aac.aap.policy#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "aac.aap.policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8e4448db-1a52-58ec-bbd2-eeae8af906f6",
+        "rel": "implementation"
+       },
+       {
+        "href": "#75f6d2f6-6948-51f7-ae31-657e1e707c98",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_aap-aac.aap.policy-12_stmt",
+        "name": "statement",
+        "prose": "extra_var '%s' is not permitted for teams %v (permitted: %v)."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-12_obj.1",
+        "name": "assessment-objective",
         "prose": "All automation is blocked: %s."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_aap-aac.aap.policy-13",
+      "title": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aac.aap.policy#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aac.aap.policy#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "aac.aap.policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8e4448db-1a52-58ec-bbd2-eeae8af906f6",
+        "rel": "implementation"
+       },
+       {
+        "href": "#75f6d2f6-6948-51f7-ae31-657e1e707c98",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_aap-aac.aap.policy-13_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body."
+       },
+       {
+        "id": "enforcement_aap-aac.aap.policy-13_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in enforcement/aap/naming_and_source.rego (package aac.aap.policy); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_aap-aac.aap.policy-14",
+      "title": "User's teams %v have no extra_vars binding and unbound use is disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aac.aap.policy#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aac.aap.policy#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "aac.aap.policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8e4448db-1a52-58ec-bbd2-eeae8af906f6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_aap-aac.aap.policy-14_stmt",
+        "name": "statement",
+        "prose": "User's teams %v have no extra_vars binding and unbound use is disabled."
        }
       ],
       "class": "enforcement"

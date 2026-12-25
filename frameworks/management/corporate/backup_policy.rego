@@ -394,8 +394,12 @@ data_type_minimum_years(_, "operational") := 3
 
 data_type_minimum_years(system, "personal") := minimum_personal_data_retention(system)
 
-# Personal data: the strictest applicable regulation wins; 2 years when none applies.
-personal_retention_by_regulation := {"GDPR": 3, "HIPAA": 6, "SOX": 7}
+# Personal data: the strictest applicable regulation wins; 2 years (the corporate default) when none applies.
+# GDPR sets no minimum: Art. 5(1)(e) storage limitation is a maximum (no longer than necessary), so it was removed
+# from this table on 2026-12-25 (a 3-year GDPR minimum pushed retention the wrong way). HIPAA 6 years is the
+# library's reading of 164.316(b)(2)(i), which binds required documentation, not PHI as such; SOX 7 years follows
+# the audit-record retention of 17 CFR 210.2-06.
+personal_retention_by_regulation := {"HIPAA": 6, "SOX": 7}
 
 minimum_personal_data_retention(system) := max(array.concat([2], [n |
 	some regulation in object.get(system, "regulatory_requirements", [])
@@ -411,7 +415,7 @@ automated_deletion_configured if {
 }
 
 # Backup Testing Compliance
-# Corporate Policy: "Monthly restore tests for critical systems, quarterly for others"
+# Corporate Policy: restore tests every 30 days for critical systems, 60 for important, 90 for standard and low
 backup_testing_compliant if {
 	_systems_collected
 	all_systems_tested_regularly

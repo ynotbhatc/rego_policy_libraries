@@ -129,6 +129,8 @@ _mw_violations contains msg if {
 # ---------------------------------------------------------------------------
 # Decision
 # ---------------------------------------------------------------------------
+_mw_violations contains m if some m in _job_unreadable
+
 maintenance_window := {
 	"allowed": count(_mw_violations) == 0,
 	"violations": [v | some v in _mw_violations],
@@ -179,6 +181,8 @@ _mm_violations contains msg if {
 		[_inventory_name, _mm_cfg.reason],
 	)
 }
+
+_mm_violations contains m if some m in _job_unreadable
 
 maintenance_mode := {
 	"allowed": count(_mm_violations) == 0,

@@ -15,6 +15,7 @@ import data.gdpr.compliance as pkg
 # A fully compliant fixture — satisfies every predicate in the module.
 full_input := {"gdpr": {
 	"lawful_basis": {
+		"consent_relied_on": true,
 		"documented": true,
 		"recorded_per_processing_activity": true,
 		"reviewed_regularly": true,

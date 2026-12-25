@@ -62,9 +62,9 @@ violations contains msg if {
 
 required_sections := {
 	"chatbot": "Article 50.1",
-	"emotion_recognition": "Article 50.2",
-	"biometric_categorization": "Article 50.2",
-	"deep_fake": "Article 50.3",
+	"emotion_recognition": "Article 50.3",
+	"biometric_categorization": "Article 50.3",
+	"deep_fake": "Article 50.4",
 	"public_interest_text": "Article 50.4",
 	"deployment": "Article 50.5",
 }
@@ -174,68 +174,71 @@ violations contains msg if {
 }
 
 # =============================================================================
-# Article 50.2 — Emotion recognition and biometric categorization
+# Article 50.3 — Emotion recognition and biometric categorization
 # =============================================================================
 
 violations contains msg if {
 	input.eu_ai_act.transparency.emotion_recognition.system_deployed == true
 	not input.eu_ai_act.transparency.emotion_recognition.persons_notified == true
-	msg := "Article 50.2: Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it"
+	msg := "Article 50.3: Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it"
 }
 
 violations contains msg if {
 	input.eu_ai_act.transparency.emotion_recognition.processes_personal_data == true
 	not input.eu_ai_act.transparency.emotion_recognition.gdpr_compliant == true
-	msg := "Article 50.2: Emotion recognition system processes personal data without compliance with applicable data protection requirements including GDPR"
+	msg := "Article 50.3: Emotion recognition system processes personal data without compliance with applicable data protection requirements including GDPR"
 }
 
 violations contains msg if {
 	input.eu_ai_act.transparency.emotion_recognition.requires_consent == true
 	not input.eu_ai_act.transparency.emotion_recognition.consent_obtained == true
-	msg := "Article 50.2: GDPR consent not obtained from individuals before processing their biometric or emotional state data"
+	msg := "Article 50.3: consent is stated as the GDPR lawful basis for processing biometric or emotional state data but was not obtained (Art 50(3) requires processing in accordance with Regulation (EU) 2016/679; consent is one lawful basis, not the only one)"
 }
 
 violations contains msg if {
 	input.eu_ai_act.transparency.biometric_categorization.system_deployed == true
 	not input.eu_ai_act.transparency.biometric_categorization.persons_notified == true
-	msg := "Article 50.2: Persons subject to biometric categorization system not notified of the categorization and its basis"
+	msg := "Article 50.3: Persons subject to biometric categorization system not notified of the categorization and its basis"
 }
 
 # =============================================================================
-# Article 50.3 — Deep fakes and AI-generated/manipulated content
+# Article 50.4 — Deep fakes (deployers), and Article 50.2 machine-readable marking (providers)
+# Paragraph numbers corrected 2026-12-25 against Regulation (EU) 2024/1689: 50(2) providers mark synthetic output
+# in a machine-readable format, 50(3) emotion recognition and biometric categorisation, 50(4) deep fakes and
+# public-interest text, 50(5) when and how the information is given.
 # =============================================================================
 
 violations contains msg if {
 	input.eu_ai_act.transparency.deep_fake.generates_synthetic_image == true
 	not input.eu_ai_act.transparency.deep_fake.labeled_as_ai_generated == true
 	not input.eu_ai_act.transparency.deep_fake.legitimate_purpose_evident == true
-	msg := "Article 50.3: AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required"
+	msg := "Article 50.4: AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required"
 }
 
 violations contains msg if {
 	input.eu_ai_act.transparency.deep_fake.generates_synthetic_audio == true
 	not input.eu_ai_act.transparency.deep_fake.labeled_as_ai_generated == true
 	not input.eu_ai_act.transparency.deep_fake.legitimate_purpose_evident == true
-	msg := "Article 50.3: AI-generated or AI-manipulated audio content not labeled as artificially generated or manipulated"
+	msg := "Article 50.4: AI-generated or AI-manipulated audio content not labeled as artificially generated or manipulated"
 }
 
 violations contains msg if {
 	input.eu_ai_act.transparency.deep_fake.generates_synthetic_video == true
 	not input.eu_ai_act.transparency.deep_fake.labeled_as_ai_generated == true
 	not input.eu_ai_act.transparency.deep_fake.legitimate_purpose_evident == true
-	msg := "Article 50.3: AI-generated or AI-manipulated video content not labeled as artificially generated or manipulated"
+	msg := "Article 50.4: AI-generated or AI-manipulated video content not labeled as artificially generated or manipulated"
 }
 
 violations contains msg if {
 	input.eu_ai_act.transparency.deep_fake.labeled_as_ai_generated == true
 	not input.eu_ai_act.transparency.deep_fake.machine_readable_disclosure_embedded == true
-	msg := "Article 50.3: AI-generated content disclosure not embedded as machine-readable metadata; technical labeling in content format is required in addition to human-visible labeling"
+	msg := "Article 50.2: AI-generated content disclosure not embedded as machine-readable metadata (a provider duty: synthetic output marked in a machine-readable format and detectable as artificially generated)"
 }
 
 violations contains msg if {
 	input.eu_ai_act.transparency.deep_fake.legitimate_purpose_evident == true
 	not input.eu_ai_act.transparency.deep_fake.purpose_documented == true
-	msg := "Article 50.3: Legitimate purpose exception (satire, art, clearly fictional) for deep fake disclosure claimed but not documented"
+	msg := "Article 50.4: Legitimate purpose exception (satire, art, clearly fictional) for deep fake disclosure claimed but not documented"
 }
 
 # =============================================================================
@@ -296,8 +299,8 @@ compliance_report := {
 	"violations": violations,
 	"articles_assessed": [
 		"Article 50.1 — Chatbots interacting with natural persons",
-		"Article 50.2 — Emotion recognition and biometric categorization",
-		"Article 50.3 — Deep fakes and AI-generated/manipulated content",
+		"Article 50.3 — Emotion recognition and biometric categorization",
+		"Article 50.4 — Deep fakes and AI-generated/manipulated content",
 		"Article 50.4 — AI-generated text on matters of public interest",
 		"Article 50.5 — Deployment transparency and EU database registration",
 	],

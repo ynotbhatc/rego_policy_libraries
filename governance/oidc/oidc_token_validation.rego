@@ -24,19 +24,20 @@ import rego.v1
 # AAC compliance operations via the MCP server or portal API.
 #
 # Input schema:
-#   input.token.claims       — decoded JWT payload (sub, email, realm_access, etc.)
+#   input.token.jwt          — the raw token (compact JWS), REQUIRED
+#   input.token.jwks         — verification material, REQUIRED: a JWKS document (object or JSON text) or a PEM cert
 #   input.token.issuer       — trusted issuer (e.g. "https://sso.example.com/realms/aac")
 #   input.token.trusted_issuers — optional list of further trusted issuers
 #   input.token.client_id    — expected audience (this client's id)
-#   input.token.jwt / .jwks  — optional raw token + JWKS/PEM; when both are given
-#                              the signature is verified here, otherwise a gateway must
+#   input.token.claims       — NOT read (since 2026-12-25). Every claim, roles included, is taken from the
+#                              payload of the verified token, never from a claims object the caller supplies.
 #   input.resource.type      — what is being accessed: "assessment" | "report" | "remediation"
 #   input.resource.framework — framework key, e.g. "cis_rhel9", "nerc_cip"
 #   input.resource.hostname  — target host
 #
 # OPA evaluation:
 #   POST http://localhost:8181/v1/data/governance/oidc
-#   { "input": { "token": { "claims": {...} }, "resource": {...} } }
+#   { "input": { "token": { "jwt": "...", "jwks": {...}, "issuer": "...", "client_id": "..." }, "resource": {...} } }
 
 # ── Role definitions ──────────────────────────────────────────────────────────
 
@@ -46,31 +47,61 @@ analyst_roles := {"analyst", "auditor", "admin"}
 auditor_roles := {"auditor", "admin"}
 admin_roles := {"admin"}
 
+# ── Token verification ────────────────────────────────────────────────────────
+# Decision 2026-12-25 (#5): roles and every other claim come only from the verified token. The signature, exp and
+# nbf are checked by io.jwt.decode_verify against the supplied key material and the evaluation time; the audience
+# is a constraint of the same call. A token without key material, a token that does not verify, or claims sent
+# beside the token are never read as verified: with a validly signed viewer token, a forged
+# claims.realm_access.roles = ["admin"] used to authorise an admin action.
+
+jwks_text := input.token.jwks if is_string(input.token.jwks)
+
+jwks_text := json.marshal(input.token.jwks) if is_object(input.token.jwks)
+
+_verification := io.jwt.decode_verify(input.token.jwt, {
+	"cert": jwks_text,
+	"aud": input.token.client_id,
+	"time": time.now_ns(),
+}) if {
+	is_string(input.token.jwt)
+	input.token.jwt != ""
+	is_string(input.token.client_id)
+	input.token.client_id != ""
+}
+
+signature_ok if _verification[0] == true
+
+# The verified payload; empty when the token does not verify, so no claim can be read from anything else.
+claims := _verification[2] if signature_ok
+
+else := {}
+
 # ── Token validation ──────────────────────────────────────────────────────────
 
 default token_valid := false
 
 # A token is valid only when ALL of these hold (fail closed on any missing fact):
-#   - sub present and at least one role
+#   - the signature verifies against the supplied key material (and exp/nbf hold, checked by the same call)
+#   - sub present and at least one role, both from the verified payload
 #   - iss is one of the configured trusted issuers
 #   - aud contains the expected client id
-#   - exp is in the future and nbf (when present) is not in the future
-#   - signature verified, when verification material is supplied (see below)
+#   - exp is present and in the future; nbf, when present, is not in the future
 token_valid if {
-	count(input.token.claims.sub) > 0
+	signature_ok
+	is_string(claims.sub)
+	count(claims.sub) > 0
 	count(user_roles) > 0
 	issuer_trusted
 	audience_ok
 	not_expired
 	not_before_ok
-	signature_ok
 }
 
 # Trusted issuers: input.token.issuer (single, the historical field) and/or
 # input.token.trusted_issuers (list). An empty set trusts nothing.
 trusted_issuers := {i | i := input.token.issuer; is_string(i); i != ""} | {i | some i in input.token.trusted_issuers; is_string(i); i != ""}
 
-issuer_trusted if input.token.claims.iss in trusted_issuers
+issuer_trusted if claims.iss in trusted_issuers
 
 # Expected client: input.token.client_id. aud may be a string or a list.
 audience_ok if {
@@ -80,18 +111,19 @@ audience_ok if {
 }
 
 aud_values[a] if {
-	is_string(input.token.claims.aud)
-	a := input.token.claims.aud
+	is_string(claims.aud)
+	a := claims.aud
 }
 
 aud_values[a] if {
-	some a in input.token.claims.aud
+	is_array(claims.aud)
+	some a in claims.aud
 }
 
 # JWT numeric dates are seconds; time.now_ns() is nanoseconds.
 not_expired if {
-	is_number(input.token.claims.exp)
-	input.token.claims.exp * 1000000000 > time.now_ns()
+	is_number(claims.exp)
+	claims.exp * 1000000000 > time.now_ns()
 }
 
 not_before_ok if {
@@ -99,45 +131,14 @@ not_before_ok if {
 }
 
 not_before_ok if {
-	is_number(input.token.claims.nbf)
-	input.token.claims.nbf * 1000000000 <= time.now_ns()
+	is_number(claims.nbf)
+	claims.nbf * 1000000000 <= time.now_ns()
 }
 
-has_nbf if "nbf" in object.keys(input.token.claims)
+has_nbf if "nbf" in object.keys(claims)
 
-# Signature. When the caller supplies the raw token (input.token.jwt) together
-# with verification material (input.token.jwks, a JWKS document or PEM cert),
-# the signature, issuer, audience and expiry are verified with
-# io.jwt.decode_verify and the decoded claims must match the supplied claims.
-# When NO verification material is supplied this policy cannot check the
-# signature: an API gateway / the MCP server MUST verify it before calling OPA.
-# Supplying input.token.jwt without material is not accepted as verified.
-# decode_verify wants the key material as text (PEM or JSON JWKS string).
-jwks_text := input.token.jwks if is_string(input.token.jwks)
-
-jwks_text := json.marshal(input.token.jwks) if not is_string(input.token.jwks)
-
-default signature_ok := false
-
-signature_ok if {
-	not input.token.jwt
-	not input.token.jwks
-}
-
-signature_ok if {
-	input.token.jwt
-	input.token.jwks
-	[verified, _, payload] := io.jwt.decode_verify(input.token.jwt, {
-		"cert": jwks_text,
-		"iss": input.token.claims.iss,
-		"aud": input.token.client_id,
-	})
-	verified
-	payload.sub == input.token.claims.sub
-}
-
-user_roles := roles if {
-	roles := {r | some r in input.token.claims.realm_access.roles}
+user_roles := {r | some r in claims.realm_access.roles; is_string(r)} if {
+	is_array(claims.realm_access.roles)
 } else := set()
 
 # ── Access decisions ──────────────────────────────────────────────────────────
@@ -258,9 +259,9 @@ default summary := {
 
 summary := {
 	"authorized": authorized,
-	"user": input.token.claims.preferred_username,
+	"user": object.get(claims, "preferred_username", claims.sub),
 	"roles": user_roles,
-	"resource": input.resource,
+	"resource": object.get(input, "resource", {}),
 	"deny_reasons": deny_reasons,
 } if {
 	token_valid

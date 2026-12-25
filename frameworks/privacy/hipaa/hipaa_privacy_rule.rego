@@ -244,7 +244,7 @@ fact_basis := {
 	"164.508(b)": "input.hipaa.privacy.authorization.records.retained_six_years",
 	"164.508(c)": "input.hipaa.privacy.authorization.{elements.all_required_elements,elements.expiration_date,elements.revocation_right,copies_provided_to_individual}",
 	"164.510(a)": "input.hipaa.privacy.rights.opt_out.facility_directory",
-	"164.514(b)": "input.hipaa.privacy.de_identification.method.documented and the safe-harbor identifier removals (input.hipaa.privacy.de_identification.safe_harbor.*)",
+	"164.514(b)": "input.hipaa.privacy.de_identification.method.documented and either the 18 safe-harbor identifier removals (input.hipaa.privacy.de_identification.safe_harbor.*) or an expert determination (input.hipaa.privacy.de_identification.expert_determination.{performed,methods_and_results_documented})",
 	"164.514(d)(1)": "input.hipaa.privacy.minimum_necessary.policies.documented",
 	"164.514(d)(2)": "input.hipaa.privacy.minimum_necessary.{role_based_access.implemented,workforce_access.limited_to_job_function}",
 	"164.514(d)(3)": "input.hipaa.privacy.minimum_necessary.routine_disclosures.limited",
@@ -321,7 +321,20 @@ _fact_pass contains "164.510(a)" if _p.rights.opt_out.facility_directory == true
 
 _fact_pass contains "164.514(b)" if {
 	_p.de_identification.method.documented == true
-	safe_harbor_de_identification
+	_de_identified
+}
+
+# 164.514(b): either method de-identifies: (b)(1) a qualified expert determines the risk of re-identification
+# is very small and documents the methods and results, or (b)(2) the safe harbor removal of the 18 identifiers.
+_de_identified if safe_harbor_de_identification
+
+_de_identified if expert_determination_de_identification
+
+default expert_determination_de_identification := false
+
+expert_determination_de_identification if {
+	input.hipaa.privacy.de_identification.expert_determination.performed == true
+	input.hipaa.privacy.de_identification.expert_determination.methods_and_results_documented == true
 }
 
 _fact_pass contains "164.514(d)(1)" if _p.minimum_necessary.policies.documented == true
@@ -482,16 +495,22 @@ _fact_pass contains "164.530(j)(2)" if {
 # Safe-harbor identifier removals (§ 164.514(b)(2)), used by the 164.514(b) fact check.
 default safe_harbor_de_identification := false
 
+# 164.514(b)(2)(i)(A)-(R): all 18 identifiers. (C) is every element of dates except the year, and all ages
+# over 89; (E) fax numbers, (F) e-mail addresses and (L) vehicle identifiers were missing until 2026-12-25.
 safe_harbor_de_identification if {
 	input.hipaa.privacy.de_identification.safe_harbor.names.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.geographic.zip_to_3digits_or_less == true
+	input.hipaa.privacy.de_identification.safe_harbor.dates.elements_except_year_removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.dates.age_over_89_obscured == true
 	input.hipaa.privacy.de_identification.safe_harbor.phone_numbers.removed == true
+	input.hipaa.privacy.de_identification.safe_harbor.fax_numbers.removed == true
+	input.hipaa.privacy.de_identification.safe_harbor.email_addresses.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.ssn.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.mrn.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.health_plan_numbers.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.account_numbers.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.certificate_numbers.removed == true
+	input.hipaa.privacy.de_identification.safe_harbor.vehicle_identifiers.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.device_identifiers.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.urls.removed == true
 	input.hipaa.privacy.de_identification.safe_harbor.ip_addresses.removed == true

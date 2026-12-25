@@ -82,6 +82,8 @@ _nm_violations contains msg if {
 	)
 }
 
+_nm_violations contains m if some m in _job_unreadable
+
 naming_standard := {
 	"allowed": count(_nm_violations) == 0,
 	"violations": [v | some v in _nm_violations],
@@ -175,6 +177,38 @@ _sc_violations contains msg if {
 	)
 }
 
+# One finding for everything this gate cannot read: the job context and its own subject.
+_sc_violations contains msg if {
+	probs := _job_problems | _sc_input_problems
+	count(probs) > 0
+	msg := sprintf("job context cannot be read: %s.", [concat("; ", sort(probs))])
+}
+
+# The project is what this gate decides on: it must be an object whose scm_url is a non-empty string and
+# whose scm_branch is a string ("" is the project's default branch).
+_sc_input_problems contains msg if {
+	is_object(input)
+	v := object.get(input, "project", null)
+	not is_object(v)
+	msg := sprintf("project must be an object (got %s)", [type_name(v)])
+}
+
+_sc_input_problems contains msg if {
+	pr := object.get(input, "project", null)
+	is_object(pr)
+	u := object.get(pr, "scm_url", null)
+	not _nonempty_string(u)
+	msg := sprintf("project.scm_url must be a non-empty string (got %s)", [type_name(u)])
+}
+
+_sc_input_problems contains msg if {
+	pr := object.get(input, "project", null)
+	is_object(pr)
+	b := object.get(pr, "scm_branch", null)
+	not is_string(b)
+	msg := sprintf("project.scm_branch must be a string (got %s)", [type_name(b)])
+}
+
 source_control := {
 	"allowed": count(_sc_violations) == 0,
 	"violations": [v | some v in _sc_violations],
@@ -209,6 +243,8 @@ _da_violations contains msg if {
 	not _da_exempt
 	msg := sprintf("All automation is blocked: %s.", [_da_cfg.reason])
 }
+
+_da_violations contains m if some m in _job_unreadable
 
 deny_all := {
 	"allowed": count(_da_violations) == 0,

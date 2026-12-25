@@ -18,7 +18,7 @@
 #   source: aac
 #   domains: [ansible, aap]
 #   coverage:
-#     checks: 10
+#     checks: 14
 #     cited: 0
 #     density: gate
 #     basis: role
@@ -65,8 +65,9 @@ _extra_vars := ev if {
 	is_object(ev)
 } else := {}
 
-# Absent, null and text that YAML reads as null (empty, a document marker, only comments) hold no variables. Anything else that did not give an
-# object was judged by no rule here, so both controls refuse it.
+# Empty text and text that YAML reads as null (a document marker, only comments) hold no variables. Absent
+# and null are refused by _ev_missing below. Anything else that did not give an object was judged by no
+# rule here, so both controls refuse it.
 _ev_unreadable := msg if {
 	ev := object.get(input, "extra_vars", null)
 	ev != null
@@ -85,6 +86,95 @@ _ev_text_readable(ev) if {
 	yaml.is_valid(ev)
 	type_name(yaml.unmarshal(ev)) in {"object", "null"}
 }
+
+# ---------------------------------------------------------------------------
+# Unreadable job context — every gate refuses (decision 2026-12-25, #7)
+#
+# A gate that cannot read what it decides on denies. Every gate needs the job context to be an object
+# with a launch_type (a non-empty string) and a created_by that is readable: an object naming the
+# launching user (created_by.username, a non-empty string) and stating whether that user is a
+# superuser (created_by.is_superuser, a boolean). AAP sends created_by as null for jobs no user
+# launched (schedules, callbacks, webhooks, workflow nodes, dependencies, inventory and project
+# syncs; awx/main/tasks/policy.py serialises models.Job.created_by): null is readable for those
+# launch types only, and a manual or relaunched job without a user is denied. Each gate adds the
+# fields its own decision reads (see the gate). Defined here because this file sorts first and the
+# product uploads the files of the package one at a time.
+# ---------------------------------------------------------------------------
+default _input_is_object := false
+
+_input_is_object if is_object(input)
+
+_job_problems contains "the policy input is missing or is not an object" if {
+	not _input_is_object
+}
+
+_job_problems contains msg if {
+	is_object(input)
+	lt := object.get(input, "launch_type", null)
+	not _nonempty_string(lt)
+	msg := sprintf("launch_type must be a non-empty string (got %s)", [type_name(lt)])
+}
+
+_job_problems contains msg if {
+	is_object(input)
+	cb := object.get(input, "created_by", null)
+	not is_object(cb)
+	not _launched_without_user
+	msg := sprintf("created_by must be an object (got %s); it may be null only for a job no user launched (launch_type %v)", [type_name(cb), sort(_userless_launch_types)])
+}
+
+# The launch types AAP records without a launching user.
+_userless_launch_types := {"scheduled", "callback", "webhook", "workflow", "dependency", "sync", "scm"}
+
+_launched_without_user if {
+	"created_by" in object.keys(input)
+	input.created_by == null
+	input.launch_type in _userless_launch_types
+}
+
+_job_problems contains msg if {
+	cb := object.get(input, "created_by", null)
+	is_object(cb)
+	u := object.get(cb, "username", null)
+	not _nonempty_string(u)
+	msg := sprintf("created_by.username must be a non-empty string (got %s)", [type_name(u)])
+}
+
+_job_problems contains msg if {
+	cb := object.get(input, "created_by", null)
+	is_object(cb)
+	v := object.get(cb, "is_superuser", null)
+	not is_boolean(v)
+	msg := sprintf("created_by.is_superuser must be a boolean (got %s)", [type_name(v)])
+}
+
+# One finding per gate for the whole job context, however many fields cannot be read: the count of findings
+# does not depend on which of them is unreadable.
+_job_unreadable contains msg if {
+	count(_job_problems) > 0
+	msg := sprintf("job context cannot be read: %s.", [concat("; ", sort(_job_problems))])
+}
+
+_nonempty_string(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_ev_violations contains m if some m in _job_unreadable
+
+_tev_violations contains m if some m in _job_unreadable
+
+# extra_vars is part of every AAP job context ({} when none are set). Absent or null, the controls cannot
+# tell "no variables" from "not sent", so both refuse.
+_ev_missing := msg if {
+	is_object(input)
+	object.get(input, "extra_vars", null) == null
+	msg := "extra_vars cannot be read: the field is absent or null (send {} when the job sets no variables)."
+}
+
+_ev_violations contains _ev_missing
+
+_tev_violations contains _ev_missing
 
 _ev_violations contains _ev_unreadable
 

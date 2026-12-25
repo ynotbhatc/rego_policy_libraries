@@ -66,6 +66,48 @@
     ],
     "controls": [
      {
+      "id": "gdpr-consent_management",
+      "title": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_compliance.rego (package gdpr.compliance); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "consent_management"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "consent_management"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "gdpr.compliance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#569fa738-fdbb-5537-8f78-95de4f0fb205",
+        "rel": "implementation"
+       },
+       {
+        "href": "#acb14652-19a3-5bf1-b732-4b2f6110709c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "gdpr-consent_management_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_compliance.rego (package gdpr.compliance); see the rule body."
+       },
+       {
+        "id": "gdpr-consent_management_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_cookies_tracking.rego (package gdpr.cookies_tracking); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "gdpr-dpo_requirements",
       "title": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_compliance.rego (package gdpr.compliance); see the rule body.",
       "props": [
@@ -1990,39 +2032,6 @@
         "id": "gdpr-gdpr.cookies_tracking-12_stmt",
         "name": "statement",
         "prose": "tracking pixels"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "gdpr-consent_management",
-      "title": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_cookies_tracking.rego (package gdpr.cookies_tracking); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "consent_management"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "consent_management"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "gdpr.cookies_tracking"
-       }
-      ],
-      "links": [
-       {
-        "href": "#acb14652-19a3-5bf1-b732-4b2f6110709c",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "gdpr-consent_management_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_cookies_tracking.rego (package gdpr.cookies_tracking); see the rule body."
        }
       ],
       "class": "compliance"
