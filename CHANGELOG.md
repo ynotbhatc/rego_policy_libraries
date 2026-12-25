@@ -44,7 +44,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Deprecated (decision 3), ids are not the benchmark's:** `cis.mobile.android`, `cis.kubernetes.master`,
   `cis.azure.iam` (no caller found: left out of the OSCAL catalogs, `oscal_export: false`), `cis.docker.host`,
   `cis.aws.iam`, `cis_vcenter_8`, `cis_windows_server_2022_legacy` (still called from the compliance repo: kept in the
-  OSCAL export for now). Each names its replacement. `cis.kubernetes.master` reads `--authorization-mode` and the
+  OSCAL export for now). Each names its replacement in its METADATA and in a README.md beside it. `cis.kubernetes.master` reads `--authorization-mode` and the
   admission plugin flags as comma lists of the flag's own value: `Node,AlwaysAllow,RBAC` failed to fail, and an absent
   `--authorization-mode` (default AlwaysAllow) now fails 1.2.7.
 
