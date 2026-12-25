@@ -164,8 +164,10 @@ _configuration_problems contains sprintf("configuration is a %s, not an object",
 }
 
 _configuration_problems contains "configuration has no root_module object" if {
-	is_object(object.get(_input, "configuration", null))
-	not is_object(object.get(_input.configuration, "root_module", null))
+	c := object.get(_input, "configuration", null)
+	is_object(c)
+	root := object.get(c, "root_module", null)
+	not is_object(root)
 }
 
 # every module of the configuration as [its name, the module]: root_module, then module_calls.<name>.module
