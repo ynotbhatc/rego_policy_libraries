@@ -11,10 +11,18 @@ test_report_wellformed_on_empty_input if {
 }
 
 green_fixture := {
-	"packages": ["openssh-server"],
+	"packages": [
+		"openssh-server",
+		"kdump-tools",
+	],
 	"services": {
-		"ssh": {"active": true},
-		"kdump-tools": {"masked": true},
+		"ssh": {
+			"active": true,
+		},
+		"kdump-tools": {
+			"masked": true,
+			"active": false,
+		},
 	},
 	"sshd_config": {
 		"Ciphers": "aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr",
@@ -26,16 +34,36 @@ green_fixture := {
 		"ClientAliveCountMax": 1,
 		"ClientAliveInterval": 600,
 	},
-	"grub": {"password_required": true},
-	"gdm": {"ctrl_alt_del_disabled": true},
-	"systemd": {"ctrl_alt_del_masked": true},
-	"passwd": {"blank_password_accounts": []},
-	"pam": {"nullok_present": false},
-	"sssd": {"pki_mapping_configured": true},
-	"fips": {"enabled": true},
-	"sudo": {"only_required_members": true},
-	"sysctl": {"kernel.dmesg_restrict": 1},
-	"os": {"vendor_supported": true},
+	"grub": {
+		"password_required": true,
+	},
+	"gdm": {
+		"ctrl_alt_del_disabled": true,
+	},
+	"systemd": {
+		"ctrl_alt_del_masked": true,
+	},
+	"passwd": {
+		"blank_password_accounts": [],
+	},
+	"pam": {
+		"nullok_present": false,
+	},
+	"sssd": {
+		"pki_mapping_configured": true,
+	},
+	"fips": {
+		"enabled": true,
+	},
+	"sudo": {
+		"only_required_members": true,
+	},
+	"sysctl": {
+		"kernel.dmesg_restrict": 1,
+	},
+	"os": {
+		"vendor_supported": true,
+	},
 }
 
 test_fully_compliant_on_green_fixture if {

@@ -61,7 +61,30 @@ TOTAL_KEYS = ("standard_total", "total_controls", "controls_total", "total_recom
 _WIN_MANUAL = ("the two Manual recommendations are decided by attestation (attestation_validation.rego, "
                "REQUIRES_ATTESTATION), a table shape the counter does not read as control ids; the module's own "
                "CONTROL_INDEX lists every recommendation")
+_STIG_PARTIAL = ("a real gap: since 2026-12-25 (validation decision 1) the STIG report declares standard_total, the rules "
+                 "of the release, and is compliant only when assessed_controls reaches it; the rules the module does "
+                 "not implement are tracked follow-up")
 KNOWN_GAPS = {
+    "benchmarks/stig/oracle_linux_8/stig_oracle_linux_8_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/almalinux_9/stig_almalinux_9_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/amazon_linux_2023/stig_amazon_linux_2023_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/apache_2_4_unix/stig_apache_2_4_unix_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/cisco_ios_xe_router/stig_cisco_ios_xe_router_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/ms_sql_2016/stig_ms_sql_2016_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/openshift_4/stig_openshift_4_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/oracle_linux_9/stig_oracle_linux_9_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/postgresql_16/stig_postgresql_16_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/rhel_10/stig_rhel_10_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/rhel_8/stig_rhel8_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/sles_15/stig_sles_15_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/ubuntu_22_04/stig_ubuntu_22_04_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/ubuntu_24_04/stig_ubuntu_24_04_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/vmware_vsphere_8/stig_vmware_vsphere_8_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/windows_11/stig_windows_11_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/windows_server_2016/stig_windows_server_2016_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/windows_server_2019/stig_windows_server_2019_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/windows_server_2022/stig_windows_server_2022_complete.rego": _STIG_PARTIAL,
+    "benchmarks/stig/windows_server_2025/stig_windows_server_2025_complete.rego": _STIG_PARTIAL,
     "benchmarks/cis/windows_10_modular/cis_windows_10_main.rego": _WIN_MANUAL,
     "benchmarks/cis/windows_11_modular/cis_windows_11_main.rego": _WIN_MANUAL,
     "benchmarks/cis/windows_server_2016_modular/cis_windows_2016_main.rego": _WIN_MANUAL,

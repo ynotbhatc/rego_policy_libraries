@@ -13,7 +13,7 @@
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package stig.ubuntu_22_04.core
 
 # DISA STIG — Canonical Ubuntu 22.04 LTS Security Technical Implementation Guide
@@ -100,7 +100,18 @@ status_r_ubtu_22_213010 := "Open" if not r_ubtu_22_213010
 default r_ubtu_22_213015 := false
 
 r_ubtu_22_213015 if {
-	input.services["kdump-tools"].masked == true
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
+	not "kdump-tools" in input.packages
+}
+
+r_ubtu_22_213015 if {
+	input.services["kdump-tools"].active == false
+}
+
+r_ubtu_22_213015 if {
+	input.services["kdump-tools"].use_documented == true
 }
 
 finding_r_ubtu_22_213015 := {
@@ -121,7 +132,7 @@ r_ubtu_22_215030 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "rsh-server" in input.packages
+	every n in input.packages { not split(trim_space(n), ":")[0] in {"rsh-server"} }
 }
 
 finding_r_ubtu_22_215030 := {
@@ -142,7 +153,7 @@ r_ubtu_22_215035 if {
 	is_array(input.packages)
 	count(input.packages) > 0
 	every n in input.packages { is_string(n) }
-	not "telnet" in input.packages
+	every n in input.packages { not split(trim_space(n), ":")[0] in {"telnetd", "inetutils-telnetd", "telnetd-ssl"} }
 }
 
 finding_r_ubtu_22_215035 := {
@@ -178,6 +189,7 @@ status_r_ubtu_22_255010 := "Open" if not r_ubtu_22_255010
 default r_ubtu_22_255015 := false
 
 r_ubtu_22_255015 if {
+	input.services.ssh.enabled == true
 	input.services.ssh.active == true
 }
 
@@ -289,7 +301,10 @@ status_r_ubtu_22_255045 := "Open" if not r_ubtu_22_255045
 default r_ubtu_22_255050 := false
 
 r_ubtu_22_255050 if {
-	input.sshd_config.Ciphers == "aes256-ctr,aes256-gcm@openssh.com,aes128-ctr,aes128-gcm@openssh.com"
+	is_string(input.sshd_config.Ciphers)
+	vals := [trim_space(v) | some v in split(input.sshd_config.Ciphers, ",")]
+	count(vals) > 0
+	every v in vals { v in {"aes256-ctr", "aes256-gcm@openssh.com", "aes128-ctr", "aes128-gcm@openssh.com"} }
 }
 
 finding_r_ubtu_22_255050 := {
@@ -458,8 +473,8 @@ _unreadable contains "packages[]" if {
 
 # the rules that read each of those places
 _readers := {
-	"packages": {"UBTU-22-215030", "UBTU-22-215035", "UBTU-22-255010"},
-	"packages[]": {"UBTU-22-215030", "UBTU-22-215035", "UBTU-22-255010"},
+	"packages": {"UBTU-22-213015", "UBTU-22-215030", "UBTU-22-215035", "UBTU-22-255010"},
+	"packages[]": {"UBTU-22-213015", "UBTU-22-215030", "UBTU-22-215035", "UBTU-22-255010"},
 }
 
 _judged(f) := object.union(f, {

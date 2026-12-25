@@ -108,6 +108,7 @@ default _compliant := false
 _compliant if {
 	_facts_supplied
 	count(_open_findings) == 0
+	_upstream.compliant == true
 }
 
 # Upstream report uses "open_findings"; the generic playbook contract expects

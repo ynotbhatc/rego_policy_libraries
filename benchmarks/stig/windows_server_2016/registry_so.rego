@@ -659,8 +659,25 @@ finding_r_wn16_so_000460 := {
 	"status": status_r_wn16_so_000460,
 }
 
-status_r_wn16_so_000460 := "Not_a_Finding" if r_wn16_so_000460
-status_r_wn16_so_000460 := "Open" if not r_wn16_so_000460
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000460 := false
+
+na_r_wn16_so_000460 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000460 := "Not_Applicable" if na_r_wn16_so_000460
+
+status_r_wn16_so_000460 := "Not_a_Finding" if {
+	not na_r_wn16_so_000460
+	r_wn16_so_000460
+}
+
+status_r_wn16_so_000460 := "Open" if {
+	not na_r_wn16_so_000460
+	not r_wn16_so_000460
+}
 
 # WN16-SO-000470 | V-225062 | CAT II
 default r_wn16_so_000470 := false
@@ -677,8 +694,25 @@ finding_r_wn16_so_000470 := {
 	"status": status_r_wn16_so_000470,
 }
 
-status_r_wn16_so_000470 := "Not_a_Finding" if r_wn16_so_000470
-status_r_wn16_so_000470 := "Open" if not r_wn16_so_000470
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000470 := false
+
+na_r_wn16_so_000470 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000470 := "Not_Applicable" if na_r_wn16_so_000470
+
+status_r_wn16_so_000470 := "Not_a_Finding" if {
+	not na_r_wn16_so_000470
+	r_wn16_so_000470
+}
+
+status_r_wn16_so_000470 := "Open" if {
+	not na_r_wn16_so_000470
+	not r_wn16_so_000470
+}
 
 # WN16-SO-000480 | V-225063 | CAT II
 default r_wn16_so_000480 := false
@@ -695,8 +729,25 @@ finding_r_wn16_so_000480 := {
 	"status": status_r_wn16_so_000480,
 }
 
-status_r_wn16_so_000480 := "Not_a_Finding" if r_wn16_so_000480
-status_r_wn16_so_000480 := "Open" if not r_wn16_so_000480
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000480 := false
+
+na_r_wn16_so_000480 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000480 := "Not_Applicable" if na_r_wn16_so_000480
+
+status_r_wn16_so_000480 := "Not_a_Finding" if {
+	not na_r_wn16_so_000480
+	r_wn16_so_000480
+}
+
+status_r_wn16_so_000480 := "Open" if {
+	not na_r_wn16_so_000480
+	not r_wn16_so_000480
+}
 
 # WN16-SO-000490 | V-225064 | CAT II
 default r_wn16_so_000490 := false
@@ -713,8 +764,25 @@ finding_r_wn16_so_000490 := {
 	"status": status_r_wn16_so_000490,
 }
 
-status_r_wn16_so_000490 := "Not_a_Finding" if r_wn16_so_000490
-status_r_wn16_so_000490 := "Open" if not r_wn16_so_000490
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000490 := false
+
+na_r_wn16_so_000490 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000490 := "Not_Applicable" if na_r_wn16_so_000490
+
+status_r_wn16_so_000490 := "Not_a_Finding" if {
+	not na_r_wn16_so_000490
+	r_wn16_so_000490
+}
+
+status_r_wn16_so_000490 := "Open" if {
+	not na_r_wn16_so_000490
+	not r_wn16_so_000490
+}
 
 # WN16-SO-000500 | V-225065 | CAT II
 default r_wn16_so_000500 := false
@@ -731,8 +799,25 @@ finding_r_wn16_so_000500 := {
 	"status": status_r_wn16_so_000500,
 }
 
-status_r_wn16_so_000500 := "Not_a_Finding" if r_wn16_so_000500
-status_r_wn16_so_000500 := "Open" if not r_wn16_so_000500
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000500 := false
+
+na_r_wn16_so_000500 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000500 := "Not_Applicable" if na_r_wn16_so_000500
+
+status_r_wn16_so_000500 := "Not_a_Finding" if {
+	not na_r_wn16_so_000500
+	r_wn16_so_000500
+}
+
+status_r_wn16_so_000500 := "Open" if {
+	not na_r_wn16_so_000500
+	not r_wn16_so_000500
+}
 
 # WN16-SO-000510 | V-225066 | CAT II
 default r_wn16_so_000510 := false
@@ -749,8 +834,25 @@ finding_r_wn16_so_000510 := {
 	"status": status_r_wn16_so_000510,
 }
 
-status_r_wn16_so_000510 := "Not_a_Finding" if r_wn16_so_000510
-status_r_wn16_so_000510 := "Open" if not r_wn16_so_000510
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000510 := false
+
+na_r_wn16_so_000510 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000510 := "Not_Applicable" if na_r_wn16_so_000510
+
+status_r_wn16_so_000510 := "Not_a_Finding" if {
+	not na_r_wn16_so_000510
+	r_wn16_so_000510
+}
+
+status_r_wn16_so_000510 := "Open" if {
+	not na_r_wn16_so_000510
+	not r_wn16_so_000510
+}
 
 # WN16-SO-000520 | V-225067 | CAT II
 default r_wn16_so_000520 := false
@@ -767,8 +869,25 @@ finding_r_wn16_so_000520 := {
 	"status": status_r_wn16_so_000520,
 }
 
-status_r_wn16_so_000520 := "Not_a_Finding" if r_wn16_so_000520
-status_r_wn16_so_000520 := "Open" if not r_wn16_so_000520
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000520 := false
+
+na_r_wn16_so_000520 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000520 := "Not_Applicable" if na_r_wn16_so_000520
+
+status_r_wn16_so_000520 := "Not_a_Finding" if {
+	not na_r_wn16_so_000520
+	r_wn16_so_000520
+}
+
+status_r_wn16_so_000520 := "Open" if {
+	not na_r_wn16_so_000520
+	not r_wn16_so_000520
+}
 
 # WN16-SO-000530 | V-225068 | CAT II
 default r_wn16_so_000530 := false
@@ -785,8 +904,25 @@ finding_r_wn16_so_000530 := {
 	"status": status_r_wn16_so_000530,
 }
 
-status_r_wn16_so_000530 := "Not_a_Finding" if r_wn16_so_000530
-status_r_wn16_so_000530 := "Open" if not r_wn16_so_000530
+# Check text: the rule is NA for Server Core (and Nano Server) installations. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_so_000530 := false
+
+na_r_wn16_so_000530 if {
+	input.system_info.installation_type in {"Server Core", "Nano Server"}
+}
+
+status_r_wn16_so_000530 := "Not_Applicable" if na_r_wn16_so_000530
+
+status_r_wn16_so_000530 := "Not_a_Finding" if {
+	not na_r_wn16_so_000530
+	r_wn16_so_000530
+}
+
+status_r_wn16_so_000530 := "Open" if {
+	not na_r_wn16_so_000530
+	not r_wn16_so_000530
+}
 
 # Every run of ASCII white space (space, tab, line feed, form feed, carriage return) becomes one
 # space; leading and trailing spaces are removed. Nothing else is changed.

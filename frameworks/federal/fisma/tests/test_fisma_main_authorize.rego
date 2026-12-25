@@ -5,7 +5,8 @@ import rego.v1
 # Decisions 2026-10-19: a documented "deny" decision completes the paperwork
 # but does not make RMF step 6 (Authorize) compliant.
 
-authorize_input(decision) := {"fisma": {"authorize": {
+# an "authorize" decision needs a readable expiration date on or after the assessment date (2026-12-25 validation)
+authorize_input(decision) := {"fisma": {"assessment_date": "2026-12-25", "authorize": {
 	"package": {
 		"system_security_plan_current": true,
 		"security_assessment_report_current": true,
@@ -23,6 +24,7 @@ authorize_input(decision) := {"fisma": {"authorize": {
 		"authorizing_official_decision": decision,
 		"decision_rationale_documented": true,
 		"authorization_letter_issued": true,
+		"authorization_expiration_date": "2029-12-31",
 	},
 	"terms_conditions": {
 		"authorization_boundary_defined": true,
@@ -31,6 +33,12 @@ authorize_input(decision) := {"fisma": {"authorize": {
 		"reporting_requirements_defined": true,
 	},
 }}}
+
+test_authorize_decision_without_expiration_date_is_not_granted if {
+	i := json.remove(authorize_input("authorize"), ["fisma/authorize/decision/authorization_expiration_date"])
+	not data.fisma.main.authorization_granted with input as i
+	not data.fisma.main.rmf_step_6_authorize_compliant with input as i
+}
 
 test_authorize_decision_completes_step_6 if {
 	data.fisma.main.rmf_step_6_authorize_compliant with input as authorize_input("authorize")

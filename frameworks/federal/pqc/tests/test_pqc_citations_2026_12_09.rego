@@ -178,11 +178,11 @@ test_unknown_dh_group_number_is_unrecognised_never_compliant if {
 }
 
 test_dh_groups_under_the_cnsa_suite_check if {
-	# 3072-bit MODP and larger, and the 384- and 521-bit ECP groups, as the named forms already count
-	every alg in ["DH-group15", "DH-group16", "DH-group20", "DH-group21", "DH20"] {
+	# 3072-bit MODP and larger, and the 384-bit ECP group (P-384 only under CNSA 1.0: group 21 is reported)
+	every alg in ["DH-group15", "DH-group16", "DH-group20", "DH20"] {
 		_hits(main.violations, "PQC CNSA") == 0 with input as _with(base, [_row(alg, "key_establishment")])
 	}
-	every alg in ["DH-group14", "DH14", "DH-group19", "DH-group28", "DH-group31"] {
+	every alg in ["DH-group14", "DH14", "DH-group19", "DH-group21", "DH21", "DH-group28", "DH-group31"] {
 		_hits(main.violations, "PQC CNSA") == 1 with input as _with(base, [_row(alg, "key_establishment")])
 	}
 }

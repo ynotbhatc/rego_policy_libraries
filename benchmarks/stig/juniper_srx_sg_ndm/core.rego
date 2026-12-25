@@ -352,8 +352,6 @@ _read_shapes := {
 	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "object", "true"},
 	"snmp/v3/usm/local-engine/user/0/privacy-aes128/0": {"number", "object", "string"},
 	"snmp/v3/usm/local-engine/user/0/privacy-aes128": {"empty object", "flag", "object", "true"},
-	"snmp/v3/usm/remote-engine/0": {"number", "object", "string"},
-	"snmp/v3/usm/remote-engine": {"array", "number", "object", "string"},
 	"system": {"empty object", "flag", "object"},
 	"system/authentication-order": {"empty array", "array", "string"},
 	"system/authentication-order/0": {"string"},
@@ -1059,6 +1057,13 @@ _snmp_ok_if_used if {
 	not _snmp_used
 }
 
+# SNMP is absent as the configuration shows it (2026-12-25 decision 9): the whole tree has no snmp statement, or the
+# snmp stanza is deactivated. An snmp stanza that is there (even empty, null, or without its users or v3 part) does
+# not show SNMP absent: the rule then reads it, and an unreadable or incomplete stanza is Open.
+_snmp_absent if object.get(_cfg, "snmp", "-absent-") == "-absent-"
+
+_snmp_absent if _inactive_step(_cfg, [], "snmp")
+
 _snmp_ok_if_used if _snmp_v3_sha
 
 _ntp_servers := _entries(["system", "ntp", "server"])
@@ -1356,8 +1361,12 @@ _lo0_dual_filtered if {
 	}
 }
 
+# lo0 is absent as the configuration shows it (decision 9): a readable, non-empty interface list without lo0. A tree
+# without an interface list (dropped, null or empty) does not show the loopback absent: it is Open.
 _lo0_absent if {
 	_na_evidence
+	is_array(_at(["interfaces", "interface"]))
+	count(_ifaces) > 0
 	count([i | some i in _ifaces; _name(i) == "lo0"]) == 0
 }
 
@@ -3792,7 +3801,7 @@ missing_r_jusx_dm_000146 := [concat(".", p) | some p in [["config"], ["collectio
 default r_jusx_dm_000146 := false
 
 # what an applied configuration group must not say anything about for this rule to pass or not apply
-groups_r_jusx_dm_000146 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+groups_r_jusx_dm_000146 := _hidden_in_groups({"snmp", "snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user"})
 
 r_jusx_dm_000146 if {
 	count(missing_r_jusx_dm_000146) == 0
@@ -3805,7 +3814,7 @@ default fna_r_jusx_dm_000146 := false
 
 fna_r_jusx_dm_000146 if {
 	_na_evidence
-	not _snmp_used
+	_snmp_absent
 	count(groups_r_jusx_dm_000146) == 0
 }
 
@@ -3894,7 +3903,7 @@ missing_r_jusx_dm_000149 := [concat(".", p) | some p in [["config"], ["collectio
 default r_jusx_dm_000149 := false
 
 # what an applied configuration group must not say anything about for this rule to pass or not apply
-groups_r_jusx_dm_000149 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+groups_r_jusx_dm_000149 := _hidden_in_groups({"snmp", "snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user"})
 
 r_jusx_dm_000149 if {
 	count(missing_r_jusx_dm_000149) == 0
@@ -3907,7 +3916,7 @@ default fna_r_jusx_dm_000149 := false
 
 fna_r_jusx_dm_000149 if {
 	_na_evidence
-	not _snmp_used
+	_snmp_absent
 	count(groups_r_jusx_dm_000149) == 0
 }
 

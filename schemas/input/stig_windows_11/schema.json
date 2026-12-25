@@ -2102,11 +2102,23 @@
    }
   },
   "system_info": {
-   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "description": "Read in registry_cc.rego, registry_other.rego.",
    "type": "object",
    "properties": {
+    "classification": {
+     "description": "Read in registry_cc.rego."
+    },
+    "domain_role": {
+     "description": "Read in registry_cc.rego."
+    },
+    "events_written_to_audit_server": {
+     "description": "Read in registry_other.rego."
+    },
     "hostname": {
      "description": "Read in stig_windows_11_complete.rego."
+    },
+    "smb1_feature_removed": {
+     "description": "Read in registry_other.rego."
     }
    }
   }
@@ -2477,6 +2489,10 @@
   "registry[\"HKLM\\\\Software\\\\Policies\\\\Microsoft\\\\Windows\\\\Kernel DMA Protection\"]",
   "registry[\"HKLM\\\\Software\\\\Policies\\\\Microsoft\\\\Windows\\\\Kernel DMA Protection\"].DeviceEnumerationPolicy",
   "system_info",
-  "system_info.hostname"
+  "system_info.classification",
+  "system_info.domain_role",
+  "system_info.events_written_to_audit_server",
+  "system_info.hostname",
+  "system_info.smb1_feature_removed"
  ]
 }

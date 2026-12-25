@@ -313,6 +313,7 @@ def derive(key, cfg):
         s = re.sub(r'"stig_title": ".*"', f'"stig_title": "{esc(cat["benchmark"])}"', s)
         s = re.sub(r'"version": "V\d+R\d+"', f'"version": "{cat["version"]}"', s)
         s = re.sub(r'"release_date": "\d{4}-\d\d-\d\d"', f'"release_date": "{cat["status_date"]}"', s)
+        s = re.sub(r"(?m)^standard_total := \d+$", f"standard_total := {len(cat['rules'])}", s)   # decision 1
         s = re.sub(r"(?m)^#   coverage:\n(?:#     .*\n)+", "", s)   # the stamper re-adds the block
         s = re.sub(r"(?m)^# Implemented: .*\n(?:# The remaining .*\n)?", "", s)   # the source's own note; ours is added below
         return s

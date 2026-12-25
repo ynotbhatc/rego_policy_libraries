@@ -43,11 +43,11 @@ test_cnsa_2_0_algorithms_pass if {
 	r.compliant == true
 }
 
-# CNSA 1.0 (Table II): RSA and DH of 3072 bits or more, ECDH / ECDSA on P-384 (P-521 accepted).
+# CNSA 1.0 (Table II): RSA and DH of 3072 bits or more, ECDH / ECDSA on P-384.
 test_cnsa_1_0_algorithms_pass_the_suite_check if {
 	rows := [
 		_row("RSA-3072", "signature"), _row("RSA-4096", "key_establishment"),
-		_row("ECDSA-P384", "signature"), _row("ecdsa-sha2-nistp384", "signature"), _row("ECDH-P521", "key_establishment"),
+		_row("ECDSA-P384", "signature"), _row("ecdsa-sha2-nistp384", "signature"), _row("ECDH-P384", "key_establishment"),
 		_row("DH-group15", "key_establishment"), _row("ffdhe3072", "key_establishment"),
 		_row("diffie-hellman-group16-sha512", "key_establishment"),
 	]
@@ -177,8 +177,22 @@ test_bare_sha_and_truncated_sha1_are_sha1 if {
 	_hits(v3, "SHA-1") == 0
 }
 
-# IKE random ECP groups: ecp384 and ecp521 are CNSA 1.0 curves, ecp256 is not.
+# IKE random ECP groups: ecp384 is the CNSA 1.0 curve; ecp256 and ecp521 are not (CNSS Policy 15 Table II: P-384).
 test_ecp_groups_against_cnsa if {
-	_hits(main.violations, "PQC CNSA") == 0 with input as _with(base, [_row("ecp384", "key_establishment"), _row("ecp521", "key_establishment")])
+	_hits(main.violations, "PQC CNSA") == 0 with input as _with(base, [_row("ecp384", "key_establishment")])
 	_hits(main.violations, "PQC CNSA") == 1 with input as _with(base, [_row("ecp256", "key_establishment")])
+	_hits(main.violations, "PQC CNSA") == 1 with input as _with(base, [_row("ecp521", "key_establishment")])
+}
+
+# 2026-12-25 validation: P-521 (ECDH, ECDSA, IKE group 21) is outside CNSA 1.0 under nss
+test_p521_is_not_a_cnsa_1_0_curve if {
+	every alg in ["ECDH-P521", "ECDSA-P521", "secp521r1", "DH-group21"] {
+		_hits(main.violations, "PQC CNSA") == 1 with input as _with(base, [_row(alg, "key_establishment")])
+	}
+}
+
+test_p384_is_a_cnsa_1_0_curve if {
+	every alg in ["ECDH-P384", "ECDSA-P384", "secp384r1", "DH-group20"] {
+		_hits(main.violations, "PQC CNSA") == 0 with input as _with(base, [_row(alg, "key_establishment")])
+	}
 }

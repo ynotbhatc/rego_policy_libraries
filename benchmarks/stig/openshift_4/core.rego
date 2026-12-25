@@ -524,7 +524,9 @@ finding_cntr_os_000320 := {
 }
 
 # CNTR-OS-000400 | V-257540 | CAT I
-# per-node sshd_config values; input.openshift.virtualization_enabled, cluster_version, hyperconverged; DISA's "600 or less" admits ClientAliveInterval 0, but sshd_config(5) says 0 turns the check off, so 1 to 600
+# per-node sshd_config values; input.openshift.virtualization_enabled, cluster_version, hyperconverged; DISA's "600 or less" admits ClientAliveInterval 0, but sshd_config(5) says 0 turns the check off, so 1 to 600.
+# ClientAliveCountMax 0 follows the STIG as written (2026-12-25 decision 8); on OpenSSH 8.2 and later 0 stops idle
+# sessions from being ended, and the RHEL 9 STIG (RHEL-09-255095) uses 1
 missing_cntr_os_000400 := [concat(".", p) | some p in [["rhcos", "nodes"], ["openshift", "virtualization_enabled"]]; not _collected(p)]
 
 default root_ssh_disabled_and_timeouts := false
@@ -551,7 +553,7 @@ detail_cntr_os_000400 := "CNTR-OS-000400: Not_a_Finding" if root_ssh_disabled_an
 
 else := sprintf("%s: evidence missing — %s not collected", ["CNTR-OS-000400", concat(", ", missing_cntr_os_000400)]) if count(missing_cntr_os_000400) > 0
 
-else := "CNTR-OS-000400: check failed — on every node /etc/ssh/sshd_config must set PermitRootLogin no, ClientAliveCountMax 0 and ClientAliveInterval 1 to 600; with OpenShift Virtualization before 4.18 the hyperconverged featureGates.nonRoot must be true"
+else := "CNTR-OS-000400: check failed — on every node /etc/ssh/sshd_config must set PermitRootLogin no, ClientAliveCountMax 0 and ClientAliveInterval 1 to 600; with OpenShift Virtualization before 4.18 the hyperconverged featureGates.nonRoot must be true. ClientAliveCountMax 0 is checked as the STIG writes it; note that on OpenSSH 8.2 and later 0 stops idle sessions from being ended (it disables the client-alive termination), and the RHEL 9 STIG uses 1"
 
 finding_cntr_os_000400 := {
 	"vuln_id": "V-257540",

@@ -19,11 +19,17 @@ package stig.postgresql_16.core
 # DISA STIG — Crunchy Data Postgres 16 Security Technical Implementation Guide
 # V1R3 | Release: 3 Benchmark Date: 01 Jul 2026
 # 13 rules (all CAT I + selected CAT II); IDs/severities/titles
-# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03.
+# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03; re-stamped from the
+# October 2026 SRG-STIG library XCCDF on 2026-12-25.
 # Organizational rules are explicit attestation booleans — named for what
 # a human verified, never silently passed. Input contract:
 #   input.pg_settings[<name>]          : SHOW <name> value
 #   input.pg.*                         : attestation booleans (documented reviews)
+# CALLER ATTESTATIONS (2026-12-25 validation, finding 46): the rules below read one boolean the caller
+# sets after its own review; the module does not evaluate the check's query, registry value or setting
+# for them, so a pass is the caller's judgment, not evidence. Rules that read the value the check
+# queries: CD16-00-003800, CD16-00-003900, CD16-00-004400.
+#   CD16-00-000200, CD16-00-000300, CD16-00-002700, CD16-00-004100, CD16-00-005200, CD16-00-008300, CD16-00-008500, CD16-00-009300, CD16-00-011800, CD16-00-011900
 
 import rego.v1
 
@@ -86,6 +92,8 @@ default r_cd16_00_003800 := false
 
 r_cd16_00_003800 if {
 	input.pg_settings.password_encryption == "scram-sha-256"
+	is_array(input.pg.non_scram_roles)
+	count(input.pg.non_scram_roles) == 0
 }
 
 finding_r_cd16_00_003800 := {
@@ -139,7 +147,8 @@ status_r_cd16_00_004100 := "Open" if not r_cd16_00_004100
 default r_cd16_00_004400 := false
 
 r_cd16_00_004400 if {
-	input.pg.fips_modules_in_use == true
+	input.os.fips_enabled == true
+	input.openssl.fips_provider_active == true
 }
 
 finding_r_cd16_00_004400 := {

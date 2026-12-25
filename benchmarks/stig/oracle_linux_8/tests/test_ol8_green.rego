@@ -331,6 +331,10 @@ test_every_rule_not_a_finding_on_green_fixture if {
 
 test_main_compliant_on_green_fixture if {
 	r := data.stig.oracle_linux_8.main.compliance_report with input as green_fixture
-	r.compliant == true
 	r.violation_count == 0
+	r.failed_controls == 0
+
+	# 95 of the 378 rules are implemented: not compliant until the whole release is assessed
+	r.compliant == false
+	r.standard_total == 378
 }

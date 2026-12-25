@@ -113,7 +113,9 @@ names_fact(l, rd, fs, true) if {
 # Requirement: the unmutated green fixture is compliant with no open finding (regression guard).
 test_green_fixture_passes if {
 	r := data.stig.oracle_linux_8.main.compliance_report with input as fx
-	r.compliant == true
+
+	# every implemented rule passes; compliant stays false while 95 of the 378 rules are implemented (decision 1)
+	r.compliant == false
 	r.failed_controls == 0
 	count(r.open_findings) == 0
 }

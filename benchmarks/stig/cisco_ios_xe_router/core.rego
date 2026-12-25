@@ -19,10 +19,16 @@ package stig.cisco_ios_xe_router.core
 # DISA STIG — Cisco IOS XE Router NDM Security Technical Implementation Guide
 # V3R7 | Release: 7 Benchmark Date: 01 Apr 2026
 # 10 rules (all CAT I + selected CAT II); IDs/severities/titles
-# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03.
+# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03; re-stamped from the
+# October 2026 SRG-STIG library XCCDF on 2026-12-25.
 # Organizational rules are explicit attestation booleans — named for what
 # a human verified, never silently passed. Input contract:
 #   input.cisco.*                      : config-derived facts + attestations
+# CALLER ATTESTATIONS (2026-12-25 validation, finding 46): the rules below read one boolean the caller
+# sets after its own review; the module does not evaluate the check's query, registry value or setting
+# for them, so a pass is the caller's judgment, not evidence. Rules that read the value the check
+# queries: none.
+#   CISC-ND-000470, CISC-ND-000550, CISC-ND-000620, CISC-ND-000720, CISC-ND-001200, CISC-ND-001210, CISC-ND-001370, CISC-ND-001410, CISC-ND-001450, CISC-ND-001470
 
 import rego.v1
 

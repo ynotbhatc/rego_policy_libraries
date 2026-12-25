@@ -11,14 +11,20 @@ test_report_wellformed_on_empty_input if {
 }
 
 green_fixture := {
-	"fips": {"enabled": true},
-	"storage": {"persistent_partitions_encrypted": true},
+	"fips": {
+		"enabled": true,
+	},
+	"storage": {
+		"persistent_partitions_encrypted": true,
+	},
 	"repos": {
 		"localpkg_gpgcheck": true,
 		"gpgcheck": true,
 		"all_repos_gpgcheck": true,
 	},
-	"os": {"vendor_supported": true},
+	"os": {
+		"vendor_supported": true,
+	},
 	"sysctl": {
 		"kernel.dmesg_restrict": 1,
 		"kernel.randomize_va_space": 2,
@@ -27,7 +33,11 @@ green_fixture := {
 		"openssh-server",
 		"crypto-policies",
 	],
-	"services": {"sshd": {"active": true}},
+	"services": {
+		"sshd": {
+			"active": true,
+		},
+	},
 	"crypto_policy": {
 		"opensshserver_ciphers": "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr",
 		"openssh_client_ciphers": "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr",
@@ -42,7 +52,22 @@ green_fixture := {
 		"PermitRootLogin": "no",
 		"UsePAM": "yes",
 	},
-	"selinux": {"enforcing": true},
+	"crypto_policy_state": {
+		"hash": [
+			"SHA2-256",
+			"SHA2-384",
+			"SHA2-512",
+			"SHA2-224",
+			"SHA3-256",
+			"SHA3-384",
+			"SHA3-512",
+			"SHAKE-256",
+		],
+		"min_rsa_size": 2048,
+	},
+	"selinux": {
+		"enforcing": true,
+	},
 }
 
 test_fully_compliant_on_green_fixture if {

@@ -169,8 +169,25 @@ finding_r_wn16_cc_000090 := {
 	"status": status_r_wn16_cc_000090,
 }
 
-status_r_wn16_cc_000090 := "Not_a_Finding" if r_wn16_cc_000090
-status_r_wn16_cc_000090 := "Open" if not r_wn16_cc_000090
+# Check text: the rule is NA for standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_cc_000090 := false
+
+na_r_wn16_cc_000090 if {
+	input.system_info.domain_role == "standalone"
+}
+
+status_r_wn16_cc_000090 := "Not_Applicable" if na_r_wn16_cc_000090
+
+status_r_wn16_cc_000090 := "Not_a_Finding" if {
+	not na_r_wn16_cc_000090
+	r_wn16_cc_000090
+}
+
+status_r_wn16_cc_000090 := "Open" if {
+	not na_r_wn16_cc_000090
+	not r_wn16_cc_000090
+}
 
 # WN16-CC-000100 | V-224922 | CAT II
 default r_wn16_cc_000100 := false
@@ -210,8 +227,25 @@ finding_r_wn16_cc_000110 := {
 	"status": status_r_wn16_cc_000110,
 }
 
-status_r_wn16_cc_000110 := "Not_a_Finding" if r_wn16_cc_000110
-status_r_wn16_cc_000110 := "Open" if not r_wn16_cc_000110
+# Check text: the rule is NA for standalone or nondomain-joined systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_cc_000110 := false
+
+na_r_wn16_cc_000110 if {
+	input.system_info.domain_role == "standalone"
+}
+
+status_r_wn16_cc_000110 := "Not_Applicable" if na_r_wn16_cc_000110
+
+status_r_wn16_cc_000110 := "Not_a_Finding" if {
+	not na_r_wn16_cc_000110
+	r_wn16_cc_000110
+}
+
+status_r_wn16_cc_000110 := "Open" if {
+	not na_r_wn16_cc_000110
+	not r_wn16_cc_000110
+}
 
 # WN16-CC-000140 | V-224924 | CAT II
 default r_wn16_cc_000140 := false
@@ -482,8 +516,25 @@ finding_r_wn16_cc_000300 := {
 	"status": status_r_wn16_cc_000300,
 }
 
-status_r_wn16_cc_000300 := "Not_a_Finding" if r_wn16_cc_000300
-status_r_wn16_cc_000300 := "Open" if not r_wn16_cc_000300
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_cc_000300 := false
+
+na_r_wn16_cc_000300 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn16_cc_000300 := "Not_Applicable" if na_r_wn16_cc_000300
+
+status_r_wn16_cc_000300 := "Not_a_Finding" if {
+	not na_r_wn16_cc_000300
+	r_wn16_cc_000300
+}
+
+status_r_wn16_cc_000300 := "Open" if {
+	not na_r_wn16_cc_000300
+	not r_wn16_cc_000300
+}
 
 # WN16-CC-000310 | V-224938 | CAT II
 default r_wn16_cc_000310 := false
@@ -501,8 +552,25 @@ finding_r_wn16_cc_000310 := {
 	"status": status_r_wn16_cc_000310,
 }
 
-status_r_wn16_cc_000310 := "Not_a_Finding" if r_wn16_cc_000310
-status_r_wn16_cc_000310 := "Open" if not r_wn16_cc_000310
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_cc_000310 := false
+
+na_r_wn16_cc_000310 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn16_cc_000310 := "Not_Applicable" if na_r_wn16_cc_000310
+
+status_r_wn16_cc_000310 := "Not_a_Finding" if {
+	not na_r_wn16_cc_000310
+	r_wn16_cc_000310
+}
+
+status_r_wn16_cc_000310 := "Open" if {
+	not na_r_wn16_cc_000310
+	not r_wn16_cc_000310
+}
 
 # WN16-CC-000320 | V-224939 | CAT II
 default r_wn16_cc_000320 := false
@@ -520,8 +588,25 @@ finding_r_wn16_cc_000320 := {
 	"status": status_r_wn16_cc_000320,
 }
 
-status_r_wn16_cc_000320 := "Not_a_Finding" if r_wn16_cc_000320
-status_r_wn16_cc_000320 := "Open" if not r_wn16_cc_000320
+# Check text: the rule is NA for systems that write events directly to an audit server. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_cc_000320 := false
+
+na_r_wn16_cc_000320 if {
+	input.system_info.events_written_to_audit_server == true
+}
+
+status_r_wn16_cc_000320 := "Not_Applicable" if na_r_wn16_cc_000320
+
+status_r_wn16_cc_000320 := "Not_a_Finding" if {
+	not na_r_wn16_cc_000320
+	r_wn16_cc_000320
+}
+
+status_r_wn16_cc_000320 := "Open" if {
+	not na_r_wn16_cc_000320
+	not r_wn16_cc_000320
+}
 
 # WN16-CC-000330 | V-224940 | CAT II
 default r_wn16_cc_000330 := false
@@ -538,8 +623,26 @@ finding_r_wn16_cc_000330 := {
 	"status": status_r_wn16_cc_000330,
 }
 
-status_r_wn16_cc_000330 := "Not_a_Finding" if r_wn16_cc_000330
-status_r_wn16_cc_000330 := "Open" if not r_wn16_cc_000330
+# Check text: the rule is NA for classified systems. Not_Applicable needs
+# the typed fact (input.system_info); without it the registry logic decides.
+default na_r_wn16_cc_000330 := false
+
+na_r_wn16_cc_000330 if {
+	is_string(input.system_info.classification)
+	lower(trim_space(input.system_info.classification)) in {"confidential", "secret", "top secret"}
+}
+
+status_r_wn16_cc_000330 := "Not_Applicable" if na_r_wn16_cc_000330
+
+status_r_wn16_cc_000330 := "Not_a_Finding" if {
+	not na_r_wn16_cc_000330
+	r_wn16_cc_000330
+}
+
+status_r_wn16_cc_000330 := "Open" if {
+	not na_r_wn16_cc_000330
+	not r_wn16_cc_000330
+}
 
 # WN16-CC-000340 | V-224941 | CAT II
 default r_wn16_cc_000340 := false

@@ -328,6 +328,41 @@ def metadata(title, pkg_key):
             f"#   framework: stig_{pkg_key}", "#   source: disa", "#   domains: [windows]"]
 
 
+# Not Applicable clauses of the check text (2026-12-25 validation, finding 44). Each sentence DISA writes is read into a
+# condition on a typed fact the collector sends; the rule is Not_Applicable only when that fact is present and says so,
+# and keeps its registry logic otherwise (an absent or unreadable fact is never NA). Role values of
+# input.system_info.domain_role: "domain_controller", "member" (domain-joined, not a DC), "standalone".
+_ROLE = 'input.system_info.domain_role'
+NA_CLAUSES = [
+    (r"domain controllers and stand-?alone or nondomain-joined systems,? this is (NA|not applicable)",
+     "domain controllers and standalone or nondomain-joined systems", [f'{_ROLE} in {{"domain_controller", "standalone"}}']),
+    (r"(NA|not applicable) for domain controllers",
+     "domain controllers", [f'{_ROLE} == "domain_controller"']),
+    (r"(?<!domain controllers and )for stand-?alone or nondomain-joined systems,? this is (NA|not applicable)|for standalone systems,? this is (NA|not applicable)",
+     "standalone or nondomain-joined systems", [f'{_ROLE} == "standalone"']),
+    (r"(applies|applicable) to domain controllers[.;,]\s*it is (NA|not applicable) for other systems",
+     "systems that are not domain controllers", [f'{_ROLE} in {{"member", "standalone"}}']),
+    (r"(write events|send audit records) directly to an audit server",
+     "systems that write events directly to an audit server", ["input.system_info.events_written_to_audit_server == true"]),
+    (r"applicable to unclassified systems[;,]? for other systems,? this is (NA|not applicable)",
+     # a positive allowlist of classified levels: "", "unknown" or any other word is not NA and goes to the registry logic
+     "classified systems", ["is_string(input.system_info.classification)",
+                            'lower(trim_space(input.system_info.classification)) in {"confidential", "secret", "top secret"}']),
+    (r"if (\S+-00-000(380|160)|V-73299)\s*is configured, this is (NA|not applicable)",
+     "systems where the SMBv1 feature is removed (the SMBv1 feature rule is configured)",
+     ["input.system_info.smb1_feature_removed == true"]),
+    (r"used as an Exchange server", "Exchange servers", ["input.system_info.exchange_server == true"]),
+    (r"(running|hosting) SharePoint", "SharePoint hosts", ["input.system_info.sharepoint_server == true"]),
+    (r"(NA|not applicable) for Server Core installations",
+     "Server Core (and Nano Server) installations", ['input.system_info.installation_type in {"Server Core", "Nano Server"}']),
+]
+
+
+def na_clauses(check):
+    """The (label, conditions) of every NA clause in the check text that NA_CLAUSES reads."""
+    return [(label, conds) for rx, label, conds in NA_CLAUSES if re.search(rx, check, re.IGNORECASE)]
+
+
 def check_text_tests(pkg, derived, absent_ids):
     """tests/test_stig_<platform>_check_text.rego: the rules written from more of the check text than its
     registry block, and the absent-allowed rules, each against values that must and must not pass."""
@@ -557,6 +592,7 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
     outdir = os.path.join(REPO, cat_key)
     os.makedirs(os.path.join(outdir, "tests"), exist_ok=True)
     written = []
+    na_ids = []                              # rules with a Not Applicable clause read from the check text
     fixture_reg = {}
     fixture = {"registry": fixture_reg}      # plus device_guard / attest when a rule reads them
     device_guard_ids, absent_ids, banner_text = [], [], [None]
@@ -674,8 +710,26 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
             lines.append(f'\t"rule_title": "{title}",')
             lines.append(f'\t"status": status_{ident},')
             lines.append("}")
-            lines.append(f'status_{ident} := "Not_a_Finding" if {ident}')
-            lines.append(f'status_{ident} := "Open" if not {ident}')
+            na = na_clauses(r["check"])
+            if na:
+                lines += ["", "# Check text: the rule is NA for " + "; for ".join(lb for lb, _ in na) + ". Not_Applicable needs",
+                          "# the typed fact (input.system_info); without it the registry logic decides.",
+                          f"default na_{ident} := false", ""]
+                for _, conds in na:
+                    lines += [f"na_{ident} if {{"] + [f"\t{c}" for c in conds] + ["}", ""]
+                na_ids.append(r["stig_id"])
+                lines.append(f'status_{ident} := "Not_Applicable" if na_{ident}')
+                lines.append(f'status_{ident} := "Not_a_Finding" if {{')
+                lines.append(f"\tnot na_{ident}")
+                lines.append(f"\t{ident}")
+                lines.append("}")
+                lines.append(f'status_{ident} := "Open" if {{')
+                lines.append(f"\tnot na_{ident}")
+                lines.append(f"\tnot {ident}")
+                lines.append("}")
+            else:
+                lines.append(f'status_{ident} := "Not_a_Finding" if {ident}')
+                lines.append(f'status_{ident} := "Open" if not {ident}')
             lines.append("")
             finds.append(f"finding_{ident}")
         if "normalise" in helpers:
@@ -756,7 +810,21 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
           '\t"open_findings": open_findings,',
           '\t"passed_controls": count(all_findings) - count(open_findings),',
           '\t"failed_controls": count(open_findings),',
-          '\t"compliant": fully_compliant,',
+          '\t"not_applicable_controls": count([f | some f in all_findings; f.status == "Not_Applicable"]),',
+          "\t# the rules this module assesses against the rules the STIG release holds; compliant needs both equal",
+          '\t"assessed_controls": count(all_findings),',
+          '\t"standard_total": standard_total,',
+          '\t"compliant": whole_standard_compliant,',
+          "}", "",
+          f"# {ver} holds {len(cat['rules'])} rules ({sum(1 for r in cat['rules'] if r['severity'] == 'high')} CAT I); "
+          "the rules no module implements are not assessed",
+          f"standard_total := {len(cat['rules'])}", "",
+          "# true only when every rule of the release is assessed and none is open: a pass on the registry subset is",
+          "# not a STIG pass (partial coverage is reported through assessed_controls and standard_total)",
+          "default whole_standard_compliant := false", "",
+          "whole_standard_compliant if {",
+          "\tfully_compliant",
+          "\tcount(all_findings) == standard_total",
           "}"]
     written.append(write_module(os.path.join(outdir, f"stig_{cat_key}_complete.rego"), o))
 
@@ -789,6 +857,12 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
     t.append("}")
     t += ["", "# rules that read input.device_guard and not the registry",
           "device_guard_rule_ids := {" + ", ".join(f'"{i}"' for i in device_guard_ids) + "}"]
+    t += ["", "# rules with a Not Applicable clause in the check text (Not_Applicable only on the typed fact)",
+          "na_rule_ids := {" + ", ".join(f'"{i}"' for i in na_ids) + "}", "",
+          "test_no_rule_is_not_applicable_without_the_fact if {",
+          f"\treport := {pkg}.stig_assessment with input as green_fixture",
+          '\tcount([f | some f in report.findings; f.status == "Not_Applicable"]) == 0',
+          "}"]
     written.append(write_module(os.path.join(outdir, "tests", f"test_stig_{cat_key}.rego"), t))
     written.append(write_module(os.path.join(outdir, "tests", f"test_stig_{cat_key}_check_text.rego"),
                                 check_text_tests(pkg, derived, absent_ids)))
@@ -804,7 +878,9 @@ from gen_k8s import ALIAS_TMPL
 
 
 def write_alias(outdir, key, pkg, bench):
-    alias = ALIAS_TMPL.format(pkg=pkg)
+    # compliant also needs the upstream report's compliant: false while the registry subset is not the whole STIG
+    alias = ALIAS_TMPL.format(pkg=pkg).replace("\tcount(_open_findings) == 0\n}", "\tcount(_open_findings) == 0\n\t_upstream.compliant == true\n}", 1)
+    assert "_upstream.compliant == true" in alias
     meta = "\n".join(metadata(f"Framework-key entrypoint alias with the fail-closed gate — {bench}", key))
     alias = alias.replace("package stig.", meta + "\npackage stig.", 1)   # METADATA must sit directly above package
     return write_module(os.path.join(outdir, f"stig_{key}_main.rego"), alias.rstrip("\n").split("\n"))

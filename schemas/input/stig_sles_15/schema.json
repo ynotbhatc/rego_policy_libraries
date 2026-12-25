@@ -65,11 +65,59 @@
     }
    }
   },
+  "crypto_policy_state": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "hash": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "SHA2-256"
+      ]
+     },
+     "examples": [
+      [
+       "SHA2-256",
+       "SHA2-384",
+       "SHA2-512"
+      ]
+     ]
+    },
+    "min_rsa_size": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2048
+     ]
+    }
+   }
+  },
   "fips": {
    "description": "Read in core.rego.",
    "type": "object",
    "properties": {
     "enabled": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "firewall": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ppsm_clsa_matched": {
      "description": "Read in core.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -226,6 +274,28 @@
    "description": "Read in core.rego.",
    "type": "object",
    "properties": {
+    "firewalld": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "active": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "enabled": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "sshd": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -246,6 +316,14 @@
    "description": "Read in core.rego.",
    "type": "object",
    "properties": {
+    "ClientAliveInterval": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      600
+     ]
+    },
     "PermitEmptyPasswords": {
      "description": "Read in core.rego.",
      "type": "string",
@@ -255,6 +333,14 @@
      ]
     },
     "PermitRootLogin": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "no"
+     ]
+    },
+    "PermitUserEnvironment": {
      "description": "Read in core.rego.",
      "type": "string",
      "x-type-source": "fixture",
@@ -341,8 +427,13 @@
   "crypto_policy.opensshserver_macs",
   "crypto_policy.overridden",
   "crypto_policy.policy",
+  "crypto_policy_state",
+  "crypto_policy_state.hash",
+  "crypto_policy_state.min_rsa_size",
   "fips",
   "fips.enabled",
+  "firewall",
+  "firewall.ppsm_clsa_matched",
   "forbidden_files",
   "forbidden_files.shosts_equiv_present",
   "forbidden_files.shosts_present",
@@ -362,11 +453,16 @@
   "repos",
   "repos.gpgcheck",
   "services",
+  "services.firewalld",
+  "services.firewalld.active",
+  "services.firewalld.enabled",
   "services.sshd",
   "services.sshd.active",
   "sshd_config",
+  "sshd_config.ClientAliveInterval",
   "sshd_config.PermitEmptyPasswords",
   "sshd_config.PermitRootLogin",
+  "sshd_config.PermitUserEnvironment",
   "sshd_config.X11Forwarding",
   "storage",
   "storage.persistent_partitions_encrypted",

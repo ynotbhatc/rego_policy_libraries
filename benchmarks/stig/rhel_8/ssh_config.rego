@@ -95,11 +95,13 @@ _num(path) := n if {
 # RHEL-08-010291 | V-230252 | CAT I - SSH must use FIPS ciphers
 default ssh_fips_ciphers := false
 
-# DoW-approved set per the rule's fix text; every listed cipher must be in it.
-approved_ciphers := {"aes256-ctr", "aes192-ctr", "aes128-ctr"}
+# DISA's list for the Ciphers line of /etc/crypto-policies/back-ends/opensshserver.config (V2R9 check text);
+# every listed cipher must be in it. aes192-ctr is not on DISA's list.
+approved_ciphers := {"aes256-gcm@openssh.com", "aes256-ctr", "aes128-gcm@openssh.com", "aes128-ctr"}
 
 ssh_fips_ciphers if {
-	ciphers := split(input.ssh_config.Ciphers, ",")
+	is_string(input.opensshserver_config.Ciphers)
+	ciphers := split(input.opensshserver_config.Ciphers, ",")
 	count(ciphers) > 0
 	count([c | some c in ciphers; not trim_space(c) in approved_ciphers]) == 0
 }
@@ -114,7 +116,7 @@ finding_rhel_08_010291 := {
 	"severity": "CAT I",
 	"rule_title": "The RHEL 8 SSH server must be configured to use only DoW-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.",
 	"status": status_rhel_08_010291,
-	"fix_text": "Set Ciphers aes256-ctr,aes192-ctr,aes128-ctr in /etc/ssh/sshd_config",
+	"fix_text": "Apply the FIPS crypto policy (dnf -y reinstall crypto-policies; update-crypto-policies --set FIPS) so /etc/crypto-policies/back-ends/opensshserver.config lists only aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr",
 }
 
 # RHEL-08-020330 | V-230380 | CAT I - SSH must not allow empty passwords
@@ -140,8 +142,10 @@ default ssh_fips_macs := false
 
 approved_macs := {"hmac-sha2-512", "hmac-sha2-256", "hmac-sha2-512-etm@openssh.com", "hmac-sha2-256-etm@openssh.com"}
 
+# MACs line of /etc/crypto-policies/back-ends/opensshserver.config, the file the V2R9 check greps
 ssh_fips_macs if {
-	macs := split(input.ssh_config.MACs, ",")
+	is_string(input.opensshserver_config.MACs)
+	macs := split(input.opensshserver_config.MACs, ",")
 	count(macs) > 0
 	count([m | some m in macs; not trim_space(m) in approved_macs]) == 0
 }
@@ -156,7 +160,7 @@ finding_rhel_08_010290 := {
 	"severity": "CAT I",
 	"rule_title": "The RHEL 8 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.",
 	"status": status_rhel_08_010290,
-	"fix_text": "Set MACs hmac-sha2-512,hmac-sha2-256 in /etc/ssh/sshd_config",
+	"fix_text": "Apply the FIPS crypto policy (update-crypto-policies --set FIPS) so /etc/crypto-policies/back-ends/opensshserver.config lists only hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256",
 }
 
 # the value at path is a list (a function, so that a missing input document reads as not collected)

@@ -19,12 +19,17 @@ package stig.vmware_vsphere_8.core
 # DISA STIG — VMware vSphere 8.0 ESXi Security Technical Implementation Guide
 # V2R5 | Release: 5 Benchmark Date: 30 Sep 2026
 # 10 rules (all CAT I + selected CAT II); IDs/severities/titles
-# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03;
-# re-checked against the standalone V2R5 zip (U_VMW_vSphere_8-0_Y26M10) on 2026-11-21.
+# verified against the July 2026 SRG-STIG library XCCDF on 2026-09-03; re-stamped from the
+# October 2026 SRG-STIG library XCCDF on 2026-12-25.
 # Organizational rules are explicit attestation booleans — named for what
 # a human verified, never silently passed. Input contract:
 #   input.esxi.advanced_settings[<key>] : Get-AdvancedSetting values
 #   input.esxi.*                        : host facts + attestations
+# CALLER ATTESTATIONS (2026-12-25 validation, finding 46): the rules below read one boolean the caller
+# sets after its own review; the module does not evaluate the check's query, registry value or setting
+# for them, so a pass is the caller's judgment, not evidence. Rules that read the value the check
+# queries: ESXI-80-000035, ESXI-80-000068.
+#   ESXI-80-000008, ESXI-80-000014, ESXI-80-000113, ESXI-80-000124, ESXI-80-000133, ESXI-80-000160, ESXI-80-000217, ESXI-80-000221
 
 import rego.v1
 
@@ -68,7 +73,7 @@ status_r_esxi_80_000014 := "Open" if not r_esxi_80_000014
 default r_esxi_80_000035 := false
 
 r_esxi_80_000035 if {
-	input.esxi.password_quality_policy_configured == true
+	input.esxi.advanced_settings["Security.PasswordQualityControl"] == "similar=deny retry=3 min=disabled,disabled,disabled,disabled,15"
 }
 
 finding_r_esxi_80_000035 := {
@@ -86,7 +91,9 @@ status_r_esxi_80_000035 := "Open" if not r_esxi_80_000035
 default r_esxi_80_000068 := false
 
 r_esxi_80_000068 if {
-	input.esxi.shell_idle_timeout_15min == true
+	is_number(input.esxi.advanced_settings["UserVars.ESXiShellInteractiveTimeOut"])
+	input.esxi.advanced_settings["UserVars.ESXiShellInteractiveTimeOut"] <= 900
+	input.esxi.advanced_settings["UserVars.ESXiShellInteractiveTimeOut"] > 0
 }
 
 finding_r_esxi_80_000068 := {
@@ -158,7 +165,7 @@ status_r_esxi_80_000133 := "Open" if not r_esxi_80_000133
 default r_esxi_80_000160 := false
 
 r_esxi_80_000160 if {
-	input.esxi.mgmt_traffic_isolated_or_encrypted == true
+	input.esxi.vmotion_vlan_isolated == true
 }
 
 finding_r_esxi_80_000160 := {

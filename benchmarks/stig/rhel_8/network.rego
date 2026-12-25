@@ -56,7 +56,8 @@ finding_rhel_08_040101 := {
 # RHEL-08-040259 | V-250317 | CAT II - IP forwarding must be disabled
 default ip_forward_disabled := false
 
-ip_forward_disabled if input.kernel_params["net.ipv4.ip_forward"] == "0"
+# the V2R9 check reads net.ipv4.conf.all.forwarding (not net.ipv4.ip_forward)
+ip_forward_disabled if input.kernel_params["net.ipv4.conf.all.forwarding"] == "0"
 
 status_rhel_08_040259 := "Not_a_Finding" if ip_forward_disabled
 
@@ -68,7 +69,7 @@ finding_rhel_08_040259 := {
 	"severity": "CAT II",
 	"rule_title": "RHEL 8 must not enable IPv4 packet forwarding unless the system is a router.",
 	"status": status_rhel_08_040259,
-	"fix_text": "Set net.ipv4.ip_forward=0 in /etc/sysctl.d/99-stig.conf",
+	"fix_text": "Set net.ipv4.conf.all.forwarding=0 in /etc/sysctl.d/99-stig.conf and remove conflicting settings",
 }
 
 # RHEL-08-040279 | V-244553 | CAT II - No ICMP redirects accepted
@@ -135,8 +136,8 @@ finding_rhel_08_040239 := {
 # RHEL-08-040111 | V-230507 | CAT II - Bluetooth disabled
 default no_bluetooth := false
 
+# the check asks for the driver blacklist entry; a stopped bluetooth service is not the blacklist
 no_bluetooth if input.kernel_modules.bluetooth.blacklisted == true
-no_bluetooth if input.services.bluetooth == "inactive"
 
 status_rhel_08_040111 := "Not_a_Finding" if no_bluetooth
 
@@ -175,8 +176,8 @@ finding_rhel_08_040110 := {
 # RHEL-08-040285 | V-230549 | CAT II - Reverse path filter
 default rp_filter := false
 
+# "If net.ipv4.conf.all.rp_filter is not set to 1 or is missing, this is a finding" (2, loose mode, is a finding)
 rp_filter if input.kernel_params["net.ipv4.conf.all.rp_filter"] == "1"
-rp_filter if input.kernel_params["net.ipv4.conf.all.rp_filter"] == "2"
 
 status_rhel_08_040285 := "Not_a_Finding" if rp_filter
 
@@ -199,44 +200,15 @@ finding_rhel_08_040285 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
-# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
-# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
-
-_unreadable contains "kernel_modules" if {
-	v := input.kernel_modules
-	not type_name(v) in {"object"}
-}
-
-# the rules that read each of those places
-_readers := {
-	"kernel_modules": {"RHEL-08-040111"},
-}
-
-_judged(f) := object.union(f, {
-	"status": "Open",
-	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
-}) if {
-	f.status in {"Not_a_Finding", "Not_Applicable"}
-	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
-	count(facts) > 0
-}
-
-else := f
-
-# ── end of the evidence guard ──
-
-cat_ii_findings := [_judged(f) |
-	some f in [
-		finding_rhel_08_040101,
-		finding_rhel_08_040259,
-		finding_rhel_08_040279,
-		finding_rhel_08_040220,
-		finding_rhel_08_040239,
-		finding_rhel_08_040111,
-		finding_rhel_08_040110,
-		finding_rhel_08_040285,
-	]
+cat_ii_findings := [
+	finding_rhel_08_040101,
+	finding_rhel_08_040259,
+	finding_rhel_08_040279,
+	finding_rhel_08_040220,
+	finding_rhel_08_040239,
+	finding_rhel_08_040111,
+	finding_rhel_08_040110,
+	finding_rhel_08_040285,
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal
