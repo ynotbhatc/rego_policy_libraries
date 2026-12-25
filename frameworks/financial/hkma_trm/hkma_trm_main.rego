@@ -7,10 +7,11 @@
 # (20241202-2-EN). Applies to all authorized institutions (AIs) in Hong Kong.
 #
 # Shape: one control per TM-G-1 paragraph that sets an expectation
-# (sections 2–7), plus the four duties TM-C-1 places on AIs: report
-# significant cyber incidents (2.4), conduct regular C-RAF assessments
-# (3.5.2), adopt Secure Tertiary Data Backup (4.3) and exchange intelligence
-# through CISP (5.1). Attested from the AI's evidence as
+# (sections 2–7), plus the duties TM-C-1 places on AIs: a proportionate
+# technology and cyber risk management framework (2.2), report significant
+# cyber incidents (2.4) and conduct regular C-RAF assessments (3.5.2).
+# TM-C-1 4.3 (STDB) and 5.1 (CISP) are HKMA initiatives, not AI duties;
+# they are reported as advisory items and do not fail the report. Attested from the AI's evidence as
 # input.hkma_trm.controls["3.2.3"] == true. Paragraphs that only apply when
 # the AI uses the thing (WLAN 6.3.x, technology outsourcing 7.1.1, overseas
 # IT support 2.6.1) are gated by flags that MUST be declared true or false.
@@ -28,14 +29,14 @@
 #   source: hkma
 #   domains: [financial, hong-kong]
 #   coverage:
-#     checks: 74
-#     cited: 70
+#     checks: 72
+#     cited: 68
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package hkma_trm.main
 
 import rego.v1
@@ -135,8 +136,14 @@ controls := {
 	"C.2.2": {"s": "C", "gate": "", "text": "A technology and cyber risk management framework proportionate to the nature, scale and complexity of operations is in place, consistent with IC-1 and TM-G-1"},
 	"C.2.4": {"s": "C", "gate": "", "text": "Significant cyber incidents are reported promptly to the HKMA and, where appropriate, other relevant authorities (e.g. PCPD, CSTCB) under prevailing legal and regulatory obligations"},
 	"C.3.5.2": {"s": "C", "gate": "", "text": "Regular Cyber Resilience Assessment Framework (C-RAF) assessments are conducted — inherent risk assessment, maturity assessment, and iCAST for medium or high inherent risk — raising cyber defence maturity to the assessed exposure"},
-	"C.4.3": {"s": "C", "gate": "", "text": "Secure Tertiary Data Backup (STDB) is adopted so critical data can be recovered if a cyber attack compromises both production and backup environments"},
-	"C.5.1": {"s": "C", "gate": "", "text": "The AI exchanges cyber threat intelligence through the Cyber Intelligence Sharing Platform (CISP) under the Cybersecurity Fortification Initiative"},
+}
+
+# TM-C-1 4.3 and 5.1 describe what the HKMA does ("the HKMA promotes AIs' adoption of" STDB; "the HKMA
+# launched" CISP): they are not duties of the AI (validation 2026-12-25). They are reported as advisory
+# items: an attestation is read and shown, but a missing one does not fail the report.
+advisory := {
+	"C.4.3": "TM-C-1 4.3 (HKMA initiative, advisory): Secure Tertiary Data Backup (STDB) adopted so critical data can be recovered if a cyber attack compromises both production and backup environments",
+	"C.5.1": "TM-C-1 5.1 (HKMA initiative, advisory): cyber threat intelligence exchanged through the Cyber Intelligence Sharing Platform (CISP) under the Cybersecurity Fortification Initiative",
 }
 
 _in := object.get(input, "hkma_trm", {})
@@ -168,6 +175,7 @@ violations contains msg if {
 violations contains msg if {
 	some id, _ in _in.controls
 	not controls[id]
+	not advisory[id]
 	msg := sprintf("HKMA Input Contract: attestation for unknown paragraph %v — not in TM-G-1 §§2–7 or the TM-C-1 duties", [id])
 }
 
@@ -209,6 +217,7 @@ compliance_report := {
 	"controls_evaluated": count(applicable),
 	"controls_attested": count([id | some id; _ = applicable[id]; _attested(id)]),
 	"sections": section_reports,
+	"advisory": {id: {"text": text, "attested": object.get(object.get(_in, "controls", {}), id, "not stated")} | some id, text in advisory},
 	"compliant": compliant,
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,

@@ -63,7 +63,7 @@ test_transparency_undeclared_section_not_compliant if {
 	v := data.eu_ai_act.transparency.violations with input as i
 	count(v) == 1
 	some m in v
-	contains(m, "Article 50.3: applicability not determined — transparency.deep_fake")
+	contains(m, "Article 50.4: applicability not determined — transparency.deep_fake")
 }
 
 test_transparency_only_chatbot_declared_flags_every_other_section if {
@@ -74,4 +74,20 @@ test_transparency_only_chatbot_declared_flags_every_other_section if {
 
 test_transparency_all_sections_explicit_false_is_compliant if {
 	data.eu_ai_act.transparency.compliant with input as all_na
+}
+
+# Validation 2026-12-25: Article 50 paragraph numbers follow Regulation (EU) 2024/1689.
+test_article_50_paragraphs_are_cited_correctly if {
+	inp := {"eu_ai_act": {"transparency": {
+		"emotion_recognition": {"system_deployed": true, "persons_notified": false},
+		"deep_fake": {"generates_synthetic_image": true, "labeled_as_ai_generated": true, "machine_readable_disclosure_embedded": false},
+	}}}
+	v := data.eu_ai_act.transparency.violations with input as inp
+	some a in v
+	startswith(a, "Article 50.3: Persons exposed to emotion recognition")
+	some b in v
+	startswith(b, "Article 50.2: AI-generated content disclosure not embedded as machine-readable metadata")
+	every m in v {
+		not startswith(m, "Article 50.2: Persons")
+	}
 }

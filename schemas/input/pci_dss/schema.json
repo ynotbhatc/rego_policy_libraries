@@ -2693,7 +2693,7 @@
        "type": "object",
        "properties": {
         "used": {
-         "description": "Read in requirement_3.rego.",
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
          "x-type-source": "fixture",
          "examples": [
@@ -4865,6 +4865,15 @@
          ]
         }
        }
+      },
+      "split_components": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "used": {
+         "description": "Read in requirement_3.rego."
+        }
+       }
       }
      }
     },
@@ -5684,6 +5693,15 @@
         }
        }
       },
+      "internal_address_disclosure": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "limited_to_authorized": {
+         "description": "Read in requirement_1.rego."
+        }
+       }
+      },
       "nat": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -6357,6 +6375,39 @@
          "examples": [
           true
          ]
+        }
+       }
+      }
+     }
+    },
+    "pan_protection": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "index_tokens": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "used": {
+         "description": "Read in requirement_3.rego."
+        }
+       }
+      },
+      "keyed_one_way_hash": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "used": {
+         "description": "Read in requirement_3.rego."
+        }
+       }
+      },
+      "truncation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "used": {
+         "description": "Read in requirement_3.rego."
         }
        }
       }
@@ -11255,6 +11306,8 @@
   "pci.key_storage.hsm.used",
   "pci.key_storage.separation",
   "pci.key_storage.separation.from_data",
+  "pci.key_storage.split_components",
+  "pci.key_storage.split_components.used",
   "pci.log_retention",
   "pci.log_retention.online_months",
   "pci.log_retention.policy",
@@ -11369,6 +11422,8 @@
   "pci.network.connections",
   "pci.network.connections.documented",
   "pci.network.connections.justified",
+  "pci.network.internal_address_disclosure",
+  "pci.network.internal_address_disclosure.limited_to_authorized",
   "pci.network.nat",
   "pci.network.nat.configured_securely",
   "pci.network.nat.documented",
@@ -11465,6 +11520,13 @@
   "pci.pan_masking.first_six_last_four.maximum",
   "pci.pan_masking.reports",
   "pci.pan_masking.reports.implemented",
+  "pci.pan_protection",
+  "pci.pan_protection.index_tokens",
+  "pci.pan_protection.index_tokens.used",
+  "pci.pan_protection.keyed_one_way_hash",
+  "pci.pan_protection.keyed_one_way_hash.used",
+  "pci.pan_protection.truncation",
+  "pci.pan_protection.truncation.used",
   "pci.passwords",
   "pci.passwords.customer_accounts",
   "pci.passwords.customer_accounts.max_age_days",

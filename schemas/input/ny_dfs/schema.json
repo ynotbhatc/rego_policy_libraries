@@ -142,6 +142,28 @@
     }
    }
   },
+  "backups": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "protected": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "restore_tested_annually": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
   "business_continuity": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
@@ -151,6 +173,14 @@
      "type": "object",
      "properties": {
       "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "tested_annually": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -360,6 +390,28 @@
        ]
       }
      }
+    },
+    "plans": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "distributed_and_accessible": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "role_training_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   },
@@ -418,7 +470,7 @@
       }
      }
     },
-    "third_party_access": {
+    "third_party_applications": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
@@ -627,10 +679,32 @@
       }
      }
     },
+    "extortion_payment": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "process": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "process": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
+      "updates_and_requested_information": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "within_72_hours": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
@@ -789,9 +863,13 @@
   "audit_trail.retention.minimum_5_years_financial",
   "audit_trail.systems",
   "audit_trail.systems.tamper_resistant",
+  "backups",
+  "backups.protected",
+  "backups.restore_tested_annually",
   "business_continuity",
   "business_continuity.plan",
   "business_continuity.plan.documented",
+  "business_continuity.plan.tested_annually",
   "ciso",
   "ciso.annual_report",
   "ciso.annual_report.includes_material_issues",
@@ -822,6 +900,9 @@
   "incident_response.plan.documented",
   "incident_response.plan.roles_defined",
   "incident_response.plan.tested_annually",
+  "incident_response.plans",
+  "incident_response.plans.distributed_and_accessible",
+  "incident_response.plans.role_training_provided",
   "mfa",
   "mfa.all_individuals_all_systems",
   "mfa.all_individuals_all_systems.enforced",
@@ -831,8 +912,8 @@
   "mfa.privileged_accounts.enforced",
   "mfa.remote_access",
   "mfa.remote_access.enforced",
-  "mfa.third_party_access",
-  "mfa.third_party_access.enforced",
+  "mfa.third_party_applications",
+  "mfa.third_party_applications.enforced",
   "monitoring",
   "monitoring.anomalous_activity",
   "monitoring.anomalous_activity.systems_in_place",
@@ -860,7 +941,10 @@
   "superintendent_notice",
   "superintendent_notice.annual_certification",
   "superintendent_notice.annual_certification.filed",
+  "superintendent_notice.extortion_payment",
+  "superintendent_notice.extortion_payment.process",
   "superintendent_notice.process",
+  "superintendent_notice.process.updates_and_requested_information",
   "superintendent_notice.process.within_72_hours",
   "testing",
   "testing.findings",

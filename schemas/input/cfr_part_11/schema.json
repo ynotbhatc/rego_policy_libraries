@@ -237,6 +237,14 @@
       }
      }
     },
+    "in_use": {
+     "description": "Read in cfr_part_11_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
     "manifestation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -730,6 +738,7 @@
   "electronic_signatures.fda_certification.filed",
   "electronic_signatures.identity_verification",
   "electronic_signatures.identity_verification.before_assignment",
+  "electronic_signatures.in_use",
   "electronic_signatures.manifestation",
   "electronic_signatures.manifestation.date_time",
   "electronic_signatures.manifestation.human_readable",

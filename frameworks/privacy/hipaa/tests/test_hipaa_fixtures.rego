@@ -204,7 +204,8 @@ privacy := {
 		"method": {"documented": true},
 		"safe_harbor": {
 			"names": {"removed": true}, "geographic": {"zip_to_3digits_or_less": true},
-			"dates": {"age_over_89_obscured": true}, "phone_numbers": {"removed": true}, "ssn": {"removed": true},
+			"dates": {"age_over_89_obscured": true, "elements_except_year_removed": true}, "phone_numbers": {"removed": true}, "ssn": {"removed": true},
+			"fax_numbers": {"removed": true}, "email_addresses": {"removed": true}, "vehicle_identifiers": {"removed": true},
 			"mrn": {"removed": true}, "health_plan_numbers": {"removed": true}, "account_numbers": {"removed": true},
 			"certificate_numbers": {"removed": true}, "device_identifiers": {"removed": true}, "urls": {"removed": true},
 			"ip_addresses": {"removed": true}, "biometric_identifiers": {"removed": true},

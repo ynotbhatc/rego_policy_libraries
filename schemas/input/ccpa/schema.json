@@ -1197,7 +1197,7 @@
           true
          ]
         },
-        "reviewed_annually": {
+        "reviewed_at_least_every_three_years": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -1241,14 +1241,6 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
-        "automated_deletion_enforced": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        },
         "not_retained_longer_than_necessary": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
@@ -1271,14 +1263,6 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
-        "breach_notification_within_72_hours": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          true
-         ]
-        },
         "consumer_notification_without_unreasonable_delay": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
@@ -2016,17 +2000,15 @@
   "ccpa.data_practices.data_minimization.not_used_incompatibly",
   "ccpa.data_practices.data_protection_assessments",
   "ccpa.data_practices.data_protection_assessments.conducted_for_high_risk",
-  "ccpa.data_practices.data_protection_assessments.reviewed_annually",
+  "ccpa.data_practices.data_protection_assessments.reviewed_at_least_every_three_years",
   "ccpa.data_practices.data_protection_assessments.submitted_to_cppa_on_request",
   "ccpa.data_practices.purpose_limitation",
   "ccpa.data_practices.purpose_limitation.not_sold_beyond_disclosed_categories",
   "ccpa.data_practices.purpose_limitation.not_used_beyond_disclosed_purposes",
   "ccpa.data_practices.retention_limitation",
-  "ccpa.data_practices.retention_limitation.automated_deletion_enforced",
   "ccpa.data_practices.retention_limitation.not_retained_longer_than_necessary",
   "ccpa.data_practices.retention_limitation.schedule_established_and_documented",
   "ccpa.data_practices.security",
-  "ccpa.data_practices.security.breach_notification_within_72_hours",
   "ccpa.data_practices.security.consumer_notification_without_unreasonable_delay",
   "ccpa.data_practices.security.reasonable_security_implemented",
   "ccpa.risk_assessments",

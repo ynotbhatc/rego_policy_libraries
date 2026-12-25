@@ -9,7 +9,7 @@ import data.ny_dfs.main
 test_universal_mfa_missing_flagged if {
 	inp := {"mfa": {
 		"remote_access": {"enforced": true},
-		"third_party_access": {"enforced": true},
+		"third_party_applications": {"enforced": true},
 		"privileged_accounts": {"enforced": true},
 		"all_individuals_all_systems": {"enforced": false},
 	}}

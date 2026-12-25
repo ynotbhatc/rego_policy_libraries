@@ -233,6 +233,8 @@ violations contains msg if {
 # Art. 52(1): "the relevant provider shall notify the Commission without delay and in any event within two weeks
 # after that requirement is met or it becomes known that it will be met." The two findings below cited Article
 # 55.1 until 2026-12-16; Article 55(1) is the list of obligations of providers of models with systemic risk.
+# Letters corrected 2026-12-25: (a) evaluation and adversarial testing, (b) assess and mitigate systemic risks,
+# (c) serious incidents, (d) cybersecurity. Energy consumption is technical documentation (Art 53, Annex XI).
 violations contains msg if {
 	exceeds_threshold
 	not input.eu_ai_act.gpai.article_55.notified_to_ai_office == true
@@ -260,31 +262,31 @@ violations contains msg if {
 violations contains msg if {
 	is_systemic
 	not input.eu_ai_act.gpai.article_55.serious_incident_reporting_established == true
-	msg := "Article 55.1(b): Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay"
+	msg := "Article 55.1(c): Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay"
 }
 
 violations contains msg if {
 	is_systemic
 	not input.eu_ai_act.gpai.article_55.cybersecurity_measures_proportionate == true
-	msg := "Article 55.1(c): Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model"
+	msg := "Article 55.1(d): Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model"
 }
 
 violations contains msg if {
 	is_systemic
 	not input.eu_ai_act.gpai.article_55.physical_cybersecurity_protections == true
-	msg := "Article 55.1(c): Physical and logical access controls to protect model weights, parameters, and infrastructure not implemented for systemic-risk GPAI model"
+	msg := "Article 55.1(d): Physical and logical access controls to protect model weights, parameters, and infrastructure not implemented for systemic-risk GPAI model"
 }
 
 violations contains msg if {
 	is_systemic
 	not input.eu_ai_act.gpai.article_55.energy_efficiency_reporting_provided == true
-	msg := "Article 55.1(d): Energy efficiency reporting not provided to the European Commission for systemic-risk GPAI model; power consumption data must be disclosed"
+	msg := "Article 53.1(a) and Annex XI section 2: Known or estimated energy consumption of the model not documented in the technical documentation for the AI Office (not an Article 55 obligation)"
 }
 
 violations contains msg if {
 	is_systemic
 	not input.eu_ai_act.gpai.article_55.systemic_risk_mitigation_measures_documented == true
-	msg := "Article 55: Systemic risk mitigation measures not documented; providers of systemic-risk GPAI models must maintain records of identified risks and mitigation actions"
+	msg := "Article 55.1(b): Systemic risk mitigation measures not documented; providers of systemic-risk GPAI models must maintain records of identified risks and mitigation actions"
 }
 
 # =============================================================================

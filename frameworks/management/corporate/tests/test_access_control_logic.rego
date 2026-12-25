@@ -142,3 +142,34 @@ test_g10_mfa_user_without_methods_on_record_fails if {
 test_g10_mfa_user_with_two_methods_passes if {
 	c.mfa_backup_methods_configured with input as {"users": [{"mfa_enabled": true, "mfa_methods": ["totp", "fido2"]}, {"mfa_enabled": false}]}
 }
+
+# Validation 2026-12-25: input.users as a list of rows. A user id indexed a list, so privileged sessions were never
+# judged and every account with a manager was orphaned.
+_list_users := [
+	{"id": "u1", "status": "active", "manager_id": "m1", "roles": [{"name": "system_admin"}]},
+	{"id": "u2", "status": "active", "manager_id": "m1", "roles": [{"name": "viewer"}]},
+	{"id": "m1", "status": "active", "manager_id": "u1", "roles": [{"name": "viewer"}]},
+]
+
+_monitored := {"enabled": true, "recording": true, "real_time_alerts": true, "activity_logging": true}
+
+test_list_users_privileged_session_is_judged if {
+	not c.privileged_sessions_monitored with input as {"users": _list_users, "active_sessions": [{"user_id": "u1", "monitoring": {"enabled": false}}]}
+	c.privileged_sessions_monitored with input as {"users": _list_users, "active_sessions": [{"user_id": "u1", "monitoring": _monitored}]}
+	c.privileged_sessions_monitored with input as {"users": _list_users, "active_sessions": [{"user_id": "u2", "monitoring": {"enabled": false}}]}
+	not c.privileged_sessions_monitored with input as {"users": _list_users, "active_sessions": [{"user_id": "nobody", "monitoring": {"enabled": false}}]}
+}
+
+test_list_users_with_active_manager_are_not_orphaned if {
+	c.orphaned_accounts_managed with input as {"users": _list_users}
+	inactive := json.patch(_list_users, [{"op": "replace", "path": "/2/status", "value": "terminated"}])
+	not c.orphaned_accounts_managed with input as {"users": inactive}
+	unknown := json.patch(_list_users, [{"op": "replace", "path": "/1/manager_id", "value": "ghost"}])
+	not c.orphaned_accounts_managed with input as {"users": unknown}
+}
+
+test_object_users_still_looked_up_by_key if {
+	keyed := {"u1": _list_users[0], "u2": _list_users[1], "m1": _list_users[2]}
+	c.orphaned_accounts_managed with input as {"users": keyed}
+	not c.privileged_sessions_monitored with input as {"users": keyed, "active_sessions": [{"user_id": "u1", "monitoring": {"enabled": false}}]}
+}

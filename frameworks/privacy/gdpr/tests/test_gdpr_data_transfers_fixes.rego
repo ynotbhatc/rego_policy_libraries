@@ -2,7 +2,7 @@ package gdpr.data_transfers_test
 
 import rego.v1
 
-base := {"gdpr": {"transfers": {
+base := {"gdpr": {"international_transfers": {"occur": true}, "transfers": {
 	"general": {"adequacy_or_safeguards": {"in_place": true}, "onward_transfers": {"restricted": true}, "compliance_documented": true},
 	"inventory": {"maintained": true, "all_third_country_flows": {"documented": true}, "mechanism_per_transfer": {"documented": true}, "regularly_reviewed": true},
 	"transparency": {"privacy_notice": {"mentions_transfers": true}, "countries": {"identified": true}, "safeguards": {"mentioned": true}},
@@ -85,4 +85,31 @@ test_scc_tia_with_measures_not_required_is_a_mechanism if {
 
 test_scc_tia_without_measures_declaration_fails_closed if {
 	not data.gdpr.data_transfers.transfer_mechanism_in_place with input as object.union(base, scc_tia)
+}
+
+# Validation 2026-12-25: Chapter V applies only where personal data are transferred (Art. 44).
+test_no_transfers_is_compliant_and_not_applicable if {
+	r := data.gdpr.data_transfers.report with input as {"gdpr": {"international_transfers": {"occur": false}}}
+	r.compliant == true
+	r.applicability == "not_applicable"
+}
+
+test_unstated_transfers_is_not_compliant if {
+	every inp in [{}, {"gdpr": {"international_transfers": {"occur": "false"}}}, object.remove(base.gdpr, ["international_transfers"])] {
+		r := data.gdpr.data_transfers.report with input as inp
+		r.compliant == false
+		r.applicability == "evidence_missing"
+	}
+}
+
+test_brazil_and_epo_are_adequate if {
+	i := object.union(object.union(base, adequacy_flags), {"gdpr": {"transfers": {"destination_countries": ["Brazil", "European Patent Organisation"]}}})
+	data.gdpr.data_transfers.adequacy_decision with input as i
+}
+
+test_canada_needs_commercial_recipients if {
+	i := object.union(object.union(base, adequacy_flags), {"gdpr": {"transfers": {"destination_countries": ["Canada"]}}})
+	not data.gdpr.data_transfers.adequacy_decision with input as i
+	ok := object.union(i, {"gdpr": {"transfers": {"adequacy": {"canada_recipients_commercial": true}}}})
+	data.gdpr.data_transfers.adequacy_decision with input as ok
 }

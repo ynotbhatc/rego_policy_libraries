@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [ai, eu]
 #   coverage:
-#     checks: 31
-#     cited: 10
+#     checks: 32
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package eu_ai_act.governance
 
 import rego.v1
@@ -96,13 +96,21 @@ violations contains msg if {
 violations contains msg if {
 	input.eu_ai_act.governance.deployer.high_risk_public_or_private_sector == true
 	not input.eu_ai_act.governance.deployer.fundamental_rights_impact_assessment_conducted == true
-	msg := "Article 26.9 / Article 27: Fundamental Rights Impact Assessment (FRIA) not conducted before deploying high-risk AI system in public or private sector context"
+	msg := "Article 27(1): Fundamental Rights Impact Assessment (FRIA) not conducted before deploying a high-risk AI system by a body governed by public law, a private entity providing public services, or a deployer of an Annex III point 5(b) or 5(c) system"
 }
 
+# Art 26(8) binds deployers that are public authorities or Union institutions, bodies, offices or agencies
+# (validation 2026-12-25: it applied to every deployer of an Annex III system).
 violations contains msg if {
 	not input.eu_ai_act.governance.deployer.registered_use_in_eu_database == true
 	input.eu_ai_act.governance.deployer.annex_iii_use_case == true
-	msg := "Article 26.8: Deployer's use of Annex III high-risk AI system not registered in the EU database for high-risk AI systems"
+	input.eu_ai_act.governance.deployer.public_authority_or_union_body == true
+	msg := "Article 26.8: Deployer that is a public authority or Union body has not registered its use of an Annex III high-risk AI system in the EU database (Article 49)"
+}
+
+violations contains "Article 26.8: evidence missing — deployer.public_authority_or_union_body not collected; EU database registration applicability undetermined" if {
+	input.eu_ai_act.governance.deployer.annex_iii_use_case == true
+	not is_boolean(object.get(input, ["eu_ai_act", "governance", "deployer", "public_authority_or_union_body"], null))
 }
 
 violations contains msg if {
@@ -112,12 +120,12 @@ violations contains msg if {
 
 violations contains msg if {
 	not input.eu_ai_act.governance.deployer.input_data_relevance_verified == true
-	msg := "Article 26.5: Deployer has not verified that input data is relevant and sufficiently representative for the intended purpose of the high-risk AI system"
+	msg := "Article 26.4: Deployer has not verified that input data is relevant and sufficiently representative for the intended purpose of the high-risk AI system"
 }
 
 # Fail-closed: an applicability flag that was not collected means the obligation's scope is undetermined, so it
 # cannot be treated as "not applicable".
-violations contains "Article 26.9 / Article 27: evidence missing — deployer.high_risk_public_or_private_sector not collected; FRIA applicability undetermined" if {
+violations contains "Article 27(1): evidence missing — deployer.high_risk_public_or_private_sector (public-law body, private entity providing public services, or Annex III 5(b)/(c) deployer) not collected; FRIA applicability undetermined" if {
 	not is_boolean(object.get(input, ["eu_ai_act", "governance", "deployer", "high_risk_public_or_private_sector"], null))
 }
 
@@ -164,25 +172,26 @@ violations contains msg if {
 }
 
 # =============================================================================
-# Article 28 — Obligations when Deployer Becomes Provider
+# Article 25(1) — Responsibilities along the AI value chain: a deployer that becomes a provider
+# (corrected 2026-12-25: Article 28 is the notifying-authority provision)
 # =============================================================================
 
 violations contains msg if {
 	input.eu_ai_act.governance.deployer_as_provider.substantially_modified_high_risk_ai == true
 	not input.eu_ai_act.governance.deployer_as_provider.provider_obligations_assumed == true
-	msg := "Article 28: Deployer has substantially modified a high-risk AI system but has not assumed full provider obligations; substantial modification triggers all Article 16 and 17 requirements"
+	msg := "Article 25(1): Deployer has substantially modified a high-risk AI system but has not assumed full provider obligations; substantial modification triggers all Article 16 and 17 requirements"
 }
 
 violations contains msg if {
 	input.eu_ai_act.governance.deployer_as_provider.placed_under_own_name_or_trademark == true
 	not input.eu_ai_act.governance.deployer_as_provider.provider_obligations_assumed == true
-	msg := "Article 28: Deployer has placed high-risk AI system on market under own name or trademark without assuming provider obligations; this constitutes acting as a provider"
+	msg := "Article 25(1): Deployer has placed high-risk AI system on market under own name or trademark without assuming provider obligations; this constitutes acting as a provider"
 }
 
 violations contains msg if {
 	input.eu_ai_act.governance.deployer_as_provider.provider_obligations_assumed == true
 	not input.eu_ai_act.governance.deployer_as_provider.conformity_assessment_redone == true
-	msg := "Article 28: Deployer acting as provider has not conducted a new conformity assessment after substantially modifying the high-risk AI system"
+	msg := "Article 25(1): Deployer acting as provider has not conducted a new conformity assessment after substantially modifying the high-risk AI system"
 }
 
 # =============================================================================
@@ -196,7 +205,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not input.eu_ai_act.governance.post_market.monitoring_covers_annex_vii_content == true
-	msg := "Article 72: Post-market monitoring plan does not address required elements specified in Annex VII of the EU AI Act"
+	msg := "Article 72(3): Post-market monitoring plan does not follow the template the Commission sets by implementing act (Annex VII is conformity assessment, not the plan)"
 }
 
 violations contains msg if {
@@ -271,7 +280,7 @@ compliance_report := {
 	"articles_assessed": [
 		"Article 26 — Obligations of deployers",
 		"Article 27 — Fundamental Rights Impact Assessment (FRIA)",
-		"Article 28 — Obligations when deployer becomes provider",
+		"Article 25 — Obligations when deployer becomes provider",
 		"Article 72 — Post-market monitoring",
 		"Article 77 — Access for fundamental rights authorities",
 		"Article 78 — Confidentiality",

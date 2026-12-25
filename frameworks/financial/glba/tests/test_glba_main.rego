@@ -58,6 +58,7 @@ compliant_input := {
 	"training": {"security_awareness": true},
 	"personnel": {
 		"qualified_infosec_staff": true,
+		"security_updates_and_training": true,
 		"knowledge_current": true,
 	},
 	"service_providers": {
@@ -106,6 +107,7 @@ test_missing_mfa_without_equivalent_violates if {
 test_pentest_plus_vuln_scans_satisfy_testing if {
 	inp := object.union(compliant_input, {"testing": {
 		"continuous_monitoring": false,
+		"key_controls_tested": true,
 		"penetration_test": {"annual": true},
 		"vulnerability_assessment": {"semi_annual": true},
 	}})
@@ -150,10 +152,86 @@ test_small_institution_exemption_suppresses_exempt_elements if {
 		"board_report",
 		"testing",
 	])
-	inp := object.union(stripped, {"small_institution_exemption": true})
+	inp := object.union(stripped, {
+		"small_institution_exemption": true,
+		"risk_assessment": {"periodic_reassessment": true},
+		"testing": {"key_controls_tested": true},
+	})
 	report := main.compliance_report with input as inp
 	report.compliant == true
 	report.small_institution_exemption == true
+}
+
+# 16 CFR 314.6 exempts (b)(1), (d)(2), (h) and (i) only: (b)(2) periodic reassessment and (d)(1) testing or
+# monitoring of key controls still apply to a small institution.
+test_small_exemption_keeps_periodic_reassessment if {
+	inp := object.union(compliant_input, {
+		"small_institution_exemption": true,
+		"risk_assessment": {"periodic_reassessment": false},
+	})
+	report := main.compliance_report with input as inp
+	report.compliant == false
+	some v in report.violations
+	startswith(v, "16 CFR 314.4(b)(2):")
+}
+
+test_small_exemption_keeps_key_control_testing if {
+	stripped := json.remove(compliant_input, ["testing"])
+	inp := object.union(stripped, {"small_institution_exemption": true})
+	report := main.compliance_report with input as inp
+	report.compliant == false
+	some v in report.violations
+	startswith(v, "16 CFR 314.4(d)(1):")
+	every w in report.violations {
+		not startswith(w, "16 CFR 314.4(d)(2)")
+	}
+}
+
+test_small_exemption_still_suppresses_written_assessment if {
+	inp := object.union(compliant_input, {
+		"small_institution_exemption": true,
+		"risk_assessment": {"written": false},
+	})
+	report := main.compliance_report with input as inp
+	report.compliant == true
+}
+
+# ── 314.4(d)(1) and (e)(3) ───────────────────────────────────────────────────
+
+test_key_controls_tested_satisfies_d1_without_continuous_monitoring if {
+	inp := object.union(compliant_input, {"testing": {
+		"continuous_monitoring": false,
+		"key_controls_tested": true,
+		"penetration_test": {"annual": true},
+		"vulnerability_assessment": {"semi_annual": true},
+	}})
+	report := main.compliance_report with input as inp
+	report.compliant == true
+}
+
+test_no_key_control_testing_violates_d1 if {
+	inp := object.union(compliant_input, {"testing": {
+		"continuous_monitoring": false,
+		"key_controls_tested": false,
+		"penetration_test": {"annual": true},
+		"vulnerability_assessment": {"semi_annual": true},
+	}})
+	report := main.compliance_report with input as inp
+	report.compliant == false
+	some v in report.violations
+	startswith(v, "16 CFR 314.4(d)(1):")
+}
+
+test_security_updates_and_training_required if {
+	inp := object.union(compliant_input, {"personnel": {"security_updates_and_training": false}})
+	report := main.compliance_report with input as inp
+	report.compliant == false
+	some v in report.violations
+	startswith(v, "16 CFR 314.4(e)(3):")
+	ok := main.compliance_report with input as compliant_input
+	every w in ok.violations {
+		not startswith(w, "16 CFR 314.4(e)(3)")
+	}
 }
 
 test_small_exemption_does_not_suppress_core_safeguards if {

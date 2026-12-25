@@ -27,8 +27,8 @@ test_crypto_inventory_evidence_passes_on_the_fixture if {
 	_v(_fx) == set()
 	r := main.compliance_report with input as _fx
 	r.compliant == true
-	r.total_controls == 46
-	r.passed_controls == 46
+	r.total_controls == 53
+	r.passed_controls == 53
 	r.not_applicable_controls == 0
 	r.not_evaluated == []
 }
@@ -48,9 +48,9 @@ test_absent_pqc_raises_no_violation_and_is_not_evaluated if {
 	r := main.compliance_report with input as doc
 	r.compliant == true
 	r.failed_controls == 0
-	r.total_controls == 46
+	r.total_controls == 53
 	r.not_applicable_controls == 1
-	r.passed_controls == 45
+	r.passed_controls == 52
 	count(r.not_evaluated) == 1
 	r.not_evaluated[0].control == "23 NYCRR 500.15(a)"
 }
@@ -58,8 +58,8 @@ test_absent_pqc_raises_no_violation_and_is_not_evaluated if {
 test_empty_input_does_not_fail_500_13_or_500_15_for_pqc if {
 	_any_pqc_finding({}) == []
 	r := main.compliance_report with input as {}
-	r.total_controls == 46
-	r.failed_controls == 45
+	r.total_controls == 53
+	r.failed_controls == 52
 	r.not_applicable_controls == 1
 	r.passed_controls == 0
 }
@@ -142,5 +142,5 @@ test_the_evidence_check_is_one_finding if {
 	count(_standards_finding(doc)) == 1
 	r := main.compliance_report with input as doc
 	r.failed_controls == 1
-	r.passed_controls == 45
+	r.passed_controls == 52
 }

@@ -193,9 +193,10 @@ test_empty_input_fails_closed if {
 	some v in r.violations
 	contains(v, "FAIL-CLOSED - attestations 'input.hipaa.specifications'")
 
-	# 4 undeclared scope flags + no role + missing container + 63 rows (5 group-health-plan rows gated off)
-	r.violation_count == 69
-	r.applicable == 63
+	# 4 undeclared scope flags + no role + missing container + 62 rows (5 group-health-plan rows and the
+	# clearinghouse-isolation row gated off)
+	r.violation_count == 68
+	r.applicable == 62
 }
 
 test_all_green_is_compliant if {
@@ -336,4 +337,10 @@ test_incident_response_procedures_missing_is_a_violation if {
 
 test_full_input_has_no_advisories if {
 	count(sr.advisories) == 0 with input as _fx.full_input
+}
+
+# Validation 2026-12-25: 164.308(a)(4)(ii)(A) binds a health care clearinghouse (part of a larger organization) only.
+test_clearinghouse_isolation_follows_its_flag if {
+	not "164.308(a)(4)(ii)(A)" in object.keys(sr.applicable) with input as {"hipaa": {"scope": {"health_care_provider": true, "health_care_clearinghouse": false}}}
+	"164.308(a)(4)(ii)(A)" in object.keys(sr.applicable) with input as {"hipaa": {"scope": {"health_care_clearinghouse": true}}}
 }

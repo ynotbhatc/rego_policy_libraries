@@ -101,7 +101,7 @@
   "ccpa": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/ccpa/schema.json",
-   "known_paths": 245,
+   "known_paths": 243,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/ccpa/"
@@ -128,7 +128,7 @@
   "cfr_part_11": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cfr_part_11/schema.json",
-   "known_paths": 97,
+   "known_paths": 98,
    "required_paths": 0,
    "source": [
     "frameworks/regulatory/cfr_part_11/"
@@ -767,7 +767,7 @@
   "dora": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/dora/schema.json",
-   "known_paths": 472,
+   "known_paths": 474,
    "required_paths": 0,
    "source": [
     "frameworks/financial/dora/"
@@ -821,7 +821,7 @@
   "eu_ai_act": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/eu_ai_act/schema.json",
-   "known_paths": 240,
+   "known_paths": 241,
    "required_paths": 0,
    "source": [
     "governance/eu_ai_act/"
@@ -884,7 +884,7 @@
   "gdpr": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/gdpr/schema.json",
-   "known_paths": 534,
+   "known_paths": 541,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/gdpr/"
@@ -893,7 +893,7 @@
   "glba": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/glba/schema.json",
-   "known_paths": 57,
+   "known_paths": 58,
    "required_paths": 0,
    "source": [
     "frameworks/financial/glba/"
@@ -911,7 +911,7 @@
   "hipaa": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/hipaa/schema.json",
-   "known_paths": 660,
+   "known_paths": 670,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/hipaa/"
@@ -929,7 +929,7 @@
   "hkma_trm": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/hkma_trm/schema.json",
-   "known_paths": 72,
+   "known_paths": 70,
    "required_paths": 0,
    "source": [
     "frameworks/financial/hkma_trm/"
@@ -1289,7 +1289,7 @@
   "ny_dfs": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/ny_dfs/schema.json",
-   "known_paths": 110,
+   "known_paths": 120,
    "required_paths": 0,
    "source": [
     "frameworks/financial/ny_dfs/"
@@ -1325,7 +1325,7 @@
   "pci_dss": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/pci_dss/schema.json",
-   "known_paths": 1539,
+   "known_paths": 1550,
    "required_paths": 0,
    "source": [
     "frameworks/financial/pci_dss/"

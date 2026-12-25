@@ -206,7 +206,7 @@ fixtures := {
 				},
 				"data_protection_assessments": {
 					"conducted_for_high_risk": true,
-					"reviewed_annually": true,
+					"reviewed_at_least_every_three_years": true,
 					"submitted_to_cppa_on_request": true,
 				},
 				"purpose_limitation": {
@@ -214,12 +214,10 @@ fixtures := {
 					"not_used_beyond_disclosed_purposes": true,
 				},
 				"retention_limitation": {
-					"automated_deletion_enforced": true,
 					"not_retained_longer_than_necessary": true,
 					"schedule_established_and_documented": true,
 				},
 				"security": {
-					"breach_notification_within_72_hours": true,
 					"consumer_notification_without_unreasonable_delay": true,
 					"reasonable_security_implemented": true,
 				},
@@ -521,7 +519,7 @@ all_pass_input := {
 			},
 			"data_protection_assessments": {
 				"conducted_for_high_risk": true,
-				"reviewed_annually": true,
+				"reviewed_at_least_every_three_years": true,
 				"submitted_to_cppa_on_request": true,
 			},
 			"purpose_limitation": {
@@ -529,12 +527,10 @@ all_pass_input := {
 				"not_used_beyond_disclosed_purposes": true,
 			},
 			"retention_limitation": {
-				"automated_deletion_enforced": true,
 				"not_retained_longer_than_necessary": true,
 				"schedule_established_and_documented": true,
 			},
 			"security": {
-				"breach_notification_within_72_hours": true,
 				"consumer_notification_without_unreasonable_delay": true,
 				"reasonable_security_implemented": true,
 			},

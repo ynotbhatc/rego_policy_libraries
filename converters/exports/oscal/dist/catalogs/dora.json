@@ -555,7 +555,7 @@
      },
      {
       "id": "dora-DORA-Art.19",
-      "title": "Major incident initial notification to authority not within 4 hours of classification as major (Art.19(4)(a); time limit set by Delegated Regulation (EU) 2025/301 Art.5(1)(a))",
+      "title": "Major incident initial notification to authority not within 4 hours of classification as major and 24 hours of becoming aware of the incident (Art.19(4)(a); time limits set by Delegated Regulation (EU",
       "props": [
        {
         "name": "label",
@@ -581,7 +581,7 @@
        {
         "id": "dora-DORA-Art.19_stmt",
         "name": "statement",
-        "prose": "Major incident initial notification to authority not within 4 hours of classification as major (Art.19(4)(a); time limit set by Delegated Regulation (EU) 2025/301 Art.5(1)(a))"
+        "prose": "Major incident initial notification to authority not within 4 hours of classification as major and 24 hours of becoming aware of the incident (Art.19(4)(a); time limits set by Delegated Regulation (EU) 2025/301 Art.5(1)(a))"
        },
        {
         "id": "dora-DORA-Art.19_obj.1",
@@ -859,7 +859,7 @@
      },
      {
       "id": "dora-DORA-Art.45",
-      "title": "Cyber threat information sharing arrangements not established",
+      "title": "Participation in cyber threat information-sharing arrangements not stated (evidence missing or not a boolean: input.information_sharing.arrangements.in_place)",
       "props": [
        {
         "name": "label",
@@ -885,7 +885,12 @@
        {
         "id": "dora-DORA-Art.45_stmt",
         "name": "statement",
-        "prose": "Cyber threat information sharing arrangements not established"
+        "prose": "Participation in cyber threat information-sharing arrangements not stated (evidence missing or not a boolean: input.information_sharing.arrangements.in_place)"
+       },
+       {
+        "id": "dora-DORA-Art.45_obj.1",
+        "name": "assessment-objective",
+        "prose": "Participation in cyber threat information-sharing arrangements not notified to the competent authority (Art.45(3))"
        }
       ],
       "class": "compliance"

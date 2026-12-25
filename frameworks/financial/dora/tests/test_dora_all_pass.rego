@@ -29,7 +29,7 @@ dora_all_pass := {
 	},
 	"incident_reporting": {
 		"classification_process": {"documented": true},
-		"initial_notification": {"within_4_hours": true},
+		"initial_notification": {"within_4_hours": true, "within_24_hours_of_awareness": true},
 		"intermediate_report": {"within_72_hours": true},
 		"final_report": {"within_1_month": true},
 		"incident_register": {"maintained": true},
@@ -128,7 +128,7 @@ dora_all_pass := {
 			"termination": {"triggers_defined": true},
 		},
 	},
-	"information_sharing": {"arrangements": {"in_place": true}},
+	"information_sharing": {"arrangements": {"in_place": true, "authority_notified": true}},
 	"dora": {"rts": {
 		"simplified_framework": false,
 		"central_counterparty": false,
