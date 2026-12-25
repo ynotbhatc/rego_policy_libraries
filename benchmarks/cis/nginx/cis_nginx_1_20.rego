@@ -33,7 +33,8 @@ package cis_nginx_1_20
 #
 # Profiles: CIS defines Webserver, Proxy and Loadbalancer profiles (Level 1 and Level 2). input.nginx.profiles
 # (any of "webserver", "proxy", "loadbalancer") selects the roles this server plays; a recommendation is evaluated
-# when one of its profiles is selected. When input.nginx.profiles is absent, empty or names no known profile, every profile applies
+# when one of its profiles is selected. When input.nginx.profiles is absent, empty, names no known profile or holds an
+# entry that is not a name, every profile applies
 # (strictest). All levels are evaluated; `recommendations` lists each id's level and profiles.
 #
 # Input contract (input.nginx):
@@ -108,10 +109,15 @@ default _selected_profiles := {"webserver", "proxy", "loadbalancer"}
 
 _known_profiles := {"webserver", "proxy", "loadbalancer"}
 
-# only known profile names select; an unknown or empty selection falls back to every profile (fail closed)
+# only known profile names select; an unknown or empty selection falls back to every profile (fail closed), and so
+# does a list with an entry that is not a name (null, {}, ""): it may have been a profile, so none is left out
 _selected_profiles := sel if {
 	is_array(input.nginx.profiles)
-	sel := {lower(p) | some p in input.nginx.profiles; is_string(p)} & _known_profiles
+	every p in input.nginx.profiles {
+		is_string(p)
+		trim_space(p) != ""
+	}
+	sel := {lower(p) | some p in input.nginx.profiles} & _known_profiles
 	count(sel) > 0
 }
 
@@ -433,6 +439,7 @@ e_2_2_1 if {
 	is_string(input.nginx.user.name)
 	is_number(input.nginx.user.uid)
 	is_array(input.nginx.user.groups)
+	every g in input.nginx.user.groups { is_string(g); trim_space(g) != ""}
 	is_boolean(input.nginx.user.sudo_allowed)
 }
 

@@ -352,3 +352,9 @@ test_pass_4_1_4_sampling_not_in_use_is_not_applicable if {
 	count(client_host_config.violation) == 0 with input as inp
 	"4.1.4" in client_host_config.met with input as inp
 }
+
+# a blank allowlist entry names no variable
+test_fail_4_2_2_blank_allowlist_entry if {
+	inp := json.patch(full_input, [{"op": "add", "path": "/cis_mcp_server/client_host_config/evidence/subprocess_env/allowlist/-", "value": ""}])
+	not "4.2.2" in client_host_config.met with input as inp
+}

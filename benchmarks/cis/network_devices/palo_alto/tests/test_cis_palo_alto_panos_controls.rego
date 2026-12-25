@@ -91,3 +91,45 @@ test_main_bridge_fails_closed_on_empty if {
 	some v in r.violations
 	startswith(v, "FAIL-CLOSED:")
 }
+
+# A member list (interfaces, profile names, data patterns, log destinations) holds names: a row that is null, "" or
+# {} names nothing, so it is an "evidence invalid" finding and does not count as a configured member.
+_member_rows := [
+	["/panos_config/deviceconfig/high_availability/link_monitoring/link_group/0/interface/0", "3.2"],
+	["/panos_config/profile_group/0/virus/0", "6.2"],
+	["/panos_config/profile_group/0/vulnerability/0", "6.7"],
+	["/panos_config/profile_group/0/url_filtering/0", "6.12"],
+	["/panos_config/profile_group/0/data_filtering/0", "6.14"],
+	["/panos_config/profile_group/0/wildfire_analysis/0", "5.2"],
+	["/panos_config/profiles/data_filtering/0/rules/0/data_object/0", "6.13"],
+	["/panos_config/shared/log_forwarding_profile/0/match_list/0/send_syslog/0", "5.5"],
+	["/panos_config/shared/log_settings/system/match_list/0/send_syslog/0", "1.1.1.1"],
+]
+
+test_unreadable_member_rows_fail if {
+	every c in _member_rows {
+		every row in [null, "", {}] {
+			v := data.cis_palo_alto_panos.violations with input as p([{"op": "replace", "path": c[0], "value": row}])
+			some x in v
+			startswith(x, concat("", [c[1], ": evidence invalid"]))
+		}
+	}
+}
+
+# the all-pass rows are names, and a second row naming the same member is still readable
+test_named_member_rows_pass if {
+	every c in _member_rows {
+		not has(c[1], g)
+		not has(c[1], p([{"op": "copy", "from": c[0], "path": c[0]}]))
+	}
+}
+
+# credential detection logs at one of the PAN-OS severities; a word outside them is not a severity
+test_credential_log_severity_must_be_a_severity if {
+	every sev in ["banana", "", "  "] {
+		has("6.19", p([{"op": "replace", "path": "/panos_config/profiles/url_filtering/0/credential_enforcement/log_severity", "value": sev}]))
+	}
+	every sev in ["informational", "low", "medium", "high", "critical", "HIGH"] {
+		not has("6.19", p([{"op": "replace", "path": "/panos_config/profiles/url_filtering/0/credential_enforcement/log_severity", "value": sev}]))
+	}
+}

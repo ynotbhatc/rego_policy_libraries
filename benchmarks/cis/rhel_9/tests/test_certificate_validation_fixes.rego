@@ -29,3 +29,27 @@ test_days_until_expiry_number_type_traps if {
 	not msg in data.cis_rhel9.certificate_validation.violations with input as {"certificates": {"system_certs": [{"subject": "c1", "days_until_expiry": 400}]}}
 	"NIST IA-5: Certificate 'c1' EXPIRED 3 days ago — replace immediately" in data.cis_rhel9.certificate_validation.violations with input as {"certificates": {"system_certs": [{"subject": "c1", "days_until_expiry": -3}]}}
 }
+
+# a key algorithm outside the known ones takes the certificate out of every strength rule: it is a finding
+_with_key_type(t, bits) := json.patch(base, [
+	{"op": "replace", "path": "/certificates/system_certs/0/key_type", "value": t},
+	{"op": "replace", "path": "/certificates/system_certs/0/key_bits", "value": bits},
+])
+
+test_cert_unknown_key_type_is_a_finding if {
+	every t in ["banana", "rsa", "unparsable"] {
+		some v in data.cis_rhel9.certificate_validation.violations with input as _with_key_type(t, 4096)
+		contains(v, "is not a known key algorithm")
+	}
+}
+
+test_cert_known_key_types_pass if {
+	every c in [["RSA", 4096], ["rsassaPss", 3072], ["EC", 384], ["ED25519", 256], ["ED448", 456]] {
+		data.cis_rhel9.certificate_validation.compliant with input as _with_key_type(c[0], c[1])
+	}
+}
+
+test_cert_short_rsa_pss_key_is_weak if {
+	some v in data.cis_rhel9.certificate_validation.violations with input as _with_key_type("rsassaPss", 1024)
+	contains(v, "uses weak rsassaPss key")
+}

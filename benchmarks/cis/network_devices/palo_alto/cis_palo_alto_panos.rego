@@ -596,7 +596,7 @@ _url_header_logging(p) if {
 _cred_ok(p) if {
 	ce := object.get(p, "credential_enforcement", {})
 	lower(object.get(ce, "mode", "disabled")) != "disabled"
-	_nonempty(object.get(ce, "log_severity", ""))
+	lower(object.get(ce, "log_severity", "")) in {"critical", "high", "medium", "low", "informational"}
 	count(_l(ce, "allow")) == 0
 	count(_l(ce, "alert")) == 0
 	count((_ls(p, "alert") | _ls(p, "allow")) - (_ls(ce, "block") | _ls(ce, "continue"))) == 0
@@ -689,10 +689,20 @@ _v_device_setup contains "1.1.1.1: evidence missing — panos_config.shared.{ser
 	not e_1_1_1_1
 }
 
+x_1_1_1_1 := _bad(["shared", "log_settings"], set(), {"send_syslog": "list"})
+
+_v_device_setup contains msg if {
+	_applies("1.1.1.1")
+	e_1_1_1_1
+	some m in x_1_1_1_1
+	msg := sprintf("%s: evidence invalid — %s", ["1.1.1.1", m])
+}
+
 _v_device_setup contains "1.1.1.1: system, config, User-ID, HIP-match and IP-tag logs must all forward to a valid syslog server profile" if {
 	_applies("1.1.1.1")
 	e_1_1_1_1
 	not r_1_1_1_1
+	count(x_1_1_1_1) == 0
 }
 
 # 1.1.1.2 (Automated, Level 2)
@@ -715,10 +725,20 @@ _v_device_setup contains "1.1.1.2: evidence missing — panos_config.shared.{ser
 	not e_1_1_1_2
 }
 
+x_1_1_1_2 := _bad(["shared", "log_settings"], set(), {"send_snmptrap": "list"})
+
+_v_device_setup contains msg if {
+	_applies("1.1.1.2")
+	e_1_1_1_2
+	some m in x_1_1_1_2
+	msg := sprintf("%s: evidence invalid — %s", ["1.1.1.2", m])
+}
+
 _v_device_setup contains "1.1.1.2: system, config, User-ID, HIP-match and IP-tag logs must all send traps to an SNMP v3 trap profile" if {
 	_applies("1.1.1.2")
 	e_1_1_1_2
 	not r_1_1_1_2
+	count(x_1_1_1_2) == 0
 }
 
 # 1.1.2 (Automated, Level 1)
@@ -1669,7 +1689,7 @@ _v_high_availability contains "3.2: evidence missing — panos_config.deviceconf
 	not e_3_2
 }
 
-x_3_2 := _bad(["deviceconfig", "high_availability"], set(), {"enabled": "yes/no"})
+x_3_2 := (_bad(["deviceconfig", "high_availability"], set(), {"enabled": "yes/no"}) | _bad(["deviceconfig", "high_availability"], {"link_group"}, {"interface": "list"})) | _bad(["deviceconfig", "high_availability"], {"path_group"}, {"destination_ip": "list"})
 
 _v_high_availability contains msg if {
 	_applies("3.2")
@@ -1805,7 +1825,7 @@ _v_wildfire contains "5.2: evidence missing — panos_config.{rulebase.security,
 	not e_5_2
 }
 
-x_5_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_5_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"wildfire_analysis": "list"})
 
 _v_wildfire contains msg if {
 	_applies("5.2")
@@ -1921,10 +1941,20 @@ _v_wildfire contains "5.5: evidence missing — panos_config.shared.log_forwardi
 	not e_5_5
 }
 
+x_5_5 := _bad(["shared", "log_forwarding_profile"], set(), {"send_syslog": "list", "send_snmptrap": "list", "send_email": "list", "send_http": "list"})
+
+_v_wildfire contains msg if {
+	_applies("5.5")
+	e_5_5
+	some m in x_5_5
+	msg := sprintf("%s: evidence invalid — %s", ["5.5", m])
+}
+
 _v_wildfire contains "5.5: WildFire logs must be forwarded to an alerting destination" if {
 	_applies("5.5")
 	e_5_5
 	not r_5_5
+	count(x_5_5) == 0
 }
 
 # 5.6 (Automated, Level 1)
@@ -2065,7 +2095,7 @@ _v_security_profiles contains "6.2: evidence missing — panos_config.{rulebase.
 	not e_6_2
 }
 
-x_6_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_2 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"virus": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.2")
@@ -2200,7 +2230,7 @@ _v_security_profiles contains "6.5: evidence missing — panos_config.{rulebase.
 	not e_6_5
 }
 
-x_6_5 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_5 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"spyware": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.5")
@@ -2280,7 +2310,7 @@ _v_security_profiles contains "6.7: evidence missing — panos_config.rulebase.s
 	not e_6_7
 }
 
-x_6_7 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_7 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"vulnerability": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.7")
@@ -2480,7 +2510,7 @@ _v_security_profiles contains "6.12: evidence missing — panos_config.{rulebase
 	not e_6_12
 }
 
-x_6_12 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_12 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"url_filtering": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.12")
@@ -2519,7 +2549,7 @@ _v_security_profiles contains "6.13: evidence missing — panos_config.profiles.
 	not e_6_13
 }
 
-x_6_13 := _bad(["profiles", "data_filtering"], set(), {"alert_threshold": "number"})
+x_6_13 := _bad(["profiles", "data_filtering"], set(), {"alert_threshold": "number", "data_object": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.13")
@@ -2567,7 +2597,7 @@ _v_security_profiles contains "6.14: evidence missing — panos_config.{rulebase
 	not e_6_14
 }
 
-x_6_14 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"})
+x_6_14 := _bad(["rulebase", "security"], set(), {"disabled": "yes/no", "action": "string", "group": "list", "from": "list", "to": "list", "source": "list", "destination": "list", "application": "list", "service": "list", "virus": "list", "spyware": "list", "vulnerability": "list", "url_filtering": "list", "data_filtering": "list", "wildfire_analysis": "list"}) | _bad(["profile_group"], set(), {"data_filtering": "list"})
 
 _v_security_profiles contains msg if {
 	_applies("6.14")

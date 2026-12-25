@@ -70,3 +70,33 @@ test_diagnostic_log_enabled_must_be_a_boolean_and_the_type_is_named if {
 		_report(inp).compliant == false
 	}
 }
+
+_contact_source(i, field, v) := json.patch(_green, [{"op": "replace", "path": sprintf("/security_contacts/0/notificationsSources/%d/%s", [i, field]), "value": v}])
+
+_azure_violations(inp) := vs if {
+	vs := data.cis_azure.violations with input as inp
+}
+
+_cites(vs, id) if {
+	some v in vs
+	startswith(v, concat("", [id, ":"]))
+}
+
+# 8.1.16 / 8.1.17: the minimum severity and risk level are the API's words; any other word is not a severity
+test_alert_severity_must_be_an_api_severity if {
+	every v in ["banana", "Severe", "Critical"] {
+		_cites(_azure_violations(_contact_source(0, "minimalSeverity", v)), "8.1.16")
+	}
+	every v in ["High", "medium", "Low"] {
+		not _cites(_azure_violations(_contact_source(0, "minimalSeverity", v)), "8.1.16")
+	}
+}
+
+test_attack_path_risk_level_must_be_an_api_level if {
+	every v in ["banana", "Severe"] {
+		_cites(_azure_violations(_contact_source(1, "minimalRiskLevel", v)), "8.1.17")
+	}
+	every v in ["Critical", "High", "Medium", "low"] {
+		not _cites(_azure_violations(_contact_source(1, "minimalRiskLevel", v)), "8.1.17")
+	}
+}

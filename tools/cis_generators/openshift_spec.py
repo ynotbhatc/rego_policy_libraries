@@ -269,6 +269,21 @@ _absent_or_true(l) if every x in l { _bool(x) == "true" }
 # the operator always writes apiServerArguments there: without them nothing is known about the gates
 _op_args(name) := _named_list(_obj("kubeapiserver").spec.observedConfig.apiServerArguments, name)
 
+# an OAuth identity provider entry names itself and its type (spec.identityProviders[].name and .type are required):
+# null, text or {} is no identity provider, and must not stand as the one users sign in through
+_idp(p) if {
+	is_object(p)
+	_nonempty(object.get(p, "name", null))
+	_nonempty(object.get(p, "type", null))
+}
+
+# so an empty apiServerArguments object is not the operator's output: it holds none of the arguments it always writes
+_op_args_collected if {
+	m := _obj("kubeapiserver").spec.observedConfig.apiServerArguments
+	is_object(m)
+	count(m) > 0
+}
+
 _gate_vals(name) := vals if {
 	entries := _list_set(_op_args("feature-gates"))
 	vals := [_gate_val(p) |
@@ -636,7 +651,7 @@ C1 = [
     kas("1.2.6", "rbac", "kube-apiserver authorization-mode must list RBAC",
         [['"RBAC" in _kas_set("authorization-mode")']], kas_set("authorization-mode", ["Node"])),
     fact("1.2.7", "apipriorityandfairness", "the APIPriorityAndFairness feature gate must not be switched off in the kube-apiserver observed configuration",
-         ['_collected("kubeapiserver")'], "openshift.kubeapiserver",
+         ['_collected("kubeapiserver")', "_op_args_collected"], "openshift.kubeapiserver",
          [['_gate_never_false("APIPriorityAndFairness")']],
          add("/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates", ["APIPriorityAndFairness=false"]),
          rm("/openshift/kubeapiserver")),
@@ -654,7 +669,7 @@ C1 = [
     kas("1.2.13", "noderestriction", "kube-apiserver enable-admission-plugins must list NodeRestriction",
         [['"NodeRestriction" in _kas_set("enable-admission-plugins")']], kas_set("enable-admission-plugins", ["ServiceAccount"])),
     fact("1.2.14", "insecure-bind-address", "InsecureBindAddress must not be switched on and the API server endpoints must serve on 6443 (kube) and 8443 (openshift) only",
-         ['_collected("kubeapiserver")', '_ports_collected("kube_apiserver_endpoint_ports")', '_ports_collected("openshift_apiserver_endpoint_ports")'],
+         ['_collected("kubeapiserver")', "_op_args_collected", '_ports_collected("kube_apiserver_endpoint_ports")', '_ports_collected("openshift_apiserver_endpoint_ports")'],
          "openshift.kubeapiserver, openshift.kube_apiserver_endpoint_ports and openshift.openshift_apiserver_endpoint_ports",
          [['_gate_never_true("InsecureBindAddress")', '_ports_all("kube_apiserver_endpoint_ports", 6443)',
            '_ports_all("openshift_apiserver_endpoint_ports", 8443)']],
@@ -771,7 +786,8 @@ C2_5 = [
          eflag("trusted-ca-file", f"{SPC}/configmaps/client-ca/ca-bundle.crt")),
     # ── 3 control plane configuration ──────────────────────────────────────────────────────────────────────
     fact("3.1.1", "client certificate authentication", "users must sign in through a configured identity provider: one or more identity providers, a User bound to cluster-admin, and no kubeadmin secret",
-         ["is_array(input.oauth.identity_providers)", "is_boolean(input.cluster.kubeadmin_user_exists)",
+         ["is_array(input.oauth.identity_providers)", "every p in input.oauth.identity_providers { _idp(p) }",
+          "is_boolean(input.cluster.kubeadmin_user_exists)",
           "is_array(input.openshift.cluster_admin_bindings)", 'input.collection_status.cluster_admin_bindings == "ok"'],
          "oauth.identity_providers, cluster.kubeadmin_user_exists and openshift.cluster_admin_bindings",
          [["count(input.oauth.identity_providers) > 0", "input.cluster.kubeadmin_user_exists == false",
@@ -1087,7 +1103,10 @@ test_1_2_1_extra_unauthenticated_binding_needs_attestation if {
 }
 
 test_1_2_7_absent_gate_passes if {
-	not _has_id(b.violations, "1.2.7") with input as _patched([{"op": "remove", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates"}])
+	not _has_id(b.violations, "1.2.7") with input as _patched([
+		{"op": "remove", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates"},
+		{"op": "add", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/api-audiences", "value": ["https://kubernetes.default.svc"]},
+	])
 	_has_id(b.violations, "1.2.7") with input as _patched([{"op": "add", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates", "value": ["APIPriorityAndFairness=maybe"]}])
 	_has_id(b.violations, "1.2.14") with input as _patched([{"op": "add", "path": "/openshift/kubeapiserver/spec/observedConfig/apiServerArguments/feature-gates", "value": ["InsecureBindAddress=true"]}])
 }

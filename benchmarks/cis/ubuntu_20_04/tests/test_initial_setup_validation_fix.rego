@@ -47,3 +47,17 @@ test_banner_mode_664_flagged if {
 test_more_restrictive_banner_mode_accepted if {
 	data.cis_ubuntu_20_04.initial_setup.compliant with input as object.union(good, {"initial_setup": {"issue_mode": "0600", "grub_config_mode": "400"}})
 }
+
+# A repository or key row that names nothing (null, {}, "") is not a configured repository or key; a named row is.
+test_unnamed_list_rows_violate if {
+	every key in ["enabled_repos", "gpg_keys"] {
+		every row in [null, {}, "", "  ", 1] {
+			some m in data.cis_ubuntu_20_04.initial_setup.violations with input as json.patch(good, [{"op": "replace", "path": sprintf("/initial_setup/%s", [key]), "value": [row]}])
+			contains(m, sprintf("initial_setup.%s[0] is not a name", [key]))
+		}
+	}
+}
+
+test_named_list_rows_pass if {
+	data.cis_ubuntu_20_04.initial_setup.compliant with input as json.patch(good, [{"op": "replace", "path": "/initial_setup/enabled_repos", "value": ["main", "contrib"]}])
+}

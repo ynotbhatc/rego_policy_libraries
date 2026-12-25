@@ -81,11 +81,11 @@ test_optional_fields_may_be_absent if {
 	}
 }
 
-# an access policy list that names nothing does not scope the entry
+# an access policy list that names nothing does not scope the entry: its rows are unreadable evidence of 4.1.7
 test_access_entry_with_blank_policies_is_not_scoped if {
 	r := _report with input as object.union(_green, {"cis_eks": {"access_entries": [{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": [null, {}], "kubernetesGroups": [""]}]}})
 	some msg in r.violations
-	startswith(msg, "CIS EKS 4.1.7: access entries have no access policy")
+	startswith(msg, "CIS EKS 4.1.7: evidence invalid — access_entries[0].accessPolicies[0] names no policy ARN")
 }
 
 test_public_cidr_that_is_not_a_range if {
@@ -138,4 +138,29 @@ test_open_cidr_beside_every_companion if {
 test_unknown_subject_kind if {
 	r := _report with input as json.patch(_green, [{"op": "replace", "path": "/cis_eks/role_bindings/0/subjects/0/kind", "value": "serviceaccount"}])
 	_invalid(r, "4.1.5")
+}
+
+# a policy row without an ARN or a group that is not a name is not readable, even beside a row that scopes the entry
+test_access_entry_unreadable_scope_rows_are_findings if {
+	every entry in [
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": [{"policyArn": "unreadable"}], "kubernetesGroups": ["dev-readers"]},
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": [{"policyArn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"}], "kubernetesGroups": [null]},
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": [{}], "kubernetesGroups": ["dev-readers"]},
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": ["arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"], "kubernetesGroups": null},
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy", "kubernetesGroups": ["dev-readers"]},
+	] {
+		r := _report with input as object.union(_green, {"cis_eks": {"access_entries": [entry]}})
+		not r.compliant
+	}
+}
+
+test_access_entry_scoped_by_group_or_arn_passes if {
+	every entry in [
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": [], "kubernetesGroups": ["dev-readers"]},
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": ["arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"], "kubernetesGroups": []},
+		{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": ["arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"]},
+	] {
+		r := _report with input as object.union(_green, {"cis_eks": {"access_entries": [entry]}})
+		r.compliant
+	}
 }

@@ -71,6 +71,13 @@ test_kms_key_policy_without_bindings_passes_1_10 if not "1.10" in failing(patche
 
 test_bucket_without_policy_fails_5_1 if "5.1" in failing(patched([{"op": "remove", "path": "/storage_buckets/0/iam_policy"}]))
 
+# {} is not a getIamPolicy response (the API always returns the etag): it does not show the key or bucket is unshared
+test_kms_key_empty_policy_object_fails_1_10 if "1.10" in failing(patched([{"op": "replace", "path": "/kms_keys/0/iam_policy", "value": {}}]))
+
+test_bucket_empty_policy_object_fails_5_1 if "5.1" in failing(patched([{"op": "replace", "path": "/storage_buckets/0/iam_policy", "value": {}}]))
+
+test_bucket_policy_without_bindings_passes_5_1 if not "5.1" in failing(patched([{"op": "replace", "path": "/storage_buckets/0/iam_policy", "value": {"etag": "CAE="}}]))
+
 test_unnamed_instance_still_reported if "4.6" in failing(patched([
 	{"op": "remove", "path": "/compute_instances/0/name"},
 	{"op": "replace", "path": "/compute_instances/0/canIpForward", "value": true},

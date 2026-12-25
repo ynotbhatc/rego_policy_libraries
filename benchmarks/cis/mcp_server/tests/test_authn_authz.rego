@@ -220,3 +220,12 @@ test_pass_3_3_1_string_audience if {
 	count(authn_authz.violation) == 0 with input as inp
 	"3.3.1" in authn_authz.met with input as inp
 }
+
+# a blank server name names nothing: a blank discovered server does not match a blank approved one
+test_fail_3_3_2_blank_server_names_do_not_match if {
+	inp := json.patch(full_input, [
+		{"op": "replace", "path": "/cis_mcp_server/authn_authz/evidence/oauth_discovery/authorization_servers/0", "value": ""},
+		{"op": "replace", "path": "/cis_mcp_server/authn_authz/evidence/oauth_discovery/approved_authorization_servers/0", "value": ""},
+	])
+	not "3.3.2" in authn_authz.met with input as inp
+}

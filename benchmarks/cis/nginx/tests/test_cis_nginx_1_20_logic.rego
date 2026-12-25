@@ -111,3 +111,28 @@ test_absent_methods_and_modules_fail if {
 	_id_in(v, "5.1.2")
 	_id_in(v, "2.1.1")
 }
+
+# a profile list with an entry that is not a name may have named a profile: every profile applies (strictest), so a
+# webserver recommendation is still judged
+test_unreadable_profile_entry_selects_every_profile if {
+	every bad in [null, "", {}] {
+		inp := json.patch(g, [{"op": "replace", "path": "/nginx/profiles", "value": [bad, "proxy"]}])
+		r := pkg.compliance_report with input as inp
+		r.profiles == ["loadbalancer", "proxy", "webserver"]
+	}
+}
+
+test_named_profiles_still_select if {
+	r := pkg.compliance_report with input as json.patch(g, [{"op": "replace", "path": "/nginx/profiles", "value": ["proxy"]}])
+	r.profiles == ["proxy"]
+}
+
+# 2.2.1: a group entry that is not a name could be root or wheel: the evidence is not readable
+test_unreadable_user_group_is_not_a_pass if {
+	every bad in [null, "", {}] {
+		vs := pkg.violations with input as json.patch(g, [{"op": "replace", "path": "/nginx/user/groups/0", "value": bad}])
+		_id_in(vs, "2.2.1")
+	}
+	vs2 := pkg.violations with input as json.patch(g, [{"op": "add", "path": "/nginx/user/groups/-", "value": "www-data"}])
+	not _id_in(vs2, "2.2.1")
+}

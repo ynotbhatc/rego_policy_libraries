@@ -22,6 +22,7 @@ _cases := [
 	[sprintf("%s/feature-gates", [_gates]), [[""], [null], "APIPriorityAndFairness=false"], "1.2.7"],
 	[_args, [null, "x", [""], [null]], "1.4.2"],
 	["/openshift/apiserver/spec", [null, "x", [{"tlsSecurityProfile": {"type": "Old"}}]], "1.2.30"],
+	["/oauth/identity_providers/0", [null, "corporate-idp", {}], "3.1.1"],
 ]
 
 _cites(vs, id) if {
@@ -68,4 +69,21 @@ test_scc_capability_lists_must_be_sent if {
 	}
 	vs := b.violations with input as object.union(green, {"scc": {"items": [json.remove(scc, ["allowedCapabilities"])]}})
 	_cites(vs, "5.2.8")
+}
+
+# the operator always writes apiServerArguments: an empty object holds none of them, so the gates are not known
+test_empty_operator_arguments_are_not_collected if {
+	vs := b.violations with input as json.patch(green, [{"op": "replace", "path": _gates, "value": {}}])
+	_cites(vs, "1.2.7")
+	_cites(vs, "1.2.14")
+}
+
+# an identity provider names itself and its type; one without either is not a provider users sign in through
+test_identity_provider_without_name_or_type if {
+	every idp in [{"type": "OpenID"}, {"name": "corporate-idp"}, {"name": "", "type": "OpenID"}] {
+		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/oauth/identity_providers/0", "value": idp}])
+		_cites(vs, "3.1.1")
+	}
+	vs := b.violations with input as json.patch(green, [{"op": "add", "path": "/oauth/identity_providers/-", "value": {"name": "ldap", "type": "LDAP", "mappingMethod": "claim"}}])
+	not _cites(vs, "3.1.1")
 }

@@ -158,12 +158,41 @@ evidence_violations contains violation if {
 	violation := sprintf("CIS 3.6: evidence invalid — public_privileges is not an object (got %s)", [type_name(v)])
 }
 
+# a list that is sent must be a list (null included: a sent null is not the list left out), and each of its entries
+# names a privilege as the data dictionary prints it (DBA_SYS_PRIVS / DBA_TAB_PRIVS: upper case, "CREATE ANY TABLE"):
+# null, {}, "" or another spelling could have been one of the dangerous privileges, which are compared exactly
 evidence_violations contains violation if {
 	some key in ["dangerous_privileges", "granted_privileges"]
-	v := object.get(_doc, ["public_privileges", key], null)
-	v != null
-	not is_array(v)
-	violation := sprintf("CIS 3.6: evidence invalid — public_privileges.%s is not a list (got %s)", [key, type_name(v)])
+	pp := object.get(_doc, "public_privileges", null)
+	is_object(pp)
+	key in object.keys(pp)
+	not is_array(pp[key])
+	violation := sprintf("CIS 3.6: evidence invalid — public_privileges.%s is not a list (got %s)", [key, type_name(pp[key])])
+}
+
+evidence_violations contains violation if {
+	some key in ["dangerous_privileges", "granted_privileges"]
+	some i, priv in _priv_list(key)
+	not _privilege_name(priv)
+	violation := sprintf("CIS 3.6: evidence invalid — public_privileges.%s[%d] is not a privilege name (got %s)", [key, i, json.marshal(priv)])
+}
+
+_named(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_privilege_name(v) if {
+	is_string(v)
+	regex.match(`^[A-Z][A-Z0-9_$#]*( [A-Z0-9_$#]+)*$`, v)
+}
+
+# SYSDBA through a password is a finding (CIS 3.3): an account with SYSDBA must state how it authenticates
+evidence_violations contains violation if {
+	some account in _list("all_accounts")
+	account.sysdba_privilege == true
+	not _named(object.get(account, "authentication_type", null))
+	violation := sprintf("CIS 3.3: evidence missing — authentication_type of SYSDBA account '%s' not collected", [object.get(account, "account_name", "not collected")])
 }
 
 # A yes/no fact passes only as a boolean. "" for a boolean or an absent value (the plain finding), a note

@@ -70,8 +70,9 @@ weak_signature(alg) if {
 	contains(lower(alg), w)
 }
 
+# openssl prints an RSA-PSS key as rsassaPss: an RSA key, held to the RSA minimum
 weak_key(cert) if {
-	cert.key_type == "RSA"
+	cert.key_type in {"RSA", "rsassaPss"}
 	number_of(cert.key_bits) < 2048
 }
 
@@ -137,7 +138,7 @@ violations contains msg if {
 # Evidence missing: RSA/EC key strength cannot be judged without key_bits
 violations contains msg if {
 	some cert in input.certificates.system_certs
-	cert.key_type in {"RSA", "EC"}
+	cert.key_type in {"RSA", "rsassaPss", "EC"}
 	not number_of(object.get(cert, "key_bits", null))
 	msg := sprintf(
 		"NIST SC-13: evidence missing — Certificate '%v' has no key_bits",
@@ -146,6 +147,22 @@ violations contains msg if {
 }
 
 # ── Weak Keys ─────────────────────────────────────────────────────────────────
+
+# The key algorithm decides which strength rule applies. The collector names RSA, EC and DSA and passes any other
+# algorithm on as openssl prints it; one that is not a known public-key algorithm cannot be judged, so it is a
+# finding rather than a certificate that no strength rule reads.
+known_cert_key_types := {"RSA", "rsassaPss", "EC", "DSA", "ED25519", "ED448"}
+
+violations contains msg if {
+	some cert in input.certificates.system_certs
+	is_string(cert.key_type)
+	trim_space(cert.key_type) != ""
+	not cert.key_type in known_cert_key_types
+	msg := sprintf(
+		"NIST SC-13: evidence invalid — certificate '%v' key_type %s is not a known key algorithm (RSA, rsassaPss, EC, DSA, ED25519, ED448): its strength cannot be judged",
+		[object.get(cert, "subject", "unknown"), json.marshal(cert.key_type)],
+	)
+}
 
 violations contains msg if {
 	some cert in input.certificates.system_certs
@@ -158,7 +175,7 @@ violations contains msg if {
 
 violations contains msg if {
 	some cert in input.certificates.system_certs
-	cert.key_type in {"RSA", "EC"}
+	cert.key_type in {"RSA", "rsassaPss", "EC"}
 	not number_of(object.get(cert, "key_bits", 0))
 	msg := sprintf("NIST SC-13: evidence missing — certificate '%v' key_bits is not a number", [cert.subject])
 }

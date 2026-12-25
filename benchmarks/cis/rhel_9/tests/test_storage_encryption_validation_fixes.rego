@@ -88,3 +88,25 @@ test_storage_future_policy_is_not_judged_when_fips_is_not_required if {
 	vs := data.cis_rhel9.storage_encryption.violations with input as i
 	count([v | some v in vs; contains(v, "RHEL-09-215105")]) == 0
 }
+
+# fstab(5): a mount point is an absolute path, none or swap; other text cannot be told from /home and is a finding
+_with_mount(mp) := object.union(good, {"storage_encryption": {"data_encryption_required": true, "fstab_entries": [{"device": "/dev/mapper/luks-1", "mountpoint": mp, "encrypted": true}]}})
+
+test_storage_mountpoint_that_is_no_path_is_a_finding if {
+	every mp in ["banana", "home", "tmp"] {
+		some v in data.cis_rhel9.storage_encryption.violations with input as _with_mount(mp)
+		contains(v, "fstab_entries[0].mountpoint")
+	}
+}
+
+test_storage_mountpoint_paths_pass if {
+	every mp in ["/home", "/srv/data", "none", "swap", "/home/"] {
+		data.cis_rhel9.storage_encryption.compliant with input as _with_mount(mp)
+	}
+}
+
+test_storage_sensitive_mountpoint_with_trailing_slash_is_judged if {
+	doc := json.patch(_with_mount("/home/"), [{"op": "replace", "path": "/storage_encryption/fstab_entries/0/encrypted", "value": false}])
+	some v in data.cis_rhel9.storage_encryption.violations with input as doc
+	contains(v, "Sensitive mountpoint /home/")
+}

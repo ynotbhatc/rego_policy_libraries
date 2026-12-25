@@ -736,7 +736,7 @@ _named_locations_listed if {
 
 _trusted_ip_location(l) if {
 	l.is_trusted == true
-	count(_arr(l, ["ip_ranges"])) > 0
+	count([r | some r in _arr(l, ["ip_ranges"]); is_string(r); trim_space(r) != ""]) > 0
 }
 
 violation contains msg if {

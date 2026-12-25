@@ -582,6 +582,7 @@ default e_2_6 := false
 e_2_6 if {
 	is_object(input.esxi.services.ntpd)
 	is_array(input.esxi.ntp.servers)
+	every s in input.esxi.ntp.servers { is_string(s); trim_space(s) != ""}
 }
 
 _v_software_and_boot contains "2.6: evidence missing — esxi.{services.ntpd,ntp.servers} not collected" if {
@@ -609,6 +610,7 @@ default e_2_7 := false
 e_2_7 if {
 	is_object(input.esxi.services.ntpd)
 	is_array(input.esxi.ntp.servers)
+	every s in input.esxi.ntp.servers { is_string(s); trim_space(s) != ""}
 }
 
 _v_software_and_boot contains "2.7: evidence missing — esxi.{services.ntpd,ntp.servers} not collected" if {
