@@ -355,6 +355,23 @@ create := {"action": "create", "prior_state": null}
 delete_open := {"action": "delete", "prior_state": {"tags": {"protected": "false"}}}
 delete_closed := {"action": "delete", "prior_state": {"tags": {"protected": "true"}}}
 ''',
+    # H2 repaired: a delete needs a readable tag map. An update does not read prior_state, so a damaged prior_state on
+    # the update fixture is excused as scoped only because the delete fixture refuses the same damage.
+    "provider_ok/main.rego": '''
+package provider_ok.main
+import rego.v1
+deny contains "unknown action" if not object.get(input, "action", null) in {"update", "delete"}
+deny contains "tags unreadable" if { input.action == "delete"; not is_object(object.get(input, ["prior_state", "tags"], null)) }
+deny contains "protected" if { input.action == "delete"; object.get(input.prior_state.tags, "protected", "false") != "false" }
+compliance_report := {"compliant": count(deny) == 0, "violations": [d | some d in deny]}
+''',
+    "provider_ok/tests/test_main.rego": '''
+package provider_ok.main_test
+import rego.v1
+allowed_update := {"action": "update", "prior_state": {"tags": {"protected": "false"}}}   # first: the primary fixture
+delete_open := {"action": "delete", "prior_state": {"tags": {"protected": "false"}}}
+delete_closed := {"action": "delete", "prior_state": {"tags": {"protected": "true"}}}
+''',
     # H5: `not input.x` is false for null; H6: a missing list reads as an empty one; H7: a null row is skipped
     "host/main.rego": '''
 package host.main
@@ -426,7 +443,8 @@ class HoleTest(unittest.TestCase):
             f = root / "lib" / name
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(text)
-        cls.r = run_harness(root, ["lib"], ["provider/main/compliance_report", "host/main/compliance_report",
+        cls.r = run_harness(root, ["lib"], ["provider/main/compliance_report", "provider_ok/main/compliance_report",
+                                            "host/main/compliance_report",
                                             "host_ok/main/compliance_report"])
 
     @classmethod
@@ -446,6 +464,14 @@ class HoleTest(unittest.TestCase):
         self.assertLessEqual({"drop:prior_state", "null:prior_state", "text:prior_state", "null:prior_state.tags"}, got)
         self.assertIn("depends", next(v for (p, c), v in self.r.failures.items()
                                       if p == "provider.main" and c.startswith("null:prior_state@")))
+
+    def test_h2_repaired_the_update_fixture_is_scoped_by_the_delete(self):
+        h2 = {"drop:prior_state", "null:prior_state", "text:prior_state"}
+        self.assertFalse(h2 & ids(self.r.failures, "provider_ok.main"))
+        for c in h2:
+            why = self.r.excused[("provider_ok.main", c)]
+            self.assertRegex(why, r"^scoped: .*\.delete_open depends on it and fails this mutation$", c)
+        self.assertLessEqual(h2, ids(self.r.failures, "provider.main"))   # the same cases on the vulnerable copy
 
     def test_h5_h6_h7_null_missing_and_unreadable_rows(self):
         got = ids(self.r.failures, "host.main")
@@ -523,10 +549,11 @@ def choose(expression, event):
 
 @unittest.skipUnless(HAVE_OPA, "needs OPA")
 class LibraryTest(unittest.TestCase):
-    """The inputs of findings H1, H2, H5, H6 and H7 of the review of bd70e8ff, on the modules they were found in."""
+    """The inputs of findings H1, H5, H6 and H7 of the review of bd70e8ff, on the modules they were found in. H2 is not
+    here: on the repaired provider gate an update fixture does not read prior_state and its cases are scoped by a delete
+    fixture that refuses them; HoleTest proves that on a repaired copy and the report on the vulnerable one."""
     WANT = {
         "corporate.git_approval/decision": {"empty", "null:changed_files", "drop:changed_files", "empty:changed_files[0]"},
-        "provider_change.main": {"null:prior_state", "drop:prior_state", "text:prior_state", "text:prior_state.tags_all"},
         "cis_debian_11": {"null:mount_options.mounts", "null:required_partitions.partitions",
                                "null:disabled_filesystem_modules.modules", "null:sticky_bit_check.world_writable_dirs",
                                "null:ssh_private_keys.analysis"},
@@ -536,7 +563,7 @@ class LibraryTest(unittest.TestCase):
         "fisma.main": {"null:fisma.categorize.information_types[0]",
                        "null:fisma.categorize.information_types[0].availability_impact"},
     }
-    TREES = ["enforcement/git", "enforcement/provider", "benchmarks/cis/debian_11", "benchmarks/cis/oci",
+    TREES = ["enforcement/git", "benchmarks/cis/debian_11", "benchmarks/cis/oci",
              "frameworks/critical_infrastructure/iec_62443", "frameworks/federal/cmmc", "frameworks/federal/fisma"]
 
     @classmethod

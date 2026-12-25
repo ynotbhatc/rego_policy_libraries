@@ -123,3 +123,44 @@ test_exemption_flags_must_be_boolean_true if {
 	"Permissions: Workflow grants 'packages: write' without attestation workflow justification" in absent
 	"Permissions: Job 'build' does not define explicit permissions (inherits workflow-level — should be explicit)" in absent
 }
+
+# 2026-12-23: a step with neither uses nor run, and permissions that are not a grant GitHub reads, are refused.
+_patched(ops) := json.patch(pipeline_pass, ops)
+
+test_step_without_uses_or_run_is_refused if {
+	every step in [{}, {"name": "checkout"}, {"name": "x", "with": {"a": 1}}] {
+		r := pipeline.compliance_report with input as _patched([{"op": "replace", "path": "/jobs/build/steps/0", "value": step}])
+		r.compliant == false
+		"Evidence: job 'build' step 0 has neither uses nor run — the step was not evaluated" in r.violations
+	}
+}
+
+test_permissions_that_are_not_a_grant_are_refused if {
+	every bad in ["unreadable", "read", ["contents"], 7, true] {
+		r := pipeline.compliance_report with input as _patched([{"op": "replace", "path": "/permissions", "value": bad}])
+		r.compliant == false
+		sprintf("Evidence: permissions of the workflow is not read-all, write-all or a mapping of scopes (got %s) — the grant was not evaluated", [type_name(bad)]) in r.violations
+		j := pipeline.compliance_report with input as _patched([{"op": "add", "path": "/jobs/build/permissions", "value": bad}])
+		sprintf("Evidence: permissions of job 'build' is not read-all, write-all or a mapping of scopes (got %s) — the grant was not evaluated", [type_name(bad)]) in j.violations
+	}
+	every level in [null, "admin", "", true, ["read"]] {
+		r := pipeline.compliance_report with input as _patched([{"op": "replace", "path": "/permissions/contents", "value": level}])
+		r.compliant == false
+		"Evidence: permissions of the workflow: contents is not read, write or none — the grant was not evaluated" in r.violations
+	}
+}
+
+# GitHub sets every scope a permissions mapping leaves out to none, and `{}` grants nothing: both are valid.
+test_permissions_that_github_reads_are_allowed if {
+	every ops in [
+		[{"op": "remove", "path": "/permissions/contents"}],
+		[{"op": "replace", "path": "/permissions", "value": {}}],
+		[{"op": "replace", "path": "/permissions", "value": {"contents": "none", "packages": "write", "id-token": "write"}}],
+		[{"op": "replace", "path": "/permissions", "value": "read-all"}],
+		[{"op": "add", "path": "/jobs/build/permissions", "value": {}}],
+		[{"op": "add", "path": "/jobs/build/permissions", "value": null}],
+	] {
+		r := pipeline.compliance_report with input as _patched(ops)
+		r.compliant == true
+	}
+}

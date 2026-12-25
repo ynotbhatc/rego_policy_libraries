@@ -164,6 +164,10 @@ good_practice contains msg if {
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
 _good_practice_conditions contains ["Good practice (not a requirement of the regulation)", ["authorised_representative", "manufacturer_breaching_cra"]] if input.authorised_representative.appointed == true
 
+# Whether a representative was appointed switches Art.18(1) to (3) on for a manufacturer outside the Union. Appointing
+# one is optional (good practice, above), but the fact must be stated: unread, it would skip every mandate check.
+_conditions contains ["CRA Art.18(1)", ["authorised_representative", "appointed"]] if input.authorised_representative.manufacturer_outside_eu == true
+
 _conditions contains ["CRA Art.18(2)", ["authorised_representative", "tasks", "essential_requirements_delegated"]] if input.authorised_representative.appointed == true
 
 # the facts that switch a good-practice check on; an unreadable value is reported in `good_practice_applicability`

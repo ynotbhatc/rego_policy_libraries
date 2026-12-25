@@ -273,12 +273,13 @@ violations contains msg if {
 }
 
 # The field each detection matches on must be there: an item without it was not searched. A process is matched on its
-# name and its command line (a renamed miner shows only there); send "" for a kernel thread, which has none.
+# name and its command line (a renamed miner shows only there); send "" for a kernel thread, which has none. A service
+# is matched the same way on its name and its ExecStart; send "" for a unit that has no ExecStart.
 required_fields := {
 	"running_processes": {"name", "cmdline"},
 	"installed_packages": {"name"},
 	"network_connections": {"remote_host", "remote_port"},
-	"systemd_services": {"name"},
+	"systemd_services": {"name", "exec_start"},
 	"cron_jobs": {"command"},
 	"suspicious_files": {"path"},
 }

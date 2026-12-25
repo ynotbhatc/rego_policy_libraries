@@ -43,7 +43,7 @@ test_decision_has_exactly_the_contract_keys if {
 	object.keys(d) == {"allow", "reasons", "policy_version", "evaluated_rules"}
 	is_boolean(d.allow)
 	is_array(d.reasons)
-	d.policy_version == "1.2.0"
+	d.policy_version == "1.3.0"
 	is_number(d.evaluated_rules)
 }
 
