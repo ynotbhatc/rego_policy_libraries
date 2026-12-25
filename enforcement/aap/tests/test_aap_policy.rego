@@ -11,6 +11,7 @@ import rego.v1
 _base_input := {
 	"id": 4242,
 	"name": "PROD-web - Deploy",
+	"launch_type": "manual",
 	"created": "2026-07-28T23:00:00Z",
 	"created_by": {"id": 7, "username": "alice", "is_superuser": false, "teams": ["app-team"]},
 	"credentials": [{"id": 5, "name": "prod-ssh", "organization": 1, "managed": false, "kind": "ssh"}],
@@ -377,7 +378,7 @@ test_ssh_scheme_checked_against_allowlist_when_https_not_required if {
 }
 
 test_https_url_still_allowed if {
-	r := policy.source_control with input as {"project": {"scm_url": "https://github.com/org/repo.git", "scm_branch": "main"}}
+	r := policy.source_control with input as {"launch_type": "manual", "created_by": {"username": "a", "is_superuser": false}, "project": {"scm_url": "https://github.com/org/repo.git", "scm_branch": "main"}}
 		with data.aac.aap.config.source_control as {"require_https": true, "allowed_repos": ["github.com/org/*"]}
 	r.allowed == true
 }

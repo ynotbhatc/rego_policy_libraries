@@ -142,16 +142,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-26.9-Article-27",
-      "title": "Fundamental Rights Impact Assessment (FRIA) not conducted before deploying high-risk AI system in public or private sector context",
+      "id": "eu_ai_act-Article-27-1",
+      "title": "Fundamental Rights Impact Assessment (FRIA) not conducted before deploying a high-risk AI system by a body governed by public law, a private entity providing public services, or a deployer of an Annex",
       "props": [
        {
         "name": "label",
-        "value": "Article 26.9 / Article 27"
+        "value": "Article 27(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 26.9 / Article 27"
+        "value": "Article 27(1)"
        },
        {
         "name": "rego-package",
@@ -167,21 +167,21 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-26.9-Article-27_stmt",
+        "id": "eu_ai_act-Article-27-1_stmt",
         "name": "statement",
-        "prose": "Fundamental Rights Impact Assessment (FRIA) not conducted before deploying high-risk AI system in public or private sector context"
+        "prose": "Fundamental Rights Impact Assessment (FRIA) not conducted before deploying a high-risk AI system by a body governed by public law, a private entity providing public services, or a deployer of an Annex III point 5(b) or 5(c) system"
        },
        {
-        "id": "eu_ai_act-Article-26.9-Article-27_obj.1",
+        "id": "eu_ai_act-Article-27-1_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing — deployer.high_risk_public_or_private_sector not collected; FRIA applicability undetermined"
+        "prose": "evidence missing — deployer.high_risk_public_or_private_sector (public-law body, private entity providing public services, or Annex III 5(b)/(c) deployer) not collected; FRIA applicability undetermined"
        }
       ],
       "class": "governance"
      },
      {
       "id": "eu_ai_act-Article-26.8",
-      "title": "Deployer's use of Annex III high-risk AI system not registered in the EU database for high-risk AI systems",
+      "title": "Deployer that is a public authority or Union body has not registered its use of an Annex III high-risk AI system in the EU database (Article 49)",
       "props": [
        {
         "name": "label",
@@ -207,10 +207,15 @@
        {
         "id": "eu_ai_act-Article-26.8_stmt",
         "name": "statement",
-        "prose": "Deployer's use of Annex III high-risk AI system not registered in the EU database for high-risk AI systems"
+        "prose": "Deployer that is a public authority or Union body has not registered its use of an Annex III high-risk AI system in the EU database (Article 49)"
        },
        {
         "id": "eu_ai_act-Article-26.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — deployer.public_authority_or_union_body not collected; EU database registration applicability undetermined"
+       },
+       {
+        "id": "eu_ai_act-Article-26.8_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — deployer.annex_iii_use_case not collected; EU database registration applicability undetermined"
        }
@@ -251,16 +256,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-26.5",
+      "id": "eu_ai_act-Article-26.4",
       "title": "Deployer has not verified that input data is relevant and sufficiently representative for the intended purpose of the high-risk AI system",
       "props": [
        {
         "name": "label",
-        "value": "Article 26.5"
+        "value": "Article 26.4"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 26.5"
+        "value": "Article 26.4"
        },
        {
         "name": "rego-package",
@@ -276,7 +281,7 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-26.5_stmt",
+        "id": "eu_ai_act-Article-26.4_stmt",
         "name": "statement",
         "prose": "Deployer has not verified that input data is relevant and sufficiently representative for the intended purpose of the high-risk AI system"
        }
@@ -342,16 +347,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-28",
+      "id": "eu_ai_act-Article-25-1",
       "title": "Deployer has substantially modified a high-risk AI system but has not assumed full provider obligations; substantial modification triggers all Article 16 and 17 requirements",
       "props": [
        {
         "name": "label",
-        "value": "Article 28"
+        "value": "Article 25(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 28"
+        "value": "Article 25(1)"
        },
        {
         "name": "rego-package",
@@ -367,17 +372,17 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-28_stmt",
+        "id": "eu_ai_act-Article-25-1_stmt",
         "name": "statement",
         "prose": "Deployer has substantially modified a high-risk AI system but has not assumed full provider obligations; substantial modification triggers all Article 16 and 17 requirements"
        },
        {
-        "id": "eu_ai_act-Article-28_obj.1",
+        "id": "eu_ai_act-Article-25-1_obj.1",
         "name": "assessment-objective",
         "prose": "Deployer has placed high-risk AI system on market under own name or trademark without assuming provider obligations; this constitutes acting as a provider"
        },
        {
-        "id": "eu_ai_act-Article-28_obj.2",
+        "id": "eu_ai_act-Article-25-1_obj.2",
         "name": "assessment-objective",
         "prose": "Deployer acting as provider has not conducted a new conformity assessment after substantially modifying the high-risk AI system"
        }
@@ -417,27 +422,55 @@
        {
         "id": "eu_ai_act-Article-72_obj.1",
         "name": "assessment-objective",
-        "prose": "Post-market monitoring plan does not address required elements specified in Annex VII of the EU AI Act"
+        "prose": "Serious incidents involving the high-risk AI system not reported to national competent authority without undue delay upon discovery"
        },
        {
         "id": "eu_ai_act-Article-72_obj.2",
         "name": "assessment-objective",
-        "prose": "Serious incidents involving the high-risk AI system not reported to national competent authority without undue delay upon discovery"
+        "prose": "Near-miss events (incidents that did not cause harm but could have) not tracked and analyzed as part of post-market monitoring"
        },
        {
         "id": "eu_ai_act-Article-72_obj.3",
         "name": "assessment-objective",
-        "prose": "Near-miss events (incidents that did not cause harm but could have) not tracked and analyzed as part of post-market monitoring"
+        "prose": "Performance metrics required by the post-market monitoring plan not systematically collected from deployed high-risk AI systems"
        },
        {
         "id": "eu_ai_act-Article-72_obj.4",
         "name": "assessment-objective",
-        "prose": "Performance metrics required by the post-market monitoring plan not systematically collected from deployed high-risk AI systems"
+        "prose": "Corrective actions not taken when post-market monitoring data indicates the AI system no longer meets applicable requirements"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-Article-72-3",
+      "title": "Post-market monitoring plan does not follow the template the Commission sets by implementing act (Annex VII is conformity assessment, not the plan)",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 72(3)"
        },
        {
-        "id": "eu_ai_act-Article-72_obj.5",
-        "name": "assessment-objective",
-        "prose": "Corrective actions not taken when post-market monitoring data indicates the AI system no longer meets applicable requirements"
+        "name": "alt-identifier",
+        "value": "Article 72(3)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ac558b42-5213-53c0-be1f-5d214605ddc9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-72-3_stmt",
+        "name": "statement",
+        "prose": "Post-market monitoring plan does not follow the template the Commission sets by implementing act (Annex VII is conformity assessment, not the plan)"
        }
       ],
       "class": "governance"
@@ -999,41 +1032,8 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-55.1-b",
-      "title": "Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay",
-      "props": [
-       {
-        "name": "label",
-        "value": "Article 55.1(b)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "Article 55.1(b)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "eu_ai_act.gpai"
-       }
-      ],
-      "links": [
-       {
-        "href": "#963f3355-83ad-5a24-b77e-20149ae1dc1f",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "eu_ai_act-Article-55.1-b_stmt",
-        "name": "statement",
-        "prose": "Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay"
-       }
-      ],
-      "class": "governance"
-     },
-     {
       "id": "eu_ai_act-Article-55.1-c",
-      "title": "Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model",
+      "title": "Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay",
       "props": [
        {
         "name": "label",
@@ -1059,19 +1059,14 @@
        {
         "id": "eu_ai_act-Article-55.1-c_stmt",
         "name": "statement",
-        "prose": "Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model"
-       },
-       {
-        "id": "eu_ai_act-Article-55.1-c_obj.1",
-        "name": "assessment-objective",
-        "prose": "Physical and logical access controls to protect model weights, parameters, and infrastructure not implemented for systemic-risk GPAI model"
+        "prose": "Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay"
        }
       ],
       "class": "governance"
      },
      {
       "id": "eu_ai_act-Article-55.1-d",
-      "title": "Energy efficiency reporting not provided to the European Commission for systemic-risk GPAI model; power consumption data must be disclosed",
+      "title": "Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model",
       "props": [
        {
         "name": "label",
@@ -1097,22 +1092,27 @@
        {
         "id": "eu_ai_act-Article-55.1-d_stmt",
         "name": "statement",
-        "prose": "Energy efficiency reporting not provided to the European Commission for systemic-risk GPAI model; power consumption data must be disclosed"
+        "prose": "Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model"
+       },
+       {
+        "id": "eu_ai_act-Article-55.1-d_obj.1",
+        "name": "assessment-objective",
+        "prose": "Physical and logical access controls to protect model weights, parameters, and infrastructure not implemented for systemic-risk GPAI model"
        }
       ],
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-55",
-      "title": "Systemic risk mitigation measures not documented; providers of systemic-risk GPAI models must maintain records of identified risks and mitigation actions",
+      "id": "eu_ai_act-Article-53.1-a-and-Annex-XI-section-2",
+      "title": "Known or estimated energy consumption of the model not documented in the technical documentation for the AI Office (not an Article 55 obligation)",
       "props": [
        {
         "name": "label",
-        "value": "Article 55"
+        "value": "Article 53.1(a) and Annex XI section 2"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 55"
+        "value": "Article 53.1(a) and Annex XI section 2"
        },
        {
         "name": "rego-package",
@@ -1128,7 +1128,40 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-55_stmt",
+        "id": "eu_ai_act-Article-53.1-a-and-Annex-XI-section-2_stmt",
+        "name": "statement",
+        "prose": "Known or estimated energy consumption of the model not documented in the technical documentation for the AI Office (not an Article 55 obligation)"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-Article-55.1-b",
+      "title": "Systemic risk mitigation measures not documented; providers of systemic-risk GPAI models must maintain records of identified risks and mitigation actions",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 55.1(b)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Article 55.1(b)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.gpai"
+       }
+      ],
+      "links": [
+       {
+        "href": "#963f3355-83ad-5a24-b77e-20149ae1dc1f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-55.1-b_stmt",
         "name": "statement",
         "prose": "Systemic risk mitigation measures not documented; providers of systemic-risk GPAI models must maintain records of identified risks and mitigation actions"
        }
@@ -2968,56 +3001,8 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-50.2",
-      "title": "Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it",
-      "props": [
-       {
-        "name": "label",
-        "value": "Article 50.2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "Article 50.2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "eu_ai_act.transparency"
-       }
-      ],
-      "links": [
-       {
-        "href": "#2bc76739-d446-5223-ae2d-4867e44d3f33",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "eu_ai_act-Article-50.2_stmt",
-        "name": "statement",
-        "prose": "Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it"
-       },
-       {
-        "id": "eu_ai_act-Article-50.2_obj.1",
-        "name": "assessment-objective",
-        "prose": "Emotion recognition system processes personal data without compliance with applicable data protection requirements including GDPR"
-       },
-       {
-        "id": "eu_ai_act-Article-50.2_obj.2",
-        "name": "assessment-objective",
-        "prose": "GDPR consent not obtained from individuals before processing their biometric or emotional state data"
-       },
-       {
-        "id": "eu_ai_act-Article-50.2_obj.3",
-        "name": "assessment-objective",
-        "prose": "Persons subject to biometric categorization system not notified of the categorization and its basis"
-       }
-      ],
-      "class": "governance"
-     },
-     {
       "id": "eu_ai_act-Article-50.3",
-      "title": "AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required",
+      "title": "Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it",
       "props": [
        {
         "name": "label",
@@ -3043,34 +3028,29 @@
        {
         "id": "eu_ai_act-Article-50.3_stmt",
         "name": "statement",
-        "prose": "AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required"
+        "prose": "Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it"
        },
        {
         "id": "eu_ai_act-Article-50.3_obj.1",
         "name": "assessment-objective",
-        "prose": "AI-generated or AI-manipulated audio content not labeled as artificially generated or manipulated"
+        "prose": "Emotion recognition system processes personal data without compliance with applicable data protection requirements including GDPR"
        },
        {
         "id": "eu_ai_act-Article-50.3_obj.2",
         "name": "assessment-objective",
-        "prose": "AI-generated or AI-manipulated video content not labeled as artificially generated or manipulated"
+        "prose": "consent is stated as the GDPR lawful basis for processing biometric or emotional state data but was not obtained (Art 50(3) requires processing in accordance with Regulation (EU) 2016/679; consent is one lawful basis, not the only one)"
        },
        {
         "id": "eu_ai_act-Article-50.3_obj.3",
         "name": "assessment-objective",
-        "prose": "AI-generated content disclosure not embedded as machine-readable metadata; technical labeling in content format is required in addition to human-visible labeling"
-       },
-       {
-        "id": "eu_ai_act-Article-50.3_obj.4",
-        "name": "assessment-objective",
-        "prose": "Legitimate purpose exception (satire, art, clearly fictional) for deep fake disclosure claimed but not documented"
+        "prose": "Persons subject to biometric categorization system not notified of the categorization and its basis"
        }
       ],
       "class": "governance"
      },
      {
       "id": "eu_ai_act-Article-50.4",
-      "title": "AI-generated text on matters of public interest not labeled as AI-generated; labeling is required unless human editorial responsibility has been assumed",
+      "title": "AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required",
       "props": [
        {
         "name": "label",
@@ -3096,17 +3076,70 @@
        {
         "id": "eu_ai_act-Article-50.4_stmt",
         "name": "statement",
-        "prose": "AI-generated text on matters of public interest not labeled as AI-generated; labeling is required unless human editorial responsibility has been assumed"
+        "prose": "AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required"
        },
        {
         "id": "eu_ai_act-Article-50.4_obj.1",
         "name": "assessment-objective",
-        "prose": "Human editorial responsibility exception claimed for AI-generated public interest text but editorial review process is not documented"
+        "prose": "AI-generated or AI-manipulated audio content not labeled as artificially generated or manipulated"
        },
        {
         "id": "eu_ai_act-Article-50.4_obj.2",
         "name": "assessment-objective",
+        "prose": "AI-generated or AI-manipulated video content not labeled as artificially generated or manipulated"
+       },
+       {
+        "id": "eu_ai_act-Article-50.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "Legitimate purpose exception (satire, art, clearly fictional) for deep fake disclosure claimed but not documented"
+       },
+       {
+        "id": "eu_ai_act-Article-50.4_obj.4",
+        "name": "assessment-objective",
+        "prose": "AI-generated text on matters of public interest not labeled as AI-generated; labeling is required unless human editorial responsibility has been assumed"
+       },
+       {
+        "id": "eu_ai_act-Article-50.4_obj.5",
+        "name": "assessment-objective",
+        "prose": "Human editorial responsibility exception claimed for AI-generated public interest text but editorial review process is not documented"
+       },
+       {
+        "id": "eu_ai_act-Article-50.4_obj.6",
+        "name": "assessment-objective",
         "prose": "Format of AI-generated text disclosure does not meet requirements; disclosure must be clear, prominent, and distinguishable from the content"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-Article-50.2",
+      "title": "AI-generated content disclosure not embedded as machine-readable metadata (a provider duty: synthetic output marked in a machine-readable format and detectable as artificially generated)",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 50.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Article 50.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.transparency"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2bc76739-d446-5223-ae2d-4867e44d3f33",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-50.2_stmt",
+        "name": "statement",
+        "prose": "AI-generated content disclosure not embedded as machine-readable metadata (a provider duty: synthetic output marked in a machine-readable format and detectable as artificially generated)"
        }
       ],
       "class": "governance"

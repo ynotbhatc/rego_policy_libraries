@@ -74,15 +74,28 @@ adequacy_decision if {
 	destinations := input.gdpr.transfers.destination_countries
 	count(destinations) > 0
 	every c in destinations {
-		c in adequacy_countries
+		_adequate_destination(c)
 	}
 }
 
-# Countries with current adequacy decisions (EDPB maintained list)
+# Canada's decision covers commercial organisations (PIPEDA) only: a Canadian destination is adequate only when
+# the collector states that the recipients there are commercial organisations.
+_adequate_destination(c) if {
+	c in adequacy_countries
+	c != "Canada"
+}
+
+_adequate_destination("Canada") if input.gdpr.transfers.adequacy.canada_recipients_commercial == true
+
+# Countries and organisations with current adequacy decisions (Commission list, checked 2026-12-25: Brazil,
+# decision of 26 January 2026, and the European Patent Organisation added; Canada for commercial
+# organisations only, see _adequate_destination).
 adequacy_countries := {
 	"Andorra",
 	"Argentina",
+	"Brazil",
 	"Canada",
+	"European Patent Organisation",
 	"Faroe Islands",
 	"Guernsey",
 	"Isle of Man",
@@ -221,7 +234,19 @@ data_subjects_informed_of_transfers if {
 
 default compliant := false
 
+# Chapter V applies only "where personal data are transferred" (Art. 44). The condition is the same fact the
+# core module reads, input.gdpr.international_transfers.occur, stated as a boolean: false is not applicable
+# and compliant; absent or not a boolean is evidence missing and not compliant (validation 2026-12-25).
+default applicability := "evidence_missing"
+
+applicability := "applicable" if input.gdpr.international_transfers.occur == true
+
+applicability := "not_applicable" if input.gdpr.international_transfers.occur == false
+
+compliant if applicability == "not_applicable"
+
 compliant if {
+	applicability == "applicable"
 	transfer_principles
 	transfer_inventory
 	data_subjects_informed_of_transfers
@@ -255,6 +280,7 @@ transfer_mechanism_in_place if {
 report := {
 	"standard": "GDPR Chapter V — International Data Transfers",
 	"compliant": compliant,
+	"applicability": applicability,
 	"transfer_principles": transfer_principles,
 	"mechanisms": {
 		"adequacy_decision": adequacy_decision,

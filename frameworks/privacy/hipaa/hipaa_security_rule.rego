@@ -147,7 +147,7 @@ specifications_table := [
 	{"id": "164.308(a)(3)(ii)(B)", "section": "164.308", "status": "addressable", "parent": "164.308(a)(3)(i)", "gate": "", "title": "Workforce clearance procedure", "nist_800_66_r2": ["5.1.3.4"]},
 	{"id": "164.308(a)(3)(ii)(C)", "section": "164.308", "status": "addressable", "parent": "164.308(a)(3)(i)", "gate": "", "title": "Termination procedures", "nist_800_66_r2": ["5.1.3.5"]},
 	{"id": "164.308(a)(4)(i)", "section": "164.308", "status": "standard", "parent": "", "gate": "", "title": "Information access management", "nist_800_66_r2": ["5.1.4"], "key_activities": 4},
-	{"id": "164.308(a)(4)(ii)(A)", "section": "164.308", "status": "required", "parent": "164.308(a)(4)(i)", "gate": "", "title": "Isolating health care clearinghouse functions", "nist_800_66_r2": ["5.1.4.1"]},
+	{"id": "164.308(a)(4)(ii)(A)", "section": "164.308", "status": "required", "parent": "164.308(a)(4)(i)", "gate": "health_care_clearinghouse", "title": "Isolating health care clearinghouse functions", "nist_800_66_r2": ["5.1.4.1"]},
 	{"id": "164.308(a)(4)(ii)(B)", "section": "164.308", "status": "addressable", "parent": "164.308(a)(4)(i)", "gate": "", "title": "Access authorization", "nist_800_66_r2": ["5.1.4.2"]},
 	{"id": "164.308(a)(4)(ii)(C)", "section": "164.308", "status": "addressable", "parent": "164.308(a)(4)(i)", "gate": "", "title": "Access establishment and modification", "nist_800_66_r2": ["5.1.4.3"]},
 	{"id": "164.308(a)(5)(i)", "section": "164.308", "status": "standard", "parent": "", "gate": "", "title": "Security awareness and training", "nist_800_66_r2": ["5.1.5"], "key_activities": 7},

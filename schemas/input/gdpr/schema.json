@@ -1443,6 +1443,15 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
+      "adequacy_decision": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "covers_all_destinations": {
+         "description": "Read in gdpr_compliance.rego."
+        }
+       }
+      },
       "adequacy_decision_or_safeguards": {
        "description": "Read in gdpr_compliance.rego.",
        "type": "boolean",
@@ -1480,7 +1489,7 @@
        }
       },
       "occur": {
-       "description": "Read in gdpr_compliance.rego.",
+       "description": "Read in gdpr_compliance.rego, gdpr_data_transfers.rego.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
@@ -1585,6 +1594,14 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
+      "consent_relied_on": {
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "documented": {
        "description": "Read in gdpr_compliance.rego.",
        "type": "boolean",
@@ -2192,7 +2209,7 @@
        "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_compliance.rego.",
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
          "x-type-source": "fixture",
          "examples": [
@@ -2637,6 +2654,9 @@
         }
        }
       },
+      "art9_2_condition": {
+       "description": "Read in gdpr_compliance.rego."
+      },
       "dpia": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -2658,6 +2678,9 @@
        "examples": [
         true
        ]
+      },
+      "large_scale": {
+       "description": "Read in gdpr_compliance.rego."
       },
       "legal_basis": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -2816,7 +2839,7 @@
        "type": "object",
        "properties": {
         "process_defined": {
-         "description": "Read in gdpr_compliance.rego.",
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
          "x-type-source": "fixture",
          "examples": [
@@ -2893,6 +2916,9 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
+        "assessed_not_appropriate": {
+         "description": "Read in gdpr_compliance.rego."
+        },
         "implemented": {
          "description": "Read in gdpr_compliance.rego.",
          "type": "boolean",
@@ -2963,6 +2989,9 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
+        "canada_recipients_commercial": {
+         "description": "Read in gdpr_data_transfers.rego."
+        },
         "countries_verified": {
          "description": "Read in gdpr_data_transfers.rego.",
          "type": "boolean",
@@ -3988,6 +4017,8 @@
   "gdpr.dpo.resources",
   "gdpr.dpo.resources.adequate",
   "gdpr.international_transfers",
+  "gdpr.international_transfers.adequacy_decision",
+  "gdpr.international_transfers.adequacy_decision.covers_all_destinations",
   "gdpr.international_transfers.adequacy_decision_or_safeguards",
   "gdpr.international_transfers.data_subjects",
   "gdpr.international_transfers.data_subjects.informed",
@@ -4008,6 +4039,7 @@
   "gdpr.joint_controllers.responsibilities",
   "gdpr.joint_controllers.responsibilities.defined",
   "gdpr.lawful_basis",
+  "gdpr.lawful_basis.consent_relied_on",
   "gdpr.lawful_basis.documented",
   "gdpr.lawful_basis.recorded_per_processing_activity",
   "gdpr.lawful_basis.reviewed_regularly",
@@ -4157,9 +4189,11 @@
   "gdpr.special_category_data",
   "gdpr.special_category_data.additional_safeguards",
   "gdpr.special_category_data.additional_safeguards.implemented",
+  "gdpr.special_category_data.art9_2_condition",
   "gdpr.special_category_data.dpia",
   "gdpr.special_category_data.dpia.conducted",
   "gdpr.special_category_data.explicit_consent",
+  "gdpr.special_category_data.large_scale",
   "gdpr.special_category_data.legal_basis",
   "gdpr.special_category_data.legal_basis.documented",
   "gdpr.special_category_data.processed",
@@ -4194,6 +4228,7 @@
   "gdpr.technical_measures.integrity",
   "gdpr.technical_measures.integrity.checksums_or_signatures",
   "gdpr.technical_measures.pseudonymisation",
+  "gdpr.technical_measures.pseudonymisation.assessed_not_appropriate",
   "gdpr.technical_measures.pseudonymisation.implemented",
   "gdpr.technical_measures.resilience",
   "gdpr.technical_measures.resilience.systems_resilient",
@@ -4204,6 +4239,7 @@
   "gdpr.technical_measures.testing.regular_security_testing",
   "gdpr.transfers",
   "gdpr.transfers.adequacy",
+  "gdpr.transfers.adequacy.canada_recipients_commercial",
   "gdpr.transfers.adequacy.countries_verified",
   "gdpr.transfers.adequacy.list_current",
   "gdpr.transfers.adequacy.monitoring",

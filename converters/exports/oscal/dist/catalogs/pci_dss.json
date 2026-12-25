@@ -1798,7 +1798,7 @@
      },
      {
       "id": "pci_dss-pci_dss.data_protection.requirement_3-23",
-      "title": "key distribution secure",
+      "title": "pan rendered unreadable",
       "props": [
        {
         "name": "label",
@@ -1824,14 +1824,14 @@
        {
         "id": "pci_dss-pci_dss.data_protection.requirement_3-23_stmt",
         "name": "statement",
-        "prose": "key distribution secure"
+        "prose": "pan rendered unreadable"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.data_protection.requirement_3-24",
-      "title": "key generation standards",
+      "title": "key distribution secure",
       "props": [
        {
         "name": "label",
@@ -1857,14 +1857,14 @@
        {
         "id": "pci_dss-pci_dss.data_protection.requirement_3-24_stmt",
         "name": "statement",
-        "prose": "key generation standards"
+        "prose": "key distribution secure"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.data_protection.requirement_3-25",
-      "title": "key management policies",
+      "title": "key generation standards",
       "props": [
        {
         "name": "label",
@@ -1890,14 +1890,14 @@
        {
         "id": "pci_dss-pci_dss.data_protection.requirement_3-25_stmt",
         "name": "statement",
-        "prose": "key management policies"
+        "prose": "key generation standards"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.data_protection.requirement_3-26",
-      "title": "key storage protected",
+      "title": "key management policies",
       "props": [
        {
         "name": "label",
@@ -1923,14 +1923,14 @@
        {
         "id": "pci_dss-pci_dss.data_protection.requirement_3-26_stmt",
         "name": "statement",
-        "prose": "key storage protected"
+        "prose": "key management policies"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.data_protection.requirement_3-27",
-      "title": "crypto architecture documented",
+      "title": "key storage protected",
       "props": [
        {
         "name": "label",
@@ -1956,14 +1956,14 @@
        {
         "id": "pci_dss-pci_dss.data_protection.requirement_3-27_stmt",
         "name": "statement",
-        "prose": "crypto architecture documented"
+        "prose": "key storage protected"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.data_protection.requirement_3-28",
-      "title": "crypto key administration",
+      "title": "crypto architecture documented",
       "props": [
        {
         "name": "label",
@@ -1989,14 +1989,14 @@
        {
         "id": "pci_dss-pci_dss.data_protection.requirement_3-28_stmt",
         "name": "statement",
-        "prose": "crypto key administration"
+        "prose": "crypto architecture documented"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.data_protection.requirement_3-29",
-      "title": "key lifecycle management",
+      "title": "crypto key administration",
       "props": [
        {
         "name": "label",
@@ -2021,6 +2021,39 @@
       "parts": [
        {
         "id": "pci_dss-pci_dss.data_protection.requirement_3-29_stmt",
+        "name": "statement",
+        "prose": "crypto key administration"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.data_protection.requirement_3-30",
+      "title": "key lifecycle management",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.data_protection.requirement_3#30"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.data_protection.requirement_3#30"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.data_protection.requirement_3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#048dd534-d5bb-5066-8764-88823f2c6a47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.data_protection.requirement_3-30_stmt",
         "name": "statement",
         "prose": "key lifecycle management"
        }
@@ -4558,7 +4591,7 @@
      },
      {
       "id": "pci_dss-pci_dss.network_security.requirement_1-21",
-      "title": "nat implemented",
+      "title": "internal addresses protected",
       "props": [
        {
         "name": "label",
@@ -4584,14 +4617,14 @@
        {
         "id": "pci_dss-pci_dss.network_security.requirement_1-21_stmt",
         "name": "statement",
-        "prose": "nat implemented"
+        "prose": "internal addresses protected"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.network_security.requirement_1-22",
-      "title": "network segmentation implemented",
+      "title": "nat implemented",
       "props": [
        {
         "name": "label",
@@ -4616,6 +4649,39 @@
       "parts": [
        {
         "id": "pci_dss-pci_dss.network_security.requirement_1-22_stmt",
+        "name": "statement",
+        "prose": "nat implemented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.network_security.requirement_1-23",
+      "title": "network segmentation implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.network_security.requirement_1#23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.network_security.requirement_1#23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.network_security.requirement_1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#709e7e52-d751-5fcb-ad20-d658d2ba77c2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.network_security.requirement_1-23_stmt",
         "name": "statement",
         "prose": "network segmentation implemented"
        }

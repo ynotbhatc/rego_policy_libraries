@@ -62,7 +62,7 @@ import rego.v1
 #       .pct_critical_functions                     — int
 #       .exit_strategy_documented                   — bool (Art. 28)
 #       .contractual_requirements_met               — bool (Art. 30)
-#     .concentration_risk_threshold_pct             — int (≤60 per DORA guidance)
+#     .concentration_risk_threshold_pct             — number, the entity's own threshold (DORA sets none)
 
 # =============================================================================
 # PILLAR I: ICT RISK MANAGEMENT
@@ -179,6 +179,13 @@ digital_resilience_testing_current if {
 	_dora_current(input.dora.digital_resilience_test_date, input.dora.digital_resilience_test_frequency_days, _dora_capped_unless_micro)
 }
 
+# Art. 26(1): TLPT "at least every 3 years". A declared frequency is honoured when it is shorter; a longer one, or
+# one that is not a positive number, is read as 3 years (validation 2026-12-25: a declared 10-year cycle passed).
+_tlpt_years := min([3, input.dora.tlpt_frequency_years]) if {
+	is_number(input.dora.tlpt_frequency_years)
+	input.dora.tlpt_frequency_years > 0
+} else := 3
+
 # Art. 26: TLPT required for significant entities — check only if applicable
 tlpt_compliant if {
 	input.dora.tlpt_required == false
@@ -188,7 +195,7 @@ tlpt_compliant if {
 	input.dora.tlpt_required == true
 	input.dora.tlpt_conducted == true
 	tested_ns := time.parse_rfc3339_ns(input.dora.tlpt_date)
-	max_age_years_ns := (((input.dora.tlpt_frequency_years * 365) * 24) * 3600) * 1000000000
+	max_age_years_ns := ((((_tlpt_years * 36525) / 100) * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the test was done
 	now_ns := time.now_ns()
@@ -243,8 +250,8 @@ some_provider_missing_contract if {
 # PILLAR V: CONCENTRATION RISK
 # =============================================================================
 
-# Art. 30: no single ICT provider should handle an excessive share of
-# critical functions. DORA guidance indicates concern above 60%.
+# Art. 28(4)(c) and Art. 29: the entity assesses ICT concentration risk. DORA sets no percentage: the threshold is
+# the entity's own risk appetite, supplied as concentration_risk_threshold_pct (validation 2026-12-25).
 concentration_threshold := object.get(object.get(input, "dora", {}), "concentration_risk_threshold_pct", null)
 
 # Both the share and the threshold must be real numbers (null sorts below every

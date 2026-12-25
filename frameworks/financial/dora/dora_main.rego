@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [financial, eu]
 #   coverage:
-#     checks: 41
+#     checks: 42
 #     cited: 16
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package dora.main
 
 import rego.v1
@@ -62,6 +62,9 @@ import rego.v1
 # Not evaluated here (scope the report does not narrow; the maintainer decides): Article 16(1) exempts the
 # simplified-framework entities from Articles 5-15, and Article 26(1) limits TLPT to entities the competent
 # authority identifies; this report evaluates the Level-1 Pillar 1 checks and the TLPT checks for every entity.
+# The same holds for the points that apply "other than microenterprises" (Articles 11(6), 12(4) and 24(1)-(6)
+# in part): the Level-1 checks do not read a microenterprise flag. The Article 9 encryption checks are stated
+# as unconditional; Article 9(4)(d) asks for them as the outcome of the entity's risk assessment.
 #
 # Citations are to Regulation (EU) 2022/2554 (EUR-Lex CELEX 32022R2554, English HTML retrieved 2026-11-23,
 # sha256 76baf17fb57ceda0cb7815359bef95dcceba483a48269eafb6eb9b29ebfb7f47). The incident-report time limits
@@ -156,9 +159,16 @@ violations contains msg if {
 	msg := "DORA Art.18: ICT incident classification and impact assessment process not documented"
 }
 
+# Delegated Regulation (EU) 2025/301 Art.5(1)(a): within 4 hours of classification as major, and no
+# later than 24 hours after the entity became aware of the incident. Both limits apply; one finding.
 violations contains msg if {
-	not input.incident_reporting.initial_notification.within_4_hours == true
-	msg := "DORA Art.19: Major incident initial notification to authority not within 4 hours of classification as major (Art.19(4)(a); time limit set by Delegated Regulation (EU) 2025/301 Art.5(1)(a))"
+	not _initial_notification_in_time
+	msg := "DORA Art.19: Major incident initial notification to authority not within 4 hours of classification as major and 24 hours of becoming aware of the incident (Art.19(4)(a); time limits set by Delegated Regulation (EU) 2025/301 Art.5(1)(a))"
+}
+
+_initial_notification_in_time if {
+	input.incident_reporting.initial_notification.within_4_hours == true
+	input.incident_reporting.initial_notification.within_24_hours_of_awareness == true
 }
 
 violations contains msg if {
@@ -242,9 +252,23 @@ violations contains msg if {
 
 # ── Pillar 5 — Information Sharing ──────────────────────────────────────────
 
+# Art.45(1) is permissive: financial entities MAY share cyber threat information, so having no
+# arrangement is not a breach. The duty is Art.45(3): an entity that takes part in an arrangement
+# notifies its competent authority of its participation (and of its cessation). Whether the entity
+# takes part must be stated as a boolean: an unstated participation is an evidence finding, not a pass.
+default _sharing_participation_stated := false
+
+_sharing_participation_stated if is_boolean(input.information_sharing.arrangements.in_place)
+
 violations contains msg if {
-	not input.information_sharing.arrangements.in_place == true
-	msg := "DORA Art.45: Cyber threat information sharing arrangements not established"
+	not _sharing_participation_stated
+	msg := "DORA Art.45: Participation in cyber threat information-sharing arrangements not stated (evidence missing or not a boolean: input.information_sharing.arrangements.in_place)"
+}
+
+violations contains msg if {
+	input.information_sharing.arrangements.in_place == true
+	not input.information_sharing.arrangements.authority_notified == true
+	msg := "DORA Art.45: Participation in cyber threat information-sharing arrangements not notified to the competent authority (Art.45(3))"
 }
 
 # ── Level-2 RTS modules — aggregated into the main violation set ─────────────

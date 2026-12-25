@@ -11,6 +11,18 @@ import rego.v1
 # One row per gate. `base` is the complete evidence for the applicable branch, without the condition
 # itself; the condition lives at input[top][sec][flag].
 gates := {
+	"consent_management": {
+		"pkg": "compliance", "top": "gdpr", "sec": "lawful_basis", "flag": "consent_relied_on",
+		"base": {"consent": {
+			"freely_given": true,
+			"specific": true,
+			"informed": true,
+			"unambiguous": true,
+			"records_maintained": true,
+			"withdrawal_as_easy_as_giving": true,
+			"pre_ticked_boxes": {"not_used": true},
+		}},
+	},
 	"special_category_data": {
 		"pkg": "compliance", "top": "gdpr", "sec": "special_category_data", "flag": "processed",
 		"base": {"special_category_data": {
@@ -169,8 +181,8 @@ fails_as_missing(name, g, facts) if {
 	contains(found[0].title, field(g))
 }
 
-test_nine_gates_are_covered if {
-	count(gates) == 9
+test_ten_gates_are_covered if {
+	count(gates) == 10
 	stated_gates := (object.keys(data.gdpr.compliance.applicability) | object.keys(data.gdpr.controller_processor.applicability)) | object.keys(data.gdpr.cookies_tracking.applicability)
 	stated_gates == object.keys(gates)
 }
@@ -252,14 +264,15 @@ test_explicit_true_without_evidence_fails if {
 test_core_not_compliant_when_one_condition_is_unstated if {
 	full := data.gdpr.compliance_test.full_input
 	data.gdpr.compliance.compliant with input as full
-	every pointer in ["gdpr/special_category_data/processed", "gdpr/dpo/mandatory", "gdpr/international_transfers/occur"] {
+	every pointer in ["gdpr/lawful_basis/consent_relied_on", "gdpr/special_category_data/processed", "gdpr/dpo/mandatory", "gdpr/international_transfers/occur"] {
 		not data.gdpr.compliance.compliant with input as json.remove(full, [pointer])
 	}
 }
 
-test_core_compliant_when_the_three_conditions_are_explicitly_false if {
+test_core_compliant_when_the_four_conditions_are_explicitly_false if {
 	full := data.gdpr.compliance_test.full_input
-	exempt := object.union(json.remove(full, ["gdpr/special_category_data", "gdpr/dpo", "gdpr/international_transfers"]), {"gdpr": {
+	exempt := object.union(json.remove(full, ["gdpr/consent", "gdpr/special_category_data", "gdpr/dpo", "gdpr/international_transfers"]), {"gdpr": {
+		"lawful_basis": {"consent_relied_on": false},
 		"special_category_data": {"processed": false},
 		"dpo": {"mandatory": false},
 		"international_transfers": {"occur": false},
@@ -271,11 +284,13 @@ test_core_compliant_when_the_three_conditions_are_explicitly_false if {
 test_reports_carry_applicability_and_evidence_missing if {
 	core := data.gdpr.compliance.report with input as {}
 	core.applicability == {
+		"consent_management": "evidence_missing",
 		"special_category_data": "evidence_missing",
 		"dpo_requirements": "evidence_missing",
 		"international_transfers": "evidence_missing",
 	}
 	[f.path | some f in core.evidence_missing] == [
+		"input.gdpr.lawful_basis.consent_relied_on",
 		"input.gdpr.dpo.mandatory",
 		"input.gdpr.international_transfers.occur",
 		"input.gdpr.special_category_data.processed",
@@ -292,7 +307,7 @@ test_main_lists_every_unstated_condition_on_empty_input if {
 	r := data.gdpr.main.compliance_report with input as {}
 	r.compliant == false
 	{f.path | some f in r.evidence_missing} == {field(g) | some g in gates}
-	count(r.evidence_missing) == 9
+	count(r.evidence_missing) == 10
 	every f in r.evidence_missing {
 		f.module in {"core_gdpr", "controller_processor", "cookies_and_tracking"}
 	}
@@ -304,6 +319,7 @@ test_main_module_violation_names_the_missing_facts if {
 	sort(core.evidence_missing) == [
 		"input.gdpr.dpo.mandatory",
 		"input.gdpr.international_transfers.occur",
+		"input.gdpr.lawful_basis.consent_relied_on",
 		"input.gdpr.special_category_data.processed",
 	]
 	contains(core.title, "evidence missing")

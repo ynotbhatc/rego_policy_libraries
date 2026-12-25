@@ -115,3 +115,25 @@ test_npp_not_posted_and_site_not_declared_fails if {
 	some v in data.hipaa.privacy_rule.violations with input as inp
 	startswith(v, "HIPAA 164.520(c)")
 }
+
+# Validation 2026-12-25: safe harbor lists 18 identifiers (fax, e-mail and vehicle ids were missing; dates are every
+# element but the year), and expert determination (164.514(b)(1)) is the other method.
+test_safe_harbor_needs_fax_email_vehicle_and_dates if {
+	data.hipaa.privacy_rule.safe_harbor_de_identification with input as fx.full_input
+	every k in ["fax_numbers", "email_addresses", "vehicle_identifiers"] {
+		inp := object.union(fx.full_input, {"hipaa": {"privacy": {"de_identification": {"safe_harbor": {k: {"removed": false}}}}}})
+		not data.hipaa.privacy_rule.safe_harbor_de_identification with input as inp
+	}
+	dates := object.union(fx.full_input, {"hipaa": {"privacy": {"de_identification": {"safe_harbor": {"dates": {"elements_except_year_removed": false}}}}}})
+	not data.hipaa.privacy_rule.safe_harbor_de_identification with input as dates
+}
+
+test_expert_determination_de_identifies if {
+	no_sh := json.patch(fx.full_input, [
+		{"op": "remove", "path": "/hipaa/privacy/de_identification/safe_harbor"},
+		{"op": "add", "path": "/hipaa/privacy/de_identification/expert_determination", "value": {"performed": true, "methods_and_results_documented": true}},
+	])
+	data.hipaa.privacy_rule._de_identified with input as no_sh
+	half := json.patch(no_sh, [{"op": "replace", "path": "/hipaa/privacy/de_identification/expert_determination/methods_and_results_documented", "value": "true"}])
+	not data.hipaa.privacy_rule._de_identified with input as half
+}
