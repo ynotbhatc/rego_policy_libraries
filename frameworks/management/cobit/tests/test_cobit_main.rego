@@ -48,7 +48,7 @@ compliant_input := {
 
 test_fully_compliant if {
 	report := main.compliance_report with input as compliant_input
-	report.compliant == true
+	report.compliant_for_assessed_controls == true
 	report.violation_count == 0
 }
 
@@ -70,4 +70,17 @@ test_missing_governance_framework_violates if {
 test_scope_note_disclaims_maturity if {
 	report := main.compliance_report with input as {}
 	contains(report.scope_note, "not machine-assessable")
+}
+
+# Validation 2026-12-25: 18 of the 40 COBIT 2019 objectives are assessed, so the report is not compliant with the
+# standard as a whole (decision 1).
+test_val_partial_coverage_is_reported if {
+	r := main.compliance_report with input as compliant_input
+	r.compliant == false
+	r.assessed_controls == 18
+	r.standard_total == 40
+	count(r.objectives_not_assessed) == 22
+	"APO01" in r.objectives_not_assessed
+	not "APO13" in r.objectives_not_assessed
+	count(main._cobit_2019_objectives) == 40
 }

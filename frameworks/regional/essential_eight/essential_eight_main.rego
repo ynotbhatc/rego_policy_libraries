@@ -114,7 +114,23 @@ strategies[name] := {"requirements": r.requirements_evaluated, "gaps": r.violati
 
 default compliant := false
 
+# compliant means every requirement of Maturity Levels 1 to 3 is met (Maturity Level Three). The ACSC result is
+# overall_maturity_level; an organisation that targets a lower level sets input.essential_eight.target_level
+# (1, 2 or 3) and reads target_level_met.
 compliant if count(all_violations) == 0
+
+_target := t if {
+	t := object.get(input, ["essential_eight", "target_level"], null)
+	t in {1, 2, 3}
+}
+
+default target_level := null
+
+target_level := _target
+
+default target_level_met := null
+
+target_level_met := overall_maturity_level >= _target
 
 compliance_report := {
 	"framework": "ACSC Essential Eight Maturity Model (Nov 2023)",
@@ -125,6 +141,9 @@ compliance_report := {
 	"failed_controls": failed_controls,
 	"passed_controls": requirements_met,
 	"overall_maturity_level": overall_maturity_level,
+	"target_level": target_level,
+	"target_level_met": target_level_met,
+	"compliant_note": "compliant is true only when every Maturity Level 1-3 requirement is met (Maturity Level Three); overall_maturity_level is the ACSC result, and target_level_met compares it with input.essential_eight.target_level when that is 1, 2 or 3",
 	"maturity_by_level": maturity_by_level,
 	"strategy_maturity_level": strategy_maturity_level,
 	"strategies": strategies,

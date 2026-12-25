@@ -258,16 +258,31 @@ failed_controls := count(_failed_ids)
 
 passed_controls := total_controls - failed_controls
 
+# COBIT 2019 has 40 governance and management objectives: EDM01-EDM05, APO01-APO14, BAI01-BAI11, DSS01-DSS06,
+# MEA01-MEA04. This module attests 18 of them (_control_ids). Decision 1 (validation 2026-12-25): a report is
+# compliant only when the whole standard is assessed, so `compliant` is false and compliant_for_assessed_controls
+# gives the verdict of the 18.
+_cobit_2019_objectives := {sprintf("%s%02d", [d, n]) |
+	some d, last in {"EDM": 5, "APO": 14, "BAI": 11, "DSS": 6, "MEA": 4}
+	some n in numbers.range(1, last)
+}
+
+objectives_not_assessed := sort([id | some id in _cobit_2019_objectives; not id in _control_ids])
+
 compliance_report := {
 	"framework": "COBIT 2019 Governance Attestation",
 	"standard": "COBIT 2019 (ISACA)",
 	"entity_name": entity_name,
 	"assessed_at": assessment_date,
-	"compliant": compliant,
+	"compliant": false, # 18 of the 40 objectives are assessed (decision 1); see compliant_for_assessed_controls
+	"compliant_for_assessed_controls": compliant,
+	"assessed_controls": total_controls,
+	"standard_total": 40, # COBIT 2019 governance and management objectives (tested)
+	"objectives_not_assessed": objectives_not_assessed,
 	"total_controls": total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": failed_controls,
 	"passed_controls": passed_controls,
-	"scope_note": "Attestation of governance-system existence at objective-cluster granularity. COBIT capability-level maturity assessment is not machine-assessable and is not claimed here. Technical substance behind APO13/DSS05 is assessed by the ISO 27001, NIST CSF, and CIS modules.",
+	"scope_note": "Attestation of governance-system existence for 18 of the 40 COBIT 2019 governance and management objectives (objectives_not_assessed lists the other 22), so the report is not compliant with COBIT 2019 as a whole; compliant_for_assessed_controls is the verdict of the 18. COBIT capability-level maturity assessment is not machine-assessable and is not claimed here. Technical substance behind APO13/DSS05 is assessed by the ISO 27001, NIST CSF, and CIS modules.",
 }

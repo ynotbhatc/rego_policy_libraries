@@ -74,3 +74,25 @@ test_report_carries_numeric_total_controls if {
 	r.total_controls > 0
 	r.total_controls == r.total_requirements
 }
+
+# Validation 2026-12-25: an organisation targeting Maturity Level Two reads target_level_met.
+test_val_target_level_two_met_while_not_ml3_compliant if {
+	r := main.compliance_report with input as object.union(_input(2), {"essential_eight": {"target_level": 2}})
+	r.overall_maturity_level == 2
+	r.compliant == false
+	r.target_level == 2
+	r.target_level_met == true
+}
+
+test_val_target_level_three_not_met_at_two if {
+	r := main.compliance_report with input as object.union(_input(2), {"essential_eight": {"target_level": 3}})
+	r.target_level_met == false
+}
+
+test_val_invalid_target_level_is_null if {
+	every t in [0, 4, "2", null, 2.5] {
+		r := main.compliance_report with input as object.union(_input(2), {"essential_eight": {"target_level": t}})
+		r.target_level == null
+		r.target_level_met == null
+	}
+}
