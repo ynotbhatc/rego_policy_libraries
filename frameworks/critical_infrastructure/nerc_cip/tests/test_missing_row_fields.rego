@@ -11,8 +11,13 @@ test_system_without_impact_categorization_is_not_categorized if {
 }
 
 test_main_system_without_impact_level_is_reported if {
-	v := data.nerc_cip_main.cip_002_violations with input as {"bes_cyber_systems": [{"system_id": "s1"}]}
-	"CIP-002: BES Cyber System s1 has no valid impact categorization (high/medium/low)" in v
+	# the verdict and findings come from nerc_cip.cip_002 (validation 2026-12-25)
+	inp := {"bes_cyber_systems": [{"system_id": "s1"}]}
+	not data.nerc_cip_main.cip_002_compliant with input as inp
+	v := data.nerc_cip_main.cip_002_violations with input as inp
+	some f in v
+	f.standard == "CIP-002"
+	f.requirement == "R1"
 }
 
 test_system_without_a_recovery_plan_is_not_current if {

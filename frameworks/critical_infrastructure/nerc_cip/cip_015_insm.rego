@@ -54,8 +54,11 @@ import rego.v1
 # the network baseline (r2_1, one example of R1.2 evidence in M1), malicious
 # communication tools (r2_3), the 365-day scope review (r1_annual_review_current)
 # and the 15-month documentation review (r3_review_current).
-# The rule names keep their historical r1/r2/r3 prefixes; requirement_r1/r2/r3 and
-# the findings carry the CIP-015-1 numbering.
+# The checks keep their historical r1_/r2_/r3_ names; requirement_r1/r2/r3 and the
+# findings carry the CIP-015-1 numbering. The aggregates that no longer decide the
+# verdict are named supporting_* (supporting_r1_scope_checks,
+# supporting_r1_implementation_checks, supporting_r1_documentation_checks,
+# supporting_network_baseline, supporting_malicious_comm_detection).
 #
 # Section 4.2.3.6 exempts "Responsible Entities that identify that they have no BES
 # Cyber Systems categorized as high impact or medium impact with External Routable
@@ -99,7 +102,7 @@ date_problem(v) := "missing" if not date_ns(v)
 # Identify BES Cyber Systems with ERC that require INSM, review annually
 # ---------------------------------------------------------------------------
 
-r1_compliant if {
+supporting_r1_scope_checks if {
 	r1_systems_identified
 	r1_annual_review_current
 }
@@ -200,13 +203,13 @@ r2_4_ok(system) if {
 	system.response_process.includes_investigation == true
 }
 
-r2_compliant if {
+supporting_r1_implementation_checks if {
 	insm_systems_present
 	count(r2_violations) == 0
 }
 
 # CIP-015-1 R1.2: Network baseline established for each applicable system's ESP
-r2_1_compliant if {
+supporting_network_baseline if {
 	insm_systems_present
 	violations := [system |
 		system := input.insm.systems[_]
@@ -228,7 +231,7 @@ r2_2_compliant if {
 }
 
 # CIP-015-1 R1.2: Capability to identify malicious communications within the ESP
-r2_3_compliant if {
+supporting_malicious_comm_detection if {
 	insm_systems_present
 	violations := [system |
 		system := input.insm.systems[_]
@@ -309,7 +312,7 @@ r2_violations := violations if {
 # Review and update INSM documentation within 15 calendar months (455 days)
 # ---------------------------------------------------------------------------
 
-r3_compliant if {
+supporting_r1_documentation_checks if {
 	r3_documentation_exists
 	r3_review_current
 }
@@ -327,17 +330,17 @@ r3_review_current if {
 # Overall CIP-015 Compliance
 # ---------------------------------------------------------------------------
 
-default r1_compliant := false
+default supporting_r1_scope_checks := false
 
-default r2_compliant := false
+default supporting_r1_implementation_checks := false
 
-default r3_compliant := false
+default supporting_r1_documentation_checks := false
 
-default r2_1_compliant := false
+default supporting_network_baseline := false
 
 default r2_2_compliant := false
 
-default r2_3_compliant := false
+default supporting_malicious_comm_detection := false
 
 default r2_4_compliant := false
 
@@ -634,8 +637,8 @@ cip_015_compliance_report := {
 		"R1_3_response_process": r2_4_compliant,
 	},
 	"supporting_checks": {
-		"network_baseline": r2_1_compliant,
-		"malicious_comm_detection": r2_3_compliant,
+		"network_baseline": supporting_network_baseline,
+		"malicious_comm_detection": supporting_malicious_comm_detection,
 		"scope_review_within_365_days": r1_annual_review_current,
 		"documentation_review_within_15_months": r3_review_current,
 	},

@@ -73,7 +73,9 @@ default control_center_communications_identified := false
 # testing (earlier releases of this module labelled them R3 and R5, which do not
 # exist). They are kept as evidence that the R1 plan is implemented (Measure M1:
 # "documentation demonstrating the implementation of the plan(s)"), are labelled
-# R1, and say in the finding that they are supporting checks.
+# R1, and say in the finding that they are supporting checks. Since 2026-12-25 they
+# do not decide compliance: an entity meeting R1 Parts 1.1 to 1.5 is compliant, and
+# the supporting findings are listed apart in supporting_findings.
 
 # -----------------------------------------------------------------------------
 # Dated evidence
@@ -403,7 +405,7 @@ violations contains v if {
 }
 
 # Supporting checks: implementation evidence for the R1 plan, not numbered parts.
-violations contains v if {
+supporting_findings contains v if {
 	not communication_monitoring_enabled
 	v := {
 		"standard": "CIP-012",
@@ -414,7 +416,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+supporting_findings contains v if {
 	not communication_log_review
 	v := {
 		"standard": "CIP-012",
@@ -425,7 +427,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+supporting_findings contains v if {
 	not communication_plan_current
 	v := {
 		"standard": "CIP-012",
@@ -436,7 +438,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+supporting_findings contains v if {
 	not communication_protection_tested
 	v := {
 		"standard": "CIP-012",
@@ -469,7 +471,7 @@ dated_evidence contains {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+supporting_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -481,7 +483,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+supporting_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -510,10 +512,6 @@ compliant if {
 	communication_availability_protected
 	communication_recovery_methods_identified
 	communication_responsibilities_identified
-	communication_monitoring_enabled
-	communication_log_review
-	communication_plan_current
-	communication_protection_tested
 }
 
 # The link list for the summary counts; links: null left count() undefined and the whole
@@ -538,6 +536,8 @@ report := {
 		"R1_4_communications_identified": control_center_communications_identified,
 		"R1_5_responsibilities_identified": communication_responsibilities_identified,
 	},
+	# Supporting checks: not parts of CIP-012-2 (R1 Parts 1.1 to 1.5 only), reported and not deciding compliance
+	# (validation 2026-12-25). Their findings are in supporting_findings.
 	"supporting": {
 		"R1_monitoring_enabled": communication_monitoring_enabled,
 		"R1_log_review": communication_log_review,
@@ -548,6 +548,7 @@ report := {
 		"total_links": count(_link_list),
 		"protected_links": count([l | l := input.control_center_communications.links[_]; l.encryption_enabled == true]),
 	},
+	"supporting_findings": supporting_findings,
 	"violations": violations,
 	"violation_count": count(violations),
 }

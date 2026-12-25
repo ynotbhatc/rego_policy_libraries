@@ -13,7 +13,9 @@ _arith(r) if {
 	r.compliant == (r.failed_controls == 0)
 }
 
-# 80 people who all fail training and the risk assessment: findings multiply, the one standard fails once
+# 80 people who all fail training and the risk assessment: one standard (CIP-004) fails once, however many findings it
+# has. Since 2026-12-25 the findings are those of nerc_cip.cip_004, one per requirement part not met, so there are more
+# findings than failed standards but not one per person.
 _many_people := {"personnel": [p |
 	some i in numbers.range(1, 80)
 	p := {"person_id": sprintf("p%d", [i]), "training_completed": false, "risk_assessment_completed": false}
@@ -29,7 +31,7 @@ test_empty_input if {
 test_many_failing_entities_do_not_exceed_the_total if {
 	r := data.nerc_cip.main.compliance_report with input as _many_people
 	_arith(r)
-	r.violation_count >= 160
+	r.violation_count > r.failed_controls
 	r.failed_controls <= 14
 	r.failed_controls == 14
 }
@@ -47,5 +49,5 @@ test_a_single_standard_counts_once if {
 		with data.nerc_cip_main.standards_passing as 13
 	r.failed_controls == 1
 	r.passed_controls == 13
-	r.violation_count >= 160
+	r.violation_count > 1
 }

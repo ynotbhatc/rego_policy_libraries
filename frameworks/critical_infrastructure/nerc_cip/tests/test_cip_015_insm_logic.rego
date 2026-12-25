@@ -55,7 +55,7 @@ test_applicable_system_without_esp_name_fails_r1 if {
 # reported as a supporting check and does not decide the verdict.
 test_baseline_documented_but_not_established_is_supporting_only if {
 	i := json.patch(base, [{"op": "replace", "path": "/insm/systems/0/network_baseline/established", "value": false}])
-	not c.r2_1_compliant with input as i
+	not c.supporting_network_baseline with input as i
 	c.cip_015_compliant with input as i
 	count(c.cip_015_violations) == 0 with input as i
 	some f in c.supporting_findings with input as i
@@ -64,8 +64,8 @@ test_baseline_documented_but_not_established_is_supporting_only if {
 
 test_established_but_not_documented_baseline_is_a_violation if {
 	i := json.patch(base, [{"op": "replace", "path": "/insm/systems/0/network_baseline/documented", "value": false}])
-	not c.r2_1_compliant with input as i
-	not c.r2_compliant with input as i
+	not c.supporting_network_baseline with input as i
+	not c.supporting_r1_implementation_checks with input as i
 	v := c.r2_violations with input as i
 	count(v) == 1
 }
@@ -73,24 +73,24 @@ test_established_but_not_documented_baseline_is_a_violation if {
 test_anomaly_detection_must_cover_esp if {
 	i := json.patch(base, [{"op": "replace", "path": "/insm/systems/0/anomaly_detection/covers_esp", "value": false}])
 	not c.r2_2_compliant with input as i
-	not c.r2_compliant with input as i
+	not c.supporting_r1_implementation_checks with input as i
 }
 
 test_malicious_comm_tools_supporting_only if {
 	i := json.patch(base, [{"op": "replace", "path": "/insm/systems/0/malicious_comm_detection/tools", "value": []}])
-	not c.r2_3_compliant with input as i
+	not c.supporting_malicious_comm_detection with input as i
 	c.cip_015_compliant with input as i
 }
 
 test_response_process_needs_all_elements if {
 	i := json.patch(base, [{"op": "replace", "path": "/insm/systems/0/response_process/includes_investigation", "value": false}])
 	not c.r2_4_compliant with input as i
-	not c.r2_compliant with input as i
+	not c.supporting_r1_implementation_checks with input as i
 }
 
 test_no_systems_r2_not_compliant if {
-	not c.r2_compliant with input as {}
-	not c.r2_compliant with input as {"insm": {"systems": []}}
+	not c.supporting_r1_implementation_checks with input as {}
+	not c.supporting_r1_implementation_checks with input as {"insm": {"systems": []}}
 }
 
 # Audit 2026-11-28 (M5): the system id, ESP name and reviewer are non-empty strings, the tools
@@ -107,7 +107,7 @@ test_typed_identifiers_required if {
 test_tools_must_be_a_non_empty_list if {
 	every value in ["ids", {"a": 1}, [], null] {
 		i := json.patch(base, [{"op": "replace", "path": "/insm/systems/0/malicious_comm_detection/tools", "value": value}])
-		not c.r2_3_compliant with input as i
+		not c.supporting_malicious_comm_detection with input as i
 	}
 }
 

@@ -451,7 +451,67 @@ violations contains v if {
 
 default compliant := false
 
+# R1 - A record outside the inventory (insm.systems, electronic_access_control_systems ...) that rates a system high or
+# medium, while the inventory does not hold that system as high or medium, means the identification is incomplete.
+# This check was nerc_cip.main's own until 2026-12-25 (regrade 2026-12-20); the main now takes CIP-002 from here.
+_rated_higher_elsewhere contains [concat(".", [sprintf("%v", [x]) | some x in path]), id] if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	_rating(node) in {"high", "medium"}
+	id := _named_system(node)
+}
+
+# The BES Cyber System a record names: an EACMS or PACS row names it as associated_bes_system_id (its own system_id is
+# the EACMS's), other records as bes_cyber_system_id or system_id. A record that names none is reported by its own
+# standard.
+_named_system(node) := _id_at(node, "associated_bes_system_id") if {
+	_id_at(node, "associated_bes_system_id")
+} else := _id_at(node, "bes_cyber_system_id") if {
+	_id_at(node, "bes_cyber_system_id")
+} else := _id_at(node, "system_id")
+
+_id_at(node, k) := trim_space(node[k]) if {
+	is_string(node[k])
+	trim_space(node[k]) != ""
+}
+
+_inventory_high_medium_ids contains trim_space(s.system_id) if {
+	some s in _systems
+	_rating(s) in {"high", "medium"}
+	is_string(s.system_id)
+}
+
+default ratings_consistent := false
+
+# Judged only on an inventory whose rows each name a system and state a readable rating: without that, nothing can be
+# compared.
+ratings_consistent if {
+	count(_systems) > 0
+	every s in _systems {
+		_id_at(s, "system_id")
+		_rating(s) in {"high", "medium", "low"}
+	}
+	every pair in _rated_higher_elsewhere {
+		pair[1] in _inventory_high_medium_ids
+	}
+}
+
+violations contains v if {
+	some [where, id] in _rated_higher_elsewhere
+	not id in _inventory_high_medium_ids
+	v := {
+		"standard": "CIP-002",
+		"requirement": "R1",
+		"severity": "high",
+		"description": sprintf("system %v is rated high or medium in %v but not in bes_cyber_systems", [id, where]),
+		"remediation": "Identify and categorize the system in the BES Cyber System inventory, or correct the other record",
+	}
+}
+
 compliant if {
+	ratings_consistent
 	all_bes_cyber_systems_identified
 	all_bes_cyber_systems_categorized
 	categorization_criteria_documented
@@ -491,6 +551,7 @@ report := {
 		"R1_2_medium_impact_criteria": medium_impact_criteria_documented,
 		"R1_eacms_classified": eacms_classified,
 		"R1_pacs_classified": pacs_classified,
+		"R1_ratings_consistent": ratings_consistent,
 		"R2_1_changes_assessed": review_triggered_by_changes,
 	},
 	"systems": {
