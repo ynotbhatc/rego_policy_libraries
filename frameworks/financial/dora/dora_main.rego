@@ -256,8 +256,12 @@ violations contains msg if {
 # arrangement is not a breach. The duty is Art.45(3): an entity that takes part in an arrangement
 # notifies its competent authority of its participation (and of its cessation). Whether the entity
 # takes part must be stated as a boolean: an unstated participation is an evidence finding, not a pass.
+default _sharing_participation_stated := false
+
+_sharing_participation_stated if is_boolean(input.information_sharing.arrangements.in_place)
+
 violations contains msg if {
-	not is_boolean(object.get(input, ["information_sharing", "arrangements", "in_place"], null))
+	not _sharing_participation_stated
 	msg := "DORA Art.45: Participation in cyber threat information-sharing arrangements not stated (evidence missing or not a boolean: input.information_sharing.arrangements.in_place)"
 }
 

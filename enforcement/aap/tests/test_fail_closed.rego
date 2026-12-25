@@ -97,3 +97,35 @@ test_gate_specific_fields_present_allow if {
 	no_creds := _gates(object.union(_base_input, {"credentials": []}))
 	no_creds.credential_scope.allowed
 }
+
+# AAP sends created_by null for a job no user launched (a schedule, a webhook, a workflow node): readable for those
+# launch types, not for a manual launch, and launch_type itself must be readable.
+test_scheduled_job_without_user_is_readable if {
+	sched := json.patch(_aap27_input, [
+		{"op": "replace", "path": "/created_by", "value": null},
+		{"op": "replace", "path": "/launch_type", "value": "scheduled"},
+	])
+	g := _gates(sched)
+	g.superuser_restriction.allowed
+	g.extra_vars_control.allowed
+	g.naming_standard.allowed
+	g.deny_all.allowed
+	g.maintenance_mode.allowed
+}
+
+test_manual_job_without_user_or_unreadable_launch_type_is_denied if {
+	manual := json.patch(_aap27_input, [{"op": "replace", "path": "/created_by", "value": null}])
+	every _, r in _gates(manual) {
+		r.allowed == false
+	}
+	every lt in [null, "", 1, ["scheduled"]] {
+		bad := json.patch(_aap27_input, [{"op": "replace", "path": "/launch_type", "value": lt}])
+		every _, r in _gates(bad) {
+			r.allowed == false
+		}
+	}
+	absent := json.patch(_aap27_input, [{"op": "remove", "path": "/created_by"}, {"op": "replace", "path": "/launch_type", "value": "scheduled"}])
+	every _, r in _gates(absent) {
+		r.allowed == false
+	}
+}

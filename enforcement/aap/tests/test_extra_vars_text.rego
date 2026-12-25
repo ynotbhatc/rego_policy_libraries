@@ -5,7 +5,7 @@ import rego.v1
 
 import data.aac.aap.policy
 
-_user := {"created_by": {"username": "a", "is_superuser": false, "teams": []}}
+_user := {"launch_type": "manual", "created_by": {"username": "a", "is_superuser": false, "teams": []}}
 
 _secret_found(text) if {
 	r := policy.extra_vars_control with input as object.union(_user, {"extra_vars": text})

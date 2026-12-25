@@ -162,7 +162,7 @@ test_framework_reports_are_populated_on_pqc_only_input if {
 	is_number(dora.total_controls)
 	dora.control_summary.cryptographic_inventory_evidence.failed_controls == 0
 	ny := data.ny_dfs.main.compliance_report with input as doc
-	ny.total_controls == 46
-	ny.failed_controls == 45
+	ny.total_controls == 53
+	ny.failed_controls == 52
 	ny.not_applicable_controls == 0
 }

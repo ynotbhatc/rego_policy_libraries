@@ -91,40 +91,68 @@ _ev_text_readable(ev) if {
 # Unreadable job context — every gate refuses (decision 2026-12-25, #7)
 #
 # A gate that cannot read what it decides on denies. Every gate needs the job context to be an object
-# that names the launching user (created_by.username, a non-empty string) and states whether that user
-# is a superuser (created_by.is_superuser, a boolean): AAP sends both in every policy request. Each
-# gate adds the fields its own decision reads (see the gate). Defined here because this file sorts
-# first and the product uploads the files of the package one at a time.
+# with a launch_type (a non-empty string) and a created_by that is readable: an object naming the
+# launching user (created_by.username, a non-empty string) and stating whether that user is a
+# superuser (created_by.is_superuser, a boolean). AAP sends created_by as null for jobs no user
+# launched (schedules, callbacks, webhooks, workflow nodes, dependencies, inventory and project
+# syncs; awx/main/tasks/policy.py serialises models.Job.created_by): null is readable for those
+# launch types only, and a manual or relaunched job without a user is denied. Each gate adds the
+# fields its own decision reads (see the gate). Defined here because this file sorts first and the
+# product uploads the files of the package one at a time.
 # ---------------------------------------------------------------------------
 default _input_is_object := false
 
 _input_is_object if is_object(input)
 
-_job_unreadable contains "job context cannot be read: the policy input is missing or is not an object." if {
+_job_problems contains "the policy input is missing or is not an object" if {
 	not _input_is_object
 }
 
-_job_unreadable contains msg if {
+_job_problems contains msg if {
+	is_object(input)
+	lt := object.get(input, "launch_type", null)
+	not _nonempty_string(lt)
+	msg := sprintf("launch_type must be a non-empty string (got %s)", [type_name(lt)])
+}
+
+_job_problems contains msg if {
 	is_object(input)
 	cb := object.get(input, "created_by", null)
 	not is_object(cb)
-	msg := sprintf("job context cannot be read: created_by must be an object (got %s).", [type_name(cb)])
+	not _launched_without_user
+	msg := sprintf("created_by must be an object (got %s); it may be null only for a job no user launched (launch_type %v)", [type_name(cb), sort(_userless_launch_types)])
 }
 
-_job_unreadable contains msg if {
+# The launch types AAP records without a launching user.
+_userless_launch_types := {"scheduled", "callback", "webhook", "workflow", "dependency", "sync", "scm"}
+
+_launched_without_user if {
+	"created_by" in object.keys(input)
+	input.created_by == null
+	input.launch_type in _userless_launch_types
+}
+
+_job_problems contains msg if {
 	cb := object.get(input, "created_by", null)
 	is_object(cb)
 	u := object.get(cb, "username", null)
 	not _nonempty_string(u)
-	msg := sprintf("job context cannot be read: created_by.username must be a non-empty string (got %s).", [type_name(u)])
+	msg := sprintf("created_by.username must be a non-empty string (got %s)", [type_name(u)])
 }
 
-_job_unreadable contains msg if {
+_job_problems contains msg if {
 	cb := object.get(input, "created_by", null)
 	is_object(cb)
 	v := object.get(cb, "is_superuser", null)
 	not is_boolean(v)
-	msg := sprintf("job context cannot be read: created_by.is_superuser must be a boolean (got %s).", [type_name(v)])
+	msg := sprintf("created_by.is_superuser must be a boolean (got %s)", [type_name(v)])
+}
+
+# One finding per gate for the whole job context, however many fields cannot be read: the count of findings
+# does not depend on which of them is unreadable.
+_job_unreadable contains msg if {
+	count(_job_problems) > 0
+	msg := sprintf("job context cannot be read: %s.", [concat("; ", sort(_job_problems))])
 }
 
 _nonempty_string(v) if {
@@ -132,12 +160,12 @@ _nonempty_string(v) if {
 	trim_space(v) != ""
 }
 
-# The object at input.<key>, or a finding that it cannot be read.
-_field_object_unreadable(key) := msg if {
+# The object at input.<key>, or the problem that it cannot be read.
+_field_object_problem(key) := msg if {
 	is_object(input)
 	v := object.get(input, key, null)
 	not is_object(v)
-	msg := sprintf("job context cannot be read: %s must be an object (got %s).", [key, type_name(v)])
+	msg := sprintf("%s must be an object (got %s)", [key, type_name(v)])
 }
 
 _ev_violations contains m if some m in _job_unreadable

@@ -177,26 +177,31 @@ _sc_violations contains msg if {
 	)
 }
 
-_sc_violations contains m if some m in _job_unreadable
+# One finding for everything this gate cannot read: the job context and its own subject.
+_sc_violations contains msg if {
+	probs := _job_problems | _sc_input_problems
+	count(probs) > 0
+	msg := sprintf("job context cannot be read: %s.", [concat("; ", sort(probs))])
+}
 
 # The project is what this gate decides on: it must be an object whose scm_url is a non-empty string and
 # whose scm_branch is a string ("" is the project's default branch).
-_sc_violations contains m if m := _field_object_unreadable("project")
+_sc_input_problems contains m if m := _field_object_problem("project")
 
-_sc_violations contains msg if {
+_sc_input_problems contains msg if {
 	pr := object.get(input, "project", null)
 	is_object(pr)
 	u := object.get(pr, "scm_url", null)
 	not _nonempty_string(u)
-	msg := sprintf("job context cannot be read: project.scm_url must be a non-empty string (got %s).", [type_name(u)])
+	msg := sprintf("project.scm_url must be a non-empty string (got %s)", [type_name(u)])
 }
 
-_sc_violations contains msg if {
+_sc_input_problems contains msg if {
 	pr := object.get(input, "project", null)
 	is_object(pr)
 	b := object.get(pr, "scm_branch", null)
 	not is_string(b)
-	msg := sprintf("job context cannot be read: project.scm_branch must be a string (got %s).", [type_name(b)])
+	msg := sprintf("project.scm_branch must be a string (got %s)", [type_name(b)])
 }
 
 source_control := {
