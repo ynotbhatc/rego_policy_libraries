@@ -60,27 +60,29 @@ violations contains msg if {
 	msg := concat("", [text, note])
 }
 
-violations contains msg if {
+# Automated deletion is good practice, not a CCPA duty (1798.100(a)(3) limits the retention period, not the
+# means): reported in `advisories`, outside violations and compliant (validation 2026-12-25).
+advisories contains msg if {
 	note := _unmet(_root, ["ccpa", "data_practices", "retention_limitation", "automated_deletion_enforced"])
-	text := "CPRA §1798.100(a)(3): Retention schedule not technically enforced with automated deletion"
+	text := "CCPA library criterion (good practice, not required by §1798.100(a)(3)): Retention schedule not technically enforced with automated deletion"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["ccpa", "data_practices", "security", "reasonable_security_implemented"])
-	text := "CCPA §1798.150: Reasonable security measures not implemented for personal information"
+	text := "CPRA §1798.100(e): Reasonable security procedures and practices appropriate to the nature of the personal information not implemented"
 	msg := concat("", [text, note])
 }
 
-violations contains msg if {
-	note := _unmet(_root, ["ccpa", "data_practices", "security", "breach_notification_within_72_hours"])
-	text := "CCPA §1798.150: Security incidents not reported to CPPA within 72 hours"
-	msg := concat("", [text, note])
-}
+# No 72-hour report to the CPPA exists: §1798.150 is the consumers' private right of action for a breach caused
+# by a failure to keep reasonable security, and neither the statute nor the CPPA regulations set an incident
+# report to the Agency. The check that claimed one was removed on 2026-12-25 (validation against the text);
+# security.breach_notification_within_72_hours is no longer read. Breach notice to residents is Civil Code
+# §1798.82, outside the CCPA, and is checked below under its own section.
 
 violations contains msg if {
 	note := _unmet(_root, ["ccpa", "data_practices", "security", "consumer_notification_without_unreasonable_delay"])
-	text := "CCPA §1798.150: Consumer notification after breach delayed unreasonably"
+	text := "Cal. Civ. Code §1798.82(a): Notice of a breach of security to affected California residents not made in the most expedient time possible and without unreasonable delay"
 	msg := concat("", [text, note])
 }
 
@@ -97,8 +99,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	note := _unmet(_root, ["ccpa", "data_practices", "data_protection_assessments", "reviewed_annually"])
-	text := "CPRA §1798.185(a)(15): Data Protection Assessments not reviewed annually"
+	note := _unmet(_root, ["ccpa", "data_practices", "data_protection_assessments", "reviewed_at_least_every_three_years"])
+	text := "11 CCR §7155(a)(2): Risk assessments not reviewed, and updated as necessary, at least once every three years"
 	msg := concat("", [text, note])
 }
 
@@ -110,10 +112,11 @@ compliant if {
 
 compliance_report := {
 	"standard": "CCPA/CPRA",
-	"domain": "Data Practices (§1798.100, §1798.150, §1798.185)",
+	"domain": "Data Practices (§1798.100, §1798.185, 11 CCR §7155; breach notice Civ. Code §1798.82)",
 	"compliant": compliant,
 	"violation_count": count(violations),
 	"violations": violations,
+	"advisories": advisories,
 }
 
 # ── Evidence helpers ─────────────────────────────────────────────────────────
