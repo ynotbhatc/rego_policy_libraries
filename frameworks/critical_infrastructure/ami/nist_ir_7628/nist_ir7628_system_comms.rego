@@ -73,16 +73,25 @@ weak_cipher_parts := {
 # "SHA-1" and "SHA_1" are read as SHA1 before the name is split.
 _cipher_parts(name) := {p | some p in regex.split(`[_\-\s/]+`, regex.replace(upper(trim_space(name)), `SHA[-_ ]1\b`, "SHA1")); p != ""}
 
-prohibited_cipher(name) if upper(trim_space(name)) in prohibited_ciphers
+prohibited_cipher(name) if {
+	is_string(name)
+	upper(trim_space(name)) in prohibited_ciphers
+}
 
 prohibited_cipher(name) if {
+	is_string(name)
 	some p in _cipher_parts(name)
 	p in weak_cipher_parts
 }
 
+# Judged on a list only; anything else is the evidence-missing finding below, once.
+no_prohibited_ciphers_enabled if not is_array(object.get(input, ["system_comms", "encryption", "enabled_ciphers"], null))
+
 no_prohibited_ciphers_enabled if {
+	is_array(input.system_comms.encryption.enabled_ciphers)
+
+	# an entry that is not a name is the evidence finding below (has_enabled_ciphers_evidence), not a weak suite
 	every cipher in input.system_comms.encryption.enabled_ciphers {
-		is_string(cipher)
 		not prohibited_cipher(cipher)
 	}
 }

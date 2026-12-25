@@ -62,13 +62,12 @@ test_an_unreadable_rating_is_in_scope if {
 # The main takes each verdict from the section modules (validation 2026-12-25), which read either key.
 test_main_reads_either_key if {
 	fx := data.nerc_cip_main_parts_test.all_pass
-	now := data.nerc_cip_main_parts_test.now
 	main := object.union(fx, {"bes_cyber_systems": [fx.bes_cyber_systems[0]]})
 	every key in ["impact_categorization", "impact_level"] {
-		data.nerc_cip.main.compliance_report.compliant == true with input as _rated(main, {key: "high"}) with time.now_ns as now
+		data.nerc_cip.main.compliance_report.compliant == true with input as _rated(main, {key: "high"})
 	}
 	every rating in _not_low {
-		data.nerc_cip.main.compliance_report.compliant == false with input as _rated(main, rating) with time.now_ns as now
+		data.nerc_cip.main.compliance_report.compliant == false with input as _rated(main, rating)
 	}
 }
 
@@ -160,14 +159,13 @@ test_an_empty_inventory_is_no_evidence if {
 # CIP-002, CIP-003, CIP-012 and CIP-014 are still judged.
 test_main_low_only_entity if {
 	fx := data.nerc_cip_main_parts_test._low_only
-	now := data.nerc_cip_main_parts_test.now
-	r := data.nerc_cip.main.compliance_report with input as fx with time.now_ns as now
+	r := data.nerc_cip.main.compliance_report with input as fx
 	r.not_applicable_controls == 10
 	_adds_up(r)
 	every v in r.violations {
 		not regex.match(`^CIP-0(04|05|06|07|08|09|10|11|13|15)`, v.standard)
 	}
-	r2 := data.nerc_cip.main.compliance_report with input as object.remove(fx, ["categorization_documentation", "cybersecurity_organization"]) with time.now_ns as now
+	r2 := data.nerc_cip.main.compliance_report with input as object.remove(fx, ["categorization_documentation", "cybersecurity_organization"])
 	every std in ["CIP-002", "CIP-003"] {
 		some v in r2.violations
 		v.standard == std
@@ -248,8 +246,7 @@ test_the_simplified_verdict_is_false_not_undefined if {
 # names the system when the inventory does not hold it as high or medium.
 test_main_no_exemption_when_another_record_rates_a_system_higher if {
 	fx := data.nerc_cip_main_parts_test._low_inventory # insm.systems still rates S1 high
-	now := data.nerc_cip_main_parts_test.now
-	r := data.nerc_cip.main.compliance_report with input as fx with time.now_ns as now
+	r := data.nerc_cip.main.compliance_report with input as fx
 	r.not_applicable_controls == 0
 	some v in r.violations
 	v.standard == "CIP-002"
@@ -261,14 +258,13 @@ test_main_no_exemption_when_another_record_rates_a_system_higher if {
 # section modules.
 test_main_high_system_needs_its_records if {
 	fx := data.nerc_cip_main_parts_test.all_pass
-	now := data.nerc_cip_main_parts_test.now
 	every row in [{"system_id": "S3", "impact_level": "high"}, {"impact_level": "high"}, {"system_id": " ", "impact_level": "medium"}] {
-		r := data.nerc_cip_main.report with input as object.union(fx, {"bes_cyber_systems": array.concat(fx.bes_cyber_systems, [row])}) with time.now_ns as now
+		r := data.nerc_cip_main.report with input as object.union(fx, {"bes_cyber_systems": array.concat(fx.bes_cyber_systems, [row])})
 		[r.standards["CIP-007"].compliant, r.standards["CIP-009"].compliant, r.standards["CIP-010"].compliant] == [false, false, false]
 	}
-	r2 := data.nerc_cip_main.report with input as object.union(fx, {"bes_cyber_systems": array.concat(fx.bes_cyber_systems, [{"system_id": "", "impact_level": "high"}])}) with time.now_ns as now
+	r2 := data.nerc_cip_main.report with input as object.union(fx, {"bes_cyber_systems": array.concat(fx.bes_cyber_systems, [{"system_id": "", "impact_level": "high"}])})
 	r2.standards["CIP-002"].compliant == false
-	data.nerc_cip_main.report.overall_compliant with input as fx with time.now_ns as now
+	data.nerc_cip_main.report.overall_compliant with input as fx
 }
 
 # Section 4.2.3.5 also stands in CIP-004-7, CIP-008-6, CIP-011-3 and CIP-013-2 (nerc.com PDFs).

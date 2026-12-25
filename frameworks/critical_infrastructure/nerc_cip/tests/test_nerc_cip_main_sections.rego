@@ -9,7 +9,9 @@ import rego.v1
 # section modules' own all-pass fixtures, so a change to what a section needs shows here too; the dates that those
 # fixtures take from the clock are fixed below, and the clock is pinned.
 
-now := time.parse_rfc3339_ns("2026-11-29T12:00:00Z")
+# The fixture is written for this clock and then moved to today (all_pass), like the sections' all_pass_dated_from_today,
+# so it stays all-pass on any day and for the bad-input check, which evaluates on the real clock.
+_written_for := time.parse_rfc3339_ns("2026-11-29T12:00:00Z")
 
 _sections := [
 	data.nerc_cip.cip_002_test.base,
@@ -56,18 +58,38 @@ _fixed := [
 	{"op": "replace", "path": "/insm/documentation_review/last_review_date", "value": "2026-10-01T00:00:00Z"},
 ]
 
-all_pass := json.patch(object.union(object.union_n(_sections), {"bes_cyber_systems": _inventory}), _fixed)
+_written := json.patch(object.union(object.union_n(_sections), {"bes_cyber_systems": _inventory}), _fixed)
+
+# Every RFC 3339 date, and every epoch-nanosecond number, moved by the time between _written_for and today.
+all_pass := json.patch(_written, [{"op": "replace", "path": path, "value": _moved(value)} |
+	[path, value] := walk(_written)
+	_is_date(value)
+])
+
+_is_date(v) if {
+	is_string(v)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$`, v)
+}
+
+_is_date(v) if {
+	is_number(v)
+	v > 1000000000000000000
+}
+
+_moved(v) := time.format([time.parse_rfc3339_ns(v) + (time.now_ns() - _written_for), "UTC", "2006-01-02T15:04:05Z07:00"]) if is_string(v)
+
+_moved(v) := v + (time.now_ns() - _written_for) if is_number(v)
 
 _standards := {sprintf("CIP-%03d", [n]) | some n in numbers.range(2, 15)}
 
 _owned := data.nerc_cip_main._owned_keys
 
 main(doc) := r if {
-	r := data.nerc_cip_main.report with input as doc with time.now_ns as now
+	r := data.nerc_cip_main.report with input as doc
 }
 
 key(doc) := r if {
-	r := data.nerc_cip.main.compliance_report with input as doc with time.now_ns as now
+	r := data.nerc_cip.main.compliance_report with input as doc
 }
 
 _status(doc) := {std: s.status | some std, s in main(doc).standards}
@@ -75,6 +97,8 @@ _status(doc) := {std: s.status | some std, s in main(doc).standards}
 # ---- all pass -------------------------------------------------------------------------
 
 test_all_pass_meets_every_standard_through_the_section_modules if {
+	data.nerc_cip.main.compliance_report.compliant == true with input as all_pass
+	data.nerc_cip_main.report.overall_compliant == true with input as all_pass
 	r := main(all_pass)
 	r.overall_compliant == true
 	r.compliance_level == "COMPLIANT"
@@ -83,7 +107,7 @@ test_all_pass_meets_every_standard_through_the_section_modules if {
 	r.assessed_controls == 14
 	r.standards_passing == 14
 	{std | some std, st in _status(all_pass); st == "compliant"} == _standards
-	data.nerc_cip_main.all_violations == [] with input as all_pass with time.now_ns as now
+	data.nerc_cip_main.all_violations == [] with input as all_pass
 	k := key(all_pass)
 	k.compliant == true
 	k.failed_controls == 0
@@ -136,9 +160,9 @@ test_empty_input_assesses_nothing if {
 test_section_timing_logic_runs_for_the_product if {
 	doc := json.patch(all_pass, [{"op": "replace", "path": "/security_event_alerting/last_review_date", "value": "2026-10-01T00:00:00Z"}])
 	_status(doc)["CIP-007"] == "non_compliant"
-	some v in data.nerc_cip_main.system_security_violations with input as doc with time.now_ns as now
+	some v in data.nerc_cip_main.system_security_violations with input as doc
 	v.requirement == "R4.4"
-	not data.nerc_cip_main.system_security_management_compliant with input as doc with time.now_ns as now
+	not data.nerc_cip_main.system_security_management_compliant with input as doc
 }
 
 # ---- applicability --------------------------------------------------------------------------
@@ -194,7 +218,7 @@ test_low_system_records_are_not_judged_in_a_mixed_inventory if {
 		{"op": "add", "path": "/malicious_code_protection/S2", "value": {"deployed": false}},
 	])
 	_status(doc)["CIP-007"] == "compliant"
-	vs := data.nerc_cip_main.all_violations with input as doc with time.now_ns as now
+	vs := data.nerc_cip_main.all_violations with input as doc
 	every v in vs {
 		not contains(v.description, "S2")
 	}
@@ -218,19 +242,19 @@ test_legacy_names_follow_the_section_verdicts if {
 	data.nerc_cip_main.nerc_cip_compliance_level == "NON_COMPLIANT" with input as none
 
 	every name in ["organization_violations", "personnel_violations", "security_perimeter_violations", "physical_security_violations", "incident_response_violations", "information_protection_violations"] {
-		count(data.nerc_cip_main[name]) == 0 with input as all_pass with time.now_ns as now
+		count(data.nerc_cip_main[name]) == 0 with input as all_pass
 	}
-	data.nerc_cip_main.all_bes_cyber_systems_categorized with input as all_pass with time.now_ns as now
-	data.nerc_cip_main.system_security_management_compliant with input as all_pass with time.now_ns as now
-	data.nerc_cip_main.recovery_plans_compliant with input as all_pass with time.now_ns as now
-	data.nerc_cip_main.configuration_change_management_compliant with input as all_pass with time.now_ns as now
-	data.nerc_cip_main.communication_protection_implemented with input as all_pass with time.now_ns as now
+	data.nerc_cip_main.all_bes_cyber_systems_categorized with input as all_pass
+	data.nerc_cip_main.system_security_management_compliant with input as all_pass
+	data.nerc_cip_main.recovery_plans_compliant with input as all_pass
+	data.nerc_cip_main.configuration_change_management_compliant with input as all_pass
+	data.nerc_cip_main.communication_protection_implemented with input as all_pass
 }
 
 # Thirteen of fourteen passing is not COMPLIANT.
 test_compliance_level_needs_every_standard if {
 	doc := object.remove(all_pass, _owned["CIP-012"])
-	data.nerc_cip_main.nerc_cip_compliance_level != "COMPLIANT" with input as doc with time.now_ns as now
+	data.nerc_cip_main.nerc_cip_compliance_level != "COMPLIANT" with input as doc
 }
 
 # Finding #17: an entity without a Control Center, or that is neither a Transmission Owner nor a notified Transmission
