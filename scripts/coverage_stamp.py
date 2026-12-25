@@ -91,6 +91,10 @@ KNOWN_GAPS = {
     "benchmarks/cis/windows_server_2019_modular/cis_windows_2019_main.rego": _WIN_MANUAL,
     "benchmarks/cis/windows_server_2022_modular/cis_windows_2022_main.rego": _WIN_MANUAL,
     "benchmarks/cis/windows_server_2025_modular/cis_windows_2025_main.rego": _WIN_MANUAL,
+    "frameworks/management/csa_ccm/csa_ccm_main.rego":
+        "a real gap, stated since 2026-12-25 (validation, decision 1): the report declares standard_total 197, the "
+        "control specifications of CSA CCM v4.0, and is compliant only when all are assessed; the 16 domain modules "
+        "assess 126 (controls_not_checked lists the 71 others, the whole DCS domain among them)",
     "benchmarks/cis/rhel_10/cis_rhel10_main.rego":
         "the bridge declares 312 controls (`_total_controls := 312`, the size of the draft benchmark) and its "
         "directory holds 25 checks (cis_rhel_10.rego). Not seen before 2026-11-24 because the total is a named "

@@ -27,8 +27,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   are replaced by numbers of years. Art.32(4)(b): a critical product may use module B+C, H or a scheme when no
   Art.8(1) certification is mandatory. Art.14: a report sent after its deadline is a finding.
 - **NIS2 Art.23(4):** the three reporting checks apply only when a significant incident occurred (3 controls not
-  applicable otherwise). **DORA:** RTS 2025/1190 (TLPT, 31 rows) and RTS 2025/532 (subcontracting, 30 rows) are not
-  applicable on an explicit `false` gate; `dora.main` counts them in `not_applicable_controls`.
+  applicable otherwise). **DORA:** the Level-1 Art.26 TLPT check and RTS 2025/1190 (TLPT, 31 rows) are not applicable on
+  `resilience_testing.tlpt.designated: false`, RTS 2025/532 (subcontracting, 30 rows) on its own `false` gate; `dora.main` counts them in `not_applicable_controls`.
 - **PCI DSS:** 10.3 accepts a central log server or media that is difficult to modify, and FIM or change detection
   (immutable storage and a write-only path are no longer required); 12.2.1 no longer needs an annual AUP update;
   12.4.1 / 12.4.2 are service-provider requirements; new checks 12.5.2.1 and 12.9.1-12.9.2 (service providers) and
@@ -39,7 +39,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   record retention cites §7101. **COPPA:** review is §312.6(a)(3) and refusal (a)(2); the two §312.2 checks are
   library practices (19 controls).
 - **Governance:** AI authorization reads `approval.approver_roles` and counts only approvers whose role is allowed for
-  the risk level (`qualified_approvals`). A waiver for `AC-2` no longer waives `AC-2(1)`. S3 bucket names may start
+  the risk level (`qualified_approvals`). A waiver for a base id no longer waives an id that continues with a parenthesis: `AC-2` does not waive
+  `AC-2(1)`, `164.312` does not waive `164.312(e)`, `SC-7` does not waive `SC-7(OT)`. Existing waivers that relied on
+  the wider match stop applying (the finding comes back as active): name the full id, e.g. `SC-7(OT)`. S3 bucket names may start
   with a digit; GCE names follow RFC 1035. A host named after the stratum protocol is a mining-pool finding.
 - **Citations:** NIST 800-82 wireless AC-18 (was SC-8), monitoring SI-4 (was AU-2), counterfeit hardware SR-11 (was
   SR-4); EU AI Act registration Art.49(1), post-market monitoring Art.72(1), serious incidents Art.73(1), biometric

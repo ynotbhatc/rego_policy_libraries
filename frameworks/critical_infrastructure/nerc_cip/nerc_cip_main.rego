@@ -544,7 +544,7 @@ _not_implemented := {
 
 requirement_parts_not_assessed := {std: parts |
 	some std, parts in _not_implemented
-	_status[std] != "not_applicable"
+	_status[std] in {"compliant", "non_compliant", "not_assessed"}
 	count(parts) > 0
 }
 

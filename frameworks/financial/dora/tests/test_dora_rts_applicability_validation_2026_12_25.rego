@@ -37,6 +37,13 @@ test_subcontracting_used_keeps_every_row if {
 
 test_main_counts_rts_rows_not_applicable if {
 	r := data.dora.main.compliance_report with input as {"resilience_testing": {"tlpt": {"designated": false}}, "third_party_risk": {"subcontracting": {"cif_services_subcontracted": false}}}
-	r.not_applicable_controls >= 61
+	r.not_applicable_controls >= 62
+	not_designated := data.dora.main.violations with input as {"resilience_testing": {"tlpt": {"designated": false}}}
+	every v in not_designated {
+		not startswith(v, "DORA Art.26:")
+	}
+	empty := data.dora.main.violations with input as {}
+	some w in empty
+	startswith(w, "DORA Art.26:")
 	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
 }
