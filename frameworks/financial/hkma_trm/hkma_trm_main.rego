@@ -29,14 +29,14 @@
 #   source: hkma
 #   domains: [financial, hong-kong]
 #   coverage:
-#     checks: 74
-#     cited: 70
+#     checks: 72
+#     cited: 68
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package hkma_trm.main
 
 import rego.v1

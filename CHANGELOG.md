@@ -12,8 +12,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **AAP job gates (`aac.aap.policy`, all eleven) fail closed** (decision #7): a gate that cannot read what it decides on
   denies, and the violation names the field. They allowed a job with no input at all.
-  **What callers must send:** `created_by.username` (non-empty string) and `created_by.is_superuser` (boolean) on every
-  request; `extra_vars` (`{}` when none; absent or null is denied); for `owner_scope` an `inventory` and `job_template`
+  **What callers must send:** `launch_type` (non-empty string) and a `created_by` object with `username` (non-empty
+  string) and `is_superuser` (boolean) on every request (`created_by` may be null for a scheduled, callback, webhook,
+  workflow, dependency, sync or scm launch); `extra_vars` (`{}` when none; absent or null is denied); for `owner_scope` an `inventory` and `job_template`
   object with a `name`; for `credential_scope` a `credentials` list (`[]` when none) of objects with `name` and
   `organization` (number, `{"id": n}` or null); for `source_control` a `project` with `scm_url` and a string `scm_branch`.
   The AAP 2.7 payload already carries all of these (`enforcement/aap/README.md`, Input contract).
@@ -30,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **SEC cyber disclosure:** nine posture checks Item 106 and Item 1.05 do not require (CISO, framework, formal program,
   risk assessments, IR plan, board-reporting frequency, national-security delay process, incident register, expertise)
   moved to `advisories`; 14 controls. Effective dates in the header corrected; `section_summary` no longer double-counts.
+  BREAKING for report readers: `section_summary.risk_management_program` is gone (its checks are advisories now).
 - **NY DFS 500:** new checks for 500.16(b), (c), (d)(1) BCDR testing, (d)(2) restore testing, (e) backups, 500.17(a)(2)
   and 500.17(c) extortion payments (53 controls). BREAKING: `mfa.third_party_access.enforced` is now
   `mfa.third_party_applications.enforced` (500.12(a)(2), remote access to third-party applications). Callers send

@@ -18,7 +18,7 @@
 #   source: aac
 #   domains: [ansible, aap]
 #   coverage:
-#     checks: 10
+#     checks: 14
 #     cited: 0
 #     density: gate
 #     basis: role

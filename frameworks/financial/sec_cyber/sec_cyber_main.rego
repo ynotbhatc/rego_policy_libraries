@@ -7,16 +7,16 @@
 #   domains: [financial, public-company]
 #   coverage:
 #     checks: 23
-#     cited: 8
-#     expected: 23
+#     cited: 7
+#     expected: 14
 #     found: 23
 #     scope: directory
-#     density: full
+#     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package sec_cyber.main
 
 import rego.v1

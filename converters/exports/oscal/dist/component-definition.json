@@ -22111,7 +22111,7 @@
      {
       "uuid": "e8ae4a12-29bc-580d-8390-85bf11edc2c3",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/ccpa.json",
-      "description": "Controls of ccpa evaluated by the Rego Policy Libraries (157 controls, 8 Rego modules).",
+      "description": "Controls of ccpa evaluated by the Rego Policy Libraries (159 controls, 8 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -24971,13 +24971,38 @@
         ]
        },
        {
-        "uuid": "dc14f5bb-8acf-5ce7-b97c-58ff8ef2ef86",
-        "control-id": "ccpa-CCPA-1798.150",
-        "description": "Evaluated by Rego package ccpa.data_practices (frameworks/privacy/ccpa/ccpa_data_practices.rego): Reasonable security measures not implemented for personal information",
+        "uuid": "9995fc97-f00f-589b-8c8d-4cbd9c64e6ac",
+        "control-id": "ccpa-CPRA-1798.100-e",
+        "description": "Evaluated by Rego package ccpa.data_practices (frameworks/privacy/ccpa/ccpa_data_practices.rego): Reasonable security procedures and practices appropriate to the nature of the personal information not implemented",
         "props": [
          {
           "name": "label",
-          "value": "CCPA §1798.150"
+          "value": "CPRA §1798.100(e)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ccpa.data_practices"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/ccpa/ccpa_data_practices.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2ac51dff-cbb8-549c-857c-3f63855fc25f",
+        "control-id": "ccpa-Cal.-Civ.-Code-1798.82-a",
+        "description": "Evaluated by Rego package ccpa.data_practices (frameworks/privacy/ccpa/ccpa_data_practices.rego): Notice of a breach of security to affected California residents not made in the most expedient time possible and without unreasonable delay",
+        "props": [
+         {
+          "name": "label",
+          "value": "Cal. Civ. Code §1798.82(a)"
          },
          {
           "name": "rego-package",
@@ -25003,6 +25028,31 @@
          {
           "name": "label",
           "value": "CPRA §1798.185(a)(15)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ccpa.data_practices"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/ccpa/ccpa_data_practices.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "45e6dbdf-3b81-5b11-a553-86ca69bdbba1",
+        "control-id": "ccpa-11-CCR-7155-a-2",
+        "description": "Evaluated by Rego package ccpa.data_practices (frameworks/privacy/ccpa/ccpa_data_practices.rego): Risk assessments not reviewed, and updated as necessary, at least once every three years",
+        "props": [
+         {
+          "name": "label",
+          "value": "11 CCR §7155(a)(2)"
          },
          {
           "name": "rego-package",
@@ -358834,7 +358884,7 @@
        {
         "uuid": "62c37cfd-cd29-52c8-b623-1f5dc94bc223",
         "control-id": "dora-DORA-Art.19",
-        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): Major incident initial notification to authority not within 4 hours of classification as major (Art.19(4)(a); time limit set by Delegated Regulation (EU) 2025/301 Art.5(1)(a))",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): Major incident initial notification to authority not within 4 hours of classification as major and 24 hours of becoming aware of the incident (Art.19(4)(a); time limits set by Delegated Regulation (EU) 2025/301 Art.5(1)(a))",
         "props": [
          {
           "name": "label",
@@ -359034,7 +359084,7 @@
        {
         "uuid": "0276a0e7-1ce3-506b-81b8-7ef9c6c900de",
         "control-id": "dora-DORA-Art.45",
-        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): Cyber threat information sharing arrangements not established",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): Participation in cyber threat information-sharing arrangements not stated (evidence missing or not a boolean: input.information_sharing.arrangements.in_place)",
         "props": [
          {
           "name": "label",
@@ -370550,7 +370600,7 @@
      {
       "uuid": "8b7fe700-5c4b-5b7a-888c-5331622a372a",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_aap.json",
-      "description": "Controls of enforcement_aap evaluated by the Rego Policy Libraries (10 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_aap evaluated by the Rego Policy Libraries (14 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -370612,7 +370662,7 @@
        {
         "uuid": "d3ae2ea8-fe5b-5925-807b-db4231626844",
         "control-id": "enforcement_aap-aac.aap.policy-3",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is explicitly denied.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -370662,7 +370712,7 @@
        {
         "uuid": "203b8962-b766-521b-9824-b6a5577d8de1",
         "control-id": "enforcement_aap-aac.aap.policy-5",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -370687,7 +370737,7 @@
        {
         "uuid": "ede1b087-1d1a-5594-8bc1-3a6cce459700",
         "control-id": "enforcement_aap-aac.aap.policy-6",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -370712,7 +370762,7 @@
        {
         "uuid": "340ef176-b8a0-57b6-ae90-7568223827c7",
         "control-id": "enforcement_aap-aac.aap.policy-7",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is explicitly denied.",
         "props": [
          {
           "name": "label",
@@ -370737,7 +370787,7 @@
        {
         "uuid": "5a12ed35-ae0f-5d1f-806b-37fe4495c46c",
         "control-id": "enforcement_aap-aac.aap.policy-8",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -370762,7 +370812,7 @@
        {
         "uuid": "8791a562-320a-513c-afd9-732c3d4fdaf6",
         "control-id": "enforcement_aap-aac.aap.policy-9",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
         "props": [
          {
           "name": "label",
@@ -370787,11 +370837,111 @@
        {
         "uuid": "25846509-2aa1-59d3-9d43-0b2799395c8a",
         "control-id": "enforcement_aap-aac.aap.policy-10",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
         "props": [
          {
           "name": "label",
           "value": "aac.aap.policy#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "aac.aap.policy"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/aap/extra_vars_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a6002f4c-2e45-5175-81bd-d9524f7be2ad",
+        "control-id": "enforcement_aap-aac.aap.policy-11",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aac.aap.policy#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "aac.aap.policy"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/aap/extra_vars_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8aab642c-a838-5365-83b0-33a7b01f4ff7",
+        "control-id": "enforcement_aap-aac.aap.policy-12",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
+        "props": [
+         {
+          "name": "label",
+          "value": "aac.aap.policy#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "aac.aap.policy"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/aap/extra_vars_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "edd21a1b-cb76-5b70-b86e-68bf87e86f1c",
+        "control-id": "enforcement_aap-aac.aap.policy-13",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aac.aap.policy#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "aac.aap.policy"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/aap/extra_vars_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b7953926-a90a-55f8-87dd-af4222160d9b",
+        "control-id": "enforcement_aap-aac.aap.policy-14",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aac.aap.policy#14"
          },
          {
           "name": "rego-package",
@@ -384221,7 +384371,7 @@
      {
       "uuid": "38eb3c8d-4c58-5e14-adbc-201bec3d9a75",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/eu_ai_act.json",
-      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (75 controls, 6 Rego modules).",
+      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (76 controls, 6 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -384281,13 +384431,13 @@
         ]
        },
        {
-        "uuid": "316c46cb-4c40-5f48-9e05-973560f0c9ad",
-        "control-id": "eu_ai_act-Article-26.9-Article-27",
-        "description": "Evaluated by Rego package eu_ai_act.governance (governance/eu_ai_act/eu_ai_act_governance.rego): Fundamental Rights Impact Assessment (FRIA) not conducted before deploying high-risk AI system in public or private sector context",
+        "uuid": "dfa69b44-fcff-5cc4-a2eb-0390a684495f",
+        "control-id": "eu_ai_act-Article-27-1",
+        "description": "Evaluated by Rego package eu_ai_act.governance (governance/eu_ai_act/eu_ai_act_governance.rego): Fundamental Rights Impact Assessment (FRIA) not conducted before deploying a high-risk AI system by a body governed by public law, a private entity providing public services, or a deployer of an Annex III point 5(b) or 5(c) system",
         "props": [
          {
           "name": "label",
-          "value": "Article 26.9 / Article 27"
+          "value": "Article 27(1)"
          },
          {
           "name": "rego-package",
@@ -384308,7 +384458,7 @@
        {
         "uuid": "34133369-9659-58ea-a645-81896ce97406",
         "control-id": "eu_ai_act-Article-26.8",
-        "description": "Evaluated by Rego package eu_ai_act.governance (governance/eu_ai_act/eu_ai_act_governance.rego): Deployer's use of Annex III high-risk AI system not registered in the EU database for high-risk AI systems",
+        "description": "Evaluated by Rego package eu_ai_act.governance (governance/eu_ai_act/eu_ai_act_governance.rego): Deployer that is a public authority or Union body has not registered its use of an Annex III high-risk AI system in the EU database (Article 49)",
         "props": [
          {
           "name": "label",
@@ -384356,13 +384506,13 @@
         ]
        },
        {
-        "uuid": "1661f768-606d-5194-b336-0bf4cd253e8f",
-        "control-id": "eu_ai_act-Article-26.5",
+        "uuid": "5ee0531d-526e-5597-809e-395aebeb6eb0",
+        "control-id": "eu_ai_act-Article-26.4",
         "description": "Evaluated by Rego package eu_ai_act.governance (governance/eu_ai_act/eu_ai_act_governance.rego): Deployer has not verified that input data is relevant and sufficiently representative for the intended purpose of the high-risk AI system",
         "props": [
          {
           "name": "label",
-          "value": "Article 26.5"
+          "value": "Article 26.4"
          },
          {
           "name": "rego-package",
@@ -384406,13 +384556,13 @@
         ]
        },
        {
-        "uuid": "8580ae80-2f2c-5407-8f42-abdc3c4daf87",
-        "control-id": "eu_ai_act-Article-28",
+        "uuid": "a15bd711-3cc0-5122-96f0-4a520e2fed41",
+        "control-id": "eu_ai_act-Article-25-1",
         "description": "Evaluated by Rego package eu_ai_act.governance (governance/eu_ai_act/eu_ai_act_governance.rego): Deployer has substantially modified a high-risk AI system but has not assumed full provider obligations; substantial modification triggers all Article 16 and 17 requirements",
         "props": [
          {
           "name": "label",
-          "value": "Article 28"
+          "value": "Article 25(1)"
          },
          {
           "name": "rego-package",
@@ -384438,6 +384588,31 @@
          {
           "name": "label",
           "value": "Article 72"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.governance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "783473c8-32e7-574f-968d-ce81888322a6",
+        "control-id": "eu_ai_act-Article-72-3",
+        "description": "Evaluated by Rego package eu_ai_act.governance (governance/eu_ai_act/eu_ai_act_governance.rego): Post-market monitoring plan does not follow the template the Commission sets by implementing act (Annex VII is conformity assessment, not the plan)",
+        "props": [
+         {
+          "name": "label",
+          "value": "Article 72(3)"
          },
          {
           "name": "rego-package",
@@ -384806,34 +384981,9 @@
         ]
        },
        {
-        "uuid": "96239bcb-abb3-58f0-9fc3-9a0292166140",
-        "control-id": "eu_ai_act-Article-55.1-b",
-        "description": "Evaluated by Rego package eu_ai_act.gpai (governance/eu_ai_act/eu_ai_act_gpai.rego): Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay",
-        "props": [
-         {
-          "name": "label",
-          "value": "Article 55.1(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "eu_ai_act.gpai"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "governance/eu_ai_act/eu_ai_act_gpai.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "c290bc40-4013-5986-87c7-649e8f44d165",
         "control-id": "eu_ai_act-Article-55.1-c",
-        "description": "Evaluated by Rego package eu_ai_act.gpai (governance/eu_ai_act/eu_ai_act_gpai.rego): Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model",
+        "description": "Evaluated by Rego package eu_ai_act.gpai (governance/eu_ai_act/eu_ai_act_gpai.rego): Serious incident reporting procedure not established for systemic-risk GPAI model; incidents must be reported to the AI Office without undue delay",
         "props": [
          {
           "name": "label",
@@ -384858,7 +385008,7 @@
        {
         "uuid": "4178d627-7e6a-5998-8546-e7ad36f034c8",
         "control-id": "eu_ai_act-Article-55.1-d",
-        "description": "Evaluated by Rego package eu_ai_act.gpai (governance/eu_ai_act/eu_ai_act_gpai.rego): Energy efficiency reporting not provided to the European Commission for systemic-risk GPAI model; power consumption data must be disclosed",
+        "description": "Evaluated by Rego package eu_ai_act.gpai (governance/eu_ai_act/eu_ai_act_gpai.rego): Cybersecurity measures not implemented or not proportionate to the systemic risks posed by the GPAI model",
         "props": [
          {
           "name": "label",
@@ -384881,13 +385031,38 @@
         ]
        },
        {
-        "uuid": "897d8194-9bb9-56c6-a2a6-5f81013e70ab",
-        "control-id": "eu_ai_act-Article-55",
+        "uuid": "372a90ed-7168-5b3a-b5ee-9465447a9cb4",
+        "control-id": "eu_ai_act-Article-53.1-a-and-Annex-XI-section-2",
+        "description": "Evaluated by Rego package eu_ai_act.gpai (governance/eu_ai_act/eu_ai_act_gpai.rego): Known or estimated energy consumption of the model not documented in the technical documentation for the AI Office (not an Article 55 obligation)",
+        "props": [
+         {
+          "name": "label",
+          "value": "Article 53.1(a) and Annex XI section 2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.gpai"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_gpai.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "96239bcb-abb3-58f0-9fc3-9a0292166140",
+        "control-id": "eu_ai_act-Article-55.1-b",
         "description": "Evaluated by Rego package eu_ai_act.gpai (governance/eu_ai_act/eu_ai_act_gpai.rego): Systemic risk mitigation measures not documented; providers of systemic-risk GPAI models must maintain records of identified risks and mitigation actions",
         "props": [
          {
           "name": "label",
-          "value": "Article 55"
+          "value": "Article 55.1(b)"
          },
          {
           "name": "rego-package",
@@ -385981,34 +386156,9 @@
         ]
        },
        {
-        "uuid": "433d6bff-3c57-5d08-880a-086a609ec036",
-        "control-id": "eu_ai_act-Article-50.2",
-        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it",
-        "props": [
-         {
-          "name": "label",
-          "value": "Article 50.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "eu_ai_act.transparency"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "governance/eu_ai_act/eu_ai_act_transparency.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "45cba04b-9962-5208-a84f-a8db4a0e6c9b",
         "control-id": "eu_ai_act-Article-50.3",
-        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required",
+        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): Persons exposed to emotion recognition system not notified of the system's operation and the fact that they are subject to it",
         "props": [
          {
           "name": "label",
@@ -386033,11 +386183,36 @@
        {
         "uuid": "03ee39b2-480d-57f5-85e1-66a1b1cce501",
         "control-id": "eu_ai_act-Article-50.4",
-        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): AI-generated text on matters of public interest not labeled as AI-generated; labeling is required unless human editorial responsibility has been assumed",
+        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): AI-generated or AI-manipulated image not labeled as artificially generated or manipulated; machine-readable disclosure is required",
         "props": [
          {
           "name": "label",
           "value": "Article 50.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.transparency"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_transparency.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "433d6bff-3c57-5d08-880a-086a609ec036",
+        "control-id": "eu_ai_act-Article-50.2",
+        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): AI-generated content disclosure not embedded as machine-readable metadata (a provider duty: synthetic output marked in a machine-readable format and detectable as artificially generated)",
+        "props": [
+         {
+          "name": "label",
+          "value": "Article 50.2"
          },
          {
           "name": "rego-package",
@@ -391232,6 +391407,31 @@
       ],
       "implemented-requirements": [
        {
+        "uuid": "cb9aa5c8-700c-59eb-a458-a6a2e4ce1008",
+        "control-id": "gdpr-consent_management",
+        "description": "Evaluated by Rego package gdpr.compliance (frameworks/privacy/gdpr/gdpr_compliance.rego): Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_compliance.rego (package gdpr.compliance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "consent_management"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "gdpr.compliance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/gdpr/gdpr_compliance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "a13c6f5a-cc19-5360-bd29-35253f44747a",
         "control-id": "gdpr-dpo_requirements",
         "description": "Evaluated by Rego package gdpr.compliance (frameworks/privacy/gdpr/gdpr_compliance.rego): Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_compliance.rego (package gdpr.compliance); see the rule body.",
@@ -392657,31 +392857,6 @@
         ]
        },
        {
-        "uuid": "cb9aa5c8-700c-59eb-a458-a6a2e4ce1008",
-        "control-id": "gdpr-consent_management",
-        "description": "Evaluated by Rego package gdpr.cookies_tracking (frameworks/privacy/gdpr/gdpr_cookies_tracking.rego): Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_cookies_tracking.rego (package gdpr.cookies_tracking); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "consent_management"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "gdpr.cookies_tracking"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/gdpr/gdpr_cookies_tracking.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "c1c23881-01df-5fad-a6e5-b06bd250abc3",
         "control-id": "gdpr-cookie_consent",
         "description": "Evaluated by Rego package gdpr.cookies_tracking (frameworks/privacy/gdpr/gdpr_cookies_tracking.rego): Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_cookies_tracking.rego (package gdpr.cookies_tracking); see the rule body.",
@@ -393161,7 +393336,7 @@
      {
       "uuid": "172f00e2-b0c6-5fcf-a206-ab09e29914be",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/geisa.json",
-      "description": "Controls of geisa evaluated by the Rego Policy Libraries (105 controls, 5 Rego modules).",
+      "description": "Controls of geisa evaluated by the Rego Policy Libraries (104 controls, 5 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -394223,7 +394398,7 @@
        {
         "uuid": "67bd0961-f9c6-540b-8810-38e72aa523eb",
         "control-id": "geisa-governance.geisa.manifest_validation-6",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): geisa-application-manifest.signature: must be a 64-character hex string, got %d characters",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): geisa-application-manifest.signature: %s",
         "props": [
          {
           "name": "label",
@@ -394248,7 +394423,7 @@
        {
         "uuid": "6587be39-d5ee-593a-ac89-17862a015684",
         "control-id": "geisa-governance.geisa.manifest_validation-7",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): geisa-application-manifest.signature: must be a 64-character hex string, got a non-string value",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest: missing required field '%s'",
         "props": [
          {
           "name": "label",
@@ -394273,7 +394448,7 @@
        {
         "uuid": "95745acf-8c8a-52cd-a69a-f60d9b6d12f1",
         "control-id": "geisa-governance.geisa.manifest_validation-8",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest: missing required field '%s'",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.app-id: must be a string with at least 4 characters",
         "props": [
          {
           "name": "label",
@@ -394298,7 +394473,7 @@
        {
         "uuid": "5ff5405a-23cc-5ce5-8071-e3a7ad93b772",
         "control-id": "geisa-governance.geisa.manifest_validation-9",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.app-id: must be a string with at least 4 characters",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.author: must be a string with at least 4 characters",
         "props": [
          {
           "name": "label",
@@ -394323,7 +394498,7 @@
        {
         "uuid": "f6a85695-d56a-5964-bdb8-9761fdf0852e",
         "control-id": "geisa-governance.geisa.manifest_validation-10",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.author: must be a string with at least 4 characters",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.name: must be a string with at least 4 characters",
         "props": [
          {
           "name": "label",
@@ -394348,7 +394523,7 @@
        {
         "uuid": "349321ef-0fc6-519e-9e19-1c510ad4ef4c",
         "control-id": "geisa-governance.geisa.manifest_validation-11",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.name: must be a string with at least 4 characters",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.description: must be a string",
         "props": [
          {
           "name": "label",
@@ -394373,7 +394548,7 @@
        {
         "uuid": "67318963-da3d-5cd7-be8a-a0a3b893897f",
         "control-id": "geisa-governance.geisa.manifest_validation-12",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.description: must be a string",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.app-version: '%s' does not match required version pattern (X.Y.Z)",
         "props": [
          {
           "name": "label",
@@ -394398,7 +394573,7 @@
        {
         "uuid": "3a5cc090-b15e-5d71-8219-cb97b0a645f7",
         "control-id": "geisa-governance.geisa.manifest_validation-13",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.app-version: '%s' does not match required version pattern (X.Y.Z)",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.manifest-version: must be '%s' (schema const), got '%v'",
         "props": [
          {
           "name": "label",
@@ -394423,7 +394598,7 @@
        {
         "uuid": "7b01f1bb-ae8a-5f6b-976e-6ab92a1184a7",
         "control-id": "geisa-governance.geisa.manifest_validation-14",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.manifest-version: must be '1.0.0', got '%s'",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.api-access: must be an object",
         "props": [
          {
           "name": "label",
@@ -394448,7 +394623,7 @@
        {
         "uuid": "ce5fb747-8cc5-5838-9532-e42127fc4828",
         "control-id": "geisa-governance.geisa.manifest_validation-15",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.api-access: must be an object",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.api-access.%s: must be a boolean",
         "props": [
          {
           "name": "label",
@@ -394473,7 +394648,7 @@
        {
         "uuid": "f14af102-6709-5ff7-8d85-32e44d89f88c",
         "control-id": "geisa-governance.geisa.manifest_validation-16",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.api-access.%s: must be a boolean",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts: must be an array",
         "props": [
          {
           "name": "label",
@@ -394498,7 +394673,7 @@
        {
         "uuid": "641f05b4-924b-5244-8b46-dc546f7c29d6",
         "control-id": "geisa-governance.geisa.manifest_validation-17",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts: must be an array",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts: must contain at least 1 item",
         "props": [
          {
           "name": "label",
@@ -394523,7 +394698,7 @@
        {
         "uuid": "1c6de791-b0e9-5dbc-a996-95b72b7b3b4b",
         "control-id": "geisa-governance.geisa.manifest_validation-18",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts: must contain at least 1 item",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.external-dependencies: must be an array",
         "props": [
          {
           "name": "label",
@@ -394548,7 +394723,7 @@
        {
         "uuid": "5d28e427-b706-5cc3-b2a5-6a5df37295fc",
         "control-id": "geisa-governance.geisa.manifest_validation-19",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.external-dependencies: must be an array",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.external-dependencies[%d]: must be a string",
         "props": [
          {
           "name": "label",
@@ -394573,7 +394748,7 @@
        {
         "uuid": "d38b00c8-b6ac-5929-86e6-b0f03b8d84dd",
         "control-id": "geisa-governance.geisa.manifest_validation-20",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.external-dependencies[%d]: must be a string",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-configuration: must be an object",
         "props": [
          {
           "name": "label",
@@ -394598,7 +394773,7 @@
        {
         "uuid": "244f95eb-98dd-5e9e-840a-d0bae0caa335",
         "control-id": "geisa-governance.geisa.manifest_validation-21",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-configuration: must be an object",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility: must be an object",
         "props": [
          {
           "name": "label",
@@ -394623,7 +394798,7 @@
        {
         "uuid": "c2c13760-4703-521b-946e-8e5ffff6cbfd",
         "control-id": "geisa-governance.geisa.manifest_validation-22",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility: must be an object",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.GEISA-API: '%v' is not a valid fixed version (X.Y.Z)",
         "props": [
          {
           "name": "label",
@@ -394648,7 +394823,7 @@
        {
         "uuid": "39031ce4-1625-5171-b0a0-f4fa1168f8bd",
         "control-id": "geisa-governance.geisa.manifest_validation-23",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.GEISA-API: '%v' is not a valid fixed version (X.Y.Z)",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.GEISA-LEE: '%v' must be a valid fixed version (X.Y.Z) or null",
         "props": [
          {
           "name": "label",
@@ -394673,7 +394848,7 @@
        {
         "uuid": "a5bacfb9-6092-594a-b3fb-cf846d4d4e27",
         "control-id": "geisa-governance.geisa.manifest_validation-24",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.GEISA-LEE: '%v' must be a valid fixed version (X.Y.Z) or null",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.GEISA-VEE: '%v' must be a valid fixed version (X.Y.Z) or null",
         "props": [
          {
           "name": "label",
@@ -394698,7 +394873,7 @@
        {
         "uuid": "6b12bd38-6074-509c-807e-53309b5bd99e",
         "control-id": "geisa-governance.geisa.manifest_validation-25",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.GEISA-VEE: '%v' must be a valid fixed version (X.Y.Z) or null",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.toolchain-id: must be a string between 4 and 256 characters",
         "props": [
          {
           "name": "label",
@@ -394723,7 +394898,7 @@
        {
         "uuid": "89b91605-0cb0-52b4-91ed-a967857e4dd8",
         "control-id": "geisa-governance.geisa.manifest_validation-26",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.toolchain-id: must be a string between 4 and 256 characters",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.toolchain-version: '%v' is not a valid fixed version (X.Y.Z)",
         "props": [
          {
           "name": "label",
@@ -394748,7 +394923,7 @@
        {
         "uuid": "809536ee-8ee2-5b37-a817-0bc941a935ca",
         "control-id": "geisa-governance.geisa.manifest_validation-27",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.compatibility.toolchain-version: '%v' is not a valid fixed version (X.Y.Z)",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources: must be an object",
         "props": [
          {
           "name": "label",
@@ -394773,7 +394948,7 @@
        {
         "uuid": "8605b05c-e7d0-511e-9aba-8794dc241112",
         "control-id": "geisa-governance.geisa.manifest_validation-28",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources: must be an object",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.app-ram: must be an integer >= 1",
         "props": [
          {
           "name": "label",
@@ -394798,7 +394973,7 @@
        {
         "uuid": "428c76f1-9491-5145-839b-e05ab380f641",
         "control-id": "geisa-governance.geisa.manifest_validation-29",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.app-ram: must be an integer >= 1",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.storage-persistent: must be an integer >= 0",
         "props": [
          {
           "name": "label",
@@ -394823,7 +394998,7 @@
        {
         "uuid": "6f419577-bff4-5b8a-8e42-11374e451fb0",
         "control-id": "geisa-governance.geisa.manifest_validation-30",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.storage-persistent: must be an integer >= 0",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.storage-nonpersistent: must be an integer >= 0",
         "props": [
          {
           "name": "label",
@@ -394848,7 +395023,7 @@
        {
         "uuid": "920b52ab-c6d9-5c46-a952-34a6b4d58b4d",
         "control-id": "geisa-governance.geisa.manifest_validation-31",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.storage-nonpersistent: must be an integer >= 0",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.app-cpu: must be an integer >= 1",
         "props": [
          {
           "name": "label",
@@ -394873,7 +395048,7 @@
        {
         "uuid": "db3ba8c7-e967-5b6b-a012-d87f64b996fe",
         "control-id": "geisa-governance.geisa.manifest_validation-32",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.app-cpu: must be an integer >= 1",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.threads: must be an integer >= 1",
         "props": [
          {
           "name": "label",
@@ -394898,7 +395073,7 @@
        {
         "uuid": "7a76d968-df08-5a9b-bab5-f7f9c86398f2",
         "control-id": "geisa-governance.geisa.manifest_validation-33",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.resources.threads: must be an integer >= 1",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy: must be an object",
         "props": [
          {
           "name": "label",
@@ -394923,7 +395098,7 @@
        {
         "uuid": "f7d5c4fe-615f-5ee5-b139-0cf97611608f",
         "control-id": "geisa-governance.geisa.manifest_validation-34",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy: must be an object",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.max-restarts: must be an integer >= 0",
         "props": [
          {
           "name": "label",
@@ -394948,7 +395123,7 @@
        {
         "uuid": "e178d3cb-5fe8-5169-894a-44cbdb1859b3",
         "control-id": "geisa-governance.geisa.manifest_validation-35",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.max-restarts: must be an integer >= 0",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.restart-period: must be an integer >= 0",
         "props": [
          {
           "name": "label",
@@ -394973,7 +395148,7 @@
        {
         "uuid": "507f35de-b63a-52f6-aa81-d5d7f74d4d1b",
         "control-id": "geisa-governance.geisa.manifest_validation-36",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.restart-period: must be an integer >= 0",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.start-timeout: must be an integer 0-60, got %v",
         "props": [
          {
           "name": "label",
@@ -394998,7 +395173,7 @@
        {
         "uuid": "c4d09349-dbd2-5214-9907-c8ca3330f27a",
         "control-id": "geisa-governance.geisa.manifest_validation-37",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.start-timeout: must be an integer 0-60, got %v",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.stop-timeout: must be an integer 0-60, got %v",
         "props": [
          {
           "name": "label",
@@ -395023,7 +395198,7 @@
        {
         "uuid": "0211d24e-759f-5c1c-abe2-19b71c8c78f5",
         "control-id": "geisa-governance.geisa.manifest_validation-38",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.stop-timeout: must be an integer 0-60, got %v",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.notify-timeout: must be an integer 0-120, got %v",
         "props": [
          {
           "name": "label",
@@ -395048,7 +395223,7 @@
        {
         "uuid": "db402bb6-6792-51c3-8f08-d8ca2d4e2a1b",
         "control-id": "geisa-governance.geisa.manifest_validation-39",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.notify-timeout: must be an integer 0-120, got %v",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.auto-restart: must be a boolean",
         "props": [
          {
           "name": "label",
@@ -395073,7 +395248,7 @@
        {
         "uuid": "516c46ca-f198-5505-b5b2-bfdd470f13ee",
         "control-id": "geisa-governance.geisa.manifest_validation-40",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.auto-restart: must be a boolean",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.start-background: must be a boolean",
         "props": [
          {
           "name": "label",
@@ -395098,7 +395273,7 @@
        {
         "uuid": "26468809-7b8a-5447-96c0-76ecea3e1a04",
         "control-id": "geisa-governance.geisa.manifest_validation-41",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.start-background: must be a boolean",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.watchdog: must be a boolean",
         "props": [
          {
           "name": "label",
@@ -395123,7 +395298,7 @@
        {
         "uuid": "877de5ea-6a53-54dd-8491-88f8e2e955f2",
         "control-id": "geisa-governance.geisa.manifest_validation-42",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.watchdog: must be a boolean",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.start-string: must be a string",
         "props": [
          {
           "name": "label",
@@ -395148,7 +395323,7 @@
        {
         "uuid": "e8890feb-0a44-533d-8575-1672a1dee362",
         "control-id": "geisa-governance.geisa.manifest_validation-43",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.start-string: must be a string",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.stop-string: must be a string",
         "props": [
          {
           "name": "label",
@@ -395173,7 +395348,7 @@
        {
         "uuid": "abc7c351-cd34-5134-9eb0-ab4620eab5ea",
         "control-id": "geisa-governance.geisa.manifest_validation-44",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.default-launch-strategy.stop-string: must be a string",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d]: missing required field '%s'",
         "props": [
          {
           "name": "label",
@@ -395198,7 +395373,7 @@
        {
         "uuid": "e948ad8a-471a-5999-b53c-77043bf8ff2e",
         "control-id": "geisa-governance.geisa.manifest_validation-45",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d]: missing required field '%s'",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].image-name: must be a string between 4 and 256 characters",
         "props": [
          {
           "name": "label",
@@ -395223,7 +395398,7 @@
        {
         "uuid": "3165f915-3777-59c1-9405-d70240455735",
         "control-id": "geisa-governance.geisa.manifest_validation-46",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].image-name: must be a string between 4 and 256 characters",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].image-type: must be 'appoverlay', got '%v'",
         "props": [
          {
           "name": "label",
@@ -395248,7 +395423,7 @@
        {
         "uuid": "314659c4-5d9b-50e3-9ce5-342a9c2ea6fb",
         "control-id": "geisa-governance.geisa.manifest_validation-47",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].image-type: must be 'appoverlay', got '%v'",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].image-size: must be an integer >= 1",
         "props": [
          {
           "name": "label",
@@ -395273,7 +395448,7 @@
        {
         "uuid": "206eb513-9396-520b-9dfe-e2de6305e399",
         "control-id": "geisa-governance.geisa.manifest_validation-48",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].image-size: must be an integer >= 1",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].uncompressed-size: must be an integer >= 1",
         "props": [
          {
           "name": "label",
@@ -395298,7 +395473,7 @@
        {
         "uuid": "ebc270ac-0445-5dcc-a060-8e0143f3f796",
         "control-id": "geisa-governance.geisa.manifest_validation-49",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].uncompressed-size: must be an integer >= 1",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].signature: %s",
         "props": [
          {
           "name": "label",
@@ -395323,7 +395498,7 @@
        {
         "uuid": "d7e1489c-4586-5acd-9358-d27a725b0f73",
         "control-id": "geisa-governance.geisa.manifest_validation-50",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.artifacts[%d].signature: must be a 64-character hex string",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication: must be an object",
         "props": [
          {
           "name": "label",
@@ -395348,7 +395523,7 @@
        {
         "uuid": "eee74c9c-5e18-5f33-8fe9-52bef52ec3f7",
         "control-id": "geisa-governance.geisa.manifest_validation-51",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication: must be an object",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.FAN: must be a boolean",
         "props": [
          {
           "name": "label",
@@ -395373,7 +395548,7 @@
        {
         "uuid": "8d6b57af-0c5c-5aab-a566-dcb6f765e2ec",
         "control-id": "geisa-governance.geisa.manifest_validation-52",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.FAN: must be a boolean",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.HAN: must be a boolean",
         "props": [
          {
           "name": "label",
@@ -395398,7 +395573,7 @@
        {
         "uuid": "b6847fdd-434f-52e5-ba85-6b8edb434b83",
         "control-id": "geisa-governance.geisa.manifest_validation-53",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.HAN: must be a boolean",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.messaging: missing required field 'daily-messages'",
         "props": [
          {
           "name": "label",
@@ -395423,7 +395598,7 @@
        {
         "uuid": "e6439e6a-41be-550e-b5b1-590a90e76b9f",
         "control-id": "geisa-governance.geisa.manifest_validation-54",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.messaging: missing required field 'daily-messages'",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.messaging.daily-messages: must be an integer >= 0",
         "props": [
          {
           "name": "label",
@@ -395448,7 +395623,7 @@
        {
         "uuid": "b7dbc448-1233-5507-92a3-b4f63b7a7036",
         "control-id": "geisa-governance.geisa.manifest_validation-55",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.messaging.daily-messages: must be an integer >= 0",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s: missing required field 'daily-volume'",
         "props": [
          {
           "name": "label",
@@ -395473,7 +395648,7 @@
        {
         "uuid": "eb92d76c-747c-50ad-ae43-3fa40243c134",
         "control-id": "geisa-governance.geisa.manifest_validation-56",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s: missing required field 'daily-volume'",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.daily-volume: must be an integer >= 0",
         "props": [
          {
           "name": "label",
@@ -395498,7 +395673,7 @@
        {
         "uuid": "bdd21f14-6c27-56b2-b0d0-e944e0fb679f",
         "control-id": "geisa-governance.geisa.manifest_validation-57",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.daily-volume: must be an integer >= 0",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s: must have at least one of 'inbound' or 'outbound'",
         "props": [
          {
           "name": "label",
@@ -395523,7 +395698,7 @@
        {
         "uuid": "07994a49-a50e-571c-964f-0c63f9a837bc",
         "control-id": "geisa-governance.geisa.manifest_validation-58",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s: must have at least one of 'inbound' or 'outbound'",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.inbound: '%s' does not match transport:address:port pattern",
         "props": [
          {
           "name": "label",
@@ -395548,7 +395723,7 @@
        {
         "uuid": "99a04132-f0ff-5137-8424-d6986583c077",
         "control-id": "geisa-governance.geisa.manifest_validation-59",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.inbound: '%s' does not match transport:address:port pattern",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.inbound: must be an array of transport:address:port strings",
         "props": [
          {
           "name": "label",
@@ -395573,7 +395748,7 @@
        {
         "uuid": "53e05fd7-e805-5d84-8bc3-f0a7363b5e11",
         "control-id": "geisa-governance.geisa.manifest_validation-60",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.inbound: must be an array of transport:address:port strings",
+        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.outbound: '%s' does not match transport:address:port pattern",
         "props": [
          {
           "name": "label",
@@ -395598,36 +395773,11 @@
        {
         "uuid": "d95c9a94-b241-5c99-8440-64a099ab1898",
         "control-id": "geisa-governance.geisa.manifest_validation-61",
-        "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.outbound: '%s' does not match transport:address:port pattern",
-        "props": [
-         {
-          "name": "label",
-          "value": "governance.geisa.manifest_validation#61"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "governance.geisa.manifest_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "governance/geisa/geisa_manifest_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "991199a0-9bd2-563f-b26f-cc9b11975aa2",
-        "control-id": "geisa-governance.geisa.manifest_validation-62",
         "description": "Evaluated by Rego package governance.geisa.manifest_validation (governance/geisa/geisa_manifest_validation.rego): manifest.communication.%s.outbound: must be an array of transport:address:port strings",
         "props": [
          {
           "name": "label",
-          "value": "governance.geisa.manifest_validation#62"
+          "value": "governance.geisa.manifest_validation#61"
          },
          {
           "name": "rego-package",
@@ -395800,7 +395950,7 @@
      {
       "uuid": "a0689a91-228b-5f9d-a38f-d9b464a1306b",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/glba.json",
-      "description": "Controls of glba evaluated by the Rego Policy Libraries (27 controls, 1 Rego modules).",
+      "description": "Controls of glba evaluated by the Rego Policy Libraries (29 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -396110,6 +396260,31 @@
         ]
        },
        {
+        "uuid": "f1113b0e-5730-5a8e-8b4e-1c3a501e8c97",
+        "control-id": "glba-16-CFR-314.4-d-1",
+        "description": "Evaluated by Rego package glba.main (frameworks/financial/glba/glba_main.rego): Effectiveness of the safeguards' key controls, systems and procedures is neither regularly tested nor otherwise monitored%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "16 CFR 314.4(d)(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "glba.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/glba/glba_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "57ae987f-d11a-586f-8c2c-26d999ec368b",
         "control-id": "glba-16-CFR-314.4-d-2-i",
         "description": "Evaluated by Rego package glba.main (frameworks/financial/glba/glba_main.rego): Neither continuous monitoring nor annual penetration testing is in place%s",
@@ -396192,6 +396367,31 @@
          {
           "name": "label",
           "value": "16 CFR 314.4(e)(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "glba.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/glba/glba_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6ab09aa2-9b0b-529a-944a-d73bd0de8b1e",
+        "control-id": "glba-16-CFR-314.4-e-3",
+        "description": "Evaluated by Rego package glba.main (frameworks/financial/glba/glba_main.rego): Information security personnel not provided with security updates and training sufficient to address relevant security risks%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "16 CFR 314.4(e)(3)"
          },
          {
           "name": "rego-package",
@@ -418281,7 +418481,7 @@
      {
       "uuid": "43d5dfad-ff7d-5635-9f50-c1613af19bac",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/hkma_trm.json",
-      "description": "Controls of hkma_trm evaluated by the Rego Policy Libraries (74 controls, 1 Rego modules).",
+      "description": "Controls of hkma_trm evaluated by the Rego Policy Libraries (72 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -419973,56 +420173,6 @@
          {
           "name": "label",
           "value": "C.3.5.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "hkma_trm.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/hkma_trm/hkma_trm_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e41f2364-d317-5c6f-baaf-68b3afa5b50f",
-        "control-id": "hkma_trm-C.4.3",
-        "description": "Evaluated by Rego package hkma_trm.main (frameworks/financial/hkma_trm/hkma_trm_main.rego): Secure Tertiary Data Backup (STDB) is adopted so critical data can be recovered if a cyber attack compromises both production and backup environments",
-        "props": [
-         {
-          "name": "label",
-          "value": "C.4.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "hkma_trm.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/hkma_trm/hkma_trm_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0f682199-30e4-58c4-b1cf-86fb90492338",
-        "control-id": "hkma_trm-C.5.1",
-        "description": "Evaluated by Rego package hkma_trm.main (frameworks/financial/hkma_trm/hkma_trm_main.rego): The AI exchanges cyber threat intelligence through the Cyber Intelligence Sharing Platform (CISP) under the Cybersecurity Fortification Initiative",
-        "props": [
-         {
-          "name": "label",
-          "value": "C.5.1"
          },
          {
           "name": "rego-package",
@@ -536971,7 +537121,7 @@
      {
       "uuid": "d23e3ef9-680d-52b4-a936-73b760adcf63",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/ny_dfs.json",
-      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (39 controls, 1 Rego modules).",
+      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (45 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -537556,13 +537706,13 @@
         ]
        },
        {
-        "uuid": "2edbdcf7-1f3d-5f02-ba14-78e7fb8902d5",
-        "control-id": "ny_dfs-23-NYCRR-500.12-a",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): MFA not implemented for third-party access to internal networks",
+        "uuid": "25187efd-d761-58da-ad44-3c5dd4397bd6",
+        "control-id": "ny_dfs-23-NYCRR-500.12-a-2",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): MFA not implemented for remote access to third-party applications, cloud-based ones included, from which nonpublic information is accessible",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.12(a)"
+          "value": "23 NYCRR 500.12(a)(2)"
          },
          {
           "name": "rego-package",
@@ -537906,6 +538056,106 @@
         ]
        },
        {
+        "uuid": "9dcba1b7-aa11-52cc-ac09-653d8f5be90f",
+        "control-id": "ny_dfs-23-NYCRR-500.16-d-2",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Ability to restore critical data and information systems from backups not tested at least annually",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.16(d)(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b16ea15f-c4dc-5633-a96d-195565177eaf",
+        "control-id": "ny_dfs-23-NYCRR-500.16-e",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Backups necessary to restore material operations not maintained, or not adequately protected from unauthorized alteration or destruction",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.16(e)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fcf3dffc-bf45-5398-8d7f-9a68ac25185c",
+        "control-id": "ny_dfs-23-NYCRR-500.16-b",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Current copies of the incident response and BCDR plans not distributed or otherwise accessible, including during a cybersecurity event, to all employees needed to implement them",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.16(b)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5145c327-9569-5902-9876-1b16b714e09f",
+        "control-id": "ny_dfs-23-NYCRR-500.16-c",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Employees responsible for implementing the incident response and BCDR plans not trained in their roles and responsibilities",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.16(c)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "4d87e9e8-f474-5051-8432-8b4cb8bc0bf9",
         "control-id": "ny_dfs-23-NYCRR-500.17-a-1",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Process not established to notify DFS Superintendent within 72 hours of determining that a cybersecurity incident has occurred",
@@ -537938,6 +538188,56 @@
          {
           "name": "label",
           "value": "23 NYCRR 500.17(b)(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "96564d00-aa6a-5d01-bc5b-37eae39dc438",
+        "control-id": "ny_dfs-23-NYCRR-500.17-a-2",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Process not established to promptly provide information the superintendent requests about a notified incident and to update and supplement it",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.17(a)(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9d2209bd-aa3a-553b-882d-26253f2aadc6",
+        "control-id": "ny_dfs-23-NYCRR-500.17-c",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Process not established to notify the superintendent within 24 hours of an extortion payment made in connection with a cybersecurity event, and to give within 30 days a written description of why the payment was necessary, the alternatives and diligence considered, and compliance with applicable rules",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.17(c)"
          },
          {
           "name": "rego-package",
@@ -547791,7 +548091,7 @@
      {
       "uuid": "31263cf4-49f2-5df1-ae57-b3f202394e29",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/pci_dss.json",
-      "description": "Controls of pci_dss evaluated by the Rego Policy Libraries (209 controls, 14 Rego modules).",
+      "description": "Controls of pci_dss evaluated by the Rego Policy Libraries (211 controls, 14 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -549078,7 +549378,7 @@
        {
         "uuid": "e891a9da-a506-5cd1-863e-b425d8481016",
         "control-id": "pci_dss-pci_dss.data_protection.requirement_3-23",
-        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key distribution secure",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): pan rendered unreadable",
         "props": [
          {
           "name": "label",
@@ -549103,7 +549403,7 @@
        {
         "uuid": "c062e48d-e6a9-5ce1-b5fc-9fc20dfaa674",
         "control-id": "pci_dss-pci_dss.data_protection.requirement_3-24",
-        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key generation standards",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key distribution secure",
         "props": [
          {
           "name": "label",
@@ -549128,7 +549428,7 @@
        {
         "uuid": "8f57140c-31f1-5a5d-8291-9b1c27852f34",
         "control-id": "pci_dss-pci_dss.data_protection.requirement_3-25",
-        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key management policies",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key generation standards",
         "props": [
          {
           "name": "label",
@@ -549153,7 +549453,7 @@
        {
         "uuid": "8116bb0f-5993-5cf9-b241-c81b66330af3",
         "control-id": "pci_dss-pci_dss.data_protection.requirement_3-26",
-        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key storage protected",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key management policies",
         "props": [
          {
           "name": "label",
@@ -549178,7 +549478,7 @@
        {
         "uuid": "5bc3f8f3-b705-5ff5-b8b4-6982cbac7765",
         "control-id": "pci_dss-pci_dss.data_protection.requirement_3-27",
-        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): crypto architecture documented",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key storage protected",
         "props": [
          {
           "name": "label",
@@ -549203,7 +549503,7 @@
        {
         "uuid": "f60c286f-921b-5ac3-ae7a-c6497989c283",
         "control-id": "pci_dss-pci_dss.data_protection.requirement_3-28",
-        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): crypto key administration",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): crypto architecture documented",
         "props": [
          {
           "name": "label",
@@ -549228,11 +549528,36 @@
        {
         "uuid": "320cfcb2-29b7-500a-ab78-d903de8260f9",
         "control-id": "pci_dss-pci_dss.data_protection.requirement_3-29",
-        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key lifecycle management",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): crypto key administration",
         "props": [
          {
           "name": "label",
           "value": "pci_dss.data_protection.requirement_3#29"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.data_protection.requirement_3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/data_protection/requirement_3.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f5a890ad-2b69-5513-b178-d59b1672e75c",
+        "control-id": "pci_dss-pci_dss.data_protection.requirement_3-30",
+        "description": "Evaluated by Rego package pci_dss.data_protection.requirement_3 (frameworks/financial/pci_dss/data_protection/requirement_3.rego): key lifecycle management",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.data_protection.requirement_3#30"
          },
          {
           "name": "rego-package",
@@ -551078,7 +551403,7 @@
        {
         "uuid": "f808faac-788a-551d-b90a-2d763357285b",
         "control-id": "pci_dss-pci_dss.network_security.requirement_1-21",
-        "description": "Evaluated by Rego package pci_dss.network_security.requirement_1 (frameworks/financial/pci_dss/network_security/requirement_1.rego): nat implemented",
+        "description": "Evaluated by Rego package pci_dss.network_security.requirement_1 (frameworks/financial/pci_dss/network_security/requirement_1.rego): internal addresses protected",
         "props": [
          {
           "name": "label",
@@ -551103,11 +551428,36 @@
        {
         "uuid": "523bd229-144a-5c31-b32f-b6199654453c",
         "control-id": "pci_dss-pci_dss.network_security.requirement_1-22",
-        "description": "Evaluated by Rego package pci_dss.network_security.requirement_1 (frameworks/financial/pci_dss/network_security/requirement_1.rego): network segmentation implemented",
+        "description": "Evaluated by Rego package pci_dss.network_security.requirement_1 (frameworks/financial/pci_dss/network_security/requirement_1.rego): nat implemented",
         "props": [
          {
           "name": "label",
           "value": "pci_dss.network_security.requirement_1#22"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.network_security.requirement_1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/network_security/requirement_1.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fc7be161-e3c2-5329-b356-a5c9a1872ac7",
+        "control-id": "pci_dss-pci_dss.network_security.requirement_1-23",
+        "description": "Evaluated by Rego package pci_dss.network_security.requirement_1 (frameworks/financial/pci_dss/network_security/requirement_1.rego): network segmentation implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.network_security.requirement_1#23"
          },
          {
           "name": "rego-package",
@@ -563611,7 +563961,7 @@
      {
       "uuid": "272b72fc-f618-58b4-9f9a-ea8202320a07",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/sec_cyber.json",
-      "description": "Controls of sec_cyber evaluated by the Rego Policy Libraries (8 controls, 1 Rego modules).",
+      "description": "Controls of sec_cyber evaluated by the Rego Policy Libraries (16 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -563678,31 +564028,6 @@
          {
           "name": "label",
           "value": "SEC Cyber Rule Item 1.05(a)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "sec_cyber.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ebc2a74a-d4f5-5d60-884e-391cba34c213",
-        "control-id": "sec_cyber-SEC-Cyber-Rule-Item-1.05-c",
-        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): No process to request disclosure delay when national security exception applies",
-        "props": [
-         {
-          "name": "label",
-          "value": "SEC Cyber Rule Item 1.05(c)"
          },
          {
           "name": "rego-package",
@@ -563803,6 +564128,231 @@
          {
           "name": "label",
           "value": "SEC Cyber Rule §229.106(c)(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "33138278-e395-5775-acb8-a58dd1ff3982",
+        "control-id": "sec_cyber-sec_cyber.main-1",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of Item 1.05(c)): No process to request disclosure delay when national security exception applies",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4520cb5b-cfd6-591e-b785-7639cb94373d",
+        "control-id": "sec_cyber-sec_cyber.main-2",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106): Cybersecurity incident register not maintained for materiality review",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fde63327-2948-521f-ba07-8a4b8589bffe",
+        "control-id": "sec_cyber-sec_cyber.main-3",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106(c)(1)): Board not informed of cybersecurity risks at a defined frequency (Item 106 sets none)",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "19c7e3b2-72f9-5de0-a80a-5a4f3dde01e2",
+        "control-id": "sec_cyber-sec_cyber.main-4",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106(c)(2)): Management lacks cybersecurity expertise or access to expertise",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "043cf4e0-412d-56ff-9038-d5879922aae6",
+        "control-id": "sec_cyber-sec_cyber.main-5",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106(c)(2)): No CISO or equivalent role with cybersecurity responsibility designated",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "65211bd4-3d8e-5068-9e20-2dbf4ba11c16",
+        "control-id": "sec_cyber-sec_cyber.main-6",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): Formal cybersecurity risk management program not established",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a4d7f0c0-e99b-590d-8242-0203f9bb4972",
+        "control-id": "sec_cyber-sec_cyber.main-7",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): No recognized cybersecurity framework (NIST CSF, ISO 27001, etc.) adopted",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "85befa45-0289-50e6-b5bd-1970d4c64baf",
+        "control-id": "sec_cyber-sec_cyber.main-8",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): Regular cybersecurity risk assessments not conducted",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sec_cyber.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/sec_cyber/sec_cyber_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d6d94fe3-5151-59b8-9b78-34cb35fdca21",
+        "control-id": "sec_cyber-sec_cyber.main-9",
+        "description": "Evaluated by Rego package sec_cyber.main (frameworks/financial/sec_cyber/sec_cyber_main.rego): SEC Cyber library criterion (good practice, not a duty of §229.106(b)(1)): Cybersecurity incident response plan not established",
+        "props": [
+         {
+          "name": "label",
+          "value": "sec_cyber.main#9"
          },
          {
           "name": "rego-package",

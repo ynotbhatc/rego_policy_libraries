@@ -502,6 +502,39 @@
       "class": "compliance"
      },
      {
+      "id": "glba-16-CFR-314.4-d-1",
+      "title": "Effectiveness of the safeguards' key controls, systems and procedures is neither regularly tested nor otherwise monitored%s",
+      "props": [
+       {
+        "name": "label",
+        "value": "16 CFR 314.4(d)(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "16 CFR 314.4(d)(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "glba.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#26f8ecdb-fa64-53b3-a175-232906269382",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "glba-16-CFR-314.4-d-1_stmt",
+        "name": "statement",
+        "prose": "Effectiveness of the safeguards' key controls, systems and procedures is neither regularly tested nor otherwise monitored%s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "glba-16-CFR-314.4-d-2-i",
       "title": "Neither continuous monitoring nor annual penetration testing is in place%s",
       "props": [
@@ -629,6 +662,39 @@
         "id": "glba-16-CFR-314.4-e-2_stmt",
         "name": "statement",
         "prose": "Qualified information security personnel not employed or engaged%s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "glba-16-CFR-314.4-e-3",
+      "title": "Information security personnel not provided with security updates and training sufficient to address relevant security risks%s",
+      "props": [
+       {
+        "name": "label",
+        "value": "16 CFR 314.4(e)(3)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "16 CFR 314.4(e)(3)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "glba.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#26f8ecdb-fa64-53b3-a175-232906269382",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "glba-16-CFR-314.4-e-3_stmt",
+        "name": "statement",
+        "prose": "Information security personnel not provided with security updates and training sufficient to address relevant security risks%s"
        }
       ],
       "class": "compliance"

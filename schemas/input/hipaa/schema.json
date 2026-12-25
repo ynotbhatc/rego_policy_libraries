@@ -1718,6 +1718,18 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
+        "expert_determination": {
+         "description": "Read in hipaa_privacy_rule.rego.",
+         "type": "object",
+         "properties": {
+          "methods_and_results_documented": {
+           "description": "Read in hipaa_privacy_rule.rego."
+          },
+          "performed": {
+           "description": "Read in hipaa_privacy_rule.rego."
+          }
+         }
+        },
         "method": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "object",
@@ -1789,10 +1801,46 @@
              "examples": [
               true
              ]
+            },
+            "elements_except_year_removed": {
+             "description": "Read in hipaa_privacy_rule.rego.",
+             "type": "boolean",
+             "x-type-source": "fixture",
+             "examples": [
+              true
+             ]
             }
            }
           },
           "device_identifiers": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "removed": {
+             "description": "Read in hipaa_privacy_rule.rego.",
+             "type": "boolean",
+             "x-type-source": "fixture",
+             "examples": [
+              true
+             ]
+            }
+           }
+          },
+          "email_addresses": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "removed": {
+             "description": "Read in hipaa_privacy_rule.rego.",
+             "type": "boolean",
+             "x-type-source": "fixture",
+             "examples": [
+              true
+             ]
+            }
+           }
+          },
+          "fax_numbers": {
            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
            "type": "object",
            "properties": {
@@ -1941,6 +1989,20 @@
            }
           },
           "urls": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "removed": {
+             "description": "Read in hipaa_privacy_rule.rego.",
+             "type": "boolean",
+             "x-type-source": "fixture",
+             "examples": [
+              true
+             ]
+            }
+           }
+          },
+          "vehicle_identifiers": {
            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
            "type": "object",
            "properties": {
@@ -5138,6 +5200,9 @@
   "hipaa.privacy.complaints.retaliation",
   "hipaa.privacy.complaints.retaliation.prohibited",
   "hipaa.privacy.de_identification",
+  "hipaa.privacy.de_identification.expert_determination",
+  "hipaa.privacy.de_identification.expert_determination.methods_and_results_documented",
+  "hipaa.privacy.de_identification.expert_determination.performed",
   "hipaa.privacy.de_identification.method",
   "hipaa.privacy.de_identification.method.documented",
   "hipaa.privacy.de_identification.safe_harbor",
@@ -5149,8 +5214,13 @@
   "hipaa.privacy.de_identification.safe_harbor.certificate_numbers.removed",
   "hipaa.privacy.de_identification.safe_harbor.dates",
   "hipaa.privacy.de_identification.safe_harbor.dates.age_over_89_obscured",
+  "hipaa.privacy.de_identification.safe_harbor.dates.elements_except_year_removed",
   "hipaa.privacy.de_identification.safe_harbor.device_identifiers",
   "hipaa.privacy.de_identification.safe_harbor.device_identifiers.removed",
+  "hipaa.privacy.de_identification.safe_harbor.email_addresses",
+  "hipaa.privacy.de_identification.safe_harbor.email_addresses.removed",
+  "hipaa.privacy.de_identification.safe_harbor.fax_numbers",
+  "hipaa.privacy.de_identification.safe_harbor.fax_numbers.removed",
   "hipaa.privacy.de_identification.safe_harbor.full_face_photos",
   "hipaa.privacy.de_identification.safe_harbor.full_face_photos.removed",
   "hipaa.privacy.de_identification.safe_harbor.geographic",
@@ -5172,6 +5242,8 @@
   "hipaa.privacy.de_identification.safe_harbor.unique_identifiers.removed",
   "hipaa.privacy.de_identification.safe_harbor.urls",
   "hipaa.privacy.de_identification.safe_harbor.urls.removed",
+  "hipaa.privacy.de_identification.safe_harbor.vehicle_identifiers",
+  "hipaa.privacy.de_identification.safe_harbor.vehicle_identifiers.removed",
   "hipaa.privacy.documentation",
   "hipaa.privacy.documentation.accessible",
   "hipaa.privacy.documentation.communications",

@@ -109,9 +109,12 @@ Consumes AAP's job-context input: `id`, `name`, `created`, `created_by` (`userna
 `job_template`, `labels[]`, `project`, and the rest of the documented payload.
 
 **The gates fail closed** (decision 2026-12-25): a gate that cannot read what it decides on denies,
-and its violation says which field cannot be read. Every gate needs the input to be an object with
-`created_by.username` (a non-empty string) and `created_by.is_superuser` (a boolean); no input at
-all, or any other document, is denied by all eleven. Each gate also needs its own subject:
+and one violation lists every field it cannot read. Every gate needs the input to be an object with
+a `launch_type` (a non-empty string) and a `created_by` object holding `username` (a non-empty
+string) and `is_superuser` (a boolean). `created_by` may be null only when no user launched the job
+(`launch_type` scheduled, callback, webhook, workflow, dependency, sync or scm), which is how AAP
+records those launches. No input at all, or any other document, is denied by all eleven. Each gate
+also needs its own subject:
 
 | Gate | Must be readable |
 |---|---|

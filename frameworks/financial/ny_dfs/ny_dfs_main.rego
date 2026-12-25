@@ -6,17 +6,17 @@
 #   source: ny-dfs
 #   domains: [financial, us-state]
 #   coverage:
-#     checks: 48
-#     cited: 35
-#     expected: 46
-#     found: 48
+#     checks: 55
+#     cited: 41
+#     expected: 53
+#     found: 55
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package ny_dfs.main
 
 import rego.v1

@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28118,
+ "controls": 28140,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -63,7 +63,7 @@
   {
    "framework": "ccpa",
    "file": "catalogs/ccpa.json",
-   "controls": 157,
+   "controls": 159,
    "modules": 8,
    "uuid": "9ce7aa2f-25dd-5b2a-937f-d300825673dd"
   },
@@ -595,7 +595,7 @@
   {
    "framework": "enforcement_aap",
    "file": "catalogs/enforcement_aap.json",
-   "controls": 10,
+   "controls": 14,
    "modules": 1,
    "uuid": "a5999978-23a4-5338-b694-32c3890b43e7"
   },
@@ -693,7 +693,7 @@
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
-   "controls": 75,
+   "controls": 76,
    "modules": 6,
    "uuid": "664eaf22-15be-5ee7-870a-f34275d28775"
   },
@@ -763,14 +763,14 @@
   {
    "framework": "geisa",
    "file": "catalogs/geisa.json",
-   "controls": 105,
+   "controls": 104,
    "modules": 5,
    "uuid": "6362ab25-b896-5f22-836c-49e93c81210c"
   },
   {
    "framework": "glba",
    "file": "catalogs/glba.json",
-   "controls": 27,
+   "controls": 29,
    "modules": 1,
    "uuid": "2f9a6b68-9194-5a52-bc6c-6cd373dfcec7"
   },
@@ -798,7 +798,7 @@
   {
    "framework": "hkma_trm",
    "file": "catalogs/hkma_trm.json",
-   "controls": 74,
+   "controls": 72,
    "modules": 1,
    "uuid": "b975f509-9c6b-5a6f-92bf-03f049d1f63d"
   },
@@ -1043,7 +1043,7 @@
   {
    "framework": "ny_dfs",
    "file": "catalogs/ny_dfs.json",
-   "controls": 39,
+   "controls": 45,
    "modules": 1,
    "uuid": "af9bdc5a-5129-5d63-89d4-cf4234ce7e0b"
   },
@@ -1078,7 +1078,7 @@
   {
    "framework": "pci_dss",
    "file": "catalogs/pci_dss.json",
-   "controls": 209,
+   "controls": 211,
    "modules": 14,
    "uuid": "cd73d606-de2d-52d9-ba2d-2af828cf3939"
   },
@@ -1113,7 +1113,7 @@
   {
    "framework": "sec_cyber",
    "file": "catalogs/sec_cyber.json",
-   "controls": 8,
+   "controls": 16,
    "modules": 1,
    "uuid": "d36e0ff3-a275-51c1-814e-d92d5e106490"
   },

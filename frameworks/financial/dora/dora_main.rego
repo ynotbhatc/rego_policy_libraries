@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [financial, eu]
 #   coverage:
-#     checks: 41
+#     checks: 42
 #     cited: 16
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package dora.main
 
 import rego.v1

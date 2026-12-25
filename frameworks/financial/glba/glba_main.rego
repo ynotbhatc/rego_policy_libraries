@@ -6,17 +6,17 @@
 #   source: us-federal
 #   domains: [financial, banking]
 #   coverage:
-#     checks: 35
-#     cited: 27
-#     expected: 34
-#     found: 35
+#     checks: 37
+#     cited: 29
+#     expected: 36
+#     found: 37
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package glba.main
 
 import rego.v1
