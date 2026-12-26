@@ -159,14 +159,16 @@ violations contains sprintf("Tagging: Resource '%s' 'team' tag '%s' contains inv
 # RESOURCE NAMING CONVENTIONS
 # =============================================================================
 
+# S3 bucket names are 3-63 characters and may start with a digit; Compute Engine instance names follow RFC 1035
+# (start with a letter, end with a letter or digit, at most 63). Validation 2026-12-25.
 naming_patterns := {
 	"aws_instance": `^[a-z][a-z0-9\-]{2,60}$`,
-	"aws_s3_bucket": `^[a-z][a-z0-9\-\.]{1,61}[a-z0-9]$`,
+	"aws_s3_bucket": `^[a-z0-9][a-z0-9\-\.]{1,61}[a-z0-9]$`,
 	"aws_rds_instance": `^[a-z][a-z0-9\-]{1,60}$`,
 	"azurerm_virtual_machine": `^[a-z][a-z0-9\-]{1,13}$`,
 	"azurerm_storage_account": `^[a-z0-9]{3,24}$`,
 	"azurerm_resource_group": `^[a-z][a-z0-9\-_\.]{1,88}$`,
-	"google_compute_instance": `^[a-z][a-z0-9\-]{1,61}$`,
+	"google_compute_instance": `^[a-z]([a-z0-9\-]{0,61}[a-z0-9])?$`,
 	"google_storage_bucket": `^[a-z][a-z0-9\-_\.]{1,61}[a-z0-9]$`,
 }
 

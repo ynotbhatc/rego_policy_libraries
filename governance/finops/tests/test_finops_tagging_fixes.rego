@@ -144,3 +144,18 @@ test_g12_bad_tolerance_is_reported_and_not_applied if {
 		has_prefix_msg(ft.violations, "policy.budget_overrun_tolerance_percent is") with input as i
 	}
 }
+
+# Validation 2026-12-25: S3 bucket names may start with a digit; a Compute Engine name may not end with "-".
+_naming_hits(type, name) := [v |
+	some v in data.finops.tagging.violations with input as {"resources": [{"id": "r1", "type": type, "name": name}]}
+	startswith(v, "Naming:")
+	contains(v, "does not match naming convention")
+]
+
+test_s3_bucket_starting_with_a_digit_is_valid if count(_naming_hits("aws_s3_bucket", "1logs-archive")) == 0
+
+test_s3_bucket_ending_with_a_dash_is_invalid if count(_naming_hits("aws_s3_bucket", "logs-")) == 1
+
+test_gce_name_ending_with_a_dash_is_invalid if count(_naming_hits("google_compute_instance", "web-")) == 1
+
+test_gce_single_letter_name_is_valid if count(_naming_hits("google_compute_instance", "w")) == 0

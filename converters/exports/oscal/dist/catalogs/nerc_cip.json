@@ -2206,6 +2206,105 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_003-13",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_003#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_003#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_003"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d14a1b1f-bd5a-5150-8bcf-c9a8f9549f36",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_003-13_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_003-14",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_003#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_003#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_003"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d14a1b1f-bd5a-5150-8bcf-c9a8f9549f36",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_003-14_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_003-15",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_003#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_003#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_003"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d14a1b1f-bd5a-5150-8bcf-c9a8f9549f36",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_003-15_stmt",
+        "name": "statement",
+        "prose": "not implemented"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -3251,6 +3350,105 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_004-18",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_004#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_004#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_004"
+       }
+      ],
+      "links": [
+       {
+        "href": "#01b24105-7045-5814-ba96-152ebfb69127",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_004-18_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_004-19",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_004#19"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_004#19"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_004"
+       }
+      ],
+      "links": [
+       {
+        "href": "#01b24105-7045-5814-ba96-152ebfb69127",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_004-19_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_004-20",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_004#20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_004#20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_004"
+       }
+      ],
+      "links": [
+       {
+        "href": "#01b24105-7045-5814-ba96-152ebfb69127",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_004-20_stmt",
+        "name": "statement",
+        "prose": "not implemented"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -3905,6 +4103,105 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_005-15",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_005#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_005#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_005"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b7d6dd5d-9d0e-5b5a-a684-9e1879576a9c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_005-15_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_005-16",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_005#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_005#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_005"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b7d6dd5d-9d0e-5b5a-a684-9e1879576a9c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_005-16_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_005-17",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_005#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_005#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_005"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b7d6dd5d-9d0e-5b5a-a684-9e1879576a9c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_005-17_stmt",
+        "name": "statement",
+        "prose": "not implemented"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -4495,6 +4792,105 @@
         "id": "nerc_cip-nerc_cip.cip_006-13_stmt",
         "name": "statement",
         "prose": "R2 visitor management"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_006-14",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_006#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_006#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_006"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0fb4bf8e-894b-51b3-84d8-5a4415bd4d48",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_006-14_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_006-15",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_006#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_006#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_006"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0fb4bf8e-894b-51b3-84d8-5a4415bd4d48",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_006-15_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_006-16",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_006#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_006#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_006"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0fb4bf8e-894b-51b3-84d8-5a4415bd4d48",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_006-16_stmt",
+        "name": "statement",
+        "prose": "not implemented"
        }
       ],
       "class": "ot"
@@ -5446,6 +5842,105 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_007-18",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_007#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_007#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_007"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2c4688a6-dbc1-50f9-b62b-4012b3f11cc5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_007-18_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_007-19",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_007#19"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_007#19"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_007"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2c4688a6-dbc1-50f9-b62b-4012b3f11cc5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_007-19_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_007-20",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_007#20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_007#20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_007"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2c4688a6-dbc1-50f9-b62b-4012b3f11cc5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_007-20_stmt",
+        "name": "statement",
+        "prose": "not implemented"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -6031,6 +6526,105 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_008-16",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_008#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_008#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_008"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee529735-e876-5d70-abfe-42f1c9d66739",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_008-16_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_008-17",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_008#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_008#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_008"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee529735-e876-5d70-abfe-42f1c9d66739",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_008-17_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_008-18",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_008#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_008#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_008"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee529735-e876-5d70-abfe-42f1c9d66739",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_008-18_stmt",
+        "name": "statement",
+        "prose": "not implemented"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -6517,6 +7111,105 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_009-14",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_009#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_009#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_009"
+       }
+      ],
+      "links": [
+       {
+        "href": "#20ad2746-54de-5439-a308-623c71147619",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_009-14_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_009-15",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_009#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_009#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_009"
+       }
+      ],
+      "links": [
+       {
+        "href": "#20ad2746-54de-5439-a308-623c71147619",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_009-15_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_009-16",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_009#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_009#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_009"
+       }
+      ],
+      "links": [
+       {
+        "href": "#20ad2746-54de-5439-a308-623c71147619",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_009-16_stmt",
+        "name": "statement",
+        "prose": "not implemented"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -7000,6 +7693,105 @@
         "id": "nerc_cip-nerc_cip.cip_010-12_stmt",
         "name": "statement",
         "prose": "R4 transient asset config"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_010-13",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_010#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_010#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_010"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9cc018d-f0c6-5dde-9629-49d4e3da6519",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_010-13_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_010-14",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_010#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_010#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_010"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9cc018d-f0c6-5dde-9629-49d4e3da6519",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_010-14_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_010-15",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_010#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_010#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_010"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9cc018d-f0c6-5dde-9629-49d4e3da6519",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_010-15_stmt",
+        "name": "statement",
+        "prose": "not implemented"
        }
       ],
       "class": "ot"
@@ -7552,6 +8344,105 @@
         "id": "nerc_cip-nerc_cip.cip_011-15_stmt",
         "name": "statement",
         "prose": "R2 2 media sanitization"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_011-16",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_011#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_011#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_011"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cc2bd151-c8b6-5515-8622-c6395e3791ed",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_011-16_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_011-17",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_011#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_011#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_011"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cc2bd151-c8b6-5515-8622-c6395e3791ed",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_011-17_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_011-18",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_011#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_011#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_011"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cc2bd151-c8b6-5515-8622-c6395e3791ed",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_011-18_stmt",
+        "name": "statement",
+        "prose": "not implemented"
        }
       ],
       "class": "ot"
@@ -8203,6 +9094,105 @@
         "id": "nerc_cip-supporting_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego (package nerc_cip.cip_012); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_012-17",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_012#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_012#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_012"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9e712991-0742-5b3e-9d68-07017a3375f0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_012-17_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_012-18",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_012#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_012#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_012"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9e712991-0742-5b3e-9d68-07017a3375f0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_012-18_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_012-19",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_012#19"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_012#19"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_012"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9e712991-0742-5b3e-9d68-07017a3375f0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_012-19_stmt",
+        "name": "statement",
+        "prose": "not implemented"
        }
       ],
       "class": "ot"
@@ -8958,6 +9948,105 @@
         "id": "nerc_cip-vendor_summary_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego (package nerc_cip.cip_013); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_013-16",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_013#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_013#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_013"
+       }
+      ],
+      "links": [
+       {
+        "href": "#eb17743a-416a-5339-a4a2-99a00d0a065c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_013-16_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_013-17",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_013#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_013#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_013"
+       }
+      ],
+      "links": [
+       {
+        "href": "#eb17743a-416a-5339-a4a2-99a00d0a065c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_013-17_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_013-18",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_013#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_013#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_013"
+       }
+      ],
+      "links": [
+       {
+        "href": "#eb17743a-416a-5339-a4a2-99a00d0a065c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_013-18_stmt",
+        "name": "statement",
+        "prose": "not implemented"
        }
       ],
       "class": "ot"
@@ -9728,6 +10817,105 @@
         "id": "nerc_cip-station_summary_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego (package nerc_cip.cip_014); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_014-20",
+      "title": "failed controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_014#20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_014#20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_014"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c03c858e-85c3-52df-9037-f75c6b98b158",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_014-20_stmt",
+        "name": "statement",
+        "prose": "failed controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_014-21",
+      "title": "not applicable controls",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_014#21"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_014#21"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_014"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c03c858e-85c3-52df-9037-f75c6b98b158",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_014-21_stmt",
+        "name": "statement",
+        "prose": "not applicable controls"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_014-22",
+      "title": "not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_014#22"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_014#22"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_014"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c03c858e-85c3-52df-9037-f75c6b98b158",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_014-22_stmt",
+        "name": "statement",
+        "prose": "not implemented"
        }
       ],
       "class": "ot"

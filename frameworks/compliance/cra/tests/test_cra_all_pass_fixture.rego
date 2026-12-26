@@ -255,7 +255,7 @@ fx := {
 		"assumed_manufacturer_obligations": true,
 		"cooperation": {
 			"cooperate_with_authorities": true,
-			"documentation_available_10_years": true,
+			"declaration_retention_years": 10, "support_period_years": 5,
 		},
 		"corrective_action": {
 			"severity": "low",
@@ -507,7 +507,7 @@ fx := {
 		},
 		"retention": {
 			"available_on_request": true,
-			"maintained_10_years": true,
+			"years": 10, "support_period_years": 5,
 		},
 		"risk_assessment": {
 			"documented": true,

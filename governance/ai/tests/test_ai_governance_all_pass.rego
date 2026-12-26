@@ -31,7 +31,7 @@ allowed_action := {
 		"actions_in_window": 3,
 		"blocked_operations": ["delete_project"],
 	},
-	"approval": {"obtained": true, "approvers_count": 2, "approved_at": time.now_ns() - _hour_ns},
+	"approval": {"obtained": true, "approvers_count": 2, "approver_roles": ["security_admin", "security_admin", "ciso", "ciso", "ciso"], "approved_at": time.now_ns() - _hour_ns},
 	"justification": "Update the reviewed job template on two hosts during the maintenance window",
 }
 

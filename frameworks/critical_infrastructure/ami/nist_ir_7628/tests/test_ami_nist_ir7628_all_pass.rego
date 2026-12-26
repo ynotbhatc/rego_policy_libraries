@@ -108,7 +108,13 @@ _patched(path, value) := json.patch(all_pass_ami, [{"op": "replace", "path": pat
 
 test_all_pass_ami_is_compliant if {
 	r := main.compliance_report with input as all_pass_ami
-	r.compliant == true
+	r.assessed_controls_compliant == true
+
+	# 2026-12-25 decision 1: six of the 19 Rev 1 families are assessed, so Rev 1 is not shown compliant
+	r.compliant == false
+	r.compliance_level == "compliant_for_assessed_families"
+	count(r.families_not_assessed) == 13
+	r.assessed_controls == 32
 	r.violations == []
 	r.violation_count == 0
 	r.total_controls > 0
@@ -116,35 +122,35 @@ test_all_pass_ami_is_compliant if {
 
 test_all_pass_ami_stale_policy_review_names_the_control if {
 	r := main.compliance_report with input as _patched("/access_control/policy/last_review_date", _at(-400))
-	r.compliant == false
+	r.assessed_controls_compliant == false
 	some v in r.violations
 	startswith(v, "SG.AC-1")
 }
 
 test_all_pass_ami_session_timeout_as_string_names_the_control if {
 	r := main.compliance_report with input as _patched("/access_control/sessions/timeout_minutes", "30")
-	r.compliant == false
+	r.assessed_controls_compliant == false
 	some v in r.violations
 	startswith(v, "SG.AC-12")
 }
 
 test_all_pass_ami_prohibited_cipher_names_the_control if {
 	r := main.compliance_report with input as _patched("/system_comms/encryption/enabled_ciphers", ["AES-256-GCM", "RC4"])
-	r.compliant == false
+	r.assessed_controls_compliant == false
 	some v in r.violations
 	startswith(v, "SG.SC-9")
 }
 
 test_all_pass_ami_missing_certificate_inventory_names_the_control if {
 	r := main.compliance_report with input as json.patch(all_pass_ami, [{"op": "remove", "path": "/identification_auth/pki/device_certificates"}])
-	r.compliant == false
+	r.assessed_controls_compliant == false
 	some v in r.violations
 	startswith(v, "SG.IA-3")
 }
 
 test_all_pass_ami_uncovered_ir_scenario_names_the_control if {
 	r := main.compliance_report with input as _patched("/incident_response/plan/scenarios_covered", ["head_end_breach"])
-	r.compliant == false
+	r.assessed_controls_compliant == false
 	some v in r.violations
 	startswith(v, "SG.IR-1")
 }

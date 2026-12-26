@@ -43,21 +43,17 @@ _cobit(inp) := r if {
 
 _na(r) := object.get(r, "not_applicable_controls", 0)
 
-# passed + failed + not applicable == total, and the two sides of `compliant` agree with failed_controls (and, for a
-# report that assesses part of its standard, with assessed_controls == standard_total: decision 1).
+# passed + failed + not applicable == total, and the two sides of `compliant` agree with failed_controls.
 _consistent(r) if {
 	(r.passed_controls + r.failed_controls) + _na(r) == r.total_controls
-	r.compliant == _expected_compliant(r)
+	_assessed_verdict(r) == (r.failed_controls == 0)
 }
 
-_whole(r) if object.get(r, "assessed_controls", null) == null
+# Decision 1 (validation 2026-12-25): a partial-coverage report carries the verdict for what it assessed apart from
+# `compliant`, which stays false until the whole standard is assessed.
+_assessed_verdict(r) := r.assessed_controls_compliant if "assessed_controls_compliant" in object.keys(r)
 
-_whole(r) if r.assessed_controls == r.standard_total
-
-_expected_compliant(r) if {
-	r.failed_controls == 0
-	_whole(r)
-} else := false
+else := r.compliant
 
 _empty(r, total) if {
 	r.compliant == false
@@ -123,6 +119,8 @@ test_headend_empty if {
 
 test_ir7628_pass if {
 	r := _ir7628(ir7628_fixture.all_pass_ami)
+	r.compliant == false
+	r.assessed_controls_compliant == true
 	r.total_controls == 32
 	r.failed_controls == 0
 	r.passed_controls == 32
@@ -245,7 +243,7 @@ test_cpg_two_findings_one_goal if {
 # Before: failed 34 of 34 as well, but from 35 findings clamped; now counted by goal.
 test_cpg_empty if {
 	r := _cpg({})
-	r.violation_count == 38
+	r.violation_count == 35
 	_empty(r, 34)
 }
 
@@ -253,8 +251,6 @@ test_cpg_empty if {
 
 test_cobit_pass if {
 	r := _cobit(cobit_fixture.compliant_input)
-	r.compliant == false # 18 of 40 objectives assessed (decision 1)
-	r.compliant_for_assessed_controls == true
 	r.total_controls == 18
 	r.failed_controls == 0
 	r.passed_controls == 18

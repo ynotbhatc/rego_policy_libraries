@@ -27,9 +27,11 @@ import rego.v1
 # define the mandatory AIMS requirements (same Annex SL skeleton as
 # ISO 27001), and Annex A supplies 38 AI-specific controls across nine
 # groups (A.2-A.10). This module evaluates the management-system
-# clauses plus the Annex A control groups at attestation granularity —
+# clauses plus some Annex A controls at attestation granularity —
 # one check per requirement theme, in the same entity-attestation
-# style as iso27001 / ny_dfs / glba.
+# style as iso27001 / ny_dfs / glba. It is a partial cover: 21 clause
+# themes and 17 Annex A items, not the 38 Annex A controls one by one
+# (see "Partial coverage" below).
 #
 # Completes the library's AI-governance trio:
 #   governance/eu_ai_act/   — EU AI Act (regulatory, risk-tiered)
@@ -66,11 +68,20 @@ _finding(msg, path) := sprintf("%s [evidence invalid — input.%s is not a boole
 	not is_boolean(value)
 }
 
-default compliant := false
+# Partial coverage (decision 1, validation 2026-12-25). The 38 checks are 21 clause themes (clauses 4 to 10) and 17
+# Annex A items; they are not the 38 controls of Annex A. Annex A controls with no check of their own include
+# A.2.3, A.2.4, the A.5 impact-assessment controls, A.6.1.3, A.6.2.3, A.7.3, A.7.6, A.8.3, A.8.5, A.9.4 and A.10.4;
+# clause requirements 4.4, 6.3, 7.4, 8.3 and 10.1 have none either. `compliant` is therefore false;
+# `assessed_checks_compliant` is the result for the 38 checks. The total number of requirements and controls of the
+# licensed standard was not counted from its text, so standard_total is null.
+default assessed_checks_compliant := false
 
-compliant if {
+assessed_checks_compliant if {
 	count(violations) == 0
 }
+
+# No rule makes compliant true until the module assesses the whole standard.
+default compliant := false
 
 # ── Clause 4 — Context of the Organization ───────────────────────────────────
 
@@ -392,6 +403,12 @@ compliance_report := {
 	"organization_role": organization_role,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
+	"assessed_checks_compliant": assessed_checks_compliant,
+	"scope": "partial",
+	"scope_note": "21 clause themes and 17 Annex A items; most Annex A controls and clauses 4.4, 6.3, 7.4, 8.3, 10.1 have no check",
+	"assessed_controls": _total_controls,
+	"standard_total": null,
+	"standard_total_source": "not known: ISO/IEC 42001:2023 is licensed and its requirements were not counted from the text",
 	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),

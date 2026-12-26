@@ -364,7 +364,7 @@
      },
      {
       "id": "digital_sovereignty-AI-009",
-      "title": "AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act §4.2, GDPR Art. 22)",
+      "title": "AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act Art. 10(2)(f)-(g), GDPR Art. 22)",
       "props": [
        {
         "name": "label",
@@ -390,14 +390,14 @@
        {
         "id": "digital_sovereignty-AI-009_stmt",
         "name": "statement",
-        "prose": "AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act §4.2, GDPR Art. 22)"
+        "prose": "AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act Art. 10(2)(f)-(g), GDPR Art. 22)"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-AI-010",
-      "title": "AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act §6)",
+      "title": "AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act Art. 9, Art. 10(2)(f)-(g))",
       "props": [
        {
         "name": "label",
@@ -423,7 +423,7 @@
        {
         "id": "digital_sovereignty-AI-010_stmt",
         "name": "statement",
-        "prose": "AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act §6)"
+        "prose": "AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act Art. 9, Art. 10(2)(f)-(g))"
        }
       ],
       "class": "compliance"

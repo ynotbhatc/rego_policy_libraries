@@ -2392,7 +2392,7 @@
    {
     "id": "cis_controls_v8-c08_audit_log_management",
     "class": "rego-module",
-    "title": "Official CIS Controls v8.1 safeguards for Control 8: Audit Log Management. Official IDs, titles, and IG levels",
+    "title": "Official CIS Controls v8.1 safeguards for Control 8: Audit Log Management. Official IDs and IG levels",
     "props": [
      {
       "name": "rego-package",
@@ -6242,7 +6242,7 @@
     },
     {
      "uuid": "c12db7e1-2577-50a9-8b5d-d830005abae4",
-     "title": "Official CIS Controls v8.1 safeguards for Control 8: Audit Log Management. Official IDs, titles, and IG levels",
+     "title": "Official CIS Controls v8.1 safeguards for Control 8: Audit Log Management. Official IDs and IG levels",
      "props": [
       {
        "name": "rego-package",

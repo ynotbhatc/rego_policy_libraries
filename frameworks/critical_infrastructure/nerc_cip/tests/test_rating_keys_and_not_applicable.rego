@@ -64,10 +64,10 @@ test_main_reads_either_key if {
 	fx := data.nerc_cip_main_parts_test.all_pass
 	main := object.union(fx, {"bes_cyber_systems": [fx.bes_cyber_systems[0]]})
 	every key in ["impact_categorization", "impact_level"] {
-		data.nerc_cip.main.compliance_report.compliant == true with input as _rated(main, {key: "high"})
+		data.nerc_cip_main.report.assessed_parts_compliant == true with input as _rated(main, {key: "high"})
 	}
 	every rating in _not_low {
-		data.nerc_cip.main.compliance_report.compliant == false with input as _rated(main, rating)
+		data.nerc_cip_main.report.assessed_parts_compliant == false with input as _rated(main, rating)
 	}
 }
 
@@ -264,7 +264,7 @@ test_main_high_system_needs_its_records if {
 	}
 	r2 := data.nerc_cip_main.report with input as object.union(fx, {"bes_cyber_systems": array.concat(fx.bes_cyber_systems, [{"system_id": "", "impact_level": "high"}])})
 	r2.standards["CIP-002"].compliant == false
-	data.nerc_cip_main.report.overall_compliant with input as fx
+	data.nerc_cip_main.report.assessed_parts_compliant with input as fx
 }
 
 # Section 4.2.3.5 also stands in CIP-004-7, CIP-008-6, CIP-011-3 and CIP-013-2 (nerc.com PDFs).

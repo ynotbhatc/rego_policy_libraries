@@ -250,3 +250,26 @@ test_expiring_window_setting_is_honoured if {
 		with time.now_ns as now_ns
 	count(d.expiring_soon) == 1
 }
+
+# Validation 2026-12-25: a waiver for a base control does not waive its parenthesised enhancement or paragraph.
+test_base_control_waiver_does_not_waive_its_enhancement if {
+	entry := object.union(active_entry, {"framework": "nist", "control_id": "AC-2"})
+	d := exceptions.decision with data.waivers as {"entries": [entry]}
+		with input as {"host": "web01", "framework": "nist", "violations": ["NIST AC-2(1): automated account management", "NIST AC-2: account management"]}
+	d.waived_count == 1
+	d.active_violations == ["NIST AC-2(1): automated account management"]
+}
+
+test_enhancement_waiver_waives_the_enhancement if {
+	entry := object.union(active_entry, {"framework": "nist", "control_id": "AC-2(1)"})
+	d := exceptions.decision with data.waivers as {"entries": [entry]}
+		with input as {"host": "web01", "framework": "nist", "violations": ["NIST AC-2(1): automated account management"]}
+	d.waived_count == 1
+}
+
+test_base_id_followed_by_a_spaced_title_still_matches if {
+	entry := object.union(active_entry, {"framework": "nist", "control_id": "AC-2"})
+	d := exceptions.decision with data.waivers as {"entries": [entry]}
+		with input as {"host": "web01", "framework": "nist", "violations": ["NIST AC-2 (Account Management): stale accounts"]}
+	d.waived_count == 1
+}

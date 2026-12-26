@@ -53,7 +53,7 @@ _report_keys := {
 	"controls_satisfied", "controls_fact_evaluated", "controls_attested", "themes_total", "themes_passing",
 	"themes", "annex_a", "iso27002", "isms_domains", "unmapped_fact_rules", "advisory_checks",
 	"advisory_checks_not_met", "advisory_evidence_findings", "advisory_evidence_finding_count",
-	"violation_count", "violations", "annex_a_compliant", "compliant_for_assessed_controls", "scope_note",
+	"violation_count", "violations", "annex_a_compliant", "assessed_controls_compliant", "scope_note",
 	"clauses_not_evaluated", "assessed_controls", "annex_a_total", "failed_controls", "passed_controls", "not_applicable_controls", "not_applicable",
 }
 

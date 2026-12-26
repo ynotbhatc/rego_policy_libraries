@@ -20,12 +20,22 @@ _flag_ok(r) if {
 	count(object.get(r, "violations", [])) >= 1
 }
 
-# Decision 1 (validation 2026-12-25): a report that assesses part of its standard is not compliant even with nothing
-# failed; it says so with assessed_controls below standard_total.
+# Decision 1 (validation 2026-12-25): a report that covers part of its standard is not compliant even with nothing
+# failed. It says so: standard_total null (not counted) or above assessed_controls, and its assessed verdict is true.
 _flag_ok(r) if {
 	r.compliant == false
 	r.failed_controls == 0
 	count(object.get(r, "violations", [])) == 0
+	_partial_cover(r)
+}
+
+_partial_cover(r) if {
+	"standard_total" in object.keys(r)
+	r.standard_total == null
+}
+
+_partial_cover(r) if {
+	is_number(r.standard_total)
 	r.assessed_controls < r.standard_total
 }
 

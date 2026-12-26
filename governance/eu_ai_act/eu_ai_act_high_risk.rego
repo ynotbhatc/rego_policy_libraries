@@ -7,13 +7,13 @@
 #   domains: [ai, eu]
 #   coverage:
 #     checks: 56
-#     cited: 9
+#     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package eu_ai_act.high_risk
 
 import rego.v1
@@ -33,7 +33,7 @@ compliant if {
 
 _applicability_facts := {
 	["data_governance", "processes_personal_data"]: "Article 10",
-	["record_keeping", "is_biometric_system"]: "Article 12",
+	["record_keeping", "is_biometric_system"]: "Article 19(1)",
 	["accuracy_robustness", "safety_critical_system"]: "Article 15",
 	["provider_obligations", "ce_marking_required"]: "Article 16",
 }
@@ -119,7 +119,7 @@ violations contains msg if {
 	value := object.get(input, array.concat(["eu_ai_act", "high_risk"], path), "__absent__")
 	value != "__absent__"
 	not is_boolean(value)
-	msg := sprintf("%s: evidence invalid — eu_ai_act.high_risk.%s is not a boolean (got %s)", ["Title III (Articles 6-49) input contract", concat(".", path), type_name(value)])
+	msg := sprintf("%s: evidence invalid — eu_ai_act.high_risk.%s is not a boolean (got %s)", ["Chapter III input contract", concat(".", path), type_name(value)])
 }
 
 # =============================================================================
@@ -242,7 +242,7 @@ violations contains msg if {
 violations contains msg if {
 	input.eu_ai_act.high_risk.record_keeping.is_biometric_system == true
 	not input.eu_ai_act.high_risk.record_keeping.biometric_logs_retained_for_law_enforcement_duration == true
-	msg := "Article 12: Biometric identification system logs not retained for the duration required for law enforcement use cases"
+	msg := "Article 19(1) / Article 26(6): Logs of the biometric identification system not kept for at least six months, or for longer where Union or national law requires (fact: record_keeping.biometric_logs_retained_for_law_enforcement_duration)"
 }
 
 violations contains msg if {
@@ -365,7 +365,8 @@ violations contains msg if {
 }
 
 # =============================================================================
-# Article 16 — Obligations of Providers
+# Article 16 — Obligations of Providers (registration is Article 49(1), post-market monitoring Article 72 and
+# serious-incident reporting Article 73; cited so since 2026-12-25)
 # =============================================================================
 
 violations contains msg if {
@@ -386,17 +387,17 @@ violations contains msg if {
 
 violations contains msg if {
 	not input.eu_ai_act.high_risk.provider_obligations.registered_in_eu_database == true
-	msg := "Article 16: High-risk AI system (Annex III use case) not registered in the EU database for high-risk AI systems before market placement"
+	msg := "Article 16(i) / Article 49(1): High-risk AI system (Annex III use case) not registered in the EU database for high-risk AI systems before market placement"
 }
 
 violations contains msg if {
 	not input.eu_ai_act.high_risk.provider_obligations.post_market_monitoring_in_place == true
-	msg := "Article 16: Post-market monitoring system not established; providers must actively collect and analyze data on system performance after deployment"
+	msg := "Article 72(1): Post-market monitoring system not established; providers must actively collect and analyze data on system performance after deployment"
 }
 
 violations contains msg if {
 	not input.eu_ai_act.high_risk.provider_obligations.serious_incident_reporting_procedure == true
-	msg := "Article 16: Serious incident reporting procedure not established; providers must report serious incidents to national competent authorities"
+	msg := "Article 73(1): Serious incident reporting procedure not established; providers must report serious incidents to the market surveillance authorities of the Member States where the incident occurred"
 }
 
 # =============================================================================
@@ -439,7 +440,7 @@ violations contains msg if {
 
 compliance_report := {
 	"module": "high_risk_requirements",
-	"standard": "EU AI Act — Title III, Articles 6-49",
+	"standard": "EU AI Act (Regulation (EU) 2024/1689) — Chapter III, Section 2 requirements (Articles 9-15) and provider duties (Articles 16, 17, 19, 49, 72, 73)",
 	"applies_from": "2 December 2027 for Annex III; 2 August 2028 for Annex I embedded — postponed from Aug 2026/2027 by Reg. (EU) 2026/1744",
 	"compliant": compliant,
 	"total_violations": count(violations),
@@ -454,5 +455,9 @@ compliance_report := {
 		"Article 15 — Accuracy, Robustness, and Cybersecurity",
 		"Article 16 — Obligations of Providers",
 		"Article 17 — Quality Management System",
+		"Article 19 — Automatically generated logs (retention)",
+		"Article 49 — Registration",
+		"Article 72 — Post-market monitoring",
+		"Article 73 — Reporting of serious incidents",
 	],
 }

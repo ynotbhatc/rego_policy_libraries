@@ -1261,7 +1261,7 @@ test_val_green_annex_a_is_not_compliant_with_the_standard if {
 	r := iso27001.compliance_report with input as _green
 	r.compliant == false
 	r.annex_a_compliant == true
-	r.compliant_for_assessed_controls == true
+	r.assessed_controls_compliant == true
 	r.clauses_not_evaluated == ["4", "5", "6", "7", "8", "9", "10"]
 	contains(r.scope_note, "clauses 4 to 10")
 	a := iso27001.iso27001_assessment with input as _green

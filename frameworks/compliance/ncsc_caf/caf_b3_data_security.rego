@@ -33,8 +33,9 @@ _input := input if is_object(input)
 #   B3.c — Stored Data
 #   B3.d — Mobile Data
 #
-# Note: B3.a (Understanding Data) and B3.e (Media Sanitisation) are
-# partially/non-automatable and handled in caf_objective_b_governance.rego
+# Not assessed: B3.a (Understanding Data) and B3.e (Media Sanitisation). No module of this library assesses them
+# (an earlier note named caf_objective_b_governance.rego, a file that does not exist); caf_main reports them in
+# contributing_outcomes_not_assessed.
 #
 # Scoring: "achieved" | "partially_achieved" | "not_achieved"
 
@@ -120,6 +121,10 @@ co_b3b_details := {
 # IGPs: Encryption at rest on all important data stores, cryptographic
 #       protection with justified confidence, offline/segregated backups,
 #       backup restore tested, backup integrity verified
+# Library criteria (validation 2026-12-25): the CAF states no numeric periods. The day counts below (a backup at
+# most 1 day old for "achieved", 7 for "partially achieved"; a restore test within 30 days, or 365) are this
+# library's reading of "suitable, secured backups", not CAF text. The CAF backup outcome itself is B5.c, assessed
+# in caf_b5_resilience.rego; these checks stay under B3.c as the stored-data view of the same backups.
 # ---------------------------------------------------------------------------
 
 default _b3c_encryption_at_rest := false
@@ -206,6 +211,7 @@ co_b3c_details := {
 	"backup_segregated": _b3c_backup_segregated,
 	"restore_test_days": object.get(_input, ["stored_data", "restore_test_days"], 9999),
 	"restore_tested_recently": _b3c_restore_tested,
+	"library_criteria": "backup age at most 1 day (achieved) or 7 days (partially), restore test within 30 days: library criteria, the CAF sets no period",
 	"achievement": co_b3c_achievement,
 }
 

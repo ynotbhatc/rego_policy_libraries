@@ -48,7 +48,7 @@ compliant_input := {
 
 test_fully_compliant if {
 	report := main.compliance_report with input as compliant_input
-	report.compliant_for_assessed_controls == true
+	report.assessed_controls_compliant == true
 	report.violation_count == 0
 }
 

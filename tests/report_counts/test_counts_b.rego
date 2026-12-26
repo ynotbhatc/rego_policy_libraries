@@ -69,7 +69,8 @@ test_itar_counts if {
 test_iso_42001_counts if {
 	good := data.iso_42001.main_test.conformant_input
 	g := data.iso_42001.main.compliance_report with input as good
-	g.compliant == true
+	g.assessed_checks_compliant == true
+	g.compliant == false
 	g.failed_controls == 0
 	g.passed_controls == g.total_controls
 

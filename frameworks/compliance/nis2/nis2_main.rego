@@ -6,17 +6,17 @@
 #   source: eu
 #   domains: [eu, critical-infrastructure]
 #   coverage:
-#     checks: 37
+#     checks: 40
 #     cited: 15
 #     expected: 37
-#     found: 37
+#     found: 40
 #     scope: directory
-#     density: full
+#     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nis2.main
 
 import rego.v1
@@ -200,19 +200,50 @@ violations contains msg if {
 	msg := "NIS2 Art.21(2)(b): Incident handling plan not documented and tested"
 }
 
+# Article 23(4): the reports are due "in the case of a significant incident". Whether one occurred in the
+# assessment period is stated as a boolean (incident_handling.significant_incident_occurred); false makes the three
+# reporting controls not applicable, a missing or non-boolean value fails each of them (validation 2026-12-25: an
+# entity with no significant incident could never be compliant).
+# null when there is no input document at all, so the three controls still fail
+default _significant_incident := null
+
+_significant_incident := object.get(input, ["incident_handling", "significant_incident_occurred"], null) if is_object(input)
+
+default _reporting_not_applicable := 0
+
+_reporting_not_applicable := 3 if _significant_incident == false
+
 violations contains msg if {
+	_significant_incident == true
 	not input.incident_handling.significant_incident.early_warning_24h == true
 	msg := "NIS2 Art.23(4)(a): Early warning to CSIRT/authority not issued within 24 hours of significant incident"
 }
 
 violations contains msg if {
+	not is_boolean(_significant_incident)
+	msg := "NIS2 Art.23(4)(a): applicability not determined — incident_handling.significant_incident_occurred must be true or false"
+}
+
+violations contains msg if {
+	_significant_incident == true
 	not input.incident_handling.significant_incident.notification_72h == true
 	msg := "NIS2 Art.23(4)(b): Incident notification to authority not issued within 72 hours"
 }
 
 violations contains msg if {
+	not is_boolean(_significant_incident)
+	msg := "NIS2 Art.23(4)(b): applicability not determined — incident_handling.significant_incident_occurred must be true or false"
+}
+
+violations contains msg if {
+	_significant_incident == true
 	not input.incident_handling.significant_incident.final_report_1month == true
 	msg := "NIS2 Art.23(4)(d): Final incident report not submitted within 1 month"
+}
+
+violations contains msg if {
+	not is_boolean(_significant_incident)
+	msg := "NIS2 Art.23(4)(d): applicability not determined — incident_handling.significant_incident_occurred must be true or false"
 }
 
 violations contains msg if {
@@ -392,12 +423,12 @@ violations contains msg if {
 
 # One violation rule per control and one message per rule, so the number of violations is the number of failed
 # controls. tests/test_nis2_main.rego pins that every control fails on empty input, which keeps this total equal
-# to the rules above. passed + failed + not appropriate = total on every input.
+# to the rules above. passed + failed + not appropriate + not applicable = total on every input.
 total_controls := 37
 
 failed_controls := count(violations)
 
-passed_controls := (total_controls - failed_controls) - count(measures_not_appropriate)
+passed_controls := ((total_controls - failed_controls) - count(measures_not_appropriate)) - _reporting_not_applicable
 
 compliance_report := {
 	"framework": "EU Network and Information Security Directive 2 (NIS2)",
@@ -416,6 +447,7 @@ compliance_report := {
 	"passed_controls": passed_controls,
 	"not_appropriate_controls": count(measures_not_appropriate),
 	"measures_not_appropriate": measures_not_appropriate,
+	"not_applicable_controls": _reporting_not_applicable,
 	"article_summary": {
 		"art_20_governance": [v | some v in violations; contains(v, "Art.20")],
 		"art_21a_risk_policies": [v | some v in violations; contains(v, "Art.21(2)(a)")],

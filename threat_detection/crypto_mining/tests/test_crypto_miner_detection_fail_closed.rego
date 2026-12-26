@@ -38,3 +38,26 @@ test_clean_host_compliant_is_true if {
 test_miner_host_compliant_is_false if {
 	data.security.crypto_miner_detection.compliant == false with input as {"running_processes": [{"name": "xmrig", "cmdline": "./xmrig", "pid": 9}]}
 }
+
+# Validation 2026-12-25: a stratum host is a mining-pool finding on any port and in any letter case.
+_clean := {
+	"running_processes": [],
+	"installed_packages": [],
+	"network_connections": [{"remote_host": "Stratum.Unlisted-Pool.example", "remote_port": 443, "state": "ESTABLISHED"}],
+	"systemd_services": [],
+	"cron_jobs": [],
+	"suspicious_files": [],
+}
+
+test_stratum_host_on_an_unlisted_port_is_a_finding if {
+	r := data.security.crypto_miner_detection.compliance_assessment with input as _clean
+	r.compliant == false
+	count(r.findings.mining_pool_connections) == 1
+	some v in r.violations
+	startswith(v, "CRITICAL: Connection to mining pool detected - Stratum.Unlisted-Pool.example")
+}
+
+test_ordinary_host_on_443_is_clean if {
+	inp := object.union(_clean, {"network_connections": [{"remote_host": "api.example.com", "remote_port": 443, "state": "ESTABLISHED"}]})
+	data.security.crypto_miner_detection.compliant with input as inp
+}

@@ -60,15 +60,27 @@ inputs := object.union(
 
 base_total := rep({}).total_controls
 
+# The verdict for the assessed controls (2026-12-25 decision 1: `compliant` stays false while controls are not
+# checked, so the count arithmetic is held against assessed_controls_compliant).
 verdict_agrees(r) if {
-	r.compliant == true
+	r.assessed_controls_compliant == true
 	r.failed_controls == 0
 	r.violation_count == 0
 }
 
 verdict_agrees(r) if {
-	r.compliant == false
+	r.assessed_controls_compliant == false
 	r.violation_count >= 1
+}
+
+verdict_agrees(r) if {
+	r.compliant == true
+	r.controls_not_checked == 0
+}
+
+verdict_agrees(r) if {
+	r.compliant == false
+	r.controls_not_checked > 0
 }
 
 consistent(r) if {
@@ -88,7 +100,12 @@ consistent(r) if {
 # Requirement: the all-pass fixture is compliant with nothing failed (regression guard).
 test_all_pass_fixture_passes if {
 	r := rep(fx)
-	r.compliant == true
+	r.assessed_controls_compliant == true
+
+	# 2026-12-25 decision 1: 71 of the 197 controls have no check, so the standard is not shown compliant
+	r.compliant == false
+	r.assessed_controls == 126
+	r.standard_total == 197
 	r.failed_controls == 0
 	r.violation_count == 0
 }

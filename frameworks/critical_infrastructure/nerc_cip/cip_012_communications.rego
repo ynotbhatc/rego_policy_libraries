@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 34
+#     checks: 37
 #     cited: 10
 #     density: sized
 #     basis: size
@@ -614,7 +614,13 @@ failed_controls := max([_requirements_not_met, 1]) if {
 	not compliant
 }
 
+# Requirement parts this module does not evaluate (validation 2026-12-25, decision 1): listed in the report and in
+# nerc_cip.main, which is not compliant while an applicable standard has a part here. Empty when every part is
+# evaluated.
+not_implemented := []
+
 compliance_report := object.union(report, {
+	"not_implemented": not_implemented,
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
 	"not_applicable_controls": not_applicable_controls,

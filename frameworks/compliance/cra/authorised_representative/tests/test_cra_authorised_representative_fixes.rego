@@ -55,7 +55,7 @@ test_cra_art18_delegated_conformity_assessment_is_advisory if {
 		"manufacturer_outside_eu": true, "appointed": true, "written_mandate_in_place": true,
 		"mandate_enables_required_tasks": true, "contact_in_user_info": true, "manufacturer_breaching_cra": false,
 		"tasks": {
-			"keeps_declaration_of_conformity": true, "keeps_technical_documentation": true, "retention_10_years": true,
+			"keeps_declaration_of_conformity": true, "keeps_technical_documentation": true, "retention_years": 10, "support_period_years": 5,
 			"provide_info_on_request": true, "cooperate_on_cyber_risk_action": true,
 			"essential_requirements_delegated": false, "conformity_assessment_delegated": true,
 		},
@@ -69,7 +69,7 @@ test_cra_art18_fully_compliant_non_eu if {
 	i := {"authorised_representative": {
 		"manufacturer_outside_eu": true, "appointed": true, "written_mandate_in_place": true,
 		"mandate_enables_required_tasks": true, "contact_in_user_info": true, "manufacturer_breaching_cra": false,
-		"tasks": {"keeps_declaration_of_conformity": true, "keeps_technical_documentation": true, "retention_10_years": true, "provide_info_on_request": true, "cooperate_on_cyber_risk_action": true, "essential_requirements_delegated": false, "conformity_assessment_delegated": false},
+		"tasks": {"keeps_declaration_of_conformity": true, "keeps_technical_documentation": true, "retention_years": 10, "support_period_years": 5, "provide_info_on_request": true, "cooperate_on_cyber_risk_action": true, "essential_requirements_delegated": false, "conformity_assessment_delegated": false},
 	}}
 	m.compliant with input as i
 }
@@ -92,7 +92,7 @@ _breach_input := {"authorised_representative": {
 	"manufacturer_outside_eu": true, "appointed": true, "written_mandate_in_place": true,
 	"mandate_enables_required_tasks": true, "contact_in_user_info": false, "manufacturer_breaching_cra": true,
 	"tasks": {
-		"keeps_declaration_of_conformity": true, "keeps_technical_documentation": true, "retention_10_years": true,
+		"keeps_declaration_of_conformity": true, "keeps_technical_documentation": true, "retention_years": 10, "support_period_years": 5,
 		"provide_info_on_request": true, "cooperate_on_cyber_risk_action": true,
 		"essential_requirements_delegated": false, "conformity_assessment_delegated": false,
 		"notified_competent_authority": false, "mandate_termination_considered": false,

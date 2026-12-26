@@ -2770,7 +2770,7 @@
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-9",
-      "title": "third party acknowledgment",
+      "title": "pan locations",
       "props": [
        {
         "name": "label",
@@ -2796,14 +2796,14 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-9_stmt",
         "name": "statement",
-        "prose": "third party acknowledgment"
+        "prose": "pan locations"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-10",
-      "title": "third party risk",
+      "title": "scope documented",
       "props": [
        {
         "name": "label",
@@ -2829,14 +2829,14 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-10_stmt",
         "name": "statement",
-        "prose": "third party risk"
+        "prose": "scope documented"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-11",
-      "title": "tpsp accountability",
+      "title": "service provider scope semiannual",
       "props": [
        {
         "name": "label",
@@ -2862,7 +2862,139 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-11_stmt",
         "name": "statement",
+        "prose": "service provider scope semiannual"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.governance.requirement_12-12",
+      "title": "third party acknowledgment",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.governance.requirement_12#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.governance.requirement_12#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.governance.requirement_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fa215e04-693d-505a-9c91-2bd18d81328b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.governance.requirement_12-12_stmt",
+        "name": "statement",
+        "prose": "third party acknowledgment"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.governance.requirement_12-13",
+      "title": "third party risk",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.governance.requirement_12#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.governance.requirement_12#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.governance.requirement_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fa215e04-693d-505a-9c91-2bd18d81328b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.governance.requirement_12-13_stmt",
+        "name": "statement",
+        "prose": "third party risk"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.governance.requirement_12-14",
+      "title": "tpsp accountability",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.governance.requirement_12#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.governance.requirement_12#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.governance.requirement_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fa215e04-693d-505a-9c91-2bd18d81328b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.governance.requirement_12-14_stmt",
+        "name": "statement",
         "prose": "tpsp accountability"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.governance.requirement_12-15",
+      "title": "tpsp customer support 12 9",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.governance.requirement_12#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.governance.requirement_12#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.governance.requirement_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fa215e04-693d-505a-9c91-2bd18d81328b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.governance.requirement_12-15_stmt",
+        "name": "statement",
+        "prose": "tpsp customer support 12 9"
        }
       ],
       "class": "compliance"
@@ -3316,6 +3448,48 @@
         "id": "pci_dss-pci_dss.logging_monitoring.requirement_10-4_stmt",
         "name": "statement",
         "prose": "periodic review"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-informational_not_required",
+      "title": "Implemented by a Rego rule in frameworks/financial/pci_dss/logging_monitoring/requirement_10.rego (package pci_dss.logging_monitoring.requirement_10); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "informational_not_required"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "informational_not_required"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.logging_monitoring.requirement_10"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d6c01815-60fb-552d-8140-ded527ebc3bc",
+        "rel": "implementation"
+       },
+       {
+        "href": "#891451c0-7525-5f6d-8b3b-1aad1ff97760",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-informational_not_required_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/pci_dss/logging_monitoring/requirement_10.rego (package pci_dss.logging_monitoring.requirement_10); see the rule body."
+       },
+       {
+        "id": "pci_dss-informational_not_required_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/financial/pci_dss/secure_development/requirement_6.rego (package pci_dss.secure_development.requirement_6); see the rule body."
        }
       ],
       "class": "compliance"
@@ -6270,16 +6444,16 @@
       "class": "compliance"
      },
      {
-      "id": "pci_dss-informational_not_required",
-      "title": "Implemented by a Rego rule in frameworks/financial/pci_dss/secure_development/requirement_6.rego (package pci_dss.secure_development.requirement_6); see the rule body.",
+      "id": "pci_dss-pci_dss.secure_development.requirement_6-16",
+      "title": "automated attack detection",
       "props": [
        {
         "name": "label",
-        "value": "informational_not_required"
+        "value": "pci_dss.secure_development.requirement_6#16"
        },
        {
         "name": "alt-identifier",
-        "value": "informational_not_required"
+        "value": "pci_dss.secure_development.requirement_6#16"
        },
        {
         "name": "rego-package",
@@ -6295,9 +6469,75 @@
       ],
       "parts": [
        {
-        "id": "pci_dss-informational_not_required_stmt",
+        "id": "pci_dss-pci_dss.secure_development.requirement_6-16_stmt",
         "name": "statement",
-        "prose": "Implemented by a Rego rule in frameworks/financial/pci_dss/secure_development/requirement_6.rego (package pci_dss.secure_development.requirement_6); see the rule body."
+        "prose": "automated attack detection"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.secure_development.requirement_6-17",
+      "title": "payment page scripts 6 4 3",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.secure_development.requirement_6#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.secure_development.requirement_6#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.secure_development.requirement_6"
+       }
+      ],
+      "links": [
+       {
+        "href": "#891451c0-7525-5f6d-8b3b-1aad1ff97760",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.secure_development.requirement_6-17_stmt",
+        "name": "statement",
+        "prose": "payment page scripts 6 4 3"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.secure_development.requirement_6-18",
+      "title": "web app pen testing 6 4 1 superseded",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.secure_development.requirement_6#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.secure_development.requirement_6#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.secure_development.requirement_6"
+       }
+      ],
+      "links": [
+       {
+        "href": "#891451c0-7525-5f6d-8b3b-1aad1ff97760",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.secure_development.requirement_6-18_stmt",
+        "name": "statement",
+        "prose": "web app pen testing 6 4 1 superseded"
        }
       ],
       "class": "compliance"

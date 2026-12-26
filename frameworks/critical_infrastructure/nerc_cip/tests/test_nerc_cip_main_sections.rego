@@ -97,11 +97,18 @@ _status(doc) := {std: s.status | some std, s in main(doc).standards}
 # ---- all pass -------------------------------------------------------------------------
 
 test_all_pass_meets_every_standard_through_the_section_modules if {
-	data.nerc_cip.main.compliance_report.compliant == true with input as all_pass
-	data.nerc_cip_main.report.overall_compliant == true with input as all_pass
+	data.nerc_cip_main.report.assessed_parts_compliant == true with input as all_pass
 	r := main(all_pass)
-	r.overall_compliant == true
-	r.compliance_level == "COMPLIANT"
+	r.assessed_parts_compliant == true
+
+	# decision 1 (validation 2026-12-25): parts the section modules do not evaluate (CIP-004 R4 Part 4.2 ...) keep
+	# the entry point from stating compliance
+	r.overall_compliant == false
+	data.nerc_cip.main.compliance_report.compliant == false with input as all_pass
+	"R4 Part 4.2 (quarterly verification of authorization records)" in r.requirement_parts_not_assessed["CIP-004"]
+	r.standards["CIP-004"].parts_not_assessed == r.requirement_parts_not_assessed["CIP-004"]
+	not r.requirement_parts_not_assessed["CIP-002"]
+	r.compliance_level == "SUBSTANTIALLY_COMPLIANT"
 	r.standards_not_assessed == []
 	r.standards_not_applicable == []
 	r.assessed_controls == 14
@@ -109,7 +116,7 @@ test_all_pass_meets_every_standard_through_the_section_modules if {
 	{std | some std, st in _status(all_pass); st == "compliant"} == _standards
 	data.nerc_cip_main.all_violations == [] with input as all_pass
 	k := key(all_pass)
-	k.compliant == true
+	k.compliant == false
 	k.failed_controls == 0
 	k.passed_controls == 14
 }
@@ -261,11 +268,12 @@ test_compliance_level_needs_every_standard if {
 test_cip_012_and_cip_014_declared_not_applicable if {
 	no_cc := object.union(object.remove(all_pass, _owned["CIP-012"]), {"control_center_communications": {"entity_has_control_centers": false}})
 	"CIP-012" in main(no_cc).standards_not_applicable
-	main(no_cc).overall_compliant == true
+	main(no_cc).assessed_parts_compliant == true
 
 	not_to := object.union(object.remove(all_pass, _owned["CIP-014"]), {"transmission_risk_assessment": {"registered_transmission_owner": false, "notified_transmission_operator": false}})
 	"CIP-014" in main(not_to).standards_not_applicable
-	main(not_to).overall_compliant == true
+	main(not_to).assessed_parts_compliant == true
+	not main(not_to).requirement_parts_not_assessed["CIP-014"]
 
 	every v in [null, "false", true] {
 		d := object.union(object.remove(all_pass, _owned["CIP-012"]), {"control_center_communications": {"entity_has_control_centers": v}})

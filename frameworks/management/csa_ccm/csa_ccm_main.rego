@@ -9,14 +9,14 @@
 #     checks: 16
 #     cited: 16
 #     expected: 197
-#     found: 565
+#     found: 16
 #     scope: directory
-#     density: over
+#     density: sparse
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package csa_ccm.main
 
 import rego.v1
@@ -223,9 +223,23 @@ _controls_checked := count(_checked_control_ids)
 
 _checks_total := sum([report.details.checks_total | some report in domain_reports])
 
+# Partial coverage (decision 1, validation 2026-12-25): `compliant` and `overall_compliant` are true only when every
+# one of the 197 controls is assessed and passes. While controls are not checked (71 today, the DCS domain among
+# them) the report is not compliant; `assessed_controls_compliant` gives the result for the controls assessed.
+default whole_standard_compliant := false
+
+whole_standard_compliant if {
+	overall_compliant
+	_controls_checked == _total_controls
+}
+
 compliance_report := {
 	"framework": "Cloud Security Alliance Cloud Controls Matrix (CSA CCM)",
-	"compliant": overall_compliant,
+	"compliant": whole_standard_compliant,
+	"assessed_controls_compliant": overall_compliant,
+	"assessed_controls": _controls_checked,
+	"standard_total": _total_controls,
+	"standard_total_source": "CSA CCM v4.0: 197 control specifications in 17 domains",
 	"total_controls": _total_controls,
 	"controls_checked": _controls_checked,
 	"checked_control_ids": _checked_control_ids,
@@ -239,8 +253,9 @@ compliance_report := {
 	"violation_count": count(_violations),
 	"counting": "violations lists one finding per failed check (checks_total checks); failed_controls counts the distinct controls those findings belong to; controls_not_checked have no check in this module",
 	"standard": "CSA Cloud Controls Matrix (CCM) v4.0",
-	"overall_compliant": overall_compliant,
+	"overall_compliant": whole_standard_compliant,
 	"domains_passing": domains_passing,
 	"domains_total": 16,
+	"standard_domains": 17,
 	"domains": domain_reports,
 }

@@ -168,7 +168,13 @@ caf_all_pass := {
 
 test_caf_all_pass_is_compliant if {
 	r := main.compliance_report with input as caf_all_pass
-	r.compliant == true
+	r.assessed_outcomes_compliant == true
+
+	# 2026-12-25 decision 1: the 23 assessed outcomes are not the whole CAF 4.0, so the standard is not shown compliant
+	r.compliant == false
+	r.assessed_controls == 23
+	r.standard_total == null
+	"A1" in r.contributing_outcomes_not_assessed
 	r.violation_count == 0
 	count(r.violations) == 0
 	r.total_controls == 23

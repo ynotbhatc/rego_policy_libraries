@@ -105,7 +105,7 @@
 # re-key either); iso27001_assessment keeps its five domain rollups (the 2013 groups A.9, A.10, A.12,
 # A.13, A.14 the sub-modules are named after). Because clauses 4-10 are mandatory requirements of the
 # standard, compliance_report.compliant is false (decision 1, validation 2026-12-25): the report carries
-# clauses_not_evaluated and scope_note, and annex_a_compliant / compliant_for_assessed_controls give the
+# clauses_not_evaluated and scope_note, and annex_a_compliant / assessed_controls_compliant give the
 # Annex A verdict.
 #
 # Statement of Applicability (clause 6.1.3 d): input.iso27001.not_applicable is an optional object
@@ -229,7 +229,7 @@ _assessment := {
 	"framework": "ISO/IEC 27001:2022",
 	"compliant": false, # decision 1: clauses 4-10 and most of Annex A are not assessed here; see technical_domains_compliant
 	"technical_domains_compliant": _assessment_compliant,
-	"compliant_for_assessed_controls": _assessment_compliant,
+	"assessed_controls_compliant": _assessment_compliant,
 	"clauses_not_evaluated": clauses_not_evaluated,
 	"scope_note": "Five technical fact domains only (access control, cryptography, operations, communications, system acquisition). ISMS clauses 4 to 10 are not evaluated, so the endpoint is not compliant with the standard; technical_domains_compliant is the verdict of the five domains, and compliance_report holds the Annex A view.",
 	"score": round((100 * iso27001_domains_passing) / 5),
@@ -1873,7 +1873,7 @@ compliance_report := object.union(_report, _bench_report_part)
 
 # Decision 1 (validation 2026-12-25): the report is compliant only when the whole standard is assessed. ISMS
 # clauses 4-10 are mandatory and not evaluated here, so `compliant` is false; the Annex A verdict is
-# annex_a_compliant (= compliant_for_assessed_controls).
+# annex_a_compliant (= assessed_controls_compliant).
 clauses_not_evaluated := ["4", "5", "6", "7", "8", "9", "10"]
 
 # Annex A counts: a control is passed when satisfied, not applicable when excluded in the Statement of Applicability,
@@ -1891,7 +1891,7 @@ _report := {
 	"compliant": false, # clauses 4-10 are not assessed (decision 1); see annex_a_compliant
 	"overall_compliant": false,
 	"annex_a_compliant": compliant,
-	"compliant_for_assessed_controls": compliant,
+	"assessed_controls_compliant": compliant,
 	"scope_note": "Annex A (93 controls) only. The ISMS requirements of clauses 4 to 10, which a certification audit assesses, are not evaluated, so the report is not compliant with the standard; annex_a_compliant is the Annex A verdict. Controls excluded in input.iso27001.not_applicable (Statement of Applicability) are counted under not_applicable_controls.",
 	"clauses_not_evaluated": clauses_not_evaluated,
 	"assessed_controls": count(annex_a),

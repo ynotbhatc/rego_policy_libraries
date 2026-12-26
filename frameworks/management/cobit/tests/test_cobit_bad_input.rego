@@ -23,7 +23,7 @@ _removed(path) := json.patch(ok, [{"op": "remove", "path": path}])
 # Not compliant, and some finding names the field with the given evidence problem.
 _rejected(inp, path, problem) if {
 	report := main.compliance_report with input as inp
-	report.compliant_for_assessed_controls == false
+	report.assessed_controls_compliant == false
 	report.violation_count > 0
 	report.violation_count <= report.total_controls
 	report.failed_controls == report.violation_count
@@ -33,7 +33,7 @@ _rejected(inp, path, problem) if {
 
 test_fixture_passes if {
 	report := main.compliance_report with input as ok
-	report.compliant_for_assessed_controls == true
+	report.assessed_controls_compliant == true
 	report.violation_count == 0
 	report.failed_controls == 0
 	count(_bool_paths) == 18

@@ -1795,6 +1795,9 @@
            "examples": [
             true
            ]
+          },
+          "fim_or_change_detection": {
+           "description": "Read in requirement_10.rego."
           }
          }
         },
@@ -1877,7 +1880,7 @@
        ]
       },
       "updated_annually": {
-       "description": "Read in requirement_12.rego.",
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
@@ -3264,7 +3267,7 @@
          ]
         },
         "in_scope": {
-         "description": "Read in requirement_11.rego.",
+         "description": "Read in requirement_6.rego, requirement_11.rego.",
          "type": "boolean",
          "x-type-source": "fixture",
          "examples": [
@@ -3299,6 +3302,36 @@
          "properties": {
           "maintained": {
            "description": "Read in requirement_11.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          }
+         }
+        },
+        "scripts": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "authorized": {
+           "description": "Read in requirement_6.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "integrity_assured": {
+           "description": "Read in requirement_6.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "inventory_with_justification": {
+           "description": "Read in requirement_6.rego.",
            "type": "boolean",
            "x-type-source": "fixture",
            "examples": [
@@ -3378,7 +3411,7 @@
      "type": "object",
      "properties": {
       "service_provider": {
-       "description": "Read in requirement_8.rego, requirement_11.rego.",
+       "description": "Read in requirement_8.rego, requirement_12.rego, requirement_11.rego.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
@@ -7925,6 +7958,14 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
+        "after_organizational_changes": {
+         "description": "Read in requirement_12.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
         "after_significant_changes": {
          "description": "Read in requirement_12.rego.",
          "type": "boolean",
@@ -7934,6 +7975,14 @@
          ]
         },
         "annual": {
+         "description": "Read in requirement_12.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "every_six_months": {
          "description": "Read in requirement_12.rego.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -9568,6 +9617,28 @@
       }
      }
     },
+    "tpsp_customer_support": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "information_provided_on_request": {
+       "description": "Read in requirement_12.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "written_acknowledgment_to_customers": {
+       "description": "Read in requirement_12.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "transaction_volume": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -10862,6 +10933,7 @@
   "pci.audit_logs.protection.immutable_storage.enabled",
   "pci.audit_logs.protection.integrity",
   "pci.audit_logs.protection.integrity.checksums_or_hashing",
+  "pci.audit_logs.protection.integrity.fim_or_change_detection",
   "pci.audit_logs.protection.write_access_limited",
   "pci.aup",
   "pci.aup.approved",
@@ -11078,6 +11150,10 @@
   "pci.ecommerce.payment_pages.mixed_content.blocked",
   "pci.ecommerce.payment_pages.script_inventory",
   "pci.ecommerce.payment_pages.script_inventory.maintained",
+  "pci.ecommerce.payment_pages.scripts",
+  "pci.ecommerce.payment_pages.scripts.authorized",
+  "pci.ecommerce.payment_pages.scripts.integrity_assured",
+  "pci.ecommerce.payment_pages.scripts.inventory_with_justification",
   "pci.ecommerce.payment_pages.tls_enforced",
   "pci.edr",
   "pci.edr.behavioral_detection",
@@ -11755,8 +11831,10 @@
   "pci.scope.network_diagrams",
   "pci.scope.network_diagrams.current",
   "pci.scope.validation",
+  "pci.scope.validation.after_organizational_changes",
   "pci.scope.validation.after_significant_changes",
   "pci.scope.validation.annual",
+  "pci.scope.validation.every_six_months",
   "pci.screen_protection",
   "pci.screen_protection.automatic_timeout",
   "pci.screen_protection.automatic_timeout.enabled",
@@ -12004,6 +12082,9 @@
   "pci.tpsp.list.maintained",
   "pci.tpsp.responsibilities",
   "pci.tpsp.responsibilities.documented",
+  "pci.tpsp_customer_support",
+  "pci.tpsp_customer_support.information_provided_on_request",
+  "pci.tpsp_customer_support.written_acknowledgment_to_customers",
   "pci.transaction_volume",
   "pci.transaction_volume.annual",
   "pci.transmission",

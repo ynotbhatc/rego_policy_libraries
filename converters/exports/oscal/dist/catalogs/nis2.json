@@ -175,6 +175,11 @@
         "id": "nis2-NIS2-Art.23-4-a_stmt",
         "name": "statement",
         "prose": "Early warning to CSIRT/authority not issued within 24 hours of significant incident"
+       },
+       {
+        "id": "nis2-NIS2-Art.23-4-a_obj.1",
+        "name": "assessment-objective",
+        "prose": "applicability not determined — incident_handling.significant_incident_occurred must be true or false"
        }
       ],
       "class": "compliance"
@@ -208,6 +213,11 @@
         "id": "nis2-NIS2-Art.23-4-b_stmt",
         "name": "statement",
         "prose": "Incident notification to authority not issued within 72 hours"
+       },
+       {
+        "id": "nis2-NIS2-Art.23-4-b_obj.1",
+        "name": "assessment-objective",
+        "prose": "applicability not determined — incident_handling.significant_incident_occurred must be true or false"
        }
       ],
       "class": "compliance"
@@ -241,6 +251,11 @@
         "id": "nis2-NIS2-Art.23-4-d_stmt",
         "name": "statement",
         "prose": "Final incident report not submitted within 1 month"
+       },
+       {
+        "id": "nis2-NIS2-Art.23-4-d_obj.1",
+        "name": "assessment-objective",
+        "prose": "applicability not determined — incident_handling.significant_incident_occurred must be true or false"
        }
       ],
       "class": "compliance"

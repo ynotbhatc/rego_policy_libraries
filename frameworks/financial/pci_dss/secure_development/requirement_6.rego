@@ -8,14 +8,14 @@
 #   source: pci-ssc
 #   domains: [financial, payment-cards]
 #   coverage:
-#     checks: 21
+#     checks: 24
 #     cited: 6
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package pci_dss.secure_development.requirement_6
 
 import rego.v1
@@ -307,6 +307,24 @@ default sast_dast_implemented := false
 
 default software_composition_analysis := false
 
+# =================================================================
+# 6.4.3 - Payment page scripts loaded and executed in the consumer's browser are managed
+# =================================================================
+
+# Each script is authorized, its integrity is assured, and an inventory with a written justification for each script
+# is kept. Not applicable when the entity has no payment pages in scope (the same fact requirement 11.6.1 reads).
+# Added 2026-12-25 (validation): the module did not check 6.4.3.
+default payment_page_scripts_managed := false
+
+payment_page_scripts_managed if input.pci.ecommerce.payment_pages.in_scope == false
+
+payment_page_scripts_managed if {
+	input.pci.ecommerce.payment_pages.in_scope == true
+	input.pci.ecommerce.payment_pages.scripts.authorized == true
+	input.pci.ecommerce.payment_pages.scripts.integrity_assured == true
+	input.pci.ecommerce.payment_pages.scripts.inventory_with_justification == true
+}
+
 default pci_requirement_6_compliant := false
 
 # =================================================================
@@ -329,6 +347,7 @@ pci_requirement_6_compliant if {
 	vulnerability_identification
 	software_inventory_maintained
 	automated_attack_detection
+	payment_page_scripts_managed
 }
 
 default pci_requirement_6_score := 0
@@ -352,6 +371,7 @@ pci_requirement_6_score := score if {
 		vulnerability_identification,
 		software_inventory_maintained,
 		automated_attack_detection,
+		payment_page_scripts_managed,
 	]
 	passed := count([c | some c in controls; c == true])
 	total := count(controls)
@@ -383,6 +403,7 @@ pci_requirement_6_findings := {
 	},
 	"requirement_6_4": {
 		"automated_attack_detection": automated_attack_detection,
+		"payment_page_scripts_6_4_3": payment_page_scripts_managed,
 		"web_app_pen_testing_6_4_1_superseded": web_app_pen_testing,
 	},
 	"informational_not_required": {
@@ -497,6 +518,13 @@ evidence_spec := {
 			[["pci.public_web_apps.in_scope", "true"], ["pci.waf.implemented", "true"], ["pci.waf.mode.blocking", "true"], ["pci.automated_detection.logging.configured", "true"]],
 			[["pci.public_web_apps.in_scope", "true"], ["pci.waf.implemented", "true"], ["pci.automated_detection.active_blocking.enabled", "true"], ["pci.automated_detection.logging.configured", "true"]],
 			[["pci.public_web_apps.in_scope", "true"], ["pci.waf.implemented", "true"], ["pci.automated_detection.alerts.immediately_investigated", "true"], ["pci.automated_detection.logging.configured", "true"]],
+		],
+	},
+	"payment_page_scripts_managed": {
+		"passed": payment_page_scripts_managed,
+		"alternatives": [
+			[["pci.ecommerce.payment_pages.in_scope", "false"]],
+			[["pci.ecommerce.payment_pages.in_scope", "true"], ["pci.ecommerce.payment_pages.scripts.authorized", "true"], ["pci.ecommerce.payment_pages.scripts.integrity_assured", "true"], ["pci.ecommerce.payment_pages.scripts.inventory_with_justification", "true"]],
 		],
 	},
 }

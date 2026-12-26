@@ -303,7 +303,7 @@ ai_output_logs_in_jurisdiction if {
 #     .remediation_applied_when_breached  — bool
 #     .fairness_monitoring_ongoing        — bool
 
-# AI bias audit must be documented, current, and findings recorded (EU AI Act §4.2)
+# AI bias audit must be documented, current, and findings recorded (EU AI Act Art. 10(2)(f)-(g): examination of possible biases and measures to detect, prevent and mitigate them; the audit cadence is a library choice)
 ai_bias_audit_conducted if {
 	input.ai_bias_fairness.bias_audit_policy_documented == true
 	input.ai_bias_fairness.audit_findings_documented == true
@@ -317,7 +317,7 @@ ai_bias_audit_conducted if {
 	audit_ns >= now_ns - max_age_ns
 }
 
-# Active fairness controls must be in place and monitored (GDPR Art. 13, EU AI Act §6)
+# Active fairness controls must be in place and monitored (EU AI Act Art. 9 risk management and Art. 10(2)(f)-(g); the metrics and thresholds are library choices)
 ai_fairness_controls_implemented if {
 	input.ai_fairness_controls.fairness_metrics_defined == true
 	input.ai_fairness_controls.fairness_thresholds_enforced == true
@@ -441,7 +441,7 @@ violations contains v if {
 		"domain": "ai_sovereignty",
 		"control": "AI-009",
 		"severity": "high",
-		"description": "AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act §4.2, GDPR Art. 22)",
+		"description": "AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act Art. 10(2)(f)-(g), GDPR Art. 22)",
 		"remediation": "Conduct AI bias audit against protected attributes; document findings and remediation; repeat at required frequency",
 	}
 }
@@ -452,7 +452,7 @@ violations contains v if {
 		"domain": "ai_sovereignty",
 		"control": "AI-010",
 		"severity": "high",
-		"description": "AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act §6)",
+		"description": "AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act Art. 9, Art. 10(2)(f)-(g))",
 		"remediation": "Define fairness metrics and thresholds; test for disparate impact; implement ongoing fairness monitoring with remediation triggers",
 	}
 }

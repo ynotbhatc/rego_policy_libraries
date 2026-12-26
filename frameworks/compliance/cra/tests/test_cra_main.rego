@@ -81,6 +81,7 @@ test_24h_early_warning_clears_when_sent if {
 		"actively_exploited_vuln_known": true,
 		"hours_since_aware_of_vuln": 30,
 		"early_warning_sent": true,
+		"early_warning_hours_after_awareness": 20,
 	}}
 	hits := [v | some v in main.violations with input as inp; contains(v, "Art.14(2)(a)")]
 	count(hits) == 0
@@ -125,9 +126,31 @@ test_class_2_module_h_clears_32_3 if {
 }
 
 test_critical_product_requires_cyber_cert_scheme if {
-	inp := {"conformity_assessment": {"product_class": "critical", "european_cyber_cert_scheme_used": false}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(4) / Art.8(1)")]
+	inp := {"conformity_assessment": {"product_class": "critical", "art8_1_certification_mandatory": true, "european_cyber_cert_scheme_used": false}}
+	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(4)(a) / Art.8(1)")]
 	count(hits) > 0
+}
+
+# Validation 2026-12-25: with no Article 8(1) certification in force, Art.32(4)(b) opens the Art.32(3) procedures.
+_crit_hits(extra) := [v |
+	inp := {"conformity_assessment": object.union({"product_class": "critical"}, extra)}
+	some v in data.cra.conformity_assessment.violation with input as inp
+	startswith(v, "CRA Art.32(4)")
+]
+
+test_critical_product_by_module_h_passes_without_an_art8_act if {
+	count(_crit_hits({"art8_1_certification_mandatory": false, "procedure_used": "module_h"})) == 0
+	count(_crit_hits({"art8_1_certification_mandatory": false, "procedure_used": "module_b_c"})) == 0
+}
+
+test_critical_product_by_module_a_fails_without_an_art8_act if {
+	some v in _crit_hits({"art8_1_certification_mandatory": false, "procedure_used": "module_a"})
+	startswith(v, "CRA Art.32(4)(b)")
+}
+
+test_critical_product_art8_state_must_be_stated if {
+	some v in _crit_hits({"procedure_used": "module_h"})
+	startswith(v, "CRA Art.32(4): applicability not determined")
 }
 
 test_third_party_assessment_requires_notified_body if {
