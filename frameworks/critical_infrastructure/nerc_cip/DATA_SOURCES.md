@@ -72,6 +72,17 @@ longer strings. The low impact vendor remote access fact is read where CIP-003 r
 `low_impact_plan.vendor_electronic_remote_access` (the old
 `cybersecurity_organization.low_impact_vendor_remote_access` is not read).
 
+**Per-requirement results (2026-12-26).** The package document (`/v1/data/nerc_cip_main`) has
+`control_results` and `control_result_counts` at the top level and in `report`; so does
+`nerc_cip/main/compliance_report`. They hold one row per requirement part of all fourteen standards
+(170), passes included: `id` (`"<standard version> <key>"`, e.g. `"CIP-007-6 R2_3_patches_applied"`),
+`key`, `standard`, `requirement` (the finding labels of the row), `status` (`pass`, `fail`,
+`evidence_missing`, `not_attested`, `not_applicable`), `basis`, `in_scope`, `profile`, `evidence`
+(the input paths the part reads) and `findings`. Each section report carries its own rows
+(`nerc_cip/cip_0NN/compliance_report`; CIP-015: `nerc_cip_cip015/cip_015_compliance_report`). A
+standard that is `not_applicable` has every row `not_applicable`; one that is `not_assessed` has no
+row that passes. Absent evidence is never a pass.
+
 ---|---|---|
 | `bes_cyber_systems` | non-empty list of objects, each `impact_level` (or `impact_categorization`) high/medium/low | CIP-002 (and CIP-003 Section 6 scope) |
 | `personnel` | non-empty list of objects: `training_completed`, `risk_assessment_completed` | CIP-004 |

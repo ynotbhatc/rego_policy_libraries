@@ -6,8 +6,8 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 38
-#     cited: 10
+#     checks: 41
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
@@ -550,6 +550,42 @@ _findings contains v if {
 	}
 }
 
+# Three scored parts failed with no finding of their own (found 2026-12-26 building control_results): the report was
+# not compliant with violation_count 0. Every rule that gates compliant has a matching finding (decisions 2026-10-19).
+_findings contains v if {
+	not risk_assessment_methodology_adequate
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R1",
+		"severity": "high",
+		"description": "Risk assessment methodology not shown to assess power flow, contingencies, stability impact and cascading potential (transmission_risk_assessment.methodology.power_flow_analysis, .contingency_analysis, .stability_impact_assessed, .cascading_potential_assessed)",
+		"remediation": "Document a risk assessment methodology that covers each of the four analyses and report each as true",
+	}
+}
+
+_findings contains v if {
+	not applicable_stations_identified
+	count(_stations) > 0
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R1",
+		"severity": "high",
+		"description": "One or more applicable Transmission stations lack a station_id, station_name, risk_assessment_reference or impact_level",
+		"remediation": "Record each station the R1 risk assessment identified with its id, name, risk assessment reference and impact level",
+	}
+}
+
+_findings contains v if {
+	not third_party_verification_timely
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R2.2",
+		"severity": "high",
+		"description": sprintf("Third-party verification not shown to be timely: transmission_risk_assessment.third_party_verification.timely must be true and last_verification_date within the last %v days", [reassessment_days]),
+		"remediation": "Complete the unaffiliated third-party verification within 90 calendar days of the R1 risk assessment and record the date",
+	}
+}
+
 _findings contains v if {
 	not third_party_verification_performed
 	v := {
@@ -907,9 +943,7 @@ failed_controls := max([_requirements_not_met, 1]) if {
 # Requirement parts this module does not evaluate (validation 2026-12-25, decision 1): listed in the report and in
 # nerc_cip.main, which is not compliant while an applicable standard has a part here. Empty when every part is
 # evaluated.
-not_implemented := [
-	"R3 Part 3.1 (notify the Transmission Operator when a station is removed from the R1 list)",
-]
+not_implemented := ["R3 Part 3.1 (notify the Transmission Operator when a station is removed from the R1 list)"]
 
 compliance_report := object.union(report, {
 	"not_implemented": not_implemented,
@@ -917,4 +951,108 @@ compliance_report := object.union(report, {
 	"failed_controls": failed_controls,
 	"not_applicable_controls": not_applicable_controls,
 	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
+	"control_results": control_results,
+	"control_result_counts": control_result_counts,
 })
+
+# =============================================================================
+# PER-REQUIREMENT RESULTS: control_results / control_result_counts
+# =============================================================================
+#
+# One row per scored entry of report.requirements (the set total_controls counts), passes included, in key order:
+# {id, key, standard, requirement, status, basis, in_scope, profile, evidence, findings}. The status is read from
+# report.requirements, the same booleans that gate the findings, never from a second copy of the logic:
+#   not_applicable    the key is in this module's not-applicable set (as not_applicable_controls counts it)
+#   pass              facts supplied and the requirement is true
+#   fail              not met, and every input path the requirement reads was supplied
+#   evidence_missing  not met and an input path it reads is absent (basis evidence: facts collected from systems)
+#   not_attested      not met and an input path it reads is absent (basis attestation: a documented process, plan
+#                     or record that a person supplies)
+# With no facts at all no row passes and none is not applicable (failed_controls is total_controls there).
+# CONTROL_INDEX is the static half: `requirement` lists the finding labels ("requirement" of a violation) that
+# belong to the row, `evidence` the input paths the requirement reads, `profile` the BES Cyber System impact
+# ratings the module judges the requirement for. Ids and statuses only: no standard text.
+# The same block is in every nerc_cip section package; only CONTROL_INDEX and _cr_not_applicable differ. It is kept
+# local because a package here calls no function of another package (every file loads on its own).
+
+CONTROL_STATUSES := ["pass", "fail", "evidence_missing", "not_attested", "not_applicable"]
+
+CONTROL_INDEX := {
+	"R1_risk_assessment_performed": {"requirement": ["R1"], "basis": "attestation", "evidence": [["transmission_risk_assessment"]], "profile": ["transmission_station"]},
+	"R1_methodology_adequate": {"requirement": ["R1"], "basis": "attestation", "evidence": [["transmission_risk_assessment", "methodology"]], "profile": ["transmission_station"]},
+	"R1_1_assessment_current": {"requirement": ["R1.1"], "basis": "evidence", "evidence": [["transmission_risk_assessment", "last_assessment_date"]], "profile": ["transmission_station"]},
+	"R1_stations_identified": {"requirement": ["R1"], "basis": "evidence", "evidence": [["applicable_transmission_stations"]], "profile": ["transmission_station"]},
+	"R2_third_party_verification": {"requirement": ["R2"], "basis": "evidence", "evidence": [["transmission_risk_assessment", "third_party_verification"]], "profile": ["transmission_station"]},
+	"R2_2_verification_timely": {"requirement": ["R2.2"], "basis": "evidence", "evidence": [["transmission_risk_assessment", "third_party_verification", "last_verification_date"]], "profile": ["transmission_station"]},
+	"R3_transmission_operator_notified": {"requirement": ["R3"], "basis": "evidence", "evidence": [["transmission_risk_assessment", "control_center_notification"]], "profile": ["transmission_station"]},
+	"R4_threat_assessments": {"requirement": ["R4"], "basis": "evidence", "evidence": [["applicable_transmission_stations"], ["station_security_plans"]], "profile": ["transmission_station"]},
+	"R5_security_plans_in_place": {"requirement": ["R5"], "basis": "attestation", "evidence": [["applicable_transmission_stations"], ["station_security_plans"]], "profile": ["transmission_station"]},
+	"R5_security_plans_adequate": {"requirement": ["R5"], "basis": "attestation", "evidence": [["applicable_transmission_stations"], ["station_security_plans"]], "profile": ["transmission_station"]},
+	"R5_development_timely": {"requirement": ["R5"], "basis": "evidence", "evidence": [["applicable_transmission_stations"], ["station_security_plans"]], "profile": ["transmission_station"]},
+	"R5_implementation_timely": {"requirement": ["R5"], "basis": "evidence", "evidence": [["applicable_transmission_stations"], ["station_security_plans"]], "profile": ["transmission_station"]},
+	"R6_third_party_review": {"requirement": ["R6", "R6.2"], "basis": "evidence", "evidence": [["applicable_transmission_stations"], ["station_security_plans"]], "profile": ["transmission_station"]},
+}
+
+# The keys not_applicable_controls counts: every key when the entity declares it is neither a registered Transmission
+# Owner nor a notified Transmission Operator. profile here is "transmission_station": CIP-014 applies to Transmission
+# stations and substations, not to BES Cyber System impact ratings.
+_cr_not_applicable := {k | some k, _ in _scored_requirements; declared_not_applicable}
+
+# ---- shared block (identical in every nerc_cip section package) ----
+
+# Rows with an input path that was not supplied. Iterating the literal table here (not a path passed to a helper)
+# lets scripts/input_refs.py see exactly which paths are read.
+_cr_evidence_missing contains k if {
+	some k, e in CONTROL_INDEX
+	some path in e.evidence
+	object.get(input, path, null) == null
+}
+
+_cr_unmet(k) := "fail" if {
+	_facts_supplied
+	not k in _cr_evidence_missing
+} else := "not_attested" if {
+	CONTROL_INDEX[k].basis == "attestation"
+} else := "evidence_missing"
+
+_cr_status(k) := "not_applicable" if {
+	_facts_supplied
+	k in _cr_not_applicable
+} else := "pass" if {
+	_facts_supplied
+	_scored_requirements[k] == true
+} else := _cr_unmet(k)
+
+# Findings grouped by label once. A row that did not pass lists the findings filed under its labels (two rows that
+# share a label both list them); a row that passed or does not apply lists none.
+_cr_findings_by_label[label] contains v if {
+	some v in report.violations
+	label := v.requirement
+}
+
+_cr_row_findings(k, s) := [] if {
+	s in {"pass", "not_applicable"}
+} else := sort([v | some label in CONTROL_INDEX[k].requirement; some v in object.get(_cr_findings_by_label, label, set())])
+
+control_results := [r |
+	some k in sort(object.keys(_scored_requirements))
+	e := CONTROL_INDEX[k]
+	s := _cr_status(k)
+	r := {
+		"id": sprintf("%s %s", [report.standard, k]),
+		"key": k,
+		"standard": report.standard,
+		"requirement": e.requirement,
+		"status": s,
+		"basis": e.basis,
+		"in_scope": s != "not_applicable",
+		"profile": e.profile,
+		"evidence": [concat(".", path) | some path in e.evidence],
+		"findings": _cr_row_findings(k, s),
+	}
+]
+
+control_result_counts := {s: n |
+	some s in CONTROL_STATUSES
+	n := count([r | some r in control_results; r.status == s])
+}

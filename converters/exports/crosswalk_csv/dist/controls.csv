@@ -19451,6 +19451,7 @@ nerc_cip,nerc_cip.cip_013#17,nerc_cip-nerc_cip.cip_013-17,not applicable control
 nerc_cip,nerc_cip.cip_013#18,nerc_cip-nerc_cip.cip_013-18,not implemented,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
 nerc_cip,R1,nerc_cip-R1,Transmission station risk assessment not performed or not documented,ot,nerc,ot energy bulk-electric,nerc_cip.cip_014,frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego
 nerc_cip,R1.1,nerc_cip-R1.1,,ot,nerc,ot energy bulk-electric,nerc_cip.cip_014,frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego
+nerc_cip,R2.2,nerc_cip-R2.2,,ot,nerc,ot energy bulk-electric,nerc_cip.cip_014,frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego
 nerc_cip,R2,nerc_cip-R2,Unaffiliated third-party verification of risk assessment not performed,ot,nerc,ot energy bulk-electric,nerc_cip.cip_014,frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego
 nerc_cip,R5,nerc_cip-R5,Physical security plan not in place for one or more applicable Transmission stations,ot,nerc,ot energy bulk-electric,nerc_cip.cip_014,frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego
 nerc_cip,R4,nerc_cip-R4,Physical threat assessment not performed by qualified subject matter expert,ot,nerc,ot energy bulk-electric,nerc_cip.cip_014,frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego

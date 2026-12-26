@@ -41,7 +41,7 @@ This page is written by hand and is not the full list: the [site catalog](https:
 | SWIFT Customer Security Controls Framework (CSCF) v2026 | `frameworks/financial/swift_csp/` | All 32 controls (26 mandatory, 6 advisory) with one result per control (`control_results`); scope and mandatory/advisory status follow the architecture type in `input.user_type` (A1, A2, A3, A4, B; missing or unknown is a finding and the widest scope is assessed); 1.3, 2.8, 5.2 and 6.3 are not applicable only when the input says so |
 | HIPAA Administrative Simplification (45 CFR Parts 160, 162, 164 Subparts C/D/E, CFR-cited; 800-66 Rev 2 numbering) | `frameworks/privacy/hipaa/` | 246 CFR-cited requirements declared across five modules: Security Rule 68, Privacy Rule 110, Part 160 8, Part 162 43, Breach Notification Rule and HITECH 17; five topic modules (access control, audit controls, authentication, integrity, transmission security) beside them |
 | GDPR (Regulation (EU) 2016/679) | `frameworks/privacy/gdpr/` | Five modules: a general compliance module, controller and processor duties, international transfers, cookies and tracking, and an aggregator; a subset of the Regulation's articles, no declared total |
-| NERC-CIP (CIP-002 – CIP-015) | `frameworks/critical_infrastructure/nerc_cip/` | 14 standards |
+| NERC-CIP (CIP-002 – CIP-015) | `frameworks/critical_infrastructure/nerc_cip/` | 14 standards; per-requirement results (`control_results`: pass / fail / evidence_missing / not_attested / not_applicable) in every section report and the roll-up |
 | IEC 62443 (all parts) | `frameworks/critical_infrastructure/iec_62443/` | 51 SRs, SL 1–4, plus the four process modules (Part 2-1, 2-3, 2-4, 3-2): 55 controls in the report, one result each in `control_results` (pass / fail / evidence_missing) |
 | NIST IR 7628 Rev 1 (AMI / Smart Grid) | `frameworks/critical_infrastructure/ami/` | 12 modules in three groups (NIST IR 7628 requirements, AMI device compliance, head-end); no declared total |
 | DORA (Regulation (EU) 2022/2554 with RTS 2024/1774 on the ICT risk management framework) / NIS2 (Directive (EU) 2022/2555) | `frameworks/financial/dora/`, `frameworks/compliance/nis2/` | DORA: the Regulation's ICT articles plus the RTS rows, with the simplified-framework gate; NIS2: Article 20, the Article 21(2) measures and the Article 23(4) reporting steps in one module. Each module reports the number it evaluates as `total_controls` |
@@ -235,5 +235,11 @@ Modules for CIP-002 through CIP-015 (14 standards, one module each, plus an orch
 The entrypoint takes each standard's verdict from its section module (since 2026-12-25); a standard whose facts were not
 sent is reported as not assessed and counts as failed. The statuses and the keys each standard owns are in
 [`DATA_SOURCES.md`](../frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md#product-entrypoint-contract-nerc_cip_main-framework-key-nerc_cip).
+
+**Per-requirement results:** `control_results` (one row per requirement part, passes included, id
+`"<standard version> <key>"`) and `control_result_counts` are in each section's `compliance_report`
+(`nerc_cip/cip_0NN/compliance_report`; CIP-015: `nerc_cip_cip015/cip_015_compliance_report`) and, as the union of all
+fourteen (170 rows), in the `nerc_cip_main` package document and its `report`, and in `nerc_cip/main/compliance_report`.
+Rows in scope equal each section's `total_controls - not_applicable_controls`; see the CHANGELOG entry of 2026-12-26.
 
 **Data sources:** Every `input.*` field used by the 14 CIP policies is documented in [`frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md`](../frameworks/critical_infrastructure/nerc_cip/DATA_SOURCES.md) — each entry lists the real-world source system (GRC, CMDB, LMS, PACS, SIEM, INSM platform, vulnerability scanner, etc.), the collection method (Ansible module or REST endpoint), and whether the integration is currently live or stubbed.
