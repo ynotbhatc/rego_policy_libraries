@@ -551880,7 +551880,7 @@
      {
       "uuid": "09bc6633-ddb2-575e-aab2-ebf0f6e3e7d4",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/pqc.json",
-      "description": "Controls of pqc evaluated by the Rego Policy Libraries (108 controls, 3 Rego modules).",
+      "description": "Controls of pqc evaluated by the Rego Policy Libraries (110 controls, 3 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -554372,6 +554372,56 @@
          {
           "name": "label",
           "value": "host.pqc_not_disabled"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e64a4344-6525-5d53-8c12-4d6904343801",
+        "control-id": "pqc-data.shielded_exception",
+        "description": "Evaluated by Rego package pqc.main (frameworks/federal/pqc/pqc_main.rego): PQC Input Contract: evidence invalid — shielded_components must be an array of shield records",
+        "props": [
+         {
+          "name": "label",
+          "value": "data.shielded_exception"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6144e875-f495-5fb6-80eb-3e785bec4888",
+        "control-id": "pqc-data.library_pqc_capability",
+        "description": "Evaluated by Rego package pqc.main (frameworks/federal/pqc/pqc_main.rego): PQC Input Contract: evidence invalid — library_inventory must be an array of library records (the cryptographic libraries were NOT assessed)",
+        "props": [
+         {
+          "name": "label",
+          "value": "data.library_pqc_capability"
          },
          {
           "name": "rego-package",

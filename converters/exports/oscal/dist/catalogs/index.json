@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28074,
+ "controls": 28076,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -1085,7 +1085,7 @@
   {
    "framework": "pqc",
    "file": "catalogs/pqc.json",
-   "controls": 108,
+   "controls": 110,
    "modules": 3,
    "uuid": "96c5aa4d-8445-591d-a908-744d29daedf3"
   },

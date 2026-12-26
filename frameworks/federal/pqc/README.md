@@ -1,7 +1,7 @@
 # PQC readiness: one cryptographic inventory, several regulations
 
-**Version:** v1.1
-**Date:** 2026-12-10
+**Version:** v1.2
+**Date:** 2026-12-26
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 The PQC readiness module (`pqc.main`, [`pqc_main.rego`](pqc_main.rego)) assesses a cryptographic inventory: every
@@ -38,6 +38,82 @@ sends the same `input.pqc` document to the other modules.
 `inventory.reviewed_date` is new with this page. The PQC module's own controls do not read it (they read
 `inventory.refreshed_within_year`); the regulation checks below do, because each of them sets or implies a review
 interval that has to be checked against a date.
+
+## Per-control results
+
+`pqc.main.compliance_report.control_results` has one row per control the module defines, passes included, in id
+order: `id`, `status`, `basis` (`evidence` or `attestation`), `in_scope`, `profile` (the PQC profiles that select
+the control), `evidence` (the input paths it reads) and `findings` (the violations that cite it).
+`control_result_counts` counts the rows per status.
+
+| Status | When |
+|---|---|
+| `pass` | in scope, and no finding cites the control |
+| `fail` | an attested `false`, a measured finding, or malformed evidence |
+| `evidence_missing` | every finding says the evidence was not collected; every data-driven control when the inventory is missing, empty or not a list; every control when there is no input document |
+| `not_attested` | an attested fact that is absent, null or not a boolean |
+| `not_applicable` | not in `evaluated_control_ids`: another profile, or no host evidence |
+
+The in-scope rows are `evaluated_control_ids`, the failing rows are `failed_control_ids`, and their numbers are
+`total_controls` and `failed_controls`. When the AAC collector cannot read part of a host it sends no inventory row,
+so every data-driven control is `evidence_missing`, never `pass`. An attested fact is a program record, not
+collected evidence, and keeps its own result.
+
+## Shielded components: a time-bound exception, never a migration
+
+A component that cannot change (a legacy appliance, an embedded controller) can sit behind a PQC-capable gateway
+that terminates hybrid TLS in front of it; the leg from the gateway to the component keeps the component's own
+classical key exchange. The AAC collector names the shield beside each row it covers (`shielded_by`,
+`shield_status`, `shield_expires`, `shield_owner`) and sends the shield records as `input.pqc.shielded_components`.
+
+- **Never migrated, never a pass.** A quantum-vulnerable row whose shield is accepted has `migration_state`
+  `shielded_exception`. It is not in `percent_migrated`, `migration_complete` stays false, and the shield clears no
+  finding: every control still reads the row as the quantum-vulnerable row it is. Control
+  `data.shielded_exception` (in scope only when shield input is supplied) has one finding per shielded
+  quantum-vulnerable row and reads `fail`: like a POA&M item, an accepted exception is a requirement the component
+  still does not meet. The finding says it is an exception, who owns it and until when.
+- **Accepted only with an owner and an expiry, checked here.** The expiry is compared with `assessment_date` by the
+  policy; `shield_status` alone is not trusted. The shield is active through its expiry date. A missing or empty
+  owner, a missing or unparseable expiry, a missing assessment date (`evidence_missing`), a past expiry, a
+  `shield_status` of `expired`, a row with no matching record, and a row whose expiry or owner differs from its
+  record each stop the shield being accepted, and the finding says why.
+- **A post-quantum or hybrid row that names a shield** contradicts it (the record says `component_pqc: false`): it
+  is a finding, its `migration_state` is `shielded_exception`, and it is never in the post-quantum counts or
+  `percent_migrated`. A symmetric or hash row on a shielded asset is not a public-key row and is left alone.
+- **Records are checked.** Each record must name the component, the gateway listener, an owner and an expiry,
+  carry `component_pqc: false`, give `matched_rows` equal to the rows that name it, and cover at least one row; its
+  `status` must agree with the expiry. A record that fails is a finding of the same control.
+- **Counts.** `shielded_components` in the report: `rows`, `active`, `expired`, `not_accepted`, `records` and the
+  `exceptions` list; `migration_progress.shielded_exception` when shield input is supplied.
+
+Without shield input the report is what it was: the control is not in scope and no field changes.
+
+## Cryptographic libraries from SBOMs
+
+The AAC collector reads the cryptographic libraries built into an application (a bundled OpenSSL, Bouncy Castle,
+the Go standard library, rustls) from its software bill of materials and sends them as
+`input.pqc.library_inventory`: `asset`, `library`, `component`, `version`, `pqc_capable` (`capable`, `not_capable`
+or `unknown`), `pqc_bound_version`, `basis`, `ecosystem`, `sbom`, `purl`, and optionally `pqc_migration_planned`.
+When an SBOM source is set for a host it adds `libraries` to `input.system_info.required_sections`.
+
+| Case | Result (control `data.library_pqc_capability`, in scope only when the list is supplied or required) |
+|---|---|
+| `not_capable`, no plan (`pqc_migration_planned` is not the boolean `true`) | finding, `fail` |
+| `unknown`, no plan | finding, `evidence_missing`: the SBOM cannot show whether the build provides a post-quantum algorithm, so it is never counted as capable |
+| `not_capable` or `unknown` with a plan, `capable` | no finding |
+| `libraries` required and `library_inventory` absent | finding, `evidence_missing`, decisive like any section the collector did not deliver |
+| not a list, or a malformed record | finding, `fail`; the record is counted as malformed and not classified |
+
+`capable` says what the release can do, as the collector's library table states with its source; it does not say
+that a build enables it or that the application uses it. The report's `libraries` block counts the records by
+capability (`capable`, `not_capable`, `unknown`, and those without a plan) and lists them with their state.
+
+`agility.library_inventory_maintained`, when not attested, is met by a complete, current library inventory: the
+section was required, the list has no malformed record, and the assessment is dated. The SBOM's own date does not
+reach the policy; the collector refuses one older than its limit (`pqc_sbom_max_age_days`, 90 days by default). An
+attested `false` is not overridden. The row then reads `basis: evidence` in `control_results`.
+
+Without library input the report is what it was.
 
 ## Regulations that read the evidence
 

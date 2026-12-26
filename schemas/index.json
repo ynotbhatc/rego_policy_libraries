@@ -1335,7 +1335,7 @@
   "pqc": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/pqc/schema.json",
-   "known_paths": 38,
+   "known_paths": 42,
    "required_paths": 0,
    "source": [
     "frameworks/federal/pqc/"

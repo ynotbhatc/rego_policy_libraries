@@ -167,7 +167,7 @@ Three rules keep this lane apart:
 
 The map has two steps, and the report states both. NIST CSWP 48 (initial public draft, September 2025) says which
 800-53 controls each capability of the NCCoE Migration to PQC project supports. Which capability a control of
-`pqc.main` belongs to is this library's assignment. 24 of the 27 controls are placed, on 10 base controls (CM-8,
+`pqc.main` belongs to is this library's assignment. 26 of the 29 controls are placed, on 10 base controls (CM-8,
 CP-2, RA-3, RA-5, RA-7, SC-8, SC-12, SC-13, SC-28, SI-7; CP-2 is the base control of CP-2(8), the enhancement
 NIST lists); the three about suppliers and contracts are not, and the
 report says why. The map is to be revised when NIST publishes the final. Details: `crosswalk/README.md`.

@@ -8,6 +8,76 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — PQC readiness: cryptographic libraries from SBOMs
+
+`pqc.main` reads `input.pqc.library_inventory` (cryptographic libraries the AAC collector reads from SBOMs) and
+`input.system_info.required_sections`. Without them every existing report field is unchanged.
+
+- New control `data.library_pqc_capability`, in scope only when the list is supplied or `libraries` is a required
+  section: a `not_capable` library with no migration plan is a finding (`fail`); an `unknown` one with no plan is
+  reported as evidence missing (`evidence_missing`, never counted as capable); a required section that is absent
+  is evidence missing and decides; a list that is not an array and a malformed record are findings, never skipped.
+  The plan is the record's `pqc_migration_planned` (boolean `true`), as on an inventory row.
+- `agility.library_inventory_maintained`, when not attested (absent or null), is met by a complete, current library
+  inventory (required section, no malformed record, a dated assessment); its `control_results` row then reads
+  `basis: evidence`. An attested `false` or a mistyped value is not overridden.
+- Report: `libraries` (`supplied`, `required`, `complete_and_current`, `total`, `malformed`, `capable`,
+  `not_capable`, `not_capable_not_planned`, `unknown`, `unknown_not_planned`, `rows`). Tests:
+  `frameworks/federal/pqc/tests/test_pqc_library_inventory.rego`. The crosswalk lane places the control on SC-13.
+- **AAC side:** the mapper does not yet send `pqc_migration_planned` on library records, so every `not_capable`
+  and `unknown` library is a finding until it does. The AAC test that expects the same report with and without the
+  library inventory (`tests/pqc_sbom`) no longer holds once this library is pinned: that is the change.
+
+### Added — PQC readiness: shielded components are time-bound exceptions, never migrated
+
+`pqc.main` reads what the AAC collector now sends for a component behind a PQC-capable gateway: row fields
+`shielded_by`, `shield_status`, `shield_expires`, `shield_owner` and the records in `input.pqc.shielded_components`.
+Without them every existing report field is unchanged.
+
+- A quantum-vulnerable row whose shield is accepted has `migration_state` `shielded_exception`: never migrated
+  (`percent_migrated` and `migration_complete` do not count it) and never a pass. The shield clears no finding.
+- New control `data.shielded_exception`, in scope only when shield input is supplied: one finding per shielded
+  quantum-vulnerable row (status `fail`, the library's reading of an accepted, dated exception, as for a POA&M), a
+  finding when a shield has no owner, no valid expiry or no record, when its expiry is past (recomputed against
+  `assessment_date`; `shield_status` is not trusted alone; active through the expiry date), `evidence_missing`
+  without an assessment date, and findings for malformed records (`component_pqc` not false, `matched_rows` that
+  disagrees with the rows, a record that covers no row, a `status` that disagrees with its expiry, a row whose
+  expiry or owner differs from its record). A post-quantum or hybrid row that names a shield contradicts it: a
+  finding, `migration_state` `shielded_exception`, and never in `inventory_assets_pqc` or `percent_migrated`.
+- An active shield keeps `compliant` false until the component is migrated or replaced: that is the point of a
+  dated exception, not a defect.
+- Report: `shielded_components` (`rows`, `active`, `expired`, `not_accepted`, `records`, `exceptions`); rows that
+  name a shield carry `shield` in `inventory_classification`; `migration_progress.shielded_exception` when shield
+  input is supplied. Tests: `frameworks/federal/pqc/tests/test_pqc_shielded_components.rego`.
+- The AAC test that expects the same report with and without the shield fields
+  (`tests/pqc_haproxy`, "the pinned policy gives the same report") no longer holds once this library is pinned:
+  that is the change.
+
+### Added — PQC readiness: per-control results, passes included
+
+`pqc.main.compliance_report` gains `control_results` and `control_result_counts`. Additive: no existing field,
+total, finding or violation changes (checked against the previous report on 19 inputs, from no input document to
+the three profiles with failing rows).
+
+- `control_results`: one row per control the module defines (27: the 14 general controls, the 6 EO 14412 / OMB
+  M-26-15 controls, `data.nist_approved_only`, the 5 CNSA controls and `host.pqc_not_disabled`), in id order, with
+  `id`, `status`, `basis` (`evidence` or `attestation`), `in_scope`, `profile` (the PQC profiles that select the
+  control), `evidence` (the input paths it reads) and `findings` (the violations that cite it).
+- Status, read from the findings the violations come from: `not_applicable` outside `evaluated_control_ids`
+  (another profile, or no host evidence); `pass`; `evidence_missing` when every finding says the evidence was not
+  collected, for every data-driven control when the inventory is missing, empty (what the AAC collector sends for
+  an incomplete collection) or not a list, and for every control with no input document; `not_attested` for an
+  attested fact that is absent, null or not a boolean (the NIST SP 800-53 and CIS reading; SOC 2 maps an absent
+  attestation to `evidence_missing`); `fail` for an attested `false`, a measured finding (a TLS probe that offered a
+  post-quantum group) and malformed evidence.
+- The in-scope rows are `evaluated_control_ids` (`total_controls`), the failing rows are `failed_control_ids`
+  (`failed_controls`), the pass rows are `passed_controls`. Tests: `frameworks/federal/pqc/tests/test_pqc_control_results.rego`.
+- An attested fact is a program record: with the inventory missing or empty, the data-driven controls are
+  `evidence_missing` and an attested `true` still reads `pass` on basis `attestation`, as `passed_controls` already
+  counted it.
+- Known, unchanged: under profile `general` the assessment date is optional, so with no date `data.deadline_passed`
+  is not evaluated and reads `pass` (as `passed_controls` counted it before).
+
 ### Changed — read first: NIST 800-53 -1 controls and ODP periods, SSDF task keys, ISO 27001 and COBIT partial coverage (validation 2026-12-25, mediums: federal and management)
 
 **Facts no longer read** (callers lose them silently; send the replacement):

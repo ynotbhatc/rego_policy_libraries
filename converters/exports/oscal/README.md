@@ -78,7 +78,7 @@ One result per run: `reviewed-controls` lists every control of the frameworks th
 | row or violation id that is not a catalog control | target `statement-id`, `control-mapped: false`; kept, never dropped |
 
 A control is asserted `satisfied` only from a `control_results` `pass` row (NIST SP 800-53; CIS Windows, RHEL family
-and M365 v7): absence of a finding is not evidence. Finding and observation uuids are uuid5 of (framework, control,
+and M365 v7; PQC readiness; among others): absence of a finding is not evidence. Finding and observation uuids are uuid5 of (framework, control,
 message), so re-running on the same facts yields the same ids.
 
 `../_lib/test/roundtrip.sh` (in `make check-converters`) evaluates every framework key on empty input in one `opa eval`,
