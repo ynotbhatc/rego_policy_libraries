@@ -8,6 +8,42 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — per-control results for every DISA STIG module (61 platforms)
+
+Every STIG `compliance_report` (and so `stig.<platform>.main` and the framework-key bridges, which pass it through)
+now carries `control_results` and `control_result_counts`: one row per rule of the module, passes included, the same
+shape the CIS, NIST 800-53 and SOC 2 modules return. The AAC playbooks read it at
+`/v1/data/stig/<platform>/main/compliance_report`.
+
+- **Row:** `{id, vuln_id, status, basis, in_scope, profile, findings}`. `id` is the STIG id the module already
+  reports; `findings` holds the library's own detail message for a failing row. No DISA text (rule title, check or
+  fix text) is copied into rows.
+- **Status**, read from the finding each rule's own predicates produce: `pass` (Not_a_Finding), `not_applicable`
+  (Not_Applicable), `not_attested` (Not_Reviewed, or Open with a "not attested" detail), `evidence_missing` (Open with
+  an "evidence missing / invalid / incomplete" detail, and every row when no input at all is supplied), `fail`
+  (every other Open).
+- **Known limit:** 17 modules emit no detail on their findings, so absent evidence and a failed check are both `fail`
+  there (Amazon Linux 2023, Apache 2.4, Cisco IOS XE, SQL Server 2016, Oracle Database 19c, MySQL 8, PostgreSQL 16,
+  SLES 15, Ubuntu 22.04 and 24.04, vSphere 8, Windows 11, Windows Server 2016/2019/2022/2025, and 53 of the 59 RHEL 8
+  rules). Neither is ever a pass.
+- **Counts:** `in_scope` is true on every row, because the STIG `total_controls` counts every rule, Not_Applicable
+  included; `pass + not_applicable == passed_controls` and `fail + evidence_missing + not_attested ==
+  failed_controls`. Ubuntu 20.04 (sunset stub, no entrypoint) is not included.
+- **Additive:** no existing report field changes (all 61 `.main` and aggregator reports compared with the previous
+  release on `{}`, the green fixture and a mutated fixture: identical apart from the two new keys). The `.main` tests
+  that pin the exact key set (RHEL 8/9/10, Oracle Linux 8/9, AlmaLinux 9) list the two new keys.
+- **Tests:** `tests/test_control_results.rego` in each module checks, through `.main`, on the green fixture, a mutated
+  copy and `{}`: the ids are the module's enumeration (`rule_results`) with no duplicate, in-scope rows equal
+  `total_controls`, the failing rows are exactly the open findings and number `failed_controls`, the counts add up,
+  rows carry no rule text, and an empty input has no pass.
+- **Exports (SARIF, OSCAL assessment-results):** a STIG row and its open finding stay one result per control. The
+  violation text is the message, verbatim as before, and the row's detail goes with it: `properties.detail` in
+  SARIF, a second observation in OSCAL. An OSCAL finding built from a row now quotes its first message in its
+  description (it used to say only "N finding(s)"), so the Oracle 19c REMOTE_OS_ROLES finding still names its
+  object. Failing and evidence-missing rows still export as not satisfied.
+- **Mechanism:** `tools/stig_generators/control_results.py` stamps the same block into every aggregator and writes
+  the tests; run it after any STIG generator. `make check-generated` runs its `--check`.
+
 ### Changed — read first: NIST 800-53 -1 controls and ODP periods, SSDF task keys, ISO 27001 and COBIT partial coverage (validation 2026-12-25, mediums: federal and management)
 
 **Facts no longer read** (callers lose them silently; send the replacement):
