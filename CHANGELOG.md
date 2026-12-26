@@ -8,6 +8,64 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — per-control results for every DISA STIG module (61 platforms)
+
+Every STIG `compliance_report` (and so `stig.<platform>.main` and the framework-key bridges, which pass it through)
+now carries `control_results` and `control_result_counts`: one row per rule of the module, passes included, the same
+shape the CIS, NIST 800-53 and SOC 2 modules return. The AAC playbooks read it at
+`/v1/data/stig/<platform>/main/compliance_report`.
+
+- **Row:** `{id, vuln_id, status, basis, in_scope, profile, findings}`. `id` is the STIG id the module already
+  reports; `findings` holds the library's own detail message for a failing row. No DISA text (rule title, check or
+  fix text) is copied into rows.
+- **Status**, read from the finding each rule's own predicates produce: `pass` (Not_a_Finding), `not_applicable`
+  (Not_Applicable), `not_attested` (Not_Reviewed, or Open with a "not attested" detail), `evidence_missing` (Open with
+  an "evidence missing / invalid / incomplete" detail, and every row when no input at all is supplied), `fail`
+  (every other Open).
+- **Known limit:** 17 modules emit no detail on their findings, so absent evidence and a failed check are both `fail`
+  there (Amazon Linux 2023, Apache 2.4, Cisco IOS XE, SQL Server 2016, Oracle Database 19c, MySQL 8, PostgreSQL 16,
+  SLES 15, Ubuntu 22.04 and 24.04, vSphere 8, Windows 11, Windows Server 2016/2019/2022/2025, and 53 of the 59 RHEL 8
+  rules). Neither is ever a pass.
+- **Counts:** `in_scope` is true on every row, because the STIG `total_controls` counts every rule, Not_Applicable
+  included; `pass + not_applicable == passed_controls` and `fail + evidence_missing + not_attested ==
+  failed_controls`. Ubuntu 20.04 (sunset stub, no entrypoint) is not included.
+- **Additive:** no existing report field changes (all 61 `.main` and aggregator reports compared with the previous
+  release on `{}`, the green fixture and a mutated fixture: identical apart from the two new keys). The `.main` tests
+  that pin the exact key set (RHEL 8/9/10, Oracle Linux 8/9, AlmaLinux 9) list the two new keys.
+- **Tests:** `tests/test_control_results.rego` in each module checks, through `.main`, on the green fixture, a mutated
+  copy and `{}`: the ids are the module's enumeration (`rule_results`) with no duplicate, in-scope rows equal
+  `total_controls`, the failing rows are exactly the open findings and number `failed_controls`, the counts add up,
+  rows carry no rule text, and an empty input has no pass.
+- **Exports (SARIF, OSCAL assessment-results):** a STIG row and its open finding stay one result per control. The
+  violation text is the message, verbatim as before, and the row's detail goes with it: `properties.detail` in
+  SARIF, a second observation in OSCAL. An OSCAL finding built from a row now quotes its first message in its
+  description (it used to say only "N finding(s)"), so the Oracle 19c REMOTE_OS_ROLES finding still names its
+  object. Failing and evidence-missing rows still export as not satisfied.
+- **Mechanism:** `tools/stig_generators/control_results.py` stamps the same block into every aggregator and writes
+  the tests; run it after any STIG generator. `make check-generated` runs its `--check`.
+
+### Added — per-control results for CIS pfSense, CIS VyOS and IEC 62443
+
+`compliance_report` gains `control_results` (one row per control, passes included: `id`, `status`, `basis`,
+`in_scope`, `profile`, `findings`, plus `evidence` for the CIS modules and `group` for IEC 62443) and
+`control_result_counts`. Additive: no existing field, total or violation changes (compared against main at
+2d69e326 on empty, all-pass and mixed inputs).
+
+| Module | Controls | Where | Status read from |
+|---|---|---|---|
+| CIS pfSense v1.1.1 | 33 (profile `Level 1` / `Level 2`; 7 by attestation) | `cis_pfsense/compliance_assessment` (the document the AAC playbook reads) and `cis_pfsense/main/compliance_report` | the violation prefix: `evidence missing` / `evidence invalid` → evidence_missing, `not attested` → not_attested, any other → fail (fail wins), none → pass |
+| CIS VyOS | 23 (`total_controls`; profile `all`: the module assigns no levels) | `cis_vyos/compliance_assessment` and `cis_vyos/main/compliance_report` | the same, plus: a finding on a control whose top-level section (`system`, `service`, `firewall`, `interfaces`) was not collected is evidence_missing, not fail |
+| IEC 62443 | 55: SR 1.1 to SR 7.8 and the four process modules (`IEC 62443-2-1`, `-2-3`, `-2-4`, `-3-2`); profile SL 1 to SL 4 | `iec_62443/main/compliance_report` (the orchestrator's `iec_62443_main` report is unchanged) | each FR's new `sr_findings` map, which its `passing_srs` now counts; a process module's `partN_compliant` flag; a non-pass row is evidence_missing when every finding is an evidence gap |
+
+- Invariants under test in each module: the ids are the module's enumeration with no duplicates; the in-scope
+  count equals `total_controls`; the failing rows equal `failed_controls` and the controls the violations cite;
+  empty, irrelevant or (IEC) absent input yields no pass.
+- **Exports:** the OSCAL catalog for IEC 62443 gains the 53 index ids its findings do not spell alone (SR 1.1 to
+  SR 7.8, `IEC 62443-2-1`, `IEC 62443-2-4`), each under its own FR or Part module, so a row has a catalog target.
+  A pass row exports as satisfied, every other row as not-satisfied with its status as the reason.
+- The evidence-invalid findings (a value of the wrong type) are evidence_missing in the list; they still count as
+  failed controls, as before.
+
 ### Added — per-control results for CIS Ubuntu 22.04 / 24.04 / 26.04, Amazon Linux 2023, Debian 12 / 13 and SUSE 16
 
 `<key>.main.compliance_report` of these seven modules now carries `control_results` (one row per recommendation of

@@ -1185,6 +1185,435 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.1",
+      "title": "SR 1.1 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.1_stmt",
+        "name": "statement",
+        "prose": "SR 1.1 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.2",
+      "title": "SR 1.2 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.2_stmt",
+        "name": "statement",
+        "prose": "SR 1.2 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.3",
+      "title": "SR 1.3 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.3_stmt",
+        "name": "statement",
+        "prose": "SR 1.3 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.4",
+      "title": "SR 1.4 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.4_stmt",
+        "name": "statement",
+        "prose": "SR 1.4 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.5",
+      "title": "SR 1.5 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.5_stmt",
+        "name": "statement",
+        "prose": "SR 1.5 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.6",
+      "title": "SR 1.6 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.6_stmt",
+        "name": "statement",
+        "prose": "SR 1.6 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.7",
+      "title": "SR 1.7 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.7_stmt",
+        "name": "statement",
+        "prose": "SR 1.7 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.8",
+      "title": "SR 1.8 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.8_stmt",
+        "name": "statement",
+        "prose": "SR 1.8 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.9",
+      "title": "SR 1.9 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.9_stmt",
+        "name": "statement",
+        "prose": "SR 1.9 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.10",
+      "title": "SR 1.10 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.10_stmt",
+        "name": "statement",
+        "prose": "SR 1.10 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.11",
+      "title": "SR 1.11 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.11_stmt",
+        "name": "statement",
+        "prose": "SR 1.11 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.12",
+      "title": "SR 1.12 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.12_stmt",
+        "name": "statement",
+        "prose": "SR 1.12 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-1.13",
+      "title": "SR 1.13 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 1.13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 1.13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46fc316e-55ba-596d-9303-690aede16471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-1.13_stmt",
+        "name": "statement",
+        "prose": "SR 1.13 "
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -2222,6 +2651,402 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.1",
+      "title": "SR 2.1 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.1_stmt",
+        "name": "statement",
+        "prose": "SR 2.1 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.2",
+      "title": "SR 2.2 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.2_stmt",
+        "name": "statement",
+        "prose": "SR 2.2 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.3",
+      "title": "SR 2.3 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.3_stmt",
+        "name": "statement",
+        "prose": "SR 2.3 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.4",
+      "title": "SR 2.4 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.4_stmt",
+        "name": "statement",
+        "prose": "SR 2.4 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.5",
+      "title": "SR 2.5 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.5_stmt",
+        "name": "statement",
+        "prose": "SR 2.5 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.6",
+      "title": "SR 2.6 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.6_stmt",
+        "name": "statement",
+        "prose": "SR 2.6 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.7",
+      "title": "SR 2.7 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.7_stmt",
+        "name": "statement",
+        "prose": "SR 2.7 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.8",
+      "title": "SR 2.8 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.8_stmt",
+        "name": "statement",
+        "prose": "SR 2.8 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.9",
+      "title": "SR 2.9 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.9_stmt",
+        "name": "statement",
+        "prose": "SR 2.9 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.10",
+      "title": "SR 2.10 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.10_stmt",
+        "name": "statement",
+        "prose": "SR 2.10 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.11",
+      "title": "SR 2.11 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.11_stmt",
+        "name": "statement",
+        "prose": "SR 2.11 "
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-2.12",
+      "title": "SR 2.12 ",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 2.12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 2.12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#130f4443-fbb7-5305-959b-49f0acad5e26",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-2.12_stmt",
+        "name": "statement",
+        "prose": "SR 2.12 "
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -2942,6 +3767,303 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.1",
+      "title": "SR 3.1",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.1_stmt",
+        "name": "statement",
+        "prose": "SR 3.1"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.2",
+      "title": "SR 3.2",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.2_stmt",
+        "name": "statement",
+        "prose": "SR 3.2"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.3",
+      "title": "SR 3.3",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.3_stmt",
+        "name": "statement",
+        "prose": "SR 3.3"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.4",
+      "title": "SR 3.4",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.4_stmt",
+        "name": "statement",
+        "prose": "SR 3.4"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.5",
+      "title": "SR 3.5",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.5_stmt",
+        "name": "statement",
+        "prose": "SR 3.5"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.6",
+      "title": "SR 3.6",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.6_stmt",
+        "name": "statement",
+        "prose": "SR 3.6"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.7",
+      "title": "SR 3.7",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.7_stmt",
+        "name": "statement",
+        "prose": "SR 3.7"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.8",
+      "title": "SR 3.8",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.8_stmt",
+        "name": "statement",
+        "prose": "SR 3.8"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-3.9",
+      "title": "SR 3.9",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 3.9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 3.9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78988892-ef9d-5048-8a52-2eae75ddeff8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-3.9_stmt",
+        "name": "statement",
+        "prose": "SR 3.9"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -3300,6 +4422,105 @@
         "id": "iec_62443-iec_62443.fr4-6_stmt",
         "name": "statement",
         "prose": "IEC 62443 %s (DC): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-4.1",
+      "title": "SR 4.1",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 4.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 4.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr4"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b796026-cf5a-5034-b869-a5b5a41778d6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-4.1_stmt",
+        "name": "statement",
+        "prose": "SR 4.1"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-4.2",
+      "title": "SR 4.2",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 4.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 4.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr4"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b796026-cf5a-5034-b869-a5b5a41778d6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-4.2_stmt",
+        "name": "statement",
+        "prose": "SR 4.2"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-4.3",
+      "title": "SR 4.3",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 4.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 4.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr4"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b796026-cf5a-5034-b869-a5b5a41778d6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-4.3_stmt",
+        "name": "statement",
+        "prose": "SR 4.3"
        }
       ],
       "class": "ot"
@@ -3854,6 +5075,138 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-5.1",
+      "title": "SR 5.1",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 5.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 5.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-5.1_stmt",
+        "name": "statement",
+        "prose": "SR 5.1"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-5.2",
+      "title": "SR 5.2",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 5.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 5.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-5.2_stmt",
+        "name": "statement",
+        "prose": "SR 5.2"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-5.3",
+      "title": "SR 5.3",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 5.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 5.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-5.3_stmt",
+        "name": "statement",
+        "prose": "SR 5.3"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-5.4",
+      "title": "SR 5.4",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 5.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 5.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#78af5b3d-b158-52bb-8b55-130308206b37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-5.4_stmt",
+        "name": "statement",
+        "prose": "SR 5.4"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -4291,6 +5644,72 @@
         "id": "iec_62443-mean_time_to_respond_hours_max_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego (package iec_62443.fr6); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-6.1",
+      "title": "SR 6.1",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 6.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 6.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr6"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5cdac086-2cb7-5f2e-b0e1-b65bc7776f3c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-6.1_stmt",
+        "name": "statement",
+        "prose": "SR 6.1"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-6.2",
+      "title": "SR 6.2",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 6.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 6.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr6"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5cdac086-2cb7-5f2e-b0e1-b65bc7776f3c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-6.2_stmt",
+        "name": "statement",
+        "prose": "SR 6.2"
        }
       ],
       "class": "ot"
@@ -5050,6 +6469,270 @@
         "id": "iec_62443-critical_rto_hours_max_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego (package iec_62443.fr7); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.1",
+      "title": "SR 7.1",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.1_stmt",
+        "name": "statement",
+        "prose": "SR 7.1"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.2",
+      "title": "SR 7.2",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.2_stmt",
+        "name": "statement",
+        "prose": "SR 7.2"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.3",
+      "title": "SR 7.3",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.3_stmt",
+        "name": "statement",
+        "prose": "SR 7.3"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.4",
+      "title": "SR 7.4",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.4_stmt",
+        "name": "statement",
+        "prose": "SR 7.4"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.5",
+      "title": "SR 7.5",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.5_stmt",
+        "name": "statement",
+        "prose": "SR 7.5"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.6",
+      "title": "SR 7.6",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.6_stmt",
+        "name": "statement",
+        "prose": "SR 7.6"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.7",
+      "title": "SR 7.7",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.7_stmt",
+        "name": "statement",
+        "prose": "SR 7.7"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-SR-7.8",
+      "title": "SR 7.8",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR 7.8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR 7.8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8664a9f0-cb11-590d-abf5-7a664c3b971c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-SR-7.8_stmt",
+        "name": "statement",
+        "prose": "SR 7.8"
        }
       ],
       "class": "ot"
@@ -5895,6 +7578,39 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "iec_62443-IEC-62443-2-1",
+      "title": "checks part, standard (table-driven rule; id from the module's CONTROL_INDEX)",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443-2-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443-2-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part2_1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#51ba8ddd-6138-5f58-9a5c-14e08b5333dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-2-1_stmt",
+        "name": "statement",
+        "prose": "checks part, standard (table-driven rule; id from the module's CONTROL_INDEX)"
+       }
+      ],
+      "class": "ot"
      }
     ]
    },
@@ -6301,6 +8017,39 @@
         "id": "iec_62443-incident_notification_sla_hours_max_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_service_provider.rego (package iec_62443.part2_4); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-IEC-62443-2-4",
+      "title": "checks part, standard (table-driven rule; id from the module's CONTROL_INDEX)",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443-2-4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443-2-4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part2_4"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ff460102-b1df-535c-ba15-48e60846f371",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-2-4_stmt",
+        "name": "statement",
+        "prose": "checks part, standard (table-driven rule; id from the module's CONTROL_INDEX)"
        }
       ],
       "class": "ot"

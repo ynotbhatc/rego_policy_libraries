@@ -7,6 +7,8 @@ import rego.v1
 # The uniform key set every stig.<platform>.main.compliance_report emits.
 expected_keys := {
 	"rule_results",
+	"control_results",
+	"control_result_counts",
 	"total_controls",
 	"open_findings",
 	"passed_controls",
