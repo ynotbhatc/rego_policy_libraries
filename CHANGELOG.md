@@ -67,6 +67,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `ccpa.sensitive_data.right_to_limit.{link_or_alternative_provided,requests_honored}`,
   `ccpa.business_obligations.record_keeping.ten_million_consumers_threshold_met`. AI governance:
   `approval.approver_roles` (one role per approver).
+
 ### Changed — CIS and STIG Medium findings of the validation (2026-12-25)
 
 **Stored scores will fall** for CIS Cisco IOS, Juniper JunOS and RHEL 10: their roll-ups no longer count checks nobody
