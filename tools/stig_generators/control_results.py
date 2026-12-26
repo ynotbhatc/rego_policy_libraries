@@ -121,6 +121,8 @@ REPORT_LINES = ['\t"control_results": control_results,', '\t"control_result_coun
 # the full-host fixture each module's tests already define: (test package, rule name)
 FIXTURE_OVERRIDES = {
     "rhel_8": ("stig.rhel_8.all_pass_test", "all_pass_rhel8"),
+    # test_stig_openshift_4.rego's green_fixture predates the generated module (every rule reads evidence missing on it)
+    "openshift_4": ("stig.openshift_4.core_rules_test", "green_fixture"),
 }
 
 EXCLUDED = {
