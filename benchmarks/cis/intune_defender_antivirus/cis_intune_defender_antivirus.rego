@@ -155,6 +155,8 @@ _pair_conflict(name, k, allowed) if {
 }
 
 # ASR rule GUID (lowercase) -> 1 = Block, 2 = Audit, 6 = Warn, 0 = Off
+# An 'Audit or higher' recommendation accepts 1 and 2 only: the audit procedure lists =1 (Block) and =2 (Audit),
+# so Warn (6), which a user can override, does not pass.
 _asr_ok(guid, allowed) if _pair_ok("AttackSurfaceReductionRules", guid, allowed)
 
 # threat alert level (2 = Moderate/Medium, 4 = High, 5 = Severe) -> action 2 = Quarantine, 3 = Remove

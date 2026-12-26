@@ -322,27 +322,86 @@ ntp_server_configured if {
 	startswith(line, "ntp server")
 }
 
+# The vty evidence (input.vty_config) is read block by block, as in benchmarks/cis/network_devices/cisco: a list of
+# strings only; with `line vty ...` headers each block is judged alone, so one block's setting does not cover
+# another; without headers the list is one block. Validation 2026-12-25: any one line used to satisfy all blocks,
+# and any exec-timeout but "0 0" passed (the CIS IOS value is 10 minutes or less).
+
 # CIS 2.5.1 - 'access-list' must be explicitly configured for vty lines
 vty_access_list_configured if {
 	some line in cfg_lines
 	startswith(line, "line vty")
-
-	# Check if there's an access-class configured for vty
-	some vty_line in input.vty_config
-	startswith(vty_line, "access-class")
+	_vty_every_block_ok(input.vty_config, "access_class")
 }
 
-# CIS 2.5.2 - 'exec-timeout' must be explicitly configured for vty lines
-vty_exec_timeout_configured if {
-	some vty_line in input.vty_config
-	startswith(vty_line, "exec-timeout")
-	not contains(vty_line, "exec-timeout 0 0")
-}
+# CIS 2.5.2 - 'exec-timeout' must be explicitly configured for vty lines, above zero and 10 minutes or less
+vty_exec_timeout_configured if _vty_every_block_ok(input.vty_config, "exec_timeout")
 
 # CIS 2.5.3 - 'transport input ssh' must be explicitly configured for vty lines
-vty_transport_ssh_only if {
-	some vty_line in input.vty_config
-	vty_line == "transport input ssh"
+vty_transport_ssh_only if _vty_every_block_ok(input.vty_config, "transport")
+
+_vty_headers(lines) := [i | some i, l in lines; regex.match(`^\s*line\s+\S`, l)]
+
+_vty_blocks(lines) := [lines] if {
+	is_array(lines)
+	every l in lines {
+		is_string(l)
+	}
+	count(_vty_headers(lines)) == 0
+}
+
+_vty_blocks(lines) := [array.slice(lines, st + 1, ends[k]) | some k, st in starts] if {
+	is_array(lines)
+	every l in lines {
+		is_string(l)
+	}
+	starts := _vty_headers(lines)
+	count(starts) > 0
+	every st in starts {
+		regex.match(`^\s*line\s+vty(\s|$)`, lines[st])
+	}
+	ends := array.concat(array.slice(starts, 1, count(starts)), [count(lines)])
+}
+
+_vty_every_block_ok(lines, setting) if {
+	blocks := _vty_blocks(lines)
+	count(blocks) > 0
+	every b in blocks {
+		_vty_block_ok(b, setting)
+	}
+}
+
+_vty_block_ok(b, "access_class") if {
+	some l in b
+	regex.match(`^\s*access-class\s+\S+\s+in(\s|$)`, l)
+}
+
+_vty_block_ok(b, "transport") if {
+	transport := [l | some l in b; regex.match(`^\s*transport\s+input(\s|$)`, l)]
+	count(transport) > 0
+	every l in transport {
+		regex.match(`^\s*transport\s+input\s+ssh\s*$`, l)
+	}
+}
+
+# exec-timeout <minutes> [seconds]: at least one line, every one above zero and at most 600 seconds
+_vty_block_ok(b, "exec_timeout") if {
+	timeout_lines := [l | some l in b; regex.match(`^\s*(no\s+)?exec-timeout(\s|$)`, l)]
+	count(timeout_lines) > 0
+	every l in timeout_lines {
+		secs := _exec_timeout_seconds(l)
+		secs > 0
+		secs <= 600
+	}
+}
+
+_exec_timeout_part("") := 0
+
+_exec_timeout_part(s) := to_number(s) if s != ""
+
+_exec_timeout_seconds(line) := (to_number(m[0][1]) * 60) + _exec_timeout_part(m[0][2]) if {
+	m := regex.find_all_string_submatch_n(`^\s*exec-timeout\s+(\d+)(?:\s+(\d+))?\s*$`, line, 1)
+	count(m) > 0
 }
 
 # CIS 2.6.1 - 'ip ssh version 2' must be explicitly configured

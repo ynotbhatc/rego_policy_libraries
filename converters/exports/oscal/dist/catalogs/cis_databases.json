@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "7e1ded2f-5a1b-533d-9a26-d82df44bbb9c",
   "metadata": {
-   "title": "Rego Policy Libraries — cis_databases (CIS Oracle Database 19c Benchmark - Complete Validation)",
+   "title": "Rego Policy Libraries — cis_databases (CIS Oracle Database 19c Benchmark - Complete Validation (deprecated: ids are not the benchmark's))",
    "last-modified": "2026-12-16T00:00:00Z",
    "version": "2.8.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cis_databases-cis_oracle_complete",
     "class": "rego-module",
-    "title": "CIS Oracle Database 19c Benchmark - Complete Validation",
+    "title": "CIS Oracle Database 19c Benchmark - Complete Validation (deprecated: ids are not the benchmark's)",
     "props": [
      {
       "name": "rego-package",
@@ -202,7 +202,7 @@
    {
     "id": "cis_databases-database_parameters",
     "class": "rego-module",
-    "title": "CIS Oracle Database 19c Benchmark - Section 2.2",
+    "title": "CIS Oracle Database 19c Benchmark - Section 2.2 (deprecated: ids are not the benchmark's)",
     "props": [
      {
       "name": "rego-package",
@@ -1276,7 +1276,7 @@
    {
     "id": "cis_databases-installation_patches",
     "class": "rego-module",
-    "title": "CIS Oracle Database 19c Benchmark - Section 1",
+    "title": "CIS Oracle Database 19c Benchmark - Section 1 (deprecated: ids are not the benchmark's)",
     "props": [
      {
       "name": "rego-package",
@@ -1474,7 +1474,7 @@
    {
     "id": "cis_databases-listener_configuration",
     "class": "rego-module",
-    "title": "CIS Oracle Database 19c Benchmark - Section 2.1",
+    "title": "CIS Oracle Database 19c Benchmark - Section 2.1 (deprecated: ids are not the benchmark's)",
     "props": [
      {
       "name": "rego-package",
@@ -1893,7 +1893,7 @@
    {
     "id": "cis_databases-user_account_management",
     "class": "rego-module",
-    "title": "CIS Oracle Database 19c Benchmark - Section 3",
+    "title": "CIS Oracle Database 19c Benchmark - Section 3 (deprecated: ids are not the benchmark's)",
     "props": [
      {
       "name": "rego-package",
@@ -2445,7 +2445,7 @@
    "resources": [
     {
      "uuid": "e4b37104-cee2-5551-ab44-0edff300360e",
-     "title": "CIS Oracle Database 19c Benchmark - Complete Validation",
+     "title": "CIS Oracle Database 19c Benchmark - Complete Validation (deprecated: ids are not the benchmark's)",
      "props": [
       {
        "name": "rego-package",
@@ -2462,7 +2462,7 @@
     },
     {
      "uuid": "1d86e6ca-ed9f-545e-9047-c0c4f721d21e",
-     "title": "CIS Oracle Database 19c Benchmark - Section 2.2",
+     "title": "CIS Oracle Database 19c Benchmark - Section 2.2 (deprecated: ids are not the benchmark's)",
      "props": [
       {
        "name": "rego-package",
@@ -2479,7 +2479,7 @@
     },
     {
      "uuid": "b00f145d-ad58-5c6d-9eb8-fd9241f0983f",
-     "title": "CIS Oracle Database 19c Benchmark - Section 1",
+     "title": "CIS Oracle Database 19c Benchmark - Section 1 (deprecated: ids are not the benchmark's)",
      "props": [
       {
        "name": "rego-package",
@@ -2496,7 +2496,7 @@
     },
     {
      "uuid": "e9865fbe-70ec-5e6d-ac07-cdb58f29fb16",
-     "title": "CIS Oracle Database 19c Benchmark - Section 2.1",
+     "title": "CIS Oracle Database 19c Benchmark - Section 2.1 (deprecated: ids are not the benchmark's)",
      "props": [
       {
        "name": "rego-package",
@@ -2513,7 +2513,7 @@
     },
     {
      "uuid": "a21167f6-5e70-519f-a191-479a10ba5707",
-     "title": "CIS Oracle Database 19c Benchmark - Section 3",
+     "title": "CIS Oracle Database 19c Benchmark - Section 3 (deprecated: ids are not the benchmark's)",
      "props": [
       {
        "name": "rego-package",

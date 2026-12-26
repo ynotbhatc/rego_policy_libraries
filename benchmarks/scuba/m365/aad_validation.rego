@@ -139,6 +139,9 @@ violations contains msg if {
 	msg := _finding(text, ["scuba", "aad", "auth", "phishing_resistant_mfa_all_users"])
 }
 
+# MS.AAD.3.2v2 "MFA SHALL be enforced for all users" is its own fact: every fact this module reads is evidence that
+# must be sent. Phishing-resistant MFA enforced for all users (3.1) is MFA enforced for all users, so a collector
+# that finds 3.1 met sends mfa_enforced_all_users true as well.
 violations contains msg if {
 	not input.scuba.aad.auth.mfa_enforced_all_users == true
 	text := "SCuBA MS.AAD.3.2v2 (SHALL): MFA is not enforced for all users"

@@ -35,9 +35,9 @@ all_pass_rhel8 := {
 	"aide_config": {"cron_job": true},
 	"auditd_config": {"space_left_action": "email"},
 	"audit_rules": [
-		"-a always,exit -F arch=b64 -S execve -k exec",
-		"-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -k perm_mod",
-		"-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -k perm_mod",
+		"-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv", "-a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv", "-a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv", "-a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv",
+		"-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_mod", "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_mod",
+		"-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_mod", "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_mod",
 		"-w /etc/sudoers -p wa -k identity",
 		"-w /etc/passwd -p wa -k identity",
 		"-a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=-1 -k priv_cmd",

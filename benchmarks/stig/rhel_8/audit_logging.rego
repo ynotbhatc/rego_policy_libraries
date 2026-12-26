@@ -27,9 +27,101 @@ import rego.v1
 default compliant := false
 
 audit_rule_exists(pattern) if {
-	some rule in input.audit_rules
+	some rule in _audit_lines
 	contains(rule, pattern)
 }
+
+# Validation 2026-12-25: the rules the check text lists are matched token by token, not by a substring of one
+# of them, so a partial rule (one arch, no -C/-F conditions, no -p wa) no longer passes.
+# input.audit_rules: the audit rules, one string per rule (/etc/audit/audit.rules or `auditctl -l`)
+# (a commented-out rule is not a rule)
+_audit_lines := [l | some l in input.audit_rules; is_string(l); not startswith(trim_space(l), "#")] if {
+	is_array(input.audit_rules)
+}
+
+_tokens(line) := [t | some t in split(replace(line, "\t", " "), " "); t != ""]
+
+_syscalls(toks) := {s | some i, t in toks; t == "-S"; some s in split(toks[i + 1], ",")}
+
+_exit_rule(toks) if "always,exit" in toks
+
+_exit_rule(toks) if "exit,always" in toks
+
+# the -F / -C field tokens of a rule (arch=b64, auid>=1000, path=..., uid!=euid, ...)
+_fields(toks) := [v | some i, t in toks; t in {"-F", "-C"}; v := toks[i + 1]]
+
+_field_ok(f, _) if startswith(f, "arch=")
+
+_field_ok(f, _) if startswith(f, "key=")
+
+_field_ok(f, allowed) if f in allowed
+
+# auid != unset, as auditctl prints it (-1, 4294967295 or unset)
+auid_unset := {"auid!=-1", "auid!=4294967295", "auid!=unset"}
+
+# every syscall in `needed` is audited for `arch` by an always,exit rule that carries one value of every set in
+# `required` and no other field (a rule narrowed by uid=, exe=, ... does not audit every user)
+_syscalls_audited(arch, needed, required) if {
+	a := concat("=", ["arch", arch])
+	allowed := {f | some req in required; some f in req}
+	every s in needed {
+		some line in _audit_lines
+		toks := _tokens(line)
+		_exit_rule(toks)
+		a in toks
+		s in _syscalls(toks)
+		fs := _fields(toks)
+		every req in required {
+			some f in fs
+			f in req
+		}
+		every f in fs {
+			_field_ok(f, allowed)
+		}
+	}
+}
+
+# `-w <path> -p <perm>` with at least the permission letters in `perms`
+_path_watched(path, perms) if {
+	some line in _audit_lines
+	toks := _tokens(line)
+	some i, t in toks
+	t == "-w"
+	toks[i + 1] == path
+	some j, u in toks
+	u == "-p"
+	every c in perms {
+		contains(toks[j + 1], c)
+	}
+}
+
+# an always,exit rule on exactly `path` with perm `perms`, auid>=1000 and auid!=unset, and no narrowing field
+_path_rule_audited(path, perms) if {
+	some line in _audit_lines
+	toks := _tokens(line)
+	_exit_rule(toks)
+	fs := _fields(toks)
+	concat("=", ["path", path]) in fs
+	"auid>=1000" in fs
+	some u in fs
+	u in auid_unset
+	some f in fs
+	startswith(f, "perm=")
+	every c in perms {
+		contains(substring(f, 5, -1), c)
+	}
+	every g in fs {
+		_path_field_ok(g, path)
+	}
+}
+
+_path_field_ok(f, path) if f == concat("=", ["path", path])
+
+_path_field_ok(f, _) if startswith(f, "perm=")
+
+_path_field_ok(f, _) if f in ({"auid>=1000"} | auid_unset)
+
+_path_field_ok(f, _) if _field_ok(f, set())
 
 # =============================================================================
 # CAT I
@@ -60,7 +152,13 @@ finding_rhel_08_030181 := {
 # RHEL-08-030000 | V-230386 | CAT II - Audit rules: execve b64
 default audit_execve_b64 := false
 
-audit_execve_b64 if audit_rule_exists("-a always,exit -F arch=b64 -S execve")
+# all four rules of the check text: b32 and b64, each with -C uid!=euid -F euid=0 and -C gid!=egid -F egid=0
+audit_execve_b64 if {
+	_syscalls_audited("b32", {"execve"}, [{"uid!=euid"}, {"euid=0"}])
+	_syscalls_audited("b32", {"execve"}, [{"gid!=egid"}, {"egid=0"}])
+	_syscalls_audited("b64", {"execve"}, [{"uid!=euid"}, {"euid=0"}])
+	_syscalls_audited("b64", {"execve"}, [{"gid!=egid"}, {"egid=0"}])
+}
 
 status_rhel_08_030000 := "Not_a_Finding" if audit_execve_b64
 
@@ -72,13 +170,17 @@ finding_rhel_08_030000 := {
 	"severity": "CAT II",
 	"rule_title": "The RHEL 8 audit system must be configured to audit the execution of privileged functions and prevent all software from executing at higher privilege levels than users executing the software.",
 	"status": status_rhel_08_030000,
-	"fix_text": "Add audit rule: -a always,exit -F arch=b64 -S execve",
+	"fix_text": "Add to /etc/audit/rules.d/audit.rules: -a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv; -a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv; -a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv; -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv",
 }
 
 # RHEL-08-030480 | V-230455 | CAT II - Audit rules: chown
 default audit_chown := false
 
-audit_chown if audit_rule_exists("-a always,exit -F arch=b64 -S chown")
+audit_chown if {
+	every arch in ["b32", "b64"] {
+		_syscalls_audited(arch, {"chown", "fchown", "fchownat", "lchown"}, [{"auid>=1000"}, auid_unset])
+	}
+}
 
 status_rhel_08_030480 := "Not_a_Finding" if audit_chown
 
@@ -90,13 +192,17 @@ finding_rhel_08_030480 := {
 	"severity": "CAT II",
 	"rule_title": "Successful/unsuccessful uses of the chown, fchown, fchownat, and lchown system calls in RHEL 8 must generate an audit record.",
 	"status": status_rhel_08_030480,
-	"fix_text": "Add audit rule for chown syscall",
+	"fix_text": "Add: -a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_mod and the same rule for arch=b64",
 }
 
 # RHEL-08-030490 | V-230456 | CAT II - Audit rules: chmod
 default audit_chmod := false
 
-audit_chmod if audit_rule_exists("-a always,exit -F arch=b64 -S chmod")
+audit_chmod if {
+	every arch in ["b32", "b64"] {
+		_syscalls_audited(arch, {"chmod", "fchmod", "fchmodat"}, [{"auid>=1000"}, auid_unset])
+	}
+}
 
 status_rhel_08_030490 := "Not_a_Finding" if audit_chmod
 
@@ -108,13 +214,13 @@ finding_rhel_08_030490 := {
 	"severity": "CAT II",
 	"rule_title": "Successful/unsuccessful uses of the chmod, fchmod, and fchmodat system calls in RHEL 8 must generate an audit record.",
 	"status": status_rhel_08_030490,
-	"fix_text": "Add audit rule for chmod syscall",
+	"fix_text": "Add: -a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_mod and the same rule for arch=b64",
 }
 
 # RHEL-08-030171 | V-230409 | CAT II - Audit rules: sudoers
 default audit_sudoers := false
 
-audit_sudoers if audit_rule_exists("-w /etc/sudoers")
+audit_sudoers if _path_watched("/etc/sudoers", ["w", "a"])
 
 status_rhel_08_030171 := "Not_a_Finding" if audit_sudoers
 
@@ -126,13 +232,13 @@ finding_rhel_08_030171 := {
 	"severity": "CAT II",
 	"rule_title": "RHEL 8 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers.",
 	"status": status_rhel_08_030171,
-	"fix_text": "Add: -w /etc/sudoers -p wa -k sudoers_change",
+	"fix_text": "Add: -w /etc/sudoers -p wa -k identity",
 }
 
 # RHEL-08-030150 | V-230406 | CAT II - Audit rules: /etc/passwd
 default audit_passwd := false
 
-audit_passwd if audit_rule_exists("-w /etc/passwd")
+audit_passwd if _path_watched("/etc/passwd", ["w", "a"])
 
 status_rhel_08_030150 := "Not_a_Finding" if audit_passwd
 
@@ -144,13 +250,13 @@ finding_rhel_08_030150 := {
 	"severity": "CAT II",
 	"rule_title": "RHEL 8 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/passwd.",
 	"status": status_rhel_08_030150,
-	"fix_text": "Add: -w /etc/passwd -p wa -k passwd_change",
+	"fix_text": "Add: -w /etc/passwd -p wa -k identity",
 }
 
 # RHEL-08-030550 | V-230462 | CAT II - Audit rules: sudo command
 default audit_sudo := false
 
-audit_sudo if audit_rule_exists("-a always,exit -F path=/usr/bin/sudo")
+audit_sudo if _path_rule_audited("/usr/bin/sudo", ["x"])
 
 status_rhel_08_030550 := "Not_a_Finding" if audit_sudo
 
@@ -162,7 +268,7 @@ finding_rhel_08_030550 := {
 	"severity": "CAT II",
 	"rule_title": "Successful/unsuccessful uses of the sudo command in RHEL 8 must generate an audit record.",
 	"status": status_rhel_08_030550,
-	"fix_text": "Add: -a always,exit -F path=/usr/bin/sudo -F perm=x",
+	"fix_text": "Add: -a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd",
 }
 
 # the value at path is a list (a function, so that a missing input document reads as not collected)
