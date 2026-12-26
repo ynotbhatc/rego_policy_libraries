@@ -1812,7 +1812,7 @@
   "stig.oracle_database_19c": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.oracle_database_19c/schema.json",
-   "known_paths": 118,
+   "known_paths": 119,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/oracle_database_19c/"

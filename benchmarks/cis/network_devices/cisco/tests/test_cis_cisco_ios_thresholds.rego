@@ -55,9 +55,11 @@ test_exec_timeout_missing_line_fails if {
 	thr_con([]) == [con_msg]
 }
 
+# A vty list with an entry that is not text cannot be read, so every vty check fails (validation 2026-12-25: the
+# transport, logging synchronous and access-class checks read the list block by block as exec-timeout does).
 test_exec_timeout_line_that_is_not_text_fails if {
 	every bad in [true, null, 10, ["exec-timeout 10 0"], {"exec-timeout": "10 0"}] {
-		thr_vty([bad]) == [vty_msg]
+		{v | some v in thr_vty([bad])} == {vty_msg} | _vty_block_msgs
 		thr_con([bad]) == [con_msg]
 	}
 }

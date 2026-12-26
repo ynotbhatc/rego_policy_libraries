@@ -212,9 +212,16 @@ ssh_collected if {
 }
 
 sshd_pairs := [[lower(m[1]), trim_space(m[2])] |
-	some l in active_lines(input.ssh.sshd_config_raw)
+	some l in sshd_global_lines
 	some m in regex.find_all_string_submatch_n(`^([A-Za-z0-9]+)(?:\s*=\s*|\s+)(.*)$`, l, 1)
 ]
+
+# `sshd -T` prints no Match block. In a raw sshd_config every line after the first `Match` belongs to that block, so
+# only the lines before it are the host's global settings.
+sshd_global_lines := array.slice(ls, 0, end) if {
+	ls := active_lines(input.ssh.sshd_config_raw)
+	end := min(array.concat([i | some i, l in ls; regex.match(`(?i)^match\s`, l)], [count(ls)]))
+}
 
 sshd_first(key) := vs[0] if {
 	vs := [p[1] | some p in sshd_pairs; p[0] == key]
@@ -227,12 +234,17 @@ sshd_value(key) := sshd_first(key)
 
 sshd_list(key) := [trim_space(x) | some x in split(lower(sshd_value(key)), ",")]
 
-# seconds from an sshd time value ("60", "60s", "1m")
-sshd_seconds(v) := to_number(v) if regex.match(`^[0-9]+$`, v)
+# seconds from an sshd time value: a sequence of number[unit], unit s, m, h, d or w (none = seconds), as in
+# sshd_config(5) TIME FORMATS ("60", "60s", "1m", "1m30s", "1h")
+sshd_seconds(v) := sum(parts) if {
+	regex.match(`^([0-9]+[smhdwSMHDW]?)+$`, v)
+	parts := [n |
+		some m in regex.find_all_string_submatch_n(`([0-9]+)([smhdwSMHDW]?)`, v, -1)
+		n := to_number(m[1]) * sshd_time_unit[lower(m[2])]
+	]
+}
 
-sshd_seconds(v) := to_number(trim_suffix(v, "s")) if regex.match(`^[0-9]+s$`, v)
-
-sshd_seconds(v) := to_number(trim_suffix(v, "m")) * 60 if regex.match(`^[0-9]+m$`, v)
+sshd_time_unit := {"": 1, "s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}
 
 # ── sysctl: running values from the mapper's analysis list (rhel_9 shape) ──
 sysctl_running(p) := [sprintf("%v", [e.current_value]) |
@@ -719,8 +731,7 @@ e_5_3_3_2_6 if {
 default p_5_3_3_2_6 := false
 
 p_5_3_3_2_6 if {
-	v := num(conf_last(input.pam.pwquality_conf_raw, "dictcheck"))
-	v != 0
+	every v in conf_values(input.pam.pwquality_conf_raw, "dictcheck") { num(v) != 0 }
 	count(pam_args_bad("pam_pwquality.so", "dictcheck=0\\b")) == 0
 }
 
