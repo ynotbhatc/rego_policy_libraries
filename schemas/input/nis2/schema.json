@@ -412,6 +412,14 @@
        ]
       }
      }
+    },
+    "significant_incident_occurred": {
+     "description": "Read in nis2_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
@@ -748,6 +756,7 @@
   "incident_handling.significant_incident.early_warning_24h",
   "incident_handling.significant_incident.final_report_1month",
   "incident_handling.significant_incident.notification_72h",
+  "incident_handling.significant_incident_occurred",
   "mfa",
   "mfa.critical_systems",
   "mfa.critical_systems.enforced",

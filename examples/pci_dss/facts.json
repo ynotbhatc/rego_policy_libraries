@@ -921,7 +921,12 @@
         "alerts": {
           "configured": true
         },
-        "in_scope": true
+        "in_scope": true,
+        "scripts": {
+          "authorized": true,
+          "integrity_assured": true,
+          "inventory_with_justification": true
+        }
       },
       "in_scope": true
     },

@@ -60,8 +60,10 @@ import rego.v1
 # so adding or removing a rule without updating pillar_totals fails the suite.
 #
 # Not evaluated here (scope the report does not narrow; the maintainer decides): Article 16(1) exempts the
-# simplified-framework entities from Articles 5-15, and Article 26(1) limits TLPT to entities the competent
-# authority identifies; this report evaluates the Level-1 Pillar 1 checks and the TLPT checks for every entity.
+# simplified-framework entities from Articles 5-15; this report evaluates the Level-1 Pillar 1 checks for every
+# entity. TLPT (the Level-1 Art.26 check and RTS 2025/1190) is limited to the entities identified under Article
+# 26(8): it is not applicable when input.resilience_testing.tlpt.designated is false, and RTS 2025/532 when
+# input.third_party_risk.subcontracting.cif_services_subcontracted is false (validation 2026-12-25).
 # The same holds for the points that apply "other than microenterprises" (Articles 11(6), 12(4) and 24(1)-(6)
 # in part): the Level-1 checks do not read a microenterprise flag. The Article 9 encryption checks are stated
 # as unconditional; Article 9(4)(d) asks for them as the outcome of the entity's risk assessment.
@@ -198,10 +200,19 @@ violations contains msg if {
 	msg := "DORA Art.24: Resilience tests (Art.25: vulnerability scans, penetration tests, ...) not conducted at least yearly on ICT systems supporting critical or important functions (Art.24(6))"
 }
 
+# Art.26(1) binds only the entities identified under Art.26(8): not applicable on
+# input.resilience_testing.tlpt.designated == false (the same gate as RTS 2025/1190); absent keeps it in scope.
+_tlpt_not_designated if input.resilience_testing.tlpt.designated == false
+
 violations contains msg if {
+	not _tlpt_not_designated
 	not input.resilience_testing.tlpt.conducted == true
 	msg := "DORA Art.26: Threat-Led Penetration Testing (TLPT) not conducted (significant entities: every 3 years)"
 }
+
+default _level1_not_applicable := 0
+
+_level1_not_applicable := 1 if _tlpt_not_designated
 
 violations contains msg if {
 	not input.resilience_testing.test_results.remediated == true
@@ -356,7 +367,7 @@ total_controls := (((level1_total + _rts_532.total_controls) + _rts_1190.total_c
 
 failed_controls := (((level1_failed + _rts_532.failed_controls) + _rts_1190.failed_controls) + _rts_1774.failed_controls) + _crypto.failed_controls
 
-not_applicable_controls := _crypto.not_applicable_controls
+not_applicable_controls := ((_crypto.not_applicable_controls + _rts_532.not_applicable_controls) + _rts_1190.not_applicable_controls) + _level1_not_applicable
 
 passed_controls := (total_controls - failed_controls) - not_applicable_controls
 

@@ -1,5 +1,5 @@
 # METADATA
-# title: "Official CIS Controls v8.1 safeguards for Control 9: Email and Web Browser Protections. Official IDs, titles, and IG levels"
+# title: "Official CIS Controls v8.1 safeguards for Control 9: Email and Web Browser Protections. Official IDs and IG levels"
 # custom:
 #   class: compliance
 #   framework: cis_controls_v8
@@ -19,7 +19,9 @@ package cis_controls_v8.c09
 import rego.v1
 
 # Official CIS Controls v8.1 safeguards for Control 9:
-# Email and Web Browser Protections. Official IDs, titles, and IG levels.
+# Email and Web Browser Protections.
+# IDs and IG levels are those of CIS Controls v8.1. The title of 9.1 is a paraphrase, not the official
+# safeguard title: verbatim CIS text was replaced in #269, and the paraphrase says what the check tests (validation 2026-12-25).
 safeguards := {
 	"9.1": {"ig": 1, "title": "Browsers and email clients must be fully supported products"},
 	"9.2": {"ig": 1, "title": "Use DNS Filtering Services"},

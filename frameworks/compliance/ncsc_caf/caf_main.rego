@@ -45,15 +45,25 @@ import data.ncsc_caf.d1_response_recovery
 # OPA endpoint: POST http://localhost:8181/v1/data/ncsc_caf/main/compliance_report
 #
 # Three-tier scoring per CO: "achieved" | "partially_achieved" | "not_achieved"
-# Overall compliant: all assessed COs must be "achieved"
+# Assessed result: all assessed COs must be "achieved" (assessed_outcomes_compliant); compliant needs the whole CAF
 
 # ---------------------------------------------------------------------------
 # Overall compliance — all assessed principles must be achieved
 # ---------------------------------------------------------------------------
 
+# Partial coverage (decision 1, validation 2026-12-25): the 23 contributing outcomes below are a part of CAF 4.0.
+# Not assessed by any module: principles A1, A2, A4, B1, B6, C2 and D2 in full, and the outcomes B3.a, B3.e and
+# C1.e. `compliant` is therefore false; `assessed_outcomes_compliant` is the result for the 23 outcomes assessed.
+# "Achieved" is judged against this library's criteria (several of them numeric, see each module), not against a
+# CAF profile such as the NCSC baseline or enhanced profile. The number of contributing outcomes in CAF 4.0 was not
+# counted from the NCSC text, so standard_total is null.
+contributing_outcomes_not_assessed := ["A1", "A2", "A4", "B1", "B3.a", "B3.e", "B6", "C1.e", "C2", "D2"]
+
 default compliant := false
 
-compliant if {
+default assessed_outcomes_compliant := false
+
+assessed_outcomes_compliant if {
 	a3_asset_management.a3_compliant
 	b2_identity_access.b2_compliant
 	b3_data_security.b3_compliant
@@ -61,6 +71,13 @@ compliant if {
 	b5_resilience.b5_compliant
 	c1_security_monitoring.c1_compliant
 	d1_response_recovery.d1_compliant
+}
+
+# ---------------------------------------------------------------------------
+# Never true while contributing_outcomes_not_assessed is not empty (see above).
+compliant if {
+	assessed_outcomes_compliant
+	count(contributing_outcomes_not_assessed) == 0
 }
 
 # ---------------------------------------------------------------------------
@@ -205,6 +222,12 @@ compliance_report := {
 	"phase": "Phase 1 + Phase 2",
 	"scope": "23 Contributing Outcomes (16 technical + 7 organisational)",
 	"compliant": compliant,
+	"assessed_outcomes_compliant": assessed_outcomes_compliant,
+	"assessed_controls": total_controls,
+	"standard_total": null,
+	"standard_total_source": "not known: the number of CAF 4.0 contributing outcomes was not counted from the NCSC text",
+	"contributing_outcomes_not_assessed": contributing_outcomes_not_assessed,
+	"profile": "none: achievement is judged against this library's criteria, not against an NCSC CAF profile",
 	"achievement_pct": achievement_pct,
 	"achievement_summary": _achievement_summary,
 	"principles": {

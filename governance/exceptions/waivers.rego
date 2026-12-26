@@ -96,10 +96,12 @@ entry_matches(entry, v) if {
 }
 
 # Token-boundary match: the control id must not be a fragment of a longer id
-# (a waiver for 5.2.1 must not waive 5.2.10, 15.2.1 or 5.2.1.3).
+# (a waiver for 5.2.1 must not waive 5.2.10, 15.2.1 or 5.2.1.3, and a waiver for AC-2 must not waive the
+# enhancement AC-2(1) or 164.312 the paragraph 164.312(e): an opening parenthesis right after the id is part of a
+# longer id; validation 2026-12-25).
 _contains_id(text, cid) if {
 	esc := regex.replace(cid, `[.\\+*?()|\[\]{}^$]`, `\$0`)
-	regex.match(sprintf(`(^|[^0-9A-Za-z.])%s($|[^0-9A-Za-z.]|\.($|[^0-9A-Za-z]))`, [esc]), text)
+	regex.match(sprintf(`(^|[^0-9A-Za-z.])%s($|[^0-9A-Za-z.(]|\.($|[^0-9A-Za-z]))`, [esc]), text)
 }
 
 # ── Site settings: required fields and maximum time to live ──────────────────

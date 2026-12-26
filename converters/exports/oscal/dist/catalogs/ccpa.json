@@ -1752,16 +1752,16 @@
       "class": "compliance"
      },
      {
-      "id": "ccpa-CPRA-1798.185-a-3",
-      "title": "Records of privacy requests and responses not retained for 24 months",
+      "id": "ccpa-11-CCR-7101-a",
+      "title": "Records of consumer requests and how the business responded not retained for at least 24 months",
       "props": [
        {
         "name": "label",
-        "value": "CPRA §1798.185(a)(3)"
+        "value": "11 CCR §7101(a)"
        },
        {
         "name": "alt-identifier",
-        "value": "CPRA §1798.185(a)(3)"
+        "value": "11 CCR §7101(a)"
        },
        {
         "name": "rego-package",
@@ -1777,14 +1777,47 @@
       ],
       "parts": [
        {
-        "id": "ccpa-CPRA-1798.185-a-3_stmt",
+        "id": "ccpa-11-CCR-7101-a_stmt",
         "name": "statement",
-        "prose": "Records of privacy requests and responses not retained for 24 months"
+        "prose": "Records of consumer requests and how the business responded not retained for at least 24 months"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ccpa-11-CCR-7102-a",
+      "title": "applicability not determined — %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "11 CCR §7102(a)"
        },
        {
-        "id": "ccpa-CPRA-1798.185-a-3_obj.1",
+        "name": "alt-identifier",
+        "value": "11 CCR §7102(a)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ccpa.business_obligations"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b3360353-91f9-574c-8b75-8c985bd9e1b7",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ccpa-11-CCR-7102-a_stmt",
+        "name": "statement",
+        "prose": "applicability not determined — %s"
+       },
+       {
+        "id": "ccpa-11-CCR-7102-a_obj.1",
         "name": "assessment-objective",
-        "prose": "Annual metrics on rights requests not reported (required for large businesses)"
+        "prose": "request metrics for the previous calendar year not compiled and disclosed (a business handling the personal information of 10,000,000 or more consumers)"
        }
       ],
       "class": "compliance"
@@ -2220,6 +2253,10 @@
        {
         "href": "#f46a6377-b453-5dd2-a5e0-015d8f2d18fb",
         "rel": "implementation"
+       },
+       {
+        "href": "#a7d4667e-9a29-5d9f-8e62-06180fea736f",
+        "rel": "implementation"
        }
       ],
       "parts": [
@@ -2237,6 +2274,11 @@
         "id": "ccpa-CPRA-1798.121_obj.2",
         "name": "assessment-objective",
         "prose": "Request to limit sensitive personal information use not honored within 15 business days"
+       },
+       {
+        "id": "ccpa-CPRA-1798.121_obj.3",
+        "name": "assessment-objective",
+        "prose": "applicability not determined — %s"
        }
       ],
       "class": "compliance"
@@ -5595,16 +5637,16 @@
     ],
     "controls": [
      {
-      "id": "ccpa-CPRA-1798.140-ae",
-      "title": "SSN and government ID data not access-limited and not encrypted",
+      "id": "ccpa-CPRA-1798.100-a-2",
+      "title": "notice at collection does not list the categories of sensitive personal information collected and the purposes of their use",
       "props": [
        {
         "name": "label",
-        "value": "CPRA §1798.140(ae)"
+        "value": "CPRA §1798.100(a)(2)"
        },
        {
         "name": "alt-identifier",
-        "value": "CPRA §1798.140(ae)"
+        "value": "CPRA §1798.100(a)(2)"
        },
        {
         "name": "rego-package",
@@ -5620,69 +5662,108 @@
       ],
       "parts": [
        {
-        "id": "ccpa-CPRA-1798.140-ae_stmt",
+        "id": "ccpa-CPRA-1798.100-a-2_stmt",
         "name": "statement",
-        "prose": "SSN and government ID data not access-limited and not encrypted"
+        "prose": "notice at collection does not list the categories of sensitive personal information collected and the purposes of their use"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ccpa-CPRA-1798.121-a",
+      "title": "applicability not determined — %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "CPRA §1798.121(a)"
        },
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.1",
-        "name": "assessment-objective",
-        "prose": "Account credentials stored in plaintext"
+        "name": "alt-identifier",
+        "value": "CPRA §1798.121(a)"
        },
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.2",
-        "name": "assessment-objective",
-        "prose": "Precise geolocation data (within 1,852m) collected without explicit purpose limitation"
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ccpa.sensitive_data"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7d4667e-9a29-5d9f-8e62-06180fea736f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ccpa-CPRA-1798.121-a_stmt",
+        "name": "statement",
+        "prose": "applicability not determined — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ccpa-CPRA-1798.135-a-2",
+      "title": "no \"Limit the Use of My Sensitive Personal Information\" link or alternative opt-out link, while sensitive personal information is used beyond the permitted purposes",
+      "props": [
+       {
+        "name": "label",
+        "value": "CPRA §1798.135(a)(2)"
        },
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.3",
-        "name": "assessment-objective",
-        "prose": "Data Protection Impact Assessments not conducted for processing racial or ethnic origin data"
+        "name": "alt-identifier",
+        "value": "CPRA §1798.135(a)(2)"
        },
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.4",
-        "name": "assessment-objective",
-        "prose": "Collection of religious or philosophical beliefs data not minimized"
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ccpa.sensitive_data"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7d4667e-9a29-5d9f-8e62-06180fea736f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ccpa-CPRA-1798.135-a-2_stmt",
+        "name": "statement",
+        "prose": "no \"Limit the Use of My Sensitive Personal Information\" link or alternative opt-out link, while sensitive personal information is used beyond the permitted purposes"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ccpa-CPRA-1798.121-a-11-CCR-7027",
+      "title": "requests to limit the use of sensitive personal information are not honoured",
+      "props": [
+       {
+        "name": "label",
+        "value": "CPRA §1798.121(a) / 11 CCR §7027"
        },
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.5",
-        "name": "assessment-objective",
-        "prose": "Collection of union membership data not minimized"
+        "name": "alt-identifier",
+        "value": "CPRA §1798.121(a) / 11 CCR §7027"
        },
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.6",
-        "name": "assessment-objective",
-        "prose": "Mail, email, or text message content accessed for purposes other than delivery"
-       },
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ccpa.sensitive_data"
+       }
+      ],
+      "links": [
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.7",
-        "name": "assessment-objective",
-        "prose": "Access controls for genetic data not implemented"
-       },
+        "href": "#a7d4667e-9a29-5d9f-8e62-06180fea736f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
        {
-        "id": "ccpa-CPRA-1798.140-ae_obj.8",
-        "name": "assessment-objective",
-        "prose": "Genetic data sold or shared without restriction"
-       },
-       {
-        "id": "ccpa-CPRA-1798.140-ae_obj.9",
-        "name": "assessment-objective",
-        "prose": "Consent not obtained for collection of biometric data"
-       },
-       {
-        "id": "ccpa-CPRA-1798.140-ae_obj.10",
-        "name": "assessment-objective",
-        "prose": "Retention of biometric data not limited to stated purpose"
-       },
-       {
-        "id": "ccpa-CPRA-1798.140-ae_obj.11",
-        "name": "assessment-objective",
-        "prose": "HIPAA-aligned controls not applied to health information where applicable"
-       },
-       {
-        "id": "ccpa-CPRA-1798.140-ae_obj.12",
-        "name": "assessment-objective",
-        "prose": "Sex life or sexual orientation data collected without demonstrated necessity"
+        "id": "ccpa-CPRA-1798.121-a-11-CCR-7027_stmt",
+        "name": "statement",
+        "prose": "requests to limit the use of sensitive personal information are not honoured"
        }
       ],
       "class": "compliance"

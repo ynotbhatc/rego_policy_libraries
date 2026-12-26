@@ -1284,8 +1284,12 @@ test_input_that_is_not_an_object_fails if {
 
 test_main_all_true_passes if {
 	r := data.csa_ccm.main.compliance_report with input as all_pass
-	r.compliant == true
-	r.overall_compliant == true
+	r.assessed_controls_compliant == true
+
+	# 2026-12-25 decision 1: compliant only when all 197 controls are assessed
+	r.compliant == false
+	r.overall_compliant == false
+	r.assessed_controls == 126
 	r.domains_passing == 16
 	r.violation_count == 0
 	r.failed_controls == 0

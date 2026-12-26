@@ -2,299 +2,145 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/ncsc_caf/schema.json",
  "title": "Input facts for ncsc_caf",
- "description": "Facts the module in frameworks/compliance/ncsc_caf/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "description": "Input paths referenced in the sources of frameworks/compliance/ncsc_caf/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
  "x-framework-key": "ncsc_caf",
  "x-entrypoint": "data.ncsc_caf.main.compliance_report",
- "x-derivation": "static-scan+fixture",
+ "x-derivation": "paths-only",
  "x-source": [
   "frameworks/compliance/ncsc_caf/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.ncsc_caf.all_pass_test.caf_all_pass",
  "type": "object",
  "properties": {
   "asset_management": {
    "description": "Read in caf_a3_asset_management.rego.",
-   "type": "object",
    "properties": {
     "automated_discovery": {
-     "description": "Read in caf_a3_asset_management.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_a3_asset_management.rego."
     },
     "cmdb_exists": {
-     "description": "Read in caf_a3_asset_management.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_a3_asset_management.rego."
     },
     "coverage_pct": {
-     "description": "Read in caf_a3_asset_management.rego.",
-     "type": "number",
-     "x-type-source": "fixture",
-     "examples": [
-      98
-     ]
+     "description": "Read in caf_a3_asset_management.rego."
     },
     "critical_assets_classified": {
-     "description": "Read in caf_a3_asset_management.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_a3_asset_management.rego."
     },
     "last_audit_days": {
-     "description": "Read in caf_a3_asset_management.rego.",
-     "type": "number",
-     "x-type-source": "fixture",
-     "examples": [
-      14
-     ]
+     "description": "Read in caf_a3_asset_management.rego."
     }
    }
   },
   "data_in_transit": {
    "description": "Read in caf_b3_data_security.rego.",
-   "type": "object",
    "properties": {
     "all_links_encrypted": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "cert_validity_days_remaining": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "number",
-     "x-type-source": "fixture",
-     "examples": [
-      120
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "tls_min_version": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "1.2"
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "unencrypted_protocols_in_use": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "array",
-     "x-type-source": "fixture",
-     "items": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-     },
-     "examples": [
-      []
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     }
    }
   },
   "device_management": {
    "description": "Read in caf_b2_identity_access.rego.",
-   "type": "object",
    "properties": {
     "certificate_auth": {
-     "description": "Read in caf_b2_identity_access.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b2_identity_access.rego."
     },
     "mdm_deployed": {
-     "description": "Read in caf_b2_identity_access.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b2_identity_access.rego."
     },
     "mdm_enrollment_coverage_pct": {
-     "description": "Read in caf_b2_identity_access.rego.",
-     "type": "number",
-     "x-type-source": "fixture",
-     "examples": [
-      98
-     ]
+     "description": "Read in caf_b2_identity_access.rego."
     },
     "paw_enforced": {
-     "description": "Read in caf_b2_identity_access.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b2_identity_access.rego."
     },
     "unknown_device_scanning": {
-     "description": "Read in caf_b2_identity_access.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b2_identity_access.rego."
     }
    }
   },
   "identity_access": {
    "description": "Read in caf_b2_identity_access.rego.",
-   "type": "object",
    "properties": {
     "access_logs": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "collected": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       },
       "monitored": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       },
       "unauth_access_alerts": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       }
      }
     },
     "access_revocation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "automated": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       }
      }
     },
     "account_review": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "last_review_days": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        90
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       }
      }
     },
     "auth_protocols": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "ntlm_disabled": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       }
      }
     },
     "mfa_enforcement": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "coverage": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "all_users"
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       },
       "enabled": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       },
       "privileged_mfa": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       }
      }
     },
     "min_access_enforced": {
-     "description": "Read in caf_b2_identity_access.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b2_identity_access.rego."
     },
     "privileged_accounts": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "activity_logged": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       },
       "dedicated_accounts": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       },
       "leavers_automated": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       },
       "time_bound_access": {
-       "description": "Read in caf_b2_identity_access.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b2_identity_access.rego."
       }
      }
     }
@@ -302,135 +148,61 @@
   },
   "incident_response": {
    "description": "Read in caf_d1_response_recovery.rego.",
-   "type": "object",
    "properties": {
     "capability": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "escalation_paths_defined": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "ir_retainer_exists": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "response_time_sla_hours": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        2
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "soc_available": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "soc_hours": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "24x7"
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       }
      }
     },
     "exercises": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "functional_exercise_days": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        180
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "last_exercise_days": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        180
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "post_exercise_actions_tracked": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "tabletop_conducted": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       }
      }
     },
     "plan": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "communications_documented": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "covers_nis_incidents": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "exists": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "last_review_days": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        180
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       },
       "roles_defined": {
-       "description": "Read in caf_d1_response_recovery.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_d1_response_recovery.rego."
       }
      }
     }
@@ -438,189 +210,84 @@
   },
   "mobile_data": {
    "description": "Read in caf_b3_data_security.rego.",
-   "type": "object",
    "properties": {
     "data_minimised": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "device_encryption": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "mdm_enrolled": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "remote_wipe_configured": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     }
    }
   },
   "resilience": {
    "description": "Read in caf_b5_resilience.rego.",
-   "type": "object",
    "properties": {
     "backups": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "automated": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "backup_age_hours": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        12
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "comprehensive_coverage": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "offline_backup_exists": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "ransomware_resilient": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "restore_test_age_days": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        14
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       }
      }
     },
     "bc_dr_plan": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "covers_essential_functions": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "exists": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "last_review_days": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        180
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "rto_rpo_defined": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "tested_days": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        180
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       }
      }
     },
     "network_segregation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "business_system_separated": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "essential_function_isolated": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "geographic_redundancy": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "no_internet_from_critical": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       },
       "redundant_paths": {
-       "description": "Read in caf_b5_resilience.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b5_resilience.rego."
       }
      }
     }
@@ -628,233 +295,106 @@
   },
   "security_monitoring": {
    "description": "Read in caf_c1_security_monitoring.rego.",
-   "type": "object",
    "properties": {
     "alert_triage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "mean_triage_hours": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        2
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "process_documented": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "ticketing_integrated": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "triage_sla_defined": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       }
      }
     },
     "alerting": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "continuous_monitoring": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "ids_deployed": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "ioc_feed_age_hours": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        6
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "ioc_feeds_integrated": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "signature_age_hours": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        6
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       }
      }
     },
     "log_integrity": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "access_restricted": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "audit_trail_enabled": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "retention_days": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        400
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "worm_or_append_only": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       }
      }
     },
     "log_sources": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "all_assets_covered": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "coverage_pct": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        98
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "host_based_monitoring": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "network_monitoring": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       }
      }
     },
     "ntp": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "sources_consistent": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "synchronized": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       }
      }
     },
     "threat_intel": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "analyst_reviewed": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "feed_count": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        3
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "feeds_configured": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "integrated_with_siem": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       },
       "last_update_hours": {
-       "description": "Read in caf_c1_security_monitoring.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        6
-       ]
+       "description": "Read in caf_c1_security_monitoring.rego."
       }
      }
     }
@@ -862,203 +402,92 @@
   },
   "stored_data": {
    "description": "Read in caf_b3_data_security.rego.",
-   "type": "object",
    "properties": {
     "backup_age_days": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "number",
-     "x-type-source": "fixture",
-     "examples": [
-      1
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "backup_exists": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "backup_segregated": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "encryption_at_rest": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     },
     "restore_test_days": {
-     "description": "Read in caf_b3_data_security.rego.",
-     "type": "number",
-     "x-type-source": "fixture",
-     "examples": [
-      14
-     ]
+     "description": "Read in caf_b3_data_security.rego."
     }
    }
   },
   "system_security": {
    "description": "Read in caf_b4_system_security.rego.",
-   "type": "object",
    "properties": {
     "network_segmentation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "dmz_configured": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "input_validation_enforced": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "internet_routing_blocked_from_critical": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "ot_it_separated": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       }
      }
     },
     "secure_configuration": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "baseline_compliance_pct": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        95
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "config_drift_monitoring": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "default_accounts_disabled": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "software_allowlisting": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       }
      }
     },
     "secure_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "admin_from_paw_only": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "malware_protection": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "malware_signatures_days": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        1
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "unauthorised_software_count": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        0
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       }
      }
     },
     "vulnerability_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "critical_patch_age_days": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        7
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "eol_software_count": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        0
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "pentest_age_days": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        180
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       },
       "vuln_scan_age_days": {
-       "description": "Read in caf_b4_system_security.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        3
-       ]
+       "description": "Read in caf_b4_system_security.rego."
       }
      }
     }

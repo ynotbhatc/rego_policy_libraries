@@ -63,6 +63,7 @@ full := {
 	},
 	"incident_handling": {
 		"plan": {"documented": true},
+		"significant_incident_occurred": true,
 		"significant_incident": {"early_warning_24h": true, "notification_72h": true, "final_report_1month": true},
 		"log_retention": {"period_defined": true},
 	},
@@ -119,7 +120,7 @@ _invalid_statements := [
 
 _j(inp) := {v | some v in main.violations with input as inp; contains(v, "Art.21(2)(j)")}
 
-_counts_add_up(r) if (r.passed_controls + r.failed_controls) + r.not_appropriate_controls == r.total_controls
+_counts_add_up(r) if ((r.passed_controls + r.failed_controls) + r.not_appropriate_controls) + r.not_applicable_controls == r.total_controls
 
 test_full_input_is_compliant if {
 	r := main.compliance_report with input as full
@@ -378,4 +379,40 @@ test_counts_add_up_for_every_single_failure if {
 		_counts_add_up(r)
 	]
 	count(ok) == count(paths)
+}
+
+# Validation 2026-12-25: Art.23(4) reports are due only in the case of a significant incident.
+test_no_significant_incident_makes_reporting_not_applicable if {
+	inp := json.patch(full, [
+		{"op": "replace", "path": "/incident_handling/significant_incident_occurred", "value": false},
+		{"op": "remove", "path": "/incident_handling/significant_incident"},
+	])
+	r := main.compliance_report with input as inp
+	r.compliant == true
+	r.not_applicable_controls == 3
+	r.passed_controls == 34
+	_counts_add_up(r)
+}
+
+test_significant_incident_state_must_be_stated if {
+	r := main.compliance_report with input as json.patch(full, [{"op": "remove", "path": "/incident_handling/significant_incident_occurred"}])
+	r.compliant == false
+	r.failed_controls == 3
+	every v in r.violations {
+		contains(v, "applicability not determined")
+	}
+	_counts_add_up(r)
+}
+
+test_significant_incident_without_reports_fails if {
+	r := main.compliance_report with input as json.patch(full, [{"op": "remove", "path": "/incident_handling/significant_incident"}])
+	r.failed_controls == 3
+	some v in r.violations
+	startswith(v, "NIS2 Art.23(4)(a): Early warning")
+}
+
+test_no_input_document_fails_the_reporting_controls if {
+	r := main.compliance_report
+	r.passed_controls == 0
+	r.failed_controls == 37
 }

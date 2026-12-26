@@ -9,6 +9,7 @@ import rego.v1
 import data.coppa.main
 import data.coppa.main_test.compliant_input as ok
 
+# coppa.scope.* are library practices (validation 2026-12-25): reported, not scored, and not in the fixture.
 _bool_paths := {path |
 	walk(ok, [path, value])
 	is_boolean(value)
@@ -36,7 +37,7 @@ test_fixture_passes if {
 	report.compliant == true
 	report.violation_count == 0
 	report.failed_controls == 0
-	count(_bool_paths) == 21
+	count(_bool_paths) == 19
 }
 
 test_empty_input_fails if {
@@ -130,5 +131,25 @@ test_safe_harbor_mistyped_or_missing_fails if {
 		some v in report.violations
 		startswith(v, "COPPA §312.11")
 		contains(v, "evidence ")
+	}
+}
+
+# Validation 2026-12-25: the two §312.2 checks are library practices and do not decide compliance.
+test_library_practices_do_not_gate if {
+	report := main.compliance_report with input as ok
+	report.compliant == true
+	count(report.library_practices) == 2
+	with_scope := main.compliance_report with input as json.patch(ok, [{"op": "add", "path": ["coppa", "scope"], "value": {"pi_inventory_includes_new_categories": true, "audience_determination_documented": true}}])
+	count(with_scope.library_practices) == 0
+}
+
+test_parental_rights_cite_312_6_a_2_and_a_3 if {
+	report := main.compliance_report with input as {}
+	some review in report.violations
+	startswith(review, "COPPA §312.6(a)(3): No mechanism for a parent to review")
+	some refuse in report.violations
+	startswith(refuse, "COPPA §312.6(a)(2): No mechanism for a parent to refuse")
+	every v in report.violations {
+		not startswith(v, "COPPA §312.6(a)(1)")
 	}
 }

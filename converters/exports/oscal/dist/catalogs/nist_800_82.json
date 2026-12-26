@@ -190,16 +190,16 @@
       "class": "ot"
      },
      {
-      "id": "nist_800_82-NIST-800-82-SC-8-OT",
+      "id": "nist_800_82-NIST-800-82-AC-18-OT",
       "title": "Wireless access to OT networks not restricted and controlled",
       "props": [
        {
         "name": "label",
-        "value": "NIST 800-82 SC-8(OT)"
+        "value": "NIST 800-82 AC-18(OT)"
        },
        {
         "name": "alt-identifier",
-        "value": "NIST 800-82 SC-8(OT)"
+        "value": "NIST 800-82 AC-18(OT)"
        },
        {
         "name": "rego-package",
@@ -215,7 +215,7 @@
       ],
       "parts": [
        {
-        "id": "nist_800_82-NIST-800-82-SC-8-OT_stmt",
+        "id": "nist_800_82-NIST-800-82-AC-18-OT_stmt",
         "name": "statement",
         "prose": "Wireless access to OT networks not restricted and controlled"
        }
@@ -611,16 +611,16 @@
       "class": "ot"
      },
      {
-      "id": "nist_800_82-NIST-800-82-AU-2-OT",
+      "id": "nist_800_82-NIST-800-82-SI-4-OT",
       "title": "Continuous monitoring not implemented for OT network traffic",
       "props": [
        {
         "name": "label",
-        "value": "NIST 800-82 AU-2(OT)"
+        "value": "NIST 800-82 SI-4(OT)"
        },
        {
         "name": "alt-identifier",
-        "value": "NIST 800-82 AU-2(OT)"
+        "value": "NIST 800-82 SI-4(OT)"
        },
        {
         "name": "rego-package",
@@ -636,12 +636,12 @@
       ],
       "parts": [
        {
-        "id": "nist_800_82-NIST-800-82-AU-2-OT_stmt",
+        "id": "nist_800_82-NIST-800-82-SI-4-OT_stmt",
         "name": "statement",
         "prose": "Continuous monitoring not implemented for OT network traffic"
        },
        {
-        "id": "nist_800_82-NIST-800-82-AU-2-OT_obj.1",
+        "id": "nist_800_82-NIST-800-82-SI-4-OT_obj.1",
         "name": "assessment-objective",
         "prose": "OT network monitoring not protocol-aware (Modbus, DNP3, IEC 61850, etc.)"
        }
@@ -852,16 +852,16 @@
       "class": "ot"
      },
      {
-      "id": "nist_800_82-NIST-800-82-SR-4-OT",
+      "id": "nist_800_82-NIST-800-82-SR-11-OT",
       "title": "Process not established to detect counterfeit OT hardware components",
       "props": [
        {
         "name": "label",
-        "value": "NIST 800-82 SR-4(OT)"
+        "value": "NIST 800-82 SR-11(OT)"
        },
        {
         "name": "alt-identifier",
-        "value": "NIST 800-82 SR-4(OT)"
+        "value": "NIST 800-82 SR-11(OT)"
        },
        {
         "name": "rego-package",
@@ -877,7 +877,7 @@
       ],
       "parts": [
        {
-        "id": "nist_800_82-NIST-800-82-SR-4-OT_stmt",
+        "id": "nist_800_82-NIST-800-82-SR-11-OT_stmt",
         "name": "statement",
         "prose": "Process not established to detect counterfeit OT hardware components"
        }

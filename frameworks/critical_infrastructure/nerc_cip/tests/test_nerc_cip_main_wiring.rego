@@ -51,8 +51,43 @@ test_every_section_passing_is_compliant if {
 		with data.nerc_cip.cip_013.compliant as true
 		with data.nerc_cip.cip_014.compliant as true
 		with data.nerc_cip_cip015.cip_015_compliant as true
-	r.overall_compliant == true
+	r.assessed_parts_compliant == true
 	r.standards_passing == 14
+
+	# decision 1 (validation 2026-12-25): requirement parts the sections do not evaluate keep the entry point from
+	# stating compliance
+	r.overall_compliant == false
+	count(r.requirement_parts_not_assessed) > 0
+}
+
+test_every_part_evaluated_and_passing_is_compliant if {
+	r := data.nerc_cip_main.report with input as _doc
+		with data.nerc_cip.cip_002.compliant as true
+		with data.nerc_cip.cip_003.compliant as true
+		with data.nerc_cip.cip_004.compliant as true
+		with data.nerc_cip.cip_005.compliant as true
+		with data.nerc_cip.cip_006.compliant as true
+		with data.nerc_cip.cip_007.compliant as true
+		with data.nerc_cip.cip_008.compliant as true
+		with data.nerc_cip.cip_009.compliant as true
+		with data.nerc_cip.cip_010.compliant as true
+		with data.nerc_cip.cip_011.compliant as true
+		with data.nerc_cip.cip_012.compliant as true
+		with data.nerc_cip.cip_013.compliant as true
+		with data.nerc_cip.cip_014.compliant as true
+		with data.nerc_cip_cip015.cip_015_compliant as true
+		with data.nerc_cip.cip_003.not_implemented as []
+		with data.nerc_cip.cip_004.not_implemented as []
+		with data.nerc_cip.cip_005.not_implemented as []
+		with data.nerc_cip.cip_006.not_implemented as []
+		with data.nerc_cip.cip_007.not_implemented as []
+		with data.nerc_cip.cip_008.not_implemented as []
+		with data.nerc_cip.cip_009.not_implemented as []
+		with data.nerc_cip.cip_010.not_implemented as []
+		with data.nerc_cip.cip_013.not_implemented as []
+		with data.nerc_cip.cip_014.not_implemented as []
+	r.overall_compliant == true
+	r.requirement_parts_not_assessed == {}
 }
 
 # A section that reports itself not applicable makes the standard not applicable, never "not assessed".

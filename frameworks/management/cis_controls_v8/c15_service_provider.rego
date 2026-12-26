@@ -20,6 +20,8 @@ import rego.v1
 
 # Official CIS Controls v8.1 safeguards for Control 15:
 # Service Provider Management.
+# IDs and IG levels are those of CIS Controls v8.1. The title of 15.4 is a paraphrase, not the official
+# safeguard title: verbatim CIS text was replaced in #269, and the paraphrase says what the check tests (validation 2026-12-25).
 safeguards := {
 	"15.1": {"ig": 1, "title": "Establish and Maintain an Inventory of Service Providers"},
 	"15.2": {"ig": 2, "title": "Establish and Maintain a Service Provider Management Policy"},

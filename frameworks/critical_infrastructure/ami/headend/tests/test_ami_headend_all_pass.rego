@@ -99,8 +99,16 @@ test_all_pass_headend_missing_audit_event_names_the_control if {
 }
 
 test_all_pass_headend_internet_facing_names_the_control if {
-	r := main.compliance_report with input as _patched("/mdms/network/internet_facing", true)
+	r := main.compliance_report with input as json.patch(_patched("/mdms/network/internet_facing", true), [{"op": "replace", "path": "/mdms/network/dmz_used", "value": false}])
 	r.compliant == false
 	some v in r.violations
 	startswith(v, "HEADEND-NET-2")
+}
+
+# Validation 2026-12-25: internet-facing behind a DMZ meets HEADEND-NET-2.
+test_all_pass_headend_internet_facing_behind_dmz_has_no_net_2 if {
+	r := main.compliance_report with input as _patched("/mdms/network/internet_facing", true)
+	every v in r.violations {
+		not startswith(v, "HEADEND-NET-2")
+	}
 }

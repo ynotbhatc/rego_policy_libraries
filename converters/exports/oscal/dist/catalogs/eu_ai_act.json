@@ -1508,17 +1508,45 @@
        {
         "id": "eu_ai_act-Article-12_obj.2",
         "name": "assessment-objective",
-        "prose": "Biometric identification system logs not retained for the duration required for law enforcement use cases"
+        "prose": "Logs do not enable post-hoc verification and monitoring of system performance by competent authorities"
        },
        {
         "id": "eu_ai_act-Article-12_obj.3",
         "name": "assessment-objective",
-        "prose": "Logs do not enable post-hoc verification and monitoring of system performance by competent authorities"
+        "prose": "Event types captured in logs are insufficient relative to the level of risk and the intended purpose of the system"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-Article-19-1-Article-26-6",
+      "title": "Logs of the biometric identification system not kept for at least six months, or for longer where Union or national law requires (fact: record_keeping.biometric_logs_retained_for_law_enforcement_durat",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 19(1) / Article 26(6)"
        },
        {
-        "id": "eu_ai_act-Article-12_obj.4",
-        "name": "assessment-objective",
-        "prose": "Event types captured in logs are insufficient relative to the level of risk and the intended purpose of the system"
+        "name": "alt-identifier",
+        "value": "Article 19(1) / Article 26(6)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.high_risk"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bb408d7f-5b6b-5084-9dc1-bae7c6fb5c56",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-19-1-Article-26-6_stmt",
+        "name": "statement",
+        "prose": "Logs of the biometric identification system not kept for at least six months, or for longer where Union or national law requires (fact: record_keeping.biometric_logs_retained_for_law_enforcement_duration)"
        }
       ],
       "class": "governance"
@@ -1741,21 +1769,105 @@
         "id": "eu_ai_act-Article-16_obj.2",
         "name": "assessment-objective",
         "prose": "EU Declaration of Conformity not drawn up; providers must declare that the high-risk AI system meets all applicable requirements"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-Article-16-i-Article-49-1",
+      "title": "High-risk AI system (Annex III use case) not registered in the EU database for high-risk AI systems before market placement",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 16(i) / Article 49(1)"
        },
        {
-        "id": "eu_ai_act-Article-16_obj.3",
-        "name": "assessment-objective",
+        "name": "alt-identifier",
+        "value": "Article 16(i) / Article 49(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.high_risk"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bb408d7f-5b6b-5084-9dc1-bae7c6fb5c56",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-16-i-Article-49-1_stmt",
+        "name": "statement",
         "prose": "High-risk AI system (Annex III use case) not registered in the EU database for high-risk AI systems before market placement"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-Article-72-1",
+      "title": "Post-market monitoring system not established; providers must actively collect and analyze data on system performance after deployment",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 72(1)"
        },
        {
-        "id": "eu_ai_act-Article-16_obj.4",
-        "name": "assessment-objective",
+        "name": "alt-identifier",
+        "value": "Article 72(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.high_risk"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bb408d7f-5b6b-5084-9dc1-bae7c6fb5c56",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-72-1_stmt",
+        "name": "statement",
         "prose": "Post-market monitoring system not established; providers must actively collect and analyze data on system performance after deployment"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "eu_ai_act-Article-73-1",
+      "title": "Serious incident reporting procedure not established; providers must report serious incidents to the market surveillance authorities of the Member States where the incident occurred",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 73(1)"
        },
        {
-        "id": "eu_ai_act-Article-16_obj.5",
-        "name": "assessment-objective",
-        "prose": "Serious incident reporting procedure not established; providers must report serious incidents to national competent authorities"
+        "name": "alt-identifier",
+        "value": "Article 73(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.high_risk"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bb408d7f-5b6b-5084-9dc1-bae7c6fb5c56",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-73-1_stmt",
+        "name": "statement",
+        "prose": "Serious incident reporting procedure not established; providers must report serious incidents to the market surveillance authorities of the Member States where the incident occurred"
        }
       ],
       "class": "governance"

@@ -1914,7 +1914,7 @@
        {
         "uuid": "973e9486-6d0a-5100-b5b1-453dfc188ae2",
         "control-id": "ami-HEADEND-NET-2",
-        "description": "Evaluated by Rego package ami.headend.security (frameworks/critical_infrastructure/ami/headend/ami_headend_security.rego): AMI head-end is internet-facing without DMZ protection",
+        "description": "Evaluated by Rego package ami.headend.security (frameworks/critical_infrastructure/ami/headend/ami_headend_security.rego): AMI head-end is internet-facing without DMZ protection, or mdms.network.internet_facing / dmz_used not stated as booleans",
         "props": [
          {
           "name": "label",
@@ -22111,7 +22111,7 @@
      {
       "uuid": "e8ae4a12-29bc-580d-8390-85bf11edc2c3",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/ccpa.json",
-      "description": "Controls of ccpa evaluated by the Rego Policy Libraries (159 controls, 8 Rego modules).",
+      "description": "Controls of ccpa evaluated by the Rego Policy Libraries (163 controls, 8 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -23346,13 +23346,38 @@
         ]
        },
        {
-        "uuid": "0a39acb8-9ed0-5bea-a34c-c9fd2735daf2",
-        "control-id": "ccpa-CPRA-1798.185-a-3",
-        "description": "Evaluated by Rego package ccpa.business_obligations (frameworks/privacy/ccpa/ccpa_business_obligations.rego): Records of privacy requests and responses not retained for 24 months",
+        "uuid": "8a92da89-2b12-5c02-9e62-ed6061e6e565",
+        "control-id": "ccpa-11-CCR-7101-a",
+        "description": "Evaluated by Rego package ccpa.business_obligations (frameworks/privacy/ccpa/ccpa_business_obligations.rego): Records of consumer requests and how the business responded not retained for at least 24 months",
         "props": [
          {
           "name": "label",
-          "value": "CPRA §1798.185(a)(3)"
+          "value": "11 CCR §7101(a)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ccpa.business_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/ccpa/ccpa_business_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a5cc6e99-d888-5eec-bc54-ac3ffdb8ac91",
+        "control-id": "ccpa-11-CCR-7102-a",
+        "description": "Evaluated by Rego package ccpa.business_obligations (frameworks/privacy/ccpa/ccpa_business_obligations.rego): applicability not determined — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "11 CCR §7102(a)"
          },
          {
           "name": "rego-package",
@@ -26046,13 +26071,88 @@
         ]
        },
        {
-        "uuid": "244529e0-f06b-59cb-b042-7ba8f00faee2",
-        "control-id": "ccpa-CPRA-1798.140-ae",
-        "description": "Evaluated by Rego package ccpa.sensitive_data (frameworks/privacy/ccpa/ccpa_sensitive_data.rego): SSN and government ID data not access-limited and not encrypted",
+        "uuid": "2bbc2038-56d8-5f7c-86bf-75de5ddc9188",
+        "control-id": "ccpa-CPRA-1798.100-a-2",
+        "description": "Evaluated by Rego package ccpa.sensitive_data (frameworks/privacy/ccpa/ccpa_sensitive_data.rego): notice at collection does not list the categories of sensitive personal information collected and the purposes of their use",
         "props": [
          {
           "name": "label",
-          "value": "CPRA §1798.140(ae)"
+          "value": "CPRA §1798.100(a)(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ccpa.sensitive_data"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/ccpa/ccpa_sensitive_data.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "50bf26f8-a7a5-52cd-9362-0825defe89f6",
+        "control-id": "ccpa-CPRA-1798.121-a",
+        "description": "Evaluated by Rego package ccpa.sensitive_data (frameworks/privacy/ccpa/ccpa_sensitive_data.rego): applicability not determined — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "CPRA §1798.121(a)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ccpa.sensitive_data"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/ccpa/ccpa_sensitive_data.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8b4f8cc6-9dcc-57e0-afcb-06f9261d747a",
+        "control-id": "ccpa-CPRA-1798.135-a-2",
+        "description": "Evaluated by Rego package ccpa.sensitive_data (frameworks/privacy/ccpa/ccpa_sensitive_data.rego): no \"Limit the Use of My Sensitive Personal Information\" link or alternative opt-out link, while sensitive personal information is used beyond the permitted purposes",
+        "props": [
+         {
+          "name": "label",
+          "value": "CPRA §1798.135(a)(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ccpa.sensitive_data"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/ccpa/ccpa_sensitive_data.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ef505005-2c7a-5701-8af2-2cc510268871",
+        "control-id": "ccpa-CPRA-1798.121-a-11-CCR-7027",
+        "description": "Evaluated by Rego package ccpa.sensitive_data (frameworks/privacy/ccpa/ccpa_sensitive_data.rego): requests to limit the use of sensitive personal information are not honoured",
+        "props": [
+         {
+          "name": "label",
+          "value": "CPRA §1798.121(a) / 11 CCR §7027"
          },
          {
           "name": "rego-package",
@@ -321021,7 +321121,7 @@
      {
       "uuid": "28a2dc03-7373-5bca-b744-e204ea6ae7a4",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/coppa.json",
-      "description": "Controls of coppa evaluated by the Rego Policy Libraries (19 controls, 1 Rego modules).",
+      "description": "Controls of coppa evaluated by the Rego Policy Libraries (17 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -321206,13 +321306,13 @@
         ]
        },
        {
-        "uuid": "6e091a5a-8674-5440-b974-b220065b560c",
-        "control-id": "coppa-COPPA-312.6-a-2",
+        "uuid": "29904cf6-87ee-5c60-a125-12495bdfbf56",
+        "control-id": "coppa-COPPA-312.6-a-3",
         "description": "Evaluated by Rego package coppa.main (frameworks/privacy/coppa/coppa_main.rego): No mechanism for a parent to review the personal information collected from their child%s",
         "props": [
          {
           "name": "label",
-          "value": "COPPA §312.6(a)(2)"
+          "value": "COPPA §312.6(a)(3)"
          },
          {
           "name": "rego-package",
@@ -321231,13 +321331,13 @@
         ]
        },
        {
-        "uuid": "3818b20d-a216-5f2b-a913-7c1e705beb55",
-        "control-id": "coppa-COPPA-312.6-a-1",
-        "description": "Evaluated by Rego package coppa.main (frameworks/privacy/coppa/coppa_main.rego): No mechanism for a parent to refuse further collection or use of their child's personal information%s",
+        "uuid": "6e091a5a-8674-5440-b974-b220065b560c",
+        "control-id": "coppa-COPPA-312.6-a-2",
+        "description": "Evaluated by Rego package coppa.main (frameworks/privacy/coppa/coppa_main.rego): No mechanism for a parent to direct deletion of their child's personal information%s",
         "props": [
          {
           "name": "label",
-          "value": "COPPA §312.6(a)(1)"
+          "value": "COPPA §312.6(a)(2)"
          },
          {
           "name": "rego-package",
@@ -321413,56 +321513,6 @@
          {
           "name": "label",
           "value": "coppa.main#6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "coppa.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/coppa/coppa_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "313fae1c-17d0-59a0-bd35-a03963788003",
-        "control-id": "coppa-coppa.main-7",
-        "description": "Evaluated by Rego package coppa.main (frameworks/privacy/coppa/coppa_main.rego): COPPA §312.2 [2025]: Personal-information inventory does not cover the expanded definition — biometric identifiers and government-issued identifiers%s",
-        "props": [
-         {
-          "name": "label",
-          "value": "coppa.main#7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "coppa.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/coppa/coppa_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d38ae5f7-ce8b-54ea-9672-3242966f148d",
-        "control-id": "coppa-coppa.main-8",
-        "description": "Evaluated by Rego package coppa.main (frameworks/privacy/coppa/coppa_main.rego): COPPA §312.2 [2025]: No documented audience determination (child-directed / mixed audience / general audience) supporting the compliance posture%s",
-        "props": [
-         {
-          "name": "label",
-          "value": "coppa.main#8"
          },
          {
           "name": "rego-package",
@@ -323974,7 +324024,7 @@
      {
       "uuid": "c52b7ba1-d114-50cc-a904-a1dd9f70be56",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cra.json",
-      "description": "Controls of cra evaluated by the Rego Policy Libraries (138 controls, 16 Rego modules).",
+      "description": "Controls of cra evaluated by the Rego Policy Libraries (146 controls, 16 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -324234,13 +324284,63 @@
         ]
        },
        {
-        "uuid": "2436fc60-98d9-597c-87d3-72ccf6777856",
-        "control-id": "cra-CRA-Art.32-4-Art.8-1",
-        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Critical products require certification under a European cybersecurity certification scheme",
+        "uuid": "3d192943-9463-5e22-b2df-1ffb1b95e1c5",
+        "control-id": "cra-CRA-Art.32-4",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): applicability not determined — %s",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32(4) / Art.8(1)"
+          "value": "CRA Art.32(4)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.conformity_assessment"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "57a97285-728a-5d64-843e-6142065522e8",
+        "control-id": "cra-CRA-Art.32-4-a-Art.8-1",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Critical products require certification under the European cybersecurity certification scheme the Article 8(1) act makes mandatory",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.32(4)(a) / Art.8(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.conformity_assessment"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3aa50bc5-cfca-5b05-b9cc-56ef48b513e1",
+        "control-id": "cra-CRA-Art.32-4-b",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): with no Article 8(1) certification in force, a critical product needs module B+C, module H or a European cybersecurity certification scheme (procedure_used: %v)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.32(4)(b)"
          },
          {
           "name": "rego-package",
@@ -325511,7 +325611,7 @@
        {
         "uuid": "acb6dce4-0a73-541d-ad3d-66473ff1b6de",
         "control-id": "cra-CRA-Art.19-6",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer does not retain a copy of the Declaration of Conformity for 10 years",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer does not keep a copy of the EU declaration of conformity for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s",
         "props": [
          {
           "name": "label",
@@ -325766,6 +325866,156 @@
          {
           "name": "label",
           "value": "CRA Art.14(4)(c)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.incident_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b0e26f5b-8cee-5115-ad2c-c9b14a66b04e",
+        "control-id": "cra-cra.incident_reporting-1",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.incident_reporting#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.incident_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1b6805a0-1d1f-54f1-bfbb-e1e17c9eca96",
+        "control-id": "cra-cra.incident_reporting-2",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.incident_reporting#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.incident_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5c72b4f2-acb4-5cc3-8899-31ee8b6c7d22",
+        "control-id": "cra-cra.incident_reporting-3",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.incident_reporting#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.incident_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "03ff9c55-6f56-596b-8fec-eaa32086ff10",
+        "control-id": "cra-cra.incident_reporting-4",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.incident_reporting#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.incident_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fcbbb67f-1612-546c-aa4d-7209aaf11ce0",
+        "control-id": "cra-cra.incident_reporting-5",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.incident_reporting#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.incident_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4a085691-29a0-5430-be29-73134e4ae845",
+        "control-id": "cra-cra.incident_reporting-6",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): Implemented by a Rego rule in frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego (package cra.incident_reporting); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.incident_reporting#6"
          },
          {
           "name": "rego-package",
@@ -326961,7 +327211,7 @@
        {
         "uuid": "2641753e-76ec-5122-934c-e3c089b820bc",
         "control-id": "cra-CRA-Art.13-13",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Technical documentation not retained for 10 years after product placed on market",
+        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Technical documentation not kept for at least 10 years after the product is placed on the market or for the support period, whichever is longer (retention %v, support period %v years)%s",
         "props": [
          {
           "name": "label",
@@ -347945,7 +348195,7 @@
        {
         "uuid": "7fb68c19-381d-566f-b50d-f858ee1a659c",
         "control-id": "digital_sovereignty-AI-009",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act §4.2, GDPR Art. 22)",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI bias and fairness audit not conducted, not current, or findings not documented (EU AI Act Art. 10(2)(f)-(g), GDPR Art. 22)",
         "props": [
          {
           "name": "label",
@@ -347970,7 +348220,7 @@
        {
         "uuid": "3335fd10-40a8-5d1a-812b-a658ced12a6d",
         "control-id": "digital_sovereignty-AI-010",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act §6)",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI fairness controls not fully implemented — metrics, thresholds, disparate impact testing, or ongoing monitoring missing (EU AI Act Art. 9, Art. 10(2)(f)-(g))",
         "props": [
          {
           "name": "label",
@@ -381071,7 +381321,7 @@
      {
       "uuid": "38eb3c8d-4c58-5e14-adbc-201bec3d9a75",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/eu_ai_act.json",
-      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (75 controls, 6 Rego modules).",
+      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (79 controls, 6 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -381956,6 +382206,31 @@
         ]
        },
        {
+        "uuid": "90cf53b5-20a9-5599-8740-55ff461ab004",
+        "control-id": "eu_ai_act-Article-19-1-Article-26-6",
+        "description": "Evaluated by Rego package eu_ai_act.high_risk (governance/eu_ai_act/eu_ai_act_high_risk.rego): Logs of the biometric identification system not kept for at least six months, or for longer where Union or national law requires (fact: record_keeping.biometric_logs_retained_for_law_enforcement_duration)",
+        "props": [
+         {
+          "name": "label",
+          "value": "Article 19(1) / Article 26(6)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.high_risk"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_high_risk.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "9679a17a-912b-5bde-9dd0-c83c97b6b4a4",
         "control-id": "eu_ai_act-Article-13",
         "description": "Evaluated by Rego package eu_ai_act.high_risk (governance/eu_ai_act/eu_ai_act_high_risk.rego): Instructions for use not provided to deployers; high-risk AI systems must be accompanied by adequate instructions in accessible language",
@@ -382038,6 +382313,81 @@
          {
           "name": "label",
           "value": "Article 16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.high_risk"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_high_risk.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f036fd5a-91b8-5abf-82e3-ddebb56a67ba",
+        "control-id": "eu_ai_act-Article-16-i-Article-49-1",
+        "description": "Evaluated by Rego package eu_ai_act.high_risk (governance/eu_ai_act/eu_ai_act_high_risk.rego): High-risk AI system (Annex III use case) not registered in the EU database for high-risk AI systems before market placement",
+        "props": [
+         {
+          "name": "label",
+          "value": "Article 16(i) / Article 49(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.high_risk"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_high_risk.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a235ac2b-dab0-5329-8e16-91eaec40770a",
+        "control-id": "eu_ai_act-Article-72-1",
+        "description": "Evaluated by Rego package eu_ai_act.high_risk (governance/eu_ai_act/eu_ai_act_high_risk.rego): Post-market monitoring system not established; providers must actively collect and analyze data on system performance after deployment",
+        "props": [
+         {
+          "name": "label",
+          "value": "Article 72(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.high_risk"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_high_risk.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "060f0a35-f41e-557d-8817-e954ef62daa6",
+        "control-id": "eu_ai_act-Article-73-1",
+        "description": "Evaluated by Rego package eu_ai_act.high_risk (governance/eu_ai_act/eu_ai_act_high_risk.rego): Serious incident reporting procedure not established; providers must report serious incidents to the market surveillance authorities of the Member States where the incident occurred",
+        "props": [
+         {
+          "name": "label",
+          "value": "Article 73(1)"
          },
          {
           "name": "rego-package",
@@ -442591,7 +442941,7 @@
      {
       "uuid": "a1e5280f-9256-53c8-bf21-90b433ab2098",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/nerc_cip.json",
-      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (280 controls, 15 Rego modules).",
+      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (316 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -443551,6 +443901,81 @@
         ]
        },
        {
+        "uuid": "48e9e3c1-feac-5eab-87cf-fc38838db347",
+        "control-id": "nerc_cip-nerc_cip.cip_003-13",
+        "description": "Evaluated by Rego package nerc_cip.cip_003 (frameworks/critical_infrastructure/nerc_cip/cip_003_security_management.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_003#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_003"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_003_security_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5cd887d0-5d1c-5daf-9fda-9cd65b76f97c",
+        "control-id": "nerc_cip-nerc_cip.cip_003-14",
+        "description": "Evaluated by Rego package nerc_cip.cip_003 (frameworks/critical_infrastructure/nerc_cip/cip_003_security_management.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_003#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_003"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_003_security_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4fcd6e54-6999-5598-a513-5406f9ed86c0",
+        "control-id": "nerc_cip-nerc_cip.cip_003-15",
+        "description": "Evaluated by Rego package nerc_cip.cip_003 (frameworks/critical_infrastructure/nerc_cip/cip_003_security_management.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_003#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_003"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_003_security_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "1fe14146-1de6-59ae-ab3e-d44949c3495b",
         "control-id": "nerc_cip-R2.3",
         "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): One or more authorized personnel have not completed current cyber security training",
@@ -444276,6 +444701,81 @@
         ]
        },
        {
+        "uuid": "fa4f36a4-e029-5f09-abd0-1bc559f96fd8",
+        "control-id": "nerc_cip-nerc_cip.cip_004-18",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_004#18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_004"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "78a02451-1a02-5594-94d3-04b4c27c31c0",
+        "control-id": "nerc_cip-nerc_cip.cip_004-19",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_004#19"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_004"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c884d8c3-b6a2-50e0-95e6-b964f33b3008",
+        "control-id": "nerc_cip-nerc_cip.cip_004-20",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_004#20"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_004"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "a2f37cc3-c7f5-5ca0-bdf3-4825ac7a929b",
         "control-id": "nerc_cip-R1.3",
         "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): Electronic Access Points lack required inbound/outbound access controls",
@@ -444701,6 +445201,81 @@
         ]
        },
        {
+        "uuid": "ae947f5c-959d-53f1-a972-fe2aeb79a98c",
+        "control-id": "nerc_cip-nerc_cip.cip_005-15",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_005#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_005"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "48cea2fd-80aa-559f-ab0d-d87281c5036d",
+        "control-id": "nerc_cip-nerc_cip.cip_005-16",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_005#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_005"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "255da48d-4092-55a8-9f96-d19f4c676645",
+        "control-id": "nerc_cip-nerc_cip.cip_005-17",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_005#17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_005"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "7decd789-7f18-546a-ba8c-940fccd80379",
         "control-id": "nerc_cip-R1.4",
         "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): Physical access monitoring not enabled (Part 1.4) or recording retention inadequate (Part 1.9) (less than 90 days)",
@@ -445083,6 +445658,81 @@
          {
           "name": "label",
           "value": "nerc_cip.cip_006#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_006"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "daf47873-e732-5c84-817b-be0c4fcae202",
+        "control-id": "nerc_cip-nerc_cip.cip_006-14",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_006#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_006"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fe8146ed-6616-520e-a8b8-43a75e46563f",
+        "control-id": "nerc_cip-nerc_cip.cip_006-15",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_006#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_006"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4ed65727-f538-5675-93cd-bfd0e6225d63",
+        "control-id": "nerc_cip-nerc_cip.cip_006-16",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_006#16"
          },
          {
           "name": "rego-package",
@@ -445751,6 +446401,81 @@
         ]
        },
        {
+        "uuid": "e5e50218-99d1-5af4-bacb-dabf87589d7a",
+        "control-id": "nerc_cip-nerc_cip.cip_007-18",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_007#18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_007"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e9ba1882-b491-5831-9428-f66bb0252107",
+        "control-id": "nerc_cip-nerc_cip.cip_007-19",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_007#19"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_007"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "75270330-1921-5b0f-8e3f-bd94fffddd30",
+        "control-id": "nerc_cip-nerc_cip.cip_007-20",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_007#20"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_007"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "0d97b159-173f-5a2b-aef5-1e35ad02baca",
         "control-id": "nerc_cip-CIP-008",
         "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego (package nerc_cip.cip_008); see the rule body.",
@@ -446176,6 +446901,81 @@
         ]
        },
        {
+        "uuid": "e87f70c2-97d8-5c91-be10-c0de31a3436a",
+        "control-id": "nerc_cip-nerc_cip.cip_008-16",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_008#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_008"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e99e68e8-52c8-5c56-929b-5d546c2fb0f6",
+        "control-id": "nerc_cip-nerc_cip.cip_008-17",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_008#17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_008"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3b6e54b7-087b-5ae3-8ec8-04463f6ccfb9",
+        "control-id": "nerc_cip-nerc_cip.cip_008-18",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_008#18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_008"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "18f46bd1-de8d-52aa-aa06-30775eadaaeb",
         "control-id": "nerc_cip-CIP-009",
         "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego (package nerc_cip.cip_009); see the rule body.",
@@ -446526,6 +447326,81 @@
         ]
        },
        {
+        "uuid": "4703b89e-70e2-57f3-9ea9-ce594f56d721",
+        "control-id": "nerc_cip-nerc_cip.cip_009-14",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_009#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_009"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "efa6d1bd-43d2-547f-9d02-0376b8e2fa99",
+        "control-id": "nerc_cip-nerc_cip.cip_009-15",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_009#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_009"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1ec1c3f6-91ea-5a39-9668-f2cd1f3bf2ac",
+        "control-id": "nerc_cip-nerc_cip.cip_009-16",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_009#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_009"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "76ffa981-a53a-580e-889f-1e081ad46749",
         "control-id": "nerc_cip-R3.4",
         "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): Identified vulnerabilities not being tracked and remediated",
@@ -446858,6 +447733,81 @@
          {
           "name": "label",
           "value": "nerc_cip.cip_010#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_010"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1fe18955-8dae-525a-a37b-bfa20e91628d",
+        "control-id": "nerc_cip-nerc_cip.cip_010-13",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_010#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_010"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bf3f1599-78b6-5697-b149-b13047b2a8d6",
+        "control-id": "nerc_cip-nerc_cip.cip_010-14",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_010#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_010"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8fb894e3-7ed5-5f32-8b66-ca431aba35c8",
+        "control-id": "nerc_cip-nerc_cip.cip_010-15",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_010#15"
          },
          {
           "name": "rego-package",
@@ -447258,6 +448208,81 @@
          {
           "name": "label",
           "value": "nerc_cip.cip_011#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_011"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1fd835be-f15f-54ed-b068-c1f58cc1fb1d",
+        "control-id": "nerc_cip-nerc_cip.cip_011-16",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_011#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_011"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "31a7632d-39a2-5510-a174-462177efd185",
+        "control-id": "nerc_cip-nerc_cip.cip_011-17",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_011#17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_011"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cd915b9b-2ad3-503f-933e-2d9f75020ba6",
+        "control-id": "nerc_cip-nerc_cip.cip_011-18",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_011#18"
          },
          {
           "name": "rego-package",
@@ -447733,6 +448758,81 @@
          {
           "name": "label",
           "value": "supporting"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_012"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7201d85e-c0ef-5bd4-88ca-aacbd18ca644",
+        "control-id": "nerc_cip-nerc_cip.cip_012-17",
+        "description": "Evaluated by Rego package nerc_cip.cip_012 (frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_012#17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_012"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a315e0b0-ccef-565f-837e-923a67876bf0",
+        "control-id": "nerc_cip-nerc_cip.cip_012-18",
+        "description": "Evaluated by Rego package nerc_cip.cip_012 (frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_012#18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_012"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b03438b1-7a0e-5d24-9635-997228fd89cb",
+        "control-id": "nerc_cip-nerc_cip.cip_012-19",
+        "description": "Evaluated by Rego package nerc_cip.cip_012 (frameworks/critical_infrastructure/nerc_cip/cip_012_communications.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_012#19"
          },
          {
           "name": "rego-package",
@@ -448301,6 +449401,81 @@
         ]
        },
        {
+        "uuid": "e773a74e-acb9-5c41-b271-9774e5621c35",
+        "control-id": "nerc_cip-nerc_cip.cip_013-16",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_013#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_013"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f600f70b-a555-5826-a374-8c54c8af11db",
+        "control-id": "nerc_cip-nerc_cip.cip_013-17",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_013#17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_013"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0353c4d9-c547-5da0-9784-d92a3e8e710c",
+        "control-id": "nerc_cip-nerc_cip.cip_013-18",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_013#18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_013"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "1579d792-fef7-5be3-aa83-8723fbbb0566",
         "control-id": "nerc_cip-R5",
         "description": "Evaluated by Rego package nerc_cip.cip_014 (frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego): Physical security plan not in place for one or more applicable Transmission stations",
@@ -448833,6 +450008,81 @@
          {
           "name": "label",
           "value": "station_summary"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_014"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e97c08ca-a1a2-522d-af60-c9cc0cb2c4bb",
+        "control-id": "nerc_cip-nerc_cip.cip_014-20",
+        "description": "Evaluated by Rego package nerc_cip.cip_014 (frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego): failed controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_014#20"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_014"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "23367485-8b65-5484-ad6b-1fe4d7ab6d17",
+        "control-id": "nerc_cip-nerc_cip.cip_014-21",
+        "description": "Evaluated by Rego package nerc_cip.cip_014 (frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego): not applicable controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_014#21"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_014"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2a449c0b-1feb-58a1-bd38-0d22e6498f53",
+        "control-id": "nerc_cip-nerc_cip.cip_014-22",
+        "description": "Evaluated by Rego package nerc_cip.cip_014 (frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego): not implemented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_014#22"
          },
          {
           "name": "rego-package",
@@ -465168,13 +466418,13 @@
         ]
        },
        {
-        "uuid": "2abe7af5-22d2-5e7a-8eea-f1a98950a84c",
-        "control-id": "nist_800_82-NIST-800-82-SC-8-OT",
+        "uuid": "50737594-afac-579a-8983-edf280f2e474",
+        "control-id": "nist_800_82-NIST-800-82-AC-18-OT",
         "description": "Evaluated by Rego package nist_800_82.main (frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego): Wireless access to OT networks not restricted and controlled",
         "props": [
          {
           "name": "label",
-          "value": "NIST 800-82 SC-8(OT)"
+          "value": "NIST 800-82 AC-18(OT)"
          },
          {
           "name": "rego-package",
@@ -465468,13 +466718,13 @@
         ]
        },
        {
-        "uuid": "00c6bc36-bbc9-522b-b1c8-36040e47a82e",
-        "control-id": "nist_800_82-NIST-800-82-AU-2-OT",
+        "uuid": "41cd592d-e75b-558b-8266-2fb42796a01e",
+        "control-id": "nist_800_82-NIST-800-82-SI-4-OT",
         "description": "Evaluated by Rego package nist_800_82.main (frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego): Continuous monitoring not implemented for OT network traffic",
         "props": [
          {
           "name": "label",
-          "value": "NIST 800-82 AU-2(OT)"
+          "value": "NIST 800-82 SI-4(OT)"
          },
          {
           "name": "rego-package",
@@ -465643,13 +466893,13 @@
         ]
        },
        {
-        "uuid": "088b99d9-2f62-503b-a3c7-2eca0f205d12",
-        "control-id": "nist_800_82-NIST-800-82-SR-4-OT",
+        "uuid": "3e67ddbb-166f-5743-8fda-e36804533e94",
+        "control-id": "nist_800_82-NIST-800-82-SR-11-OT",
         "description": "Evaluated by Rego package nist_800_82.main (frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego): Process not established to detect counterfeit OT hardware components",
         "props": [
          {
           "name": "label",
-          "value": "NIST 800-82 SR-4(OT)"
+          "value": "NIST 800-82 SR-11(OT)"
          },
          {
           "name": "rego-package",
@@ -545116,7 +546366,7 @@
      {
       "uuid": "31263cf4-49f2-5df1-ae57-b3f202394e29",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/pci_dss.json",
-      "description": "Controls of pci_dss evaluated by the Rego Policy Libraries (211 controls, 14 Rego modules).",
+      "description": "Controls of pci_dss evaluated by the Rego Policy Libraries (218 controls, 14 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -547103,7 +548353,7 @@
        {
         "uuid": "dad7dbbb-d702-5ac7-a60d-3f24c72e5fa2",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-9",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party acknowledgment",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): pan locations",
         "props": [
          {
           "name": "label",
@@ -547128,7 +548378,7 @@
        {
         "uuid": "525c4cc1-f048-5aa4-9089-0fcb92be4fae",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-10",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party risk",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): scope documented",
         "props": [
          {
           "name": "label",
@@ -547153,11 +548403,111 @@
        {
         "uuid": "0deafe6c-85e1-5db5-8acc-e6a1aeed08ff",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-11",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): tpsp accountability",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): service provider scope semiannual",
         "props": [
          {
           "name": "label",
           "value": "pci_dss.governance.requirement_12#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.governance.requirement_12"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/governance/requirement_12.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b52a55ad-20f3-5cce-9587-4d74b28032f3",
+        "control-id": "pci_dss-pci_dss.governance.requirement_12-12",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party acknowledgment",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.governance.requirement_12#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.governance.requirement_12"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/governance/requirement_12.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "eb65395f-913c-53dc-8aa9-3a3948f4676f",
+        "control-id": "pci_dss-pci_dss.governance.requirement_12-13",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party risk",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.governance.requirement_12#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.governance.requirement_12"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/governance/requirement_12.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9473b0e2-7b9a-5eaf-8130-e858043b27de",
+        "control-id": "pci_dss-pci_dss.governance.requirement_12-14",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): tpsp accountability",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.governance.requirement_12#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.governance.requirement_12"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/governance/requirement_12.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "df8cdb15-9f71-5029-82ac-ce2bf353c1d4",
+        "control-id": "pci_dss-pci_dss.governance.requirement_12-15",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): tpsp customer support 12 9",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.governance.requirement_12#15"
          },
          {
           "name": "rego-package",
@@ -547483,6 +548833,31 @@
          {
           "name": "label",
           "value": "pci_dss.logging_monitoring.requirement_10#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.logging_monitoring.requirement_10"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/logging_monitoring/requirement_10.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dfe56c68-e170-5213-b86b-3d4823907d7e",
+        "control-id": "pci_dss-informational_not_required",
+        "description": "Evaluated by Rego package pci_dss.logging_monitoring.requirement_10 (frameworks/financial/pci_dss/logging_monitoring/requirement_10.rego): Implemented by a Rego rule in frameworks/financial/pci_dss/logging_monitoring/requirement_10.rego (package pci_dss.logging_monitoring.requirement_10); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "informational_not_required"
          },
          {
           "name": "rego-package",
@@ -549626,13 +551001,63 @@
         ]
        },
        {
-        "uuid": "dfe56c68-e170-5213-b86b-3d4823907d7e",
-        "control-id": "pci_dss-informational_not_required",
-        "description": "Evaluated by Rego package pci_dss.secure_development.requirement_6 (frameworks/financial/pci_dss/secure_development/requirement_6.rego): Implemented by a Rego rule in frameworks/financial/pci_dss/secure_development/requirement_6.rego (package pci_dss.secure_development.requirement_6); see the rule body.",
+        "uuid": "3d1c6a42-9472-5216-a17c-b62c1539908e",
+        "control-id": "pci_dss-pci_dss.secure_development.requirement_6-16",
+        "description": "Evaluated by Rego package pci_dss.secure_development.requirement_6 (frameworks/financial/pci_dss/secure_development/requirement_6.rego): automated attack detection",
         "props": [
          {
           "name": "label",
-          "value": "informational_not_required"
+          "value": "pci_dss.secure_development.requirement_6#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.secure_development.requirement_6"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/secure_development/requirement_6.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3eb64dd5-9a20-50d0-8954-f893f926441f",
+        "control-id": "pci_dss-pci_dss.secure_development.requirement_6-17",
+        "description": "Evaluated by Rego package pci_dss.secure_development.requirement_6 (frameworks/financial/pci_dss/secure_development/requirement_6.rego): payment page scripts 6 4 3",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.secure_development.requirement_6#17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.secure_development.requirement_6"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/secure_development/requirement_6.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b70f65a7-b066-5d54-b8c6-130170af77f0",
+        "control-id": "pci_dss-pci_dss.secure_development.requirement_6-18",
+        "description": "Evaluated by Rego package pci_dss.secure_development.requirement_6 (frameworks/financial/pci_dss/secure_development/requirement_6.rego): web app pen testing 6 4 1 superseded",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.secure_development.requirement_6#18"
          },
          {
           "name": "rego-package",

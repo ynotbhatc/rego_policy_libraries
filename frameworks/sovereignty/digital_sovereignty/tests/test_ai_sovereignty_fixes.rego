@@ -131,3 +131,17 @@ test_governance_gaps_have_violations if {
 	has_control(ai.violations, "AI-015") with input as inp
 	has_control(ai.violations, "AI-016") with input as inp
 }
+
+# Validation 2026-12-25: the AI Act has numbered Articles; bias examination is Art. 10(2)(f)-(g).
+test_ai_bias_and_fairness_cite_real_articles if {
+	v := data.digital_sovereignty.ai_sovereignty.violations with input as {}
+	some a in v
+	a.control == "AI-009"
+	contains(a.description, "EU AI Act Art. 10(2)(f)-(g)")
+	some b in v
+	b.control == "AI-010"
+	contains(b.description, "EU AI Act Art. 9")
+	every x in v {
+		not contains(x.description, "§")
+	}
+}
