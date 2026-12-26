@@ -20,6 +20,15 @@ _flag_ok(r) if {
 	count(object.get(r, "violations", [])) >= 1
 }
 
+# Decision 1 (validation 2026-12-25): a report that assesses part of its standard is not compliant even with nothing
+# failed; it says so with assessed_controls below standard_total.
+_flag_ok(r) if {
+	r.compliant == false
+	r.failed_controls == 0
+	count(object.get(r, "violations", [])) == 0
+	r.assessed_controls < r.standard_total
+}
+
 _contract(r) if {
 	r.total_controls >= 0
 	r.passed_controls >= 0
