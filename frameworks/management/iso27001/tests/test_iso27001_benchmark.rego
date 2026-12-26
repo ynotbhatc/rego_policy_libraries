@@ -54,7 +54,7 @@ _report_keys := {
 	"themes", "annex_a", "iso27002", "isms_domains", "unmapped_fact_rules", "advisory_checks",
 	"advisory_checks_not_met", "advisory_evidence_findings", "advisory_evidence_finding_count",
 	"violation_count", "violations", "annex_a_compliant", "compliant_for_assessed_controls", "scope_note",
-	"clauses_not_evaluated", "assessed_controls", "not_applicable_controls", "not_applicable",
+	"clauses_not_evaluated", "assessed_controls", "annex_a_total", "failed_controls", "passed_controls", "not_applicable_controls", "not_applicable",
 }
 
 test_without_benchmark_results_the_report_is_unchanged_with_the_crosswalk_loaded if {

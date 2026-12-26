@@ -799,7 +799,9 @@ test_annex_a_has_93_controls if {
 	count(iso27001.annex_a) == 93
 	r := iso27001.compliance_report with input as {}
 	r.total_controls == 93
-	r.standard_total == 93
+	r.annex_a_total == 93
+	r.standard_total == 100 # 93 Annex A controls + the 7 ISMS clauses 4-10 (not evaluated)
+	r.assessed_controls == 93
 }
 
 test_annex_a_theme_counts_37_8_14_34 if {
@@ -1279,6 +1281,8 @@ test_val_soa_exclusion_with_justification if {
 	r := iso27001.compliance_report with input as inp
 	r.annex_a_compliant == true
 	r.not_applicable_controls == 1
+	r.passed_controls == 92
+	r.failed_controls == 0
 	r.annex_a["A.7.4"].not_applicable == true
 	m := data.iso27001.main.compliance_report with input as inp
 	m.not_applicable_controls == 1

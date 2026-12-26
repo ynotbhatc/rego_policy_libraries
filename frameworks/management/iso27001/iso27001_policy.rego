@@ -1876,6 +1876,14 @@ compliance_report := object.union(_report, _bench_report_part)
 # annex_a_compliant (= compliant_for_assessed_controls).
 clauses_not_evaluated := ["4", "5", "6", "7", "8", "9", "10"]
 
+# Annex A counts: a control is passed when satisfied, not applicable when excluded in the Statement of Applicability,
+# failed otherwise; a finding that names no control still fails at least one (the library-wide rule).
+_annex_failed := count({id | some id, _ in annex_a; not _satisfied(id); not _na(id)})
+
+annex_a_failed_controls := max([_annex_failed, min([1, count(violations)])])
+
+annex_a_passed_controls := max([0, (count(annex_a) - count(not_applicable_ids)) - annex_a_failed_controls])
+
 _report := {
 	"framework": "ISO/IEC 27001:2022",
 	"standard": "ISO/IEC 27001:2022 Annex A — information security controls (= ISO/IEC 27002:2022 clauses 5-8)",
@@ -1890,7 +1898,10 @@ _report := {
 	"not_applicable_controls": count(not_applicable_ids),
 	"not_applicable": {id: _na_raw[id] | some id in not_applicable_ids},
 	"total_controls": count(annex_a),
-	"standard_total": 93, # ISO/IEC 27001:2022 Annex A: 93 controls (37 organizational, 8 people, 14 physical, 34 technological)
+	"failed_controls": annex_a_failed_controls,
+	"passed_controls": annex_a_passed_controls,
+	"annex_a_total": 93, # ISO/IEC 27001:2022 Annex A: 93 controls (37 organizational, 8 people, 14 physical, 34 technological)
+	"standard_total": 100, # the 93 Annex A controls plus the 7 ISMS clauses 4-10, each counted as one requirement set (not evaluated)
 	"controls_satisfied": _n_satisfied,
 	"controls_fact_evaluated": count(fact_checks),
 	"controls_attested": count(annex_a) - count(fact_checks),
