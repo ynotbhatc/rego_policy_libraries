@@ -536,3 +536,85 @@ violations contains "7.2.10: not met — no passwords must be stored in /etc/gro
 	e_7_2_10
 	not p_7_2_10
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_7_2_1 := "evidence_missing" if {
+	not e_7_2_1
+} else := "pass" if {
+	p_7_2_1
+} else := "fail"
+
+s_7_2_2 := "evidence_missing" if {
+	not e_7_2_2
+} else := "pass" if {
+	p_7_2_2
+} else := "fail"
+
+s_7_2_3 := "evidence_missing" if {
+	not e_7_2_3
+} else := "pass" if {
+	p_7_2_3
+} else := "fail"
+
+s_7_2_4 := "evidence_missing" if {
+	not e_7_2_4
+} else := "pass" if {
+	p_7_2_4
+} else := "fail"
+
+s_7_2_5 := "evidence_missing" if {
+	not e_7_2_5
+} else := "pass" if {
+	p_7_2_5
+} else := "fail"
+
+s_7_2_6 := "evidence_missing" if {
+	not e_7_2_6
+} else := "pass" if {
+	p_7_2_6
+} else := "fail"
+
+s_7_2_7 := "evidence_missing" if {
+	not e_7_2_7
+} else := "pass" if {
+	p_7_2_7
+} else := "fail"
+
+s_7_2_8 := "evidence_missing" if {
+	not e_7_2_8
+} else := "fail" if {
+	count(x_7_2_8) > 0
+} else := "pass" if {
+	p_7_2_8
+} else := "fail"
+
+s_7_2_9 := "evidence_missing" if {
+	not e_7_2_9
+} else := "fail" if {
+	count(x_7_2_9) > 0
+} else := "pass" if {
+	p_7_2_9
+} else := "fail"
+
+s_7_2_10 := "evidence_missing" if {
+	not e_7_2_10
+} else := "pass" if {
+	p_7_2_10
+} else := "fail"
+
+control_status := {
+	"7.2.1": s_7_2_1,
+	"7.2.2": s_7_2_2,
+	"7.2.3": s_7_2_3,
+	"7.2.4": s_7_2_4,
+	"7.2.5": s_7_2_5,
+	"7.2.6": s_7_2_6,
+	"7.2.7": s_7_2_7,
+	"7.2.8": s_7_2_8,
+	"7.2.9": s_7_2_9,
+	"7.2.10": s_7_2_10,
+}

@@ -8,6 +8,45 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — per-control results for CIS Ubuntu 22.04 / 24.04 / 26.04, Amazon Linux 2023, Debian 12 / 13 and SUSE 16
+
+`<key>.main.compliance_report` of these seven modules now carries `control_results` (one row per recommendation of
+the benchmark, natural id order: `id`, `status`, `basis`, `in_scope`, `profile`, `evidence`, `findings`) and
+`control_result_counts`, the contract the RHEL 8/9 and Rocky 8/9 modules already return. Status is `pass`, `fail`,
+`evidence_missing`, `not_attested` or `not_applicable` (outside the selected profile).
+
+| Module (entrypoint) | Rows |
+|---|---|
+| `cis_ubuntu_22_04.main` (key `cis_ubuntu_2204`) | 306 |
+| `cis_ubuntu_24_04.main` (key `cis_ubuntu_2404`) | 332 |
+| `cis_ubuntu_26_04.main` | 350 |
+| `cis_amazon_linux_2023.main` | 243 |
+| `cis_debian_12.main` | 331 |
+| `cis_debian_13.main` | 350 |
+| `cis_suse16.main` | 336 |
+
+- **Same predicates:** each section package gains `s_<id>`, read from the `e_<id>` / `p_<id>` / `x_<id>` rules its
+  violations are built from (`evidence_missing` when the facts were not collected, `fail` when an evidence-invalid
+  finding stands or the requirement is not met, `pass` only when it is met; Manual: `pass` when attested, else
+  `not_attested`), and a `control_status` map. No benchmark text is emitted: ids, profile names and input paths.
+- **Generated:** `tools/cis_generators/linux_control_results.py`, used by `gen_ubuntu_26_04.py` (and so by the 24.04,
+  22.04, Debian 12 and Debian 13 generators), `gen_suse_16.py` and `gen_amazon_linux_2023.py`. The modules were
+  regenerated from the workbooks; no line of an existing policy file changed.
+- **Tests:** a generated `tests/test_<pkg>_control_results.rego` per module holds the list to the benchmark's ids (no
+  id missing or repeated), in-scope rows = `total_controls`, failing rows = `failed_controls`, the failing rows = the
+  ids the violations cite (on the test inputs also with the matching kind; one exception by design: SUSE 16's 4.1.4
+  with one zone failing and another missing facts is `fail` with both findings, as in RHEL 9), each row's `findings`
+  = the violations that cite it, no `pass` on
+  empty input or with no facts at any profile, every row `pass` on the module's all-pass fixture, and every status on
+  a mixed input (including an evidence-invalid umask). With the profile lost, the PROFILE NOT SELECTED finding stays
+  the one failed control beside the rows (`total_controls` = rows + 1), as before.
+- **Additive:** existing report fields keep their values. The only existing tests touched are the smoke tests that pin
+  the report's key set, which now name the two new keys.
+- **Not yet:** CIS Ubuntu 20.04, Debian 11 and RHEL 10 are hand-written (20.04 and Debian 11 use an earlier numbering,
+  RHEL 10 is a 25-check subset of a draft) and have no per-recommendation evidence/pass predicates to read a status
+  from; they need a generator run from the workbook first. The deprecated `cis.amazon_linux_2023` view does not carry
+  the list; query `cis_amazon_linux_2023.main`.
+
 ### Changed — read first: NIST 800-53 -1 controls and ODP periods, SSDF task keys, ISO 27001 and COBIT partial coverage (validation 2026-12-25, mediums: federal and management)
 
 **Facts no longer read** (callers lose them silently; send the replacement):

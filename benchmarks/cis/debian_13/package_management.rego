@@ -699,3 +699,133 @@ p_1_2_2_1 if {
 }
 
 violations contains "1.2.2.1: manual review not attested — set attest.updates_installed to true once reviewed (updates, patches, and additional security software must be present)" if not p_1_2_2_1
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_1_2_1_1 := "pass" if {
+	p_1_2_1_1
+} else := "not_attested"
+
+s_1_2_1_2 := "evidence_missing" if {
+	not e_1_2_1_2
+} else := "pass" if {
+	p_1_2_1_2
+} else := "fail"
+
+s_1_2_1_3 := "evidence_missing" if {
+	not e_1_2_1_3
+} else := "fail" if {
+	count(x_1_2_1_3) > 0
+} else := "pass" if {
+	p_1_2_1_3
+} else := "fail"
+
+s_1_2_1_4 := "evidence_missing" if {
+	not e_1_2_1_4
+} else := "fail" if {
+	count(x_1_2_1_4) > 0
+} else := "pass" if {
+	p_1_2_1_4
+} else := "fail"
+
+s_1_2_1_5 := "evidence_missing" if {
+	not e_1_2_1_5
+} else := "fail" if {
+	count(x_1_2_1_5) > 0
+} else := "pass" if {
+	p_1_2_1_5
+} else := "fail"
+
+s_1_2_1_6 := "evidence_missing" if {
+	not e_1_2_1_6
+} else := "fail" if {
+	count(x_1_2_1_6) > 0
+} else := "pass" if {
+	p_1_2_1_6
+} else := "fail"
+
+s_1_2_1_7 := "evidence_missing" if {
+	not e_1_2_1_7
+} else := "fail" if {
+	count(x_1_2_1_7) > 0
+} else := "pass" if {
+	p_1_2_1_7
+} else := "fail"
+
+s_1_2_1_8 := "evidence_missing" if {
+	not e_1_2_1_8
+} else := "fail" if {
+	count(x_1_2_1_8) > 0
+} else := "pass" if {
+	p_1_2_1_8
+} else := "fail"
+
+s_1_2_1_9 := "evidence_missing" if {
+	not e_1_2_1_9
+} else := "fail" if {
+	count(x_1_2_1_9) > 0
+} else := "pass" if {
+	p_1_2_1_9
+} else := "fail"
+
+s_1_2_1_10 := "evidence_missing" if {
+	not e_1_2_1_10
+} else := "pass" if {
+	p_1_2_1_10
+} else := "fail"
+
+s_1_2_1_11 := "evidence_missing" if {
+	not e_1_2_1_11
+} else := "pass" if {
+	p_1_2_1_11
+} else := "fail"
+
+s_1_2_1_12 := "evidence_missing" if {
+	not e_1_2_1_12
+} else := "pass" if {
+	p_1_2_1_12
+} else := "fail"
+
+s_1_2_1_13 := "evidence_missing" if {
+	not e_1_2_1_13
+} else := "pass" if {
+	p_1_2_1_13
+} else := "fail"
+
+s_1_2_1_14 := "evidence_missing" if {
+	not e_1_2_1_14
+} else := "pass" if {
+	p_1_2_1_14
+} else := "fail"
+
+s_1_2_1_15 := "evidence_missing" if {
+	not e_1_2_1_15
+} else := "pass" if {
+	p_1_2_1_15
+} else := "fail"
+
+s_1_2_2_1 := "pass" if {
+	p_1_2_2_1
+} else := "not_attested"
+
+control_status := {
+	"1.2.1.1": s_1_2_1_1,
+	"1.2.1.2": s_1_2_1_2,
+	"1.2.1.3": s_1_2_1_3,
+	"1.2.1.4": s_1_2_1_4,
+	"1.2.1.5": s_1_2_1_5,
+	"1.2.1.6": s_1_2_1_6,
+	"1.2.1.7": s_1_2_1_7,
+	"1.2.1.8": s_1_2_1_8,
+	"1.2.1.9": s_1_2_1_9,
+	"1.2.1.10": s_1_2_1_10,
+	"1.2.1.11": s_1_2_1_11,
+	"1.2.1.12": s_1_2_1_12,
+	"1.2.1.13": s_1_2_1_13,
+	"1.2.1.14": s_1_2_1_14,
+	"1.2.1.15": s_1_2_1_15,
+	"1.2.2.1": s_1_2_2_1,
+}

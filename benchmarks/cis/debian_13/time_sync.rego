@@ -459,3 +459,53 @@ violations contains "2.3.3.3: not met — chrony must be turned on and running" 
 	e_2_3_3_3
 	not p_2_3_3_3
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_2_3_1_1 := "evidence_missing" if {
+	not e_2_3_1_1
+} else := "pass" if {
+	p_2_3_1_1
+} else := "fail"
+
+s_2_3_2_1 := "evidence_missing" if {
+	not e_2_3_2_1
+} else := "pass" if {
+	p_2_3_2_1
+} else := "fail"
+
+s_2_3_2_2 := "evidence_missing" if {
+	not e_2_3_2_2
+} else := "pass" if {
+	p_2_3_2_2
+} else := "fail"
+
+s_2_3_3_1 := "evidence_missing" if {
+	not e_2_3_3_1
+} else := "pass" if {
+	p_2_3_3_1
+} else := "fail"
+
+s_2_3_3_2 := "evidence_missing" if {
+	not e_2_3_3_2
+} else := "pass" if {
+	p_2_3_3_2
+} else := "fail"
+
+s_2_3_3_3 := "evidence_missing" if {
+	not e_2_3_3_3
+} else := "pass" if {
+	p_2_3_3_3
+} else := "fail"
+
+control_status := {
+	"2.3.1.1": s_2_3_1_1,
+	"2.3.2.1": s_2_3_2_1,
+	"2.3.2.2": s_2_3_2_2,
+	"2.3.3.1": s_2_3_3_1,
+	"2.3.3.2": s_2_3_3_2,
+	"2.3.3.3": s_2_3_3_3,
+}

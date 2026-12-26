@@ -516,3 +516,69 @@ violations contains "1.5.4: not met — core dump backtraces must be turned off"
 	e_1_5_4
 	not p_1_5_4
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_1_3_1 := "evidence_missing" if {
+	not e_1_3_1
+} else := "pass" if {
+	p_1_3_1
+} else := "fail"
+
+s_1_3_2 := "evidence_missing" if {
+	not e_1_3_2
+} else := "pass" if {
+	p_1_3_2
+} else := "fail"
+
+s_1_3_3 := "evidence_missing" if {
+	not e_1_3_3
+} else := "pass" if {
+	p_1_3_3
+} else := "fail"
+
+s_1_4_1 := "evidence_missing" if {
+	not e_1_4_1
+} else := "fail" if {
+	count(x_1_4_1) > 0
+} else := "pass" if {
+	p_1_4_1
+} else := "fail"
+
+s_1_5_1 := "evidence_missing" if {
+	not e_1_5_1
+} else := "pass" if {
+	p_1_5_1
+} else := "fail"
+
+s_1_5_2 := "evidence_missing" if {
+	not e_1_5_2
+} else := "pass" if {
+	p_1_5_2
+} else := "fail"
+
+s_1_5_3 := "evidence_missing" if {
+	not e_1_5_3
+} else := "pass" if {
+	p_1_5_3
+} else := "fail"
+
+s_1_5_4 := "evidence_missing" if {
+	not e_1_5_4
+} else := "pass" if {
+	p_1_5_4
+} else := "fail"
+
+control_status := {
+	"1.3.1": s_1_3_1,
+	"1.3.2": s_1_3_2,
+	"1.3.3": s_1_3_3,
+	"1.4.1": s_1_4_1,
+	"1.5.1": s_1_5_1,
+	"1.5.2": s_1_5_2,
+	"1.5.3": s_1_5_3,
+	"1.5.4": s_1_5_4,
+}
