@@ -2,61 +2,116 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/iso27001/schema.json",
  "title": "Input facts for iso27001",
- "description": "Input paths referenced in the sources of frameworks/management/iso27001/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/management/iso27001/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "iso27001",
  "x-entrypoint": "data.iso27001.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/management/iso27001/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.iso27001_system_acquisition_maintenance_report_test.green_outsourced",
  "type": "object",
  "properties": {
   "acceptance_testing": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "criteria_defined": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "documentation_complete": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "formal_sign_off": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "security_criteria_included": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "stakeholders_signed_off": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "access_control": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "access_rules": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "defined": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "enforced": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "communicated": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -64,168 +119,393 @@
   },
   "access_removal": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "automated_process": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "immediate_termination": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "role_change_adjustment": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "verification_required": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "access_review": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "documented_results": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "frequency_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      120
+     ]
     },
     "management_approval": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "regular_schedule": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "remediation_tracked": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "admin_logging": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "configuration_changes_logged": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "logs_reviewed_regularly": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "privileged_commands_logged": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "root_access_logged": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "service_account_activity_logged": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "sudo_usage_logged": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "api": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "certificate_pinning": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "payload_encryption": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "tls_required": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "token_encryption": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "audit_controls": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "audit_access_restricted": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "audit_tools_protected": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "logging": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "audit_activities_logged": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "audit_log_protected": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "production_disruption_minimized": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "requirements_agreed": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "scheduling": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "maintenance_window_preferred": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "planned_in_advance": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "stakeholders_notified": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "scope_controlled": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "authentication": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "mfa": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "required_for_admin": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "required_for_remote": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "password_policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "complexity_required": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "expiry_enabled": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "history_count": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        12
+       ]
       },
       "lockout_enabled": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "min_length": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        8
+       ]
       }
      }
     },
     "secrets": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_controlled": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "encrypted_storage": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regular_rotation": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "secure_transmission": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -233,96 +513,215 @@
   },
   "backup": {
    "description": "Read in cryptography.rego, operations_security.rego.",
+   "type": "object",
    "properties": {
     "coverage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "application_data": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "configuration_files": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "critical_systems": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "databases": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "encryption": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "integrity_verification": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "key_escrow": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "separate_keys": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "frequency": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "daily_incremental": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "weekly_full": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regularly_tested": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "retention": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "defined": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "minimum_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
       }
      }
     },
     "security": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_controlled": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "encrypted": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "integrity_verified": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "offsite_copy": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "testing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "frequency_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        90
+       ]
+      },
       "restore_tests_performed": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -330,107 +729,243 @@
   },
   "capacity_management": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "alerts_configured": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "forecasting_performed": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "monitoring_enabled": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "resources": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "cpu_monitored": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "memory_monitored": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "network_monitored": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "storage_monitored": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "thresholds_defined": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "tuning_performed": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "certificates": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "lifecycle": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "automated_renewal": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "expiry_monitoring": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "secure_generation": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "regular_renewal": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "revocation_checking": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "secure_storage": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "trusted_ca_only": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "change_control": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "approval_required": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "documentation_required": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "formal_process": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "impact_assessment": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "post_change_review": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rollback_plan": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "testing_required": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "version_control": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "all_changes_tracked": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "branch_protection": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "mandatory": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -438,92 +973,203 @@
   },
   "change_management": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "approval_required": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "cab": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "exists": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regular_meetings": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_represented": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "documentation_required": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "emergency": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "defined": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "post_implementation_review": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "formal_process": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "impact_assessment": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rollback_procedures": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "testing_required": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "cicd": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "access_controlled": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "artifact_signing": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "container_scanning": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "gates": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approval_required_for_production": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "quality_checks_required": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_scan_required": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "infrastructure_as_code_scanning": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "pipeline_as_code": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "secrets_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "no_plaintext_secrets": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "vault_used": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -531,67 +1177,189 @@
   },
   "clock_sync": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "all_systems_synchronized": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "authoritative_source": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "drift_monitored": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "max_drift_seconds": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
     },
     "ntp_configured": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "cryptography": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "algorithms_in_use": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES"
+      ]
+     },
+     "examples": [
+      [
+       "AES"
+      ]
+     ]
     },
     "approved_algorithms": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES"
+      ]
+     },
+     "examples": [
+      [
+       "AES"
+      ]
+     ]
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "approved_algorithms": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "AES"
+        ]
+       },
+       "examples": [
+        [
+         "AES"
+        ]
+       ]
       },
       "communicated": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "encryption_requirements": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "key_management_addressed": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regularly_reviewed": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "quantum_resistance": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "assessment_completed": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "migration_plan": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "timeline_defined": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -599,32 +1367,65 @@
   },
   "database": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "connections": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "certificate_validation": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "ssl_required": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "encryption": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "at_rest": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "in_transit": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "key_rotation": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "transparent_encryption": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -632,36 +1433,83 @@
   },
   "dev_environment": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "access_restricted": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "code_repository_protected": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "secrets_management_implemented": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "security_controls_applied": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "separated_from_production": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "workstations": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "antivirus_deployed": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "full_disk_encryption": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "patching_current": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "screen_lock_configured": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -669,41 +1517,89 @@
   },
   "development": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "communicated": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "covers": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "coding_standards": {
-         "description": "Read in system_acquisition_maintenance.rego."
+         "description": "Read in system_acquisition_maintenance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "peer_code_review": {
-         "description": "Read in system_acquisition_maintenance.rego."
+         "description": "Read in system_acquisition_maintenance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "secure_coding_guidelines": {
-         "description": "Read in system_acquisition_maintenance.rego."
+         "description": "Read in system_acquisition_maintenance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_training": {
-         "description": "Read in system_acquisition_maintenance.rego."
+         "description": "Read in system_acquisition_maintenance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "vulnerability_testing": {
-         "description": "Read in system_acquisition_maintenance.rego."
+         "description": "Read in system_acquisition_maintenance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "documented": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "enforced": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -711,96 +1607,199 @@
   },
   "digital_signatures": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "code_signing": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "document_signing": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "non_repudiation": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "timestamp_verification": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "dns_security": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "dnssec_enabled": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "internal_external_separated": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "monitoring_enabled": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "recursive_queries_restricted": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "response_rate_limiting": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "electronic_messaging": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "anti_malware": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "attachment_filtering": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "email_scanning": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "anti_spam": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "authentication": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "dkim_enabled": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "dmarc_configured": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "spf_configured": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "dlp": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "sensitive_data_blocked": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "encryption": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "emails_encrypted": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "sensitive_content_protected": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -808,57 +1807,117 @@
   },
   "encryption": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "application_data": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "configuration_files": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "sensitive_fields": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "data_at_rest": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "key_management_integrated": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "strong_algorithms": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "data_in_transit": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "certificate_validation": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "minimum_tls_version": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "1.3"
+       ]
       },
       "perfect_forward_secrecy": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "tls_enforced": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "filesystem": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "full_disk_encryption": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "secure_boot": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -866,24 +1925,55 @@
   },
   "environments": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "access_controls_different": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "compilers_restricted_in_production": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "data_not_copied_without_authorization": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "development_separated": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "production_separated": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "testing_separated": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
@@ -892,59 +1982,133 @@
   },
   "hsm": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "available": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "cryptographic_operations": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "fips_140_2_level": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
     },
     "key_generation": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "key_storage": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "tamper_protection": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "information_transfer": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "agreements": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "classification_labeling_required": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "formal_agreements_required": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "responsibilities_defined": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_requirements_defined": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "third_party": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "audit_rights_reserved": {
-         "description": "Read in communications_security.rego."
+         "description": "Read in communications_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "breach_notification_required": {
-         "description": "Read in communications_security.rego."
+         "description": "Read in communications_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "data_handling_procedures": {
-         "description": "Read in communications_security.rego."
+         "description": "Read in communications_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "nda_required": {
-         "description": "Read in communications_security.rego."
+         "description": "Read in communications_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -952,35 +2116,77 @@
     },
     "controls": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "data_classification_applied": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "encryption_required": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "integrity_checking": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unauthorized_interception_prevented": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "acceptable_use_defined": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "approved": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "communicated": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -988,18 +2194,908 @@
   },
   "iso27001": {
    "description": "Read in access_control.rego, communications_security.rego, cryptography.rego, iso27001_policy.rego and 2 more.",
+   "type": "object",
    "properties": {
     "annex_a": {
-     "description": "Read in iso27001_policy.rego."
+     "description": "Read in iso27001_policy.rego.",
+     "type": "object",
+     "properties": {
+      "A.5.1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.11": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.12": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.13": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.14": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.15": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.16": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.17": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.18": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.19": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.20": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.21": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.22": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.23": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.24": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.25": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.26": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.27": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.28": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.29": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.30": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.31": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.32": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.33": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.34": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.35": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.36": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.37": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.6": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.7": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.8": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.5.9": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.6": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.7": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.6.8": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.11": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.12": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.13": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.14": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.6": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.7": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.8": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.7.9": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.11": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.12": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.13": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.14": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.15": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.16": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.17": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.18": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.19": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.20": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.21": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.22": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.23": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.24": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.25": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.26": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.27": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.28": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.29": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.30": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.31": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.32": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.33": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.34": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.6": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.7": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.8": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "A.8.9": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "not_applicable": {
      "description": "Read in iso27001_policy.rego."
     },
     "org_defined": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "access_review_interval_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        120
+       ]
+      },
+      "antivirus_max_signature_age_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        3
+       ]
+      },
+      "antivirus_min_coverage_percentage": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        95
+       ]
+      },
+      "backup_retention_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
+      },
+      "backup_test_interval_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        90
+       ]
+      },
+      "critical_patch_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        7
+       ]
+      },
+      "event_log_retention_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        90
+       ]
+      },
+      "high_patch_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
+      },
+      "max_clock_drift_seconds": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "max_failed_logon_attempts": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        5
+       ]
+      },
       "max_key_lifetime_days": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
+      },
+      "network_log_retention_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        90
+       ]
+      },
+      "password_history_count": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        12
+       ]
+      },
+      "password_min_length": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        8
+       ]
+      },
+      "penetration_test_interval_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
+      },
+      "remote_idle_timeout_minutes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
+      },
+      "session_timeout_minutes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
+      },
+      "vulnerability_scan_interval_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
       }
      },
      "additionalProperties": {
@@ -1011,100 +3107,235 @@
   },
   "key_management": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "destruction": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "audit_logged": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "documented_process": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "secure_deletion": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "verification_required": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "distribution": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authentication_required": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "encrypted_channels": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "integrity_protected": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "generation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved_algorithms": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented_process": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "random_source_secure": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "sufficient_entropy": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "key_specifications": {
-     "description": "Read in cryptography.rego."
+     "description": "Read in cryptography.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES"
+      ]
+     },
+     "examples": [
+      [
+       "AES"
+      ]
+     ]
     },
     "rotation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "automated_process": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "emergency_procedures": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "max_lifetime_days": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       },
       "regular_schedule": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "storage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_controlled": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "audit_logged": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "backup_encrypted": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "hardware_security_modules": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "usage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_restricted": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "audit_logged": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "purpose_specific": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1112,75 +3343,173 @@
   },
   "log_protection": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "access_restricted": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "backup_enabled": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "centralized_storage": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "deletion_prevention": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "encryption_enabled": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "siem_integrated": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "logging": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "events": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authentication_attempts": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "exceptions": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "faults": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "privileged_operations": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_events": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "system_access": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "user_activities": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "integrity": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "checksum_verification": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "immutable_storage": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "tamper_protection": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "retention": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "minimum_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        90
+       ]
       }
      }
     }
@@ -1188,140 +3517,341 @@
   },
   "logon": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "authentication_required": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "failed_attempt_lockout": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "max_failed_attempts": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
     },
     "session_timeout_configured": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "session_timeout_minutes": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      30
+     ]
     },
     "user_identification_required": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "warning_message_displayed": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "malware_protection": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "antivirus": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "coverage_percentage": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        95
+       ]
+      },
       "deployed": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "real_time_enabled": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "scheduled_scans": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "signature_age_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        3
+       ]
       },
       "signatures_current": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "application_whitelisting": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "email_scanning": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "phishing_training": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "removable_media_scanning": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "user_awareness_training": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "web_filtering": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "nda": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "enforcement": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "expiry_tracked": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "records_maintained": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "renewal_process": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "legally_reviewed": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "regularly_reviewed": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "required_for_contractors": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "required_for_partners": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "required_for_staff": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "signed_before_access": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "network": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "https": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enforced": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "hsts_enabled": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "secure_cookies": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "ssh": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "key_based_auth": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "protocol_version": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
       },
       "strong_ciphers": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "vpn": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "certificate_based": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "strong_encryption": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1329,70 +3859,167 @@
   },
   "network_management": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "change_management_applied": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "configuration_backups": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "management_access_restricted": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "management_vlan_separate": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "out_of_band_management": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "snmp_v3_only": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "network_monitoring": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "alert_thresholds_configured": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "anomaly_detection": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "ids_ips_deployed": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "log_retention_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      90
+     ]
     },
     "siem_integrated": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "traffic_analysis": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "network_security": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "controls": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_control_lists": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "firewalls_deployed": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "intrusion_detection": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "network_monitoring": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "policy_documented": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "responsibility_assigned": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1400,72 +4027,157 @@
   },
   "network_segregation": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "dmz_implemented": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "internal_external_separated": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "perimeter": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "egress_filtering": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "firewall_rules_documented": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "ingress_filtering": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "vlans_configured": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "wireless": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "corporate_separate": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "guest_network_isolated": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "zones_defined": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "network_services": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "managed_security_services": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "security_features_identified": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "service_agreements_documented": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "service_levels_monitored": {
-     "description": "Read in communications_security.rego."
+     "description": "Read in communications_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "third_party": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "compliance_monitored": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "contracts_include_security": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_requirements_defined": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1473,161 +4185,343 @@
   },
   "operational_procedures": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "accessible_to_staff": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "approved": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "covers": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "backup_procedures": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "error_handling": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "escalation_paths": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "incident_management": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "system_startup_shutdown": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "documented": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "regularly_reviewed": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "version_controlled": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "os_change_review": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "applications_tested_after_os_change": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "change_management_notified": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "compatibility_verified": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "procedure_defined": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "security_posture_validated": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "outsourced_development": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "background_checks": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "developers": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "code_review": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "performed": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_focused": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "contracts": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "audit_rights": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "code_ownership_defined": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "escrow_arrangements": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_requirements": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "ip_protection": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "used": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "password_system": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "centralized_management": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "change_notification": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "policy_enforcement": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "secure_storage": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "temporary_passwords_controlled": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "pki": {
    "description": "Read in cryptography.rego.",
+   "type": "object",
    "properties": {
     "certificate_authority": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "audited": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "trusted": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "certificate_policies": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "certificate_revocation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "crl_available": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "ocsp_enabled": {
-       "description": "Read in cryptography.rego."
+       "description": "Read in cryptography.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1635,96 +4529,202 @@
   },
   "privileged_access": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "allocation_restricted": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "monitoring_enabled": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "multi_factor_auth": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "regular_review": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "shared_accounts": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
     }
    }
   },
   "privileged_utilities": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "approval_required": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "logging_enabled": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "monitoring_active": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "restricted_access": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "public_services": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "authentication": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "multi_factor_enabled": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "strong_auth_required": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "encryption": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "minimum_tls_version": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "1.3"
+       ]
       },
       "tls_enforced": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "fraud_prevention": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "controls_implemented": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "input_validation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "parameterized_queries": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "sanitization": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "integrity": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "message_signing": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "transaction_verification": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1732,46 +4732,103 @@
   },
   "remote_access": {
    "description": "Read in communications_security.rego.",
+   "type": "object",
    "properties": {
     "endpoints": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "antivirus_required": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "compliance_check": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "patch_level_verified": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "sessions": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "activity_monitored": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "idle_timeout_minutes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
       },
       "logging_enabled": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "vpn": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "multi_factor_auth": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "required": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "session_timeout_configured": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "strong_encryption": {
-       "description": "Read in communications_security.rego."
+       "description": "Read in communications_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1782,120 +4839,277 @@
   },
   "sca": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "enabled": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "known_vulnerabilities_flagged": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "license_compliance_checked": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "policy_enforcement": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "sbom_generated": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "secure_engineering": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "authentication_centralized": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "defense_in_depth": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "fail_secure": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "input_validation_implemented": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "least_privilege": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "output_encoding_implemented": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "owasp_top10_mitigated": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "security_architecture_review": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "separation_of_duties": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "session_management_secure": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "threat_modeling": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "security_testing": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "dast": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "dependency_scanning": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "blocking_on_critical": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "enabled": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "penetration_testing": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "frequency_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       }
      }
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "defined": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "sast": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "integrated_in_pipeline": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "types": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "integration_testing": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "penetration_testing": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "static_analysis": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unit_testing": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "vulnerability_scanning": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1903,38 +5117,81 @@
   },
   "software_control": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "installation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "admin_rights_required": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "approval_process": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "approved_software_list": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "policy_defined": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unauthorized_installation_prevented": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "inventory": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "maintained": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regularly_reviewed": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unauthorized_software_detected": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -1942,112 +5199,249 @@
   },
   "software_packages": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "modification_restricted": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "modifications_documented": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "modifications_tested": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "vendor_notification_when_modified": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "vendor_packages_preferred": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "software_restriction": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "application_whitelisting": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "code_signing_required": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "exceptions_documented": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "standard_builds_enforced": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "unapproved_software_blocked": {
-     "description": "Read in operations_security.rego."
+     "description": "Read in operations_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "source_code": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "access_restricted": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "audit_trail": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "backup_protected": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "change_approval": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "version_control": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "system_access": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "data_classification_enforced": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "need_to_know": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "role_based_control": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "segregation_of_duties": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "system_requirements": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "categorization": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "data_classification_considered": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regulatory_requirements_mapped": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "risk_assessment_performed": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "security_requirements": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "included_in_specifications": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "reviewed_before_procurement": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "stakeholders_approved": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -2055,9 +5449,11 @@
   },
   "test_data": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "access_controls": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "restricted": {
        "description": "Read in system_acquisition_maintenance.rego."
@@ -2066,6 +5462,7 @@
     },
     "anonymization": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "applied": {
        "description": "Read in system_acquisition_maintenance.rego."
@@ -2080,6 +5477,7 @@
     },
     "authorization": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "formal_approval": {
        "description": "Read in system_acquisition_maintenance.rego."
@@ -2088,6 +5486,7 @@
     },
     "deletion": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "post_test_deletion": {
        "description": "Read in system_acquisition_maintenance.rego."
@@ -2096,14 +5495,21 @@
     },
     "generators": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved_tools": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "logging": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_logged": {
        "description": "Read in system_acquisition_maintenance.rego."
@@ -2111,19 +5517,40 @@
      }
     },
     "production_data_not_used_for_testing": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "production_data_used": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "synthetic_data": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "available": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "realistic_for_testing": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -2131,128 +5558,304 @@
   },
   "transactions": {
    "description": "Read in system_acquisition_maintenance.rego.",
+   "type": "object",
    "properties": {
     "audit_trail": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "confidentiality_protected": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "error_handling_secure": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "integrity_verification": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "non_repudiation": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "routing_security": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "timeout_configured": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "user_management": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "provisioning": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approval_required": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "automated_tools": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "least_privilege": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "role_based": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "registration": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authorization_required": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "formal_process": {
-       "description": "Read in access_control.rego."
+       "description": "Read in access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "unauthorized_users": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
     }
    }
   },
   "user_responsibilities": {
    "description": "Read in access_control.rego.",
+   "type": "object",
    "properties": {
     "clear_desk_policy": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "password_protection": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "training_completed": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "unattended_sessions": {
-     "description": "Read in access_control.rego."
+     "description": "Read in access_control.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "vulnerability_management": {
    "description": "Read in operations_security.rego.",
+   "type": "object",
    "properties": {
     "patching": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "automated_where_possible": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "critical_patch_sla_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        7
+       ]
+      },
+      "high_patch_sla_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
       },
       "policy_defined": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "testing_required": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "scanning": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authenticated_scans": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "covers_all_systems": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "frequency_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
       },
       "regular_scans": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "tracking": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "management_reporting": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "remediation_tracked": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "risk_register": {
-       "description": "Read in operations_security.rego."
+       "description": "Read in operations_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -2282,6 +5885,7 @@
   "access_removal.verification_required",
   "access_review",
   "access_review.documented_results",
+  "access_review.frequency_days",
   "access_review.management_approval",
   "access_review.regular_schedule",
   "access_review.remediation_tracked",
@@ -2318,7 +5922,9 @@
   "authentication.password_policy",
   "authentication.password_policy.complexity_required",
   "authentication.password_policy.expiry_enabled",
+  "authentication.password_policy.history_count",
   "authentication.password_policy.lockout_enabled",
+  "authentication.password_policy.min_length",
   "authentication.secrets",
   "authentication.secrets.access_controlled",
   "authentication.secrets.encrypted_storage",
@@ -2344,12 +5950,14 @@
   "backup.policy.regularly_tested",
   "backup.retention",
   "backup.retention.defined",
+  "backup.retention.minimum_days",
   "backup.security",
   "backup.security.access_controlled",
   "backup.security.encrypted",
   "backup.security.integrity_verified",
   "backup.security.offsite_copy",
   "backup.testing",
+  "backup.testing.frequency_days",
   "backup.testing.restore_tests_performed",
   "capacity_management",
   "capacity_management.alerts_configured",
@@ -2414,6 +6022,7 @@
   "clock_sync.all_systems_synchronized",
   "clock_sync.authoritative_source",
   "clock_sync.drift_monitored",
+  "clock_sync.max_drift_seconds",
   "clock_sync.ntp_configured",
   "cryptography",
   "cryptography.algorithms_in_use",
@@ -2543,11 +6152,122 @@
   "information_transfer.policy.documented",
   "iso27001",
   "iso27001.annex_a",
+  "iso27001.annex_a[\"A.5.1\"]",
+  "iso27001.annex_a[\"A.5.10\"]",
+  "iso27001.annex_a[\"A.5.11\"]",
+  "iso27001.annex_a[\"A.5.12\"]",
+  "iso27001.annex_a[\"A.5.13\"]",
+  "iso27001.annex_a[\"A.5.14\"]",
+  "iso27001.annex_a[\"A.5.15\"]",
+  "iso27001.annex_a[\"A.5.16\"]",
+  "iso27001.annex_a[\"A.5.17\"]",
+  "iso27001.annex_a[\"A.5.18\"]",
+  "iso27001.annex_a[\"A.5.19\"]",
+  "iso27001.annex_a[\"A.5.2\"]",
+  "iso27001.annex_a[\"A.5.20\"]",
+  "iso27001.annex_a[\"A.5.21\"]",
+  "iso27001.annex_a[\"A.5.22\"]",
+  "iso27001.annex_a[\"A.5.23\"]",
+  "iso27001.annex_a[\"A.5.24\"]",
+  "iso27001.annex_a[\"A.5.25\"]",
+  "iso27001.annex_a[\"A.5.26\"]",
+  "iso27001.annex_a[\"A.5.27\"]",
+  "iso27001.annex_a[\"A.5.28\"]",
+  "iso27001.annex_a[\"A.5.29\"]",
+  "iso27001.annex_a[\"A.5.3\"]",
+  "iso27001.annex_a[\"A.5.30\"]",
+  "iso27001.annex_a[\"A.5.31\"]",
+  "iso27001.annex_a[\"A.5.32\"]",
+  "iso27001.annex_a[\"A.5.33\"]",
+  "iso27001.annex_a[\"A.5.34\"]",
+  "iso27001.annex_a[\"A.5.35\"]",
+  "iso27001.annex_a[\"A.5.36\"]",
+  "iso27001.annex_a[\"A.5.37\"]",
+  "iso27001.annex_a[\"A.5.4\"]",
+  "iso27001.annex_a[\"A.5.5\"]",
+  "iso27001.annex_a[\"A.5.6\"]",
+  "iso27001.annex_a[\"A.5.7\"]",
+  "iso27001.annex_a[\"A.5.8\"]",
+  "iso27001.annex_a[\"A.5.9\"]",
+  "iso27001.annex_a[\"A.6.1\"]",
+  "iso27001.annex_a[\"A.6.2\"]",
+  "iso27001.annex_a[\"A.6.3\"]",
+  "iso27001.annex_a[\"A.6.4\"]",
+  "iso27001.annex_a[\"A.6.5\"]",
+  "iso27001.annex_a[\"A.6.6\"]",
+  "iso27001.annex_a[\"A.6.7\"]",
+  "iso27001.annex_a[\"A.6.8\"]",
+  "iso27001.annex_a[\"A.7.1\"]",
+  "iso27001.annex_a[\"A.7.10\"]",
+  "iso27001.annex_a[\"A.7.11\"]",
+  "iso27001.annex_a[\"A.7.12\"]",
+  "iso27001.annex_a[\"A.7.13\"]",
+  "iso27001.annex_a[\"A.7.14\"]",
+  "iso27001.annex_a[\"A.7.2\"]",
+  "iso27001.annex_a[\"A.7.3\"]",
+  "iso27001.annex_a[\"A.7.4\"]",
+  "iso27001.annex_a[\"A.7.5\"]",
+  "iso27001.annex_a[\"A.7.6\"]",
+  "iso27001.annex_a[\"A.7.7\"]",
+  "iso27001.annex_a[\"A.7.8\"]",
+  "iso27001.annex_a[\"A.7.9\"]",
+  "iso27001.annex_a[\"A.8.1\"]",
+  "iso27001.annex_a[\"A.8.10\"]",
+  "iso27001.annex_a[\"A.8.11\"]",
+  "iso27001.annex_a[\"A.8.12\"]",
+  "iso27001.annex_a[\"A.8.13\"]",
+  "iso27001.annex_a[\"A.8.14\"]",
+  "iso27001.annex_a[\"A.8.15\"]",
+  "iso27001.annex_a[\"A.8.16\"]",
+  "iso27001.annex_a[\"A.8.17\"]",
+  "iso27001.annex_a[\"A.8.18\"]",
+  "iso27001.annex_a[\"A.8.19\"]",
+  "iso27001.annex_a[\"A.8.2\"]",
+  "iso27001.annex_a[\"A.8.20\"]",
+  "iso27001.annex_a[\"A.8.21\"]",
+  "iso27001.annex_a[\"A.8.22\"]",
+  "iso27001.annex_a[\"A.8.23\"]",
+  "iso27001.annex_a[\"A.8.24\"]",
+  "iso27001.annex_a[\"A.8.25\"]",
+  "iso27001.annex_a[\"A.8.26\"]",
+  "iso27001.annex_a[\"A.8.27\"]",
+  "iso27001.annex_a[\"A.8.28\"]",
+  "iso27001.annex_a[\"A.8.29\"]",
+  "iso27001.annex_a[\"A.8.3\"]",
+  "iso27001.annex_a[\"A.8.30\"]",
+  "iso27001.annex_a[\"A.8.31\"]",
+  "iso27001.annex_a[\"A.8.32\"]",
+  "iso27001.annex_a[\"A.8.33\"]",
+  "iso27001.annex_a[\"A.8.34\"]",
+  "iso27001.annex_a[\"A.8.4\"]",
+  "iso27001.annex_a[\"A.8.5\"]",
+  "iso27001.annex_a[\"A.8.6\"]",
+  "iso27001.annex_a[\"A.8.7\"]",
+  "iso27001.annex_a[\"A.8.8\"]",
+  "iso27001.annex_a[\"A.8.9\"]",
   "iso27001.not_applicable",
   "iso27001.org_defined",
+  "iso27001.org_defined.access_review_interval_days",
+  "iso27001.org_defined.antivirus_max_signature_age_days",
+  "iso27001.org_defined.antivirus_min_coverage_percentage",
+  "iso27001.org_defined.backup_retention_days",
+  "iso27001.org_defined.backup_test_interval_days",
+  "iso27001.org_defined.critical_patch_days",
+  "iso27001.org_defined.event_log_retention_days",
+  "iso27001.org_defined.high_patch_days",
+  "iso27001.org_defined.max_clock_drift_seconds",
+  "iso27001.org_defined.max_failed_logon_attempts",
   "iso27001.org_defined.max_key_lifetime_days",
+  "iso27001.org_defined.network_log_retention_days",
+  "iso27001.org_defined.password_history_count",
+  "iso27001.org_defined.password_min_length",
+  "iso27001.org_defined.penetration_test_interval_days",
+  "iso27001.org_defined.remote_idle_timeout_minutes",
+  "iso27001.org_defined.session_timeout_minutes",
+  "iso27001.org_defined.vulnerability_scan_interval_days",
   "key_management",
   "key_management.destruction",
+  "key_management.destruction.audit_logged",
   "key_management.destruction.documented_process",
   "key_management.destruction.secure_deletion",
   "key_management.destruction.verification_required",
@@ -2597,17 +6317,22 @@
   "logging.integrity.tamper_protection",
   "logging.retention",
   "logging.retention.enabled",
+  "logging.retention.minimum_days",
   "logon",
   "logon.authentication_required",
   "logon.failed_attempt_lockout",
+  "logon.max_failed_attempts",
   "logon.session_timeout_configured",
+  "logon.session_timeout_minutes",
   "logon.user_identification_required",
   "logon.warning_message_displayed",
   "malware_protection",
   "malware_protection.antivirus",
+  "malware_protection.antivirus.coverage_percentage",
   "malware_protection.antivirus.deployed",
   "malware_protection.antivirus.real_time_enabled",
   "malware_protection.antivirus.scheduled_scans",
+  "malware_protection.antivirus.signature_age_days",
   "malware_protection.antivirus.signatures_current",
   "malware_protection.application_whitelisting",
   "malware_protection.email_scanning",
@@ -2649,6 +6374,7 @@
   "network_monitoring.alert_thresholds_configured",
   "network_monitoring.anomaly_detection",
   "network_monitoring.ids_ips_deployed",
+  "network_monitoring.log_retention_days",
   "network_monitoring.siem_integrated",
   "network_monitoring.traffic_analysis",
   "network_security",
@@ -2760,6 +6486,7 @@
   "remote_access.endpoints.patch_level_verified",
   "remote_access.sessions",
   "remote_access.sessions.activity_monitored",
+  "remote_access.sessions.idle_timeout_minutes",
   "remote_access.sessions.logging_enabled",
   "remote_access.vpn",
   "remote_access.vpn.multi_factor_auth",
@@ -2791,6 +6518,8 @@
   "security_testing.dependency_scanning",
   "security_testing.dependency_scanning.blocking_on_critical",
   "security_testing.dependency_scanning.enabled",
+  "security_testing.penetration_testing",
+  "security_testing.penetration_testing.frequency_days",
   "security_testing.policy",
   "security_testing.policy.defined",
   "security_testing.sast",
@@ -2893,11 +6622,14 @@
   "vulnerability_management",
   "vulnerability_management.patching",
   "vulnerability_management.patching.automated_where_possible",
+  "vulnerability_management.patching.critical_patch_sla_days",
+  "vulnerability_management.patching.high_patch_sla_days",
   "vulnerability_management.patching.policy_defined",
   "vulnerability_management.patching.testing_required",
   "vulnerability_management.scanning",
   "vulnerability_management.scanning.authenticated_scans",
   "vulnerability_management.scanning.covers_all_systems",
+  "vulnerability_management.scanning.frequency_days",
   "vulnerability_management.scanning.regular_scans",
   "vulnerability_management.tracking",
   "vulnerability_management.tracking.management_reporting",

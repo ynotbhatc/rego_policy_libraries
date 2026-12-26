@@ -5,8 +5,7 @@
  "by_derivation": {
   "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 262,
-  "paths-only": 1
+  "static-scan+fixture": 263
  },
  "schemas": {
   "aca_155_260": {
@@ -903,7 +902,7 @@
   "govramp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/govramp/schema.json",
-   "known_paths": 2126,
+   "known_paths": 2122,
    "required_paths": 0,
    "source": [
     "frameworks/federal/govramp/"
@@ -955,9 +954,9 @@
    ]
   },
   "iso27001": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/iso27001/schema.json",
-   "known_paths": 642,
+   "known_paths": 771,
    "required_paths": 0,
    "source": [
     "frameworks/management/iso27001/"
@@ -1200,7 +1199,7 @@
   "nist.sp800_53": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist.sp800_53/schema.json",
-   "known_paths": 2438,
+   "known_paths": 2434,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_53/"
@@ -1218,7 +1217,7 @@
   "nist_800_53": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist_800_53/schema.json",
-   "known_paths": 2438,
+   "known_paths": 2434,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_53/"
@@ -2484,7 +2483,7 @@
   "txramp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/txramp/schema.json",
-   "known_paths": 2413,
+   "known_paths": 2409,
    "required_paths": 0,
    "source": [
     "frameworks/federal/txramp/"

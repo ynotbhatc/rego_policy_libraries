@@ -3290,14 +3290,6 @@
          ]
         }
        }
-      },
-      "regular": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
       }
      }
     },
@@ -8429,14 +8421,6 @@
          ]
         }
        }
-      },
-      "timely": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
       }
      }
     },
@@ -14224,14 +14208,6 @@
          ]
         }
        }
-      },
-      "timeout_configured": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
       }
      }
     },
@@ -14490,14 +14466,6 @@
        ]
       },
       "chain_of_trust_indicated": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "dnssec_enforced": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -16845,7 +16813,6 @@
   "au_controls.review_and_analysis.physical_correlation",
   "au_controls.review_and_analysis.physical_correlation.enabled",
   "au_controls.review_and_analysis.physical_correlation.physical_access_sources_uncorrelated",
-  "au_controls.review_and_analysis.regular",
   "au_controls.session_audit",
   "au_controls.session_audit.capability_enabled",
   "au_controls.session_audit.legal_consultation",
@@ -17510,7 +17477,6 @@
   "ir_controls.reporting.reported_to_authorities",
   "ir_controls.reporting.supply_chain",
   "ir_controls.reporting.supply_chain.incidents_not_shared",
-  "ir_controls.reporting.timely",
   "ir_controls.testing",
   "ir_controls.testing.coordinated_with_related_plans",
   "ir_controls.testing.days_since_last",
@@ -18282,7 +18248,6 @@
   "sc_controls.network_disconnect.inactivity_seconds",
   "sc_controls.network_disconnect.odp",
   "sc_controls.network_disconnect.odp.max_inactivity_seconds",
-  "sc_controls.network_disconnect.timeout_configured",
   "sc_controls.non_modifiable_executables",
   "sc_controls.non_modifiable_executables.applications_not_read_only",
   "sc_controls.non_modifiable_executables.operating_environment_read_only",
@@ -18317,7 +18282,6 @@
   "sc_controls.secure_dns",
   "sc_controls.secure_dns.authoritative_signed",
   "sc_controls.secure_dns.chain_of_trust_indicated",
-  "sc_controls.secure_dns.dnssec_enforced",
   "sc_controls.secure_dns.resolver_validates",
   "sc_controls.security_function_isolation",
   "sc_controls.security_function_isolation.implemented",
