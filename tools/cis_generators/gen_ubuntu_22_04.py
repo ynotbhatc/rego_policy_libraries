@@ -677,7 +677,8 @@ def main():
     base.main()   # aborts on any count, id, Automated/Manual or keyword mismatch before writing
     written = [OUT / f"{n}.rego" for n, _, _ in base.SECTIONS] + \
               [OUT / "tests" / f"test_{n}.rego" for n, _, _ in base.SECTIONS] + \
-              [OUT / f"{PKG}.rego", OUT / f"{PKG}_main.rego", OUT / "tests" / f"test_{PKG}_main.rego"]
+              [OUT / f"{PKG}.rego", OUT / f"{PKG}_main.rego", OUT / "tests" / f"test_{PKG}_main.rego",
+               OUT / "tests" / f"test_{PKG}_control_results.rego"]
     if shutil.which("opa"):
         subprocess.run(["opa", "fmt", "-w"] + [str(p) for p in written], check=True)
     else:

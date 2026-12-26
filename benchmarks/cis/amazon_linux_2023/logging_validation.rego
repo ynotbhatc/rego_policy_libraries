@@ -684,3 +684,124 @@ p_5_3 if {
 }
 
 violations contains "5.3: manual review not attested — set attest.logrotate_reviewed to true once reviewed (logrotate must be explicitly configured)" if not p_5_3
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_5_1_1_1 := "pass" if {
+	p_5_1_1_1
+} else := "not_attested"
+
+s_5_1_1_2 := "pass" if {
+	p_5_1_1_2
+} else := "not_attested"
+
+s_5_1_1_3 := "pass" if {
+	p_5_1_1_3
+} else := "not_attested"
+
+s_5_1_1_4 := "evidence_missing" if {
+	not e_5_1_1_4
+} else := "fail" if {
+	count(x_5_1_1_4) > 0
+} else := "pass" if {
+	p_5_1_1_4
+} else := "fail"
+
+s_5_1_1_5 := "pass" if {
+	p_5_1_1_5
+} else := "not_attested"
+
+s_5_1_1_6 := "pass" if {
+	p_5_1_1_6
+} else := "not_attested"
+
+s_5_1_1_7 := "evidence_missing" if {
+	not e_5_1_1_7
+} else := "pass" if {
+	p_5_1_1_7
+} else := "fail"
+
+s_5_1_2_1_1 := "pass" if {
+	p_5_1_2_1_1
+} else := "not_attested"
+
+s_5_1_2_1_2 := "pass" if {
+	p_5_1_2_1_2
+} else := "not_attested"
+
+s_5_1_2_1_3 := "pass" if {
+	p_5_1_2_1_3
+} else := "not_attested"
+
+s_5_1_2_1_4 := "evidence_missing" if {
+	not e_5_1_2_1_4
+} else := "pass" if {
+	p_5_1_2_1_4
+} else := "fail"
+
+s_5_1_2_2 := "evidence_missing" if {
+	not e_5_1_2_2
+} else := "pass" if {
+	p_5_1_2_2
+} else := "fail"
+
+s_5_1_2_3 := "evidence_missing" if {
+	not e_5_1_2_3
+} else := "pass" if {
+	p_5_1_2_3
+} else := "fail"
+
+s_5_1_2_4 := "evidence_missing" if {
+	not e_5_1_2_4
+} else := "pass" if {
+	p_5_1_2_4
+} else := "fail"
+
+s_5_1_2_5 := "pass" if {
+	p_5_1_2_5
+} else := "not_attested"
+
+s_5_1_2_6 := "pass" if {
+	p_5_1_2_6
+} else := "not_attested"
+
+s_5_1_2_7 := "pass" if {
+	p_5_1_2_7
+} else := "not_attested"
+
+s_5_1_3 := "evidence_missing" if {
+	not e_5_1_3
+} else := "fail" if {
+	count(x_5_1_3) > 0
+} else := "pass" if {
+	p_5_1_3
+} else := "fail"
+
+s_5_3 := "pass" if {
+	p_5_3
+} else := "not_attested"
+
+control_status := {
+	"5.1.1.1": s_5_1_1_1,
+	"5.1.1.2": s_5_1_1_2,
+	"5.1.1.3": s_5_1_1_3,
+	"5.1.1.4": s_5_1_1_4,
+	"5.1.1.5": s_5_1_1_5,
+	"5.1.1.6": s_5_1_1_6,
+	"5.1.1.7": s_5_1_1_7,
+	"5.1.2.1.1": s_5_1_2_1_1,
+	"5.1.2.1.2": s_5_1_2_1_2,
+	"5.1.2.1.3": s_5_1_2_1_3,
+	"5.1.2.1.4": s_5_1_2_1_4,
+	"5.1.2.2": s_5_1_2_2,
+	"5.1.2.3": s_5_1_2_3,
+	"5.1.2.4": s_5_1_2_4,
+	"5.1.2.5": s_5_1_2_5,
+	"5.1.2.6": s_5_1_2_6,
+	"5.1.2.7": s_5_1_2_7,
+	"5.1.3": s_5_1_3,
+	"5.3": s_5_3,
+}

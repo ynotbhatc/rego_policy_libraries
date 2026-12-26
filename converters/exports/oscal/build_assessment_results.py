@@ -98,7 +98,7 @@ def build(reports, key=None, subject=None, when=None, catalogs=None, ix=None):
         seen.add(rkey)
         basis = a.basis or "evidence"
         msgs = a.messages or [f"{r.label}: {a.status} ({basis})."]
-        ouids = [observe(a, (r.framework, r.id, m), f"{r.label}: {a.status}", m, method) for m in dict.fromkeys(msgs)]
+        ouids = [observe(a, (r.framework, r.id, m), f"{r.label}: {a.status}", m, method) for m in dict.fromkeys(msgs + a.notes)]
         if a.status == "not_applicable":
             n["not-applicable"] += 1
             continue
@@ -107,7 +107,11 @@ def build(reports, key=None, subject=None, when=None, catalogs=None, ix=None):
         status = {"state": state, "reason": a.status}
         results_findings.append({"uuid": u5("finding", *rkey, a.status),
                                  "title": f"{r.label} {'satisfied' if a.satisfied else 'not satisfied'}",
-                                 "description": f"control_results row {a.row_id}: {a.status} ({basis})." + (f" {len(a.messages)} finding(s)." if a.messages else ""),
+                                 # the first message (the row's own finding, else the violation for the same control)
+                                 # stays in the description, as on the violation path: a module that gains
+                                 # control_results must not lose what its findings said
+                                 "description": f"control_results row {a.row_id}: {a.status} ({basis})."
+                                 + (f" {len(a.messages)} finding(s); first: {a.messages[0]}" if a.messages else ""),
                                  "props": [{"name": "framework", "ns": NS, "value": r.framework},
                                            {"name": "control-mapped", "ns": NS, "value": str(r.mapped).lower()},
                                            {"name": "status", "ns": NS, "value": a.status}],

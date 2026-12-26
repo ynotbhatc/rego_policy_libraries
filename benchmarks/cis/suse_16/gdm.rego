@@ -487,3 +487,60 @@ violations contains "1.8.7: not met — Xwayland must be explicitly configured" 
 	e_1_8_7
 	not p_1_8_7
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_1_8_1 := "evidence_missing" if {
+	not e_1_8_1
+} else := "pass" if {
+	p_1_8_1
+} else := "fail"
+
+s_1_8_2 := "evidence_missing" if {
+	not e_1_8_2
+} else := "pass" if {
+	p_1_8_2
+} else := "fail"
+
+s_1_8_3 := "evidence_missing" if {
+	not e_1_8_3
+} else := "pass" if {
+	p_1_8_3
+} else := "fail"
+
+s_1_8_4 := "evidence_missing" if {
+	not e_1_8_4
+} else := "pass" if {
+	p_1_8_4
+} else := "fail"
+
+s_1_8_5 := "evidence_missing" if {
+	not e_1_8_5
+} else := "pass" if {
+	p_1_8_5
+} else := "fail"
+
+s_1_8_6 := "evidence_missing" if {
+	not e_1_8_6
+} else := "pass" if {
+	p_1_8_6
+} else := "fail"
+
+s_1_8_7 := "evidence_missing" if {
+	not e_1_8_7
+} else := "pass" if {
+	p_1_8_7
+} else := "fail"
+
+control_status := {
+	"1.8.1": s_1_8_1,
+	"1.8.2": s_1_8_2,
+	"1.8.3": s_1_8_3,
+	"1.8.4": s_1_8_4,
+	"1.8.5": s_1_8_5,
+	"1.8.6": s_1_8_6,
+	"1.8.7": s_1_8_7,
+}

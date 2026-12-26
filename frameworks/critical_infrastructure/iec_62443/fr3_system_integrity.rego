@@ -433,20 +433,24 @@ violations contains sprintf("IEC 62443 FR 3 (SI): evidence missing - input.targe
 
 compliant if count(violations) == 0
 
-fr3_passing_srs := count([sr |
-	sr := [
-		count([v | some v in violations; contains(v, "SR 3.1")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.2")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.3")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.4")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.5")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.6")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.7")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.8")]) == 0,
-		count([v | some v in violations; contains(v, "SR 3.9")]) == 0,
-	][_]
-	sr == true
-])
+# Findings per system security requirement: the messages that carry the requirement's id (an enhancement such as
+# "SR x.y RE 1" is a finding of its SR). A requirement passes when it has none. passing_srs and the per-requirement
+# results of iec_62443_main (control_results) both read this one map, so they cannot disagree.
+_sr_text := {
+	"SR 3.1": "SR 3.1",
+	"SR 3.2": "SR 3.2",
+	"SR 3.3": "SR 3.3",
+	"SR 3.4": "SR 3.4",
+	"SR 3.5": "SR 3.5",
+	"SR 3.6": "SR 3.6",
+	"SR 3.7": "SR 3.7",
+	"SR 3.8": "SR 3.8",
+	"SR 3.9": "SR 3.9",
+}
+
+sr_findings := {sr: {v | some v in violations; contains(v, text)} | some sr, text in _sr_text}
+
+fr3_passing_srs := count([sr | some sr, f in sr_findings; count(f) == 0])
 
 # ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
 # A parameter block that is present must be an object: a string or an array used to be ignored without a word.

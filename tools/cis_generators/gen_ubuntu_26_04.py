@@ -34,6 +34,7 @@ import sys
 import openpyxl
 
 import file_mode_evidence
+import linux_control_results as lcr
 from neutralize import publish_titles
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -2455,6 +2456,7 @@ def emit_module(name, title, ids, recs):
         lines += EXTRA[name].strip("\n").split("\n") + [""]
     for rid in ids:
         lines += emit_control(rid, recs[rid], L[rid], HELPER_OVERRIDES.get(name, HELPERS) + EXTRA.get(name, ""))
+    lines += lcr.status_block(ids, L, lines)
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
@@ -2811,7 +2813,7 @@ compliant if {{
 	count(failing_ids) == 0
 	profile_selected
 }}
-'''
+''' + lcr.rollup_block([n for n, _, _ in SECTIONS], recs, L, sort_key)
 
 
 def emit_main(recs):
@@ -2953,7 +2955,7 @@ _section_reason_fields := {{"section_compliance_percentage_reason": bench.compli
 	bench.compliance_percentage_reason != null
 }}
 
-_report := {{
+{lcr.MAIN_HELPERS}_report := {{
 	"framework": "{PKG}",
 	"benchmark": "{BENCH}",
 	"version": "{VERSION}",
@@ -2971,7 +2973,7 @@ _report := {{
 	"sections_not_assessed": _not_assessed,
 	"missing_inputs": _missing_inputs,
 	"assessment_coverage_percentage": _coverage,
-}}
+{lcr.MAIN_FIELDS}}}
 
 compliance_report := object.union(_report, object.union(_reason_fields, _section_reason_fields))
 '''
@@ -3005,11 +3007,28 @@ def main():
     (OUT / f"{PKG}.rego").write_text(emit_rollup(recs, by_mod))
     (OUT / f"{PKG}_main.rego").write_text(emit_main(recs))
     (OUT / "tests" / f"test_{PKG}_main.rego").write_text(emit_rollup_tests(recs))
+    (OUT / "tests" / f"test_{PKG}_control_results.rego").write_text(emit_control_results_tests(recs))
     if len(sys.argv) > 2:  # input paths each control reads (for collector/mapper gap analysis)
         pathlib.Path(sys.argv[2]).write_text(json.dumps(
             {rid: [".".join(p) for p in L[rid].reads] for rid in sorted(recs, key=sort_key)}, indent=1))
     print(f"{len(recs)} recommendations ({a} Automated, {m} Manual) -> {OUT}")
 
+
+
+def emit_control_results_tests(recs):
+    """tests/test_<pkg>_control_results.rego: the control_results invariants (linux_control_results.py), on no facts,
+    on the all-pass fixture of the module directory and on a Level 1 Server input with every status."""
+    fixture = f"data.{PKG}.all_pass_fixture_test.fixture_compliant"
+    l1 = [rid for rid in sorted(recs, key=sort_key) if level(recs[rid]["profiles"], "Server") == 1]
+    manual = next(rid for rid in l1 if L[rid].manual)
+    fail = next(rid for rid in l1 if not L[rid].manual)   # its failing facts, over the compliant ones
+    over = merge({"profile": "level1_server", "attest": {L[manual].name: False}}, L[fail].tf)
+    umask = next((rid for rid in l1 if getattr(L[rid], "umask_facts", None)), None)
+    if umask:   # a umask sent as a number is "evidence invalid": a fail row cited by an x_<id> finding
+        over = merge(over, nest(L[umask].umask_facts[0].split("."), 27))
+    mixed = f"object.union(json.remove({fixture}, [\"/ssh\"]), {J(over)})"
+    return lcr.emit_tests(PKG, GEN, recs, L, sort_key, lcr.profile_totals(recs, PROFILES, level), fixture,
+                          (mixed, "level1_server", None))
 
 
 def emit_rollup_tests(recs):
@@ -3018,7 +3037,8 @@ def emit_rollup_tests(recs):
         counts[p] = sum(1 for r in recs.values() if (level(r["profiles"], kind) or 99) <= lv)
     keys = ["framework", "benchmark", "version", "profile", "total_controls", "standard_total", "controls_basis",
             "passed_controls", "failed_controls", "compliance_percentage", "section_compliance_percentage", "compliant",
-            "violations", "section_results", "sections_not_assessed", "missing_inputs", "assessment_coverage_percentage"]
+            "violations", "section_results", "sections_not_assessed", "missing_inputs", "assessment_coverage_percentage",
+            *lcr.REPORT_KEYS]
     if MAIN_VIOLATION_COUNT:
         keys.append("violation_count")
     lines = [f"package {PKG}.main_test", "", "import rego.v1", "",

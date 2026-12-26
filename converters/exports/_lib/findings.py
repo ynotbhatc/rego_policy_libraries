@@ -299,7 +299,8 @@ EVIDENCE_MISSING = re.compile(r"evidence missing|FAIL-CLOSED|not collected|(this
 class Assessed:
     """One control's outcome in one report. From a control_results row (row_id set): status is the row's
     ("pass", "fail", "evidence_missing", "not_attested", "not_applicable"; anything else is kept as given and
-    treated as not satisfied), messages are the row's findings plus any violation that maps to the same control.
+    treated as not satisfied), messages are the row's findings plus any violation that maps to the same control;
+    when that violation is an object finding (STIG), it replaces the row's own findings, which are kept in notes.
     From a violation alone (no control_results, or no row for its control): status "fail", or
     "evidence_missing" when the message says so, one message."""
     rule: Rule
@@ -311,6 +312,9 @@ class Assessed:
     severity: str | None = None
     row_id: str | None = None
     evidence: list | None = None
+    # the row's own detail for a control whose violation is an object finding (STIG): the violation text is the
+    # message (exported verbatim), the detail travels with it (SARIF result properties, an OSCAL observation)
+    notes: list = field(default_factory=list)
 
     @property
     def satisfied(self):
@@ -329,7 +333,7 @@ def assess(paths, ix=None, key=None):
     for rpath, rep in load_reports(paths, key):
         pkg = _pkg(rpath)
         rows = rep.get("control_results") if isinstance(rep.get("control_results"), list) else []
-        by_rule = {}
+        by_rule, own = {}, {}   # own: the messages a row brought itself (its findings), before any violation
         for row in rows:
             if not isinstance(row, dict):
                 continue
@@ -344,6 +348,7 @@ def assess(paths, ix=None, key=None):
                          sev, rid, row.get("evidence") if isinstance(row.get("evidence"), list) else None)
             out.append(a)
             by_rule.setdefault(rule.id, a)
+            own.setdefault(rule.id, list(msgs))
         viol = rep["violations"]
         for m in (list(viol.values()) if isinstance(viol, dict) else list(viol)):
             text = finding_text(m)
@@ -352,6 +357,12 @@ def assess(paths, ix=None, key=None):
             if row is not None:
                 if row.status == "pass":   # a violation for a control its row calls a pass: fail closed
                     row.status = "fail"
+                if isinstance(m, dict):
+                    # an object finding (STIG) and the row's own detail state one outcome of one control: the
+                    # violation is the message, the detail becomes a note, so the control is one result, not two
+                    for x in [x for x in own.pop(rule.id, []) if x in row.messages and x != text]:
+                        row.messages.remove(x)
+                        row.notes.append(x)
                 if text not in row.messages:
                     row.messages.append(text)
                 if row.severity is None:

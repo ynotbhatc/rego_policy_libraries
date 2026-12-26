@@ -146,6 +146,14 @@ _section_reason_fields := {"section_compliance_percentage_reason": bench.complia
 	bench.compliance_percentage_reason != null
 }
 
+default _control_results := []
+
+_control_results := bench.control_results
+
+default _control_result_counts := {}
+
+_control_result_counts := bench.control_result_counts
+
 _report := {
 	"framework": "cis_suse16",
 	"benchmark": "CIS SUSE Linux Enterprise 16 Benchmark v1.0.0",
@@ -164,6 +172,8 @@ _report := {
 	"sections_not_assessed": _not_assessed,
 	"missing_inputs": _missing_inputs,
 	"assessment_coverage_percentage": _coverage,
+	"control_results": _control_results,
+	"control_result_counts": _control_result_counts,
 }
 
 compliance_report := object.union(_report, object.union(_reason_fields, _section_reason_fields))

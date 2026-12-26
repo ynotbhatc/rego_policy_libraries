@@ -40,6 +40,7 @@ import re
 import sys
 
 import gen_rhel_9 as R
+import linux_control_results as lcr
 from neutralize import publish_titles
 
 _NEED = ["Spec", "custom", "attest", "kmod", "mnt_sep", "mnt_opt", "mo_sep", "mo_opt", "sysctl", "pkg_present",
@@ -937,6 +938,7 @@ def emit_module(name, ids, recs):
         helper_text += AL_EXTRA[name]
     for rid in ids:
         lines += R.emit_control(rid, recs[rid], L[rid], helper_text)
+    lines += lcr.status_block(ids, L, lines)
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
@@ -1302,7 +1304,7 @@ executive_summary := {{
 	"critical_issues": count(critical_risks),
 	"top_priorities": [rec | some rec in generate_recommendations; rec.priority == "critical"],
 }}
-'''
+''' + lcr.rollup_block([n for n, *_ in SECTIONS], recs, L, sort_key)
 
 
 def emit_main(recs):
@@ -1450,7 +1452,7 @@ _section_reason_fields := {{"section_compliance_percentage_reason": bench.compli
 	bench.compliance_percentage_reason != null
 }}
 
-_report := {{
+{lcr.MAIN_HELPERS}_report := {{
 	"framework": "{PKG}",
 	"benchmark": "{BENCH}",
 	"version": "{VERSION}",
@@ -1469,7 +1471,7 @@ _report := {{
 	"sections_not_assessed": _not_assessed,
 	"missing_inputs": _missing_inputs,
 	"assessment_coverage_percentage": _coverage,
-}}
+{lcr.MAIN_FIELDS}}}
 
 compliance_report := object.union(_report, object.union(_reason_fields, _section_reason_fields))
 '''
@@ -1530,12 +1532,29 @@ compliance_summary := {{
 '''
 
 
+def emit_control_results_tests(recs):
+    """tests/test_cis_amazon_linux_2023_control_results.rego: the control_results invariants
+    (linux_control_results.py), on no facts, on the all-pass fixture of the module directory and on a Level 1
+    input with every status."""
+    fixture = f"data.{PKG}.all_pass_fixture_test.fixture_compliant"
+    l1 = [rid for rid in sorted(recs, key=sort_key) if lvl(recs[rid]) == 1]
+    manual = next(rid for rid in l1 if L[rid].manual)
+    fail = next(rid for rid in l1 if not L[rid].manual)   # its failing facts, over the compliant ones
+    over = R.merge({"profile": "level1_server", "attest": {L[manual].name: False}}, L[fail].tf)
+    umask = next((rid for rid in l1 if getattr(L[rid], "umask_facts", None)), None)
+    if umask:   # a umask sent as a number is "evidence invalid": a fail row cited by an x_<id> finding
+        over = R.merge(over, R.nest(L[umask].umask_facts[0].split("."), 27))
+    mixed = f"object.union(json.remove({fixture}, [\"/ssh\"]), {J(over)})"
+    totals = {p: sum(1 for r in recs.values() if lvl(r) <= v) for p, v in PROFILES.items()}
+    return lcr.emit_tests(PKG, GEN, recs, L, sort_key, totals, fixture, (mixed, "level1_server", None))
+
+
 def emit_rollup_tests(recs):
     counts = {p: sum(1 for r in recs.values() if lvl(r) <= v) for p, v in PROFILES.items()}
     keys = ["framework", "benchmark", "version", "profile", "total_controls", "standard_total", "controls_basis",
             "passed_controls", "failed_controls", "compliance_percentage", "section_compliance_percentage", "compliant",
             "violations", "violation_count", "section_results", "sections_not_assessed", "missing_inputs",
-            "assessment_coverage_percentage"]
+            "assessment_coverage_percentage", *lcr.REPORT_KEYS]
     m = f"data.{PKG}.main.compliance_report"
     lg = "data." + LEGACY_PKG
     lines = [f"package {PKG}.main_test", "", "import rego.v1", "",
@@ -1736,6 +1755,7 @@ def main():
     (OUT / "cis_amazon_linux_2023_main.rego").write_text(emit_main(recs))
     (OUT / "cis_amazon_linux_2023.rego").write_text(emit_legacy())
     (OUT / "tests" / "test_cis_amazon_linux_2023_rollup.rego").write_text(emit_rollup_tests(recs))
+    (OUT / "tests" / "test_cis_amazon_linux_2023_control_results.rego").write_text(emit_control_results_tests(recs))
     (OUT / "README.md").write_text(emit_readme(recs, by_mod))
     if len(sys.argv) > 2:  # input paths each control reads + merged passing inputs (collector gap analysis)
         pathlib.Path(sys.argv[2]).write_text(json.dumps(

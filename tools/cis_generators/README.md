@@ -307,6 +307,16 @@ are next run.
   input, a compliant fixture merged from every logic entry's passing input, a mixed input with every status).
   `emit_control` is unchanged, so `gen_amazon_linux_2023.py` output does not change.
 
+  The same contract for the other generated Linux modules (Ubuntu 22.04, 24.04, 26.04, Debian 12, 13, SUSE 16, Amazon
+  Linux 2023, 2026-12-26) comes from `linux_control_results.py`, called by the emitters of `gen_ubuntu_26_04.py`
+  (which the 24.04, 22.04 and Debian generators reuse), `gen_suse_16.py` and `gen_amazon_linux_2023.py`: `status_block`
+  after a section's controls (it also reads `x_<id>`, the evidence-invalid findings, where the section has them),
+  `rollup_block` (CONTROL_INDEX from each logic entry's `reads`; aborts on an entry that names none), `MAIN_HELPERS` /
+  `MAIN_FIELDS` for the bridge, and `emit_tests` for `tests/test_<pkg>_control_results.rego`, whose compliant host is
+  the module's hand-kept all-pass fixture (`data.<pkg>.all_pass_fixture_test.fixture_compliant`). The generated main
+  smoke tests are hand-edited after generation (timeout slices) and `test_pam.rego` carries hand-added regressions:
+  after a regeneration restore those from the tree and keep only the new key names in the key-set test.
+
   Profile selection and number typing (rhel_9, rocky_linux_9, rhel_8, rocky_linux_8, 2026-11-24): there is no
   default profile. `input.profile` that is absent, null, not a string or not a recognised name evaluates every
   recommendation, reports `"profile": "unrecognised"` and one `PROFILE NOT SELECTED` violation, is never compliant,

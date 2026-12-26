@@ -843,3 +843,133 @@ violations contains "2.4.3.4: not met — systemd user timers disable-linger mus
 	e_2_4_3_4
 	not p_2_4_3_4
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_2_4_1_1 := "evidence_missing" if {
+	not e_2_4_1_1
+} else := "pass" if {
+	p_2_4_1_1
+} else := "fail"
+
+s_2_4_1_2 := "evidence_missing" if {
+	not e_2_4_1_2
+} else := "fail" if {
+	count(x_2_4_1_2) > 0
+} else := "pass" if {
+	p_2_4_1_2
+} else := "fail"
+
+s_2_4_1_3 := "evidence_missing" if {
+	not e_2_4_1_3
+} else := "fail" if {
+	count(x_2_4_1_3) > 0
+} else := "pass" if {
+	p_2_4_1_3
+} else := "fail"
+
+s_2_4_1_4 := "evidence_missing" if {
+	not e_2_4_1_4
+} else := "fail" if {
+	count(x_2_4_1_4) > 0
+} else := "pass" if {
+	p_2_4_1_4
+} else := "fail"
+
+s_2_4_1_5 := "evidence_missing" if {
+	not e_2_4_1_5
+} else := "fail" if {
+	count(x_2_4_1_5) > 0
+} else := "pass" if {
+	p_2_4_1_5
+} else := "fail"
+
+s_2_4_1_6 := "evidence_missing" if {
+	not e_2_4_1_6
+} else := "fail" if {
+	count(x_2_4_1_6) > 0
+} else := "pass" if {
+	p_2_4_1_6
+} else := "fail"
+
+s_2_4_1_7 := "evidence_missing" if {
+	not e_2_4_1_7
+} else := "fail" if {
+	count(x_2_4_1_7) > 0
+} else := "pass" if {
+	p_2_4_1_7
+} else := "fail"
+
+s_2_4_1_8 := "evidence_missing" if {
+	not e_2_4_1_8
+} else := "fail" if {
+	count(x_2_4_1_8) > 0
+} else := "pass" if {
+	p_2_4_1_8
+} else := "fail"
+
+s_2_4_1_9 := "evidence_missing" if {
+	not e_2_4_1_9
+} else := "fail" if {
+	count(x_2_4_1_9) > 0
+} else := "pass" if {
+	p_2_4_1_9
+} else := "fail"
+
+s_2_4_2_1 := "evidence_missing" if {
+	not e_2_4_2_1
+} else := "fail" if {
+	count(x_2_4_2_1) > 0
+} else := "pass" if {
+	p_2_4_2_1
+} else := "fail"
+
+s_2_4_3_1 := "evidence_missing" if {
+	not e_2_4_3_1
+} else := "fail" if {
+	count(x_2_4_3_1) > 0
+} else := "pass" if {
+	p_2_4_3_1
+} else := "fail"
+
+s_2_4_3_2 := "evidence_missing" if {
+	not e_2_4_3_2
+} else := "fail" if {
+	count(x_2_4_3_2) > 0
+} else := "pass" if {
+	p_2_4_3_2
+} else := "fail"
+
+s_2_4_3_3 := "evidence_missing" if {
+	not e_2_4_3_3
+} else := "fail" if {
+	count(x_2_4_3_3) > 0
+} else := "pass" if {
+	p_2_4_3_3
+} else := "fail"
+
+s_2_4_3_4 := "evidence_missing" if {
+	not e_2_4_3_4
+} else := "pass" if {
+	p_2_4_3_4
+} else := "fail"
+
+control_status := {
+	"2.4.1.1": s_2_4_1_1,
+	"2.4.1.2": s_2_4_1_2,
+	"2.4.1.3": s_2_4_1_3,
+	"2.4.1.4": s_2_4_1_4,
+	"2.4.1.5": s_2_4_1_5,
+	"2.4.1.6": s_2_4_1_6,
+	"2.4.1.7": s_2_4_1_7,
+	"2.4.1.8": s_2_4_1_8,
+	"2.4.1.9": s_2_4_1_9,
+	"2.4.2.1": s_2_4_2_1,
+	"2.4.3.1": s_2_4_3_1,
+	"2.4.3.2": s_2_4_3_2,
+	"2.4.3.3": s_2_4_3_3,
+	"2.4.3.4": s_2_4_3_4,
+}

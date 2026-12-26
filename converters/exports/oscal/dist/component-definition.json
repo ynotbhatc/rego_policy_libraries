@@ -417345,7 +417345,7 @@
      {
       "uuid": "e6933788-6179-5f6c-ae03-701e55246416",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/iec_62443.json",
-      "description": "Controls of iec_62443 evaluated by the Rego Policy Libraries (166 controls, 12 Rego modules).",
+      "description": "Controls of iec_62443 evaluated by the Rego Policy Libraries (219 controls, 12 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -418037,6 +418037,331 @@
          {
           "name": "label",
           "value": "iec_62443.fr1#9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b1309f1c-b09d-5644-8d5c-f09bbe824b95",
+        "control-id": "iec_62443-SR-1.1",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.1 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7cbbf763-9710-504b-9e83-a9a747306a80",
+        "control-id": "iec_62443-SR-1.2",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.2 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c905fd51-3714-57b3-ae1d-fbbbd7b39531",
+        "control-id": "iec_62443-SR-1.3",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.3 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4badffcf-f2b6-5545-9629-162ac8ecdb1e",
+        "control-id": "iec_62443-SR-1.4",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.4 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "19290b91-9e2f-550d-a2cd-075bc7c2399f",
+        "control-id": "iec_62443-SR-1.5",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.5 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c4d1a193-f619-5a74-9def-5de066c52c07",
+        "control-id": "iec_62443-SR-1.6",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.6 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b536951b-ff7c-5e8f-8805-ec8e7517bf52",
+        "control-id": "iec_62443-SR-1.7",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.7 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3bf06803-cd2c-5ee6-bd35-2b30f835824a",
+        "control-id": "iec_62443-SR-1.8",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.8 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6bd8dc02-c7ce-57ea-96c6-4a2d6b5e95b5",
+        "control-id": "iec_62443-SR-1.9",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.9 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9f7ebb25-389d-5643-8130-fc5066673a46",
+        "control-id": "iec_62443-SR-1.10",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.10 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "194b479f-e049-5a99-9b8b-0822a6612d3e",
+        "control-id": "iec_62443-SR-1.11",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.11 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d563d25b-415c-5b66-8a2b-7038794bed89",
+        "control-id": "iec_62443-SR-1.12",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.12 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "92800e27-59ff-5be7-9c74-4ea40d1d5d7f",
+        "control-id": "iec_62443-SR-1.13",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): SR 1.13 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 1.13"
          },
          {
           "name": "rego-package",
@@ -418755,6 +419080,306 @@
         ]
        },
        {
+        "uuid": "660d1bd6-d2d1-5673-abaa-acc77a97bba4",
+        "control-id": "iec_62443-SR-2.1",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.1 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "53ba9009-73e7-5c8d-93c9-d4335ce19633",
+        "control-id": "iec_62443-SR-2.2",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.2 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0e3e1599-207b-5716-bca8-7556a83cf257",
+        "control-id": "iec_62443-SR-2.3",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.3 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "09f34cd6-b4d9-5c7a-930b-25101af77691",
+        "control-id": "iec_62443-SR-2.4",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.4 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8f2891c8-d659-59a5-b447-3285a619891e",
+        "control-id": "iec_62443-SR-2.5",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.5 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7a01b401-859a-54b6-968d-585e241fc088",
+        "control-id": "iec_62443-SR-2.6",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.6 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4907c30a-9ebd-5d98-b561-0621e7a7ca63",
+        "control-id": "iec_62443-SR-2.7",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.7 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "589e7ec4-18cc-5994-afc5-64039484a167",
+        "control-id": "iec_62443-SR-2.8",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.8 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c291d8c1-28f7-5499-8d7c-651d57bbbafa",
+        "control-id": "iec_62443-SR-2.9",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.9 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9ec472f8-28bd-5a0c-9396-07460c750a2c",
+        "control-id": "iec_62443-SR-2.10",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.10 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d5d79646-d6de-5364-baf6-49927045bc71",
+        "control-id": "iec_62443-SR-2.11",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.11 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "39b9eb65-bc69-5667-93e1-8128b58cc150",
+        "control-id": "iec_62443-SR-2.12",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): SR 2.12 ",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 2.12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "8e6df45a-ce19-5695-b339-73d1328a36e8",
         "control-id": "iec_62443-IEC-62443-SR-3.1-SI",
         "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): ICS system '%v' does not protect communication integrity. IACS communications must use mechanisms (checksums, MACs, digital signatures) to detect unauthorized modification.",
@@ -419230,6 +419855,231 @@
         ]
        },
        {
+        "uuid": "ce9c86bc-b678-5601-8edc-f22be7dad1d7",
+        "control-id": "iec_62443-SR-3.1",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.1",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "877f5060-dd65-5481-bc5e-ef5a4539ffa6",
+        "control-id": "iec_62443-SR-3.2",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.2",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6886953a-7ea0-590a-b5ef-a16b5bc34ccb",
+        "control-id": "iec_62443-SR-3.3",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.3",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "85bc1dd1-1bcb-5825-b0cc-6606ce6663d9",
+        "control-id": "iec_62443-SR-3.4",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.4",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "638fb770-269d-5532-a3f0-6a3f965ca7e2",
+        "control-id": "iec_62443-SR-3.5",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.5",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "517c2777-0fba-5b2e-b94a-21d84486bf44",
+        "control-id": "iec_62443-SR-3.6",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.6",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d4d09562-21c7-53bf-9336-ee566a3cfd19",
+        "control-id": "iec_62443-SR-3.7",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.7",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "21c6cfb6-eb20-5603-83fb-6365ca44f134",
+        "control-id": "iec_62443-SR-3.8",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.8",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cd55b021-fa80-578e-8e34-5d0e1d5c53a1",
+        "control-id": "iec_62443-SR-3.9",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): SR 3.9",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 3.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr3"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "9b0d7e24-231d-5585-9a20-8f06ffbefa84",
         "control-id": "iec_62443-iec_62443.fr4-1",
         "description": "Evaluated by Rego package iec_62443.fr4 (frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego): IEC 62443 SR 4.1 SL%v (DC): ICS system '%v' transmits sensitive data without encryption. All sensitive IACS communications must be encrypted in transit at Security Level 2+.",
@@ -419437,6 +420287,81 @@
          {
           "name": "label",
           "value": "iec_62443.fr4#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr4"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "95f3f80e-dafb-5c9f-a93f-b620d6aa16f9",
+        "control-id": "iec_62443-SR-4.1",
+        "description": "Evaluated by Rego package iec_62443.fr4 (frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego): SR 4.1",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 4.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr4"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "335d8b9f-d5fe-5e5c-a16b-641aa0a8f49e",
+        "control-id": "iec_62443-SR-4.2",
+        "description": "Evaluated by Rego package iec_62443.fr4 (frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego): SR 4.2",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 4.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr4"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e9a4cd89-c6fa-562f-9459-3e13f75b63fd",
+        "control-id": "iec_62443-SR-4.3",
+        "description": "Evaluated by Rego package iec_62443.fr4 (frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego): SR 4.3",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 4.3"
          },
          {
           "name": "rego-package",
@@ -419805,6 +420730,106 @@
         ]
        },
        {
+        "uuid": "8cdde7b1-79e7-51e6-8e81-860e1aa8f6d6",
+        "control-id": "iec_62443-SR-5.1",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): SR 5.1",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 5.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e1ca13c1-1afe-539f-bfbc-84e20cae5460",
+        "control-id": "iec_62443-SR-5.2",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): SR 5.2",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 5.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "55d2d6db-e2c4-539b-9977-e3a992637748",
+        "control-id": "iec_62443-SR-5.3",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): SR 5.3",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 5.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cd823abe-3a1d-514a-8255-ddcc1a7ccb84",
+        "control-id": "iec_62443-SR-5.4",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): SR 5.4",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 5.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "978d8cdc-01a7-5020-9016-f44d7a59b7a2",
         "control-id": "iec_62443-IEC-62443-SR-6.1-TRE",
         "description": "Evaluated by Rego package iec_62443.fr6 (frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego): IACS audit log access is not controlled. Logs must be accessible to authorized security and operations personnel while protected against unauthorized access.",
@@ -420087,6 +421112,56 @@
          {
           "name": "label",
           "value": "mean_time_to_respond_hours_max"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr6"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d5819021-3565-5215-a64d-3c73d6331df7",
+        "control-id": "iec_62443-SR-6.1",
+        "description": "Evaluated by Rego package iec_62443.fr6 (frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego): SR 6.1",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 6.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr6"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7212c22e-769d-52fe-b407-c8901d3c719a",
+        "control-id": "iec_62443-SR-6.2",
+        "description": "Evaluated by Rego package iec_62443.fr6 (frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego): SR 6.2",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 6.2"
          },
          {
           "name": "rego-package",
@@ -420605,6 +421680,206 @@
         ]
        },
        {
+        "uuid": "6e171e59-dbf7-5e92-bbd1-b10bc362c462",
+        "control-id": "iec_62443-SR-7.1",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.1",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1a95aa51-1ef1-56e3-99ef-12d7c3628021",
+        "control-id": "iec_62443-SR-7.2",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.2",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7bc7ce92-d7ca-5566-b3ef-00964ee883f9",
+        "control-id": "iec_62443-SR-7.3",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.3",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bd55b2cf-d6c4-5820-b45f-fba10f1bb32c",
+        "control-id": "iec_62443-SR-7.4",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.4",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "53382167-72e3-5381-9ba6-f50ab3bcbd66",
+        "control-id": "iec_62443-SR-7.5",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.5",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "296a8f08-0dc0-505b-9518-2512bee91ffe",
+        "control-id": "iec_62443-SR-7.6",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.6",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a01998e3-5235-5e03-a611-3e5e1a985af7",
+        "control-id": "iec_62443-SR-7.7",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.7",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2f825cec-8c57-5d56-938e-afbe4f692d7e",
+        "control-id": "iec_62443-SR-7.8",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): SR 7.8",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR 7.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr7"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "f72ba2dd-2682-517d-a256-816c693da957",
         "control-id": "iec_62443-part2_1_security_management",
         "description": "Evaluated by Rego package iec_62443_main (frameworks/critical_infrastructure/iec_62443/iec_62443_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/iec_62443_main.rego (package iec_62443_main); see the rule body.",
@@ -421030,6 +422305,31 @@
         ]
        },
        {
+        "uuid": "540938f3-7ca7-506b-91ce-1e000e64e848",
+        "control-id": "iec_62443-IEC-62443-2-1",
+        "description": "Evaluated by Rego package iec_62443.part2_1 (frameworks/critical_infrastructure/iec_62443/part2_security_management.rego): checks part, standard (table-driven rule; id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "IEC 62443-2-1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.part2_1"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/part2_security_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "de13c792-579b-5652-97a2-29078b3d2052",
         "control-id": "iec_62443-IEC-62443-2-4-SP.01",
         "description": "Evaluated by Rego package iec_62443.part2_4 (frameworks/critical_infrastructure/iec_62443/part2_service_provider.rego): IACS service provider has no documented security program. A formal security management program addressing all IEC 62443-2-4 requirements is required.",
@@ -421262,6 +422562,31 @@
          {
           "name": "label",
           "value": "incident_notification_sla_hours_max"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.part2_4"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/part2_service_provider.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d052abd9-d9c3-59da-8479-c542eb0cb7ff",
+        "control-id": "iec_62443-IEC-62443-2-4",
+        "description": "Evaluated by Rego package iec_62443.part2_4 (frameworks/critical_infrastructure/iec_62443/part2_service_provider.rego): checks part, standard (table-driven rule; id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "IEC 62443-2-4"
          },
          {
           "name": "rego-package",

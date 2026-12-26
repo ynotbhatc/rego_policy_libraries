@@ -649,10 +649,11 @@ def main():
     bridge = swap(bridge, '\t"violations": _violations,\n',
                   '\t"violations": _violations,\n\t"violation_count": count(_violations),\n')
     write(OUT / f"{PKG}_main.rego", rewrite(bridge))
-    tests = swap(u.emit_rollup_tests(recs), "count(object.keys(r)) == 17", "count(object.keys(r)) == 18")
+    tests = swap(u.emit_rollup_tests(recs), "count(object.keys(r)) == 19", "count(object.keys(r)) == 20")
     tests = swap(tests, '"violations", "section_results"', '"violations", "violation_count", "section_results"')
     tests = swap(tests, '\tr.passed_controls == 0\n', '\tr.passed_controls == 0\n\tr.violation_count == count(r.violations)\n')
     write(OUT / "tests" / f"test_{PKG}_main.rego", rewrite(tests))
+    write(OUT / "tests" / f"test_{PKG}_control_results.rego", rewrite(u.emit_control_results_tests(recs)))
     if len(sys.argv) > 2:  # input paths each control reads (for collector/mapper gap analysis)
         pathlib.Path(sys.argv[2]).write_text(json.dumps(
             {rid: [".".join(p) for p in L[rid].reads] for rid in sorted(recs, key=u.sort_key)}, indent=1))

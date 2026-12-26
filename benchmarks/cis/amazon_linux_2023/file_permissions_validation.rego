@@ -717,3 +717,116 @@ p_6_1_13 if {
 }
 
 violations contains "6.1.13: manual review not attested — set attest.suid_sgid_files_reviewed to true once reviewed (SUID and SGID files must be reviewed)" if not p_6_1_13
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_6_1_1 := "evidence_missing" if {
+	not e_6_1_1
+} else := "fail" if {
+	count(x_6_1_1) > 0
+} else := "pass" if {
+	p_6_1_1
+} else := "fail"
+
+s_6_1_2 := "evidence_missing" if {
+	not e_6_1_2
+} else := "fail" if {
+	count(x_6_1_2) > 0
+} else := "pass" if {
+	p_6_1_2
+} else := "fail"
+
+s_6_1_3 := "evidence_missing" if {
+	not e_6_1_3
+} else := "fail" if {
+	count(x_6_1_3) > 0
+} else := "pass" if {
+	p_6_1_3
+} else := "fail"
+
+s_6_1_4 := "evidence_missing" if {
+	not e_6_1_4
+} else := "fail" if {
+	count(x_6_1_4) > 0
+} else := "pass" if {
+	p_6_1_4
+} else := "fail"
+
+s_6_1_5 := "evidence_missing" if {
+	not e_6_1_5
+} else := "fail" if {
+	count(x_6_1_5) > 0
+} else := "pass" if {
+	p_6_1_5
+} else := "fail"
+
+s_6_1_6 := "evidence_missing" if {
+	not e_6_1_6
+} else := "fail" if {
+	count(x_6_1_6) > 0
+} else := "pass" if {
+	p_6_1_6
+} else := "fail"
+
+s_6_1_7 := "evidence_missing" if {
+	not e_6_1_7
+} else := "fail" if {
+	count(x_6_1_7) > 0
+} else := "pass" if {
+	p_6_1_7
+} else := "fail"
+
+s_6_1_8 := "evidence_missing" if {
+	not e_6_1_8
+} else := "fail" if {
+	count(x_6_1_8) > 0
+} else := "pass" if {
+	p_6_1_8
+} else := "fail"
+
+s_6_1_9 := "evidence_missing" if {
+	not e_6_1_9
+} else := "fail" if {
+	count(x_6_1_9) > 0
+} else := "pass" if {
+	p_6_1_9
+} else := "fail"
+
+s_6_1_10 := "pass" if {
+	p_6_1_10
+} else := "not_attested"
+
+s_6_1_11 := "evidence_missing" if {
+	not e_6_1_11
+} else := "pass" if {
+	p_6_1_11
+} else := "fail"
+
+s_6_1_12 := "evidence_missing" if {
+	not e_6_1_12
+} else := "pass" if {
+	p_6_1_12
+} else := "fail"
+
+s_6_1_13 := "pass" if {
+	p_6_1_13
+} else := "not_attested"
+
+control_status := {
+	"6.1.1": s_6_1_1,
+	"6.1.2": s_6_1_2,
+	"6.1.3": s_6_1_3,
+	"6.1.4": s_6_1_4,
+	"6.1.5": s_6_1_5,
+	"6.1.6": s_6_1_6,
+	"6.1.7": s_6_1_7,
+	"6.1.8": s_6_1_8,
+	"6.1.9": s_6_1_9,
+	"6.1.10": s_6_1_10,
+	"6.1.11": s_6_1_11,
+	"6.1.12": s_6_1_12,
+	"6.1.13": s_6_1_13,
+}

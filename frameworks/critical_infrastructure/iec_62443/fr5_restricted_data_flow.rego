@@ -409,15 +409,19 @@ violations contains sprintf("IEC 62443 SR 5.3 (RDF): evidence missing - input.ta
 
 compliant if count(violations) == 0
 
-fr5_passing_srs := count([sr |
-	sr := [
-		count([v | some v in violations; contains(v, "SR 5.1")]) == 0,
-		count([v | some v in violations; contains(v, "SR 5.2")]) == 0,
-		count([v | some v in violations; contains(v, "SR 5.3")]) == 0,
-		count([v | some v in violations; contains(v, "SR 5.4")]) == 0,
-	][_]
-	sr == true
-])
+# Findings per system security requirement: the messages that carry the requirement's id (an enhancement such as
+# "SR x.y RE 1" is a finding of its SR). A requirement passes when it has none. passing_srs and the per-requirement
+# results of iec_62443_main (control_results) both read this one map, so they cannot disagree.
+_sr_text := {
+	"SR 5.1": "SR 5.1",
+	"SR 5.2": "SR 5.2",
+	"SR 5.3": "SR 5.3",
+	"SR 5.4": "SR 5.4",
+}
+
+sr_findings := {sr: {v | some v in violations; contains(v, text)} | some sr, text in _sr_text}
+
+fr5_passing_srs := count([sr | some sr, f in sr_findings; count(f) == 0])
 
 compliance_report := {
 	"foundational_requirement": "FR 5",
@@ -437,9 +441,7 @@ compliance_report := {
 # Rows: [fact, requirement, lowest target SL at which the fact is read].
 # ---------------------------------------------------------------------------
 
-_stated_system_facts := [
-	["uses_shared_platform", "SR 5.4 RE 1", 2],
-]
+_stated_system_facts := [["uses_shared_platform", "SR 5.4 RE 1", 2]]
 
 _sl_at_least(n) if n <= 1
 

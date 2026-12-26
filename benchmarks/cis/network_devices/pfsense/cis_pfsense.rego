@@ -735,6 +735,8 @@ compliance_assessment := {
 	},
 	"violations": violations,
 	"section_compliance": section_compliance,
+	"control_results": control_results,
+	"control_result_counts": control_result_counts,
 	"device_info": {
 		# object.get on {} keeps the report defined when input.system is missing.
 		"hostname": object.get(object.get(input, "system", {}), "hostname", "unknown"),
@@ -742,4 +744,96 @@ compliance_assessment := {
 		"version": object.get(input, "version", "unknown"),
 		"platform": object.get(input, "platform", "pfsense"),
 	},
+}
+
+# ── Per-control results: one row per recommendation, passes included ─────────────────
+#
+# control_results[i] = {id, status, basis, in_scope, profile, evidence, findings}. CONTROL_INDEX is the static half
+# (ids, profile level, the input paths each decision reads; no benchmark text). The status is read from the
+# violation messages the rules above emit, by the kind their anchored prefix names, so it agrees with
+# failing_controls and the violations by construction:
+#   "<id>: evidence missing — " / "<id>: evidence invalid — "  -> evidence_missing
+#   "<id>: not attested — "                                    -> not_attested
+#   any other message citing the id                           -> fail
+#   no message                                                -> pass
+# When one id carries several kinds (a firewall rule that cannot be read next to one that breaks the
+# recommendation), fail wins over evidence_missing, which wins over not_attested. Every recommendation is in
+# scope (the benchmark has no profile selector), so not_applicable is always 0.
+
+CONTROL_STATUSES := ["pass", "fail", "evidence_missing", "not_attested", "not_applicable"]
+
+CONTROL_INDEX := [
+	{"id": "1.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["sshd_config"]},
+	{"id": "1.2", "basis": "attestation", "profile": ["Level 1"], "evidence": ["attest.autoconfigbackup_enabled"]},
+	{"id": "1.3", "basis": "evidence", "profile": ["Level 1"], "evidence": ["motd"]},
+	{"id": "1.4", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.hostname"]},
+	{"id": "1.5", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.dnsserver"]},
+	{"id": "1.6", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.ipv6allow", "attest.ipv6_required"]},
+	{"id": "1.7", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.webgui.nodnsrebindcheck"]},
+	{"id": "1.8", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.webgui.protocol"]},
+	{"id": "1.9", "basis": "evidence", "profile": ["Level 1"], "evidence": ["hasync.synchronizetoip"]},
+	{"id": "2.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.webgui.session_timeout"]},
+	{"id": "2.2", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.authserver"]},
+	{"id": "2.3", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.disableconsolemenu"]},
+	{"id": "2.4", "basis": "attestation", "profile": ["Level 1"], "evidence": ["attest.default_accounts_secured"]},
+	{"id": "3.1", "basis": "attestation", "profile": ["Level 1"], "evidence": ["attest.local_accounts_disabled"]},
+	{"id": "3.2", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.sshguard_threshold"]},
+	{"id": "3.3", "basis": "evidence", "profile": ["Level 2"], "evidence": ["system.sshguard_blocktime"]},
+	{"id": "3.4", "basis": "attestation", "profile": ["Level 1"], "evidence": ["attest.admin_default_password_changed"]},
+	{"id": "4.1.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["filter.rule"]},
+	{"id": "4.1.2", "basis": "evidence", "profile": ["Level 1"], "evidence": ["filter.rule"]},
+	{"id": "4.1.3", "basis": "evidence", "profile": ["Level 1"], "evidence": ["filter.rule"]},
+	{"id": "4.1.4", "basis": "attestation", "profile": ["Level 1"], "evidence": ["attest.unused_rules_reviewed"]},
+	{"id": "4.1.5", "basis": "evidence", "profile": ["Level 1"], "evidence": ["filter.rule"]},
+	{"id": "4.1.6", "basis": "evidence", "profile": ["Level 1"], "evidence": ["filter.rule"]},
+	{"id": "5.1.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["snmpd.trapenable", "snmpd.trapserver"]},
+	{"id": "5.1.2", "basis": "evidence", "profile": ["Level 1"], "evidence": ["snmpd.trapenable"]},
+	{"id": "5.1.3", "basis": "attestation", "profile": ["Level 2"], "evidence": ["attest.net_snmp_secured"]},
+	{"id": "5.2.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["system.timezone", "system.timeservers"]},
+	{"id": "5.3.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["unbound.dnssec"]},
+	{"id": "5.4.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["openvpn.openvpn-server", "system.authserver"]},
+	{"id": "5.4.2", "basis": "attestation", "profile": ["Level 1"], "evidence": ["attest.vpn_portal_certificate_trusted"]},
+	{"id": "5.4.3", "basis": "evidence", "profile": ["Level 2"], "evidence": ["openvpn.openvpn-server"]},
+	{"id": "5.5.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["openvpn.openvpn-server"]},
+	{"id": "6.1", "basis": "evidence", "profile": ["Level 1"], "evidence": ["syslog", "syslogd"]},
+]
+
+_msg_kind(v) := "evidence_missing" if {
+	regex.match(`^[0-9]+(\.[0-9]+)*: evidence (missing|invalid) — `, v)
+} else := "not_attested" if {
+	regex.match(`^[0-9]+(\.[0-9]+)*: not attested — `, v)
+} else := "fail"
+
+# id -> the kinds of the messages that cite it, grouped once (object.get reads it whole)
+_kinds_by_id[id] contains _msg_kind(v) if {
+	some v in violations
+	id := control_id(v)
+}
+
+_findings_by_id[id] contains v if {
+	some v in violations
+	id := control_id(v)
+}
+
+_status_of(kinds) := "fail" if {
+	"fail" in kinds
+} else := "evidence_missing" if {
+	"evidence_missing" in kinds
+} else := "not_attested" if {
+	"not_attested" in kinds
+} else := "pass"
+
+control_status := {e.id: _status_of(object.get(_kinds_by_id, e.id, set())) | some e in CONTROL_INDEX}
+
+control_results := [r |
+	some e in CONTROL_INDEX
+	s := control_status[e.id]
+	r := object.union(e, {"status": s, "in_scope": true, "findings": sort(object.get(_findings_by_id, e.id, set()))})
+]
+
+_control_result_statuses := [r.status | some r in control_results]
+
+control_result_counts := {s: n |
+	some s in CONTROL_STATUSES
+	n := count([x | some x in _control_result_statuses; x == s])
 }

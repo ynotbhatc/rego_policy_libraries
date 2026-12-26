@@ -101,6 +101,17 @@ default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if _total_controls > 0
 
+# Per-control results from the benchmark package: one row per recommendation, passes included. On no facts every
+# row is already evidence_missing or not_attested (every recommendation cites a missing section or attestation),
+# so the fail-closed gate above and the list agree.
+default _control_results := []
+
+_control_results := bench.control_results
+
+default _control_result_counts := {}
+
+_control_result_counts := bench.control_result_counts
+
 compliance_report := {
 	"framework": "cis_pfsense",
 	"benchmark": "CIS pfSense Firewall Benchmark v1.1.1",
@@ -114,4 +125,6 @@ compliance_report := {
 	"compliant": _compliant,
 	"violations": _violations,
 	"section_results": _sections,
+	"control_results": _control_results,
+	"control_result_counts": _control_result_counts,
 }

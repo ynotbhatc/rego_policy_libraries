@@ -1289,3 +1289,283 @@ violations contains "5.2.4.10: not met — checked condition — audit tools bel
 	e_5_2_4_10
 	not p_5_2_4_10
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_5_2_1_1 := "evidence_missing" if {
+	not e_5_2_1_1
+} else := "pass" if {
+	p_5_2_1_1
+} else := "fail"
+
+s_5_2_1_2 := "evidence_missing" if {
+	not e_5_2_1_2
+} else := "pass" if {
+	p_5_2_1_2
+} else := "fail"
+
+s_5_2_1_3 := "evidence_missing" if {
+	not e_5_2_1_3
+} else := "pass" if {
+	p_5_2_1_3
+} else := "fail"
+
+s_5_2_1_4 := "evidence_missing" if {
+	not e_5_2_1_4
+} else := "pass" if {
+	p_5_2_1_4
+} else := "fail"
+
+s_5_2_2_1 := "evidence_missing" if {
+	not e_5_2_2_1
+} else := "pass" if {
+	p_5_2_2_1
+} else := "fail"
+
+s_5_2_2_2 := "evidence_missing" if {
+	not e_5_2_2_2
+} else := "pass" if {
+	p_5_2_2_2
+} else := "fail"
+
+s_5_2_2_3 := "evidence_missing" if {
+	not e_5_2_2_3
+} else := "pass" if {
+	p_5_2_2_3
+} else := "fail"
+
+s_5_2_3_1 := "evidence_missing" if {
+	not e_5_2_3_1
+} else := "pass" if {
+	p_5_2_3_1
+} else := "fail"
+
+s_5_2_3_2 := "evidence_missing" if {
+	not e_5_2_3_2
+} else := "pass" if {
+	p_5_2_3_2
+} else := "fail"
+
+s_5_2_3_3 := "evidence_missing" if {
+	not e_5_2_3_3
+} else := "pass" if {
+	p_5_2_3_3
+} else := "fail"
+
+s_5_2_3_4 := "evidence_missing" if {
+	not e_5_2_3_4
+} else := "pass" if {
+	p_5_2_3_4
+} else := "fail"
+
+s_5_2_3_5 := "evidence_missing" if {
+	not e_5_2_3_5
+} else := "pass" if {
+	p_5_2_3_5
+} else := "fail"
+
+s_5_2_3_6 := "evidence_missing" if {
+	not e_5_2_3_6
+} else := "pass" if {
+	p_5_2_3_6
+} else := "fail"
+
+s_5_2_3_7 := "evidence_missing" if {
+	not e_5_2_3_7
+} else := "pass" if {
+	p_5_2_3_7
+} else := "fail"
+
+s_5_2_3_8 := "evidence_missing" if {
+	not e_5_2_3_8
+} else := "pass" if {
+	p_5_2_3_8
+} else := "fail"
+
+s_5_2_3_9 := "evidence_missing" if {
+	not e_5_2_3_9
+} else := "pass" if {
+	p_5_2_3_9
+} else := "fail"
+
+s_5_2_3_10 := "evidence_missing" if {
+	not e_5_2_3_10
+} else := "pass" if {
+	p_5_2_3_10
+} else := "fail"
+
+s_5_2_3_11 := "evidence_missing" if {
+	not e_5_2_3_11
+} else := "pass" if {
+	p_5_2_3_11
+} else := "fail"
+
+s_5_2_3_12 := "evidence_missing" if {
+	not e_5_2_3_12
+} else := "pass" if {
+	p_5_2_3_12
+} else := "fail"
+
+s_5_2_3_13 := "evidence_missing" if {
+	not e_5_2_3_13
+} else := "pass" if {
+	p_5_2_3_13
+} else := "fail"
+
+s_5_2_3_14 := "evidence_missing" if {
+	not e_5_2_3_14
+} else := "pass" if {
+	p_5_2_3_14
+} else := "fail"
+
+s_5_2_3_15 := "evidence_missing" if {
+	not e_5_2_3_15
+} else := "pass" if {
+	p_5_2_3_15
+} else := "fail"
+
+s_5_2_3_16 := "evidence_missing" if {
+	not e_5_2_3_16
+} else := "pass" if {
+	p_5_2_3_16
+} else := "fail"
+
+s_5_2_3_17 := "evidence_missing" if {
+	not e_5_2_3_17
+} else := "pass" if {
+	p_5_2_3_17
+} else := "fail"
+
+s_5_2_3_18 := "evidence_missing" if {
+	not e_5_2_3_18
+} else := "pass" if {
+	p_5_2_3_18
+} else := "fail"
+
+s_5_2_3_19 := "evidence_missing" if {
+	not e_5_2_3_19
+} else := "pass" if {
+	p_5_2_3_19
+} else := "fail"
+
+s_5_2_3_20 := "evidence_missing" if {
+	not e_5_2_3_20
+} else := "pass" if {
+	p_5_2_3_20
+} else := "fail"
+
+s_5_2_3_21 := "pass" if {
+	p_5_2_3_21
+} else := "not_attested"
+
+s_5_2_4_1 := "evidence_missing" if {
+	not e_5_2_4_1
+} else := "fail" if {
+	count(x_5_2_4_1) > 0
+} else := "pass" if {
+	p_5_2_4_1
+} else := "fail"
+
+s_5_2_4_2 := "evidence_missing" if {
+	not e_5_2_4_2
+} else := "pass" if {
+	p_5_2_4_2
+} else := "fail"
+
+s_5_2_4_3 := "evidence_missing" if {
+	not e_5_2_4_3
+} else := "pass" if {
+	p_5_2_4_3
+} else := "fail"
+
+s_5_2_4_4 := "evidence_missing" if {
+	not e_5_2_4_4
+} else := "fail" if {
+	count(x_5_2_4_4) > 0
+} else := "pass" if {
+	p_5_2_4_4
+} else := "fail"
+
+s_5_2_4_5 := "evidence_missing" if {
+	not e_5_2_4_5
+} else := "fail" if {
+	count(x_5_2_4_5) > 0
+} else := "pass" if {
+	p_5_2_4_5
+} else := "fail"
+
+s_5_2_4_6 := "evidence_missing" if {
+	not e_5_2_4_6
+} else := "pass" if {
+	p_5_2_4_6
+} else := "fail"
+
+s_5_2_4_7 := "evidence_missing" if {
+	not e_5_2_4_7
+} else := "pass" if {
+	p_5_2_4_7
+} else := "fail"
+
+s_5_2_4_8 := "evidence_missing" if {
+	not e_5_2_4_8
+} else := "fail" if {
+	count(x_5_2_4_8) > 0
+} else := "pass" if {
+	p_5_2_4_8
+} else := "fail"
+
+s_5_2_4_9 := "evidence_missing" if {
+	not e_5_2_4_9
+} else := "pass" if {
+	p_5_2_4_9
+} else := "fail"
+
+s_5_2_4_10 := "evidence_missing" if {
+	not e_5_2_4_10
+} else := "pass" if {
+	p_5_2_4_10
+} else := "fail"
+
+control_status := {
+	"5.2.1.1": s_5_2_1_1,
+	"5.2.1.2": s_5_2_1_2,
+	"5.2.1.3": s_5_2_1_3,
+	"5.2.1.4": s_5_2_1_4,
+	"5.2.2.1": s_5_2_2_1,
+	"5.2.2.2": s_5_2_2_2,
+	"5.2.2.3": s_5_2_2_3,
+	"5.2.3.1": s_5_2_3_1,
+	"5.2.3.2": s_5_2_3_2,
+	"5.2.3.3": s_5_2_3_3,
+	"5.2.3.4": s_5_2_3_4,
+	"5.2.3.5": s_5_2_3_5,
+	"5.2.3.6": s_5_2_3_6,
+	"5.2.3.7": s_5_2_3_7,
+	"5.2.3.8": s_5_2_3_8,
+	"5.2.3.9": s_5_2_3_9,
+	"5.2.3.10": s_5_2_3_10,
+	"5.2.3.11": s_5_2_3_11,
+	"5.2.3.12": s_5_2_3_12,
+	"5.2.3.13": s_5_2_3_13,
+	"5.2.3.14": s_5_2_3_14,
+	"5.2.3.15": s_5_2_3_15,
+	"5.2.3.16": s_5_2_3_16,
+	"5.2.3.17": s_5_2_3_17,
+	"5.2.3.18": s_5_2_3_18,
+	"5.2.3.19": s_5_2_3_19,
+	"5.2.3.20": s_5_2_3_20,
+	"5.2.3.21": s_5_2_3_21,
+	"5.2.4.1": s_5_2_4_1,
+	"5.2.4.2": s_5_2_4_2,
+	"5.2.4.3": s_5_2_4_3,
+	"5.2.4.4": s_5_2_4_4,
+	"5.2.4.5": s_5_2_4_5,
+	"5.2.4.6": s_5_2_4_6,
+	"5.2.4.7": s_5_2_4_7,
+	"5.2.4.8": s_5_2_4_8,
+	"5.2.4.9": s_5_2_4_9,
+	"5.2.4.10": s_5_2_4_10,
+}
