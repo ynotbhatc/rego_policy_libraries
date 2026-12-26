@@ -93,3 +93,36 @@ test_unlock_time_zero_passes if {
 	not data.cis.rhel_10.pam_faillock_configured with input as json.patch(i, [{"op": "replace", "path": "/ansible_facts/pam_config/faillock/unlock_time", "value": 899}])
 	not data.cis.rhel_10.pam_faillock_configured with input as json.patch(i, [{"op": "replace", "path": "/ansible_facts/pam_config/faillock/unlock_time", "value": -1}])
 }
+
+# Validation 2026-12-25: one control that raises a finding per file counts once, so the summary cannot go negative.
+_thirty_bad_files := {"ansible_facts": {"system_files": [{"path": sprintf("/etc/f%d", [i])} | some i in numbers.range(1, 30)]}}
+
+test_summary_counts_failing_controls_not_messages if {
+	s := data.cis.rhel_10.compliance_summary with input as _thirty_bad_files
+	s.findings > s.total_controls
+	s.failing_controls <= s.total_controls
+	s.passing_controls >= 0
+	s.passing_controls + s.failing_controls == s.total_controls
+	s.compliance_percentage >= 0
+	s.sections.system_maintenance.violations > s.sections.system_maintenance.total
+	s.sections.system_maintenance.failing_controls <= s.sections.system_maintenance.total
+}
+
+test_summary_counts_each_failing_control_id_once if {
+	ids := data.cis.rhel_10.failing_control_ids with input as _thirty_bad_files
+	"6.1.1" in ids
+	count([i | some i in ids; i == "6.1.1"]) == 1
+}
+
+test_summary_without_findings_has_no_failing_control if {
+	s := data.cis.rhel_10.compliance_summary with input as {"x": 1}
+		with data.cis.rhel_10.violations as []
+	s.failing_controls == 0
+	s.passing_controls == s.total_controls
+}
+
+test_bridge_counts_unmapped_ids_once if {
+	r := data.cis.rhel_10.main.compliance_report with input as {"x": 1}
+		with data.cis.rhel_10.violations as ["UNMAPPED-RHEL10-5.2: first", "UNMAPPED-RHEL10-5.2: second", "6.1.1: a", "6.1.1: b"]
+	r.failed_controls == 2
+}

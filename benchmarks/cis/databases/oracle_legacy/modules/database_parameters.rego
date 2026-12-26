@@ -1,6 +1,8 @@
 # METADATA
-# title: "CIS Oracle Database 19c Benchmark - Section 2.2"
+# title: "CIS Oracle Database 19c Benchmark - Section 2.2 (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis.oracle_19c
 #   class: security
 #   framework: cis_databases
 #   source: cis
@@ -15,6 +17,11 @@
 #     guard: self
 #     as_of: v2.8.0
 package cis_oracle.database_parameters
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/oracle/cis_oracle_19c.rego (CIS Oracle Database 19c Benchmark v2.0.0).
+# Still called from the compliance repo (examples, docs or deployment), so it stays in the OSCAL export for now.
 
 # CIS Oracle Database 19c Benchmark - Section 2.2
 # Database Parameters

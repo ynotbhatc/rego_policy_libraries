@@ -263,7 +263,10 @@ PLATFORMS = {
             "O19C-00-009600": empty_list("oracle.public_system_privileges"),
             "O19C-00-009700": empty_list("oracle.unauthorized_admin_option_roles"),
             "O19C-00-009800": empty_list("oracle.unauthorized_public_object_privileges"),
-            "O19C-00-009900": boolfact("oracle.listener.admin_authentication_required"),
+            # lsnrctl status, Security value of every running listener; [] = no listener runs (not a finding)
+            "O19C-00-009900": (["is_array(input.oracle.listener.security_modes)",
+                                "every m in input.oracle.listener.security_modes { is_string(m); regex.match(`(?i)^\\s*ON:\\s*Local OS Authentication\\s*$`, m) }"],
+                               [("BOOL", "oracle.listener.security_modes", ["ON: Local OS Authentication"])]),
             "O19C-00-010000": empty_list("oracle.public_granted_roles"),
             "O19C-00-010100": empty_list("oracle.unauthorized_default_admin_roles"),
             "O19C-00-010400": boolfact("oracle.filesystem.archive_log_dirs_world_accessible", False),
@@ -302,7 +305,9 @@ PLATFORMS = {
             "O19C-00-014700": (["profiles_every_effective_life_le(180)"],
                                [("BOOL", "oracle.profiles.ORA_STIG_PROFILE.PASSWORD_LIFE_TIME", 60),
                                 ("BOOL", "oracle.profiles.ORA_STIG_PROFILE.PASSWORD_GRACE_TIME", 5)]),
-            "O19C-00-014800": empty_list("oracle.users_with_10g_password_verifier"),
+            # the view query and the review of files, scripts, environment and password stores DISA asks for
+            "O19C-00-014800": tuple(a + b for a, b in zip(empty_list("oracle.users_with_10g_password_verifier"),
+                                                          attest("oracle.attest.stored_passwords_not_clear_or_reversible"))),
             "O19C-00-014900": ORA_TLS,
             "O19C-00-015200": attest("oracle.attest.pki_private_key_access_restricted"),
             "O19C-00-015300": attest("oracle.attest.pki_identity_mapped_to_accounts"),

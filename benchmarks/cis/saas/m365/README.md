@@ -17,6 +17,10 @@
 > **Use [`../m365_v7/`](../m365_v7/) instead.** This directory is retained
 > only because repo convention treats a benchmark version as immutable.
 > `scripts/check_cis_ids.py` fails against this tree by design.
+>
+> Since 2026-12-25 (validation decision 3) every module here also says so in its METADATA (`deprecated: true`,
+> `superseded_by: cis_m365_v7.main`). The compliance repo still calls these packages, so they stay in the OSCAL export
+> for now.
 
 # CIS Microsoft 365 Foundations Benchmark — Rego Library
 

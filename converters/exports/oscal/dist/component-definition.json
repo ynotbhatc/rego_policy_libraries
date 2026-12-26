@@ -106564,7 +106564,7 @@
      {
       "uuid": "f3afe0f5-8199-5a8b-82a8-e923e9c4e68a",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_network_devices.json",
-      "description": "Controls of cis_network_devices evaluated by the Rego Policy Libraries (333 controls, 9 Rego modules).",
+      "description": "Controls of cis_network_devices evaluated by the Rego Policy Libraries (339 controls, 9 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -107626,7 +107626,7 @@
        {
         "uuid": "7185f1ff-4cf8-5bb0-9c8d-8b4412c644f8",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.8",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): enable secret must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): an enable secret of hash type 5, 8 or 9 must be set",
         "props": [
          {
           "name": "label",
@@ -107751,7 +107751,7 @@
        {
         "uuid": "52b983e3-9030-5e01-b4e2-11e1a828f4c6",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.13",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): checked condition — vty transport ssh only",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): every vty line must accept SSH only (transport input ssh)",
         "props": [
          {
           "name": "label",
@@ -107801,7 +107801,7 @@
        {
         "uuid": "42d24196-4957-5ea2-96dd-2adeaedb47af",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.15",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty logging synchronous must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging synchronous must be configured on every vty line",
         "props": [
          {
           "name": "label",
@@ -107826,7 +107826,7 @@
        {
         "uuid": "84998d39-2635-5398-93bb-905900d8368e",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.16",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty access class must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): an inbound access-class must be configured on every vty line",
         "props": [
          {
           "name": "label",
@@ -108574,13 +108574,13 @@
         ]
        },
        {
-        "uuid": "459a3672-0bc9-5ada-ae66-f44711c25494",
-        "control-id": "cis_network_devices-control_plane",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body.",
+        "uuid": "ea93453c-1b54-5c01-857d-0a51c9aa1a69",
+        "control-id": "cis_network_devices-cis_cisco_ios-1",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): control plane",
         "props": [
          {
           "name": "label",
-          "value": "control_plane"
+          "value": "cis_cisco_ios#1"
          },
          {
           "name": "rego-package",
@@ -108599,13 +108599,13 @@
         ]
        },
        {
-        "uuid": "6597a740-c067-5efe-a308-cf894831ab27",
-        "control-id": "cis_network_devices-data_plane",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body.",
+        "uuid": "3d41eb0b-43a4-5c18-982a-ca34378854a2",
+        "control-id": "cis_network_devices-cis_cisco_ios-2",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): data plane",
         "props": [
          {
           "name": "label",
-          "value": "data_plane"
+          "value": "cis_cisco_ios#2"
          },
          {
           "name": "rego-package",
@@ -108624,13 +108624,13 @@
         ]
        },
        {
-        "uuid": "8e1f7911-8768-5395-92f4-efaf19d2289d",
-        "control-id": "cis_network_devices-management_plane",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body.",
+        "uuid": "447e4dac-fe5e-5bc0-bbaf-d20d03fa0c67",
+        "control-id": "cis_network_devices-cis_cisco_ios-3",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): management plane",
         "props": [
          {
           "name": "label",
-          "value": "management_plane"
+          "value": "cis_cisco_ios#3"
          },
          {
           "name": "rego-package",
@@ -110324,6 +110324,81 @@
         ]
        },
        {
+        "uuid": "459a3672-0bc9-5ada-ae66-f44711c25494",
+        "control-id": "cis_network_devices-control_plane",
+        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "control_plane"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_cisco_ios_xe_17"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6597a740-c067-5efe-a308-cf894831ab27",
+        "control-id": "cis_network_devices-data_plane",
+        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "data_plane"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_cisco_ios_xe_17"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8e1f7911-8768-5395-92f4-efaf19d2289d",
+        "control-id": "cis_network_devices-management_plane",
+        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "management_plane"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_cisco_ios_xe_17"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "8e5da975-10e6-5992-b2a2-d838dfbb1a07",
         "control-id": "cis_network_devices-1.1",
         "description": "Evaluated by Rego package cis_fortinet_fortigate (benchmarks/cis/network_devices/fortinet/cis_fortinet_fortigate.rego): DNS server must be explicitly configured",
@@ -111806,6 +111881,81 @@
          {
           "name": "label",
           "value": "UNMAPPED-JUNOS-3.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_juniper_junos"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "34d7c7f3-7215-560c-861b-72d2fdb6016a",
+        "control-id": "cis_network_devices-cis_juniper_junos-1",
+        "description": "Evaluated by Rego package cis_juniper_junos (benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego): control plane",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_juniper_junos#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_juniper_junos"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "63f224b4-5b64-5e12-a497-6ee55629984e",
+        "control-id": "cis_network_devices-cis_juniper_junos-2",
+        "description": "Evaluated by Rego package cis_juniper_junos (benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego): data plane",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_juniper_junos#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_juniper_junos"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dc1522e6-b046-5941-9cf1-3520e06a15a8",
+        "control-id": "cis_network_devices-cis_juniper_junos-3",
+        "description": "Evaluated by Rego package cis_juniper_junos (benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego): management plane",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_juniper_junos#3"
          },
          {
           "name": "rego-package",
@@ -130112,7 +130262,7 @@
      {
       "uuid": "f536e621-db68-509b-a5ac-238cd22f8f8f",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_os.json",
-      "description": "Controls of cis_os evaluated by the Rego Policy Libraries (189 controls, 9 Rego modules).",
+      "description": "Controls of cis_os evaluated by the Rego Policy Libraries (129 controls, 6 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -131514,1506 +131664,6 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "benchmarks/cis/os/linux/redhat/network.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "919a8049-d000-56d6-ae37-f035a26f86cd",
-        "control-id": "cis_os-5.2",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): FAIL-CLOSED - facts 'input.pam' were not supplied; PAM controls were not evaluated",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "19cbf803-f19c-57b9-b1d8-61767182a886",
-        "control-id": "cis_os-5.2.1",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): password creation requirements must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "4c268ba9-6fc8-5d68-8f2f-9e449bc2d476",
-        "control-id": "cis_os-5.2.2",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): lockout for failed password attempts must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "4203867e-f6ef-5f95-a84a-d6dcd5132651",
-        "control-id": "cis_os-5.2.3",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): password reuse must be limited to named principals",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f5b0e21f-7eb2-5fb7-af83-b8311847d0c4",
-        "control-id": "cis_os-5.2.4",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): password hashing algorithm must be SHA-512 or yescrypt",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "6a842a2f-46f8-5344-853e-ab839b315792",
-        "control-id": "cis_os-5.2.5",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): checked condition — all current passwords use the configured hashing algorithm",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "853bdcb4-6a5d-5cf6-8eca-1d3a83251280",
-        "control-id": "cis_os-5.2.6",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): password minimum age must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "967af920-1a13-5371-a300-3e8ba8af8070",
-        "control-id": "cis_os-5.2.7",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): password maximum age must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "531e8dc9-e03c-54d8-9e07-afde71d2b881",
-        "control-id": "cis_os-5.2.8",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): password expiration warning days must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.8"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "3ed5dcd0-8768-531b-af7e-3059bddfb720",
-        "control-id": "cis_os-5.2.9",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): inactive password lock must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.9"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "37f8575f-4f41-5241-b7e0-9f8bac7c9753",
-        "control-id": "cis_os-5.2.10",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): all users last password change date must be in the past",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f28afed8-a34d-5617-b2a8-c8e1c94933fc",
-        "control-id": "cis_os-5.2.11",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): system accounts must be secured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.11"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e6ad3bde-d571-5211-ae2e-4d57c29ae1ed",
-        "control-id": "cis_os-5.2.12",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): default user shell timeout must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.12"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d11ad400-ce15-51fc-b13d-94e0ce3b5f08",
-        "control-id": "cis_os-5.2.13",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): default group for the root account must be GID 0",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.13"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "30aed1a4-862e-597e-8269-5ba558465801",
-        "control-id": "cis_os-5.2.14",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): default user umask must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.14"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f8a99d94-92a6-534e-a476-30c84b7e75e7",
-        "control-id": "cis_os-5.2.16",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): user accounts must be locked no more than 45 days after password expiry",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.16"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "c98117aa-4493-5d36-a5b2-c1b66f9e93d8",
-        "control-id": "cis_os-5.1.1",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): owner, group, and mode of /etc/ssh/sshd_config must be tightened",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1aaeb5c8-4dd0-52c4-ac61-d703b3e10048",
-        "control-id": "cis_os-5.1.2",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): owner, group, and mode of SSH private host key files must be tightened",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "478ce456-0b2a-5c94-b987-4ec508106260",
-        "control-id": "cis_os-5.1.3",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): owner, group, and mode of SSH public host key files must be tightened",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7e709b3c-fcdc-53c2-bb57-a81dbb8bed87",
-        "control-id": "cis_os-5.1.4",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH access must be limited to named principals",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e7120152-3fe9-55c8-b940-31e14a9e55e7",
-        "control-id": "cis_os-5.1.5",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH LogLevel must use an approved value",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "cf47e16f-6709-5f98-8aef-52e80b1aec45",
-        "control-id": "cis_os-5.1.6",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH PAM must be turned on",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "a0809772-da2d-5955-86a5-098b6441c32f",
-        "control-id": "cis_os-5.1.7",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH root login must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f20d9263-ff5e-5524-9bf4-ed08a95d9469",
-        "control-id": "cis_os-5.1.8",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH HostbasedAuthentication must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.8"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ef03b111-933f-5114-9a83-b5563dea2047",
-        "control-id": "cis_os-5.1.9",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH PermitEmptyPasswords must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.9"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "da931162-3021-5abc-a84e-09e3696978da",
-        "control-id": "cis_os-5.1.10",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH PermitUserEnvironment must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "40180f95-3332-597a-b1bb-f84e544a8c8c",
-        "control-id": "cis_os-5.1.11",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH IgnoreRhosts must be turned on",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.11"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "517cfa07-dd56-5fc8-aabe-311244f94fbe",
-        "control-id": "cis_os-5.1.12",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH X11 forwarding must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.12"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b7a024b7-6f0c-5f99-bda8-ce3673529f46",
-        "control-id": "cis_os-5.1.13",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): only strong ciphers must be used",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.13"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "bffd13ff-b01c-5459-8b54-e7cdbdeaace8",
-        "control-id": "cis_os-5.1.14",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): only strong MAC algorithms must be used",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.14"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "645696d5-43c9-5fc7-b14b-bd907a8d9392",
-        "control-id": "cis_os-5.1.15",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): only strong Key Exchange algorithms must be used",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.15"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0c63f3eb-1d6b-5a23-b699-e066bc424132",
-        "control-id": "cis_os-5.1.16",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH Idle Timeout Interval must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.16"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "133fa2b2-c6e8-5ec4-8743-65870976508f",
-        "control-id": "cis_os-5.1.17",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): required value of SSH LoginGraceTime is one minute or less",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.17"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "a7f119a7-4563-5443-ba38-ae35f1067f2a",
-        "control-id": "cis_os-5.1.18",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH warning banner must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.18"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1d71a933-5123-5a4e-b343-1a1dcbe7ef9a",
-        "control-id": "cis_os-5.1.19",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): required value of SSH MaxAuthTries is 4 or less",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.19"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "34fd8673-edbe-5355-b34a-0d2a821e386e",
-        "control-id": "cis_os-5.1.20",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH MaxStartups must be 10:30:60 or more restrictive",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.20"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "5deba384-72b2-514c-9f24-fa4e3d4373ad",
-        "control-id": "cis_os-5.1.21",
-        "description": "Evaluated by Rego package cis_rhel9.ssh_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego): SSH MaxSessions must be limited to named principals",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.1.21"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.ssh_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "cc379d06-b1d7-5617-ad1a-7cac81468bd6",
-        "control-id": "cis_os-5.3.1",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): sudo must be present",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1fc9904b-81ad-5248-8cf7-2826540c007b",
-        "control-id": "cis_os-5.3.2",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): sudo commands must allocate a pseudo-terminal",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "5bcd5098-b739-5043-97aa-9f1592ea6318",
-        "control-id": "cis_os-5.3.3",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): a log file for sudo must exist",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "821ac788-4ce5-527e-8803-558140c3edcf",
-        "control-id": "cis_os-5.3.4",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): checked condition — users must provide password for privilege escalation",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "dfdd7e59-32fe-5776-a9ca-228bda571fa1",
-        "control-id": "cis_os-5.3.5",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): re-authentication for privilege escalation must stay in effect",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ab1479f7-fbb4-5cfa-a188-6a17b10620e9",
-        "control-id": "cis_os-5.3.6",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): sudo authentication timeout must match the approved configuration",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "411176e9-0cc6-586c-a1d3-45a84e4b09ad",
-        "control-id": "cis_os-5.3.7",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): access to the su command must be restricted",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "fa4b0ee8-2abd-53c4-a415-edd81f12d574",
-        "control-id": "cis_os-6.2.1",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): password hashes must be stored outside /etc/passwd",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7c9368c7-328e-5baa-a61a-4c28e56dc698",
-        "control-id": "cis_os-6.2.2",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): password fields must be populated",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "858af6e2-fc07-5cf5-acc9-d45f6cee17a6",
-        "control-id": "cis_os-6.2.3",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): every group named in /etc/passwd must also exist in /etc/group",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "75e5843a-d3cc-5684-bbf4-aac712bd3c9a",
-        "control-id": "cis_os-6.2.4",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): shadow group must be blank",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b45b38ae-9c1c-5702-9740-17e58e933b1e",
-        "control-id": "cis_os-6.2.5",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): the local account database must not contain duplicate UIDs",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0681ac16-99ab-5817-8eec-d495779b3242",
-        "control-id": "cis_os-6.2.6",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): the local account database must not contain duplicate GIDs",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "de12116d-0438-5412-bea3-cf681fd60a96",
-        "control-id": "cis_os-6.2.7",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): the local account database must not contain duplicate user names",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "21468072-deba-5aad-8b46-539bce5a03b8",
-        "control-id": "cis_os-6.2.8",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): the local account database must not contain duplicate group names",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.8"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "94cee713-d6bd-5d32-8d67-23caf2d3c112",
-        "control-id": "cis_os-6.2.9",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): checked condition — root PATH Integrity",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.9"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e40b0cd5-c89e-5a1b-ab93-595f93bde632",
-        "control-id": "cis_os-6.2.10",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): uid 0 must belong only to root",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "99b21567-62da-5e16-8625-8a8fda29e23c",
-        "control-id": "cis_os-6.2.11",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): checked condition — local interactive user home directories exist",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.11"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "36a9e0a2-0ba5-55a6-88f8-13759a66bb11",
-        "control-id": "cis_os-6.2.12",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): local interactive user home directories must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.12"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ac3aefee-10cf-5747-bce7-6828072e6ba6",
-        "control-id": "cis_os-6.2.13",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): local interactive user dot files access must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.13"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "445df391-206c-5440-aeea-66cf9f8d0a02",
-        "control-id": "cis_os-6.2.14",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): local interactive users must not have .netrc files",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.14"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "66495fb7-ce7e-5937-a4f0-9b2fd2a807dc",
-        "control-id": "cis_os-6.2.15",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): local interactive users must not have .forward files",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.15"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b6dd0a37-d1e2-5269-a814-305d3fd0a3c1",
-        "control-id": "cis_os-6.2.16",
-        "description": "Evaluated by Rego package cis_rhel9.user_accounts_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego): local interactive users must not have .rhosts files",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.16"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.user_accounts_validation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/os/linux/rhel_9_legacy/modules/user_accounts_validation.rego"
          },
          {
           "name": "implementation-status",

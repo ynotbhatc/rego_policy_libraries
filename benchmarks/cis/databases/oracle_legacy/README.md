@@ -1,3 +1,10 @@
+> **Deprecated (2026-12-25, validation decision 3). Not deleted.** The control ids in these modules (`CIS 2.1.4`,
+> `CIS 2.2.13` and the others) do not follow the numbering of any CIS Oracle Database 19c Benchmark edition this library
+> holds, so their results cannot be matched to the benchmark. They are kept, unchanged in their ids, so that existing
+> callers keep working. **Replacement:** `cis.oracle_19c` in [`../../oracle/cis_oracle_19c.rego`](../../oracle/cis_oracle_19c.rego)
+> (CIS Oracle Database 19c Benchmark v2.0.0). The compliance repo still loads `cis_oracle`, so it stays in the OSCAL
+> export for now.
+
 # CIS Oracle Database 19c Benchmark - OPA Policies
 
 OPA Rego policies for validating CIS Oracle Database 19c Benchmark compliance.

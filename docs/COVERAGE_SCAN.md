@@ -357,7 +357,7 @@ Small by size; whether that is a gap depends on the standard, which these module
 | `benchmarks/stig/ubuntu_20_04/stig_ubuntu_20_04_complete.rego` | 6 | 6 | yes |
 | `governance/geisa/geisa_vee.rego` | 6 | 0 | yes |
 | `governance/geisa/geisa_lee.rego` | 7 | 0 | yes |
-| `benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego` | 9 | 9 | yes |
+| `benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego` | 9 | 6 | yes |
 | `governance/estate_continuity/estate_continuity_main.rego` | 9 | 0 | yes |
 
 ## Unrecognised shapes (31)

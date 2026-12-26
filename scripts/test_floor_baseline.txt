@@ -75,7 +75,7 @@ cis.mobile.android 5
 cis.mobile.ios 333
 cis.mysql_8 79
 cis.network 17
-cis.network.cisco 7
+cis.network.cisco 13
 cis.oracle_19c 70
 cis.oracle_23ai 20
 cis.oracle_26ai 317
@@ -85,7 +85,7 @@ cis.postgresql_15 27
 cis.postgresql_16 302
 cis.postgresql_17 308
 cis.postgresql_18 313
-cis.rhel_10 46
+cis.rhel_10 50
 cis.rhel_10.main 289
 cis.server.mysql 22
 cis.sql_server_2022 180
@@ -108,7 +108,7 @@ cis_amazon_linux_2023.network 94
 cis_amazon_linux_2023.pam 98
 cis_amazon_linux_2023.selinux 29
 cis_amazon_linux_2023.services 80
-cis_amazon_linux_2023.ssh 81
+cis_amazon_linux_2023.ssh 85
 cis_amazon_linux_2023.sudo 28
 cis_amazon_linux_2023.user_group 37
 cis_arista_eos 104
@@ -118,7 +118,7 @@ cis_aws.main 7
 cis_azure 466
 cis_azure.l2 1
 cis_azure.main 7
-cis_cisco_ios 27
+cis_cisco_ios 37
 cis_cisco_ios_xe_17 283
 cis_controls_v8.c01 4
 cis_controls_v8.c02 4
@@ -173,7 +173,7 @@ cis_debian_12.package_management 34
 cis_debian_12.pam 99
 cis_debian_12.process_hardening 43
 cis_debian_12.services 95
-cis_debian_12.ssh 104
+cis_debian_12.ssh 108
 cis_debian_12.sudo 35
 cis_debian_12.time_sync 23
 cis_debian_12.user_group 38
@@ -195,7 +195,7 @@ cis_debian_13.package_management 61
 cis_debian_13.pam 99
 cis_debian_13.process_hardening 47
 cis_debian_13.services 95
-cis_debian_13.ssh 97
+cis_debian_13.ssh 101
 cis_debian_13.sudo 29
 cis_debian_13.time_sync 23
 cis_debian_13.user_group 41
@@ -207,7 +207,7 @@ cis_gcp.l2 15
 cis_gcp.main 30
 cis_gcp_foundations 340
 cis_gke.main 58
-cis_juniper_junos 18
+cis_juniper_junos 23
 cis_kubernetes 442
 cis_m365.defender 20
 cis_m365.exchange 47
@@ -269,10 +269,10 @@ cis_rhel8.initial_setup 93
 cis_rhel8.logging 68
 cis_rhel8.main 57
 cis_rhel8.network 176
-cis_rhel8.pam 191
+cis_rhel8.pam 196
 cis_rhel8.selinux 29
 cis_rhel8.services 99
-cis_rhel8.ssh 98
+cis_rhel8.ssh 102
 cis_rhel8.sudo 31
 cis_rhel8.user_group 29
 cis_rhel9 88
@@ -288,11 +288,11 @@ cis_rhel9.l2 6
 cis_rhel9.logging 84
 cis_rhel9.main 63
 cis_rhel9.network 211
-cis_rhel9.pam 230
+cis_rhel9.pam 235
 cis_rhel9.pam_validation 134
 cis_rhel9.selinux 44
 cis_rhel9.services 99
-cis_rhel9.ssh 111
+cis_rhel9.ssh 115
 cis_rhel9.ssh_validation 87
 cis_rhel9.storage_encryption 25
 cis_rhel9.sudo 70
@@ -308,10 +308,10 @@ cis_rocky_linux_8.initial_setup 93
 cis_rocky_linux_8.logging 68
 cis_rocky_linux_8.main 57
 cis_rocky_linux_8.network 176
-cis_rocky_linux_8.pam 191
+cis_rocky_linux_8.pam 196
 cis_rocky_linux_8.selinux 29
 cis_rocky_linux_8.services 99
-cis_rocky_linux_8.ssh 98
+cis_rocky_linux_8.ssh 102
 cis_rocky_linux_8.sudo 31
 cis_rocky_linux_8.user_group 29
 cis_rocky_linux_9 57
@@ -324,10 +324,10 @@ cis_rocky_linux_9.initial_setup 99
 cis_rocky_linux_9.logging 76
 cis_rocky_linux_9.main 55
 cis_rocky_linux_9.network 200
-cis_rocky_linux_9.pam 211
+cis_rocky_linux_9.pam 216
 cis_rocky_linux_9.selinux 29
 cis_rocky_linux_9.services 95
-cis_rocky_linux_9.ssh 94
+cis_rocky_linux_9.ssh 98
 cis_rocky_linux_9.sudo 51
 cis_rocky_linux_9.user_group 29
 cis_suse16.accounts 111
@@ -349,7 +349,7 @@ cis_suse16.pam 72
 cis_suse16.process_hardening 36
 cis_suse16.selinux 27
 cis_suse16.services 84
-cis_suse16.ssh 96
+cis_suse16.ssh 100
 cis_suse16.sudo 30
 cis_suse16.time_sync 6
 cis_suse16.user_group 38
@@ -388,7 +388,7 @@ cis_ubuntu_22_04.package_management 6
 cis_ubuntu_22_04.pam 99
 cis_ubuntu_22_04.process_hardening 23
 cis_ubuntu_22_04.services 95
-cis_ubuntu_22_04.ssh 92
+cis_ubuntu_22_04.ssh 96
 cis_ubuntu_22_04.sudo 30
 cis_ubuntu_22_04.time_sync 28
 cis_ubuntu_22_04.user_group 38
@@ -410,7 +410,7 @@ cis_ubuntu_24_04.package_management 34
 cis_ubuntu_24_04.pam 99
 cis_ubuntu_24_04.process_hardening 43
 cis_ubuntu_24_04.services 95
-cis_ubuntu_24_04.ssh 108
+cis_ubuntu_24_04.ssh 112
 cis_ubuntu_24_04.sudo 34
 cis_ubuntu_24_04.time_sync 23
 cis_ubuntu_24_04.user_group 38
@@ -432,7 +432,7 @@ cis_ubuntu_26_04.package_management 61
 cis_ubuntu_26_04.pam 98
 cis_ubuntu_26_04.process_hardening 47
 cis_ubuntu_26_04.services 96
-cis_ubuntu_26_04.ssh 97
+cis_ubuntu_26_04.ssh 101
 cis_ubuntu_26_04.sudo 29
 cis_ubuntu_26_04.time_sync 23
 cis_ubuntu_26_04.user_group 41
@@ -975,7 +975,7 @@ stig.office_365_proplus.rules_wd 152
 stig.openshift_4 21
 stig.openshift_4.core 86
 stig.openshift_4.main 4
-stig.oracle_database_19c 4
+stig.oracle_database_19c 9
 stig.oracle_database_19c.core 4
 stig.oracle_database_19c.main 36
 stig.oracle_linux_8 29
@@ -1019,7 +1019,7 @@ stig.rhel_10.software_integrity 35
 stig.rhel_10.ssh_config 107
 stig.rhel_8 186
 stig.rhel_8.account_auth 36
-stig.rhel_8.audit_logging 8
+stig.rhel_8.audit_logging 14
 stig.rhel_8.configuration_management 24
 stig.rhel_8.file_permissions 10
 stig.rhel_8.main 18

@@ -1,6 +1,9 @@
 # METADATA
-# title: "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Sections 5.3-5.4 & 6.2: User Accounts and Environment"
+# title: "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Sections 5.3-5.4 & 6.2: User Accounts and Environment (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis_rhel9.main
+#   oscal_export: false
 #   class: security
 #   framework: cis_os
 #   source: cis
@@ -15,6 +18,11 @@
 #     guard: self
 #     as_of: v2.4.2
 package cis_rhel9.user_accounts_validation
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids in this module follow no verified edition of the
+# benchmark (several are v3.0.0 numbers that name other recommendations), so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/rhel_9/ (CIS Red Hat Enterprise Linux 9 Benchmark v3.0.0, generated from the workbook).
+# No caller found in the compliance, Portal or demos repos, so it is left out of the OSCAL export (oscal_export: false).
 
 import rego.v1
 
