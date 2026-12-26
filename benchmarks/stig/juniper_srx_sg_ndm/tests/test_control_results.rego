@@ -13,10 +13,10 @@ _report(inp) := r if {
 	r := data.stig.juniper_srx_sg_ndm.main.compliance_report with input as inp
 }
 
-_green := fx.green_fixture
-
-_mutated := object.remove(_green, [k]) if {
-	k := sort(object.keys(_green))[0]
+# fixtures are referenced inside the tests, never as rules of this package: the bad-input harness and the
+# input-schema generator take every object-valued rule of a test package as a fixture candidate
+_mutated(g) := object.remove(g, [k]) if {
+	k := sort(object.keys(g))[0]
 }
 
 _failing := {"fail", "evidence_missing", "not_attested"}
@@ -48,14 +48,14 @@ _failing_match_open(r) if {
 }
 
 test_control_results_green if {
-	r := _report(_green)
+	r := _report(fx.green_fixture)
 	_invariants(r)
 	_failing_match_open(r)
 	r.control_result_counts.pass > 0
 }
 
 test_control_results_mutated if {
-	r := _report(_mutated)
+	r := _report(_mutated(fx.green_fixture))
 	_invariants(r)
 	_failing_match_open(r)
 	count([x | some x in r.control_results; x.status in _failing]) > 0
@@ -73,7 +73,7 @@ test_control_results_empty_input_fails_closed if {
 
 # additive: the rows add no DISA text (ids, statuses and the library's own detail only)
 test_control_results_carry_no_rule_text if {
-	r := _report(_green)
+	r := _report(fx.green_fixture)
 	every x in r.control_results {
 		object.keys(x) == {"id", "vuln_id", "status", "basis", "in_scope", "profile", "findings"}
 	}
