@@ -8,6 +8,70 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — NERC CIP: per-requirement results, passes included (`control_results`) (2026-12-26)
+
+Every NERC CIP section report and the roll-up now carry `control_results` and `control_result_counts`, the contract of
+NIST SP 800-53, SOC 2 and the CIS modules: one row per requirement part, with `id`, `key`, `standard`, `requirement`,
+`status`, `basis`, `in_scope`, `profile`, `evidence` and `findings`. Additive: no existing report field changes value
+(the existing 630 nerc_cip tests pass unchanged).
+
+| Report (what to query) | Standard | Rows |
+|---|---|---|
+| `nerc_cip/cip_002/compliance_report` | CIP-002-5.1a | 11 |
+| `nerc_cip/cip_003/compliance_report` | CIP-003-9 | 12 |
+| `nerc_cip/cip_004/compliance_report` | CIP-004-7 | 16 |
+| `nerc_cip/cip_005/compliance_report` | CIP-005-7 | 8 |
+| `nerc_cip/cip_006/compliance_report` | CIP-006-6 | 12 |
+| `nerc_cip/cip_007/compliance_report` | CIP-007-6 | 16 |
+| `nerc_cip/cip_008/compliance_report` | CIP-008-6 | 14 |
+| `nerc_cip/cip_009/compliance_report` | CIP-009-6 | 12 |
+| `nerc_cip/cip_010/compliance_report` | CIP-010-4 | 11 |
+| `nerc_cip/cip_011/compliance_report` | CIP-011-3 | 14 |
+| `nerc_cip/cip_012/compliance_report` | CIP-012-2 | 10 |
+| `nerc_cip/cip_013/compliance_report` | CIP-013-2 | 14 |
+| `nerc_cip/cip_014/compliance_report` | CIP-014-3 | 13 |
+| `nerc_cip_cip015/cip_015_compliance_report` | CIP-015-1 | 7 |
+| `nerc_cip_main` (package document; also `report`) and `nerc_cip/main/compliance_report` | all fourteen | 170 |
+
+- **Rows are the module's own enumeration:** the scored entries of `report.requirements`, the set `total_controls`
+  counts (keys that say "advisory" are not rows). `id` is `"<standard version> <key>"`, for example
+  `"CIP-007-6 R2_3_patches_applied"`, so the roll-up's union has no duplicate and two versions of a standard never share
+  an id. CIP-015: the five R1 parts of `sub_requirements` plus R2 and R3 (R1 is their conjunction).
+- **Status** (`pass`, `fail`, `evidence_missing`, `not_attested`, `not_applicable`) is read from the same booleans that
+  gate the findings. `not_applicable` follows each module's own `not_applicable_controls` (every row when the
+  standard's exemption applies, such as CIP-004 to CIP-011 and CIP-013 with every system rated low; CIP-007 R4.4 and
+  CIP-010 R2.1 without a high impact system; CIP-003 R1.1 or the low impact parts by inventory; CIP-006 R1.2 EACMS / R1.6
+  PACS declared none). A part not met is `fail` when every input path it reads was supplied, otherwise
+  `evidence_missing` (basis `evidence`) or `not_attested` (basis `attestation`: a documented process, plan or approval).
+  With no facts no row passes. `findings` lists the violations filed under the row's labels (CIP-015: by
+  `sub_requirement`); rows that pass or do not apply list none.
+- **Counts:** rows = `total_controls`; rows in scope = `total_controls - not_applicable_controls` (in NERC CIP
+  `total_controls` includes the parts that do not apply); `pass` rows = `passed_controls`; `fail` + `evidence_missing` +
+  `not_attested` = `failed_controls`.
+- **Roll-up:** the union of the fourteen lists in standard order. A standard the roll-up finds not applicable has every
+  row `not_applicable`; one it finds not assessed (none of its facts supplied) has no row that passes and each row lists
+  the not-assessed finding. `total_controls` of `nerc_cip.main` still counts standards (14), not rows.
+- **CIP-015:** the package `nerc_cip_cip015` gains the rules `total_controls` (7), `failed_controls`,
+  `not_applicable_controls` and `passed_controls`, with the meaning the other section reports use; they are not added
+  to `cip_015_compliance_report` (a report with `failed_controls` is judged by the bad-input harness as a scored
+  entrypoint, which needs its own fixture work). The rows agree with these rules.
+- **`profile`:** the BES Cyber System impact ratings the module judges the part for (`high`, `medium`, `low`); CIP-012
+  rows say `control_center` and CIP-014 rows `transmission_station`, since those standards do not apply by rating.
+- **Fixed, CIP-014:** R1 methodology, R1 station identification (a listed station without its id, name, assessment
+  reference or impact level) and R2.2 (timely flag false, or a verification older than the assessment cycle) failed
+  their part with no finding: the report was not compliant with `violation_count` 0. Each now has its own finding (three
+  more control-level checks).
+- Tests: shared invariant checks in `nerc_cip/tests/test_control_results_lib.rego` (unique ids equal to the scored keys,
+  row and status counts against the report's counts, every finding on a failing row and every failing row with a
+  finding, no pass on empty input) run per standard on empty, unrelated and all-pass input, on each fact of the all-pass
+  fixture broken in turn (false and absent), and on the exemption inputs; the roll-up test adds each standard not
+  assessed in turn.
+- **Fixed, CIP-015:** Parts 1.1 to 1.3 judged only rows rated high or medium with External Routable Connectivity
+  exactly true, so a row whose rating could not be read, or whose ERC was not stated, was skipped and the parts passed
+  over it. A row is now in scope unless it is rated low or is medium with ERC false, as R1 scope and the section
+  4.2.3.6 exemption read it (decision 6). Collectors that send unrated INSM rows will see Parts 1.1 to 1.3 fail.
+- `nerc.cip.simplified` (`nerc_cip_simplified.rego`) is unchanged and carries no list.
+
 ### Changed — read first: NIST 800-53 -1 controls and ODP periods, SSDF task keys, ISO 27001 and COBIT partial coverage (validation 2026-12-25, mediums: federal and management)
 
 **Facts no longer read** (callers lose them silently; send the replacement):

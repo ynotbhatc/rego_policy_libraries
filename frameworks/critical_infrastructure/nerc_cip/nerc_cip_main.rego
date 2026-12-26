@@ -672,6 +672,8 @@ report := {
 		some std, st in _status
 	},
 	"evaluated_by": "section modules nerc_cip.cip_002 to nerc_cip.cip_014 and nerc_cip_cip015",
+	"control_results": control_results,
+	"control_result_counts": control_result_counts,
 	"violation_summary": {"total": count(all_violations)},
 	"metadata": {
 		"policy_name": "NERC CIP Critical Infrastructure Protection Standards",
@@ -679,4 +681,60 @@ report := {
 		"regulatory_authority": "North American Electric Reliability Corporation (NERC)",
 		"enforced_by": "FERC (US) / Provincial Regulators (Canada)",
 	},
+}
+
+# =============================================================================
+# PER-REQUIREMENT RESULTS: the union of the section modules' control_results
+# =============================================================================
+#
+# control_results: every row of every section report's control_results (CIP-002 to CIP-014 from nerc_cip.cip_0NN,
+# CIP-015 from nerc_cip_cip015), in standard order, passes included. Each row's id is "<standard version> <key>"
+# (for example "CIP-007-6 R2_3_patches_applied"), so the union has no duplicate and two versions never share an id.
+# The section module decides each row; this package changes a row only where its own verdict for the standard says
+# more:
+#   not_applicable standard   every row not_applicable (the section module agrees: it reads the same exemption)
+#   not_assessed standard     none of the standard's facts was supplied: a row that would pass or not apply is
+#                             evidence_missing (not_attested when its basis is attestation), and every row lists the
+#                             not-assessed finding. Not assessed is never passed.
+# control_result_counts counts the rows per status. total_controls of nerc_cip.main counts standards (14), not rows:
+# the rows in scope are the sum over the standards of their own total_controls minus not_applicable_controls.
+
+_section_rows := {
+	"CIP-002": _s002.control_results,
+	"CIP-003": _s003.control_results,
+	"CIP-004": _s004.control_results,
+	"CIP-005": _s005.control_results,
+	"CIP-006": _s006.control_results,
+	"CIP-007": _s007.control_results,
+	"CIP-008": _s008.control_results,
+	"CIP-009": _s009.control_results,
+	"CIP-010": _s010.control_results,
+	"CIP-011": _s011.control_results,
+	"CIP-012": _s012.control_results,
+	"CIP-013": _s013.control_results,
+	"CIP-014": _s014.control_results,
+	"CIP-015": nerc_cip_cip015.control_results,
+}
+
+_rollup_row(std, row) := object.union(row, {"status": "not_applicable", "in_scope": false, "findings": []}) if {
+	_status[std] == "not_applicable"
+} else := object.union(row, {"status": _missing_status(row), "in_scope": true, "findings": [_not_assessed_finding(std)]}) if {
+	_status[std] == "not_assessed"
+	row.status in {"pass", "not_applicable"}
+} else := object.union(row, {"findings": array.concat(row.findings, [_not_assessed_finding(std)])}) if {
+	_status[std] == "not_assessed"
+} else := row
+
+_missing_status(row) := "not_attested" if row.basis == "attestation"
+
+else := "evidence_missing"
+
+control_results := [_rollup_row(std, row) |
+	some std in sort(object.keys(_section_rows))
+	some row in _section_rows[std]
+]
+
+control_result_counts := {s: n |
+	some s in ["pass", "fail", "evidence_missing", "not_attested", "not_applicable"]
+	n := count([r | some r in control_results; r.status == s])
 }

@@ -160,11 +160,12 @@ insm_systems_present if {
 	count(input.insm.systems) > 0
 }
 
-# Systems in scope for R2 (High/Medium impact with External Routable Connectivity)
-r2_applicable(system) if {
-	_rating(system) in ["high", "medium"]
-	system.has_external_routable_connectivity == true
-}
+# Systems in scope for Parts 1.1 to 1.3: every listed system that is not out of scope (rated low, or medium with
+# has_external_routable_connectivity false; see insm_out_of_scope). Until 2026-12-26 only a row rated high or medium
+# with ERC exactly true was judged, so a row whose rating could not be read, or whose ERC was not stated, was skipped
+# and Parts 1.1 to 1.3 passed over it with nothing judged. An impact rating that cannot be read keeps a system in scope
+# (decision 6), as R1 scope (r1_systems_identified) and the 4.2.3.6 exemption already read it.
+r2_applicable(system) if not insm_out_of_scope(system)
 
 # Each sub-requirement needs ALL of its elements (they were previously OR-ed, so
 # one satisfied element reported the whole sub-requirement as met).
@@ -647,6 +648,8 @@ cip_015_compliance_report := {
 		"documentation_review_within_15_months": r3_review_current,
 	},
 	"not_implemented": [],
+	"control_results": control_results,
+	"control_result_counts": control_result_counts,
 	"supporting_findings": supporting_findings,
 	"violations": cip_015_violations,
 	"violation_count": count(cip_015_violations),
@@ -661,4 +664,141 @@ cip_015_compliance_report := {
 		"regulatory_authority": "NERC / FERC",
 		"penalties": "Up to $1M per day per violation",
 	},
+}
+
+# ---------------------------------------------------------------------------
+# Control counts and per-requirement results (control_results / control_result_counts)
+# ---------------------------------------------------------------------------
+#
+# The other NERC CIP section reports carry total_controls / failed_controls / not_applicable_controls /
+# passed_controls. This package computes them with the same meaning (2026-12-26) as package rules, and passed_controls
+# below; they are not added to cip_015_compliance_report, whose shape the bad-input harness and the product read as a
+# gate (a report with failed_controls is judged as a scored section, which needs its own fixture work first). One control is one requirement part:
+# the five R1 parts of sub_requirements (R1 itself is their conjunction, so it is not counted again) plus R2
+# and R3, seven in all. Not applicable (section 4.2.3.6) makes every part not applicable; with no facts every part
+# fails; compliant is exactly "every part met", so a report that is not compliant always has a failed part.
+#
+# control_results: one row per part, passes included, in key order, read from the same booleans as the report and
+# the findings (see the block in nerc_cip.cip_007 for the status rules). The findings of CIP-015 all say
+# "requirement": "R1" for the five R1 parts and tell them apart by sub_requirement, so a row's `requirement` lists
+# sub_requirement labels here. With no INSM systems listed, Parts 1.1 to 1.3 have nothing to judge and fail on the
+# scope finding, which they list. profile: high impact, and medium impact with External Routable Connectivity.
+
+default _facts_supplied := false
+
+_facts_supplied if {
+	is_object(input)
+	count(object.keys(input)) > 0
+}
+
+# The same rules as the report's sub_requirements and its R2 / R3 entries (the report cannot be read here: these rows
+# are part of it). test_cip_015_control_results checks the keys and values against the report. Named
+# _section_controls, a reporting name the control counter (scripts/rego_ast.py) skips: these are not new checks.
+_section_controls := {
+	"R1_applicable_systems_identified": r1_systems_identified,
+	"R1_documented_process": r3_documentation_exists,
+	"R1_1_network_data_feeds": part_1_1,
+	"R1_2_anomaly_detection": r2_2_compliant,
+	"R1_3_response_process": r2_4_compliant,
+	"R2_retention_of_insm_data": requirement_r2,
+	"R3_protection_of_insm_data": requirement_r3,
+}
+
+_scored_requirements := _section_controls
+
+total_controls := count(_scored_requirements)
+
+not_applicable_controls := total_controls if not_applicable
+
+else := 0
+
+_requirements_not_met := 0 if not_applicable
+
+else := count([k | some k, ok in _scored_requirements; ok != true])
+
+default failed_controls := 0
+
+failed_controls := total_controls if not _facts_supplied
+
+failed_controls := _requirements_not_met if {
+	_facts_supplied
+	cip_015_compliant
+}
+
+failed_controls := max([_requirements_not_met, 1]) if {
+	_facts_supplied
+	not cip_015_compliant
+}
+
+passed_controls := (total_controls - failed_controls) - not_applicable_controls
+
+CONTROL_STATUSES := ["pass", "fail", "evidence_missing", "not_attested", "not_applicable"]
+
+CONTROL_INDEX := {
+	"R1_applicable_systems_identified": {"requirement": ["R1 - INSM scope (supporting check)"], "basis": "evidence", "evidence": [["insm", "systems"]], "profile": ["high", "medium"]},
+	"R1_documented_process": {"requirement": ["R1 - documented process(es)"], "basis": "attestation", "evidence": [["insm", "documentation_review"]], "profile": ["high", "medium"]},
+	"R1_1_network_data_feeds": {"requirement": ["R1.1", "R1 - INSM scope (supporting check)"], "basis": "evidence", "evidence": [["insm", "systems"]], "profile": ["high", "medium"]},
+	"R1_2_anomaly_detection": {"requirement": ["R1.2", "R1 - INSM scope (supporting check)"], "basis": "evidence", "evidence": [["insm", "systems"]], "profile": ["high", "medium"]},
+	"R1_3_response_process": {"requirement": ["R1.3", "R1 - INSM scope (supporting check)"], "basis": "evidence", "evidence": [["insm", "systems"]], "profile": ["high", "medium"]},
+	"R2_retention_of_insm_data": {"requirement": ["R2"], "basis": "attestation", "evidence": [["insm", "data_retention"]], "profile": ["high", "medium"]},
+	"R3_protection_of_insm_data": {"requirement": ["R3"], "basis": "attestation", "evidence": [["insm", "data_protection"]], "profile": ["high", "medium"]},
+}
+
+_cr_not_applicable := {k | some k, _ in _scored_requirements; not_applicable}
+
+_cr_standard := "CIP-015-1"
+
+# Rows with an input path that was not supplied. Iterating the literal table here (not a path passed to a helper)
+# lets scripts/input_refs.py see exactly which paths are read.
+_cr_evidence_missing contains k if {
+	some k, e in CONTROL_INDEX
+	some path in e.evidence
+	object.get(input, path, null) == null
+}
+
+_cr_unmet(k) := "fail" if {
+	_facts_supplied
+	not k in _cr_evidence_missing
+} else := "not_attested" if {
+	CONTROL_INDEX[k].basis == "attestation"
+} else := "evidence_missing"
+
+_cr_status(k) := "not_applicable" if {
+	_facts_supplied
+	k in _cr_not_applicable
+} else := "pass" if {
+	_facts_supplied
+	_scored_requirements[k] == true
+} else := _cr_unmet(k)
+
+_cr_findings_by_label[label] contains v if {
+	some v in cip_015_violations
+	label := v.sub_requirement
+}
+
+_cr_row_findings(k, s) := [] if {
+	s in {"pass", "not_applicable"}
+} else := sort([v | some label in CONTROL_INDEX[k].requirement; some v in object.get(_cr_findings_by_label, label, set())])
+
+control_results := [r |
+	some k in sort(object.keys(_scored_requirements))
+	e := CONTROL_INDEX[k]
+	s := _cr_status(k)
+	r := {
+		"id": sprintf("%s %s", [_cr_standard, k]),
+		"key": k,
+		"standard": _cr_standard,
+		"requirement": e.requirement,
+		"status": s,
+		"basis": e.basis,
+		"in_scope": s != "not_applicable",
+		"profile": e.profile,
+		"evidence": [concat(".", path) | some path in e.evidence],
+		"findings": _cr_row_findings(k, s),
+	}
+]
+
+control_result_counts := {s: n |
+	some s in CONTROL_STATUSES
+	n := count([r | some r in control_results; r.status == s])
 }

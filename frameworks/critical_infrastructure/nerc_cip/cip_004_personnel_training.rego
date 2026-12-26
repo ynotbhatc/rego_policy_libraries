@@ -927,6 +927,8 @@ compliance_report := object.union(report, {
 	"failed_controls": failed_controls,
 	"not_applicable_controls": not_applicable_controls,
 	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
+	"control_results": control_results,
+	"control_result_counts": control_result_counts,
 })
 
 default _every_system_rated_low := false
@@ -963,4 +965,107 @@ _rated_higher_elsewhere if {
 	some key in ["impact_categorization", "impact_level"]
 	is_string(node[key])
 	lower(trim_space(node[key])) in {"high", "medium"}
+}
+
+# =============================================================================
+# PER-REQUIREMENT RESULTS: control_results / control_result_counts
+# =============================================================================
+#
+# One row per scored entry of report.requirements (the set total_controls counts), passes included, in key order:
+# {id, key, standard, requirement, status, basis, in_scope, profile, evidence, findings}. The status is read from
+# report.requirements, the same booleans that gate the findings, never from a second copy of the logic:
+#   not_applicable    the key is in this module's not-applicable set (as not_applicable_controls counts it)
+#   pass              facts supplied and the requirement is true
+#   fail              not met, and every input path the requirement reads was supplied
+#   evidence_missing  not met and an input path it reads is absent (basis evidence: facts collected from systems)
+#   not_attested      not met and an input path it reads is absent (basis attestation: a documented process, plan
+#                     or record that a person supplies)
+# With no facts at all no row passes and none is not applicable (failed_controls is total_controls there).
+# CONTROL_INDEX is the static half: `requirement` lists the finding labels ("requirement" of a violation) that
+# belong to the row, `evidence` the input paths the requirement reads, `profile` the BES Cyber System impact
+# ratings the module judges the requirement for. Ids and statuses only: no standard text.
+# The same block is in every nerc_cip section package; only CONTROL_INDEX and _cr_not_applicable differ. It is kept
+# local because a package here calls no function of another package (every file loads on its own).
+
+CONTROL_STATUSES := ["pass", "fail", "evidence_missing", "not_attested", "not_applicable"]
+
+CONTROL_INDEX := {
+	"R1_1_security_awareness_program": {"requirement": ["R1.1"], "basis": "attestation", "evidence": [["security_awareness"]], "profile": ["high", "medium"]},
+	"R1_1_awareness_current": {"requirement": ["R1.1"], "basis": "evidence", "evidence": [["security_awareness"]], "profile": ["high", "medium"]},
+	"R2_1_training_program": {"requirement": ["R2.1"], "basis": "attestation", "evidence": [["cyber_security_training"]], "profile": ["high", "medium"]},
+	"R2_3_training_completed": {"requirement": ["R2.3"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R2_records_maintained": {"requirement": ["R2"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R3_5_pra_current": {"requirement": ["R3.5"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R3_pra_before_access": {"requirement": ["R3"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R4_1_access_authorized": {"requirement": ["R4.1"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R4_1_need_to_know_verified": {"requirement": ["R4.1"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R4_3_access_reviewed": {"requirement": ["R4.3"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R5_1_revocation_timely": {"requirement": ["R5.1"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R5_4_shared_accounts_managed": {"requirement": ["R5.4"], "basis": "evidence", "evidence": [["personnel"]], "profile": ["high", "medium"]},
+	"R6_bcsi_program_documented": {"requirement": ["R6"], "basis": "attestation", "evidence": [["bcsi_access"]], "profile": ["high", "medium"]},
+	"R6_1_bcsi_access_authorized": {"requirement": ["R6.1", "R6"], "basis": "evidence", "evidence": [["bcsi_access", "provisioned"]], "profile": ["high", "medium"]},
+	"R6_2_bcsi_access_verified": {"requirement": ["R6.2", "R6"], "basis": "evidence", "evidence": [["bcsi_access", "provisioned"]], "profile": ["high", "medium"]},
+	"R6_3_bcsi_access_removed_on_termination": {"requirement": ["R6.3", "R6"], "basis": "evidence", "evidence": [["bcsi_access", "provisioned"]], "profile": ["high", "medium"]},
+}
+
+# The keys not_applicable_controls counts.
+_cr_not_applicable := {k | some k, _ in _scored_requirements; k in _not_applicable}
+
+# ---- shared block (identical in every nerc_cip section package) ----
+
+# Rows with an input path that was not supplied. Iterating the literal table here (not a path passed to a helper)
+# lets scripts/input_refs.py see exactly which paths are read.
+_cr_evidence_missing contains k if {
+	some k, e in CONTROL_INDEX
+	some path in e.evidence
+	object.get(input, path, null) == null
+}
+
+_cr_unmet(k) := "fail" if {
+	_facts_supplied
+	not k in _cr_evidence_missing
+} else := "not_attested" if {
+	CONTROL_INDEX[k].basis == "attestation"
+} else := "evidence_missing"
+
+_cr_status(k) := "not_applicable" if {
+	_facts_supplied
+	k in _cr_not_applicable
+} else := "pass" if {
+	_facts_supplied
+	_scored_requirements[k] == true
+} else := _cr_unmet(k)
+
+# Findings grouped by label once. A row that did not pass lists the findings filed under its labels (two rows that
+# share a label both list them); a row that passed or does not apply lists none.
+_cr_findings_by_label[label] contains v if {
+	some v in report.violations
+	label := v.requirement
+}
+
+_cr_row_findings(k, s) := [] if {
+	s in {"pass", "not_applicable"}
+} else := sort([v | some label in CONTROL_INDEX[k].requirement; some v in object.get(_cr_findings_by_label, label, set())])
+
+control_results := [r |
+	some k in sort(object.keys(_scored_requirements))
+	e := CONTROL_INDEX[k]
+	s := _cr_status(k)
+	r := {
+		"id": sprintf("%s %s", [report.standard, k]),
+		"key": k,
+		"standard": report.standard,
+		"requirement": e.requirement,
+		"status": s,
+		"basis": e.basis,
+		"in_scope": s != "not_applicable",
+		"profile": e.profile,
+		"evidence": [concat(".", path) | some path in e.evidence],
+		"findings": _cr_row_findings(k, s),
+	}
+]
+
+control_result_counts := {s: n |
+	some s in CONTROL_STATUSES
+	n := count([r | some r in control_results; r.status == s])
 }
