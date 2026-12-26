@@ -121,6 +121,10 @@ jobs:
         env:
           REGAL_VERSION: "0.36.1"
           REGAL_SHA256: "75509b89de9d2fa12ac30157cc7269e7abc61e8c4c407a29ce897b681a78f8a4"
+          # Without a ceiling the linter's heap grows to about 16.5 GB on the whole tree (3,655 files,
+          # measured 2026-12-26) and the runner kills the job, which GitHub reports as "cancelled".
+          # With this soft limit the Go runtime collects earlier: same result, same time, peak 9.4 GB.
+          GOMEMLIMIT: "9GiB"
         run: |
           curl -fsSL -o regal_Linux_x86_64 \
             "https://github.com/open-policy-agent/regal/releases/download/v${REGAL_VERSION}/regal_Linux_x86_64"

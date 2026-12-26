@@ -1214,3 +1214,180 @@ violations contains "3.4.2.7: not met — checked condition — nftables default
 	e_3_4_2_7
 	not p_3_4_2_7
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_3_1_1 := "pass" if {
+	p_3_1_1
+} else := "not_attested"
+
+s_3_1_2 := "evidence_missing" if {
+	not e_3_1_2
+} else := "pass" if {
+	p_3_1_2
+} else := "fail"
+
+s_3_1_3 := "evidence_missing" if {
+	not e_3_1_3
+} else := "pass" if {
+	p_3_1_3
+} else := "fail"
+
+s_3_1_4 := "evidence_missing" if {
+	not e_3_1_4
+} else := "pass" if {
+	p_3_1_4
+} else := "fail"
+
+s_3_1_5 := "evidence_missing" if {
+	not e_3_1_5
+} else := "pass" if {
+	p_3_1_5
+} else := "fail"
+
+s_3_2_1 := "evidence_missing" if {
+	not e_3_2_1
+} else := "pass" if {
+	p_3_2_1
+} else := "fail"
+
+s_3_2_2 := "evidence_missing" if {
+	not e_3_2_2
+} else := "pass" if {
+	p_3_2_2
+} else := "fail"
+
+s_3_3_1 := "evidence_missing" if {
+	not e_3_3_1
+} else := "pass" if {
+	p_3_3_1
+} else := "fail"
+
+s_3_3_2 := "evidence_missing" if {
+	not e_3_3_2
+} else := "pass" if {
+	p_3_3_2
+} else := "fail"
+
+s_3_3_3 := "evidence_missing" if {
+	not e_3_3_3
+} else := "pass" if {
+	p_3_3_3
+} else := "fail"
+
+s_3_3_4 := "evidence_missing" if {
+	not e_3_3_4
+} else := "pass" if {
+	p_3_3_4
+} else := "fail"
+
+s_3_3_5 := "evidence_missing" if {
+	not e_3_3_5
+} else := "pass" if {
+	p_3_3_5
+} else := "fail"
+
+s_3_3_6 := "evidence_missing" if {
+	not e_3_3_6
+} else := "pass" if {
+	p_3_3_6
+} else := "fail"
+
+s_3_3_7 := "evidence_missing" if {
+	not e_3_3_7
+} else := "pass" if {
+	p_3_3_7
+} else := "fail"
+
+s_3_3_8 := "evidence_missing" if {
+	not e_3_3_8
+} else := "pass" if {
+	p_3_3_8
+} else := "fail"
+
+s_3_3_9 := "evidence_missing" if {
+	not e_3_3_9
+} else := "pass" if {
+	p_3_3_9
+} else := "fail"
+
+s_3_4_1_1 := "evidence_missing" if {
+	not e_3_4_1_1
+} else := "pass" if {
+	p_3_4_1_1
+} else := "fail"
+
+s_3_4_1_2 := "evidence_missing" if {
+	not e_3_4_1_2
+} else := "pass" if {
+	p_3_4_1_2
+} else := "fail"
+
+s_3_4_2_1 := "evidence_missing" if {
+	not e_3_4_2_1
+} else := "pass" if {
+	p_3_4_2_1
+} else := "fail"
+
+s_3_4_2_2 := "evidence_missing" if {
+	not e_3_4_2_2
+} else := "pass" if {
+	p_3_4_2_2
+} else := "fail"
+
+s_3_4_2_3 := "evidence_missing" if {
+	not e_3_4_2_3
+} else := "pass" if {
+	p_3_4_2_3
+} else := "fail"
+
+s_3_4_2_4 := "evidence_missing" if {
+	not e_3_4_2_4
+} else := "pass" if {
+	p_3_4_2_4
+} else := "fail"
+
+s_3_4_2_5 := "pass" if {
+	p_3_4_2_5
+} else := "not_attested"
+
+s_3_4_2_6 := "pass" if {
+	p_3_4_2_6
+} else := "not_attested"
+
+s_3_4_2_7 := "evidence_missing" if {
+	not e_3_4_2_7
+} else := "pass" if {
+	p_3_4_2_7
+} else := "fail"
+
+control_status := {
+	"3.1.1": s_3_1_1,
+	"3.1.2": s_3_1_2,
+	"3.1.3": s_3_1_3,
+	"3.1.4": s_3_1_4,
+	"3.1.5": s_3_1_5,
+	"3.2.1": s_3_2_1,
+	"3.2.2": s_3_2_2,
+	"3.3.1": s_3_3_1,
+	"3.3.2": s_3_3_2,
+	"3.3.3": s_3_3_3,
+	"3.3.4": s_3_3_4,
+	"3.3.5": s_3_3_5,
+	"3.3.6": s_3_3_6,
+	"3.3.7": s_3_3_7,
+	"3.3.8": s_3_3_8,
+	"3.3.9": s_3_3_9,
+	"3.4.1.1": s_3_4_1_1,
+	"3.4.1.2": s_3_4_1_2,
+	"3.4.2.1": s_3_4_2_1,
+	"3.4.2.2": s_3_4_2_2,
+	"3.4.2.3": s_3_4_2_3,
+	"3.4.2.4": s_3_4_2_4,
+	"3.4.2.5": s_3_4_2_5,
+	"3.4.2.6": s_3_4_2_6,
+	"3.4.2.7": s_3_4_2_7,
+}

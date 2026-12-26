@@ -30,6 +30,7 @@ cis_azure 2
 cis_azure.main 2
 cis_debian_11.file_permissions 1
 cis_debian_11.network 2
+cis_debian_12 1
 cis_debian_12.main 1
 cis_docker 1
 cis_eks.main 1

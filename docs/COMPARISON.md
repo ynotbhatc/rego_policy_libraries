@@ -116,5 +116,6 @@ The tables are in [COVERAGE_SCAN.md](COVERAGE_SCAN.md).
 
 The per-control result lists a report carries (`control_results`, with its static index of id, basis, profile and
 evidence paths) are **not** counted: they restate controls already counted from their violation rules. The counter
-skips them by rule name (`REPORTING` in `scripts/rego_ast.py`); adding them to eleven CIS modules left the total unchanged.
+skips them by rule name (`REPORTING` in `scripts/rego_ast.py`); adding them to eleven CIS modules, and later to seven more (Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, SUSE 16,
+Amazon Linux 2023), left the total unchanged.
 

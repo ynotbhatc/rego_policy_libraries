@@ -580,3 +580,82 @@ violations contains "1.7.9: not met — access to sshd warning banner must be ex
 	not p_1_7_9
 	count(x_1_7_9) == 0
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_1_7_1 := "evidence_missing" if {
+	not e_1_7_1
+} else := "pass" if {
+	p_1_7_1
+} else := "fail"
+
+s_1_7_2 := "evidence_missing" if {
+	not e_1_7_2
+} else := "pass" if {
+	p_1_7_2
+} else := "fail"
+
+s_1_7_3 := "evidence_missing" if {
+	not e_1_7_3
+} else := "pass" if {
+	p_1_7_3
+} else := "fail"
+
+s_1_7_4 := "evidence_missing" if {
+	not e_1_7_4
+} else := "pass" if {
+	p_1_7_4
+} else := "fail"
+
+s_1_7_5 := "evidence_missing" if {
+	not e_1_7_5
+} else := "pass" if {
+	p_1_7_5
+} else := "fail"
+
+s_1_7_6 := "evidence_missing" if {
+	not e_1_7_6
+} else := "fail" if {
+	count(x_1_7_6) > 0
+} else := "pass" if {
+	p_1_7_6
+} else := "fail"
+
+s_1_7_7 := "evidence_missing" if {
+	not e_1_7_7
+} else := "fail" if {
+	count(x_1_7_7) > 0
+} else := "pass" if {
+	p_1_7_7
+} else := "fail"
+
+s_1_7_8 := "evidence_missing" if {
+	not e_1_7_8
+} else := "fail" if {
+	count(x_1_7_8) > 0
+} else := "pass" if {
+	p_1_7_8
+} else := "fail"
+
+s_1_7_9 := "evidence_missing" if {
+	not e_1_7_9
+} else := "fail" if {
+	count(x_1_7_9) > 0
+} else := "pass" if {
+	p_1_7_9
+} else := "fail"
+
+control_status := {
+	"1.7.1": s_1_7_1,
+	"1.7.2": s_1_7_2,
+	"1.7.3": s_1_7_3,
+	"1.7.4": s_1_7_4,
+	"1.7.5": s_1_7_5,
+	"1.7.6": s_1_7_6,
+	"1.7.7": s_1_7_7,
+	"1.7.8": s_1_7_8,
+	"1.7.9": s_1_7_9,
+}

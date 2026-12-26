@@ -754,3 +754,121 @@ p_4_6_6 if {
 }
 
 violations contains "4.6.6: manual review not attested — set attest.root_password_set to true once reviewed (root password must be set)" if not p_4_6_6
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_4_4_1 := "pass" if {
+	p_4_4_1
+} else := "not_attested"
+
+s_4_4_2 := "evidence_missing" if {
+	not e_4_4_2
+} else := "pass" if {
+	p_4_4_2
+} else := "fail"
+
+s_4_5_1 := "evidence_missing" if {
+	not e_4_5_1
+} else := "pass" if {
+	p_4_5_1
+} else := "fail"
+
+s_4_5_2 := "evidence_missing" if {
+	not e_4_5_2
+} else := "pass" if {
+	p_4_5_2
+} else := "fail"
+
+s_4_5_3 := "evidence_missing" if {
+	not e_4_5_3
+} else := "pass" if {
+	p_4_5_3
+} else := "fail"
+
+s_4_5_4 := "evidence_missing" if {
+	not e_4_5_4
+} else := "pass" if {
+	p_4_5_4
+} else := "fail"
+
+s_4_6_1_1 := "evidence_missing" if {
+	not e_4_6_1_1
+} else := "pass" if {
+	p_4_6_1_1
+} else := "fail"
+
+s_4_6_1_2 := "evidence_missing" if {
+	not e_4_6_1_2
+} else := "pass" if {
+	p_4_6_1_2
+} else := "fail"
+
+s_4_6_1_3 := "evidence_missing" if {
+	not e_4_6_1_3
+} else := "pass" if {
+	p_4_6_1_3
+} else := "fail"
+
+s_4_6_1_4 := "evidence_missing" if {
+	not e_4_6_1_4
+} else := "pass" if {
+	p_4_6_1_4
+} else := "fail"
+
+s_4_6_1_5 := "evidence_missing" if {
+	not e_4_6_1_5
+} else := "pass" if {
+	p_4_6_1_5
+} else := "fail"
+
+s_4_6_2 := "evidence_missing" if {
+	not e_4_6_2
+} else := "pass" if {
+	p_4_6_2
+} else := "fail"
+
+s_4_6_3 := "evidence_missing" if {
+	not e_4_6_3
+} else := "pass" if {
+	p_4_6_3
+} else := "fail"
+
+s_4_6_4 := "evidence_missing" if {
+	not e_4_6_4
+} else := "pass" if {
+	p_4_6_4
+} else := "fail"
+
+s_4_6_5 := "evidence_missing" if {
+	not e_4_6_5
+} else := "fail" if {
+	count(x_4_6_5) > 0
+} else := "pass" if {
+	p_4_6_5
+} else := "fail"
+
+s_4_6_6 := "pass" if {
+	p_4_6_6
+} else := "not_attested"
+
+control_status := {
+	"4.4.1": s_4_4_1,
+	"4.4.2": s_4_4_2,
+	"4.5.1": s_4_5_1,
+	"4.5.2": s_4_5_2,
+	"4.5.3": s_4_5_3,
+	"4.5.4": s_4_5_4,
+	"4.6.1.1": s_4_6_1_1,
+	"4.6.1.2": s_4_6_1_2,
+	"4.6.1.3": s_4_6_1_3,
+	"4.6.1.4": s_4_6_1_4,
+	"4.6.1.5": s_4_6_1_5,
+	"4.6.2": s_4_6_2,
+	"4.6.3": s_4_6_3,
+	"4.6.4": s_4_6_4,
+	"4.6.5": s_4_6_5,
+	"4.6.6": s_4_6_6,
+}

@@ -11,8 +11,8 @@ test_every_recommendation_in_table if {
 
 test_empty_input_fails_closed if {
 	r := data.cis_debian_13.main.compliance_report with input as {}
-	count(object.keys(r)) == 18
-	every k in ["framework", "benchmark", "version", "profile", "total_controls", "standard_total", "controls_basis", "passed_controls", "failed_controls", "compliance_percentage", "section_compliance_percentage", "compliant", "violations", "violation_count", "section_results", "sections_not_assessed", "missing_inputs", "assessment_coverage_percentage"] { k in object.keys(r) }
+	count(object.keys(r)) == 20
+	every k in ["framework", "benchmark", "version", "profile", "total_controls", "standard_total", "controls_basis", "passed_controls", "failed_controls", "compliance_percentage", "section_compliance_percentage", "compliant", "violations", "violation_count", "section_results", "sections_not_assessed", "missing_inputs", "assessment_coverage_percentage", "control_results", "control_result_counts"] { k in object.keys(r) }
 	r.compliant == false
 	r.total_controls == 350
 	r.failed_controls == r.total_controls

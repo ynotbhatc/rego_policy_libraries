@@ -237,8 +237,9 @@ def main():
         '\t"violations": _violations,\n\t"violation_count": count(_violations),\n'),
         "(plus profile and standard_total)", "(plus profile, standard_total and violation_count)")
     files[f"tests/test_{PKG}_main.rego"] = with_tests("main", once(once(
-        ref.emit_rollup_tests(recs), "count(object.keys(r)) == 17", "count(object.keys(r)) == 18"),
+        ref.emit_rollup_tests(recs), "count(object.keys(r)) == 19", "count(object.keys(r)) == 20"),
         '"compliant", "violations", "section_results"', '"compliant", "violations", "violation_count", "section_results"'))
+    files[f"tests/test_{PKG}_control_results.rego"] = ref.emit_control_results_tests(recs)
     (OUT / "tests").mkdir(parents=True, exist_ok=True)
     for rel, text in sorted(files.items()):  # only these files are written; nothing else in OUT is touched
         (OUT / rel).write_text(rebrand(text), encoding="utf-8")

@@ -315,3 +315,27 @@ violations contains "1.4.2: not met — access to bootloader config must be expl
 	not p_1_4_2
 	count(x_1_4_2) == 0
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_1_4_1 := "evidence_missing" if {
+	not e_1_4_1
+} else := "pass" if {
+	p_1_4_1
+} else := "fail"
+
+s_1_4_2 := "evidence_missing" if {
+	not e_1_4_2
+} else := "fail" if {
+	count(x_1_4_2) > 0
+} else := "pass" if {
+	p_1_4_2
+} else := "fail"
+
+control_status := {
+	"1.4.1": s_1_4_1,
+	"1.4.2": s_1_4_2,
+}

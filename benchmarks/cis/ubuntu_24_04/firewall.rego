@@ -371,3 +371,46 @@ violations contains "4.1.5: not met — ufw routed default must be explicitly co
 	e_4_1_5
 	not p_4_1_5
 }
+
+# Per-recommendation status for the roll-up's control_results, read from the same predicates as the
+# violation rules: evidence_missing when not e_<id>, fail when an x_<id> finding (evidence invalid) stands,
+# pass when p_<id>, fail otherwise (the not-met message); a Manual recommendation is pass when attested,
+# not_attested otherwise. Profile scope is applied in the roll-up.
+
+s_4_1_1 := "evidence_missing" if {
+	not e_4_1_1
+} else := "pass" if {
+	p_4_1_1
+} else := "fail"
+
+s_4_1_2 := "evidence_missing" if {
+	not e_4_1_2
+} else := "pass" if {
+	p_4_1_2
+} else := "fail"
+
+s_4_1_3 := "evidence_missing" if {
+	not e_4_1_3
+} else := "pass" if {
+	p_4_1_3
+} else := "fail"
+
+s_4_1_4 := "evidence_missing" if {
+	not e_4_1_4
+} else := "pass" if {
+	p_4_1_4
+} else := "fail"
+
+s_4_1_5 := "evidence_missing" if {
+	not e_4_1_5
+} else := "pass" if {
+	p_4_1_5
+} else := "fail"
+
+control_status := {
+	"4.1.1": s_4_1_1,
+	"4.1.2": s_4_1_2,
+	"4.1.3": s_4_1_3,
+	"4.1.4": s_4_1_4,
+	"4.1.5": s_4_1_5,
+}
