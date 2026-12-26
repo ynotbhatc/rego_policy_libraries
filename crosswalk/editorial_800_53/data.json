@@ -164,6 +164,10 @@
           "component": "Quantum-Ready Algorithm Implementations",
           "controls": ["SC-12", "SC-13"]
         },
+        "data.shielded_exception": {
+          "component": "Quantum-Ready Cryptographic Service Implementations",
+          "controls": ["SC-8", "SC-13"]
+        },
         "data.undersized_public_key": {
           "component": "Quantum-Ready Algorithm Implementations",
           "controls": ["SC-12", "SC-13"]
@@ -195,6 +199,10 @@
         "federal.tls_1_3_supported": {
           "component": "Quantum-Ready Cryptographic Service Implementations",
           "controls": ["SC-8"]
+        },
+        "data.library_pqc_capability": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13"]
         },
         "data.nist_approved_only": {
           "component": "Quantum-Ready Algorithm Implementations",

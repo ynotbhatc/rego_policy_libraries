@@ -3403,6 +3403,72 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "pqc-data.shielded_exception",
+      "title": "PQC Input Contract: evidence invalid — shielded_components must be an array of shield records",
+      "props": [
+       {
+        "name": "label",
+        "value": "data.shielded_exception"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "data.shielded_exception"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#777dae3a-6c62-5870-9d4e-1e35316144fc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-data.shielded_exception_stmt",
+        "name": "statement",
+        "prose": "PQC Input Contract: evidence invalid — shielded_components must be an array of shield records"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-data.library_pqc_capability",
+      "title": "PQC Input Contract: evidence invalid — library_inventory must be an array of library records (the cryptographic libraries were NOT assessed)",
+      "props": [
+       {
+        "name": "label",
+        "value": "data.library_pqc_capability"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "data.library_pqc_capability"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#777dae3a-6c62-5870-9d4e-1e35316144fc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-data.library_pqc_capability_stmt",
+        "name": "statement",
+        "prose": "PQC Input Contract: evidence invalid — library_inventory must be an array of library records (the cryptographic libraries were NOT assessed)"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },

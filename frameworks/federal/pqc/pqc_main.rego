@@ -109,6 +109,9 @@
 #
 # Query: POST /v1/data/pqc/main/compliance_report
 #
+# The report carries `control_results` (one row per control, passes included: pass | fail | evidence_missing |
+# not_attested | not_applicable) and `control_result_counts`; see "Per-control results" above the report.
+#
 # The report also carries `crypto_agility_cswp39`, the NIST CSWP 39
 # crypto-agility practice view (cswp39_crypto_agility.rego, input
 # input.pqc.cswp39.*), as a separate section with its own compliant flag.
@@ -148,7 +151,10 @@
 #               checks for NSS, so they are dropped from this profile rather
 #               than re-cited. Until 2026-12-09 this profile included every
 #               federal check (26 controls).
-#     One more control in any profile when host evidence is supplied.
+#     One more control in any profile when host evidence is supplied, and one
+#     more when shield input is supplied (data.shielded_exception, added 2026-12-26),
+#     and one more when a library inventory is supplied or required
+#     (data.library_pqc_capability, added 2026-12-26).
 #
 #   inventory.*                  — source: CBOM/discovery tooling + program records
 #     complete                     bool — automated cryptographic inventory
@@ -196,8 +202,11 @@
 #                        migrated, and the same split per usage
 #   inventory_classification[].migration_state
 #                        migrated | hybrid_deployed |
-#                        post_quantum_not_nist_approved | planned |
-#                        not_planned | not_applicable | unrecognised
+#                        post_quantum_not_nist_approved | shielded_exception |
+#                        planned | not_planned | not_applicable | unrecognised
+#                        (shielded_exception, and the shielded_exception count
+#                        in migration_progress, only when shield input is
+#                        supplied; such a row also carries `shield`)
 #
 # What the asset counts count (v1.2). Only a NIST-approved post-quantum
 # algorithm is credited; a pre-standard, not-yet-published or non-NIST name is
@@ -244,6 +253,34 @@
 #         "client_offered_pqc":  bool — on a measured TLS row: the probe
 #                                offered a post-quantum group, so a classical
 #                                result is the endpoint's choice
+#     Shield context on a row (added 2026-12-26), written by the collector beside each row
+#     a shield covers; it never changes the row's algorithm or plan:
+#         "shielded_by":         "<gateway listener>" (non-empty)
+#         "shield_status":       "active" | "expired" — the collector's reading;
+#                                not trusted alone, the expiry is re-checked
+#         "shield_expires":      "YYYY-MM-DD" — active through this date
+#         "shield_owner":        "<owner>" (non-empty)
+#
+#   shielded_components          — optional (added 2026-12-26); the shield records the
+#                                  gateway role published, one per shield:
+#     [ { "component", "shielded_by", "owner": non-empty strings,
+#         "expires": "YYYY-MM-DD", "status": "active" | "expired",
+#         "component_pqc": false, "matched_rows": whole number (the rows
+#         carrying its shielded_by), plus assets, inside_leg_* and reference
+#         (carried, not judged) }, ... ]
+#     A quantum-vulnerable row whose shield is accepted (owner, expiry not
+#     before assessment_date, status active, a record) is migration_state
+#     shielded_exception: a time-bound exception, never migrated and never a
+#     pass (see "Shielded components" above the report).
+#
+#   library_inventory            — optional (added 2026-12-26): cryptographic
+#                                  libraries read from SBOMs, one record each
+#                                  (shape and rules: "Cryptographic libraries
+#                                  from SBOMs" above the report)
+#
+#   input.system_info.required_sections — optional (AAC collector): when it
+#                                  lists "libraries", library_inventory is
+#                                  required and its absence is a finding
 #
 #   assessment_date              — "YYYY-MM-DD", the date the facts were
 #                                  collected. REQUIRED under federal and nss;
@@ -267,7 +304,9 @@
 #
 #   agility.*                    — source: architecture review
 #     algorithms_replaceable       bool — crypto swappable without redesign
-#     library_inventory_maintained bool
+#     library_inventory_maintained bool — when absent or null, met instead by
+#                                  a complete, current library_inventory
+#                                  (added 2026-12-26)
 #     vendor_roadmaps_tracked      bool
 #
 #   federal.*                    — profile "federal" only (not read under nss);
@@ -325,14 +364,14 @@
 #   source: nist
 #   domains: [us-federal, cryptography]
 #   coverage:
-#     checks: 29
-#     cited: 27
+#     checks: 33
+#     cited: 29
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package pqc.main
 
 import rego.v1
@@ -1107,8 +1146,11 @@ _findings contains {"control": "agility.algorithms_replaceable", "msg": msg} if 
 	msg := "PQC Crypto-Agility: Cryptographic algorithms cannot be replaced without application redesign"
 }
 
+# Not attested (absent or null), the control is met by evidence instead: a complete, current library inventory
+# (see "Cryptographic libraries" below). An attested false, or a value of another type, is not overridden.
 _findings contains {"control": "agility.library_inventory_maintained", "msg": msg} if {
 	not input.pqc.agility.library_inventory_maintained == true
+	not _library_inventory_evidence
 	msg := "PQC Crypto-Agility: No maintained inventory of cryptographic libraries and their PQC support status"
 }
 
@@ -1563,6 +1605,487 @@ _host_report := {
 	is_object(_host)
 } else := {"crypto_policy": "not collected", "pqc_capable": "not collected", "openssl_version": "not collected"}
 
+# ── Shielded components (2026-12-26) ───────────────────────────────────────────
+#
+# A component that cannot change (a legacy appliance, an embedded controller) can be shielded: a PQC-capable
+# gateway in front of it terminates hybrid TLS, and the leg from the gateway to the component keeps the
+# component's own classical key exchange. The collector names the shield beside each row it covers
+# (shielded_by, shield_status, shield_expires, shield_owner) and sends the shield records as
+# input.pqc.shielded_components; it never changes the row's algorithm or its pqc_migration_planned.
+#
+# A shield is a time-bound exception, never a migration and never a pass:
+#   - it clears no finding: every control reads the row as the quantum-vulnerable row it is;
+#   - the row's migration_state is shielded_exception (not migrated, not hybrid_deployed, not planned), so it is
+#     never in percent_migrated and migration_complete stays false;
+#   - control data.shielded_exception, in scope only when shield input is supplied, has one finding per
+#     shielded quantum-vulnerable row, so it is never a pass while a component sits behind a shield. Status
+#     fail, the library's reading of an accepted, dated exception: like a POA&M item (cisa_ssdaf: "A POA&M does
+#     not make the report compliant") or a TX-RAMP provisional status (a finding, never a pass), the requirement
+#     is still not met by the component; the finding says it is an exception and until when.
+# The exception holds only with an owner and an expiry, and the expiry is checked here against assessment_date:
+# shield_status alone is not trusted. Active through the expiry date (the collector's rule). A missing owner, a
+# missing or unparseable expiry, a missing assessment date, a past expiry, a shield_status of "expired", and a row
+# with no matching record each stop the shield being accepted, and the finding says why.
+
+_shield_fields := ["shielded_by", "shield_status", "shield_expires", "shield_owner"]
+
+_shielded_row(item) if {
+	is_object(item)
+	some f in _shield_fields
+	object.get(item, f, null) != null
+}
+
+_shield_records_raw := object.get(input, ["pqc", "shielded_components"], null)
+
+_shield_supplied if _shield_records_raw != null
+
+_shield_supplied if {
+	some item in _inv_rows
+	_shielded_row(item)
+}
+
+default _shield_records := []
+
+_shield_records := _shield_records_raw if is_array(_shield_records_raw)
+
+_text(x) if {
+	is_string(x)
+	trim_space(x) != ""
+}
+
+_iso_date(x) if {
+	is_string(x)
+	regex.match(`^\d{4}-\d{2}-\d{2}$`, x)
+	time.parse_ns("2006-01-02", x) > 0
+}
+
+_record_for(by) := [rec |
+	some rec in _shield_records
+	is_object(rec)
+	rec.shielded_by == by
+]
+
+# Why a row's shield is not accepted as an exception, before its expiry is compared.
+_shield_problem_text := {
+	"1_by": "shielded_by is missing or empty",
+	"2_owner": "it has no owner (shield_owner)",
+	"3_expires": "it has no expiry date (shield_expires must be YYYY-MM-DD)",
+	"4_status": "shield_status is not active or expired",
+	"5_record": "no input.pqc.shielded_components record names its shielded_by",
+	"6_agrees": "its shield_expires or shield_owner differs from the record that names its shielded_by",
+}
+
+_shield_problems(item) := [_shield_problem_text[c] |
+	some c in sort(object.keys(_shield_problem_text))
+	_shield_bad(item, c)
+]
+
+_shield_bad(item, "1_by") if not _text(object.get(item, "shielded_by", null))
+
+_shield_bad(item, "2_owner") if not _text(object.get(item, "shield_owner", null))
+
+_shield_bad(item, "3_expires") if not _iso_date(object.get(item, "shield_expires", null))
+
+_shield_bad(item, "4_status") if not object.get(item, "shield_status", null) in {"active", "expired"}
+
+_shield_bad(item, "5_record") if _no_record(item)
+
+_shield_bad(item, "6_agrees") if {
+	by := object.get(item, "shielded_by", null)
+	_text(by)
+	recs := _record_for(by)
+	count(recs) > 0
+	not _record_agrees(item, recs)
+}
+
+_record_agrees(item, recs) if {
+	some rec in recs
+	object.get(rec, "expires", null) == object.get(item, "shield_expires", null)
+	object.get(rec, "owner", null) == object.get(item, "shield_owner", null)
+}
+
+_no_record(item) if {
+	by := object.get(item, "shielded_by", null)
+	_text(by)
+	count(_record_for(by)) == 0
+}
+
+_shield_state(item) := "not_accepted" if {
+	count(_shield_problems(item)) > 0
+} else := "not_checked" if {
+	not _date_valid
+} else := "expired" if {
+	item.shield_expires < _date_raw
+} else := "expired" if {
+	item.shield_status == "expired"
+} else := "active"
+
+_shielded_vulnerable := [item |
+	some item in _valid_rows
+	_shielded_row(item)
+	_is_vulnerable(item.algorithm)
+]
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some item in _shielded_vulnerable
+	_shield_state(item) == "active"
+	msg := sprintf(
+		"PQC shielded component (time-bound exception, not a migration): Asset '%s' still uses quantum-vulnerable '%s' for %s; the PQC-capable gateway %s terminates hybrid TLS in front of it until %s (owner: %s). The component itself is not migrated and is not a pass: migrate or replace it before the exception expires",
+		[item.asset, item.algorithm, item.usage, item.shielded_by, item.shield_expires, item.shield_owner],
+	)
+}
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some item in _shielded_vulnerable
+	_shield_state(item) == "expired"
+	msg := sprintf(
+		"PQC shielded component: the exception for asset '%s' ('%s', behind %s) expired on %s (assessment date %s, collector status %v) — it is no longer an accepted exception: migrate or replace the component, or renew the exception with a new expiry",
+		[item.asset, item.algorithm, item.shielded_by, item.shield_expires, _date_raw, item.shield_status],
+	)
+}
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some item in _shielded_vulnerable
+	_shield_state(item) == "not_accepted"
+	msg := sprintf(
+		"PQC shielded component: the shield on asset '%s' ('%s') is not accepted as an exception — %s",
+		[item.asset, item.algorithm, concat("; ", _shield_problems(item))],
+	)
+}
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some item in _shielded_vulnerable
+	_shield_state(item) == "not_checked"
+	msg := sprintf(
+		"PQC Evidence missing — input.pqc.assessment_date not collected (YYYY-MM-DD): the expiry of the shield on asset '%s' ('%s', behind %s) cannot be checked, so it is not accepted as an exception",
+		[item.asset, item.algorithm, item.shielded_by],
+	)
+}
+
+# A public-key row that names a shield but whose own algorithm is post-quantum or hybrid contradicts the shield
+# (a shield exists because the component cannot do post-quantum; its record says component_pqc false). It is not
+# credited as migrated: its migration_state is shielded_exception and it is not in the post-quantum counts.
+_shielded_pq_row(item) if {
+	_shielded_row(item)
+	_asset_class(item.algorithm) in _pq_family_classes
+}
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some item in _valid_rows
+	_shielded_pq_row(item)
+	msg := sprintf(
+		"PQC shielded component: asset '%s' names the shield %v, but its own algorithm '%s' is %s — a shield is for a component that cannot do post-quantum (its record says component_pqc false), so the row contradicts it and is not credited as migrated; correct the row or remove the shield",
+		[item.asset, object.get(item, "shielded_by", "not stated"), item.algorithm, _asset_class(item.algorithm)],
+	)
+}
+
+# The records themselves. A record is what the gateway published: it must name the component, the gateway
+# listener, an owner and an expiry, must say the component is not PQC (component_pqc false: a shield never makes
+# the component PQC), must agree with the rows on how many it covers, and must cover at least one row.
+_findings contains {"control": "data.shielded_exception", "msg": "PQC Input Contract: evidence invalid — shielded_components must be an array of shield records"} if {
+	_shield_records_raw != null
+	not is_array(_shield_records_raw)
+}
+
+_record_problem_text := {
+	"1_component": "component is missing or empty",
+	"2_by": "shielded_by is missing or empty",
+	"3_owner": "it has no owner",
+	"4_expires": "it has no expiry date (expires must be YYYY-MM-DD)",
+	"5_status": "status is not active or expired",
+	"6_component_pqc": "component_pqc is not false (a shield never makes the component PQC)",
+	"7_matched_rows": "matched_rows is not a whole number",
+}
+
+_record_problems(rec) := ["the record is not an object"] if {
+	not is_object(rec)
+} else := [_record_problem_text[c] |
+	some c in sort(object.keys(_record_problem_text))
+	_record_bad(rec, c)
+]
+
+_record_bad(rec, "1_component") if not _text(object.get(rec, "component", null))
+
+_record_bad(rec, "2_by") if not _text(object.get(rec, "shielded_by", null))
+
+_record_bad(rec, "3_owner") if not _text(object.get(rec, "owner", null))
+
+_record_bad(rec, "4_expires") if not _iso_date(object.get(rec, "expires", null))
+
+_record_bad(rec, "5_status") if not object.get(rec, "status", null) in {"active", "expired"}
+
+_record_bad(rec, "6_component_pqc") if object.get(rec, "component_pqc", null) != false
+
+_record_bad(rec, "7_matched_rows") if not _count_ok(object.get(rec, "matched_rows", null))
+
+_count_ok(n) if {
+	is_number(n)
+	n >= 0
+	n == floor(n)
+}
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some i, rec in _shield_records
+	problems := _record_problems(rec)
+	count(problems) > 0
+	msg := sprintf("PQC Input Contract: evidence invalid — shielded_components[%v]: %s", [i, concat("; ", problems)])
+}
+
+_rows_shielded_by(by) := count([item | some item in _inv_rows; is_object(item); object.get(item, "shielded_by", null) == by])
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some i, rec in _shield_records
+	count(_record_problems(rec)) == 0
+	n := _rows_shielded_by(rec.shielded_by)
+	not n == rec.matched_rows
+	msg := sprintf(
+		"PQC Input Contract: evidence invalid — shielded_components[%v] (%s) says it covers %v rows; crypto_inventory has %v rows shielded by it",
+		[i, rec.shielded_by, rec.matched_rows, n],
+	)
+}
+
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	some i, rec in _shield_records
+	count(_record_problems(rec)) == 0
+	_rows_shielded_by(rec.shielded_by) == 0
+	msg := sprintf(
+		"PQC shielded component: shielded_components[%v] (%s, component %s) covers no row of crypto_inventory — the shield protects nothing that was assessed; correct its assets or remove it",
+		[i, rec.shielded_by, rec.component],
+	)
+}
+
+# The record's own status is the collector's; the policy recomputes it and reports a disagreement.
+_findings contains {"control": "data.shielded_exception", "msg": msg} if {
+	_date_valid
+	some i, rec in _shield_records
+	count(_record_problems(rec)) == 0
+	computed := _computed_status(rec.expires)
+	not rec.status == computed
+	msg := sprintf(
+		"PQC Input Contract: evidence invalid — shielded_components[%v] (%s) says %s, but its expiry %s against the assessment date %s makes it %s",
+		[i, rec.shielded_by, rec.status, rec.expires, _date_raw, computed],
+	)
+}
+
+_computed_status(expires) := "expired" if expires < _date_raw
+
+else := "active"
+
+_shield_report_row(item) := {
+	"asset": item.asset,
+	"algorithm": item.algorithm,
+	"shielded_by": object.get(item, "shielded_by", "not stated"),
+	"owner": object.get(item, "shield_owner", "not stated"),
+	"expires": object.get(item, "shield_expires", "not stated"),
+	"state": _shield_state(item),
+}
+
+_shield_summary := {
+	"rows": count(_shielded_vulnerable),
+	"active": count([i | some i in _shielded_vulnerable; _shield_state(i) == "active"]),
+	"expired": count([i | some i in _shielded_vulnerable; _shield_state(i) == "expired"]),
+	"not_accepted": count([i | some i in _shielded_vulnerable; _shield_state(i) in {"not_accepted", "not_checked"}]),
+	"records": count(_shield_records),
+	"post_quantum_rows_named_shielded": count([i | some i in _valid_rows; _shielded_pq_row(i)]),
+	"exceptions": [_shield_report_row(item) | some item in _shielded_vulnerable],
+}
+
+# ── Cryptographic libraries from SBOMs (2026-12-26) ──────────────────────────
+#
+# Cryptography built into an application's own libraries (a bundled OpenSSL, Bouncy Castle, the Go standard
+# library, rustls) is read by the collector from the application's software bill of materials and sent as
+# input.pqc.library_inventory, one record per library:
+#   {asset, library, component, sbom, basis: non-empty strings; version, ecosystem: strings (may be empty);
+#    pqc_capable: "capable" | "not_capable" | "unknown"; optional pqc_bound_version, purl: strings;
+#    optional pqc_migration_planned: bool (must be the boolean true to count)}
+# "capable" means the release makes a NIST-approved post-quantum algorithm (ML-KEM, ML-DSA, SLH-DSA) available to
+# applications, as the collector's library table states with its source; it does not say a build enables it.
+# When an SBOM source is set for a host, the collector adds "libraries" to input.system_info.required_sections.
+#
+# Control data.library_pqc_capability, in scope only when library_inventory is supplied or required:
+#   - a not_capable library with no recorded migration plan is a finding (fail);
+#   - an unknown library with no plan is reported as evidence missing: the SBOM cannot show whether this build
+#     provides a post-quantum algorithm, so it is counted apart and never as capable (fail-closed, as an
+#     unrecognised algorithm is); the control is then evidence_missing, not pass;
+#   - libraries required and library_inventory absent is evidence missing, decisive like any other section the
+#     collector did not deliver; a list that is not an array, and a malformed record, are findings, never skipped.
+# agility.library_inventory_maintained (not attested) is met by a complete, current library inventory: the section
+# was required, the list is an array with no malformed record, and assessment_date is a valid date. "Current" is
+# what the policy can see: the inventory came with this dated assessment. The SBOM's own date does not reach the
+# policy; the collector refuses one older than its limit (pqc_sbom_max_age_days, default 90).
+
+_lib_raw := object.get(input, ["pqc", "library_inventory"], null)
+
+default _lib_rows := []
+
+_lib_rows := _lib_raw if is_array(_lib_raw)
+
+_libraries_required if {
+	sections := object.get(input, ["system_info", "required_sections"], null)
+	is_array(sections)
+	"libraries" in sections
+}
+
+_lib_supplied if _lib_raw != null
+
+_lib_supplied if _libraries_required
+
+_lib_capabilities := {"capable", "not_capable", "unknown"}
+
+_lib_problem_text := {
+	"1_object": "the record is not an object",
+	"2_text": "asset, library, component, sbom and basis must be non-empty strings",
+	"3_string": "version and ecosystem must be strings",
+	"4_capable": "pqc_capable must be capable, not_capable or unknown",
+	"5_optional": "pqc_bound_version and purl, when present, must be strings",
+	"6_planned": "pqc_migration_planned, when present, must be a boolean",
+}
+
+_lib_problems(rec) := [_lib_problem_text[c] |
+	some c in sort(object.keys(_lib_problem_text))
+	_lib_bad(rec, c)
+]
+
+_lib_bad(rec, "1_object") if not is_object(rec)
+
+_lib_bad(rec, "2_text") if {
+	is_object(rec)
+	some f in ["asset", "library", "component", "sbom", "basis"]
+	not _text(object.get(rec, f, null))
+}
+
+_lib_bad(rec, "3_string") if {
+	is_object(rec)
+	some f in ["version", "ecosystem"]
+	not is_string(object.get(rec, f, null))
+}
+
+_lib_bad(rec, "4_capable") if {
+	is_object(rec)
+	not object.get(rec, "pqc_capable", null) in _lib_capabilities
+}
+
+_lib_bad(rec, "5_optional") if {
+	is_object(rec)
+	some f in ["pqc_bound_version", "purl"]
+	v := object.get(rec, f, null)
+	v != null
+	not is_string(v)
+}
+
+_lib_bad(rec, "6_planned") if {
+	is_object(rec)
+	v := object.get(rec, "pqc_migration_planned", null)
+	v != null
+	not is_boolean(v)
+}
+
+_lib_valid := [rec | some rec in _lib_rows; count(_lib_problems(rec)) == 0]
+
+_lib_planned(rec) if rec.pqc_migration_planned == true
+
+_lib_version(rec) := rec.version if rec.version != ""
+
+else := "unversioned"
+
+_lib_state(rec) := "capable" if {
+	rec.pqc_capable == "capable"
+} else := "not_capable_planned" if {
+	rec.pqc_capable == "not_capable"
+	_lib_planned(rec)
+} else := "not_capable_not_planned" if {
+	rec.pqc_capable == "not_capable"
+} else := "unknown_planned" if {
+	_lib_planned(rec)
+} else := "unknown"
+
+_findings contains {"control": "data.library_pqc_capability", "msg": msg} if {
+	_libraries_required
+	_lib_raw == null
+	msg := "PQC Evidence missing — input.pqc.library_inventory not collected: system_info.required_sections names libraries (an SBOM source is set for this host), so the cryptographic libraries were NOT assessed"
+}
+
+_findings contains {"control": "data.library_pqc_capability", "msg": "PQC Input Contract: evidence invalid — library_inventory must be an array of library records (the cryptographic libraries were NOT assessed)"} if {
+	_lib_raw != null
+	not is_array(_lib_raw)
+}
+
+_findings contains {"control": "data.library_pqc_capability", "msg": msg} if {
+	some i, rec in _lib_rows
+	problems := _lib_problems(rec)
+	count(problems) > 0
+	msg := sprintf("PQC Input Contract: evidence invalid — library_inventory[%v]: %s", [i, concat("; ", problems)])
+}
+
+_findings contains {"control": "data.library_pqc_capability", "msg": msg} if {
+	some rec in _lib_valid
+	_lib_state(rec) == "not_capable_not_planned"
+	msg := sprintf(
+		"PQC cryptographic library: '%s' (%s %s, from SBOM %s) has no NIST-approved post-quantum algorithm in this release (%s; bound %s) and no migration is planned — upgrade or replace it, or record the plan (pqc_migration_planned)",
+		[rec.asset, rec.library, _lib_version(rec), rec.sbom, rec.basis, object.get(rec, "pqc_bound_version", "not stated")],
+	)
+}
+
+_findings contains {"control": "data.library_pqc_capability", "msg": msg} if {
+	some rec in _lib_valid
+	_lib_state(rec) == "unknown"
+	msg := sprintf(
+		"PQC Evidence missing — the post-quantum capability of cryptographic library '%s' (%s %s, from SBOM %s, basis %s) is unknown: the SBOM cannot show whether this build provides a NIST-approved post-quantum algorithm, so it is not counted as capable — establish it or record a migration plan (pqc_migration_planned)",
+		[rec.asset, rec.library, _lib_version(rec), rec.sbom, rec.basis],
+	)
+}
+
+_library_inventory_complete if {
+	_libraries_required
+	is_array(_lib_raw)
+	count(_lib_valid) == count(_lib_raw)
+	_date_valid
+}
+
+_library_inventory_evidence if {
+	is_object(input)
+	object.get(input, ["pqc", "agility", "library_inventory_maintained"], null) == null
+	_library_inventory_complete
+}
+
+_lib_count(state) := count([rec | some rec in _lib_valid; _lib_state(rec) == state])
+
+_library_summary := {
+	"supplied": _lib_given,
+	"required": _lib_required_flag,
+	"complete_and_current": _lib_complete_flag,
+	"total": count(_lib_rows),
+	"malformed": count(_lib_rows) - count(_lib_valid),
+	"capable": _lib_count("capable"),
+	"not_capable": _lib_count("not_capable_planned") + _lib_count("not_capable_not_planned"),
+	"not_capable_not_planned": _lib_count("not_capable_not_planned"),
+	"unknown": _lib_count("unknown") + _lib_count("unknown_planned"),
+	"unknown_not_planned": _lib_count("unknown"),
+	"rows": [{
+		"asset": rec.asset,
+		"library": rec.library,
+		"version": rec.version,
+		"pqc_capable": rec.pqc_capable,
+		"pqc_bound_version": object.get(rec, "pqc_bound_version", "not stated"),
+		"basis": rec.basis,
+		"state": _lib_state(rec),
+	} |
+		some rec in _lib_valid
+	],
+}
+
+default _lib_given := false
+
+_lib_given if _lib_raw != null
+
+default _lib_required_flag := false
+
+_lib_required_flag if _libraries_required
+
+default _lib_complete_flag := false
+
+_lib_complete_flag if _library_inventory_complete
+
 # ── Report ───────────────────────────────────────────────────────────────────
 
 # Inventory posture summary — how much of the supplied crypto inventory is
@@ -1586,7 +2109,8 @@ _valid_rows := [item |
 	_valid_item(item)
 ]
 
-_pqc_assets := [item | some item in _valid_rows; _is_pqc(item.algorithm)]
+# A row that names a shield is never credited as post-quantum (see "Shielded components").
+_pqc_assets := [item | some item in _valid_rows; _is_pqc(item.algorithm); not _shielded_row(item)]
 
 _vulnerable_assets := [item | some item in _valid_rows; _is_vulnerable(item.algorithm)]
 
@@ -1594,17 +2118,25 @@ _count_class(cls) := count([item | some item in _valid_rows; _asset_class(item.a
 
 _count_token_class(cls) := count([item | some item in _valid_rows; _has_class(item.algorithm, cls)])
 
-_inventory_classification := [{
-	"asset": item.asset,
-	"algorithm": item.algorithm,
-	"class": _asset_class(item.algorithm),
-	"not_nist_approved": _not_nist_approved_flag(item.algorithm),
-	"public_key_bits": _public_key_bits(item.algorithm),
-	"migration_state": _migration_state(item),
-	"migration_priority": _priority(item),
-} |
+_inventory_classification := [object.union(
+	{
+		"asset": item.asset,
+		"algorithm": item.algorithm,
+		"class": _asset_class(item.algorithm),
+		"not_nist_approved": _not_nist_approved_flag(item.algorithm),
+		"public_key_bits": _public_key_bits(item.algorithm),
+		"migration_state": _migration_state(item),
+		"migration_priority": _priority(item),
+	},
+	_classification_shield(item),
+) |
 	some item in _valid_rows
 ]
+
+# A row that names a shield carries it, with the state the policy gave it; other rows are unchanged.
+_classification_shield(item) := {"shield": object.remove(_shield_report_row(item), ["asset", "algorithm"])} if {
+	_shielded_row(item)
+} else := object.union({}, {})
 
 # ── Migration progress — derived from the classified rows ───────────────────
 #
@@ -1624,6 +2156,8 @@ _pq_not_approved_classes := {
 
 _migration_state(item) := "unrecognised" if {
 	_asset_class(item.algorithm) == "unrecognised"
+} else := "shielded_exception" if {
+	_shielded_pq_row(item)
 } else := "post_quantum_not_nist_approved" if {
 	_asset_class(item.algorithm) in _pq_family_classes
 	_not_nist_approved(item.algorithm)
@@ -1633,6 +2167,10 @@ _migration_state(item) := "unrecognised" if {
 	_asset_class(item.algorithm) == "post_quantum"
 } else := "hybrid_deployed" if {
 	_asset_class(item.algorithm) == "hybrid"
+} else := "shielded_exception" if {
+	_is_vulnerable(item.algorithm)
+	_shielded_row(item)
+	_shield_state(item) == "active"
 } else := "planned" if {
 	_is_vulnerable(item.algorithm)
 	item.pqc_migration_planned == true
@@ -1640,11 +2178,19 @@ _migration_state(item) := "unrecognised" if {
 	_is_vulnerable(item.algorithm)
 } else := "not_applicable"
 
-_public_key_states := {"migrated", "hybrid_deployed", "post_quantum_not_nist_approved", "planned", "not_planned"}
+_public_key_states := {"migrated", "hybrid_deployed", "post_quantum_not_nist_approved", "shielded_exception", "planned", "not_planned"}
 
 _public_key_rows := [item | some item in _valid_rows; _migration_state(item) in _public_key_states]
 
-_progress(rows) := {
+_progress(rows) := object.union(_progress_base(rows), _progress_shield(rows))
+
+# shielded_exception is a bucket of its own only when shield input is supplied, so a report without it keeps the
+# keys it always had; the buckets add up to public_key_assets either way.
+_progress_shield(rows) := {"shielded_exception": _n(rows, "shielded_exception")} if {
+	_shield_supplied
+} else := object.union({}, {})
+
+_progress_base(rows) := {
 	"public_key_assets": count(rows),
 	"migrated": _n(rows, "migrated"),
 	"hybrid_deployed": _n(rows, "hybrid_deployed"),
@@ -1682,6 +2228,7 @@ _migration_complete if {
 	count(_vulnerable_assets) == 0
 	_count_class("unrecognised") == 0
 	_n(_valid_rows, "post_quantum_not_nist_approved") == 0
+	_n(_valid_rows, "shielded_exception") == 0
 }
 
 default _readiness_state := "not_compliant"
@@ -1754,7 +2301,17 @@ default _host_set := set()
 
 _host_set := {"host.pqc_not_disabled"} if _host_supplied
 
-_controls := (((_base_controls | _federal_set) | _eo_omb_set) | _nss_set) | _host_set
+# The shield control is in scope only when shield input is supplied (rows that name a shield, or records).
+default _shield_set := set()
+
+_shield_set := {"data.shielded_exception"} if _shield_supplied
+
+# The library control is in scope only when library_inventory is supplied or required.
+default _library_set := set()
+
+_library_set := {"data.library_pqc_capability"} if _lib_supplied
+
+_controls := (((((_base_controls | _federal_set) | _eo_omb_set) | _nss_set) | _host_set) | _shield_set) | _library_set
 
 _controls_evaluated := count(_controls)
 
@@ -1787,6 +2344,147 @@ _failed_at_least := 0 if {
 } else := 1
 
 _failed_controls := min([max([_controls_evaluated, 1]), max([count(_failed_control_ids & _controls), _failed_at_least])])
+
+# ── Per-control results: every control's outcome, passes included ───────────
+#
+# control_results[i] = {id, status, basis, in_scope, profile, evidence, findings}, one row per control this
+# module defines, in id order. CONTROL_INDEX is the static half: basis (evidence or attestation), the profiles
+# that select the control (host.pqc_not_disabled is selected in every profile, and only when host evidence is
+# supplied) and the input paths the decision reads. The status is read from the same findings the violations
+# come from, so it agrees with failed_control_ids, failed_controls and the violations by construction:
+#   not_applicable    the control is not in evaluated_control_ids (another profile, or no host evidence)
+#   pass              in scope and no finding cites it
+#   evidence_missing  every finding that cites it says the evidence was not collected ("PQC Evidence
+#                     missing"); or it is a data-driven control and the inventory is missing, empty or not a
+#                     list (no row was assessed); or there is no input document at all
+#   not_attested      an attested control whose fact is absent, null or not a boolean, with no other finding
+#   fail              every other in-scope control a finding cites (an attested false; a measured finding;
+#                     malformed evidence)
+# An attested fact is a program record, not collected evidence: with the inventory missing, empty or
+# incomplete (the AAC collector then sends no row), the data-driven controls are evidence_missing and an
+# attested true still reads pass, on basis attestation, as it is counted in passed_controls.
+
+CONTROL_STATUSES := ["pass", "fail", "evidence_missing", "not_attested", "not_applicable"]
+
+_all_profiles := ["general", "federal", "nss"]
+
+CONTROL_INDEX := [
+	{"id": "agility.algorithms_replaceable", "basis": "attestation", "profile": _all_profiles, "evidence": ["pqc.agility.algorithms_replaceable"]},
+	{"id": "agility.library_inventory_maintained", "basis": "attestation", "profile": _all_profiles, "evidence": ["pqc.agility.library_inventory_maintained", "pqc.library_inventory", "system_info.required_sections", "pqc.assessment_date"]},
+	{"id": "agility.vendor_roadmaps_tracked", "basis": "attestation", "profile": _all_profiles, "evidence": ["pqc.agility.vendor_roadmaps_tracked"]},
+	{"id": "data.cnsa_suite_algorithms", "basis": "evidence", "profile": ["nss"], "evidence": ["pqc.crypto_inventory"]},
+	{"id": "data.deadline_passed", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.crypto_inventory", "pqc.assessment_date"]},
+	{"id": "data.disallowed_symmetric_or_hash", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.crypto_inventory"]},
+	{"id": "data.input_contract_and_inventory_evidence", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.profile", "pqc.crypto_inventory", "pqc.assessment_date", "pqc.host"]},
+	{"id": "data.inventory_context", "basis": "evidence", "profile": ["federal"], "evidence": ["pqc.crypto_inventory"]},
+	{"id": "data.legacy_112_bit_hash", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.crypto_inventory"]},
+	{"id": "data.library_pqc_capability", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.library_inventory", "system_info.required_sections"]},
+	{"id": "data.nist_approved_only", "basis": "evidence", "profile": ["federal", "nss"], "evidence": ["pqc.crypto_inventory"]},
+	{"id": "data.quantum_vulnerable_migration", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.crypto_inventory"]},
+	{"id": "data.shielded_exception", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.crypto_inventory", "pqc.shielded_components", "pqc.assessment_date"]},
+	{"id": "data.undersized_public_key", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.crypto_inventory"]},
+	{"id": "data.unrecognised_algorithm", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.crypto_inventory"]},
+	{"id": "federal.contractor_fips_pqc_required", "basis": "attestation", "profile": ["federal"], "evidence": ["pqc.federal.contractor_fips_pqc_required"]},
+	{"id": "federal.key_establishment_migration_on_track", "basis": "attestation", "profile": ["federal"], "evidence": ["pqc.federal.key_establishment_migration_on_track"]},
+	{"id": "federal.signature_migration_on_track", "basis": "attestation", "profile": ["federal"], "evidence": ["pqc.federal.signature_migration_on_track"]},
+	{"id": "federal.tls_1_3_supported", "basis": "attestation", "profile": ["federal"], "evidence": ["pqc.federal.tls_1_3_supported"]},
+	{"id": "federal.tls_endpoints_support_pqc_kem", "basis": "attestation", "profile": ["federal"], "evidence": ["pqc.federal.tls_endpoints_support_pqc_kem", "pqc.crypto_inventory"]},
+	{"id": "host.pqc_not_disabled", "basis": "evidence", "profile": _all_profiles, "evidence": ["pqc.host.crypto_policy"]},
+	{"id": "inventory.complete", "basis": "attestation", "profile": _all_profiles, "evidence": ["pqc.inventory.complete"]},
+	{"id": "inventory.hndl_data_identified", "basis": "attestation", "profile": _all_profiles, "evidence": ["pqc.inventory.hndl_data_identified"]},
+	{"id": "inventory.migration_plan_exists", "basis": "attestation", "profile": _all_profiles, "evidence": ["pqc.inventory.migration_plan_exists"]},
+	{"id": "inventory.refreshed_within_year", "basis": "attestation", "profile": _all_profiles, "evidence": ["pqc.inventory.refreshed_within_year"]},
+	{"id": "nss.acquisitions_require_cnsa", "basis": "attestation", "profile": ["nss"], "evidence": ["pqc.nss.acquisitions_require_cnsa"]},
+	{"id": "nss.network_equipment_on_track", "basis": "attestation", "profile": ["nss"], "evidence": ["pqc.nss.network_equipment_on_track"]},
+	{"id": "nss.sw_fw_signing_cnsa", "basis": "attestation", "profile": ["nss"], "evidence": ["pqc.nss.sw_fw_signing_cnsa"]},
+	{"id": "nss.symmetric_cnsa_compliant", "basis": "attestation", "profile": ["nss"], "evidence": ["pqc.nss.symmetric_cnsa_compliant"]},
+]
+
+_failing_ids := _failed_control_ids & _controls
+
+# The findings that cite each control, grouped once.
+_findings_by_control[c] contains f.msg if {
+	some f in _findings
+	c := f.control
+}
+
+_msgs_of(id) := object.get(_findings_by_control, id, set())
+
+_evidence_missing_msg(msg) if startswith(msg, "PQC Evidence missing")
+
+# An attested control's fact sits at pqc.<id> (inventory.complete is input.pqc.inventory.complete).
+_attested_value(id) := object.get(input, array.concat(["pqc"], split(id, ".")), null) if {
+	is_object(input)
+} else := null
+
+# Each attested control emits exactly one attestation finding for the active profile, and only when its fact is
+# not true. A finding beside an attested true, or a second finding, is measured evidence
+# (federal.tls_endpoints_support_pqc_kem: a probe that offered a post-quantum group).
+_attested_status(id) := "fail" if {
+	_attested_value(id) == false
+} else := "fail" if {
+	_attested_value(id) == true
+} else := "fail" if {
+	count(_msgs_of(id)) > 1
+} else := "not_attested"
+
+_evidence_status(_) := "evidence_missing" if {
+	not _input_supplied
+}
+
+_evidence_status(id) := "evidence_missing" if {
+	_input_supplied
+	_no_rows_assessed(id)
+}
+
+_evidence_status(id) := s if {
+	_input_supplied
+	not _no_rows_assessed(id)
+	msgs := _msgs_of(id)
+	s := _status_from_msgs(msgs)
+}
+
+_no_rows_assessed(id) if {
+	_inventory_unusable
+	startswith(id, "data.")
+	id != "data.input_contract_and_inventory_evidence"
+}
+
+_status_from_msgs(msgs) := "evidence_missing" if {
+	count(msgs) > 0
+	every msg in msgs {
+		_evidence_missing_msg(msg)
+	}
+} else := "fail"
+
+_control_status(e) := "not_applicable" if {
+	count({e.id} & _controls) == 0
+} else := "pass" if {
+	count({e.id} & _failing_ids) == 0
+} else := _attested_status(e.id) if {
+	e.basis == "attestation"
+} else := _evidence_status(e.id)
+
+_row_findings("not_applicable", _) := []
+
+_row_findings(s, id) := sort([m | some m in _msgs_of(id)]) if s != "not_applicable"
+
+control_results := [r |
+	some e in CONTROL_INDEX
+	s := _control_status(e)
+	r := object.union(e, {"status": s, "basis": _row_basis(e), "in_scope": s != "not_applicable", "findings": _row_findings(s, e.id)})
+]
+
+# agility.library_inventory_maintained met by a complete, current library inventory rather than an attestation.
+_row_basis(e) := "evidence" if {
+	e.id == "agility.library_inventory_maintained"
+	_library_inventory_evidence
+} else := e.basis
+
+control_result_counts := {s: n |
+	some s in CONTROL_STATUSES
+	n := count([r | some r in control_results; r.status == s])
+}
 
 compliance_report := {
 	"framework": "Post-Quantum Cryptography Readiness",
@@ -1838,9 +2536,16 @@ compliance_report := {
 	"deadlines": _deadlines,
 	"tls_key_establishment_measured": _tls_measured,
 	"host": _host_report,
+	# components behind a PQC gateway: time-bound exceptions, never migrated (see "Shielded components")
+	"shielded_components": _shield_summary,
+	# cryptographic libraries read from SBOMs, by PQC capability (see "Cryptographic libraries")
+	"libraries": _library_summary,
 	"violations": violations,
 	"violation_count": count(violations),
 	"compliant": compliant,
+	# one row per control, passes included (see "Per-control results" above)
+	"control_results": control_results,
+	"control_result_counts": control_result_counts,
 	# NIST CSWP 39 crypto-agility practices (cswp39_crypto_agility.rego):
 	# reported and counted separately — not part of this report's
 	# violations, compliant or controls_evaluated.

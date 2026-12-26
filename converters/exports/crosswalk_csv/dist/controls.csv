@@ -23591,6 +23591,8 @@ pqc,data.cnsa_suite_algorithms,pqc-data.cnsa_suite_algorithms,,compliance,nist,u
 pqc,data.inventory_context,pqc-data.inventory_context,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,data.deadline_passed,pqc-data.deadline_passed,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,host.pqc_not_disabled,pqc-host.pqc_not_disabled,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,data.shielded_exception,pqc-data.shielded_exception,PQC Input Contract: evidence invalid — shielded_components must be an array of shield records,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,data.library_pqc_capability,pqc-data.library_pqc_capability,PQC Input Contract: evidence invalid — library_inventory must be an array of library records (the cryptographic libraries were NOT assessed),compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,pqc.regulation_evidence#1,pqc-pqc.regulation_evidence-1,inventory listed,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
 pqc,pqc.regulation_evidence#2,pqc-pqc.regulation_evidence-2,inventory reviewed within 12 months,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
 pqc,pqc.regulation_evidence#3,pqc-pqc.regulation_evidence-3,migration plan attested,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
