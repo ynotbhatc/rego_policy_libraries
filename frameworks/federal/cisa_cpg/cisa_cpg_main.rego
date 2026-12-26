@@ -6,7 +6,7 @@
 #   source: cisa
 #   domains: [us-federal, critical-infrastructure]
 #   coverage:
-#     checks: 35
+#     checks: 38
 #     cited: 25
 #     density: sized
 #     basis: size
@@ -35,7 +35,10 @@ import rego.v1
 #   2.A Manage Organizational Assets → input.identify.asset_management.*
 #       (shared with nist.csf.identify)
 #   3.F Multi-factor Authentication  → input.access_control.remote_access.
-#       multi_factor_authentication (shared with nist.csf.protect)
+#       multi_factor_authentication (shared with nist.csf.protect), plus
+#       input.cpg.protect.mfa_all_it_accounts: CPG 2.0 3.F asks that "all IT
+#       accounts leverage MFA", strongest available method; remote access alone
+#       does not meet it.
 #
 # Everything else reads from the input.cpg.* namespace. See tests for
 # the full expected shape.
@@ -121,6 +124,22 @@ violations contains msg if {
 	msg := _finding(finding, ["identify", "asset_management", "software_platforms_inventoried"])
 }
 
+# CPG 2.0 2.A covers "all organizational assets (i.e., data, hardware, software, systems, facilities, and
+# personnel)"; the two shared CSF facts cover hardware and software, cpg.identify.other_assets_inventoried the rest.
+violations contains msg if {
+	_not_true(["cpg", "identify", "other_assets_inventoried"])
+	finding := "CISA CPG 2.A (Manage Organizational Assets): Inventory of data, systems, facilities and personnel not maintained and regularly updated"
+	msg := _finding(finding, ["cpg", "identify", "other_assets_inventoried"])
+}
+
+# CPG 2.0 2.B: "Implement a vulnerability management program to patch and mitigate ... in a timely manner" for all
+# organizational assets; KEV mitigation on internet-facing systems is the floor it was checked on before.
+violations contains msg if {
+	_not_true(["cpg", "identify", "vulnerability_management_program"])
+	finding := "CISA CPG 2.B (Mitigate Known Vulnerabilities): No vulnerability management program patches and mitigates vulnerabilities across organizational assets in a timely manner"
+	msg := _finding(finding, ["cpg", "identify", "vulnerability_management_program"])
+}
+
 violations contains msg if {
 	_not_true(["cpg", "identify", "kev_mitigated"])
 	finding := "CISA CPG 2.B (Mitigate Known Vulnerabilities): Known exploited vulnerabilities (CISA KEV) not mitigated on internet-facing systems within risk-informed timelines"
@@ -177,11 +196,18 @@ violations contains msg if {
 	msg := _finding(finding, ["cpg", "protect", "unsuccessful_logins_monitored"])
 }
 
-# 3.F shares the CSF Protect fact for remote-access MFA.
+# 3.F shares the CSF Protect fact for remote-access MFA, and reads cpg.protect.mfa_all_it_accounts for the goal's
+# scope ("All IT accounts leverage MFA to access organizational resources", strongest available method).
 violations contains msg if {
 	_not_true(["access_control", "remote_access", "multi_factor_authentication"])
-	finding := "CISA CPG 3.F (Implement Multi-factor Authentication): MFA not implemented — at minimum for remote access and privileged accounts, phishing-resistant preferred"
+	finding := "CISA CPG 3.F (Implement Multi-factor Authentication): MFA not required for remote access"
 	msg := _finding(finding, ["access_control", "remote_access", "multi_factor_authentication"])
+}
+
+violations contains msg if {
+	_not_true(["cpg", "protect", "mfa_all_it_accounts"])
+	finding := "CISA CPG 3.F (Implement Multi-factor Authentication): Not every IT account uses MFA (the strongest method available for the asset, phishing-resistant first) to access organizational resources"
+	msg := _finding(finding, ["cpg", "protect", "mfa_all_it_accounts"])
 }
 
 violations contains msg if {
@@ -294,7 +320,7 @@ violations contains msg if {
 
 violations contains msg if {
 	_not_true(["cpg", "recover", "incident_planning_preparedness"])
-	finding := "CISA CPG 6.A (Execute Incident Recovery Plan): capability to execute recovery plans (restoration exercises, degraded-operations readiness, lessons learned) not established"
+	finding := "CISA CPG 6.A (Incident Planning and Preparedness): capability to execute recovery plans (restoration exercises, degraded-operations readiness, lessons learned) not established"
 	msg := _finding(finding, ["cpg", "recover", "incident_planning_preparedness"])
 }
 

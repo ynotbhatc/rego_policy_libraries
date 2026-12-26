@@ -136,13 +136,17 @@ violation contains msg if {
 	msg := sprintf("NIST RA-2: %s", [_detail(m, u)])
 }
 
-# RA-3 Risk Assessment: input.ra_controls.risk_assessment.{conducted, results_documented, results_disseminated},
+# RA-3 Risk Assessment: input.ra_controls.risk_assessment.{conducted, integrated_with_organizational_risk (b),
+# results_documented, results_disseminated, update_on_significant_change (e: the assessment is also updated on
+# significant changes to the system, its environment or other conditions that affect its security or privacy state)},
 # input.ra_controls.risk_assessment.review.{days_since_last, odp.frequency_days} and
 # input.ra_controls.risk_assessment.update.{days_since_last, odp.frequency_days}.
 _ra3 := {
 	"conducted": "no risk assessment conducted (threats, vulnerabilities, likelihood and impact, including impact on individuals from PII processing)",
+	"integrated_with_organizational_risk": "organization-level and mission or business process risk assessment results and decisions are not integrated with system-level risk assessments",
 	"results_documented": "risk assessment results not documented",
 	"results_disseminated": "risk assessment results not disseminated to the organization-defined personnel or roles",
+	"update_on_significant_change": "risk assessment not updated on significant changes to the system, its environment or other conditions that may affect its security or privacy state",
 }
 
 violation contains msg if {
@@ -153,10 +157,12 @@ violation contains msg if {
 }
 
 # RA-5 Vulnerability Monitoring and Scanning: input.ra_controls.vulnerability_scanning.{days_since_last,
-# odp.frequency_days, standards_based_tools, reports_analyzed, results_shared, scanner_updatable,
-# overdue_remediations}. overdue_remediations counts legitimate vulnerabilities open beyond the
+# odp.frequency_days, scan_on_new_vulnerability, standards_based_tools, reports_analyzed, results_shared,
+# scanner_updatable, overdue_remediations}. scan_on_new_vulnerability: RA-5a also scans when new vulnerabilities
+# that may affect the system are identified and reported. overdue_remediations counts legitimate vulnerabilities open beyond the
 # organization-defined response times.
 _ra5 := {
+	"scan_on_new_vulnerability": "the system is not scanned when new vulnerabilities potentially affecting it are identified and reported",
 	"standards_based_tools": "scanning tools do not use standards for enumerating platforms and flaws, checklists and impact measurement",
 	"reports_analyzed": "vulnerability scan reports and monitoring results are not analyzed",
 	"results_shared": "vulnerability information is not shared with the organization-defined personnel or roles",

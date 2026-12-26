@@ -37,12 +37,15 @@ compliant_input := {
 		},
 		"identify": {
 			"kev_mitigated": true,
+			"other_assets_inventoried": true,
+			"vulnerability_management_program": true,
 			"independent_validation": true,
 			"vulnerability_disclosure_process": true,
 			"network_topology_documented": true,
 		},
 		"protect": {
 			"default_passwords_changed": true,
+			"mfa_all_it_accounts": true,
 			"minimum_password_strength": true,
 			"unique_credentials": true,
 			"departing_credentials_revoked": true,
@@ -144,7 +147,7 @@ _evidence_bool_paths := [p | walk(compliant_input, [p, v]); is_boolean(v)]
 _evidence_bad_values := ["false", "true", "no", "yes", 0, 1, null, [], {}]
 
 test_evidence_fixture_has_every_boolean_fact if {
-	count(_evidence_bool_paths) == 35
+	count(_evidence_bool_paths) == 38
 	every p in _evidence_bool_paths {
 		object.get(compliant_input, p, null) == true
 	}
@@ -207,4 +210,40 @@ test_evidence_non_object_input_never_passes if {
 		report.compliant == false
 		report.violation_count >= report.total_controls
 	}
+}
+
+# --- Validation 2026-12-25: 3.F covers all IT accounts, 2.A all asset classes, 2.B the whole program, 6.A title --
+
+_goal_fails(inp, goal) if {
+	r := main.compliance_report with input as inp
+	r.failed_controls == 1
+	some v in r.violations
+	startswith(v, sprintf("CISA CPG %s ", [goal]))
+}
+
+test_val_3f_remote_access_mfa_alone_fails if {
+	inp := json.patch(compliant_input, [{"op": "replace", "path": "/cpg/protect/mfa_all_it_accounts", "value": false}])
+	_goal_fails(inp, "3.F")
+}
+
+test_val_3f_all_accounts_absent_is_evidence_problem if {
+	inp := json.remove(compliant_input, ["cpg/protect/mfa_all_it_accounts"])
+	_goal_fails(inp, "3.F")
+}
+
+test_val_2a_other_assets_required if {
+	inp := json.patch(compliant_input, [{"op": "replace", "path": "/cpg/identify/other_assets_inventoried", "value": false}])
+	_goal_fails(inp, "2.A")
+}
+
+test_val_2b_program_required if {
+	inp := json.patch(compliant_input, [{"op": "replace", "path": "/cpg/identify/vulnerability_management_program", "value": false}])
+	_goal_fails(inp, "2.B")
+}
+
+test_val_6a_published_title if {
+	inp := json.patch(compliant_input, [{"op": "replace", "path": "/cpg/recover/incident_planning_preparedness", "value": false}])
+	r := main.compliance_report with input as inp
+	some v in r.violations
+	startswith(v, "CISA CPG 6.A (Incident Planning and Preparedness)")
 }

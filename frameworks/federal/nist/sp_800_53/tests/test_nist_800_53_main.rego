@@ -39,7 +39,6 @@ _original_families_input := {
 		"content_of_records": {"adequate": true},
 		"storage_capacity": {"adequate": true},
 		"response_to_failures": {"alerting": true},
-		"review_and_analysis": {"regular": true},
 		"reduction_and_reporting": {"tools_available": true},
 		"time_stamps": {"utc_or_offset_recorded": true},
 		"protection_of_records": {"tamper_resistant": true},
@@ -77,7 +76,6 @@ _original_families_input := {
 		"testing": {"days_since_last": 300, "odp": {"frequency_days": 365}},
 		"handling": {"process_defined": true},
 		"incident_tracking": {"tracked_and_documented": true},
-		"reporting": {"timely": true},
 		"assistance": {"available": true},
 		"plan": {"documented": true},
 		"information_spillage": {"process_defined": true},
@@ -90,14 +88,12 @@ _original_families_input := {
 		"boundary_protection": {"deployed": true},
 		"transmission_confidentiality": {"encrypted": true},
 		"transmission_integrity": {"protected": true, "cryptographic": true},
-		"network_disconnect": {"timeout_configured": true},
 		"cryptographic_key_mgmt": {"documented": true},
 		"cryptographic_protection": {"odp": {"required_standards": ["FIPS 140-3"]}, "standards_implemented": ["FIPS 140-3"]},
 		"time_synchronization": {"clocks_synchronized": true, "authoritative_source_synchronized": true},
 		"collaborative_devices": {"disabled_when_unused": true},
 		"public_key_infrastructure": {"certificates_managed": true},
 		"mobile_code": {"controls_enforced": true},
-		"secure_dns": {"dnssec_enforced": true},
 		"session_authenticity": {"protected": true},
 		"protection_of_info_at_rest": {"protected": true, "encrypted": true},
 	},
@@ -221,7 +217,7 @@ test_bridge_failed_controls_bounded if {
 }
 
 test_bridge_partial_input_failed_is_distinct_ids if {
-	inp := object.union(fully_compliant_input, {"sc_controls": object.union(fully_compliant_input.sc_controls, {"secure_dns": {"dnssec_enforced": false}})})
+	inp := object.union(fully_compliant_input, {"sc_controls": object.union(fully_compliant_input.sc_controls, {"secure_dns": {"authoritative_signed": false, "resolver_validates": false}})})
 	r := data.nist_800_53.main.compliance_report with input as inp
 	r.failed_controls == 2
 	r.compliant == false

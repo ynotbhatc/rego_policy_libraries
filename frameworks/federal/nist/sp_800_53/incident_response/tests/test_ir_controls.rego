@@ -18,9 +18,13 @@ _failing(r) := {id |
 _att := {"attested": true, "by": "ISSO J. Doe", "date": "2026-11-01"}
 
 _pass_base := {"ir_controls": {
-	"policy": {"documented": true},
+	"policy": {"documented": true, "official_designated": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
+	"procedures": {"documented": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
 	"training": {
-		"days_since_last": 100, "odp": {"frequency_days": 365},
+		"days_since_last": 100, "odp": {"frequency_days": 365, "initial_training_days": 30},
+		"max_days_to_initial_training": 10,
+		"training_on_system_changes": true,
+		"content_update": {"days_since_last": 100, "odp": {"frequency_days": 365}},
 		"simulated_events": {"included_in_last_training": true},
 		"automated_environment": {"mechanisms_in_use": ["cyber range", "SOAR sandbox"], "odp": {"mechanisms": ["cyber range"]}},
 	},
@@ -38,12 +42,14 @@ _pass_base := {"ir_controls": {
 	},
 	"incident_tracking": {"tracked_and_documented": true, "automated": {"enabled": true, "incidents_tracked_manually_only": 0}},
 	"reporting": {
-		"timely": true,
+		"max_hours_to_report": 1,
+		"odp": {"max_hours_to_report": 24},
+		"reported_to_authorities": true,
 		"automated": {"enabled": true, "incidents_reported_manually_only": 0},
 		"supply_chain": {"incidents_not_shared": 0},
 	},
 	"assistance": {"available": true, "automated_support": {"enabled": true}},
-	"plan": {"documented": true},
+	"plan": {"documented": true, "distributed": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
 	"information_spillage": {
 		"process_defined": true,
 		"training": {"days_since_last": 200, "odp": {"frequency_days": 365}},
@@ -79,7 +85,8 @@ test_ir_one_finding_per_id_on_empty_input if {
 # --- IR-2 / IR-3 -----------------------------------------------------------------------------------------------
 
 test_ir2_within_org_frequency_passes if {
-	r := ir.compliance_report with input as {"ir_controls": {"training": {"days_since_last": 500, "odp": {"frequency_days": 730}}}}
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/training/days_since_last", "value": 500}, {"op": "replace", "path": "/ir_controls/training/odp/frequency_days", "value": 730}])
+	r := ir.compliance_report with input as inp
 	count(_finding(r, "IR-2")) == 0
 }
 
@@ -159,7 +166,7 @@ test_ir5_boolean_as_string_is_evidence_missing if {
 test_ir1_false_keeps_original_message if {
 	inp := object.union(_pass, {"ir_controls": {"policy": {"documented": false}}})
 	r := ir.compliance_report with input as inp
-	r.violations == {"NIST IR-1: Incident response policy and procedures not documented"}
+	r.violations == {"NIST IR-1: Incident response policy not documented (input.ir_controls.policy.documented is false)"}
 }
 
 test_ir4_absent_is_evidence_missing_and_ir4_1_unaffected if {
@@ -245,9 +252,9 @@ test_ir1_string_true_is_evidence_missing if {
 }
 
 test_ir6_number_one_is_evidence_missing if {
-	inp := object.union(_pass, {"ir_controls": {"reporting": {"timely": 1}}})
+	inp := object.union(_pass, {"ir_controls": {"reporting": {"reported_to_authorities": 1}}})
 	r := ir.compliance_report with input as inp
-	r.violations == {"NIST IR-6: evidence missing — input.ir_controls.reporting.timely not collected"}
+	r.violations == {"NIST IR-6: evidence missing — input.ir_controls.reporting.reported_to_authorities not collected"}
 }
 
 test_ir8_null_is_evidence_missing if {
@@ -465,4 +472,76 @@ test_privacy_ir8_1_evidence_missing_2 if {
 	{trim_prefix(split(x, ":")[0], "NIST ") | some x in v} == {"IR-8(1)"}
 	some x in v
 	contains(x, "evidence missing")
+}
+
+# --- Validation 2026-12-25: IR-1 elements, IR-2 (CP-3 shape), IR-6 time period and authorities, IR-8 review -------
+
+test_val_ir1_policy_documented_alone_fails if {
+	r := ir.compliance_report with input as {"ir_controls": {"policy": {"documented": true}}}
+	f := _finding(r, "IR-1")
+	count(f) == 1
+	contains(f[0], "procedures.documented")
+	contains(f[0], "policy.review.days_since_last")
+}
+
+test_val_ir2_refresher_alone_is_not_enough if {
+	r := ir.compliance_report with input as {"ir_controls": {"training": {"days_since_last": 10, "odp": {"frequency_days": 365}}}}
+	f := _finding(r, "IR-2")
+	count(f) == 1
+	contains(f[0], "training_on_system_changes")
+	contains(f[0], "max_days_to_initial_training")
+	contains(f[0], "content_update.days_since_last")
+}
+
+test_val_ir2_late_initial_training_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/training/max_days_to_initial_training", "value": 45}])
+	r := ir.compliance_report with input as inp
+	_failing(r) == {"IR-2"}
+	contains(concat("", r.violations), "up to 45 days")
+}
+
+test_val_ir2_no_training_on_system_change_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/training/training_on_system_changes", "value": false}])
+	_failing(ir.compliance_report) == {"IR-2"} with input as inp
+}
+
+test_val_ir2_content_review_overdue_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/training/content_update/days_since_last", "value": 400}])
+	_failing(ir.compliance_report) == {"IR-2"} with input as inp
+}
+
+test_val_ir6_timely_flag_alone_fails if {
+	r := ir.compliance_report with input as {"ir_controls": {"reporting": {"timely": true}}}
+	f := _finding(r, "IR-6")
+	count(f) == 1
+	contains(f[0], "max_hours_to_report")
+}
+
+test_val_ir6_late_report_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/reporting/max_hours_to_report", "value": 72}])
+	r := ir.compliance_report with input as inp
+	_failing(r) == {"IR-6"}
+	contains(concat("", r.violations), "72 hours")
+}
+
+test_val_ir6_not_reported_to_authorities_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/reporting/reported_to_authorities", "value": false}])
+	_failing(ir.compliance_report) == {"IR-6"} with input as inp
+}
+
+test_val_ir6_odp_zero_is_evidence_missing if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/reporting/odp/max_hours_to_report", "value": 0}])
+	r := ir.compliance_report with input as inp
+	_failing(r) == {"IR-6"}
+	contains(concat("", r.violations), "evidence missing")
+}
+
+test_val_ir8_review_overdue_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/plan/review/days_since_last", "value": 400}])
+	_failing(ir.compliance_report) == {"IR-8"} with input as inp
+}
+
+test_val_ir8_not_distributed_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/ir_controls/plan/distributed", "value": false}])
+	_failing(ir.compliance_report) == {"IR-8"} with input as inp
 }

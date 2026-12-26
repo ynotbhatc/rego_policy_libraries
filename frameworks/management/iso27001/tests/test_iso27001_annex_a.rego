@@ -799,7 +799,9 @@ test_annex_a_has_93_controls if {
 	count(iso27001.annex_a) == 93
 	r := iso27001.compliance_report with input as {}
 	r.total_controls == 93
-	r.standard_total == 93
+	r.annex_a_total == 93
+	r.standard_total == 100 # 93 Annex A controls + the 7 ISMS clauses 4-10 (not evaluated)
+	r.assessed_controls == 93
 }
 
 test_annex_a_theme_counts_37_8_14_34 if {
@@ -899,7 +901,7 @@ test_fact_checks_keep_2013_ids if {
 
 test_empty_input_fails_closed if {
 	r := iso27001.compliance_report with input as {}
-	r.compliant == false
+	r.annex_a_compliant == false
 	_has(r, "FAIL-CLOSED")
 	r.controls_satisfied < 93
 	not iso27001.compliant with input as {}
@@ -907,13 +909,13 @@ test_empty_input_fails_closed if {
 
 test_non_object_attestations_fail_closed if {
 	r := iso27001.compliance_report with input as object.union(_facts, {"iso27001": {"annex_a": ["A.5.1"]}})
-	r.compliant == false
+	r.annex_a_compliant == false
 	_has(r, "FAIL-CLOSED")
 }
 
 test_full_green_input_is_compliant if {
 	r := iso27001.compliance_report with input as _green
-	r.compliant == true
+	r.annex_a_compliant == true
 	r.violation_count == 0
 	r.controls_satisfied == 93
 	r.themes_passing == 4
@@ -921,14 +923,14 @@ test_full_green_input_is_compliant if {
 		t.gaps == []
 	}
 	a := iso27001.iso27001_assessment with input as _green
-	a.compliant == true
+	a.technical_domains_compliant == true
 	a.annex_a_controls == {"organizational_controls": 37, "people_controls": 8, "physical_controls": 14, "technological_controls": 34}
 }
 
 test_one_attested_control_false_is_named if {
 	inp := json.patch(_green, [{"op": "replace", "path": "/iso27001/annex_a/A.7.4", "value": false}])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.violation_count == 1
 	_has(r, "A.7.4 Physical security monitoring (Physical): not attested")
 	r.themes.Physical.gaps == ["A.7.4"]
@@ -938,7 +940,7 @@ test_one_attested_control_false_is_named if {
 test_one_fact_check_false_is_named if {
 	inp := json.patch(_green, [{"op": "replace", "path": "/source_code/version_control", "value": false}])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.violation_count == 1
 	_has(r, "A.8.4 Access to source code: fact check failed — data.iso27001.access_control.source_code_access_control (2013 A.9.4.5)")
 	r.annex_a["A.8.4"].basis == "facts"
@@ -947,7 +949,7 @@ test_one_fact_check_false_is_named if {
 
 test_attestations_alone_satisfy_only_attested_controls if {
 	r := iso27001.compliance_report with input as {"iso27001": {"annex_a": _all}}
-	r.compliant == false
+	r.annex_a_compliant == false
 	not _has(r, "FAIL-CLOSED")
 
 	# A.8.30 (outsourced development) needs an explicit outsourced_development.used == false fact (a missing fact is not evidence), so it is not satisfied here
@@ -956,7 +958,7 @@ test_attestations_alone_satisfy_only_attested_controls if {
 
 test_facts_alone_fail_closed if {
 	r := iso27001.compliance_report with input as _facts
-	r.compliant == false
+	r.annex_a_compliant == false
 	_has(r, "FAIL-CLOSED")
 	r.controls_satisfied == 35
 }
@@ -972,14 +974,14 @@ test_attesting_a_fact_evaluated_control_does_not_decide_it if {
 test_unknown_id_is_a_violation if {
 	inp := json.patch(_green, [{"op": "add", "path": "/iso27001/annex_a/A.5.38", "value": true}])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 	_has(r, "unknown Annex A control id A.5.38")
 }
 
 test_27002_number_as_attestation_key_is_unknown if {
 	inp := json.patch(_green, [{"op": "add", "path": "/iso27001/annex_a/5.1", "value": true}])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 	_has(r, "unknown Annex A control id 5.1")
 }
 
@@ -989,7 +991,7 @@ test_2013_era_ids_are_violations if {
 		{"op": "add", "path": "/iso27001/annex_a/A.12", "value": true},
 	])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.violation_count == 2
 	_has(r, "A.9.1.1 is an ISO/IEC 27001:2013 Annex A id")
 	_has(r, "A.12 is an ISO/IEC 27001:2013 Annex A id")
@@ -999,7 +1001,7 @@ test_2013_era_ids_are_violations if {
 test_semrev_outsourced_development_missing_fact_is_not_satisfied if {
 	inp := json.remove(_green, ["/outsourced_development"])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.annex_a["A.8.30"].satisfied == false
 }
 
@@ -1008,7 +1010,7 @@ test_semrev_weak_algorithm_spellings_fail if {
 	some alg in ["SHA-1", "sha1", "TLSv1.0", "3des", "Md5", "SSLv3"]
 	inp := json.patch(_green, [{"op": "replace", "path": "/cryptography/algorithms_in_use", "value": [alg]}])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.annex_a["A.8.24"].satisfied == false
 	d := data.iso27001.cryptography.compliance_details with input as inp
 	d.advisory.weak_algorithms_disabled == false
@@ -1030,7 +1032,7 @@ test_semrev_weak_tls_labels_are_advisory_for_a824 if {
 test_semrev_public_services_weak_tls_label_fails if {
 	inp := json.patch(_green, [{"op": "replace", "path": "/public_services/encryption/minimum_tls_version", "value": "SSLv3"}])
 	r := iso27001.compliance_report with input as inp
-	r.compliant == false
+	r.annex_a_compliant == false
 }
 
 # Audit 2026-11-17 finding 8: post-quantum planning is not an A.8.24 condition.
@@ -1039,7 +1041,7 @@ test_a824_passes_without_post_quantum_plan if {
 	r := iso27001.compliance_report with input as inp
 	r.annex_a["A.8.24"].satisfied == true
 	r.annex_a["A.8.24"].fact_checks_failed == []
-	r.compliant == true
+	r.annex_a_compliant == true
 }
 
 test_post_quantum_plan_is_advisory_only if {
@@ -1114,7 +1116,7 @@ test_a824_algorithm_not_on_the_organisations_list_fails if {
 test_org_defined_values_replace_library_limits if {
 	short := json.patch(_green, [{"op": "replace", "path": "/iso27001/org_defined/password_min_length", "value": 16}])
 	r := iso27001.compliance_report with input as short
-	r.compliant == false
+	r.annex_a_compliant == false
 	looser := json.patch(_green, [
 		{"op": "replace", "path": "/logon/session_timeout_minutes", "value": 60},
 		{"op": "replace", "path": "/iso27001/org_defined/session_timeout_minutes", "value": 60},
@@ -1133,7 +1135,7 @@ test_org_defined_values_replace_library_limits if {
 
 test_a833_production_data_used_must_be_stated if {
 	r := iso27001.compliance_report with input as json.remove(_green, ["/test_data/production_data_used"])
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.annex_a["A.8.33"].satisfied == false
 	"system_acquisition_maintenance.data_protection_control" in r.annex_a["A.8.33"].fact_checks_failed
 }
@@ -1144,7 +1146,7 @@ test_a833_production_data_used_wrong_type_or_null_fails if {
 		not data.iso27001.system_acquisition_maintenance.data_protection_control with input as inp
 	}
 	r := iso27001.compliance_report with input as json.patch(_green, [{"op": "replace", "path": "/test_data/production_data_used", "value": "false"}])
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.annex_a["A.8.33"].satisfied == false
 }
 
@@ -1193,7 +1195,7 @@ test_every_attested_id_rejects_non_boolean if {
 	count(_att_ids) > 0
 	every bad in ["true", null] {
 		r := iso27001.compliance_report with input as json.patch(_green, [{"op": "add", "path": ["iso27001", "annex_a", x], "value": bad} | some x in _att_ids])
-		r.compliant == false
+		r.annex_a_compliant == false
 		every id in _att_ids {
 			some v in r.violations
 			contains(v, sprintf("%v ", [id]))
@@ -1204,7 +1206,7 @@ test_every_attested_id_rejects_non_boolean if {
 
 test_every_attested_id_missing_is_named if {
 	r := iso27001.compliance_report with input as json.remove(_green, [["iso27001", "annex_a", id] | some id in _att_ids])
-	r.compliant == false
+	r.annex_a_compliant == false
 	every id in _att_ids {
 		some v in r.violations
 		contains(v, sprintf("%v ", [id]))
@@ -1214,7 +1216,7 @@ test_every_attested_id_missing_is_named if {
 
 test_every_attested_id_false_is_a_plain_finding if {
 	r := iso27001.compliance_report with input as json.patch(_green, [{"op": "add", "path": ["iso27001", "annex_a", x], "value": false} | some x in _att_ids])
-	r.compliant == false
+	r.annex_a_compliant == false
 	count([v | some v in r.violations; contains(v, "[evidence")]) == 0
 	every id in _att_ids {
 		some v in r.violations
@@ -1225,7 +1227,7 @@ test_every_attested_id_false_is_a_plain_finding if {
 test_one_non_boolean_attestation_alone_fails if {
 	some id in _att_ids
 	r := iso27001.compliance_report with input as json.patch(_green, [{"op": "add", "path": ["iso27001", "annex_a", x], "value": "true"} | some x in {id}])
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.violation_count == 1
 }
 
@@ -1233,22 +1235,88 @@ test_non_boolean_attestation_on_a_fact_id_is_reported if {
 	count(_fact_att_ids) > 0
 	every bad in ["true", null] {
 		r := iso27001.compliance_report with input as json.patch(_green, [{"op": "add", "path": ["iso27001", "annex_a", x], "value": bad} | some x in _fact_att_ids])
-		r.compliant == false
+		r.annex_a_compliant == false
 		every id in _fact_att_ids {
 			some v in r.violations
 			contains(v, sprintf("attestation for %v is not a boolean", [id]))
 		}
 	}
 	ok := iso27001.compliance_report with input as json.patch(_green, [{"op": "add", "path": ["iso27001", "annex_a", x], "value": false} | some x in _fact_att_ids])
-	ok.compliant == true
+	ok.annex_a_compliant == true
 }
 
 test_report_with_every_fact_as_a_string_fails_every_fact_control if {
 	paths := [p | walk(_green, [p, v]); is_boolean(v); p[0] != "iso27001"]
 	count(paths) > 300
 	r := iso27001.compliance_report with input as json.patch(_green, [{"op": "replace", "path": p, "value": "true"} | some p in paths])
-	r.compliant == false
+	r.annex_a_compliant == false
 	every id, _ in iso27001.fact_checks {
 		r.annex_a[id].satisfied == false
 	}
+}
+
+# --- Validation 2026-12-25: clauses 4-10 not assessed (decision 1); Statement of Applicability ---------------
+
+test_val_green_annex_a_is_not_compliant_with_the_standard if {
+	r := iso27001.compliance_report with input as _green
+	r.compliant == false
+	r.annex_a_compliant == true
+	r.assessed_controls_compliant == true
+	r.clauses_not_evaluated == ["4", "5", "6", "7", "8", "9", "10"]
+	contains(r.scope_note, "clauses 4 to 10")
+	a := iso27001.iso27001_assessment with input as _green
+	a.compliant == false
+	a.technical_domains_compliant == true
+	m := data.iso27001.main.compliance_report with input as _green
+	m.compliant == false
+	m.failed_controls == 0
+	m.passed_controls == 93
+}
+
+test_val_soa_exclusion_with_justification if {
+	inp := json.patch(_green, [
+		{"op": "remove", "path": "/iso27001/annex_a/A.7.4"},
+		{"op": "add", "path": "/iso27001/not_applicable", "value": {"A.7.4": "No physical premises: fully remote organisation, cloud-hosted"}},
+	])
+	r := iso27001.compliance_report with input as inp
+	r.annex_a_compliant == true
+	r.not_applicable_controls == 1
+	r.passed_controls == 92
+	r.failed_controls == 0
+	r.annex_a["A.7.4"].not_applicable == true
+	m := data.iso27001.main.compliance_report with input as inp
+	m.not_applicable_controls == 1
+	(m.passed_controls + m.failed_controls) + m.not_applicable_controls == m.total_controls
+}
+
+test_val_soa_without_justification_is_not_applied if {
+	every reason in ["", "   ", null, true] {
+		inp := json.patch(_green, [
+			{"op": "remove", "path": "/iso27001/annex_a/A.7.4"},
+			{"op": "add", "path": "/iso27001/not_applicable", "value": {"A.7.4": reason}},
+		])
+		r := iso27001.compliance_report with input as inp
+		r.annex_a_compliant == false
+		r.not_applicable_controls == 0
+	}
+}
+
+test_val_soa_unknown_or_conflicting_entry_is_a_finding if {
+	unknown := json.patch(_green, [{"op": "add", "path": "/iso27001/not_applicable", "value": {"A.9.9": "x"}}])
+	r := iso27001.compliance_report with input as unknown
+	r.annex_a_compliant == false
+	_has(r, "not an ISO/IEC 27001:2022 Annex A control id")
+	both := json.patch(_green, [{"op": "add", "path": "/iso27001/not_applicable", "value": {"A.7.4": "remote"}}])
+	b := iso27001.compliance_report with input as both
+	b.annex_a_compliant == false
+	_has(b, "both attested")
+	notobj := json.patch(_green, [{"op": "add", "path": "/iso27001/not_applicable", "value": ["A.7.4"]}])
+	n := iso27001.compliance_report with input as notobj
+	n.annex_a_compliant == false
+}
+
+test_val_crypto_report_states_algorithm_basis if {
+	r := data.iso27001.cryptography.compliance_report with input as _green
+	contains(r.algorithm_basis, "approved-algorithm list")
+	contains(r.algorithm_basis, "weak_algorithms_disabled")
 }

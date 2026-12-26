@@ -2946,6 +2946,9 @@
       }
      }
     },
+    "not_applicable": {
+     "description": "Read in iso27001_policy.rego."
+    },
     "org_defined": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -6242,6 +6245,7 @@
   "iso27001.annex_a[\"A.8.7\"]",
   "iso27001.annex_a[\"A.8.8\"]",
   "iso27001.annex_a[\"A.8.9\"]",
+  "iso27001.not_applicable",
   "iso27001.org_defined",
   "iso27001.org_defined.access_review_interval_days",
   "iso27001.org_defined.antivirus_max_signature_age_days",

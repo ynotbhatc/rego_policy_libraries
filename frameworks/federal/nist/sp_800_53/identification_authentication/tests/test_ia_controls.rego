@@ -12,7 +12,8 @@ _ids(r) := {trim_prefix(split(v, ":")[0], "NIST ") | some v in r.violations}
 _finding(r, id) := [v | some v in r.violations; startswith(v, concat("", ["NIST ", id, ":"]))]
 
 _pass := {"ia_controls": {
-	"policy": {"documented": true},
+	"policy": {"documented": true, "official_designated": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
+	"procedures": {"documented": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
 	"user_id_auth": {
 		"uniquely_identified": true,
 		"mfa_for_privileged": true,
@@ -121,7 +122,7 @@ test_original_rule_false_keeps_original_text if {
 	fx := object.union(_pass, {"ia_controls": {"policy": {"documented": false}}})
 	r := ia.compliance_report with input as fx
 	_ids(r) == {"IA-1"}
-	r.violations == {"NIST IA-1: Identification and authentication policy not documented"}
+	r.violations == {"NIST IA-1: Identification and authentication policy not documented (input.ia_controls.policy.documented is not true)"}
 }
 
 test_original_rule_absent_is_evidence_missing if {
@@ -634,4 +635,27 @@ test_ia13_missing_is_evidence_missing if {
 	r := ia.compliance_report with input as fx
 	_ids(r) == {"IA-13"}
 	contains(concat("", r.violations), "evidence missing")
+}
+
+# --- Validation 2026-12-25: IA-1 needs procedures, an official and both reviews ------------------------------
+
+test_val_ia1_policy_documented_alone_fails if {
+	r := ia.compliance_report with input as {"ia_controls": {"policy": {"documented": true}}}
+	f := _finding(r, "IA-1")
+	count(f) == 1
+	contains(f[0], "procedures.documented")
+	contains(f[0], "policy.official_designated")
+	contains(f[0], "procedures.review.days_since_last")
+}
+
+test_val_ia1_overdue_procedures_review_fails if {
+	fx := json.patch(_pass, [{"op": "replace", "path": "/ia_controls/procedures/review/days_since_last", "value": 400}])
+	r := ia.compliance_report with input as fx
+	_ids(r) == {"IA-1"}
+	contains(concat("", r.violations), "procedures last reviewed 400 days ago")
+}
+
+test_val_ia1_complete_passes if {
+	r := ia.compliance_report with input as _pass
+	count(_finding(r, "IA-1")) == 0
 }

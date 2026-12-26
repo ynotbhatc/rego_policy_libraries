@@ -8,6 +8,84 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: NIST 800-53 -1 controls and ODP periods, SSDF task keys, ISO 27001 and COBIT partial coverage (validation 2026-12-25, mediums: federal and management)
+
+**Facts no longer read** (callers lose them silently; send the replacement):
+
+| Retired fact | Replaced by |
+|---|---|
+| `au_controls.review_and_analysis.regular` | `review_and_analysis.days_since_last` + `.odp.frequency_days`, `.findings_reported` (AU-6) |
+| `ir_controls.reporting.timely` | `reporting.max_hours_to_report` + `.odp.max_hours_to_report`, `.reported_to_authorities` (IR-6) |
+| `sc_controls.network_disconnect.timeout_configured` | `network_disconnect.inactivity_seconds` + `.odp.max_inactivity_seconds` (SC-10) |
+| `sc_controls.secure_dns.dnssec_enforced` | `secure_dns.authoritative_signed`, `.chain_of_trust_indicated` (SC-20); `secure_dns.resolver_validates` (SC-21) |
+| `toolchain.security_integrated` (SSDF PO.3.2) | `toolchain.tools_securely_operated` |
+| `build.integrity_verified` (SSDF PW.6.2) | `build.tool_configurations_approved` |
+
+**What callers must send now (new required facts):**
+
+- **AU-1, CM-1, IA-1, IR-1** (the MA-1 shape; `policy.documented` stays): `procedures.documented`,
+  `policy.official_designated`, `policy.review.{days_since_last, odp.frequency_days}`,
+  `procedures.review.{days_since_last, odp.frequency_days}` under `input.<family>_controls`.
+- **AU-2(e):** `au_controls.event_logging.review.{days_since_last, odp.frequency_days}`. **AU-8(b):**
+  `au_controls.time_stamps.granularity_ms` + `.odp.granularity_ms`.
+- **CM-2:** `cm_controls.baseline_config.updated_on_install_or_upgrade`, `baseline_config.review.{days_since_last,
+  odp.frequency_days}`. **CM-6:** `configuration_settings.implemented`, `.deviations_approved`, `.changes_monitored`
+  (the message no longer says "documented or applied" for a documented-only setting). **CM-11:**
+  `user_installed_software.monitoring.{days_since_last, odp.frequency_days}`.
+- **IR-2** (the CP-3 shape): `ir_controls.training.training_on_system_changes`, `training.max_days_to_initial_training` +
+  `training.odp.initial_training_days`, `training.content_update.{days_since_last, odp.frequency_days}` (the refresher
+  pair `training.days_since_last` + `training.odp.frequency_days` is unchanged). **IR-8:** `plan.distributed`,
+  `plan.review.{days_since_last, odp.frequency_days}`.
+- **SC-28(1):** `sc_controls.protection_of_info_at_rest.cryptographic_integrity` (disclosure AND modification).
+  **SC-45(1):** `time_synchronization.max_offset_ms` + `.odp.max_offset_ms`.
+- **RA-3:** `ra_controls.risk_assessment.integrated_with_organizational_risk`, `.update_on_significant_change`.
+  **RA-5:** `vulnerability_scanning.scan_on_new_vulnerability`.
+- **SSDF:** `vulnerability_management.code_reviewed_for_vulnerabilities` (RV.1.2). RV.1.3 now needs both
+  `disclosure_program` and `response_process`. PO.1.2 reads `organization.requirements_maintained`, PO.1.3
+  `organization.third_party_requirements_communicated` (the two checks were attached to each other's ids).
+- **CISA CPG 2.0:** `cpg.protect.mfa_all_it_accounts` (3.F: all IT accounts, not remote access alone),
+  `cpg.identify.other_assets_inventoried` (2.A: data, systems, facilities, personnel),
+  `cpg.identify.vulnerability_management_program` (2.B).
+
+**Partial coverage (decision 1). Stored scores fall:**
+
+- **ISO/IEC 27001:2022:** `compliance_report.compliant`, `overall_compliant`, `iso27001.main.compliance_report.compliant`
+  and `iso27001_assessment.compliant` are false: the ISMS clauses 4 to 10 are not evaluated. The Annex A verdict moves to
+  `annex_a_compliant` / `assessed_controls_compliant` (`technical_domains_compliant` on `iso27001_assessment`). The
+  report adds `clauses_not_evaluated`, `scope_note`, `assessed_controls`, `not_applicable_controls`, `not_applicable`.
+  **Statement of Applicability:** optional `input.iso27001.not_applicable` = `{"A.x.y": "<justification>"}` excludes a
+  control (clause 6.1.3 d); an entry without a justification, with an unknown id, or also attested true is an
+  input-contract finding and is not applied. The cryptography report states its `algorithm_basis` (A.8.24 is judged on
+  the organisation's approved list; the library's weak list stays advisory).
+- **COBIT 2019:** `compliant` is false (18 of the 40 governance and management objectives are attested);
+  `assessed_controls_compliant`, `assessed_controls` 18, `standard_total` 40 and `objectives_not_assessed` are added.
+
+**Other changes:**
+
+- **NIST SP 800-172 Rev 3:** optional `input.nist_sp_800_172.selected_requirements` (active requirement ids such as
+  `03.01.08E`): statements of requirements not selected are `not_applicable_controls`; an empty, malformed or unknown
+  selection is an input-contract finding and the full set stays in scope. `input_contract_findings` counts findings
+  that name no statement. The report adds `scope`, `selected_requirements`, `assessed_controls`, `standard_total`.
+- **CJIS:** the report names the layout it checks (`edition`: v5.9.x areas 5.1 to 5.13) and says v6.0 is not modelled
+  (`edition_note`).
+- **CISA CPG 6.A** carries its published title, "Incident Planning and Preparedness". **CISA SSDAF:** a CEO or designee
+  signature needs a non-blank name and date.
+- **Technical debt:** ISO 27001 findings as the iso27001 module writes them ("ISO/IEC 27001:2022 A.8.24 ...") are keyed
+  to the 2022 themes A.5-A.8; the 2013 groups A.9-A.18 are no longer catalogue keys.
+- **HITRUST-style module:** title and report no longer name a HITRUST CSF version (`version` null,
+  `written_with_reference_to`); HC-12.c no longer calls 6-year log retention a HIPAA requirement; HC-17.a/b state that
+  HIPAA treats encryption as addressable.
+- **Essential Eight:** optional `input.essential_eight.target_level` (1-3) and `target_level_met`; `compliant_note`
+  says `compliant` means Maturity Level Three.
+- **UK Cyber Essentials:** UA-6 is password quality (MFA, 12 characters, or 8 with a deny list); brute-force protection
+  is the new UA-8 (MFA, throttling, or lockout after at most 10 attempts). MW-2 and MW-3 apply where anti-malware is
+  the mechanism used (as MW-4 does for allow-listing). Callers attest `UA-8`.
+- **METI CSM:** D6-03 cites NIST CSF `PR.PT-1` (was the non-existent `RP.PT-1`).
+- **BSI C5:2026:** source pinned to the cover version 1.0.2 (sha256 09c1a491..., 228 pages); criteria unchanged.
+- **TISAX:** optional `input.tisax.org_defined["<fact>"]` replaces the library default limit of a numeric fact
+  (idle timeout, password length, TLS version, signature/scan/test/backup ages); `limits` lists each limit and its
+  source. A value that is not a number above zero never passes.
+
 ### Changed — read first: partial-coverage reports and applicability gates in the other frameworks, governance and privacy modules (validation 2026-12-25)
 
 - **Reports on partial coverage (decision 1).** These reports are compliant only when the whole standard is assessed,

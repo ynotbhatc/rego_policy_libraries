@@ -30,7 +30,7 @@ package nist_ssdf.po
 #   input.organization.management_commitment
 #   input.organization.security_criteria_defined
 #   input.toolchain.specified
-#   input.toolchain.security_integrated
+#   input.toolchain.tools_securely_operated   (PO.3.2; toolchain.security_integrated is no longer read)
 #   input.toolchain.artifacts_collected
 #   input.toolchain.security_check_data_collected
 #   input.environments.separated
@@ -48,17 +48,21 @@ controls_evaluated := 13
 
 violations contains msg if {
 	not input.organization.security_requirements_defined == true
-	msg := "PO.1.1: Security requirements for software development are not defined and documented"
+	msg := "PO.1.1: Security requirements for the organization's software development infrastructures and processes are not identified and documented (input.organization.security_requirements_defined)"
 }
 
-violations contains msg if {
-	not input.organization.third_party_requirements_communicated == true
-	msg := "PO.1.2: Security requirements are not communicated to third-party suppliers/developers"
-}
-
+# SP 800-218 v1.1 PO.1.2: "Identify and document all security requirements for organization-developed software to
+# meet, and maintain the requirements over time."
 violations contains msg if {
 	not input.organization.requirements_maintained == true
-	msg := "PO.1.3: Software security requirements are not maintained/reviewed over time"
+	msg := "PO.1.2: Security requirements for organization-developed software are not identified, documented and maintained over time (input.organization.requirements_maintained)"
+}
+
+# PO.1.3: "Communicate requirements to all third parties who will provide commercial software components to the
+# organization for reuse by the organization's own software."
+violations contains msg if {
+	not input.organization.third_party_requirements_communicated == true
+	msg := "PO.1.3: Security requirements are not communicated to the third parties that provide commercial software components (input.organization.third_party_requirements_communicated)"
 }
 
 # ── PO.2  Implement Roles and Responsibilities ────────────────────────────────
@@ -86,8 +90,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not input.toolchain.security_integrated == true
-	msg := "PO.3.2: Security is not integrated into the development toolchain (SAST/SCA/signing)"
+	not input.toolchain.tools_securely_operated == true
+	msg := "PO.3.2: Recommended security practices are not followed to deploy, operate and maintain the tools and toolchains (input.toolchain.tools_securely_operated)"
 }
 
 violations contains msg if {

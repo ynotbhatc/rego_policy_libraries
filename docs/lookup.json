@@ -4194,7 +4194,7 @@
   },
   {
    "key": "hitrust",
-   "title": "HITRUST Common Security Framework (CSF) v11.3.0",
+   "title": "HIPAA-oriented healthcare checks (HITRUST-style) \u2014 not an assessment against the HITRUST CSF",
    "internal": false,
    "standards": [
     {

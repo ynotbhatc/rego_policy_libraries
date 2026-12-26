@@ -143,3 +143,54 @@ test_malformed_containers if {
 	count({m | some m in v; contains(m, "must be an object")}) == 2
 	count(v) == 139
 }
+
+# --- Validation 2026-12-25: agency-selected requirements, input-contract findings counted apart ----------------
+
+_sel_stmts := {id: true | some id, s in main.statements; s.requirement == "03.01.08E"}
+
+_sel_dets := {d: true | some id, s in main.statements; s.requirement == "03.01.08E"; some d in s.determinations}
+
+test_val_selected_set_met_is_compliant if {
+	r := main.compliance_report with input as {"nist_sp_800_172": {"requirements": _sel_stmts, "determinations": _sel_dets, "selected_requirements": ["03.01.08E"]}}
+	r.compliant == true
+	r.scope == "selected"
+	r.selected_requirements == ["03.01.08E"]
+	r.assessed_controls == 137
+	r.standard_total == 137
+	r.not_applicable_controls == 137 - count(_sel_stmts)
+	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
+	r.failed_controls == 0
+}
+
+test_val_selected_set_unmet_fails_only_selected if {
+	r := main.compliance_report with input as {"nist_sp_800_172": {"requirements": {}, "determinations": {}, "selected_requirements": ["03.01.08E"]}}
+	r.compliant == false
+	r.failed_controls == count(_sel_stmts)
+	count(r.violations) == count(_sel_stmts)
+}
+
+test_val_without_selection_full_set_is_checked if {
+	r := main.compliance_report with input as {"nist_sp_800_172": {"requirements": _sel_stmts, "determinations": _sel_dets}}
+	r.compliant == false
+	r.scope == "full"
+	r.not_applicable_controls == 0
+	r.selected_requirements == null
+}
+
+test_val_invalid_selection_fails_closed if {
+	every bad in [[], "03.01.08E", ["03.99.99E"], ["03.01.03E"], [null]] {
+		r := main.compliance_report with input as {"nist_sp_800_172": {"requirements": _stmts, "determinations": _dets, "selected_requirements": bad}}
+		r.compliant == false
+		r.scope == "full"
+		r.not_applicable_controls == 0
+		r.input_contract_findings == 1
+	}
+}
+
+test_val_unknown_id_counted_as_input_contract_finding if {
+	r := main.compliance_report with input as {"nist_sp_800_172": {"requirements": object.union(_stmts, {"ES-99.99": true}), "determinations": _dets}}
+	r.compliant == false
+	r.statements_satisfied == 137
+	r.input_contract_findings == 1
+	r.failed_controls == 1
+}

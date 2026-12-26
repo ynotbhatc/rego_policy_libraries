@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [technical-debt]
 #   coverage:
-#     checks: 172
-#     cited: 172
+#     checks: 162
+#     cited: 162
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package technical_debt.scoring
 
 import rego.v1
@@ -137,22 +137,14 @@ effort_catalog := {
 		"_default": {"hours": 4.0, "category": "compliance", "complexity": "moderate", "severity": "MEDIUM"},
 	},
 	# ── ISO 27001 ─────────────────────────────────────────────────────────────
-	# Keyed by annex section "A.9", "A.10", etc.
+	# Keyed by the ISO/IEC 27001:2022 Annex A theme: A.5 organizational, A.6 people, A.7 physical, A.8 technological
+	# (ISO/IEC 27002:2022 clauses 5-8). The 2013 groups A.9-A.18 are not themes of the 2022 edition (the iso27001
+	# module rejects 2013 ids), so they are not keys; a finding that names none of the four falls to _default.
 	"iso27001": {
 		"A.5": {"hours": 8.0, "category": "compliance", "complexity": "moderate", "severity": "HIGH"},
 		"A.6": {"hours": 6.0, "category": "compliance", "complexity": "moderate", "severity": "MEDIUM"},
-		"A.7": {"hours": 8.0, "category": "security", "complexity": "moderate", "severity": "HIGH"},
-		"A.8": {"hours": 4.0, "category": "security", "complexity": "moderate", "severity": "HIGH"},
-		"A.9": {"hours": 6.0, "category": "security", "complexity": "moderate", "severity": "CRITICAL"},
-		"A.10": {"hours": 8.0, "category": "security", "complexity": "complex", "severity": "HIGH"},
-		"A.11": {"hours": 12.0, "category": "security", "complexity": "complex", "severity": "HIGH"},
-		"A.12": {"hours": 4.0, "category": "operational", "complexity": "moderate", "severity": "HIGH"},
-		"A.13": {"hours": 6.0, "category": "security", "complexity": "moderate", "severity": "HIGH"},
-		"A.14": {"hours": 8.0, "category": "operational", "complexity": "moderate", "severity": "HIGH"},
-		"A.15": {"hours": 8.0, "category": "compliance", "complexity": "moderate", "severity": "HIGH"},
-		"A.16": {"hours": 6.0, "category": "compliance", "complexity": "moderate", "severity": "HIGH"},
-		"A.17": {"hours": 8.0, "category": "operational", "complexity": "moderate", "severity": "HIGH"},
-		"A.18": {"hours": 6.0, "category": "compliance", "complexity": "moderate", "severity": "HIGH"},
+		"A.7": {"hours": 12.0, "category": "security", "complexity": "complex", "severity": "HIGH"},
+		"A.8": {"hours": 6.0, "category": "security", "complexity": "moderate", "severity": "HIGH"},
 		"_default": {"hours": 6.0, "category": "compliance", "complexity": "moderate", "severity": "MEDIUM"},
 	},
 	# ── NCSC CAF ──────────────────────────────────────────────────────────────
@@ -490,13 +482,14 @@ _nist_key(violation) := key if {
 	key := family
 }
 
-# ISO 27001: "A.9.1.1: ..." → "A.9"
+# ISO 27001: the first Annex A control id in the finding gives the theme. The iso27001 module writes
+# "ISO/IEC 27001:2022 A.8.24 Use of cryptography: ..." → "A.8"; a bare "A.5.15: ..." → "A.5".
 _iso_key(violation) := key if {
 	is_string(violation)
-	startswith(violation, "A.")
-	parts := split(violation, ".")
-	count(parts) >= 2
-	key := concat(".", [parts[0], parts[1]])
+	ids := regex.find_n(`(^|[^0-9A-Za-z.])A\.[0-9]+\.[0-9]+`, violation, 1)
+	count(ids) == 1
+	m := regex.find_n(`A\.[0-9]+`, ids[0], 1)
+	key := m[0]
 }
 
 # NCSC CAF: "B2.a: ..." or "C1.b achieved/not_achieved" → "B"

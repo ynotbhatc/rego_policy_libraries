@@ -31,7 +31,7 @@ package nist_ssdf.pw
 #   input.dependencies.vulnerability_scanned
 #   input.coding.secure_coding_standards
 #   input.build.hardening_flags
-#   input.build.integrity_verified
+#   input.build.tool_configurations_approved   (PW.6.2; build.integrity_verified is no longer read)
 #   input.code_review.peer_review_required
 #   input.sast.enabled
 #   input.testing.security_testing_planned
@@ -109,8 +109,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not input.build.integrity_verified == true
-	msg := "PW.6.2: Build process integrity is not verified (reproducible/attested builds)"
+	not input.build.tool_configurations_approved == true
+	msg := "PW.6.2: The compiler, interpreter and build tool features to use and their configurations are not determined, approved and used (input.build.tool_configurations_approved)"
 }
 
 # ── PW.7  Review and/or Analyze Human-Readable Code ───────────────────────────

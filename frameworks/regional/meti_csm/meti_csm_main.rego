@@ -100,7 +100,7 @@ items := {
 	"D5-10": {"g": "D5", "csf": ["PR.AT-1"], "text": "Cybersecurity education and exercises are conducted for employees"},
 	"D6-01": {"g": "D6", "csf": ["ID.RM-1", "ID.RM-2", "ID.RM-3"], "text": "KPIs for cybersecurity operations management are defined"},
 	"D6-02": {"g": "D6", "csf": ["ID.GV"], "text": "Management regularly receives reports on the implementation status of cybersecurity measures, discusses them and gives directions"},
-	"D6-03": {"g": "D6", "csf": ["PR.IP-7", "RP.PT-1"], "text": "Cybersecurity audits are conducted and measures are reviewed in a timely manner based on the results"},
+	"D6-03": {"g": "D6", "csf": ["PR.IP-7", "PR.PT-1"], "text": "Cybersecurity audits are conducted and measures are reviewed in a timely manner based on the results"},
 	"D6-04": {"g": "D6", "csf": ["ID.SC", "RS.CO-3", "RS.CO-4", "RS.CO-5"], "text": "There is communication with stakeholders about the state of action against cybersecurity risks"},
 	"D7-01": {"g": "D7", "csf": ["PR.IP-9", "RS.RP-1", "RS.IM-1", "RS.IM-2", "RS.AN-4"], "text": "An incident response plan that considers the entire supply chain is developed"},
 	"D7-02": {"g": "D7", "csf": ["RS.CO-1"], "text": "A dedicated incident response team (CSIRT etc.) is established and maintained"},

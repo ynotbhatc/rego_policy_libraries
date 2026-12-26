@@ -332,3 +332,36 @@ test_part_results_counts if {
 	p.prototype_protection.attestation_based == 20
 	p.data_protection.attestation_based == 12
 }
+
+# --- Validation 2026-12-25: numeric limits are the organisation's when it states them --------------------------
+
+_idle(v) := json.patch(_good, [{"op": "replace", "path": "/tisax/evidence/authentication/session_idle_timeout_minutes", "value": v}])
+
+test_val_library_default_limit_still_applies if {
+	r := data.tisax.main.compliance_report with input as _idle(480)
+	_status_in(r, "4.1.2") == "fail"
+	r.limits["authentication.session_idle_timeout_minutes"] == {"control": "4.1.2", "test": "max", "limit": 15, "source": "library default"}
+}
+
+test_val_org_defined_limit_replaces_the_default if {
+	inp := object.union(_idle(480), {"tisax": {"org_defined": {"authentication.session_idle_timeout_minutes": 480}}})
+	r := data.tisax.main.compliance_report with input as inp
+	_status_in(r, "4.1.2") == "pass"
+	r.limits["authentication.session_idle_timeout_minutes"].source == "organisation"
+	r.compliant == true
+}
+
+test_val_org_defined_limit_is_still_enforced if {
+	inp := object.union(_idle(600), {"tisax": {"org_defined": {"authentication.session_idle_timeout_minutes": 480}}})
+	r := data.tisax.main.compliance_report with input as inp
+	_status_in(r, "4.1.2") == "fail"
+}
+
+test_val_bad_org_defined_limit_never_passes if {
+	every bad in [0, -1, "480", null, true] {
+		inp := object.union(_good, {"tisax": {"org_defined": {"accounts.password_min_length": bad}}})
+		r := data.tisax.main.compliance_report with input as inp
+		_status_in(r, "4.1.3") != "pass"
+		r.compliant == false
+	}
+}

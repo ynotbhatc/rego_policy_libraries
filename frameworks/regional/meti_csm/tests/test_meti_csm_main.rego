@@ -66,3 +66,13 @@ test_group_report_lists_gaps if {
 	r.groups.D7.gaps == ["D7-02", "D7-04"]
 	r.violation_count == 2
 }
+
+# Validation 2026-12-25: every CSF reference is a NIST CSF 1.1 function prefix (ID, PR, DE, RS, RC); "RP" is none.
+test_val_csf_references_use_csf_functions if {
+	every _, it in data.meti_csm.main.items {
+		every ref in it.csf {
+			split(ref, ".")[0] in {"ID", "PR", "DE", "RS", "RC"}
+		}
+	}
+	"PR.PT-1" in data.meti_csm.main.items["D6-03"].csf
+}

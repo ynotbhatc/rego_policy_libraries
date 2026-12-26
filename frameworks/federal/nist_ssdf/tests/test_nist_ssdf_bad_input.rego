@@ -37,7 +37,7 @@ test_fixture_passes if {
 	report := main.compliance_report with input as ok
 	report.compliant == true
 	report.compliance_percentage == 100
-	count(_bool_paths) == 47
+	count(_bool_paths) == 48
 }
 
 test_empty_input_fails_every_control if {

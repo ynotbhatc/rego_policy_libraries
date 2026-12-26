@@ -39,3 +39,21 @@ test_compliance_report_populated if {
 	report.violation_count == count(user_access_control.requirements)
 	report.compliant == false
 }
+
+# Validation 2026-12-25: password quality (UA-6) and brute-force protection (UA-8) are separate requirements;
+# throttling is a brute-force measure, not a password-quality route.
+test_val_ua6_and_ua8_are_separate if {
+	not contains(user_access_control.requirements["UA-6"].title, "throttling")
+	contains(user_access_control.requirements["UA-6"].title, "deny list")
+	contains(user_access_control.requirements["UA-8"].title, "throttling")
+	contains(user_access_control.requirements["UA-8"].title, "no more than 10")
+}
+
+test_val_ua8_unattested_is_a_gap if {
+	all := {id: true | some id, _ in user_access_control.requirements}
+	inp := {"cyber_essentials": {"user_access_control": {"requirements": object.remove(all, ["UA-8"])}}}
+	r := user_access_control.compliance_report with input as inp
+	r.violation_count == 1
+	some v in r.violations
+	contains(v, "UA-8")
+}

@@ -312,6 +312,14 @@
          "examples": [
           true
          ]
+        },
+        "UA-8": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        },
        "additionalProperties": {
@@ -374,6 +382,7 @@
   "cyber_essentials.user_access_control.requirements[\"UA-5\"]",
   "cyber_essentials.user_access_control.requirements[\"UA-6\"]",
   "cyber_essentials.user_access_control.requirements[\"UA-7\"]",
+  "cyber_essentials.user_access_control.requirements[\"UA-8\"]",
   "cyber_essentials[\"<theme>\"].requirements"
  ]
 }

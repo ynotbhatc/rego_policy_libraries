@@ -243,7 +243,7 @@ test_cpg_two_findings_one_goal if {
 # Before: failed 34 of 34 as well, but from 35 findings clamped; now counted by goal.
 test_cpg_empty if {
 	r := _cpg({})
-	r.violation_count == 35
+	r.violation_count == 38
 	_empty(r, 34)
 }
 
@@ -251,6 +251,8 @@ test_cpg_empty if {
 
 test_cobit_pass if {
 	r := _cobit(cobit_fixture.compliant_input)
+	r.compliant == false # 18 of 40 objectives assessed (decision 1)
+	r.assessed_controls_compliant == true
 	r.total_controls == 18
 	r.failed_controls == 0
 	r.passed_controls == 18

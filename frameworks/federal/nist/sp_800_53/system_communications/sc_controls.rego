@@ -236,9 +236,23 @@ violation contains msg if {
 	)
 }
 
+# SC-10 Network Disconnect: the connection is terminated at the end of the session or after the
+# organization-defined period of inactivity (the AC-11 shape): network_disconnect.inactivity_seconds (the longest
+# configured idle timeout) may not exceed network_disconnect.odp.max_inactivity_seconds. The old
+# network_disconnect.timeout_configured flag named no period and is no longer read.
+_sc10_missing := {_p(["network_disconnect", "inactivity_seconds"]) | not _measured(_val(["network_disconnect", "inactivity_seconds"]))} | {_p(["network_disconnect", "odp", "max_inactivity_seconds"]) | not _quantity(["odp", "max_inactivity_seconds"], _val(["network_disconnect", "odp", "max_inactivity_seconds"]))}
+
+_sc10_unmet := {sprintf("Network connections are terminated after %v seconds of inactivity; the organization-defined period is %v seconds", [n, m]) |
+	n := _val(["network_disconnect", "inactivity_seconds"])
+	m := _val(["network_disconnect", "odp", "max_inactivity_seconds"])
+	is_number(n)
+	is_number(m)
+	n > m
+}
+
 violation contains msg if {
-	not _val(["network_disconnect", "timeout_configured"]) == true
-	msg := sprintf("NIST SC-10: %s", [_strict(["network_disconnect", "timeout_configured"], "Network session disconnect timeout not configured")])
+	count(_sc10_missing | _sc10_unmet) > 0
+	msg := sprintf("NIST SC-10: %s", [_detail(_sc10_missing, _sc10_unmet)])
 }
 
 violation contains msg if {
@@ -299,14 +313,28 @@ violation contains msg if {
 	msg := sprintf("NIST SC-18: %s", [_strict(["mobile_code", "controls_enforced"], "Mobile code controls (allow/deny lists) not enforced")])
 }
 
+# SC-20 (authoritative source) and SC-21 (recursive or caching resolver) are different services and read different
+# facts. SC-20: a. the authoritative zones are signed (secure_dns.authoritative_signed); b. the chain of trust to
+# child zones is indicated, delegation signer records published (secure_dns.chain_of_trust_indicated). SC-21: the
+# resolver requests and validates origin authentication and integrity of the responses it receives
+# (secure_dns.resolver_validates). The old shared secure_dns.dnssec_enforced flag is no longer read.
+_sc20_reqs := {
+	"authoritative_signed": "Authoritative name resolution does not provide origin authentication and integrity artifacts (zones not evidenced as DNSSEC-signed: input.sc_controls.secure_dns.authoritative_signed)",
+	"chain_of_trust_indicated": "Authoritative service does not indicate the security status of child zones or the chain of trust (input.sc_controls.secure_dns.chain_of_trust_indicated)",
+}
+
+_sc20_missing := _bool_missing(["secure_dns"], _sc20_reqs)
+
+_sc20_unmet := _bool_unmet(["secure_dns"], _sc20_reqs)
+
 violation contains msg if {
-	not _val(["secure_dns", "dnssec_enforced"]) == true
-	msg := sprintf("NIST SC-20: %s", [_strict(["secure_dns", "dnssec_enforced"], "Authoritative name resolution does not provide origin authentication and integrity artifacts (DNSSEC signing not evidenced: input.sc_controls.secure_dns.dnssec_enforced)")])
+	count(_sc20_missing | _sc20_unmet) > 0
+	msg := sprintf("NIST SC-20: %s", [_detail(_sc20_missing, _sc20_unmet)])
 }
 
 violation contains msg if {
-	not _val(["secure_dns", "dnssec_enforced"]) == true
-	msg := sprintf("NIST SC-21: %s", [_strict(["secure_dns", "dnssec_enforced"], "Recursive or caching resolver does not validate origin and integrity of responses (DNSSEC validation not evidenced: input.sc_controls.secure_dns.dnssec_enforced)")])
+	not _val(["secure_dns", "resolver_validates"]) == true
+	msg := sprintf("NIST SC-21: %s", [_strict(["secure_dns", "resolver_validates"], "Recursive or caching resolver does not validate origin and integrity of responses (DNSSEC validation not evidenced: input.sc_controls.secure_dns.resolver_validates)")])
 }
 
 violation contains msg if {
@@ -339,9 +367,22 @@ violation contains msg if {
 	msg := sprintf("NIST SC-28: evidence invalid — input.sc_controls.protection_of_info_at_rest.protected is not a boolean (got %s)", [type_name(v)])
 }
 
+# SC-28(1) Cryptographic Protection: cryptographic mechanisms prevent unauthorized disclosure AND modification of
+# information at rest: protection_of_info_at_rest.encrypted (disclosure) and
+# protection_of_info_at_rest.cryptographic_integrity (modification: authenticated encryption, a keyed MAC or
+# signatures over the stored data).
+_sc28_1_reqs := {
+	"encrypted": "Cryptographic protection of information at rest against disclosure not evidenced (input.sc_controls.protection_of_info_at_rest.encrypted is not true)",
+	"cryptographic_integrity": "Cryptographic protection of information at rest against modification not evidenced (input.sc_controls.protection_of_info_at_rest.cryptographic_integrity is not true)",
+}
+
+_sc28_1_missing := _bool_missing(["protection_of_info_at_rest"], _sc28_1_reqs)
+
+_sc28_1_unmet := _bool_unmet(["protection_of_info_at_rest"], _sc28_1_reqs)
+
 violation contains msg if {
-	object.get(_sc28, "encrypted", false) != true
-	msg := sprintf("NIST SC-28(1): %s", [_strict(["protection_of_info_at_rest", "encrypted"], "Cryptographic protection of information at rest not evidenced (input.sc_controls.protection_of_info_at_rest.encrypted is not true)")])
+	count(_sc28_1_missing | _sc28_1_unmet) > 0
+	msg := sprintf("NIST SC-28(1): %s", [_detail(_sc28_1_missing, _sc28_1_unmet)])
 }
 
 compliant if count(violation) == 0
@@ -353,9 +394,25 @@ violation contains msg if {
 	msg := sprintf("NIST SC-45: %s", [_strict(["time_synchronization", "clocks_synchronized"], "System clocks not synchronized within and between systems and components (input.sc_controls.time_synchronization.clocks_synchronized)")])
 }
 
+# SC-45(1): a. internal clocks compared with the organization-defined authoritative time source
+# (time_synchronization.authoritative_source_synchronized); b. synchronized when the difference exceeds the
+# organization-defined period: time_synchronization.max_offset_ms (the largest observed offset) may not exceed
+# time_synchronization.odp.max_offset_ms.
+_sc45_1_reqs := {"authoritative_source_synchronized": "Internal clocks not compared with and synchronized to an authoritative time source (input.sc_controls.time_synchronization.authoritative_source_synchronized)"}
+
+_sc45_1_missing := (_bool_missing(["time_synchronization"], _sc45_1_reqs) | {_p(["time_synchronization", "max_offset_ms"]) | not _measured(_val(["time_synchronization", "max_offset_ms"]))}) | {_p(["time_synchronization", "odp", "max_offset_ms"]) | not _quantity(["odp", "max_offset_ms"], _val(["time_synchronization", "odp", "max_offset_ms"]))}
+
+_sc45_1_unmet := _bool_unmet(["time_synchronization"], _sc45_1_reqs) | {sprintf("clock offset from the authoritative source reached %v ms; the organization-defined limit is %v ms", [n, m]) |
+	n := _val(["time_synchronization", "max_offset_ms"])
+	m := _val(["time_synchronization", "odp", "max_offset_ms"])
+	is_number(n)
+	is_number(m)
+	n > m
+}
+
 violation contains msg if {
-	not object.get(_sc, ["time_synchronization", "authoritative_source_synchronized"], false) == true
-	msg := sprintf("NIST SC-45(1): %s", [_strict(["time_synchronization", "authoritative_source_synchronized"], "Internal clocks not compared with and synchronized to an authoritative time source (input.sc_controls.time_synchronization.authoritative_source_synchronized)")])
+	count(_sc45_1_missing | _sc45_1_unmet) > 0
+	msg := sprintf("NIST SC-45(1): %s", [_detail(_sc45_1_missing, _sc45_1_unmet)])
 }
 
 # ---------------------------------------------------------------------------------------------------------

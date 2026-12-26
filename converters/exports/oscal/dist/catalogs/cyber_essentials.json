@@ -355,7 +355,7 @@
      },
      {
       "id": "cyber_essentials-MW-2",
-      "title": "Anti-malware software and its detection data update automatically in line with vendor recommendations",
+      "title": "Where anti-malware software is the mechanism used on a device, it and its detection data update in line with vendor recommendations",
       "props": [
        {
         "name": "label",
@@ -381,14 +381,14 @@
        {
         "id": "cyber_essentials-MW-2_stmt",
         "name": "statement",
-        "prose": "Anti-malware software and its detection data update automatically in line with vendor recommendations"
+        "prose": "Where anti-malware software is the mechanism used on a device, it and its detection data update in line with vendor recommendations"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cyber_essentials-MW-3",
-      "title": "Anti-malware software prevents malware from running, blocks execution of malicious code, and prevents connections to malicious websites",
+      "title": "Where anti-malware software is the mechanism used on a device, it prevents malware from running, blocks execution of malicious code, and prevents connections to malicious websites",
       "props": [
        {
         "name": "label",
@@ -414,7 +414,7 @@
        {
         "id": "cyber_essentials-MW-3_stmt",
         "name": "statement",
-        "prose": "Anti-malware software prevents malware from running, blocks execution of malicious code, and prevents connections to malicious websites"
+        "prose": "Where anti-malware software is the mechanism used on a device, it prevents malware from running, blocks execution of malicious code, and prevents connections to malicious websites"
        }
       ],
       "class": "compliance"
@@ -1153,7 +1153,7 @@
      },
      {
       "id": "cyber_essentials-UA-6",
-      "title": "Password-based authentication requires at least 12 characters, or at least 8 characters combined with MFA or additional controls such as a deny list and throttling",
+      "title": "Password quality is managed technically by one of: multi-factor authentication; a minimum length of at least 12 characters with no maximum length; or a minimum length of at least 8 characters with no ",
       "props": [
        {
         "name": "label",
@@ -1179,7 +1179,7 @@
        {
         "id": "cyber_essentials-UA-6_stmt",
         "name": "statement",
-        "prose": "Password-based authentication requires at least 12 characters, or at least 8 characters combined with MFA or additional controls such as a deny list and throttling"
+        "prose": "Password quality is managed technically by one of: multi-factor authentication; a minimum length of at least 12 characters with no maximum length; or a minimum length of at least 8 characters with no maximum length and automatic blocking of common passwords by a deny list"
        }
       ],
       "class": "compliance"
@@ -1213,6 +1213,39 @@
         "id": "cyber_essentials-UA-7_stmt",
         "name": "statement",
         "prose": "Users can change their own passwords easily, and passwords are changed promptly on suspected compromise — with no forced periodic expiry"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cyber_essentials-UA-8",
+      "title": "Password-based authentication is protected against brute-force guessing by at least one of: multi-factor authentication; throttling the rate of attempts; or locking the account after no more than 10 u",
+      "props": [
+       {
+        "name": "label",
+        "value": "UA-8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "UA-8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.user_access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa543c7c-1171-5b68-b339-3a294d9e57ee",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-UA-8_stmt",
+        "name": "statement",
+        "prose": "Password-based authentication is protected against brute-force guessing by at least one of: multi-factor authentication; throttling the rate of attempts; or locking the account after no more than 10 unsuccessful attempts"
        }
       ],
       "class": "compliance"

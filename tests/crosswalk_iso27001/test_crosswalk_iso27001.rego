@@ -22,7 +22,7 @@ test_the_shipped_maps_join_as_the_fixtures_assume if {
 
 test_open_lockout_rule_fails_a_8_5 if {
 	r := iso27001.compliance_report with input as _with("RHEL-09-411075", "Open")
-	not r.compliant
+	not r.annex_a_compliant
 	r.benchmark_evidence.spine_loaded
 	r.benchmark_evidence.gap == ["A.8.5"]
 	r.annex_a["A.8.5"].satisfied == false
@@ -35,12 +35,12 @@ test_open_cm_6_rule_overrides_the_a_8_9_attestation if {
 	r.annex_a["A.8.9"].attested
 	r.annex_a["A.8.9"].satisfied == false
 	"A.8.9" in r.benchmark_evidence.gap
-	not r.compliant
+	not r.annex_a_compliant
 }
 
 test_passing_lockout_rule_is_recorded_and_the_report_stays_green if {
 	r := iso27001.compliance_report with input as _with("RHEL-09-411075", "Not_a_Finding")
-	r.compliant
+	r.annex_a_compliant
 	r.benchmark_evidence.gap == []
 	r.benchmark_evidence.satisfied == []
 	r.benchmark_evidence.not_covered == ["A.8.5"]

@@ -1,5 +1,5 @@
 # METADATA
-# title: "HITRUST Common Security Framework (CSF) v11.3.0"
+# title: "HIPAA-oriented healthcare checks (HITRUST-style) — not an assessment against the HITRUST CSF"
 # custom:
 #   class: compliance
 #   framework: hitrust
@@ -21,8 +21,9 @@ package hitrust.main
 
 import rego.v1
 
-# HITRUST Common Security Framework (CSF) v11.3.0
-# Released: 2024-04-16 (HITRUST Advisory HAA 2024-002)
+# HIPAA-oriented healthcare checks (HITRUST-style). Not an assessment against the HITRUST Common Security
+# Framework: the module names no CSF version. It was first written with CSF v11.3.0 (released 2024-04-16,
+# HITRUST Advisory HAA 2024-002) in view; that release is decommissioned (see below).
 #
 # UPSTREAM STATUS (checked 2026-11-21, public HITRUST advisories only):
 #   - Not current. Upstream is CSF v11.9.0 (HAA 2026-005, 2026-09-24); v11.4.0
@@ -294,7 +295,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("HITRUST-HC-12.c: Audit logs for PHI not retained for minimum 6 years (HIPAA requirement)", ["audit", "logs", "retention_6_years"])
+	msg := _finding("HITRUST-HC-12.c: Audit logs for PHI not retained for minimum 6 years (a module and HITRUST-style practice; HIPAA 45 CFR 164.316(b)(2)(i) sets 6-year retention for required policies, procedures and documentation, not for audit logs)", ["audit", "logs", "retention_6_years"])
 }
 
 violations contains msg if {
@@ -364,11 +365,11 @@ violations contains msg if {
 # ── Category 17 — Risk Management Specific ────────────────────────────────────
 
 violations contains msg if {
-	msg := _finding("HITRUST-HC-17.a: PHI not encrypted at rest on storage systems", ["risk_management", "encryption", "phi_at_rest"])
+	msg := _finding("HITRUST-HC-17.a: PHI not encrypted at rest on storage systems (module requirement, stricter than HIPAA: encryption at rest is addressable under 45 CFR 164.312(a)(2)(iv))", ["risk_management", "encryption", "phi_at_rest"])
 }
 
 violations contains msg if {
-	msg := _finding("HITRUST-HC-17.b: PHI not encrypted in transit over networks (TLS 1.2+ required)", ["risk_management", "encryption", "phi_in_transit"])
+	msg := _finding("HITRUST-HC-17.b: PHI not encrypted in transit over networks (TLS 1.2+; module requirement, stricter than HIPAA: transmission encryption is addressable under 45 CFR 164.312(e)(2)(ii))", ["risk_management", "encryption", "phi_in_transit"])
 }
 
 # ── Category 18 — Privacy Practices ──────────────────────────────────────────
@@ -402,11 +403,11 @@ default entity_type := "unknown"
 entity_type := input.entity_type
 
 compliance_report := {
-	"framework": "HITRUST Common Security Framework (CSF)",
-	"version": "v11.3.0",
-	"published": "2024-04-16",
+	"framework": "HIPAA-oriented healthcare checks (HITRUST-style)",
+	"version": null, # names no HITRUST CSF version: the module does not assess the CSF
+	"written_with_reference_to": "HITRUST CSF v11.3.0 (2024-04-16; decommissioned by HAA 2026-007)",
 	"id_scheme": "Finding ids are this module's own numbering (HITRUST-HC-<group>.<letter>, HC = healthcare check). They are not HITRUST CSF control references.",
-	"coverage_note": "HIPAA-oriented healthcare checks written from public knowledge. This is not an assessment against the HITRUST CSF and carries no CSF requirement text. The names and version fields identify the CSF release the module was written against; CSF v11.0-v11.3 are decommissioned (HITRUST advisory HAA 2026-007).",
+	"coverage_note": "HIPAA-oriented healthcare checks written from public knowledge. This is not an assessment against the HITRUST CSF and carries no CSF requirement text. written_with_reference_to names the CSF release the module was first written with; CSF v11.0-v11.3 are decommissioned (HITRUST advisory HAA 2026-007).",
 	"entity_name": entity_name,
 	"entity_type": entity_type,
 	"assessed_at": assessment_date,

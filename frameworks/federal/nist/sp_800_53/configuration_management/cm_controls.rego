@@ -6,14 +6,14 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 47
+#     checks: 43
 #     cited: 35
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nist.sp800_53.configuration_management
 
 import rego.v1
@@ -111,24 +111,42 @@ _detail(missing, unmet) := _missing_txt(missing) if {
 	count(missing) > 0
 } else := concat("; ", sort(unmet))
 
-violation contains msg if {
-	not is_boolean(_get("policy.documented"))
-	msg := sprintf("NIST CM-1: %s", [_missing_txt({_path("policy.documented")})])
-}
+# CM-1 Policy and Procedures (the MA-1 shape): a. policy and procedures documented; b. an official designated to
+# manage them; c. policy and procedures each reviewed and updated at the organization-defined frequency.
+# Facts: policy.documented, procedures.documented, policy.official_designated (booleans);
+#        policy.review.days_since_last + policy.review.odp.frequency_days;
+#        procedures.review.days_since_last + procedures.review.odp.frequency_days.
+_cm1_checks := [
+	["policy.documented", "Configuration management policy not documented"],
+	["procedures.documented", "configuration management procedures not documented"],
+	["policy.official_designated", "no official designated to manage the configuration management policy and procedures"],
+]
+
+_cm1_missing := (_bool_missing(_paths(_cm1_checks)) | _freq_missing("policy.review")) | _freq_missing("procedures.review")
+
+_cm1_unmet := (_bool_false(_cm1_checks) | _overdue("policy.review", "configuration management policy last reviewed")) | _overdue("procedures.review", "configuration management procedures last reviewed")
 
 violation contains msg if {
-	input.cm_controls.policy.documented == false
-	msg := "NIST CM-1: Configuration management policy not documented"
+	count(_cm1_missing | _cm1_unmet) > 0
+	msg := sprintf("NIST CM-1: %s", [_detail(_cm1_missing, _cm1_unmet)])
 }
 
-violation contains msg if {
-	not is_boolean(_get("baseline_config.maintained"))
-	msg := sprintf("NIST CM-2: %s", [_missing_txt({_path("baseline_config.maintained")})])
-}
+# CM-2 Baseline Configuration: a. a current baseline is developed, documented and maintained under configuration
+# control (baseline_config.maintained); b. it is reviewed and updated at the organization-defined frequency
+# (baseline_config.review.days_since_last + .odp.frequency_days), when required by the organization-defined
+# circumstances and when components are installed or upgraded (baseline_config.updated_on_install_or_upgrade).
+_cm2_checks := [
+	["baseline_config.maintained", "Baseline configuration not established or maintained for the system"],
+	["baseline_config.updated_on_install_or_upgrade", "baseline configuration not updated when system components are installed or upgraded"],
+]
+
+_cm2_missing := _bool_missing(_paths(_cm2_checks)) | _freq_missing("baseline_config.review")
+
+_cm2_unmet := _bool_false(_cm2_checks) | _overdue("baseline_config.review", "baseline configuration last reviewed and updated")
 
 violation contains msg if {
-	input.cm_controls.baseline_config.maintained == false
-	msg := "NIST CM-2: Baseline configuration not established or maintained for the system"
+	count(_cm2_missing | _cm2_unmet) > 0
+	msg := sprintf("NIST CM-2: %s", [_detail(_cm2_missing, _cm2_unmet)])
 }
 
 violation contains msg if {
@@ -161,14 +179,23 @@ violation contains msg if {
 	msg := "NIST CM-5: Access restrictions for change are not enforced"
 }
 
-violation contains msg if {
-	not is_boolean(_get("configuration_settings.documented"))
-	msg := sprintf("NIST CM-6: %s", [_missing_txt({_path("configuration_settings.documented")})])
-}
+# CM-6 Configuration Settings: a. settings established and documented; b. implemented; c. deviations identified,
+# documented and approved; d. changes to the settings monitored and controlled. Facts (booleans) under
+# configuration_settings: documented, implemented, deviations_approved, changes_monitored.
+_cm6_checks := [
+	["configuration_settings.documented", "Mandatory configuration settings not documented"],
+	["configuration_settings.implemented", "documented configuration settings not implemented"],
+	["configuration_settings.deviations_approved", "deviations from the established settings not identified, documented and approved"],
+	["configuration_settings.changes_monitored", "changes to the configuration settings not monitored and controlled"],
+]
+
+_cm6_missing := _bool_missing(_paths(_cm6_checks))
+
+_cm6_unmet := _bool_false(_cm6_checks)
 
 violation contains msg if {
-	input.cm_controls.configuration_settings.documented == false
-	msg := "NIST CM-6: Mandatory configuration settings not documented or applied"
+	count(_cm6_missing | _cm6_unmet) > 0
+	msg := sprintf("NIST CM-6: %s", [_detail(_cm6_missing, _cm6_unmet)])
 }
 
 violation contains msg if {
@@ -211,14 +238,18 @@ violation contains msg if {
 	msg := "NIST CM-10: Software usage restrictions (licensing/copy controls) not enforced"
 }
 
-violation contains msg if {
-	not is_boolean(_get("user_installed_software.restricted"))
-	msg := sprintf("NIST CM-11: %s", [_missing_txt({_path("user_installed_software.restricted")})])
-}
+# CM-11 User-installed Software: a/b. policies governing user installation established and enforced
+# (user_installed_software.restricted); c. policy compliance monitored at the organization-defined frequency
+# (user_installed_software.monitoring.days_since_last + .odp.frequency_days).
+_cm11_checks := [["user_installed_software.restricted", "User-installed software is not restricted by policy"]]
+
+_cm11_missing := _bool_missing(_paths(_cm11_checks)) | _freq_missing("user_installed_software.monitoring")
+
+_cm11_unmet := _bool_false(_cm11_checks) | _overdue("user_installed_software.monitoring", "compliance with the user-installed software policy last monitored")
 
 violation contains msg if {
-	input.cm_controls.user_installed_software.restricted == false
-	msg := "NIST CM-11: User-installed software is not restricted by policy"
+	count(_cm11_missing | _cm11_unmet) > 0
+	msg := sprintf("NIST CM-11: %s", [_detail(_cm11_missing, _cm11_unmet)])
 }
 
 # ---------------------------------------------------------------------------------------------------------------

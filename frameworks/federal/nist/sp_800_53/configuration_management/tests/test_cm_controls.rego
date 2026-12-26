@@ -9,8 +9,11 @@ import rego.v1
 _freq := {"days_since_last": 30, "odp": {"frequency_days": 90}}
 
 _pass := {"cm_controls": {
-	"policy": {"documented": true},
+	"policy": {"documented": true, "official_designated": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
+	"procedures": {"documented": true, "review": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
 	"baseline_config": {
+		"updated_on_install_or_upgrade": true,
+		"review": {"days_since_last": 100, "odp": {"frequency_days": 365}},
 		"maintained": true,
 		"automation": {"automated": true, "components_not_covered": 0},
 		"previous_versions": {"retained_count": 3, "odp": {"retained_count": 2}},
@@ -42,6 +45,9 @@ _pass := {"cm_controls": {
 		"production_privileges": {"unapproved_holders": 0, "review": _freq},
 	},
 	"configuration_settings": {
+		"implemented": true,
+		"deviations_approved": true,
+		"changes_monitored": true,
 		"documented": true,
 		"automation": {"automated": true, "components_not_managed": 0},
 		"unauthorized_changes": {"response_configured": true, "detected_without_response": 0},
@@ -61,7 +67,7 @@ _pass := {"cm_controls": {
 	},
 	"config_management_plan": {"documented": true},
 	"software_usage_restrictions": {"enforced": true},
-	"user_installed_software": {"restricted": true},
+	"user_installed_software": {"restricted": true, "monitoring": {"days_since_last": 100, "odp": {"frequency_days": 365}}},
 	"information_location": {
 		"locations_documented": true,
 		"users_with_access_documented": true,
@@ -109,7 +115,7 @@ test_empty_input_one_finding_per_control if {
 test_cm2_false_keeps_original_message if {
 	inp := object.union(_pass, {"cm_controls": {"baseline_config": {"maintained": false}}})
 	r := data.nist.sp800_53.configuration_management.compliance_report with input as inp
-	r.violations == {"NIST CM-2: Baseline configuration not established or maintained for the system"}
+	r.violations == {"NIST CM-2: Baseline configuration not established or maintained for the system (input.cm_controls.baseline_config.maintained is false)"}
 }
 
 test_cm2_base_absent_is_evidence_missing_and_enhancements_unaffected if {
@@ -503,4 +509,65 @@ test_cm8_4_negative_count_is_evidence_missing if {
 	r := data.nist.sp800_53.configuration_management.compliance_report with input as inp
 	_failing(r) == {"CM-8(4)"}
 	contains(concat("", r.violations), "evidence missing")
+}
+
+# --- Validation 2026-12-25: CM-1 elements, CM-2 review and install/upgrade update, CM-6 a-d, CM-11 monitoring --------
+
+_cm_ids(r) := {trim_prefix(split(v, ":")[0], "NIST ") | some v in r.violations}
+
+test_val_cm1_policy_documented_alone_fails if {
+	r := data.nist.sp800_53.configuration_management.compliance_report with input as {"cm_controls": {"policy": {"documented": true}}}
+	some v in r.violations
+	startswith(v, "NIST CM-1:")
+	contains(v, "procedures.documented")
+	contains(v, "policy.review.days_since_last")
+}
+
+test_val_cm1_overdue_policy_review_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/cm_controls/policy/review/days_since_last", "value": 500}])
+	r := data.nist.sp800_53.configuration_management.compliance_report with input as inp
+	_cm_ids(r) == {"CM-1"}
+}
+
+test_val_cm2_review_overdue_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/cm_controls/baseline_config/review/days_since_last", "value": 500}])
+	r := data.nist.sp800_53.configuration_management.compliance_report with input as inp
+	_cm_ids(r) == {"CM-2"}
+}
+
+test_val_cm2_not_updated_on_install_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/cm_controls/baseline_config/updated_on_install_or_upgrade", "value": false}])
+	r := data.nist.sp800_53.configuration_management.compliance_report with input as inp
+	_cm_ids(r) == {"CM-2"}
+}
+
+test_val_cm6_documented_alone_fails if {
+	r := data.nist.sp800_53.configuration_management.compliance_report with input as {"cm_controls": {"configuration_settings": {"documented": true}}}
+	some v in r.violations
+	startswith(v, "NIST CM-6:")
+	contains(v, "configuration_settings.implemented")
+}
+
+test_val_cm6_not_implemented_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/cm_controls/configuration_settings/implemented", "value": false}])
+	r := data.nist.sp800_53.configuration_management.compliance_report with input as inp
+	_cm_ids(r) == {"CM-6"}
+	contains(concat("", r.violations), "not implemented")
+}
+
+test_val_cm6_deviations_unapproved_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/cm_controls/configuration_settings/deviations_approved", "value": false}])
+	_cm_ids(data.nist.sp800_53.configuration_management.compliance_report) == {"CM-6"} with input as inp
+}
+
+test_val_cm11_monitoring_missing_is_evidence_missing if {
+	inp := json.remove(_pass, ["cm_controls/user_installed_software/monitoring"])
+	r := data.nist.sp800_53.configuration_management.compliance_report with input as inp
+	_cm_ids(r) == {"CM-11"}
+	contains(concat("", r.violations), "evidence missing")
+}
+
+test_val_cm11_monitoring_overdue_fails if {
+	inp := json.patch(_pass, [{"op": "replace", "path": "/cm_controls/user_installed_software/monitoring/days_since_last", "value": 400}])
+	_cm_ids(data.nist.sp800_53.configuration_management.compliance_report) == {"CM-11"} with input as inp
 }

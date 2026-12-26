@@ -6,14 +6,14 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 43
+#     checks: 42
 #     cited: 33
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nist.sp800_53.identification_authentication
 
 import rego.v1
@@ -129,15 +129,25 @@ _detail(missing, failed) := sprintf("%s; evidence missing — %s not collected",
 # stamp read the id from the message literal).
 _fact(path) := object.get(_input, array.concat([_root], path), null)
 
-# IA-1: input.ia_controls.policy.documented
-violation contains msg if {
-	not is_boolean(_fact(["policy", "documented"]))
-	msg := "NIST IA-1: evidence missing — input.ia_controls.policy.documented not collected"
-}
+# IA-1 Policy and Procedures (the MA-1 shape): a. policy and procedures documented; b. an official designated to
+# manage them; c. policy and procedures each reviewed and updated at the organization-defined frequency.
+# Facts: policy.documented, policy.official_designated, procedures.documented (booleans);
+#        policy.review.days_since_last + policy.review.odp.frequency_days;
+#        procedures.review.days_since_last + procedures.review.odp.frequency_days.
+_ia1_policy_bools := [
+	["documented", "Identification and authentication policy not documented"],
+	["official_designated", "no official designated to manage the identification and authentication policy and procedures"],
+]
+
+_ia1_proc_bools := [["documented", "identification and authentication procedures not documented"]]
+
+_ia1_missing := ((_bool_missing(["policy"], _ia1_policy_bools) | _bool_missing(["procedures"], _ia1_proc_bools)) | _num_missing(["policy", "review"], "days_since_last", "frequency_days")) | _num_missing(["procedures", "review"], "days_since_last", "frequency_days")
+
+_ia1_failed := ((_bool_failed(["policy"], _ia1_policy_bools) | _bool_failed(["procedures"], _ia1_proc_bools)) | _over(["policy", "review"], "days_since_last", "frequency_days", "identification and authentication policy last reviewed %v days ago; the organization-defined frequency is %v days")) | _over(["procedures", "review"], "days_since_last", "frequency_days", "identification and authentication procedures last reviewed %v days ago; the organization-defined frequency is %v days")
 
 violation contains msg if {
-	_fact(["policy", "documented"]) == false
-	msg := "NIST IA-1: Identification and authentication policy not documented"
+	count(_ia1_missing | _ia1_failed) > 0
+	msg := sprintf("NIST IA-1: %s", [_detail(_ia1_missing, _ia1_failed)])
 }
 
 # IA-2: input.ia_controls.user_id_auth.uniquely_identified

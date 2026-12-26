@@ -156,5 +156,5 @@ test_sharpening_refs_resolve if {
 test_effective_date if {
 	r := main.compliance_report with input as {}
 	r.effective["2027-06-01"]
-	r.source.sha256 == "b48f7ccdd6844b2a0bb5055edf5ce109dfb186b1680c49a52c5b92cb16537163"
+	r.source.sha256 == "09c1a4911a69e9e77669036b613a5dc12e0b767b8fc6b4243cbd185e654ebf07"
 }
