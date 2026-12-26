@@ -46,8 +46,14 @@ _na(r) := object.get(r, "not_applicable_controls", 0)
 # passed + failed + not applicable == total, and the two sides of `compliant` agree with failed_controls.
 _consistent(r) if {
 	(r.passed_controls + r.failed_controls) + _na(r) == r.total_controls
-	r.compliant == (r.failed_controls == 0)
+	_assessed_verdict(r) == (r.failed_controls == 0)
 }
+
+# Decision 1 (validation 2026-12-25): a partial-coverage report carries the verdict for what it assessed apart from
+# `compliant`, which stays false until the whole standard is assessed.
+_assessed_verdict(r) := r.assessed_controls_compliant if "assessed_controls_compliant" in object.keys(r)
+
+else := r.compliant
 
 _empty(r, total) if {
 	r.compliant == false
@@ -113,6 +119,8 @@ test_headend_empty if {
 
 test_ir7628_pass if {
 	r := _ir7628(ir7628_fixture.all_pass_ami)
+	r.compliant == false
+	r.assessed_controls_compliant == true
 	r.total_controls == 32
 	r.failed_controls == 0
 	r.passed_controls == 32
