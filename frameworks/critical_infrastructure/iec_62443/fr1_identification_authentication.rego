@@ -542,24 +542,28 @@ _authentication_collected if {
 
 compliant if count(violations) == 0
 
-fr1_passing_srs := count([sr |
-	sr := [
-		count([v | some v in violations; contains(v, "SR 1.1 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.2 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.3 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.4 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.5 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.6 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.7 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.8 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.9 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.10 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.11 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.12 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 1.13 ")]) == 0,
-	][_]
-	sr == true
-])
+# Findings per system security requirement: the messages that carry the requirement's id (an enhancement such as
+# "SR x.y RE 1" is a finding of its SR). A requirement passes when it has none. passing_srs and the per-requirement
+# results of iec_62443_main (control_results) both read this one map, so they cannot disagree.
+_sr_text := {
+	"SR 1.1": "SR 1.1 ",
+	"SR 1.2": "SR 1.2 ",
+	"SR 1.3": "SR 1.3 ",
+	"SR 1.4": "SR 1.4 ",
+	"SR 1.5": "SR 1.5 ",
+	"SR 1.6": "SR 1.6 ",
+	"SR 1.7": "SR 1.7 ",
+	"SR 1.8": "SR 1.8 ",
+	"SR 1.9": "SR 1.9 ",
+	"SR 1.10": "SR 1.10 ",
+	"SR 1.11": "SR 1.11 ",
+	"SR 1.12": "SR 1.12 ",
+	"SR 1.13": "SR 1.13 ",
+}
+
+sr_findings := {sr: {v | some v in violations; contains(v, text)} | some sr, text in _sr_text}
+
+fr1_passing_srs := count([sr | some sr, f in sr_findings; count(f) == 0])
 
 # ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
 # A parameter block that is present must be an object: a string or an array used to be ignored without a word.
