@@ -22,9 +22,12 @@ content — tooling that regenerates it from DISA's own XCCDF data.
    - `gen_linux.py`, `gen_k8s.py`, `gen_apps.py` — hand-authored logic
      tables; **catalog ID hard-gate**: a rule ID missing from the current
      XCCDF aborts generation.
-4. `opa test benchmarks/stig/` must be green (green-fixture tests regenerate
+4. Run `python3 tools/stig_generators/control_results.py`: the generators write each aggregator without the
+   per-control results block (`control_results`, `control_result_counts`), and `make check-generated` fails until
+   it is stamped back. It also writes `tests/test_control_results.rego` in each module.
+5. `opa test benchmarks/stig/` must be green (green-fixture tests regenerate
    with the modules).
-5. **Spot-check semantics, not just IDs**: diff titles for rules whose logic
+6. **Spot-check semantics, not just IDs**: diff titles for rules whose logic
    you didn't change — the ID gate cannot catch a rule whose meaning moved.
    This caught three rounds of drift during the 2026-09-03 build.
 
@@ -133,3 +136,19 @@ whole-number sshd readings of OL 8 and RHEL 10 (`_ol8_whole`, `_r10_whole`, the 
   the parser cannot read is refused, never half-derived.
 - Hand-written stub IDs rot: the pre-2026-09 Server 2022 stub misattributed
   WN22-SO-000050. Generated-with-verification replaces trusted-from-memory.
+
+## Per-control results (added 2026-12-26)
+
+`control_results.py` stamps one block, the same text in every module, into each `stig_*_complete.rego` (between the
+`# BEGIN control_results` / `# END control_results` markers) and adds `control_results` and `control_result_counts`
+after `rule_results` in its `compliance_report`. `stig.<platform>.main` and the framework-key bridge pass the report
+through, so `/v1/data/stig/<platform>/main/compliance_report` carries them. Each row is `{id, vuln_id, status, basis,
+in_scope, profile, findings}`, one per entry of `all_findings`, with the status read from the finding the rule's own
+predicates produce: no input at all → `evidence_missing`; `Not_a_Finding` → `pass`; `Not_Applicable` →
+`not_applicable`; `Not_Reviewed`, or Open with a "not attested" detail (or on an attestation-only rule with no
+detail) → `not_attested`; Open with an "evidence missing / invalid / incomplete" detail → `evidence_missing`; any
+other Open → `fail`. A module whose findings carry no `detail` cannot tell absent evidence from a failed check, so its
+Open rows read `fail`. `in_scope` is true on every row: the STIG `total_controls` counts every rule, Not_Applicable
+included. The block is inline, not a shared package, because it needs a function over a finding and a cross-package
+function call fails the per-file load check. `--check` (run by `make check-generated`) fails on a missing or stale
+block, test file or `.main` key-set test. `ubuntu_20_04` (sunset stub, no entrypoint) is excluded.

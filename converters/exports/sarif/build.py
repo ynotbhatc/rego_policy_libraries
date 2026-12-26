@@ -77,7 +77,8 @@ def build(paths, all_rules=False, key=None, subject=None, artifact_uri=None, inc
     def emit(a, text, kind, level):
         fp = hashlib.sha256(f"{a.rule.id}\n{text}\n{subject or ''}".encode()).hexdigest()[:32]
         props = {"framework": a.rule.framework, "control": a.rule.label, "mapped": a.rule.mapped, "report": a.report_path,
-                 "severity": a.severity, "status": a.status if a.row_id else None, "basis": a.basis, "subject": subject}
+                 "severity": a.severity, "status": a.status if a.row_id else None, "basis": a.basis, "subject": subject,
+                 "detail": list(a.notes) or None}
         results.append({"ruleId": a.rule.id, "ruleIndex": ri(a.rule), "level": level, "kind": kind,
                         "message": {"text": text},
                         "locations": [{"physicalLocation": {"artifactLocation": {"uri": artifact_uri}, "region": {"startLine": 1}},
