@@ -535,23 +535,27 @@ violations contains sprintf("IEC 62443 SR 2.12 (UC): evidence missing - input.ta
 
 compliant if count(violations) == 0
 
-fr2_passing_srs := count([sr |
-	sr := [
-		count([v | some v in violations; contains(v, "SR 2.1 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.2 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.3 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.4 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.5 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.6 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.7 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.8 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.9 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.10 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.11 ")]) == 0,
-		count([v | some v in violations; contains(v, "SR 2.12 ")]) == 0,
-	][_]
-	sr == true
-])
+# Findings per system security requirement: the messages that carry the requirement's id (an enhancement such as
+# "SR x.y RE 1" is a finding of its SR). A requirement passes when it has none. passing_srs and the per-requirement
+# results of iec_62443_main (control_results) both read this one map, so they cannot disagree.
+_sr_text := {
+	"SR 2.1": "SR 2.1 ",
+	"SR 2.2": "SR 2.2 ",
+	"SR 2.3": "SR 2.3 ",
+	"SR 2.4": "SR 2.4 ",
+	"SR 2.5": "SR 2.5 ",
+	"SR 2.6": "SR 2.6 ",
+	"SR 2.7": "SR 2.7 ",
+	"SR 2.8": "SR 2.8 ",
+	"SR 2.9": "SR 2.9 ",
+	"SR 2.10": "SR 2.10 ",
+	"SR 2.11": "SR 2.11 ",
+	"SR 2.12": "SR 2.12 ",
+}
+
+sr_findings := {sr: {v | some v in violations; contains(v, text)} | some sr, text in _sr_text}
+
+fr2_passing_srs := count([sr | some sr, f in sr_findings; count(f) == 0])
 
 # ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
 # A parameter block that is present must be an object: a string or an array used to be ignored without a word.

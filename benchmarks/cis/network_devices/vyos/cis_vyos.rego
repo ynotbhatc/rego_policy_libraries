@@ -514,6 +514,8 @@ compliance_assessment := {
 		"overall_compliance": _overall_compliance,
 	},
 	"violations": violations,
+	"control_results": control_results,
+	"control_result_counts": control_result_counts,
 	"section_compliance": {
 		"1_ssh_access": count(section_1_violations) == 0,
 		"2_mgmt_services": count(section_2_violations) == 0,
@@ -532,4 +534,94 @@ compliance_assessment := {
 		"platform": "vyos",
 		"timezone": object.get(object.get(input, "system", {}), "time-zone", "unknown"),
 	},
+}
+
+# ── Per-control results: one row per control, passes included ───────────────────
+#
+# control_results[i] = {id, status, basis, in_scope, profile, evidence, findings}. CONTROL_EVIDENCE lists the 23
+# controls the messages above cite (total_controls), with the input paths each decision reads and the top-level
+# sections it cannot be decided without (`sections`, used for the status only, not a row field). No benchmark
+# text. The status is read from the violation messages ("<id> <text>"), so the failing rows are the failing
+# controls by construction:
+#   "<id> evidence missing — " / "<id> evidence invalid — " / "<id> SSH settings not judged — " -> evidence_missing
+#   any other message citing the id: fail, or evidence_missing when a section the control needs was not
+#   collected (an absent input.system makes "NTP not configured" an unread fact, not a finding)
+#   no message -> pass
+# fail wins over evidence_missing when an id carries both. No control here rests on an attestation, and the policy
+# assigns no profile levels (profile is ["all"]: every control applies to every device), so not_attested and
+# not_applicable are always 0.
+
+CONTROL_STATUSES := ["pass", "fail", "evidence_missing", "not_attested", "not_applicable"]
+
+# Named CONTROL_EVIDENCE, not CONTROL_INDEX: the exports read a CONTROL_INDEX under benchmarks/cis/ as CIS
+# recommendation ids to join to CIS-CAT (converters/exports/xccdf_ids), and these ids were not checked against a
+# CIS workbook (xccdf_ids/build.py WORKBOOK_VERIFIED), so they must not be joined.
+CONTROL_EVIDENCE := [
+	{"id": "1.1.1", "evidence": ["service.ssh"], "sections": ["service"]},
+	{"id": "1.1.2", "evidence": ["service.ssh.v1-enabled"], "sections": ["service"]},
+	{"id": "1.1.3", "evidence": ["service.ssh.disable-password-authentication"], "sections": ["service"]},
+	{"id": "1.1.4", "evidence": ["service.ssh.client-keepalive-interval"], "sections": ["service"]},
+	{"id": "1.1.5", "evidence": ["service.ssh.allow-root"], "sections": ["service"]},
+	{"id": "1.1.6", "evidence": ["system.login.banner"], "sections": ["system"]},
+	{"id": "2.1.1", "evidence": ["service.telnet"], "sections": ["service"]},
+	{"id": "2.1.2", "evidence": ["service.http"], "sections": ["service"]},
+	{"id": "2.1.3", "evidence": ["service.snmp"], "sections": ["service"]},
+	{"id": "2.1.4", "evidence": ["system.ntp.server"], "sections": ["system"]},
+	{"id": "2.1.5", "evidence": ["system.syslog.host"], "sections": ["system"]},
+	{"id": "2.1.6", "evidence": ["system.name-server"], "sections": ["system"]},
+	{"id": "3.1.1", "evidence": ["firewall.name"], "sections": ["firewall"]},
+	{"id": "3.1.2", "evidence": ["interfaces.ethernet", "firewall.name"], "sections": ["interfaces", "firewall"]},
+	{"id": "3.1.3", "evidence": ["firewall.name"], "sections": ["firewall"]},
+	{"id": "3.1.4", "evidence": ["firewall.name"], "sections": ["firewall"]},
+	{"id": "3.1.5", "evidence": ["firewall.name"], "sections": ["firewall"]},
+	{"id": "3.1.6", "evidence": ["system.ip.disable-source-route", "firewall.ip-src-route", "firewall.global-options.ip-src-route"], "sections": ["system"]},
+	{"id": "4.1.1", "evidence": ["system.login.user"], "sections": ["system"]},
+	{"id": "4.1.2", "evidence": ["system.login.user"], "sections": ["system"]},
+	{"id": "5.1.1", "evidence": ["system.host-name"], "sections": ["system"]},
+	{"id": "5.1.2", "evidence": ["system.time-zone"], "sections": ["system"]},
+	{"id": "5.1.3", "evidence": ["system.console.device.ttyS0.timeout-login"], "sections": ["system"]},
+]
+
+_msg_id(v) := split(v, " ")[0]
+
+_msg_kind(v) := "evidence_missing" if {
+	regex.match(`^[0-9]+(\.[0-9]+)* (evidence (missing|invalid)|SSH settings not judged) — `, v)
+} else := "fail"
+
+_kinds_by_id[_msg_id(v)] contains _msg_kind(v) if some v in violations
+
+_findings_by_id[_msg_id(v)] contains v if some v in violations
+
+_section_absent(e) if {
+	some k in e.sections
+	not is_object(object.get(input, k, null))
+}
+
+_status_of(e, kinds) := "fail" if {
+	"fail" in kinds
+	not _section_absent(e)
+} else := "evidence_missing" if {
+	count(kinds) > 0
+} else := "pass"
+
+control_status := {e.id: _status_of(e, object.get(_kinds_by_id, e.id, set())) | some e in CONTROL_EVIDENCE}
+
+control_results := [r |
+	some e in CONTROL_EVIDENCE
+	r := {
+		"id": e.id,
+		"status": control_status[e.id],
+		"basis": "evidence",
+		"in_scope": true,
+		"profile": ["all"],
+		"evidence": e.evidence,
+		"findings": sort(object.get(_findings_by_id, e.id, set())),
+	}
+]
+
+_control_result_statuses := [r.status | some r in control_results]
+
+control_result_counts := {s: n |
+	some s in CONTROL_STATUSES
+	n := count([x | some x in _control_result_statuses; x == s])
 }

@@ -44,6 +44,28 @@ shape the CIS, NIST 800-53 and SOC 2 modules return. The AAC playbooks read it a
 - **Mechanism:** `tools/stig_generators/control_results.py` stamps the same block into every aggregator and writes
   the tests; run it after any STIG generator. `make check-generated` runs its `--check`.
 
+### Added — per-control results for CIS pfSense, CIS VyOS and IEC 62443
+
+`compliance_report` gains `control_results` (one row per control, passes included: `id`, `status`, `basis`,
+`in_scope`, `profile`, `findings`, plus `evidence` for the CIS modules and `group` for IEC 62443) and
+`control_result_counts`. Additive: no existing field, total or violation changes (compared against main at
+2d69e326 on empty, all-pass and mixed inputs).
+
+| Module | Controls | Where | Status read from |
+|---|---|---|---|
+| CIS pfSense v1.1.1 | 33 (profile `Level 1` / `Level 2`; 7 by attestation) | `cis_pfsense/compliance_assessment` (the document the AAC playbook reads) and `cis_pfsense/main/compliance_report` | the violation prefix: `evidence missing` / `evidence invalid` → evidence_missing, `not attested` → not_attested, any other → fail (fail wins), none → pass |
+| CIS VyOS | 23 (`total_controls`; profile `all`: the module assigns no levels) | `cis_vyos/compliance_assessment` and `cis_vyos/main/compliance_report` | the same, plus: a finding on a control whose top-level section (`system`, `service`, `firewall`, `interfaces`) was not collected is evidence_missing, not fail |
+| IEC 62443 | 55: SR 1.1 to SR 7.8 and the four process modules (`IEC 62443-2-1`, `-2-3`, `-2-4`, `-3-2`); profile SL 1 to SL 4 | `iec_62443/main/compliance_report` (the orchestrator's `iec_62443_main` report is unchanged) | each FR's new `sr_findings` map, which its `passing_srs` now counts; a process module's `partN_compliant` flag; a non-pass row is evidence_missing when every finding is an evidence gap |
+
+- Invariants under test in each module: the ids are the module's enumeration with no duplicates; the in-scope
+  count equals `total_controls`; the failing rows equal `failed_controls` and the controls the violations cite;
+  empty, irrelevant or (IEC) absent input yields no pass.
+- **Exports:** the OSCAL catalog for IEC 62443 gains the 53 index ids its findings do not spell alone (SR 1.1 to
+  SR 7.8, `IEC 62443-2-1`, `IEC 62443-2-4`), each under its own FR or Part module, so a row has a catalog target.
+  A pass row exports as satisfied, every other row as not-satisfied with its status as the reason.
+- The evidence-invalid findings (a value of the wrong type) are evidence_missing in the list; they still count as
+  failed controls, as before.
+
 ### Changed — read first: NIST 800-53 -1 controls and ODP periods, SSDF task keys, ISO 27001 and COBIT partial coverage (validation 2026-12-25, mediums: federal and management)
 
 **Facts no longer read** (callers lose them silently; send the replacement):

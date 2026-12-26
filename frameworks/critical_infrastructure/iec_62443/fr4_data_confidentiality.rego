@@ -253,14 +253,18 @@ violations contains "IEC 62443 SR 4.3 (DC): evidence missing — input.ics_syste
 
 compliant if count(violations) == 0
 
-fr4_passing_srs := count([sr |
-	sr := [
-		count([v | some v in violations; contains(v, "SR 4.1")]) == 0,
-		count([v | some v in violations; contains(v, "SR 4.2")]) == 0,
-		count([v | some v in violations; contains(v, "SR 4.3")]) == 0,
-	][_]
-	sr == true
-])
+# Findings per system security requirement: the messages that carry the requirement's id (an enhancement such as
+# "SR x.y RE 1" is a finding of its SR). A requirement passes when it has none. passing_srs and the per-requirement
+# results of iec_62443_main (control_results) both read this one map, so they cannot disagree.
+_sr_text := {
+	"SR 4.1": "SR 4.1",
+	"SR 4.2": "SR 4.2",
+	"SR 4.3": "SR 4.3",
+}
+
+sr_findings := {sr: {v | some v in violations; contains(v, text)} | some sr, text in _sr_text}
+
+fr4_passing_srs := count([sr | some sr, f in sr_findings; count(f) == 0])
 
 compliance_report := {
 	"foundational_requirement": "FR 4",
