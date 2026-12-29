@@ -17,6 +17,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   so most values are marked as conventions.
 - `information-security.md` is version 1.1: its list of topic policies is brought up to date.
 
+### Added — five more reference policy documents: PT, RA, SA, SC and SR (`policy_documents/`, 2026-12-29)
+- **Personally Identifiable Information Processing and Transparency, Risk Assessment, System and Services Acquisition,
+  System and Communications Protection, and Supply Chain Risk Management** are published as version 1.0. Every
+  Moderate-baseline control of RA, SA, SC and SR is referenced by a statement. The PT family is selected by the privacy
+  baseline only and is not in the spine: the policy lists by hand which statements carry out PT-1 to PT-8, and its
+  statements trace to the nearest spine controls.
+- Parameter values come from the library's checks where one exists; the rest are marked "convention, no library check".
+  Post-quantum cryptography is a planned transition with target dates taken from the federal profile of `pqc.main`.
+- The Information Security Policy is version 1.1: its list of topic policies is updated, no statement changed.
+
 ### Added — per-control results for every DISA STIG module (61 platforms)
 
 Every STIG `compliance_report` (and so `stig.<platform>.main` and the framework-key bridges, which pass it through)
