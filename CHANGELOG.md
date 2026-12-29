@@ -1019,6 +1019,14 @@ Found while writing a passing test input for every framework that had none. Each
   with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
   third, which leaves room under the limit on a shared runner.
 
+### Changed — COVERAGE.md counts a policy that a test reads
+
+`scripts/coverage_report.py` also counts a policy file as tested when a test reads a rule of its package
+(`data.<package>.<rule>`, directly or through an import), not only when a test package is named for it; the
+library-wide empty-input sweeps do not count. A test package name such as `security_testing` is no longer
+mangled. Most of the previous queue was tested and not seen. New tests for the three non-STIG files that had
+none of their own: the `cis_windows_2019` / `cis_windows_2022` key entrypoints and the SAP requirement view.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
