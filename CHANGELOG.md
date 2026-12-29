@@ -1019,6 +1019,12 @@ Found while writing a passing test input for every framework that had none. Each
   with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
   third, which leaves room under the limit on a shared runner.
 
+### Fixed — scheduled secret scan red on test fixtures (audit H-2026-12-28-1)
+
+All 314 gitleaks findings were fixture values or test identifiers, not credentials. `.gitleaks.toml` allows the two
+value shapes in the five generated unreadable-evidence tests (path and value must both match); the other four
+findings are accepted by fingerprint in `.gitleaksignore`. No rule or input contract changed.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
