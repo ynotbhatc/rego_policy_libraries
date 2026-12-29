@@ -48,17 +48,17 @@ CONTROL := "AU-12"
 
 CHECKS := {
 	"AU-12.01": {
-		"title": "the audit package is installed",
-		"requirement": "the audit package is installed",
+		"title": "the audit packages are installed",
+		"requirement": "the audit and audit-libs packages are installed",
 		"stig": ["RHEL-09-653010"],
 		"cis": ["6.2.1.1"],
 		"origin": "benchmark",
 		"parameters": [],
-		"facts": ["packages.audit"],
+		"facts": ["packages.audit with packages.audit-libs"],
 	},
 	"AU-12.02": {
 		"title": "auditd is running",
-		"requirement": "auditd is active, and enabled where the unit state is known",
+		"requirement": "auditd.service is enabled and running",
 		"stig": ["RHEL-09-653015"],
 		"cis": ["6.2.1.4"],
 		"origin": "benchmark",
@@ -883,14 +883,17 @@ else := set()
 
 readings contains r if some r in _package_readings("AU-12.01", "audit", true)
 
-# CIS asks for the library package too; it can only spoil the result
-readings contains _reading("AU-12.01", "packages.audit-libs", _bool_state(v, true), v) if {
+# the library package is asked for too, so the first package alone does not answer the check
+readings contains _reading("AU-12.01", "packages.audit-libs", _libs_state(v), v) if {
+	object.get(input, ["packages", "audit"], null) != null
 	v := object.get(input, ["packages", "audit-libs"], null)
-	v != null
-	_bool_state(v, true) != "met"
 }
 
-readings contains r if some r in _unit_in_use_readings("AU-12.02", "auditd")
+_libs_state(v) := "invalid" if v == null
+
+_libs_state(v) := _bool_state(v, true) if v != null
+
+readings contains r if some r in _unit_enabled_readings("AU-12.02", "auditd")
 
 readings contains _reading("AU-12.03", "grub", _boot_state, {"kernel_args": _boot_args, "default_cmdline_linux": _boot_default}) if {
 	some v in [_boot_args, _boot_default]
@@ -1653,6 +1656,17 @@ _package_readings(check, name, want) := {_reading(check, sprintf("packages.%s", 
 }
 
 _unit_in_use_readings(check, name) := (_is_active_readings(check, name) | _unit_entry_readings(check, name)) | _unit_absent_readings(check, name)
+
+# a unit that has to come back after a restart as well. `systemctl is-active` says nothing about that, so its text can
+# fail the check and cannot pass it: without the unit's entry the check has no answer.
+_unit_enabled_readings(check, name) := (_unit_entry_readings(check, name) | _unit_absent_readings(check, name)) | _is_active_only_readings(check, name)
+
+_is_active_only_readings(check, name) := {r | some r in _is_active_readings(check, name); r.state != "met"} | {_reading(check, sprintf("services[%s.service]", [name]), "invalid", "active, and whether it is enabled was not collected") |
+	some r in _is_active_readings(check, name)
+	r.state == "met"
+	unit := concat("", [name, ".service"])
+	object.get(input, ["services", unit], null) == null
+}
 
 _is_active_readings(check, name) := {_reading(check, sprintf("services.%s", [name]), _is_active_state(v), v) |
 	v := object.get(input, ["services", name], null)

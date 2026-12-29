@@ -35,7 +35,8 @@ Four examples for RHEL 9:
 
 [`golden/parameters/rhel_9/data.json`](../golden/parameters/rhel_9/data.json) records every value, the rule ids it comes
 from, which one won and why. Tests hold it to that: a host that passes the golden benchmark at its defaults also passes
-every STIG rule and every automated CIS recommendation the checks cite.
+every STIG rule and every automated CIS recommendation the checks cite. The tests use one host per input shape, and send
+the publisher's module the same setting in its own encoding where it reads another.
 
 In one place the two cannot both be met. The STIG requires the system crypto policy to be exactly `FIPS`; CIS 1.6.7
 requires the `PQ` subpolicy where the host has it. The golden default follows the STIG and does not claim CIS 1.6.7.
@@ -43,9 +44,11 @@ requires the `PQ` subpolicy where the host has it. The golden default follows th
 ## Adopting it
 
 1. **Collect facts as you do now.** The modules read the facts the STIG and CIS RHEL 9 modules read, in either shape, so
-   a host is assessed once and reported three ways. Two names hold different things in the two shapes: `crypto_policy`
-   (the policy's name, or an object with the text of `CURRENT.pol`) and `pam.password_auth`. Send the object form of
-   `crypto_policy`, with the name in `initial_setup.crypto_policy`: the text answers two checks the name cannot.
+   a host is assessed once and reported three ways. Three names hold different things in the two shapes, and the golden
+   modules read both: `wireless_interfaces`, `pam.password_auth` and `crypto_policy`. The last one needs a choice. As an
+   object with the text of `CURRENT.pol`, and the policy's name in `initial_setup.crypto_policy`, it answers every golden
+   and CIS check, and the STIG module cannot decide RHEL-09-215105 from the same document. As the name alone it answers
+   the STIG module, and SC-13.05 and SC-13.06 stay without evidence.
 2. **Load the parameters beside the policies** ([`golden/README.md`](../golden/README.md)). Without them, every check
    that uses one is reported as not decided. Nothing passes by default.
 3. **Set the parameters that are yours.** The first is `banner_text`: the STIG's notice speaks for the United States
@@ -102,5 +105,8 @@ log on over SSH, and account lockout does nothing against a password that is alr
 - **The CIS assignments are this library's own judgement.** CIS publishes a mapping under a licence that does not allow
   it to be shipped here. [`golden/editorial/rhel_9/data.json`](../golden/editorial/rhel_9/data.json) was made
   recommendation by recommendation, is marked editorial, and is not derived from that mapping.
+- **It sees what the facts show.** The STIG-shape facts say less in three places, and a check there passes on what was
+  sent: whether a kernel module that is blocked is still loaded (CM-7), a separate `root_unlock_time` (AC-7.02), and
+  signature algorithms in the crypto policy (SC-13.03). The CIS-shape facts show all three.
 - **It covers the controls listed in [`golden/README.md`](../golden/README.md) and no others.** The STIG rules of those
   controls that no check covers are named, with the reason, in `golden/index.json`.

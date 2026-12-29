@@ -25,7 +25,6 @@ package golden.rhel_9.sc_8
 #   ssh_config.RekeyLimit / ssh.sshd_config_raw            sshd setting (sshd -T)
 #   wireless_interfaces                                    STIG shape: list of configured interfaces;
 #                                                          CIS shape: {has_wireless, modules: [{module, disabled, loaded}]}
-#   wireless_radios_present                                boolean, optional
 #   named.include_lines                                    the include lines of /etc/named.conf
 #   fips.fips_enabled                                      text of /proc/sys/crypto/fips_enabled
 
@@ -625,6 +624,9 @@ _sshd_unreadable := {{"source": "ssh.sshd_config_raw", "raw": true, "set": true,
 
 _sshd(path, keyword) := (_sshd_field(path) | _sshd_text(keyword)) | _sshd_unreadable
 
+# a keyword the STIG shape has no field for
+_sshd_effective(keyword) := _sshd_text(keyword) | _sshd_unreadable
+
 _sshd_global := array.slice(ls, 0, end) if {
 	ls := _lines(input.ssh.sshd_config_raw)
 	end := min(array.concat([i | some i, l in ls; regex.match(`(?i)^match\s`, l)], [count(ls)]))
@@ -686,6 +688,17 @@ _package_readings(check, name, want) := {_reading(check, sprintf("packages.%s", 
 }
 
 _unit_in_use_readings(check, name) := (_is_active_readings(check, name) | _unit_entry_readings(check, name)) | _unit_absent_readings(check, name)
+
+# a unit that has to come back after a restart as well. `systemctl is-active` says nothing about that, so its text can
+# fail the check and cannot pass it: without the unit's entry the check has no answer.
+_unit_enabled_readings(check, name) := (_unit_entry_readings(check, name) | _unit_absent_readings(check, name)) | _is_active_only_readings(check, name)
+
+_is_active_only_readings(check, name) := {r | some r in _is_active_readings(check, name); r.state != "met"} | {_reading(check, sprintf("services[%s.service]", [name]), "invalid", "active, and whether it is enabled was not collected") |
+	some r in _is_active_readings(check, name)
+	r.state == "met"
+	unit := concat("", [name, ".service"])
+	object.get(input, ["services", unit], null) == null
+}
 
 _is_active_readings(check, name) := {_reading(check, sprintf("services.%s", [name]), _is_active_state(v), v) |
 	v := object.get(input, ["services", name], null)

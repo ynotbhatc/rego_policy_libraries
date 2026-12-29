@@ -10,7 +10,7 @@
   "golden/rhel_9/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.golden.rhel_9.fixtures_test.host_stig_facts",
+ "x-fixture": "data.golden.rhel_9.ac_7_test.host_stig",
  "type": "object",
  "properties": {
   "ansible_facts": {
@@ -403,7 +403,7 @@
         "type": "string",
         "x-type-source": "fixture",
         "examples": [
-         "firewire-core"
+         "freevxfs"
         ]
        }
       }
@@ -444,7 +444,7 @@
         "type": "string",
         "x-type-source": "fixture",
         "examples": [
-         "atm"
+         "dccp"
         ]
        }
       }
@@ -688,7 +688,7 @@
    "type": "object",
    "properties": {
     "autorun_never": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in cm_7.rego.",
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
@@ -746,6 +746,14 @@
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
+    "autorun_never": {
+     "description": "Read in cm_7.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "false"
+     ]
+    },
     "banner_message_enable": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "string",
@@ -1135,161 +1143,7 @@
       }
      }
     },
-    "dccp": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
     "firewire-core": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
-    "freevxfs": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
-    "hfs": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
-    "hfsplus": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
-    "jffs2": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
-    "overlay": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
-    "rds": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
@@ -1333,51 +1187,7 @@
       }
      }
     },
-    "squashfs": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
     "tipc": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "blacklisted": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "install": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/bin/false"
-       ]
-      }
-     }
-    },
-    "udf": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
@@ -1629,7 +1439,7 @@
    "type": "object",
    "properties": {
     "audit": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in au_12.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -1637,7 +1447,12 @@
      ]
     },
     "audit-libs": {
-     "description": "Read in au_12.rego."
+     "description": "Read in au_12.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "autofs": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -2259,14 +2074,6 @@
    "description": "Read in ac_11.rego, ac_17.rego, ac_8.rego, au_12.rego and 4 more.",
    "type": "object",
    "properties": {
-    "auditd": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "active"
-     ]
-    },
     "auditd.service": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -2318,14 +2125,6 @@
        ]
       }
      }
-    },
-    "firewalld": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "active"
-     ]
     },
     "firewalld.service": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -2658,14 +2457,6 @@
          180
         ]
        },
-       "username": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "string",
-        "x-type-source": "fixture",
-        "examples": [
-         "admin1"
-        ]
-       },
        "warn_days": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": [
@@ -2830,6 +2621,7 @@
   "gnome.session_idle_delay",
   "gnome.smartcard_removal_action",
   "gnome_writable",
+  "gnome_writable.autorun_never",
   "gnome_writable.banner_message_enable",
   "gnome_writable.screensaver_lock_delay",
   "gnome_writable.screensaver_lock_enabled",
@@ -2879,39 +2671,12 @@
   "modprobe.cramfs",
   "modprobe.cramfs.blacklisted",
   "modprobe.cramfs.install",
-  "modprobe.dccp",
-  "modprobe.dccp.blacklisted",
-  "modprobe.dccp.install",
-  "modprobe.freevxfs",
-  "modprobe.freevxfs.blacklisted",
-  "modprobe.freevxfs.install",
-  "modprobe.hfs",
-  "modprobe.hfs.blacklisted",
-  "modprobe.hfs.install",
-  "modprobe.hfsplus",
-  "modprobe.hfsplus.blacklisted",
-  "modprobe.hfsplus.install",
-  "modprobe.jffs2",
-  "modprobe.jffs2.blacklisted",
-  "modprobe.jffs2.install",
-  "modprobe.overlay",
-  "modprobe.overlay.blacklisted",
-  "modprobe.overlay.install",
-  "modprobe.rds",
-  "modprobe.rds.blacklisted",
-  "modprobe.rds.install",
   "modprobe.sctp",
   "modprobe.sctp.blacklisted",
   "modprobe.sctp.install",
-  "modprobe.squashfs",
-  "modprobe.squashfs.blacklisted",
-  "modprobe.squashfs.install",
   "modprobe.tipc",
   "modprobe.tipc.blacklisted",
   "modprobe.tipc.install",
-  "modprobe.udf",
-  "modprobe.udf.blacklisted",
-  "modprobe.udf.install",
   "modprobe[\"firewire-core\"]",
   "modprobe[\"firewire-core\"].blacklisted",
   "modprobe[\"firewire-core\"].install",
@@ -3020,9 +2785,7 @@
   "rsyslog.config_lines",
   "rsyslog.listening_sockets",
   "services",
-  "services.auditd",
   "services.fapolicyd",
-  "services.firewalld",
   "services.sshd",
   "services.usbguard",
   "services[\"auditd.service\"]",
@@ -3073,7 +2836,6 @@
   "user_group.shadow_entries[].has_password",
   "user_group.shadow_entries[].last_change",
   "user_group.shadow_entries[].max_days",
-  "user_group.shadow_entries[].username",
   "user_group.shadow_entries[].warn_days",
   "virtual_machine",
   "wireless_interfaces",

@@ -22,7 +22,7 @@ package golden.rhel_9.ac_17
 #
 # Input (the facts the STIG and CIS RHEL 9 modules read; either shape is enough, and both must agree when both are sent):
 #   packages.<name>, services.firewalld, services["firewalld.service"]
-#   ssh_config.<Keyword> / ssh.sshd_config_raw             sshd settings (sshd -T)
+#   ssh_config.{LogLevel, RekeyLimit} / ssh.sshd_config_raw   sshd settings (sshd -T)
 #   openssh_config.{Ciphers, MACs}, opensshserver_config.{Ciphers, MACs}   the crypto-policy back-ends
 #   rsyslog.config_lines                                   active lines of rsyslog.conf and rsyslog.d
 #   fips.fips_enabled                                      text of /proc/sys/crypto/fips_enabled
@@ -47,7 +47,7 @@ CHECKS := {
 	},
 	"AC-17.02": {
 		"title": "the firewall is running",
-		"requirement": "firewalld is active, and enabled where the unit state is known",
+		"requirement": "firewalld.service is enabled and running",
 		"stig": ["RHEL-09-251015"],
 		"cis": ["4.1.3"],
 		"origin": "benchmark",
@@ -106,7 +106,7 @@ CHECKS := {
 		"cis": ["5.1.5"],
 		"origin": "benchmark",
 		"parameters": ["ssh_ciphers"],
-		"facts": ["ssh_config.Ciphers", "ssh.sshd_config_raw"],
+		"facts": ["ssh.sshd_config_raw"],
 	},
 	"AC-17.09": {
 		"title": "the running sshd offers only approved message authentication codes",
@@ -115,7 +115,7 @@ CHECKS := {
 		"cis": ["5.1.7"],
 		"origin": "benchmark",
 		"parameters": ["ssh_macs"],
-		"facts": ["ssh_config.MACs", "ssh.sshd_config_raw"],
+		"facts": ["ssh.sshd_config_raw"],
 	},
 	"AC-17.10": {
 		"title": "the running sshd offers no weak key exchange",
@@ -124,7 +124,7 @@ CHECKS := {
 		"cis": ["5.1.6"],
 		"origin": "benchmark",
 		"parameters": ["ssh_kex_denied"],
-		"facts": ["ssh_config.KexAlgorithms", "ssh.sshd_config_raw"],
+		"facts": ["ssh.sshd_config_raw"],
 	},
 	"AC-17.11": {
 		"title": "sshd renews session keys",
@@ -151,7 +151,7 @@ CHECKS := {
 		"cis": ["5.1.11"],
 		"origin": "benchmark",
 		"parameters": [],
-		"facts": ["ssh_config.DisableForwarding", "ssh.sshd_config_raw"],
+		"facts": ["ssh.sshd_config_raw"],
 	},
 	"AC-17.14": {
 		"title": "an SSH connection that does not authenticate is dropped",
@@ -160,7 +160,7 @@ CHECKS := {
 		"cis": ["5.1.15"],
 		"origin": "benchmark",
 		"parameters": ["sshd_login_grace_time"],
-		"facts": ["ssh_config.LoginGraceTime", "ssh.sshd_config_raw"],
+		"facts": ["ssh.sshd_config_raw"],
 	},
 	"AC-17.15": {
 		"title": "sshd limits unauthenticated connections",
@@ -169,7 +169,7 @@ CHECKS := {
 		"cis": ["5.1.18"],
 		"origin": "benchmark",
 		"parameters": ["sshd_max_startups"],
-		"facts": ["ssh_config.MaxStartups", "ssh.sshd_config_raw"],
+		"facts": ["ssh.sshd_config_raw"],
 	},
 	"AC-17.16": {
 		"title": "sshd refuses passwords",
@@ -229,7 +229,7 @@ else := set()
 
 readings contains r if some r in _package_readings("AC-17.01", "firewalld", true)
 
-readings contains r if some r in _unit_in_use_readings("AC-17.02", "firewalld")
+readings contains r if some r in _unit_enabled_readings("AC-17.02", "firewalld")
 
 readings contains _reading("AC-17.03", s.source, _sshd_allowed_state("sshd_log_level", s), s.value) if {
 	some s in _sshd(["ssh_config", "LogLevel"], "loglevel")
@@ -258,15 +258,15 @@ readings contains _reading("AC-17.07", "opensshserver_config.MACs", _csv_state("
 }
 
 readings contains _reading("AC-17.08", s.source, _sshd_csv_state("ssh_ciphers", s), s.value) if {
-	some s in _sshd(["ssh_config", "Ciphers"], "ciphers")
+	some s in _sshd_effective("ciphers")
 }
 
 readings contains _reading("AC-17.09", s.source, _sshd_csv_state("ssh_macs", s), s.value) if {
-	some s in _sshd(["ssh_config", "MACs"], "macs")
+	some s in _sshd_effective("macs")
 }
 
 readings contains _reading("AC-17.10", s.source, _kex_state(s), s.value) if {
-	some s in _sshd(["ssh_config", "KexAlgorithms"], "kexalgorithms")
+	some s in _sshd_effective("kexalgorithms")
 }
 
 _kex_state(s) := "unset" if {
@@ -299,11 +299,11 @@ readings contains _reading("AC-17.12", s.source, "invalid", s.value) if some s i
 _access_set := {k | some k in _access_lists; some v in _sshd_values(k); v != ""}
 
 readings contains _reading("AC-17.13", s.source, _sshd_is_state(s, "yes"), s.value) if {
-	some s in _sshd(["ssh_config", "DisableForwarding"], "disableforwarding")
+	some s in _sshd_effective("disableforwarding")
 }
 
 readings contains _reading("AC-17.14", s.source, _grace_state(s), s.value) if {
-	some s in _sshd(["ssh_config", "LoginGraceTime"], "logingracetime")
+	some s in _sshd_effective("logingracetime")
 }
 
 # sshd time values: a sequence of a number and an optional unit ("60", "1m", "1m30s")
@@ -323,7 +323,7 @@ _seconds(v) := sum([(to_number(m[1]) * _units[lower(m[2])]) | some m in regex.fi
 _units := {"": 1, "s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}
 
 readings contains _reading("AC-17.15", s.source, _startups_state(s), s.value) if {
-	some s in _sshd(["ssh_config", "MaxStartups"], "maxstartups")
+	some s in _sshd_effective("maxstartups")
 }
 
 # start:rate:full, each at most the parameter's value for it; a lone number is the start value
@@ -855,6 +855,9 @@ _sshd_unreadable := {{"source": "ssh.sshd_config_raw", "raw": true, "set": true,
 
 _sshd(path, keyword) := (_sshd_field(path) | _sshd_text(keyword)) | _sshd_unreadable
 
+# a keyword the STIG shape has no field for
+_sshd_effective(keyword) := _sshd_text(keyword) | _sshd_unreadable
+
 _sshd_global := array.slice(ls, 0, end) if {
 	ls := _lines(input.ssh.sshd_config_raw)
 	end := min(array.concat([i | some i, l in ls; regex.match(`(?i)^match\s`, l)], [count(ls)]))
@@ -916,6 +919,17 @@ _package_readings(check, name, want) := {_reading(check, sprintf("packages.%s", 
 }
 
 _unit_in_use_readings(check, name) := (_is_active_readings(check, name) | _unit_entry_readings(check, name)) | _unit_absent_readings(check, name)
+
+# a unit that has to come back after a restart as well. `systemctl is-active` says nothing about that, so its text can
+# fail the check and cannot pass it: without the unit's entry the check has no answer.
+_unit_enabled_readings(check, name) := (_unit_entry_readings(check, name) | _unit_absent_readings(check, name)) | _is_active_only_readings(check, name)
+
+_is_active_only_readings(check, name) := {r | some r in _is_active_readings(check, name); r.state != "met"} | {_reading(check, sprintf("services[%s.service]", [name]), "invalid", "active, and whether it is enabled was not collected") |
+	some r in _is_active_readings(check, name)
+	r.state == "met"
+	unit := concat("", [name, ".service"])
+	object.get(input, ["services", unit], null) == null
+}
 
 _is_active_readings(check, name) := {_reading(check, sprintf("services.%s", [name]), _is_active_state(v), v) |
 	v := object.get(input, ["services", name], null)

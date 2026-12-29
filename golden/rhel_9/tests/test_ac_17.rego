@@ -14,7 +14,8 @@ host_cis := json.remove(fixtures.host_cis_facts, ["initial_setup"])
 cases := [
 	{"check": "AC-17.01", "host": "stig", "why": "not installed", "status": "fail", "set": {"/packages/firewalld": false}},
 	{"check": "AC-17.01", "host": "cis", "why": "text for a boolean", "status": "evidence_missing", "set": {"/packages/firewalld": "true"}},
-	{"check": "AC-17.02", "host": "stig", "why": "not running", "status": "fail", "set": {"/services/firewalld": "inactive"}},
+	{"check": "AC-17.02", "host": "stig", "why": "is-active says it stopped", "status": "fail", "remove": ["/services/firewalld.service"], "set": {"/services/firewalld": "inactive"}},
+	{"check": "AC-17.02", "host": "stig", "why": "active, and nobody knows whether it starts at boot", "status": "evidence_missing", "remove": ["/services/firewalld.service"], "set": {"/services/firewalld": "active"}},
 	{"check": "AC-17.02", "host": "cis", "why": "running and not enabled", "status": "fail", "set": {"/services/firewalld.service/status": "disabled"}},
 	{"check": "AC-17.02", "host": "cis", "why": "the inventory does not list it", "status": "fail", "remove": ["/services/firewalld.service"]},
 	{"check": "AC-17.02", "host": "cis", "why": "no unit state", "status": "evidence_missing", "remove": ["/services/firewalld.service/state"]},
@@ -79,14 +80,14 @@ test_ac_17_cases_24_to_35 if {
 	count(wrong) == 0
 }
 
-test_ac_17_cases_36_to_38 if {
-	count(_facts(36, 38)) == 3
-	wrong := _wrong(36, 38)
+test_ac_17_cases_36_to_39 if {
+	count(_facts(36, 39)) == 4
+	wrong := _wrong(36, 39)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_ac_17_no_case_is_left_out if count(cases) == 39
+test_ac_17_no_case_is_left_out if count(cases) == 40
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}

@@ -28,7 +28,7 @@ package golden.rhel_9.ac_7
 #   pam_d["system-auth"|"password-auth"]                  list of the active lines, in file order
 #   pam.system_auth, pam.password_auth                    text of the same files
 #   faillock_dir.selinux_type                             SELinux type of the tally directory (ls -Zd)
-#   ssh_config.MaxAuthTries / ssh.sshd_config_raw         sshd setting (sshd -T)
+#   ssh.sshd_config_raw                                   text of `sshd -T`
 #   parameters.<name>                                     optional overrides of the golden defaults
 
 import rego.v1
@@ -47,7 +47,7 @@ CHECKS := {
 	},
 	"AC-7.02": {
 		"title": "the lockout covers the root account",
-		"requirement": "even_deny_root present, and root_unlock_time, when set, at least {faillock_root_unlock_time} seconds",
+		"requirement": "even_deny_root present, and root_unlock_time, when the text of the file sets it, at least {faillock_root_unlock_time} seconds",
 		"stig": ["RHEL-09-411080"],
 		"cis": ["5.3.3.1.3"],
 		"origin": "benchmark",
@@ -124,7 +124,7 @@ CHECKS := {
 		"cis": ["5.1.17"],
 		"origin": "benchmark",
 		"parameters": ["sshd_max_auth_tries"],
-		"facts": ["ssh_config.MaxAuthTries", "ssh.sshd_config_raw"],
+		"facts": ["ssh.sshd_config_raw"],
 	},
 }
 
@@ -267,7 +267,7 @@ _not_unix_before(l, i, first) if {
 # ---- AC-7.10
 
 readings contains _reading("AC-7.10", s.source, _sshd_num_state("sshd_max_auth_tries", s), s.value) if {
-	some s in _sshd(["ssh_config", "MaxAuthTries"], "maxauthtries")
+	some s in _sshd_effective("maxauthtries")
 }
 
 # BEGIN golden block: core (stamped by scripts/gen_golden_index.py; edit golden/blocks/core.rego.tmpl)
@@ -785,6 +785,9 @@ _sshd_unreadable := {{"source": "ssh.sshd_config_raw", "raw": true, "set": true,
 }
 
 _sshd(path, keyword) := (_sshd_field(path) | _sshd_text(keyword)) | _sshd_unreadable
+
+# a keyword the STIG shape has no field for
+_sshd_effective(keyword) := _sshd_text(keyword) | _sshd_unreadable
 
 _sshd_global := array.slice(ls, 0, end) if {
 	ls := _lines(input.ssh.sshd_config_raw)

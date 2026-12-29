@@ -395026,7 +395026,7 @@
        {
         "uuid": "c0f25836-159c-5bff-93aa-5ace022cdade",
         "control-id": "golden_rhel_9-AU-12.01",
-        "description": "Evaluated by Rego package golden.rhel_9.au_12 (golden/rhel_9/au_12.rego): the audit package is installed",
+        "description": "Evaluated by Rego package golden.rhel_9.au_12 (golden/rhel_9/au_12.rego): the audit packages are installed",
         "props": [
          {
           "name": "label",

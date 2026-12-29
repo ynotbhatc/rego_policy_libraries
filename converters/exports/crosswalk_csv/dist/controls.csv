@@ -17128,7 +17128,7 @@ golden_rhel_9,AC-8.05,golden_rhel_9-AC-8.05,sshd shows the notice before logon,s
 golden_rhel_9,AC-8.06,golden_rhel_9-AC-8.06,the graphical logon shows a notice,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
 golden_rhel_9,AC-8.07,golden_rhel_9-AC-8.07,a user cannot turn the graphical notice off,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
 golden_rhel_9,AC-8.08,golden_rhel_9-AC-8.08,the graphical logon shows the approved notice,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
-golden_rhel_9,AU-12.01,golden_rhel_9-AU-12.01,the audit package is installed,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.01,golden_rhel_9-AU-12.01,the audit packages are installed,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
 golden_rhel_9,AU-12.02,golden_rhel_9-AU-12.02,auditd is running,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
 golden_rhel_9,AU-12.03,golden_rhel_9-AU-12.03,processes that start before auditd are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
 golden_rhel_9,AU-12.04,golden_rhel_9-AU-12.04,auditd records this host's own events,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego

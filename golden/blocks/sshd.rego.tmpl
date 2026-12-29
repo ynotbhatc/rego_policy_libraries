@@ -24,6 +24,9 @@ _sshd_unreadable := {{"source": "ssh.sshd_config_raw", "raw": true, "set": true,
 
 _sshd(path, keyword) := (_sshd_field(path) | _sshd_text(keyword)) | _sshd_unreadable
 
+# a keyword the STIG shape has no field for
+_sshd_effective(keyword) := _sshd_text(keyword) | _sshd_unreadable
+
 _sshd_global := array.slice(ls, 0, end) if {
 	ls := _lines(input.ssh.sshd_config_raw)
 	end := min(array.concat([i | some i, l in ls; regex.match(`(?i)^match\s`, l)], [count(ls)]))

@@ -20,15 +20,15 @@ cases := [
 	{"check": "CM-7.06", "host": "cis", "why": "cramfs is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/1/loaded": true}},
 	{"check": "CM-7.07", "host": "stig", "why": "usb-storage is not on the deny list", "status": "fail", "set": {"/modprobe/usb-storage/blacklisted": false}},
 	{"check": "CM-7.08", "host": "cis", "why": "bluetooth is loaded", "status": "fail", "set": {"/disabled_network_modules/modules/6/loaded": true}},
-	{"check": "CM-7.09", "host": "stig", "why": "dccp is not on the deny list", "status": "fail", "set": {"/modprobe/dccp/blacklisted": false}},
+	{"check": "CM-7.09", "host": "cis", "why": "dccp is loaded", "status": "fail", "set": {"/disabled_network_modules/modules/4/loaded": true}},
 	{"check": "CM-7.10", "host": "cis", "why": "rds is loaded", "status": "fail", "set": {"/disabled_network_modules/modules/5/loaded": true}},
-	{"check": "CM-7.11", "host": "stig", "why": "freevxfs is not on the deny list", "status": "fail", "set": {"/modprobe/freevxfs/blacklisted": false}},
+	{"check": "CM-7.11", "host": "cis", "why": "freevxfs is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/3/loaded": true}},
 	{"check": "CM-7.12", "host": "cis", "why": "hfs is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/4/loaded": true}},
-	{"check": "CM-7.13", "host": "stig", "why": "hfsplus is not on the deny list", "status": "fail", "set": {"/modprobe/hfsplus/blacklisted": false}},
+	{"check": "CM-7.13", "host": "cis", "why": "hfsplus is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/5/loaded": true}},
 	{"check": "CM-7.14", "host": "cis", "why": "jffs2 is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/6/loaded": true}},
-	{"check": "CM-7.15", "host": "stig", "why": "overlay is not on the deny list", "status": "fail", "set": {"/modprobe/overlay/blacklisted": false}},
+	{"check": "CM-7.15", "host": "cis", "why": "overlay is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/7/loaded": true}},
 	{"check": "CM-7.16", "host": "cis", "why": "squashfs is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/8/loaded": true}},
-	{"check": "CM-7.17", "host": "stig", "why": "udf is not on the deny list", "status": "fail", "set": {"/modprobe/udf/blacklisted": false}},
+	{"check": "CM-7.17", "host": "cis", "why": "udf is loaded", "status": "fail", "set": {"/disabled_filesystem_modules/modules/9/loaded": true}},
 	{"check": "CM-7.18", "host": "cis", "why": "sendmail is installed", "status": "fail", "set": {"/packages/sendmail": true}},
 	{"check": "CM-7.19", "host": "stig", "why": "nfs-utils is installed", "status": "fail", "set": {"/packages/nfs-utils": true}},
 	{"check": "CM-7.20", "host": "cis", "why": "telnet-server is installed", "status": "fail", "set": {"/packages/telnet-server": true}},
@@ -83,6 +83,7 @@ cases := [
 	{"check": "CM-7.49", "host": "cis", "why": "a flag is missing", "status": "evidence_missing", "remove": ["/mount_options/dev_shm/has_nosuid"]},
 	{"check": "CM-7.55", "host": "stig", "why": "a BIOS host", "status": "not_applicable", "remove": ["/filesystem_mounts/3"], "set": {"/boot_firmware": "bios"}},
 	{"check": "CM-7.55", "host": "stig", "why": "vfat has no set-user-ID bit", "status": "not_applicable", "set": {"/filesystem_mounts/3": {"mount": "/boot/efi", "fstype": "vfat", "options": ["rw"]}}},
+	{"check": "CM-7.55", "host": "cis", "why": "vfat, from Ansible's own facts", "status": "not_applicable", "set": {"/ansible_facts/ansible_mounts/3": {"mount": "/boot/efi", "fstype": "vfat", "options": "rw,relatime"}}},
 	{"check": "CM-7.56", "host": "stig", "why": "no pti", "status": "fail", "set": {"/grub/default_cmdline_linux": "audit=1"}},
 	{"check": "CM-7.56", "host": "cis", "why": "no pti", "status": "fail", "edit": [["/bootloader/grub_config", "pti=on ", ""]]},
 	{"check": "CM-7.57", "host": "stig", "why": "EPEL", "status": "fail", "set": {"/dnf_repolist": [{"id": "epel", "name": "Extra Packages"}]}},
@@ -92,6 +93,8 @@ cases := [
 	{"check": "CM-7.60", "host": "stig", "why": "serves time", "status": "fail", "set": {"/chrony_conf/port": "123"}},
 	{"check": "CM-7.61", "host": "cis", "why": "takes commands", "status": "fail", "set": {"/chrony_conf/cmdport": "323"}},
 	{"check": "CM-7.62", "host": "stig", "why": "autorun on", "status": "fail", "set": {"/gnome/autorun_never": "false"}},
+	{"check": "CM-7.62", "host": "stig", "why": "a user can change it", "status": "fail", "set": {"/gnome_writable/autorun_never": "true"}},
+	{"check": "CM-7.62", "host": "stig", "why": "the lock was not collected", "status": "evidence_missing", "remove": ["/gnome_writable/autorun_never"]},
 	{"check": "CM-7.62", "host": "cis", "why": "a user can change it", "status": "fail", "set": {"/initial_setup/gdm_autorun_override_allowed": true}},
 	{"check": "CM-7.62", "host": "cis", "why": "the lock was not collected", "status": "evidence_missing", "remove": ["/initial_setup/gdm_autorun_override_allowed"]},
 	{"check": "CM-7.62", "host": "stig", "why": "no desktop", "status": "not_applicable", "set": {"/gui_installed": false}},
@@ -191,14 +194,21 @@ test_cm_7_cases_80_to_87 if {
 	count(wrong) == 0
 }
 
-test_cm_7_cases_88_to_94 if {
-	count(_facts(88, 94)) == 7
-	wrong := _wrong(88, 94)
+test_cm_7_cases_88_to_95 if {
+	count(_facts(88, 95)) == 8
+	wrong := _wrong(88, 95)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_cm_7_no_case_is_left_out if count(cases) == 95
+test_cm_7_cases_96_to_97 if {
+	count(_facts(96, 97)) == 2
+	wrong := _wrong(96, 97)
+	print("wrong:", wrong)
+	count(wrong) == 0
+}
+
+test_cm_7_no_case_is_left_out if count(cases) == 98
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}
@@ -231,7 +241,7 @@ test_cm_7_no_facts_no_pass if {
 # report says so
 test_cm_7_a_role_is_a_looser_override if {
 	kept := [m | some m in data.golden.parameters.rhel_9.disabled_kernel_modules["default"]; m != "overlay"]
-	host := json.patch(host_stig, [{"op": "add", "path": "/parameters", "value": {"disabled_kernel_modules": kept}}, {"op": "remove", "path": "/modprobe/overlay"}])
+	host := json.patch(host_stig, [{"op": "add", "path": "/parameters", "value": {"disabled_kernel_modules": kept}}, {"op": "replace", "path": "/disabled_filesystem_modules/modules/4", "value": {"module": "overlay", "disabled": false, "loaded": true}}])
 	r := mod.compliance_report with input as host
 	r.compliant
 	[row.id | some row in r.control_results; "disabled_kernel_modules" in row.parameters; row.status == "not_applicable"] == ["CM-7.15"]

@@ -17,17 +17,17 @@ _parameters := data.golden.parameters.rhel_9
 # Two facts have one name and two shapes. The STIG module reads crypto_policy as the policy's name; the golden module
 # reads it either way, and the text of CURRENT.pol needs the other one.
 _stig_host := object.union(object.remove(fixtures.host_stig_facts, ["crypto_policy"]), {
-	# three facts only the STIG module needs, because the golden modules read the same settings from others
+	# the same settings in the encoding only the STIG module reads
+	"services": {"firewalld": "active", "auditd": "active"},
 	"pam": {"password_auth": {"pam_unix_password_lines": ["password sufficient pam_unix.so sha512 shadow use_authtok"]}},
 	"shadow_maxdays_out_of_range": [],
 	"crypto_policy": "FIPS",
 	"crypto_policy_state": {"hash": _parameters.crypto_policy_hashes["default"], "min_rsa_size": 2048},
 })
 
-# the profile, and two facts the CIS module wants reported where the golden module needs them only when they are bad news
+# the profile, and the desktop flag, which the golden module needs only when there is no desktop
 _cis_host := object.union(fixtures.host_cis_facts, {
 	"profile": "level2_server",
-	"packages": {"audit-libs": true},
 	"initial_setup": {"gdm_installed": true},
 })
 

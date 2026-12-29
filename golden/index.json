@@ -724,7 +724,7 @@
      "package": "golden.rhel_9.au_12",
      "checks": {
       "AU-12.01": {
-       "title": "the audit package is installed",
+       "title": "the audit packages are installed",
        "origin": "benchmark",
        "stig": [
         "RHEL-09-653010"

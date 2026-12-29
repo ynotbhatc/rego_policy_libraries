@@ -903,7 +903,7 @@
   "golden_rhel_9": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/golden_rhel_9/schema.json",
-   "known_paths": 335,
+   "known_paths": 306,
    "required_paths": 0,
    "source": [
     "golden/rhel_9/"

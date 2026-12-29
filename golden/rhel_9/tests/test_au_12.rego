@@ -14,7 +14,9 @@ host_cis := json.remove(fixtures.host_cis_facts, ["initial_setup"])
 cases := [
 	{"check": "AU-12.01", "host": "stig", "why": "not installed", "status": "fail", "set": {"/packages/audit": false}},
 	{"check": "AU-12.01", "host": "cis", "why": "the library is missing", "status": "fail", "set": {"/packages/audit-libs": false}},
-	{"check": "AU-12.02", "host": "stig", "why": "stopped", "status": "fail", "set": {"/services/auditd": "inactive"}},
+	{"check": "AU-12.01", "host": "stig", "why": "the library was not collected", "status": "evidence_missing", "remove": ["/packages/audit-libs"]},
+	{"check": "AU-12.02", "host": "stig", "why": "stopped", "status": "fail", "remove": ["/services/auditd.service"], "set": {"/services/auditd": "inactive"}},
+	{"check": "AU-12.02", "host": "stig", "why": "active, and nobody knows whether it starts at boot", "status": "evidence_missing", "remove": ["/services/auditd.service"], "set": {"/services/auditd": "active"}},
 	{"check": "AU-12.02", "host": "cis", "why": "not enabled", "status": "fail", "set": {"/services/auditd.service/status": "disabled"}},
 	{"check": "AU-12.03", "host": "stig", "why": "one boot entry without it", "status": "fail", "set": {"/grub/kernel_args": ["audit=1 pti=on", "pti=on"]}},
 	{"check": "AU-12.03", "host": "stig", "why": "audit=0", "status": "fail", "set": {"/grub/default_cmdline_linux": "audit=0 pti=on"}},
@@ -163,7 +165,14 @@ test_au_12_cases_30_to_31 if {
 	count(wrong) == 0
 }
 
-test_au_12_no_case_is_left_out if count(cases) == 32
+test_au_12_cases_32_to_33 if {
+	count(_facts(32, 33)) == 2
+	wrong := _wrong(32, 33)
+	print("wrong:", wrong)
+	count(wrong) == 0
+}
+
+test_au_12_no_case_is_left_out if count(cases) == 34
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}

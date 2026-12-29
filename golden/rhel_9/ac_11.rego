@@ -655,6 +655,17 @@ _package_readings(check, name, want) := {_reading(check, sprintf("packages.%s", 
 
 _unit_in_use_readings(check, name) := (_is_active_readings(check, name) | _unit_entry_readings(check, name)) | _unit_absent_readings(check, name)
 
+# a unit that has to come back after a restart as well. `systemctl is-active` says nothing about that, so its text can
+# fail the check and cannot pass it: without the unit's entry the check has no answer.
+_unit_enabled_readings(check, name) := (_unit_entry_readings(check, name) | _unit_absent_readings(check, name)) | _is_active_only_readings(check, name)
+
+_is_active_only_readings(check, name) := {r | some r in _is_active_readings(check, name); r.state != "met"} | {_reading(check, sprintf("services[%s.service]", [name]), "invalid", "active, and whether it is enabled was not collected") |
+	some r in _is_active_readings(check, name)
+	r.state == "met"
+	unit := concat("", [name, ".service"])
+	object.get(input, ["services", unit], null) == null
+}
+
 _is_active_readings(check, name) := {_reading(check, sprintf("services.%s", [name]), _is_active_state(v), v) |
 	v := object.get(input, ["services", name], null)
 	v != null

@@ -57,7 +57,8 @@ packages, units and GNOME settings (needs `core` only). `make golden` fills the 
 ## Input
 
 - Read the facts the platform's STIG and CIS modules read, in their shape. Add no fact of your own.
-- Where the two read one setting from two shapes, give a reading for each. Where they read two different facts (the
+- Where the two read one setting from two shapes, give a reading for each. When one shape shows only part of what the
+  check asks (`systemctl is-active` says nothing about the next boot), it may fail the check and may not pass it. Where they read two different facts (the
   crypto-policy back-end and the running sshd), write two checks.
 - List every path in the module's header.
 - `not is_string(row.x)` is undefined, not true, when `x` is missing, and the row drops out. Use `_get(row, "x")`.

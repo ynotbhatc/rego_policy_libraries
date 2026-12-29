@@ -30,7 +30,7 @@ package golden.rhel_9.cm_7
 #   mount_options.tmp, mount_options.dev_shm               {exists, has_nodev, has_nosuid, has_noexec}
 #   boot_firmware                                          "bios" makes the EFI check not applicable
 #   grub.kernel_args, grub.default_cmdline_linux / bootloader.grub_config, dnf_repolist, chrony_conf.{port, cmdport}
-#   gnome.autorun_never, initial_setup.{gdm_installed, gdm_autorun_never_enabled, gdm_autorun_override_allowed}
+#   gnome.autorun_never, gnome_writable.autorun_never, initial_setup.{gdm_installed, gdm_autorun_never_enabled, gdm_autorun_override_allowed}
 #   fapolicyd.{permissive, compiled_rules}, usb_peripherals, virtual_machine, mta
 #
 # Three parameters are lists of what a host must not have: disabled_kernel_modules, absent_packages and unused_services. A
@@ -46,7 +46,7 @@ CONTROL := "CM-7"
 CHECKS := {
 	"CM-7.01": {
 		"title": "the atm kernel module cannot be loaded",
-		"requirement": "atm is blocked in modprobe.d and not loaded",
+		"requirement": "atm is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-213045"],
 		"cis": ["3.2.5"],
 		"origin": "benchmark",
@@ -56,7 +56,7 @@ CHECKS := {
 	},
 	"CM-7.02": {
 		"title": "the can kernel module cannot be loaded",
-		"requirement": "can is blocked in modprobe.d and not loaded",
+		"requirement": "can is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-213050"],
 		"cis": ["3.2.6"],
 		"origin": "benchmark",
@@ -66,7 +66,7 @@ CHECKS := {
 	},
 	"CM-7.03": {
 		"title": "the firewire-core kernel module cannot be loaded",
-		"requirement": "firewire-core is blocked in modprobe.d and not loaded",
+		"requirement": "firewire-core is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-213055"],
 		"cis": ["1.1.1.9"],
 		"origin": "benchmark",
@@ -76,7 +76,7 @@ CHECKS := {
 	},
 	"CM-7.04": {
 		"title": "the sctp kernel module cannot be loaded",
-		"requirement": "sctp is blocked in modprobe.d and not loaded",
+		"requirement": "sctp is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-213060"],
 		"cis": ["3.2.4"],
 		"origin": "benchmark",
@@ -86,7 +86,7 @@ CHECKS := {
 	},
 	"CM-7.05": {
 		"title": "the tipc kernel module cannot be loaded",
-		"requirement": "tipc is blocked in modprobe.d and not loaded",
+		"requirement": "tipc is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-213065"],
 		"cis": ["3.2.2"],
 		"origin": "benchmark",
@@ -96,7 +96,7 @@ CHECKS := {
 	},
 	"CM-7.06": {
 		"title": "the cramfs kernel module cannot be loaded",
-		"requirement": "cramfs is blocked in modprobe.d and not loaded",
+		"requirement": "cramfs is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-231195"],
 		"cis": ["1.1.1.1"],
 		"origin": "benchmark",
@@ -106,7 +106,7 @@ CHECKS := {
 	},
 	"CM-7.07": {
 		"title": "the usb-storage kernel module cannot be loaded",
-		"requirement": "usb-storage is blocked in modprobe.d and not loaded",
+		"requirement": "usb-storage is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-291010"],
 		"cis": ["1.1.1.10"],
 		"origin": "benchmark",
@@ -116,7 +116,7 @@ CHECKS := {
 	},
 	"CM-7.08": {
 		"title": "the bluetooth kernel module cannot be loaded",
-		"requirement": "bluetooth is blocked in modprobe.d and not loaded",
+		"requirement": "bluetooth is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": ["RHEL-09-291035"],
 		"cis": [],
 		"origin": "benchmark",
@@ -126,92 +126,92 @@ CHECKS := {
 	},
 	"CM-7.09": {
 		"title": "the dccp kernel module cannot be loaded",
-		"requirement": "dccp is blocked in modprobe.d and not loaded",
+		"requirement": "dccp is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["3.2.1"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.dccp", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "dccp",
 	},
 	"CM-7.10": {
 		"title": "the rds kernel module cannot be loaded",
-		"requirement": "rds is blocked in modprobe.d and not loaded",
+		"requirement": "rds is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["3.2.3"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.rds", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "rds",
 	},
 	"CM-7.11": {
 		"title": "the freevxfs kernel module cannot be loaded",
-		"requirement": "freevxfs is blocked in modprobe.d and not loaded",
+		"requirement": "freevxfs is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["1.1.1.2"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.freevxfs", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "freevxfs",
 	},
 	"CM-7.12": {
 		"title": "the hfs kernel module cannot be loaded",
-		"requirement": "hfs is blocked in modprobe.d and not loaded",
+		"requirement": "hfs is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["1.1.1.3"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.hfs", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "hfs",
 	},
 	"CM-7.13": {
 		"title": "the hfsplus kernel module cannot be loaded",
-		"requirement": "hfsplus is blocked in modprobe.d and not loaded",
+		"requirement": "hfsplus is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["1.1.1.4"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.hfsplus", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "hfsplus",
 	},
 	"CM-7.14": {
 		"title": "the jffs2 kernel module cannot be loaded",
-		"requirement": "jffs2 is blocked in modprobe.d and not loaded",
+		"requirement": "jffs2 is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["1.1.1.5"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.jffs2", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "jffs2",
 	},
 	"CM-7.15": {
 		"title": "the overlay kernel module cannot be loaded",
-		"requirement": "overlay is blocked in modprobe.d and not loaded",
+		"requirement": "overlay is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["1.1.1.6"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.overlay", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "overlay",
 	},
 	"CM-7.16": {
 		"title": "the squashfs kernel module cannot be loaded",
-		"requirement": "squashfs is blocked in modprobe.d and not loaded",
+		"requirement": "squashfs is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["1.1.1.7"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.squashfs", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "squashfs",
 	},
 	"CM-7.17": {
 		"title": "the udf kernel module cannot be loaded",
-		"requirement": "udf is blocked in modprobe.d and not loaded",
+		"requirement": "udf is blocked in modprobe.d, and not loaded where that is collected",
 		"stig": [],
 		"cis": ["1.1.1.8"],
 		"origin": "benchmark",
 		"parameters": ["disabled_kernel_modules"],
-		"facts": ["modprobe.udf", "disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
+		"facts": ["disabled_network_modules.modules", "disabled_filesystem_modules.modules"],
 		"module": "udf",
 	},
 	"CM-7.18": {
@@ -650,7 +650,7 @@ CHECKS := {
 	},
 	"CM-7.59": {
 		"title": "the firewall is running",
-		"requirement": "firewalld is active, and enabled where the unit state is known",
+		"requirement": "firewalld.service is enabled and running",
 		"stig": ["RHEL-09-251015"],
 		"cis": ["4.1.3"],
 		"origin": "benchmark",
@@ -677,12 +677,12 @@ CHECKS := {
 	},
 	"CM-7.62": {
 		"title": "the desktop starts nothing from removable media",
-		"requirement": "autorun-never is true",
+		"requirement": "autorun-never is true and locked",
 		"stig": ["RHEL-09-271030"],
 		"cis": ["1.8.5"],
 		"origin": "benchmark",
 		"parameters": [],
-		"facts": ["gnome.autorun_never", "initial_setup.gdm_autorun_never_enabled with gdm_autorun_override_allowed"],
+		"facts": ["gnome.autorun_never with gnome_writable.autorun_never", "initial_setup.gdm_autorun_never_enabled with gdm_autorun_override_allowed"],
 	},
 	"CM-7.63": {
 		"title": "USBGuard is installed",
@@ -765,7 +765,8 @@ _no_efi_options if {
 
 # vfat has no owner or set-user-ID bit to honour
 _no_efi_options if {
-	some m in input.filesystem_mounts
+	some path in [["filesystem_mounts"], ["ansible_facts", "ansible_mounts"]]
+	some m in object.get(input, path, [])
 	m.mount == "/boot/efi"
 	lower(m.fstype) == "vfat"
 }
@@ -784,6 +785,7 @@ not_applicable := _not_applicable
 
 readings contains _reading(id, sprintf("modprobe.%s", [c.module]), _modprobe_state(v), v) if {
 	some id, c in CHECKS
+	count(c.stig) > 0
 	v := object.get(input, ["modprobe", c.module], null)
 	v != null
 }
@@ -846,7 +848,7 @@ _unit_off_state(v) := "invalid" if {
 } else := "unmet" if {
 	lower(v.status) in {"enabled", "enabled-runtime", "linked", "linked-runtime"}
 } else := "invalid" if {
-	not lower(v.status) in _off_status
+	count({lower(v.status)} & _off_status) == 0
 } else := _state(lower(v.state) in {"inactive", "stopped", "dead", "failed"})
 
 # what `systemctl is-enabled` prints for a unit that nothing starts at boot by itself
@@ -971,7 +973,7 @@ _repo_state(v) := "invalid" if {
 
 readings contains r if some r in _package_readings("CM-7.58", "firewalld", true)
 
-readings contains r if some r in _unit_in_use_readings("CM-7.59", "firewalld")
+readings contains r if some r in _unit_enabled_readings("CM-7.59", "firewalld")
 
 readings contains _reading(id, sprintf("chrony_conf.%s", [key]), _zero_state(v), v) if {
 	some id, key in {"CM-7.60": "port", "CM-7.61": "cmdport"}
@@ -989,6 +991,16 @@ _zero_state(v) := "invalid" if {
 }
 
 readings contains r if some r in _gs_readings("CM-7.62", ["gnome", "autorun_never"], true)
+
+# the setting without its lock does not answer the check: a user could change it
+readings contains _reading("CM-7.62", "gnome_writable.autorun_never", _autorun_lock_state(v), v) if {
+	object.get(input, ["gnome", "autorun_never"], null) != null
+	v := object.get(input, ["gnome_writable", "autorun_never"], null)
+}
+
+_autorun_lock_state(v) := "invalid" if v == null
+
+_autorun_lock_state(v) := _gs_bool_state(v, false) if v != null
 
 readings contains _reading("CM-7.62", "initial_setup.gdm_autorun_never_enabled", _bool_state(v, true), v) if {
 	v := object.get(input, ["initial_setup", "gdm_autorun_never_enabled"], null)
@@ -1489,6 +1501,17 @@ _package_readings(check, name, want) := {_reading(check, sprintf("packages.%s", 
 }
 
 _unit_in_use_readings(check, name) := (_is_active_readings(check, name) | _unit_entry_readings(check, name)) | _unit_absent_readings(check, name)
+
+# a unit that has to come back after a restart as well. `systemctl is-active` says nothing about that, so its text can
+# fail the check and cannot pass it: without the unit's entry the check has no answer.
+_unit_enabled_readings(check, name) := (_unit_entry_readings(check, name) | _unit_absent_readings(check, name)) | _is_active_only_readings(check, name)
+
+_is_active_only_readings(check, name) := {r | some r in _is_active_readings(check, name); r.state != "met"} | {_reading(check, sprintf("services[%s.service]", [name]), "invalid", "active, and whether it is enabled was not collected") |
+	some r in _is_active_readings(check, name)
+	r.state == "met"
+	unit := concat("", [name, ".service"])
+	object.get(input, ["services", unit], null) == null
+}
 
 _is_active_readings(check, name) := {_reading(check, sprintf("services.%s", [name]), _is_active_state(v), v) |
 	v := object.get(input, ["services", name], null)

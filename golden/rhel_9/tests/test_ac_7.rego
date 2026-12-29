@@ -7,7 +7,7 @@ import rego.v1
 
 # the two passing hosts, without the facts this control is not judged by, under names of this package: make
 # check-bad-input damages them one fact at a time
-host_stig := json.remove(fixtures.host_stig_facts, ["ssh_config"])
+host_stig := fixtures.host_stig_facts
 
 host_cis := fixtures.host_cis_facts
 

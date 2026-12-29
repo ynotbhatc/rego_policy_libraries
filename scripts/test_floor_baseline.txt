@@ -660,8 +660,8 @@ golden.rhel_9.ac_12 5
 golden.rhel_9.ac_17 10
 golden.rhel_9.ac_7 13
 golden.rhel_9.ac_8 7
-golden.rhel_9.au_12 22
-golden.rhel_9.cm_7 18
+golden.rhel_9.au_12 23
+golden.rhel_9.cm_7 19
 golden.rhel_9.ia_5 12
 golden.rhel_9.sc_13 7
 golden.rhel_9.sc_8 6

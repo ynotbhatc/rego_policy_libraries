@@ -1870,7 +1870,7 @@
     "controls": [
      {
       "id": "golden_rhel_9-AU-12.01",
-      "title": "the audit package is installed",
+      "title": "the audit packages are installed",
       "props": [
        {
         "name": "label",
@@ -1896,7 +1896,7 @@
        {
         "id": "golden_rhel_9-AU-12.01_stmt",
         "name": "statement",
-        "prose": "the audit package is installed"
+        "prose": "the audit packages are installed"
        }
       ],
       "class": "security"
