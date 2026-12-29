@@ -3,6 +3,7 @@
 package stig.google_chrome.lib_test
 
 import data.stig.google_chrome.lib
+import data.stig.google_chrome.rules
 import rego.v1
 
 _key := `HKLM\SOFTWARE\Policies\Example`
@@ -94,4 +95,17 @@ test_versions_compare_as_numbers if {
 	not lib.version_at_least("99.9", "100.0")
 	not lib.version_at_least("latest", "1")
 	not lib.version_at_least(131, "1")
+}
+
+test_input_without_registry_is_missing_evidence if {
+	lib.missing_hklm([_key]) == ["registry"] with input as {}
+	lib.missing_hklm([_key]) == ["registry"] with input as {"attest": {}}
+	rules.detail_dtbc_0001 == "DTBC-0001: evidence missing — registry not collected" with input as {}
+	rules.status_dtbc_0001 == "Open" with input as {}
+}
+
+test_wrong_registry_value_is_a_failed_check if {
+	facts := {"registry": {`HKLM\software\policies\google\chrome`: {"exists": true, "values": {"RemoteAccessHostFirewallTraversal": 1}}}}
+	rules.status_dtbc_0001 == "Open" with input as facts
+	startswith(rules.detail_dtbc_0001, "DTBC-0001: check failed") with input as facts
 }

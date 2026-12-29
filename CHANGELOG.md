@@ -1047,6 +1047,12 @@ none of their own: the `cis_windows_2019` / `cis_windows_2022` key entrypoints a
   now carry `violations`: one entry (`control`, `article`, `title`) per unmet check behind `compliant`. Added to
   `report` and `compliance_report`; no verdict changes.
 
+### Fixed — Chrome, Edge and Office 365 ProPlus STIGs: input without `registry` is missing evidence
+
+`lib.missing_hklm` returned `[]` when input had no `registry` key, so HKLM rules read "check failed". They now read
+"evidence missing — registry not collected". The verdict is unchanged (not compliant); for a caller that sends no
+`registry`, counts move from `fail` to `evidence_missing` in `control_results`.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
