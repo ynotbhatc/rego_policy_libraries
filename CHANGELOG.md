@@ -1041,7 +1041,8 @@ none of their own: the `cis_windows_2019` / `cis_windows_2022` key entrypoints a
   `entrypoint: compliance_report`.
 - Not aliased: `crosswalk.editorial` and `crosswalk.pqc_readiness` (advisory data, no verdict) and
   `git_audit.playbook_documentation`.
-- Object-only smoke tests (L-9) now assert the verdict or the helper values they cover.
+- Nine object-only smoke test files (L-9) now assert the verdict or the helper values they cover.
+  `enforcement/git/tests/test_playbook_documentation_smoke.rego` is unchanged (protected path).
 
 ## [2.8.0] - 2026-12-16
 
