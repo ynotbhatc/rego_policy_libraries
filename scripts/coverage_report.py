@@ -88,13 +88,24 @@ def referenced_packages(sources: list[str], rules: dict[str, set], packages: set
     return found
 
 
-def tested_packages(policies: list, tests: list) -> set:
+def tree_files(root: pathlib.Path = ROOT) -> tuple[list, list]:
+    """(policy files, test files) under `root`. Tracked and new files only, so ignored build output
+    (converters/packaging/*/out) never counts; CI sees the same set."""
+    listed = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard", "*.rego"],
+                            capture_output=True, text=True, check=True).stdout.split()
+    regos = [root / f for f in listed
+             if (root / f).is_file() and not any(part in SKIP for part in pathlib.Path(f).parts)]
+    return [p for p in regos if not is_test(p)], [p for p in regos if is_test(p)]
+
+
+def tested_packages(policies: list, tests: list, root: pathlib.Path = ROOT) -> set:
+    """The tested policy packages, by the rule at the top of this file. scripts/coverage_stamp.py uses it too."""
     rules = collections.defaultdict(set)
     for p in policies:
         rules[package_of(p)] |= set(RULE_RE.findall(p.read_text(errors="ignore")))
     packages = set(rules) | {package_of(p) for p in tests}
     counted = [p.read_text(errors="ignore") for p in tests
-               if not p.relative_to(ROOT).as_posix().startswith(SWEEPS)]
+               if not p.relative_to(root).as_posix().startswith(SWEEPS)]
     return {named_package(package_of(p)) for p in tests} | referenced_packages(counted, rules, packages)
 
 
@@ -164,13 +175,7 @@ def label_of(labels: dict, key: str) -> str:
 
 
 def main() -> int:
-    # Tracked files only, so ignored build output (converters/packaging/*/out) never counts; CI sees the same set.
-    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard", "*.rego"],
-                             capture_output=True, text=True, check=True).stdout.split()
-    regos = [ROOT / f for f in tracked
-             if (ROOT / f).is_file() and not any(part in SKIP for part in pathlib.Path(f).parts)]
-    policies = [p for p in regos if not is_test(p)]
-    tests = [p for p in regos if is_test(p)]
+    policies, tests = tree_files()
 
     tested = tested_packages(policies, tests)
     untested = sorted(p for p in policies if package_of(p) not in tested)

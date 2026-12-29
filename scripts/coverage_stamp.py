@@ -31,7 +31,8 @@ What is stamped (custom.coverage):
              orchestrator   0 checks and the file only aggregates section modules (<name>_main / _complete)
              unrecognised   0 checks in a shape the counter does not read: a work item for the counter
   basis      declared-total | size | role
-  tested     a test file exists for the package
+  tested     a test is named for the package or reads one of its rules: the rule of COVERAGE.md, from the
+             same function (scripts/coverage_report.py, tested_packages)
   guard      where fail-closed is enforced for this module, measured by evaluating the whole tree on empty input:
              self          the module's own report is not compliant (or it emits violations) on empty input
              orchestrator  the module is silent on empty input, but an orchestrator in its tree that references
@@ -52,6 +53,7 @@ import argparse, collections, json, os, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
+from coverage_report import tested_packages, tree_files  # noqa: E402
 from rego_ast import parse_tree, checks, items, tables, package, rule_name, constants, declared_number  # noqa: E402
 
 ORCH = re.compile(r"(_main|_complete|_simplified)\.rego$")
@@ -183,23 +185,9 @@ def empty_input_state(root=ROOT):
     return record, state
 
 
-def tested_packages():
-    out = set()
-    for f in ROOT.rglob("*.rego"):
-        rel = f.relative_to(ROOT).as_posix()
-        if re.search(r"(^|/)(test_|.*_test\.rego$)", rel) or "/tests/" in rel:
-            m = re.search(r"^package\s+([\w.]+)", f.read_text(errors="ignore"), re.M)
-            if m:
-                # a test tree kept out of the policy namespace (`pci_dss_tests.x_test` tests `pci_dss.x`), so that
-                # evaluating `data.pci_dss` does not also run the tests
-                p = re.sub(r"^(\w+)_tests\.", r"\1.", m.group(1))
-                out.add(p); out.add(re.sub(r"(_test|\.test|\.tests?)$", "", p)); out.add(p.rsplit(".", 1)[0])
-    return out
-
-
 def scan(root=ROOT):
     asts = parse_tree(root)
-    tested = tested_packages()
+    tested = tested_packages(*tree_files(root), root=root)
     ver = version()
     record, state = empty_input_state(root)
     rows = {}

@@ -7,12 +7,14 @@ counts, for every policy package, the test rules (`test_*` rule heads) in the te
 compares the counts with a committed baseline (scripts/test_floor_baseline.txt: `<key> <count>` per line; a
 text file, because `opa test .` loads every .json file in the tree as data).
 
-Which package a test file tests:
-  1. the package its own package name names, the mapping scripts/coverage_report.py uses for COVERAGE.md:
+Which package a test file's tests count towards (one owner per file, so that each test is counted once):
+  1. the package its own package name names (coverage_report.named_package):
      `cis_rhel9.main_test` tests `cis_rhel9.main`, `pci_dss_tests.x_test` tests `pci_dss.x`;
   2. else the policy package it references most (`data.<package>...`, imports included):
      `stig.rhel_9.audit_logging_rules_test` tests what it queries;
   3. else the test package itself, recorded as `test:<package>` (a handful of files that only build inputs).
+Only step 1 is shared with scripts/coverage_report.py. COVERAGE.md asks whether a package is tested at all and
+counts every package a test reads; the floor counts test rules, so steps 2 and 3 are its own.
 
 --check fails when an entry of the baseline
   - is a policy package that still exists but has no tests at all,
@@ -34,6 +36,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from coverage_report import named_package  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "scripts" / "test_floor_baseline.txt"
 SKIP = {".git", ".github", "scripts", "converters"}   # opa test runs with --ignore .github --ignore converters
@@ -44,11 +49,6 @@ TEST_HEAD_RE = re.compile(r"^test_\w+\b", re.M)   # a test rule head starts a li
 
 def is_test(p: pathlib.Path) -> bool:
     return p.name.startswith("test_") or p.name.endswith("_test.rego")
-
-
-def tested_package(test_pkg: str) -> str:
-    """The policy package a test package tests (scripts/coverage_report.py's mapping)."""
-    return re.sub(r"^(\w+)_tests\.", r"\1.", test_pkg).replace("_test", "")
 
 
 def measure() -> tuple[dict, set]:
@@ -80,7 +80,7 @@ REF_RE = re.compile(r"\bdata\.([A-Za-z_][\w.]*)")
 
 def owner(test_pkg: str, src: str, policies: set) -> str:
     """The key a test file's tests count towards (see the module docstring)."""
-    named = tested_package(test_pkg)
+    named = named_package(test_pkg)
     if named in policies:
         return named
     refs = collections.Counter()
