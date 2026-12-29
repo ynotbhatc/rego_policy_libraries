@@ -91,3 +91,13 @@ test_report_records_status if {
 	r.source.status == "superseded"
 	r.standard_total == 352
 }
+
+# MARS-E 2.x was replaced by CMS ARC-AMPE, which this library does not model; every report says so, empty input included.
+test_report_names_the_successor_and_that_it_is_not_modelled if {
+	r := data.cms_mars_e.main.compliance_report with input as {}
+	r.compliant == false
+	startswith(r.status, "superseded by ARC-AMPE v1.0")
+	r.superseded_by.version == "1.0"
+	r.superseded_by.compliance_date == "2026-03-04"
+	r.superseded_by.modelled == false
+}
