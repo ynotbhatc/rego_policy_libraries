@@ -83,24 +83,24 @@ library's own. You may copy, adapt and adopt it under that licence.
 
 | Policy | Families | Version | Status | Statements | Scope |
 |---|---|---|---|---|---|
-| [Information Security Policy](policies/information-security.md) | PL, PM | 1.0 | published | 29 | The umbrella policy. Governance, roles, risk acceptance, exceptions, review and how the topic policies fit together. |
+| [Information Security Policy](policies/information-security.md) | PL, PM | 1.1 | published | 29 | The umbrella policy. Governance, roles, risk acceptance, exceptions, review and how the topic policies fit together. |
 | [Access Control Policy](policies/access-control.md) | AC | 1.0 | published | 55 | Who may have an account, what each account may do, and how access is limited, locked, ended and reviewed. |
 | [Audit and Accountability Policy](policies/audit-and-accountability.md) | AU | 1.0 | published | 27 | Which events systems record, what a record holds, how records are protected, reviewed and kept, and how clocks are kept in step. |
 | [Configuration Management Policy](policies/configuration-management.md) | CM | 1.0 | published | 29 | Inventory, secure baselines, controlled change, least functionality and software use for every system. |
 | [Contingency Planning Policy](policies/contingency-planning.md) | CP | 1.0 | published | 26 | Plans, alternate sites, backups, training and tests that keep essential services running or bring them back after a disruption. |
 | [Identification and Authentication Policy](policies/identification-and-authentication.md) | IA | 1.0 | published | 39 | How people, devices and services prove who they are, and how passwords, keys and other authenticators are issued, protected and replaced. |
 | [Incident Response Policy](policies/incident-response.md) | IR | 1.0 | published | 21 | How security incidents are prepared for, reported, handled, recorded and learned from, and how the response is trained and tested. |
+| [Personally Identifiable Information Processing and Transparency Policy](policies/pii-processing-and-transparency.md) | PT | 1.0 | published | 39 | Authority and purpose for processing personal data, consent, notices and data subject requests. |
+| [Risk Assessment Policy](policies/risk-assessment.md) | RA | 1.0 | published | 33 | Security categorisation, risk assessment, vulnerability monitoring and scanning. |
+| [System and Services Acquisition Policy](policies/system-and-services-acquisition.md) | SA | 1.0 | published | 46 | Acquisition, system development life cycle, developer testing and external services. |
+| [System and Communications Protection Policy](policies/system-and-communications-protection.md) | SC | 1.0 | published | 69 | Boundary protection, transmission and storage protection, cryptography and network segmentation. |
 | [System and Information Integrity Policy](policies/system-and-information-integrity.md) | SI | 1.0 | published | 33 | Patching of flaws, protection against malicious code, system monitoring, integrity checking and safe handling of input, errors and output. |
+| [Supply Chain Risk Management Policy](policies/supply-chain-risk-management.md) | SR | 1.0 | published | 35 | Supply chain risk plan, supplier assessment, provenance and component authenticity. |
 | Awareness and Training Policy | AT | | planned | | Security and privacy awareness, role-based training and training records. |
 | Assessment, Authorization and Monitoring Policy | CA | | planned | | Control assessments, system interconnections, remediation plans and continuous monitoring. |
 | Maintenance Policy | MA | | planned | | Controlled maintenance, maintenance tools and supervised remote and third-party maintenance. |
 | Media Protection Policy | MP | | planned | | Media access, marking, storage, transport and sanitisation. |
 | Physical and Environmental Protection Policy | PE | | planned | | Facility access, visitors, monitoring and environmental safeguards. |
 | Personnel Security Policy | PS | | planned | | Position risk, screening, termination and transfer, access agreements and sanctions. |
-| Personally Identifiable Information Processing and Transparency Policy | PT | | planned | | Authority and purpose for processing personal data, consent, notices and data subject requests. |
-| Risk Assessment Policy | RA | | planned | | Security categorisation, risk assessment, vulnerability monitoring and scanning. |
-| System and Services Acquisition Policy | SA | | planned | | Acquisition, system development life cycle, developer testing and external services. |
-| System and Communications Protection Policy | SC | | planned | | Boundary protection, transmission and storage protection, cryptography and network segmentation. |
-| Supply Chain Risk Management Policy | SR | | planned | | Supply chain risk plan, supplier assessment, provenance and component authenticity. |
 
 <!-- END GENERATED POLICY TABLE -->
