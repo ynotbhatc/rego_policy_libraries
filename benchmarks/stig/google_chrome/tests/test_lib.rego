@@ -4,6 +4,7 @@ package stig.google_chrome.lib_test
 
 import data.stig.google_chrome.lib
 import data.stig.google_chrome.rules
+import data.stig.google_chrome.main
 import rego.v1
 
 _key := `HKLM\SOFTWARE\Policies\Example`
@@ -108,4 +109,11 @@ test_wrong_registry_value_is_a_failed_check if {
 	facts := {"registry": {`HKLM\software\policies\google\chrome`: {"exists": true, "values": {"RemoteAccessHostFirewallTraversal": 1}}}}
 	rules.status_dtbc_0001 == "Open" with input as facts
 	startswith(rules.detail_dtbc_0001, "DTBC-0001: check failed") with input as facts
+}
+
+test_without_registry_the_control_result_is_evidence_missing if {
+	r := main.compliance_report with input as {"attest": {"x": true}}
+	some c in r.control_results
+	c.id == "DTBC-0001"
+	c.status == "evidence_missing"
 }

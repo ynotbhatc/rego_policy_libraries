@@ -4,6 +4,7 @@ package stig.microsoft_edge.lib_test
 
 import data.stig.microsoft_edge.lib
 import data.stig.microsoft_edge.rules
+import data.stig.microsoft_edge.main
 import rego.v1
 
 _key := `HKLM\SOFTWARE\Policies\Example`
@@ -108,4 +109,11 @@ test_wrong_registry_value_is_a_failed_check if {
 	facts := {"registry": {`HKLM\software\policies\microsoft\edge`: {"exists": true, "values": {"ProxySettings": "{}"}}}}
 	rules.status_edge_00_000001 == "Open" with input as facts
 	startswith(rules.detail_edge_00_000001, "EDGE-00-000001: check failed") with input as facts
+}
+
+test_without_registry_the_control_result_is_evidence_missing if {
+	r := main.compliance_report with input as {"attest": {"x": true}}
+	some c in r.control_results
+	c.id == "EDGE-00-000001"
+	c.status == "evidence_missing"
 }
