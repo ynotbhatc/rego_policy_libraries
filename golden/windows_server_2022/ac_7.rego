@@ -114,6 +114,11 @@ _rows(field) := {id: v |
 	v != null
 }
 
+_keys_read contains lower(path) if {
+	some path, values in input.registry
+	is_object(values)
+}
+
 _section_state(v) := "sent" if {
 	is_object(v)
 	count(v) > 0
@@ -190,12 +195,16 @@ _registry_readings(id, c, s) := (_present | _unreadable) | {_missing_reading(id,
 }
 
 # the registry was read and the value is not in it. A check of several values fails here at once: `unset` would give
-# way to another value that is met.
+# way to another value that is met. A value that must be absent passes only when its key is in the facts: the collector
+# leaves out a value that does not exist, and a key it could not open, so without the key nothing shows it was read.
 _missing_reading(id, c, s) := _reading(id, sprintf("registry[%s].%s", [s[0], s[1]]), state, "not in the collected registry values") if {
 	state := _missing_state(c, s)
 }
 
 _missing_state(c, s) := "met" if {
+	s[2] == "absent"
+	lower(s[0]) in _keys_read
+} else := "invalid" if {
 	s[2] == "absent"
 } else := "invalid" if {
 	c.collected_by == "stig"

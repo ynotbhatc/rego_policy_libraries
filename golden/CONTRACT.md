@@ -54,7 +54,8 @@ copied into each module between markers, from `golden/blocks/`:
 `core` is required. `conf` reads configuration text, `pam` PAM stacks, `sshd` sshd settings (needs `conf`), `host`
 packages, units and GNOME settings (needs `core` only). `windows` reads the registry, `secedit` and `auditpol` facts
 (needs `core` only): there a row names what it reads (`registry`, `user_registry`, `policy`, `right`, `audit`, `role`,
-`function`), and the block gives the readings. `make golden` fills the markers in. Edit the template, not the copy. **checked**
+`function`), and the block gives the readings. A registry value that must be absent passes only when its key is in the
+facts. `make golden` fills the markers in. Edit the template, not the copy. **checked**
 
 ## Input
 

@@ -680,7 +680,7 @@ golden.windows_server_2022.au_12 11
 golden.windows_server_2022.cm_7 13
 golden.windows_server_2022.ia_5 10
 golden.windows_server_2022.sc_13 5
-golden.windows_server_2022.sc_8 9
+golden.windows_server_2022.sc_8 10
 golden_windows_server_2022.main 6
 governance.geisa.adm 28
 governance.geisa.api 19

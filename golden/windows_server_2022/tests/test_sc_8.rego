@@ -29,6 +29,10 @@ cases := [
 	{"check": "SC-8.15", "host": "member", "why": "AllowEncryptionOracle is 1", "status": "fail", "set": {"/registry/HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\CredSSP\\Parameters/AllowEncryptionOracle": 1}},
 	{"check": "SC-8.06", "host": "member", "why": "the CIS collector list does not hold the value", "status": "evidence_missing", "remove": ["/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters/EnableSecuritySignature"]},
 	{"check": "SC-8.09", "host": "member", "why": "a check for a domain controller", "status": "not_applicable"},
+	{"check": "SC-8.11", "host": "dc", "why": "the key was read and holds no list of exceptions", "status": "pass", "set": {"/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters": {"RequireSignOrSeal": 1, "SealSecureChannel": 1, "SignSecureChannel": 1, "RequireStrongKey": 1}}},
+	{"check": "SC-8.11", "host": "dc", "why": "the key was not collected, so nothing shows the list is absent", "status": "evidence_missing", "remove": ["/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters"], "also": {"SC-8.01": "fail", "SC-8.02": "fail", "SC-8.03": "fail", "SC-8.04": "fail"}},
+	{"check": "SC-8.11", "host": "dc", "why": "only the LDAP key was collected", "status": "evidence_missing", "set": {"/registry": {"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters": {"LDAPServerIntegrity": 2, "LdapEnforceChannelBinding": 2}}}, "also": {"SC-8.01": "fail", "SC-8.02": "fail", "SC-8.03": "fail", "SC-8.04": "fail", "SC-8.05": "fail", "SC-8.07": "fail", "SC-8.12": "fail", "SC-8.13": "fail", "SC-8.14": "fail", "SC-8.15": "fail", "SC-8.06": "evidence_missing", "SC-8.08": "evidence_missing"}},
+	{"check": "SC-8.11", "host": "dc", "why": "the key is not readable", "status": "evidence_missing", "set": {"/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters": "access denied"}, "also": {"SC-8.01": "evidence_missing", "SC-8.02": "evidence_missing", "SC-8.03": "evidence_missing", "SC-8.04": "evidence_missing"}},
 	{"check": "SC-8.11", "host": "dc", "why": "an empty list of exceptions", "status": "pass", "set": {"/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters/VulnerableChannelAllowList": ""}},
 ]
 
@@ -38,14 +42,21 @@ test_sc_8_passes_on_both_hosts if {
 	}
 }
 
-test_sc_8_cases_0_to_17 if {
-	count(_facts(0, 17)) == 18
-	wrong := _wrong(0, 17)
+test_sc_8_cases_0_to_19 if {
+	count(_facts(0, 19)) == 20
+	wrong := _wrong(0, 19)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_sc_8_no_case_is_left_out if count(cases) == 18
+test_sc_8_cases_20_to_21 if {
+	count(_facts(20, 21)) == 2
+	wrong := _wrong(20, 21)
+	print("wrong:", wrong)
+	count(wrong) == 0
+}
+
+test_sc_8_no_case_is_left_out if count(cases) == 22
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}
