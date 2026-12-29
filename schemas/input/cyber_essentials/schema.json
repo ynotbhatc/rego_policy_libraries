@@ -14,7 +14,7 @@
  "type": "object",
  "properties": {
   "cyber_essentials": {
-   "description": "Read in cyber_essentials_main.rego, firewalls.rego, malware_protection.rego, secure_configuration.rego and 3 more.",
+   "description": "Read in cyber_essentials_main.rego, firewalls.rego, malware_protection.rego, scope.rego and 3 more.",
    "type": "object",
    "properties": {
     "firewalls": {

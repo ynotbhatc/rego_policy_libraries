@@ -6,10 +6,10 @@
 #   source: uk-ncsc
 #   domains: [uk]
 #   coverage:
-#     checks: 9
-#     cited: 8
-#     density: section
-#     basis: role
+#     checks: 10
+#     cited: 9
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self

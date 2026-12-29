@@ -5,6 +5,15 @@
 #   framework: cjis
 #   source: fbi
 #   domains: [us-federal, justice]
+#   coverage:
+#     checks: 13
+#     cited: 12
+#     density: sized
+#     basis: size
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.8.0
 package cjis.access_control
 
 import rego.v1

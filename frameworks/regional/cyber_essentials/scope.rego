@@ -5,6 +5,15 @@
 #   framework: cyber_essentials
 #   source: uk-ncsc
 #   domains: [uk]
+#   coverage:
+#     checks: 5
+#     cited: 4
+#     density: section
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.8.0
 package cyber_essentials.scope
 
 import rego.v1

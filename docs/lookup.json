@@ -2686,12 +2686,12 @@
   },
   {
    "key": "cjis",
-   "title": "FBI CJIS Security Policy \u2014 master orchestrator",
+   "title": "FBI CJIS Security Policy v6.1 \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
      "standard": "FBI CJIS Security Policy",
-     "version": "unknown",
+     "version": "v6.1",
      "publisher": "FBI CJIS Division"
     }
    ],
@@ -2712,11 +2712,10 @@
    "entrypoints": [
     "data.cjis.main.compliance_report"
    ],
-   "policy_files": 14,
+   "policy_files": 16,
    "label": "experimental",
    "example": null,
    "gaps": [
-    "version-not-stated",
     "not-run-on-real-evidence"
    ]
   },
@@ -3076,9 +3075,9 @@
    "internal": false,
    "standards": [
     {
-     "standard": "UK Cyber Essentials requirements (question set)",
-     "version": "Willow",
-     "publisher": "UK NCSC / IASME"
+     "standard": "UK Cyber Essentials: Requirements for IT Infrastructure",
+     "version": "3.3",
+     "publisher": "UK NCSC"
     }
    ],
    "class": [
@@ -3097,7 +3096,7 @@
    "entrypoints": [
     "data.cyber_essentials.main.compliance_report"
    ],
-   "policy_files": 6,
+   "policy_files": 7,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -4198,7 +4197,7 @@
    "internal": false,
    "standards": [
     {
-     "standard": "HITRUST CSF",
+     "standard": "HITRUST CSF (reference only: the module does not assess the CSF)",
      "version": "v11.3.0",
      "publisher": "HITRUST Alliance"
     }
@@ -6000,7 +5999,7 @@
     },
     {
      "standard": "SAP-samples frun-csa-policies-best-practices (imported commit)",
-     "version": "cb687307",
+     "version": "38cc1c76",
      "publisher": "SAP"
     }
    ],

@@ -6,14 +6,14 @@
 #   source: uk-ncsc
 #   domains: [uk]
 #   coverage:
-#     checks: 7
-#     cited: 6
+#     checks: 8
+#     cited: 7
 #     density: section
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cyber_essentials.secure_configuration
 
 import rego.v1

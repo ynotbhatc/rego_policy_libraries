@@ -660,7 +660,7 @@
   "cjis": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cjis/schema.json",
-   "known_paths": 126,
+   "known_paths": 109,
    "required_paths": 0,
    "source": [
     "frameworks/federal/cjis/"
@@ -732,7 +732,7 @@
   "cyber_essentials": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cyber_essentials/schema.json",
-   "known_paths": 41,
+   "known_paths": 49,
    "required_paths": 0,
    "source": [
     "frameworks/regional/cyber_essentials/"
@@ -903,7 +903,7 @@
   "govramp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/govramp/schema.json",
-   "known_paths": 2122,
+   "known_paths": 2132,
    "required_paths": 0,
    "source": [
     "frameworks/federal/govramp/"
@@ -1209,7 +1209,7 @@
   "nist_800_171": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist_800_171/schema.json",
-   "known_paths": 554,
+   "known_paths": 555,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_171/"
@@ -1263,7 +1263,7 @@
   "nist_ssdf": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist_ssdf/schema.json",
-   "known_paths": 63,
+   "known_paths": 64,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist_ssdf/"

@@ -6,17 +6,17 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 23
+#     checks: 24
 #     cited: 8
 #     expected: 7
-#     found: 23
+#     found: 24
 #     scope: module
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package nist.sp800_171.identification_authentication
 
 import rego.v1
