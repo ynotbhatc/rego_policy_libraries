@@ -25,13 +25,22 @@ package nist_ssdf.ps
 #   input.source_control.branch_protection
 #   input.source_control.change_tracking            (supporting fact, see below)
 #   input.provenance.integrity_verification
-#   input.provenance.artifacts_signed               (supporting fact)
+#   input.signing.artifacts_signed                  (supporting fact)
 #   input.release_management.releases_archived
 #   input.release_management.sbom_generated
-#   input.release_management.provenance_recorded    (supporting fact)
+#   input.provenance.present                        (supporting fact)
+#
+# Two names come from the supply-chain contract the SLSA overlay and gate read (benchmarks/supply_chain/README.md,
+# issue #447), so one collected document serves both: signing.artifacts_signed and provenance.present. Until
+# 2026-12-29 this module read them as provenance.artifacts_signed and release_management.provenance_recorded. There is
+# no period in which both names count: an input that still carries a retired name gets an "evidence invalid" finding on
+# the task it supported, whatever its value. The contract has no yes/no fact for provenance.integrity_verification
+# (hashes or signatures offered to consumers) or release_management.sbom_generated, so those names stay. No SSDF task
+# here reads build.hosted.
 #
 # Evidence rule (bad input never passes, issue #301): a check passes only on the boolean true. The three
-# supporting facts do not decide a check when they are true, false or absent, but a supporting fact sent
+# supporting facts do not decide a check when they are true, false or absent (SP 800-218 names signing and an SBOM as
+# examples of how to meet PS.2.1 and PS.3.2, not as further conditions), but a supporting fact sent
 # with the wrong type (the string "true", null, 1) is a collection error and fails the check it supports:
 # the verdict never rests on mistyped evidence.
 #
@@ -67,6 +76,28 @@ _mistyped(path) if {
 
 _invalid(path) := sprintf("evidence invalid: input.%s is not a boolean (got %s)", [concat(".", path), type_name(object.get(input, path, null))])
 
+_sent(path) if object.get(input, path, _absent) != _absent
+
+_not_a_section(key) := sprintf("evidence invalid: input.%s is not an object (got %s)", [key, type_name(value)]) if {
+	value := object.get(input, key, {})
+	not is_object(value)
+}
+
+_renamed(old, new) := sprintf("evidence invalid: input.%s was renamed input.%s", [concat(".", old), concat(".", new)])
+
+# What is wrong with the supporting fact of a check: a retired name first, then a wrong type. Undefined when nothing is.
+_signing_problem := _renamed(["provenance", "artifacts_signed"], ["signing", "artifacts_signed"]) if {
+	_sent(["provenance", "artifacts_signed"])
+} else := _invalid(["signing", "artifacts_signed"]) if {
+	_mistyped(["signing", "artifacts_signed"])
+} else := _not_a_section("signing")
+
+_provenance_problem := _renamed(["release_management", "provenance_recorded"], ["provenance", "present"]) if {
+	_sent(["release_management", "provenance_recorded"])
+} else := _invalid(["provenance", "present"]) if {
+	_mistyped(["provenance", "present"])
+}
+
 code_protected if {
 	input.source_control.access_controlled == true
 	input.source_control.branch_protection == true
@@ -76,13 +107,12 @@ code_protected if {
 
 violations contains msg if {
 	not input.provenance.integrity_verification == true
-	not _mistyped(["provenance", "artifacts_signed"])
+	not _signing_problem
 	msg := "PS.2.1: No mechanism (hashes/signatures) is provided for consumers to verify release integrity"
 }
 
 violations contains msg if {
-	_mistyped(["provenance", "artifacts_signed"])
-	msg := sprintf("PS.2.1: Release integrity verification cannot be attested — %s", [_invalid(["provenance", "artifacts_signed"])])
+	msg := sprintf("PS.2.1: Release integrity verification cannot be attested — %s", [_signing_problem])
 }
 
 # ── PS.3  Archive and Protect Each Software Release ────────────────────────────
@@ -94,13 +124,12 @@ violations contains msg if {
 
 violations contains msg if {
 	not input.release_management.sbom_generated == true
-	not _mistyped(["release_management", "provenance_recorded"])
+	not _provenance_problem
 	msg := "PS.3.2: An SBOM (provenance data) is not generated and retained for each release"
 }
 
 violations contains msg if {
-	_mistyped(["release_management", "provenance_recorded"])
-	msg := sprintf("PS.3.2: Release provenance data cannot be attested — %s", [_invalid(["release_management", "provenance_recorded"])])
+	msg := sprintf("PS.3.2: Release provenance data cannot be attested — %s", [_provenance_problem])
 }
 
 # ── Aggregate ─────────────────────────────────────────────────────────────────
