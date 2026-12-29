@@ -1019,6 +1019,16 @@ Found while writing a passing test input for every framework that had none. Each
   with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
   third, which leaves room under the limit on a shared runner.
 
+### Changed — read first: NIST SP 800-171 Rev 3 03.05.03 needs MFA for local access to non-privileged accounts (audit 2026-12-28)
+
+- **New fact:** `input.nist_800_171.identification_authentication.mfa.non_privileged_local_mfa` (boolean). Rev 3
+  03.05.03 is MFA for access to privileged and non-privileged accounts; it was decided by the Rev 2 3.5.3 rule, which
+  leaves out local access to non-privileged accounts. **Callers:** until the fact is sent as `true`, 03.05.03 fails in
+  `nist_800_171.main` and in the 03.05 family report.
+- The requirement's row now reads `coverage: full` (51 full, 28 partial). `controls["03.05.03_multifactor_authentication"]`
+  carries the Rev 3 result; the unchanged Rev 2 rule `multifactor_authentication` is reported as
+  `superseded_rev2_checks["rev2_3.5.3_multifactor_authentication"]`. CMMC 3.5.3 reads its own facts and is unchanged.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
