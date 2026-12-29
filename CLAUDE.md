@@ -41,7 +41,7 @@ frameworks/                    Regulatory + management frameworks
 │                              Zero Trust, CJIS, IRS Pub 1075, PQC Readiness
 ├── financial/                 PCI-DSS, SOX, DORA, NY DFS, SEC Cyber,
 │                              SWIFT CSP
-├── management/                ISO 27001, SOC 2, HITRUST, TISAX, CSA CCM,
+├── management/                ISO 27001, SOC 2, HITRUST-style healthcare checks, TISAX, CSA CCM,
 │                              corporate, technical_debt
 ├── privacy/                   GDPR, HIPAA, ISO 27701, CCPA, FERPA, COPPA
 ├── compliance/                NCSC CAF, NIS2

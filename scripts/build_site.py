@@ -67,7 +67,7 @@ NAMES = {
     "frameworks/management/iso27001": ("ISO 27001", "ISO/IEC 27001 information security management"),
     "frameworks/management/soc2": ("SOC 2", "SOC 2 Trust Services Criteria"),
     "frameworks/management/csa_ccm": ("CSA CCM", "Cloud Security Alliance Cloud Controls Matrix"),
-    "frameworks/management/hitrust": ("HITRUST", "HITRUST CSF"),
+    "frameworks/management/hitrust": ("HITRUST-style checks", "HIPAA-oriented healthcare checks (HITRUST-style), not an assessment against the HITRUST CSF"),
     "frameworks/privacy/gdpr": ("GDPR", "EU General Data Protection Regulation"),
     "frameworks/privacy/hipaa": ("HIPAA", "HIPAA Security Rule"),
     "frameworks/privacy/ccpa": ("CCPA / CPRA", "California Consumer Privacy Act"),

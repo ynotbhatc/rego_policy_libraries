@@ -52,7 +52,7 @@ By region:
 The region totals are distinct documents, so they add to 234 and differ from the 270 raw columns.
 
 What SCF does not have and we do: every CIS Benchmark and DISA STIG, CISA SCuBA M365, NSA/CISA Kubernetes
-Hardening, Pod Security Standards, SLSA, S2C2F, FedRAMP 20x KSI, HITRUST, FISMA, CISA ZTMM, PQC readiness,
+Hardening, Pod Security Standards, SLSA, S2C2F, FedRAMP 20x KSI, HITRUST-style healthcare checks (not a CSF assessment), FISMA, CISA ZTMM, PQC readiness,
 ISO/IEC 42005, OWASP LLM Top 10, GEISA, MCP tool-call governance, HKMA TM-G-1/TM-C-1, CERT-In Directions,
 METI Cybersecurity Management Guidelines, ITAR, NIST IR 7628 (AMI) and the digital sovereignty suite. None of
 those count toward the 237, so our 234 catalogs and SCF's "83 covered" are different lists.
@@ -232,7 +232,7 @@ Profile counts in brackets are the number of SCF columns collapsed into that doc
 
 | SCF document | Status | Our module / note |
 |---|---|---|
-| CMS MARS-E \| 2.0 | covered | frameworks/privacy/cms_mars_e (352 controls; superseded by ARC-AMPE, recorded) |
+| CMS MARS-E \| 2.0 | covered | frameworks/privacy/cms_mars_e (352 controls; superseded by CMS ARC-AMPE 1.0, which is not modelled) |
 | CISA \| CPG 2022 | covered | frameworks/federal/cisa_cpg (2.0, newer than SCF's 2022) |
 | DHS CISA \| SSDAF | covered | frameworks/federal/cisa_ssdaf (the form's 15 items with scope gates) |
 | DHS CISA \| TIC 3.0 | covered | frameworks/federal/cisa_tic3 (116 capabilities, catalog v3.3) |

@@ -1067,6 +1067,35 @@ Found while writing a passing test input for every framework that had none. Each
   - SC: 1 → SC-8(1), SC-13; 2, 12 → SC-28; 3, 4 → SC-7; 5 → SI-3; 6 → SI-3, SI-8; 7 → 5.20.4.3; 8, 10 → SI-2; 9 → SI-4; 11 dropped
   - FA: 1, 2, 4 dropped; 3, 6 → SA-9; 5 → CA-5
   - MD: 1, 3 → 5.20.2; 2 → AC-19(5); 4 → 5.20.1.1, AC-18(3); 5 → 5.20.7.1, 5.20.7.2; 6 → 5.20.7.2.1; 7 → 5.20.4.1, 5.20.4.2; 8 → AC-20
+### Changed — read first: GovRAMP parameters, SSDF fact names, IRS 1075 sections, MARS-E successor (audit 2026-12-28)
+
+- **GovRAMP (#443): stricter, new input.** The parameters GovRAMP's Controls Matrices define are now compared where they
+  state several values, a list or a condition, and the single periods missed before are added: 75 / 94 / 99 bounds at
+  Low / Moderate / High (were 42 / 60 / 60), and lists for IA-2(6), IA-2(8), AU-6(7) and CP-2(3). Nine facts the 800-53
+  module does not read are **required** under `input.govramp_parameters` where the scope selects the control:
+  `audit_record_retention_meets_government_requirements` (AU-11), `authorization_updated_on_significant_change` (CA-6),
+  `security_status_reported_to_sponsoring_body` (CA-7), `full_backup_frequency_days` (CP-9, at most 7),
+  `privileged_user_initial_training_days` (IR-2, 10), `high_risk_`, `moderate_risk_` and `low_risk_remediation_days`
+  (RA-5, 30 / 90 / 180) and `privileged_session_inactivity_seconds` (SC-10, 600; Moderate and High). **Until a caller sends
+  them those controls are `evidence_missing` or `not_attested` and the report is not compliant.** Backups must be daily
+  (CP-9). The report lists the controls whose GovRAMP text is still not compared in `govramp_parameters.not_applied`.
+  `scripts/gen_govramp_parameters.py --check` no longer fails on the coverage stamp.
+- **NIST SSDF (#447): input names.** `provenance.artifacts_signed` is now `signing.artifacts_signed`, and
+  `release_management.provenance_recorded` is now `provenance.present`, the names of the supply-chain contract. An input
+  that still carries a retired name gets an `evidence invalid` finding on PS.2.1 or PS.3.2 and does not pass.
+- **IRS Publication 1075 (#433): section numbers and wording.** `section` on areas and requirements is the section of
+  Rev. 11-2021. Areas: 3 → 2.A, 4 → 2.B, 5 → 2.C, 6 → 2.D, 7 → 2.E, 8 → 2.F, 9 → "3.0 and 4.0", 10 → "1.8 and 4.8". The
+  requirement ids (`RK-1`, ...), which are the input keys, did not change. Six titles are corrected to the text; **re-check
+  an attestation of RA-4 (reinvestigation within five years, the module said ten) and IR-6 (written notice to the taxpayer
+  when disciplinary action is proposed)**; also RK-3, RK-6 (logs kept five years), SS-5 (combinations changed annually) and
+  RP-5 (live-data testing needs approval).
+- **CMS MARS-E 2.0 (#435):** the report gains `superseded_by` (ARC-AMPE 1.0, compliance date 2026-03-04, not modelled).
+- **SAP ABAP baseline:** source commit moved from `cb687307` to `38cc1c76` (2026-12-17). Nothing under `BaselinePolicies/`
+  changed between them, so the 355 checks are the same.
+- **HITRUST wording:** the README, the site generator, `standards.yaml` and the gap document call the module HITRUST-style
+  healthcare checks, not a CSF assessment.
+- **Standards watch:** the drafts IRS Publication 1075 Rev. 12-2026 and NIST SI RMF 2.0 (successor of AI RMF 1.0) are
+  recorded; neither is followed.
 
 ## [2.8.0] - 2026-12-16
 
