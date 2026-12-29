@@ -260,7 +260,7 @@ CEILING_HEADER = """# Facts an all-pass fixture holds, the module's sources read
 # --lower-ceilings, which never raises one). A higher line takes --raise-ceilings, and the pull request says why.
 # See the facts: python3 scripts/check_bad_input_fails.py --only <package> --verbose
 """
-TREES = ["benchmarks", "frameworks", "governance", "threat_detection", "crosswalk", "enforcement"]
+TREES = ["benchmarks", "frameworks", "governance", "threat_detection", "crosswalk", "enforcement", "golden"]
 TEST_RE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test\.rego)$|/tests/")
 SCORE_KEYS = ("compliance_percentage", "compliance_score", "score")
 # a bridge entrypoint (bridges()) gets this sample of the leaf and field cases; everything else gets every place
@@ -627,7 +627,9 @@ class Server:
         cmd = [os.environ.get("OPA", "opa"), "run", "--server", "--addr", f"127.0.0.1:{self.port}", "--log-level", "error"]
         if not with_tests:
             cmd += ["--ignore", "tests", "--ignore", "test_*", "--ignore", "*_test.rego"]
-        cmd += [str(ROOT / t) for t in TREES if (ROOT / t).exists()]
+        # golden/ is rooted at data.golden, as from the repository root: its modules read data.golden.parameters, and
+        # without it no fixture passes and nothing about them is tested
+        cmd += [f"golden:{ROOT / t}" if t == "golden" else str(ROOT / t) for t in TREES if (ROOT / t).exists()]
         self.log = tempfile.TemporaryFile()
         self.proc = subprocess.Popen(cmd, stdout=self.log, stderr=subprocess.STDOUT)
 

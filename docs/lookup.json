@@ -4073,6 +4073,36 @@
    ]
   },
   {
+   "key": "golden_rhel_9",
+   "title": "AAC Golden Benchmark, RHEL 9 - entry point",
+   "internal": true,
+   "standards": [],
+   "class": [
+    "security"
+   ],
+   "domains": [
+    "linux",
+    "rhel"
+   ],
+   "directories": [
+    "golden/rhel_9"
+   ],
+   "paths": [
+    "golden/parameters/rhel_9",
+    "golden/rhel_9"
+   ],
+   "depends_on": [
+    "golden/parameters/rhel_9"
+   ],
+   "entrypoints": [
+    "data.golden_rhel_9.main.compliance_report"
+   ],
+   "policy_files": 12,
+   "label": "experimental",
+   "example": null,
+   "gaps": []
+  },
+  {
    "key": "govramp",
    "title": "GovRAMP (formerly StateRAMP) \u2014 Low / Moderate / High baselines and Core / Ready / Authorized statuses: one result per baseline control, taken from the NIST SP 800-53 module",
    "internal": false,

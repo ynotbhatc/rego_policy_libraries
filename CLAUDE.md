@@ -72,6 +72,9 @@ enforcement/                   Policy-as-Code gatekeepers (Sentinel-style)
 └── git/                       Git change approval policy (used for repo
                                protection — see Approved-By convention)
 
+golden/                        The golden benchmark: checks by 800-53 control and platform at the stricter of
+                               the STIG and CIS values (golden/CONTRACT.md; run with -d golden:golden)
+
 threat_detection/              Behavioral threat patterns
 └── crypto_mining/             Crypto-miner indicators
 

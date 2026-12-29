@@ -96,11 +96,11 @@ library's own. You may copy, adapt and adopt it under that licence.
 | [Media Protection Policy](policies/media-protection.md) | MP | 1.0 | published | 32 | How paper and digital media are accessed, marked, stored, transported, erased and destroyed, and which portable storage may be used. |
 | [Physical and Environmental Protection Policy](policies/physical-and-environmental-protection.md) | PE | 1.0 | published | 54 | Who may enter the organisation's facilities, how entry and visitors are controlled and monitored, and how systems are protected from power loss, fire, heat, water and other hazards. |
 | [Personnel Security Policy](policies/personnel-security.md) | PS | 1.0 | published | 33 | How the risk of each position is rated, how people are screened, what they agree to before they get access, what happens when they move or leave, and how breaches are dealt with. |
+| [Personally Identifiable Information Processing and Transparency Policy](policies/pii-processing-and-transparency.md) | PT | 1.0 | published | 39 | Authority and purpose for processing personal data, consent, notices and data subject requests. |
+| [Risk Assessment Policy](policies/risk-assessment.md) | RA | 1.0 | published | 33 | Security categorisation, risk assessment, vulnerability monitoring and scanning. |
+| [System and Services Acquisition Policy](policies/system-and-services-acquisition.md) | SA | 1.0 | published | 46 | Acquisition, system development life cycle, developer testing and external services. |
+| [System and Communications Protection Policy](policies/system-and-communications-protection.md) | SC | 1.0 | published | 69 | Boundary protection, transmission and storage protection, cryptography and network segmentation. |
 | [System and Information Integrity Policy](policies/system-and-information-integrity.md) | SI | 1.0 | published | 33 | Patching of flaws, protection against malicious code, system monitoring, integrity checking and safe handling of input, errors and output. |
-| Personally Identifiable Information Processing and Transparency Policy | PT | | planned | | Authority and purpose for processing personal data, consent, notices and data subject requests. |
-| Risk Assessment Policy | RA | | planned | | Security categorisation, risk assessment, vulnerability monitoring and scanning. |
-| System and Services Acquisition Policy | SA | | planned | | Acquisition, system development life cycle, developer testing and external services. |
-| System and Communications Protection Policy | SC | | planned | | Boundary protection, transmission and storage protection, cryptography and network segmentation. |
-| Supply Chain Risk Management Policy | SR | | planned | | Supply chain risk plan, supplier assessment, provenance and component authenticity. |
+| [Supply Chain Risk Management Policy](policies/supply-chain-risk-management.md) | SR | 1.0 | published | 35 | Supply chain risk plan, supplier assessment, provenance and component authenticity. |
 
 <!-- END GENERATED POLICY TABLE -->

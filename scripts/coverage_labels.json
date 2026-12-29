@@ -318,6 +318,9 @@
    "glba": {
     "label": "experimental"
    },
+   "golden_rhel_9": {
+    "label": "experimental"
+   },
    "govramp": {
     "label": "experimental"
    },

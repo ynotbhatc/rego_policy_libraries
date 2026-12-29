@@ -8,6 +8,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — the golden benchmark, RHEL 9 first (`golden/`)
+
+Executable checks organised by NIST SP 800-53 control instead of by one publisher's benchmark. Each check takes the
+stricter of the values the library's DISA STIG (V2R10) and CIS (v3.0.0) RHEL 9 modules enforce. Entry point:
+`golden_rhel_9.main.compliance_report`; description: `docs/GOLDEN_BENCHMARK.md`; how to add a control or a platform:
+`golden/CONTRACT.md`.
+
+- **Controls:** AC-7, AC-8, AC-11, AC-12, AC-17, AU-12, CM-7, IA-5, SC-8, SC-13. Every STIG rule the spine puts on them
+  is cited by a check or listed with the reason it is not.
+- **Parameters:** `golden/parameters/rhel_9/data.json` records the golden default, the STIG value, the CIS value and why
+  one wins. `input.parameters.<name>` replaces a default; an override that is looser, replaces a text or cannot be used
+  is listed in `parameter_exceptions`, and `baseline` reads `tailored`.
+- **Loading:** the policies read `data.golden.parameters.rhel_9`. A loader that sends only `.rego` files must also send
+  that document; until it does, every check that uses a parameter reports `evidence_missing`.
+- **Input:** the facts of the STIG and CIS RHEL 9 modules, in either shape. No new fact.
+- **Checks:** `scripts/gen_golden_index.py` (in `make check-generated`) fails on a STIG rule that does not map to the
+  control on the spine, a spine rule left out without a reason, an undeclared parameter, a default looser than either
+  benchmark, an edited shared block or a stale index. `make golden` regenerates.
+- The published bundle now has a second data root, `golden`.
+
 ### Added — six more reference policies (`policy_documents/`)
 - **Awareness and Training (AT), Assessment, Authorization and Monitoring (CA), Maintenance (MA), Media Protection (MP),
   Physical and Environmental Protection (PE) and Personnel Security (PS)**, in the library's own words and in the same
@@ -16,6 +36,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Where a library check fixes a value the Parameters table cites it; most of these controls are procedural or physical,
   so most values are marked as conventions.
 - `information-security.md` is version 1.1: its list of topic policies is brought up to date.
+
+### Added — five more reference policy documents: PT, RA, SA, SC and SR (`policy_documents/`, 2026-12-29)
+- **Personally Identifiable Information Processing and Transparency, Risk Assessment, System and Services Acquisition,
+  System and Communications Protection, and Supply Chain Risk Management** are published as version 1.0. Every
+  Moderate-baseline control of RA, SA, SC and SR is referenced by a statement. The PT family is selected by the privacy
+  baseline only and is not in the spine: the policy lists by hand which statements carry out PT-1 to PT-8, and its
+  statements trace to the nearest spine controls.
+- Parameter values come from the library's checks where one exists; the rest are marked "convention, no library check".
+  Post-quantum cryptography is a planned transition with target dates taken from the federal profile of `pqc.main`.
+- The Information Security Policy is version 1.1: its list of topic policies is updated, no statement changed.
 
 ### Added — per-control results for every DISA STIG module (61 platforms)
 

@@ -13,7 +13,7 @@ from __future__ import annotations
 import os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TREES = ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "tests")
+TREES = ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden", "tests")
 REF = re.compile(r"\bdata((?:\.[A-Za-z_]\w*)+)")
 DATA = ("data.json", "data.yaml")
 

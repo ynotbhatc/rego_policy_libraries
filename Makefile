@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: dev test test-module lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-test-floor check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: dev test test-module lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-test-floor check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases golden policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -22,6 +22,7 @@ help:
 	@echo "  make check-test-floor  A policy package that has tests keeps them (scripts/test_floor_baseline.txt; --update to rebaseline)"
 	@echo "  make schemas       Regenerate the input schemas (schemas/input/<key>/schema.json); check-generated fails when stale"
 	@echo "  make check-per-file-load  Upload every policy file one at a time into a throwaway OPA server, as the product does"
+	@echo "  make golden        Stamp the shared blocks of golden/ and regenerate golden/index.json and its README table; check-generated fails when they are stale"
 	@echo "  make policy-documents  Regenerate the traceability appendices, README table and index.json of policy_documents/; check-generated fails when they are stale"
 	@echo "  make policy-documents-docx  Convert the reference policies to Word files in dist/policy_documents/ (needs pandoc; not committed)"
 	@echo "  make load-security    Load benchmarks into opa-security (:8181)"
@@ -210,6 +211,12 @@ check-generated: check-no-data check-standards
 	@python3 scripts/gen_nist_framework_maps.py --check
 	@OPA=$(OPA) python3 scripts/gen_iso27701_index.py --check
 	@python3 scripts/gen_policy_traceability.py --check
+	@OPA=$(OPA) python3 scripts/gen_golden_index.py --check
+	@OPA=$(OPA) python3 scripts/gen_golden_index.py --self-test
+
+# the golden benchmark (golden/): stamp the shared blocks, write golden/index.json and the README table
+golden:
+	@OPA=$(OPA) python3 scripts/gen_golden_index.py --write
 
 # the reference policies of policy_documents/: statements, spine ids, Moderate-baseline coverage, parameters and the
 # generated appendices (scripts/gen_policy_traceability.py)
@@ -257,10 +264,16 @@ OPA_OT_URL        ?= http://localhost:8183
 
 load-security:
 	@echo "=== Loading benchmarks into opa-security ($(OPA_SECURITY_URL)) ==="
-	@find benchmarks -name "*.rego" | while read f; do \
+	@find benchmarks golden -name "*.rego" | while read f; do \
 	  id=$$(echo $$f | tr '/' '_' | sed 's/\.rego$$//'); \
 	  curl -s -X PUT --data-binary @"$$f" \
 	    "$(OPA_SECURITY_URL)/v1/policies/$$id" | python3 -c "import sys,json; r=json.load(sys.stdin); print('  OK' if not r.get('code') else '  ERR: '+str(r))"; \
+	done
+	@echo "=== Loading the golden benchmark's parameters (data.golden.parameters) ==="
+	@for d in golden/parameters/*/; do \
+	  p=$$(basename $$d); \
+	  curl -s -o /dev/null -w "  $$p: HTTP %{http_code}\n" -X PUT -H 'Content-Type: application/json' --data-binary @"$${d}data.json" \
+	    "$(OPA_SECURITY_URL)/v1/data/golden/parameters/$$p"; \
 	done
 	@echo "Loaded. Policy count:"
 	@curl -s $(OPA_SECURITY_URL)/v1/policies | python3 -c "import sys,json; r=json.load(sys.stdin); print('  ',len(r.get('result',[])), 'policies')"

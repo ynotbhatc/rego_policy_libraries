@@ -21,7 +21,7 @@ What it does
    with the ``opa`` binary on PATH or ``--opa <path>``; or, with
    ``--podman-image``, ``podman run --rm -p <port>:8181 <image> run --server``).
 2. For every directory given (default: the trees the product loads --
-   ``benchmarks frameworks governance enforcement threat_detection``) uploads
+   ``benchmarks frameworks governance enforcement threat_detection golden``) uploads
    each non-test ``.rego`` file in sorted path order with ``PUT /v1/policies/<id>``,
    where ``<id>`` is the path with ``/`` replaced by ``_`` and the ``.rego``
    suffix dropped, exactly as the product's loader and the Makefile
@@ -80,7 +80,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_TREES = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection"]
+DEFAULT_TREES = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "golden"]
 TEST_DIR_NAMES = {"tests", "test"}
 
 

@@ -1,0 +1,12 @@
+# Variant shadow_readable__ia_5: first registered from golden/rhel_9/ia_5.rego (root rule _shadow_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _shadow
+package boolean_rule_templates.shadow_readable__ia_5
+
+import rego.v1
+
+_shadow_readable if {
+	is_array(_shadow)
+	count(_shadow) > 0
+	every u in _shadow { is_boolean(u.has_password) }
+}
