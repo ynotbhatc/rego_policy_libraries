@@ -37,7 +37,7 @@ this page (the claim line and the table row).
 | Secure Controls Framework 2026.3 | one catalogue control | 1,591 | 270 mapping columns, 234 distinct documents ([gap plan](SCF_GAP.md)) | **no** (Excel / JSON / OSCAL) |
 | Steampipe AWS compliance mod | one SQL control | 1,361 | ~17 benchmarks | yes, AWS only |
 | Checkov | one IaC policy | ~1,000+ (vendor figure) | IaC | yes, IaC only |
-| **Rego Policy Libraries** | one Rego policy file (one to a few hundred controls each) | **1,254 files, 34,875 control-level checks** | 239 framework catalogs, 130+ framework directories | yes, every domain above |
+| **Rego Policy Libraries** | one Rego policy file (one to a few hundred controls each) | **1,254 files, 34,875 control-level checks** | 239 framework catalogs, 200+ [policy directories](GLOSSARY_COUNTS.md) | yes, every domain above |
 | trivy-checks (Aqua) | one Rego check | 563 | cloud, k8s, docker | yes |
 | Kubescape regolibrary (ARMO) | one Rego rule (Kubernetes misconfiguration) | 304 rules, 290 controls | 19 frameworks, all Kubernetes (CIS K8s/EKS/AKS/GKE, NSA, MITRE, SOC 2) | yes, Kubernetes only |
 | Kyverno policies | one admission policy | 180 | Kubernetes | yes |
@@ -101,7 +101,7 @@ at the last export) is also a different quantity: the exporter emits one OSCAL c
 framework's modules, and that includes message templates. SAE AS9100D is the example its own module documents
 (`frameworks/management/as9100d/as9100d_main.rego`): 71 clause rows are exported as 88 controls, because 17 template
 controls (the "not attested" and `FAIL-CLOSED` message templates and the package's two contract rules) are counted as
-controls of their own. The 239 catalogs are one per framework key, not one per standard.
+controls of their own. The 239 catalogs are one per `framework` slug in the module METADATA, not one per standard ([what each count means](GLOSSARY_COUNTS.md)).
 
 **What to quote.** Use "34,875 control-level checks" only with its definition (per-file parser hits). For a number
 that means "distinct requirements of a standard", take a module's declared `standard_total` where it has one

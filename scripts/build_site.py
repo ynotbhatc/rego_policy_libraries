@@ -381,7 +381,7 @@ probably larger per-setting. We claim what can be checked.</p>
 <h2>Start here</h2>
 <ul>
 <li><a href="https://github.com/ynotbhatc/rego_policy_libraries">The repository</a> (Apache 2.0, Rego v1)</li>
-<li><a href="{SITE}/standard/">{len(built)} pages, one per policy directory with {MIN_POLICIES} or more policy files</a> (a page is not the same unit as a framework catalog: <a href="{REPO}/docs/GLOSSARY_COUNTS.md">what each count means</a>)</li>
+<li><a href="{SITE}/standard/">{len(built)} pages, one per policy directory with {MIN_POLICIES} or more policy files, and a few named smaller ones</a> (a page is not the same unit as a framework catalog: <a href="{REPO}/docs/GLOSSARY_COUNTS.md">what each count means</a>)</li>
 <li><a href="https://github.com/ynotbhatc/rego_policy_libraries/tree/main/converters">Converters: WASM, bundles, OSCAL, SARIF, OCSF, Ansible, SCAP and more</a></li>
 </ul>
 <script type="application/ld+json">
@@ -531,13 +531,13 @@ each named in `violations`. Drop `-i examples/rhel9/facts.json` and every contro
   `compliance_percentage` and per-section results.
 - Missing evidence fails: a control whose facts were not collected reports "evidence missing"; it never passes by default.
 - Size of the current main branch{tagged}: {scope}.
-- Release bundle (OCI): `ghcr.io/ynotbhatc/rego_policy_libraries:<version>`. Release 2.8.0 was built with OPA 1.23.2 and
-  loads on 1.10.0; `latest` is built from main with the OPA version pinned in `publish-ghcr.yml`. For example
+- Release bundle (OCI): `ghcr.io/ynotbhatc/rego_policy_libraries:<version>`. `latest` is built from main
+  with the OPA version pinned in `.github/workflows/publish-ghcr.yml`. For example
   `oras pull ghcr.io/ynotbhatc/rego_policy_libraries:latest`, then `opa run --server --bundle bundle.tar.gz`.
 
 ## Standards
 
-One page per standard directory that holds at least {MIN_POLICIES} policy files: {len(built)} pages covering {paged_files:,} of the
+One page per standard directory that holds at least {MIN_POLICIES} policy files, and a few named smaller ones: {len(built)} pages covering {paged_files:,} of the
 {files_n} policy files. The other {int(files_n.replace(",", "")) - paged_files:,} files sit in smaller directories and in `crosswalk/`; the
 [homepage catalog]({SITE}/) lists every directory, and its sections add up to {files_n}.
 Pages, framework catalogs and framework keys are different units: [what each count means]({REPO}/docs/GLOSSARY_COUNTS.md).
@@ -554,8 +554,8 @@ Pages, framework catalogs and framework keys are different units: [what each cou
         f'<span style="opacity:.7">{c} policies</span></li>'
         for s, n, c, b in sorted(built, key=lambda x: x[1]))
     body = f"""<h1>Standards covered</h1>
-<p>{len(built)} pages, one per policy directory with {MIN_POLICIES} or more policy files, each listing the policy modules
-and how to load them. Part of the
+<p>{len(built)} pages, one per policy directory with {MIN_POLICIES} or more policy files (and a few named smaller ones),
+each listing the policy modules and how to load them. Part of the
 <a href="{SITE}/">Rego Policy Libraries</a>. The badge is the standard's
 <a href="{SITE}/{LABEL_PAGE}">coverage label</a>.</p>
 <ul>

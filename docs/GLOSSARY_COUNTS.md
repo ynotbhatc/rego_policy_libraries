@@ -18,7 +18,7 @@ defines each one and says where the current figure is; it quotes no figures itse
 ## Why they differ
 
 - **Catalogs and policy sets** come from two sources. Catalogs are built from the METADATA of modules that have
-  countable controls; policy sets are the entries of `standards.yaml`. An entry with no control of its own to export
+  countable controls; policy sets are the entries of `standards.yaml`. An entry whose modules hold no countable control
   has a policy set and no catalog, and a module slug that `standards.yaml` does not list has a catalog and no set.
 - **Framework keys** are query paths, not standards. One standard can have several (a second spelling kept so that
   callers do not break, or separate entrypoints for parts of a standard).
