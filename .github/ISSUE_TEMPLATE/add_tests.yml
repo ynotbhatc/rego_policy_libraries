@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        476 of 558 policies have no tests. Every one is small, self-contained and
-        mergeable — see [COVERAGE.md](../blob/main/COVERAGE.md) for the queue.
+        [COVERAGE.md](../blob/main/COVERAGE.md) counts the policies that have no
+        tests yet and lists them. Each one is small, self-contained and mergeable.
 
         An untested policy can silently return `{}` and read as "compliant" when
         it is actually undefined. Tests are what stop a policy quietly passing

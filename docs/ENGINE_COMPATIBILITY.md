@@ -1,21 +1,24 @@
 # Rego engine compatibility
 
-**Version:** v1.6
-**Date:** 2026-11-22
+**Version:** v1.7
+**Date:** 2026-12-29
 **Authors:** Tim Coulter · Claude (Anthropic)
 
 ## Supported engines
 
 This library is written for, and tested against, **Open Policy Agent** and **Enterprise OPA**.
 CI runs `opa check --strict` and the full test suite on two releases
-(`.github/workflows/opa-test.yml`): **v1.10.0**, the oldest supported release, and **v1.23.2**, the newest stable
-release as of 2026-12-09. Every push to main runs both and both must pass, with the same test count;
-pull requests run the full suite on v1.23.2 and a parse and type check (`opa check`) on v1.10.0. The bad-input
-harness runs on v1.23.2 for pull requests and merges, and on v1.10.0 in the weekly run only. A weekly job also runs the
+(`.github/workflows/opa-test.yml`): **v1.10.0**, the oldest supported release, and **v1.23.3**, the newest stable
+release as of 2026-12-29 (a security release). Every push to main runs both and both must pass, with the same test count;
+pull requests run the full suite on v1.23.3 and a parse and type check (`opa check`) on v1.10.0. The bad-input
+harness runs on v1.23.3 for pull requests and merges, and on v1.10.0 in the weekly run only. A weekly job also runs the
 strict check and the full suite on whatever OPA release is newest that day, so a change in a new
-OPA shows up within a week; it does not gate pull requests. The GHCR bundle, the exports
-check and the release assets are built with v1.23.2; a bundle built that way was loaded and queried on v1.10.0
-(2026-12-16). v1.10.0 is used only as the compatibility test leg. Tools that embed OPA's Go evaluator
+OPA shows up within a week; it does not gate pull requests. The GHCR bundle and the exports
+check are built with v1.23.3. The release assets (`.github/workflows/converters.yml`) are still built with v1.23.2.
+A bundle built with v1.23.2 was loaded and queried on v1.10.0 (2026-12-16); that load test has not been repeated with a
+v1.23.3 build. Before the pin moved, the weekly run of 2026-12-28
+([52240740337](https://github.com/ynotbhatc/rego_policy_libraries/actions/runs/52240740337), main at `899af5b0`) passed
+67,581 of 67,581 tests on v1.10.0, v1.23.2 and v1.23.3. v1.10.0 is used only as the compatibility test leg. Tools that embed OPA's Go evaluator
 (Conftest, Gatekeeper, Trivy, Regula and the others listed in the README) evaluate the same way
 when they embed one of those releases.
 
@@ -104,6 +107,7 @@ Not a supported configuration, but if a policy must run on rego-cpp 1.5.2:
 
 | Version | Date | Change |
 |---|---|---|
+| v1.7 | 2026-12-29 | Newest pinned leg moved from 1.23.2 to 1.23.3 (security release, GHSA-5g9p-48c5-fv9h). |
 | v1.6 | 2026-12-16 | One build version: the GHCR bundle and the exports check move from 1.10.0 to 1.23.2. 1.10.0 stays as the compatibility test leg. |
 | v1.5 | 2026-12-16 | Newest pinned leg moved from 1.23.0 to 1.23.2 (released 2026-12-09; carries the fix for GHSA-3286-9922-cjp3). |
 | v1.4 | 2026-11-29 | Newest pinned leg moved from 1.22.4 to 1.23.0 (released 2026-11-26). |

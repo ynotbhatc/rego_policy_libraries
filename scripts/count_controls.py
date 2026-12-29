@@ -142,7 +142,7 @@ if "--check-readme" in sys.argv:
             problems.append("docs/COMPARISON.md no longer states the OSCAL control total ('(N at the last export)')")
         elif int(m_oscal.group(1).replace(",", "")) != n_ctl:
             problems.append(f"docs/COMPARISON.md OSCAL controls: page says {m_oscal.group(1)}, dist/catalogs/index.json says {n_ctl:,}")
-        m_cats = re.search(r"The ([0-9,]+) catalogs are one per framework key", cmp_text)
+        m_cats = re.search(r"The ([0-9,]+) catalogs are one per `framework` slug", cmp_text)
         if m_cats and int(m_cats.group(1).replace(",", "")) != n_cat:
             problems.append(f"docs/COMPARISON.md catalogs: page says {m_cats.group(1)}, dist/catalogs/index.json says {n_cat:,}")
     else:
