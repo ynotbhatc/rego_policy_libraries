@@ -4,38 +4,56 @@ import rego.v1
 
 import data.cjis.mobile_devices
 
-# Empty input: every requirement fires and the area is not compliant.
-test_empty_input_all_violations if {
-	count(mobile_devices.violation) == count(mobile_devices.requirements) with input as {}
-	not mobile_devices.area_compliant with input as {}
+all_controls := {id: true | some id, _ in mobile_devices.requirements}
+
+with_controls(c) := {"cjis": {"mobile_devices": {"controls": c}}}
+
+# Pass: every control attested. The area is still not compliant, because it is assessed in part.
+test_all_attested if {
+	r := mobile_devices.compliance_report with input as with_controls(all_controls)
+	r.violation_count == 0
+	r.failed_controls == 0
+	r.assessed_controls < r.standard_total
+	r.assessed_checks_compliant == true
+	count(r.not_assessed) > 0
+	r.compliant == false
 }
 
-# All requirements attested: no violations, area compliant.
-all_attested := {"cjis": {"mobile_devices": {"requirements": att}}} if {
-	att := {id: true | some id, _ in mobile_devices.requirements}
+# Fail: each control on its own is one finding that names it, for every value that is not true.
+test_each_control_fails_alone if {
+	every id, _ in mobile_devices.requirements {
+		every bad in [false, null, "true", 1, {}] {
+			r := mobile_devices.compliance_report with input as with_controls(object.union(all_controls, {id: bad}))
+			r.violation_count == 1
+			some msg in r.violations
+			contains(msg, sprintf(" %s: ", [id]))
+			r.assessed_checks_compliant == false
+			r.compliant == false
+		}
+	}
 }
 
-test_all_attested_compliant if {
-	count(mobile_devices.violation) == 0 with input as all_attested
-	mobile_devices.area_compliant with input as all_attested
+# Missing evidence: every control is a finding.
+test_missing_input_fails_every_control if {
+	every inp in [{}, {"cjis": {}}, with_controls("all"), with_controls([true])] {
+		r := mobile_devices.compliance_report with input as inp
+		r.violation_count == count(mobile_devices.requirements)
+		r.assessed_checks_compliant == false
+		r.compliant == false
+	}
 }
 
-# Single flip: exactly one requirement unmet yields exactly one violation for that id.
-test_single_flip_one_violation if {
-	att := {id: true | some id, _ in mobile_devices.requirements}
-	flipped := object.union(att, {"MD-3": false})
-	in_data := {"cjis": {"mobile_devices": {"requirements": flipped}}}
-	count(mobile_devices.violation) == 1 with input as in_data
-	some msg in mobile_devices.violation with input as in_data
-	contains(msg, "MD-3") with input as in_data
+# The v5.9.x input leaf is not read.
+test_old_requirements_leaf_is_not_read if {
+	r := mobile_devices.compliance_report with input as {"cjis": {"mobile_devices": {"requirements": all_controls}}}
+	r.violation_count == count(mobile_devices.requirements)
 }
 
-# Report is populated on empty input (fail-closed, not collapsed to {}).
-test_report_populated_on_empty if {
-	rep := mobile_devices.compliance_report with input as {}
-	rep.policy_area == 13
-	rep.area_name == "Mobile Devices"
-	rep.requirements_evaluated == count(mobile_devices.requirements)
-	rep.violation_count == count(mobile_devices.requirements)
-	rep.compliant == false
+test_report_identifies_the_area if {
+	r := mobile_devices.compliance_report with input as {}
+	r.policy_area == "5.20"
+	r.area_name == "Mobile Devices"
+	r.requirements_evaluated == 8
+	r.standard_total == 16
+	count(r.not_assessed) == 8
 }

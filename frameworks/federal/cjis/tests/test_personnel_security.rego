@@ -4,38 +4,56 @@ import rego.v1
 
 import data.cjis.personnel_security
 
-# Empty input: every requirement fires and the area is not compliant.
-test_empty_input_all_violations if {
-	count(personnel_security.violation) == count(personnel_security.requirements) with input as {}
-	not personnel_security.area_compliant with input as {}
+all_controls := {id: true | some id, _ in personnel_security.requirements}
+
+with_controls(c) := {"cjis": {"personnel_security": {"controls": c}}}
+
+# Pass: every control attested. The area is still not compliant, because it is assessed in part.
+test_all_attested if {
+	r := personnel_security.compliance_report with input as with_controls(all_controls)
+	r.violation_count == 0
+	r.failed_controls == 0
+	r.assessed_controls < r.standard_total
+	r.assessed_checks_compliant == true
+	count(r.not_assessed) > 0
+	r.compliant == false
 }
 
-# All requirements attested: no violations, area compliant.
-all_attested := {"cjis": {"personnel_security": {"requirements": att}}} if {
-	att := {id: true | some id, _ in personnel_security.requirements}
+# Fail: each control on its own is one finding that names it, for every value that is not true.
+test_each_control_fails_alone if {
+	every id, _ in personnel_security.requirements {
+		every bad in [false, null, "true", 1, {}] {
+			r := personnel_security.compliance_report with input as with_controls(object.union(all_controls, {id: bad}))
+			r.violation_count == 1
+			some msg in r.violations
+			contains(msg, sprintf(" %s: ", [id]))
+			r.assessed_checks_compliant == false
+			r.compliant == false
+		}
+	}
 }
 
-test_all_attested_compliant if {
-	count(personnel_security.violation) == 0 with input as all_attested
-	personnel_security.area_compliant with input as all_attested
+# Missing evidence: every control is a finding.
+test_missing_input_fails_every_control if {
+	every inp in [{}, {"cjis": {}}, with_controls("all"), with_controls([true])] {
+		r := personnel_security.compliance_report with input as inp
+		r.violation_count == count(personnel_security.requirements)
+		r.assessed_checks_compliant == false
+		r.compliant == false
+	}
 }
 
-# Single flip: exactly one requirement unmet yields exactly one violation for that id.
-test_single_flip_one_violation if {
-	att := {id: true | some id, _ in personnel_security.requirements}
-	flipped := object.union(att, {"PS-5": false})
-	in_data := {"cjis": {"personnel_security": {"requirements": flipped}}}
-	count(personnel_security.violation) == 1 with input as in_data
-	some msg in personnel_security.violation with input as in_data
-	contains(msg, "PS-5") with input as in_data
+# The v5.9.x input leaf is not read.
+test_old_requirements_leaf_is_not_read if {
+	r := personnel_security.compliance_report with input as {"cjis": {"personnel_security": {"requirements": all_controls}}}
+	r.violation_count == count(personnel_security.requirements)
 }
 
-# Report is populated on empty input (fail-closed, not collapsed to {}).
-test_report_populated_on_empty if {
-	rep := personnel_security.compliance_report with input as {}
-	rep.policy_area == 12
-	rep.area_name == "Personnel Security"
-	rep.requirements_evaluated == count(personnel_security.requirements)
-	rep.violation_count == count(personnel_security.requirements)
-	rep.compliant == false
+test_report_identifies_the_area if {
+	r := personnel_security.compliance_report with input as {}
+	r.policy_area == "PS"
+	r.area_name == "Personnel Security"
+	r.requirements_evaluated == 5
+	r.standard_total == 9
+	count(r.not_assessed) == 4
 }
