@@ -5,6 +5,15 @@
 #   framework: golden_rhel_9
 #   source: aac
 #   domains: [linux, rhel]
+#   coverage:
+#     checks: 1
+#     cited: 1
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.8.0
 package golden.rhel_9
 
 # The golden benchmark for RHEL 9: every control module of golden/rhel_9, in one report.

@@ -19,7 +19,8 @@ _is_active_state(v) := _state(lower(trim_space(v)) == "active") if is_string(v)
 _is_active_state(v) := "invalid" if not is_string(v)
 
 _unit_entry_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), _unit_in_use_state(v), v) |
-	v := object.get(input, ["services", concat("", [name, ".service"])], null)
+	unit := concat("", [name, ".service"])
+	v := object.get(input, ["services", unit], null)
 	v != null
 }
 
@@ -38,7 +39,8 @@ _unit_in_use_state(v) := "invalid" if {
 # the unit inventory was collected and does not list the unit
 _unit_absent_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), "unset", null) |
 	unit := concat("", [name, ".service"])
-	not unit in object.keys(input.services)
+	is_object(input.services)
+	object.get(input.services, unit, null) == null
 	some u, _ in input.services
 	endswith(u, ".service")
 }

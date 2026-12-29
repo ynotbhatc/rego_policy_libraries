@@ -5,6 +5,15 @@
 #   framework: golden_rhel_9
 #   source: aac
 #   domains: [linux, rhel]
+#   coverage:
+#     checks: 2
+#     cited: 1
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.8.0
 package golden_rhel_9.main
 
 # Entry point by framework key: POST /v1/data/golden_rhel_9/main/compliance_report. The report is

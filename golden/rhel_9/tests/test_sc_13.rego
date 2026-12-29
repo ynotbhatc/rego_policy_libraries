@@ -5,10 +5,11 @@ import data.golden.rhel_9.sc_13 as mod
 import data.golden.rhel_9.support_test as support
 import rego.v1
 
-# the two passing hosts, under names of this package so that make check-bad-input tries them against this module
-host_stig := fixtures.host_stig_facts
+# the two passing hosts, without the facts this control is not judged by, under names of this package: make
+# check-bad-input damages them one fact at a time
+host_stig := json.remove(fixtures.host_stig_facts, ["services"])
 
-host_cis := fixtures.host_cis_facts
+host_cis := json.remove(fixtures.host_cis_facts, ["services"])
 
 cases := [
 	{"check": "SC-13.01", "host": "stig", "why": "not installed", "status": "fail", "set": {"/packages/crypto-policies": false}},
@@ -20,6 +21,7 @@ cases := [
 	{"check": "SC-13.03", "host": "stig", "why": "a required hash is gone", "status": "fail", "edit": [["/crypto_policy/current_pol_raw", "SHA3-512 ", ""]]},
 	{"check": "SC-13.04", "host": "cis", "why": "1024 bits", "status": "fail", "edit": [["/crypto_policy/current_pol_raw", "min_rsa_size = 2048", "min_rsa_size = 1024"]]},
 	{"check": "SC-13.05", "host": "cis", "why": "a 64-bit code", "status": "fail", "edit": [["/crypto_policy/current_pol_raw", "mac = HMAC", "mac = UMAC-64 HMAC"]]},
+	{"check": "SC-13.05", "host": "cis", "why": "no mac line at all", "status": "evidence_missing", "edit": [["/crypto_policy/current_pol_raw", "mac = ", "other = "]]},
 	{"check": "SC-13.06", "host": "cis", "why": "CBC for SSH", "status": "fail", "edit": [["/crypto_policy/current_pol_raw", "cipher@openssh-server = ", "cipher@openssh-server = AES-256-CBC "]]},
 	{"check": "SC-13.07", "host": "stig", "why": "overridden", "status": "fail", "set": {"/crypto_policy_check/output": "The configured policy does NOT match the generated policy"}},
 	{"check": "SC-13.07", "host": "stig", "why": "a back-end of another policy", "status": "fail", "set": {"/crypto_backends/0/target": "/usr/share/crypto-policies/DEFAULT/openssh.txt"}},
@@ -39,14 +41,14 @@ test_sc_13_cases_0_to_11 if {
 	count(wrong) == 0
 }
 
-test_sc_13_cases_12_to_13 if {
-	count(_facts(12, 13)) == 2
-	wrong := _wrong(12, 13)
+test_sc_13_cases_12_to_14 if {
+	count(_facts(12, 14)) == 3
+	wrong := _wrong(12, 14)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_sc_13_no_case_is_left_out if count(cases) == 14
+test_sc_13_no_case_is_left_out if count(cases) == 15
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}

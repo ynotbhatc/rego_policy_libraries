@@ -1,11 +1,11 @@
 {
  "generated_by": "scripts/gen_input_schemas.py",
- "entrypoints": 277,
- "with_schema": 277,
+ "entrypoints": 278,
+ "with_schema": 278,
  "by_derivation": {
   "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 261,
+  "static-scan+fixture": 262,
   "paths-only": 2
  },
  "schemas": {
@@ -898,6 +898,15 @@
    "required_paths": 0,
    "source": [
     "frameworks/financial/glba/"
+   ]
+  },
+  "golden_rhel_9": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/golden_rhel_9/schema.json",
+   "known_paths": 335,
+   "required_paths": 0,
+   "source": [
+    "golden/rhel_9/"
    ]
   },
   "govramp": {

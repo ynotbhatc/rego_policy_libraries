@@ -17077,6 +17077,249 @@ glba,16 CFR 314.4(h)(7),glba-16-CFR-314.4-h-7,Incident response plan lacks proce
 glba,16 CFR 314.4(i),glba-16-CFR-314.4-i,Qualified Individual has not reported in writing to the board (or equivalent) at least annually%s,compliance,us-federal,financial banking,glba.main,frameworks/financial/glba/glba_main.rego
 glba,16 CFR 314.4(i)(1)-(2),glba-16-CFR-314.4-i-1-2,"Annual board report does not cover overall program status, risk assessment, testing results, and security events with management responses%s",compliance,us-federal,financial banking,glba.main,frameworks/financial/glba/glba_main.rego
 glba,16 CFR 314.4(j),glba-16-CFR-314.4-j,Process not established to notify the FTC within 30 days of discovering a security breach involving unencrypted customer information of 500 or more consumers%s,compliance,us-federal,financial banking,glba.main,frameworks/financial/glba/glba_main.rego
+golden_rhel_9,AC-11.01,golden_rhel_9-AC-11.01,removing the smart card locks the session,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.02,golden_rhel_9-AC-11.02,a user cannot change what smart card removal does,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.03,golden_rhel_9-AC-11.03,the screen saver locks the session,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.04,golden_rhel_9-AC-11.04,a user cannot turn the screen lock off,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.05,golden_rhel_9-AC-11.05,an idle desktop session is detected in time,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.06,golden_rhel_9-AC-11.06,a user cannot change the idle time,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.07,golden_rhel_9-AC-11.07,the lock follows the screen saver at once,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.08,golden_rhel_9-AC-11.08,a user cannot change the lock delay,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.09,golden_rhel_9-AC-11.09,the locked screen shows no user content,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.10,golden_rhel_9-AC-11.10,an idle shell ends,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-11.11,golden_rhel_9-AC-11.11,a user cannot change the shell timeout,security,aac,linux rhel,golden.rhel_9.ac_11,golden/rhel_9/ac_11.rego
+golden_rhel_9,AC-12.01,golden_rhel_9-AC-12.01,sshd gives up on a silent client quickly,security,aac,linux rhel,golden.rhel_9.ac_12,golden/rhel_9/ac_12.rego
+golden_rhel_9,AC-12.02,golden_rhel_9-AC-12.02,sshd asks a silent client for an answer in time,security,aac,linux rhel,golden.rhel_9.ac_12,golden/rhel_9/ac_12.rego
+golden_rhel_9,AC-17.01,golden_rhel_9-AC-17.01,the firewall is installed,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.02,golden_rhel_9-AC-17.02,the firewall is running,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.03,golden_rhel_9-AC-17.03,sshd logs enough to follow a session,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.04,golden_rhel_9-AC-17.04,the SSH client uses approved ciphers,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.05,golden_rhel_9-AC-17.05,the SSH server back-end uses approved ciphers,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.06,golden_rhel_9-AC-17.06,the SSH client uses approved message authentication codes,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.07,golden_rhel_9-AC-17.07,the SSH server back-end uses approved message authentication codes,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.08,golden_rhel_9-AC-17.08,the running sshd offers only approved ciphers,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.09,golden_rhel_9-AC-17.09,the running sshd offers only approved message authentication codes,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.10,golden_rhel_9-AC-17.10,the running sshd offers no weak key exchange,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.11,golden_rhel_9-AC-17.11,sshd renews session keys,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.12,golden_rhel_9-AC-17.12,only named users or groups can log on over SSH,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.13,golden_rhel_9-AC-17.13,sshd forwards nothing,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.14,golden_rhel_9-AC-17.14,an SSH connection that does not authenticate is dropped,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.15,golden_rhel_9-AC-17.15,sshd limits unauthenticated connections,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.16,golden_rhel_9-AC-17.16,sshd refuses passwords,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.17,golden_rhel_9-AC-17.17,remote access is logged,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.18,golden_rhel_9-AC-17.18,the system runs in FIPS mode,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.19,golden_rhel_9-AC-17.19,Libreswan follows the system crypto policy,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-17.20,golden_rhel_9-AC-17.20,OpenSSL follows the system crypto policy,security,aac,linux rhel,golden.rhel_9.ac_17,golden/rhel_9/ac_17.rego
+golden_rhel_9,AC-7.01,golden_rhel_9-AC-7.01,an account locks after a few failed logons,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.02,golden_rhel_9-AC-7.02,the lockout covers the root account,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.03,golden_rhel_9-AC-7.03,failed logons are counted over a long enough interval,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.04,golden_rhel_9-AC-7.04,a locked account stays locked,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.05,golden_rhel_9-AC-7.05,the lockout record survives a reboot,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.06,golden_rhel_9-AC-7.06,the user name of a failed logon is logged,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.07,golden_rhel_9-AC-7.07,SELinux lets pam_faillock write its record,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.08,golden_rhel_9-AC-7.08,pam_faillock is active in system-auth,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.09,golden_rhel_9-AC-7.09,pam_faillock is active in password-auth,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-7.10,golden_rhel_9-AC-7.10,sshd ends a connection after a few failed attempts,security,aac,linux rhel,golden.rhel_9.ac_7,golden/rhel_9/ac_7.rego
+golden_rhel_9,AC-8.01,golden_rhel_9-AC-8.01,the console shows the approved notice,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AC-8.02,golden_rhel_9-AC-8.02,the console notice does not describe the system,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AC-8.03,golden_rhel_9-AC-8.03,the network notice does not describe the system,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AC-8.04,golden_rhel_9-AC-8.04,the message of the day does not describe the system,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AC-8.05,golden_rhel_9-AC-8.05,sshd shows the notice before logon,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AC-8.06,golden_rhel_9-AC-8.06,the graphical logon shows a notice,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AC-8.07,golden_rhel_9-AC-8.07,a user cannot turn the graphical notice off,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AC-8.08,golden_rhel_9-AC-8.08,the graphical logon shows the approved notice,security,aac,linux rhel,golden.rhel_9.ac_8,golden/rhel_9/ac_8.rego
+golden_rhel_9,AU-12.01,golden_rhel_9-AU-12.01,the audit package is installed,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.02,golden_rhel_9-AU-12.02,auditd is running,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.03,golden_rhel_9-AU-12.03,processes that start before auditd are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.04,golden_rhel_9-AU-12.04,auditd records this host's own events,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.05,golden_rhel_9-AU-12.05,only root can change the audit configuration,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.06,golden_rhel_9-AU-12.06,a logon id cannot be changed after logon,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.07,golden_rhel_9-AU-12.07,USBGuard events reach the audit log,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.08,golden_rhel_9-AU-12.08,permission changes are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.09,golden_rhel_9-AU-12.09,ownership changes are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.10,golden_rhel_9-AU-12.10,changes of extended attributes are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.11,golden_rhel_9-AU-12.11,deletions and renames are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.12,golden_rhel_9-AU-12.12,refused file access is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.13,golden_rhel_9-AU-12.13,removal of a kernel module is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.14,golden_rhel_9-AU-12.14,loading of a kernel module is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.15,golden_rhel_9-AU-12.15,changes of the system time are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.16,golden_rhel_9-AU-12.16,changes of the host name are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.17,golden_rhel_9-AU-12.17,mounts are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.18,golden_rhel_9-AU-12.18,the umount system call is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.19,golden_rhel_9-AU-12.19,the umount2 system call is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.20,golden_rhel_9-AU-12.20,programs that cron starts are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.21,golden_rhel_9-AU-12.21,use of umount is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.22,golden_rhel_9-AU-12.22,use of chacl is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.23,golden_rhel_9-AU-12.23,use of setfacl is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.24,golden_rhel_9-AU-12.24,use of chcon is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.25,golden_rhel_9-AU-12.25,use of semanage is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.26,golden_rhel_9-AU-12.26,use of setfiles is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.27,golden_rhel_9-AU-12.27,use of setsebool is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.28,golden_rhel_9-AU-12.28,use of chage is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.29,golden_rhel_9-AU-12.29,use of chsh is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.30,golden_rhel_9-AU-12.30,use of crontab is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.31,golden_rhel_9-AU-12.31,use of gpasswd is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.32,golden_rhel_9-AU-12.32,use of kmod is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.33,golden_rhel_9-AU-12.33,use of newgrp is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.34,golden_rhel_9-AU-12.34,use of pam_timestamp_check is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.35,golden_rhel_9-AU-12.35,use of passwd is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.36,golden_rhel_9-AU-12.36,use of postdrop is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.37,golden_rhel_9-AU-12.37,use of postqueue is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.38,golden_rhel_9-AU-12.38,use of ssh-agent is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.39,golden_rhel_9-AU-12.39,use of ssh-keysign is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.40,golden_rhel_9-AU-12.40,use of su is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.41,golden_rhel_9-AU-12.41,use of sudo is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.42,golden_rhel_9-AU-12.42,use of sudoedit is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.43,golden_rhel_9-AU-12.43,use of unix_chkpwd is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.44,golden_rhel_9-AU-12.44,use of unix_update is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.45,golden_rhel_9-AU-12.45,use of userhelper is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.46,golden_rhel_9-AU-12.46,use of usermod is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.47,golden_rhel_9-AU-12.47,use of mount is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.48,golden_rhel_9-AU-12.48,use of init is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.49,golden_rhel_9-AU-12.49,use of poweroff is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.50,golden_rhel_9-AU-12.50,use of reboot is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.51,golden_rhel_9-AU-12.51,use of shutdown is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.52,golden_rhel_9-AU-12.52,use of every privileged command is audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.53,golden_rhel_9-AU-12.53,changes of the sudoers file are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.54,golden_rhel_9-AU-12.54,changes of the sudoers drop-in directory are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.55,golden_rhel_9-AU-12.55,changes of the group file are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.56,golden_rhel_9-AU-12.56,changes of the group password file are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.57,golden_rhel_9-AU-12.57,changes of the password history file are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.58,golden_rhel_9-AU-12.58,changes of the account file are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.59,golden_rhel_9-AU-12.59,changes of the password file are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.60,golden_rhel_9-AU-12.60,changes of the lockout records are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.61,golden_rhel_9-AU-12.61,changes of the last-logon record are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.62,golden_rhel_9-AU-12.62,changes of the time zone are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.63,golden_rhel_9-AU-12.63,changes of the logon notices are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.64,golden_rhel_9-AU-12.64,changes of the host name files are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.65,golden_rhel_9-AU-12.65,changes of the network configuration are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.66,golden_rhel_9-AU-12.66,changes of the NetworkManager directory are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.67,golden_rhel_9-AU-12.67,changes of the name service switch are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.68,golden_rhel_9-AU-12.68,changes of the PAM configuration are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.69,golden_rhel_9-AU-12.69,changes of the session records are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.70,golden_rhel_9-AU-12.70,changes of the SELinux policy and configuration are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.71,golden_rhel_9-AU-12.71,changes of the sudo log are audited,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.72,golden_rhel_9-AU-12.72,one bad audit rule does not stop the others from loading,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,AU-12.73,golden_rhel_9-AU-12.73,the rules in force are the rules on disk,security,aac,linux rhel,golden.rhel_9.au_12,golden/rhel_9/au_12.rego
+golden_rhel_9,CM-7.01,golden_rhel_9-CM-7.01,the atm kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.02,golden_rhel_9-CM-7.02,the can kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.03,golden_rhel_9-CM-7.03,the firewire-core kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.04,golden_rhel_9-CM-7.04,the sctp kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.05,golden_rhel_9-CM-7.05,the tipc kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.06,golden_rhel_9-CM-7.06,the cramfs kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.07,golden_rhel_9-CM-7.07,the usb-storage kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.08,golden_rhel_9-CM-7.08,the bluetooth kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.09,golden_rhel_9-CM-7.09,the dccp kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.10,golden_rhel_9-CM-7.10,the rds kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.11,golden_rhel_9-CM-7.11,the freevxfs kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.12,golden_rhel_9-CM-7.12,the hfs kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.13,golden_rhel_9-CM-7.13,the hfsplus kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.14,golden_rhel_9-CM-7.14,the jffs2 kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.15,golden_rhel_9-CM-7.15,the overlay kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.16,golden_rhel_9-CM-7.16,the squashfs kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.17,golden_rhel_9-CM-7.17,the udf kernel module cannot be loaded,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.18,golden_rhel_9-CM-7.18,the sendmail package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.19,golden_rhel_9-CM-7.19,the nfs-utils package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.20,golden_rhel_9-CM-7.20,the telnet-server package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.21,golden_rhel_9-CM-7.21,the vsftpd package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.22,golden_rhel_9-CM-7.22,the gssproxy package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.23,golden_rhel_9-CM-7.23,the iprutils package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.24,golden_rhel_9-CM-7.24,the tuned package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.25,golden_rhel_9-CM-7.25,the ftp package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.26,golden_rhel_9-CM-7.26,the openldap-clients package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.27,golden_rhel_9-CM-7.27,the telnet package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.28,golden_rhel_9-CM-7.28,the tftp package is not installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.29,golden_rhel_9-CM-7.29,autofs is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.30,golden_rhel_9-CM-7.30,the Avahi daemon is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.31,golden_rhel_9-CM-7.31,the Cockpit web console is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.32,golden_rhel_9-CM-7.32,the DHCP server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.33,golden_rhel_9-CM-7.33,the DNS server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.34,golden_rhel_9-CM-7.34,dnsmasq is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.35,golden_rhel_9-CM-7.35,the Samba file server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.36,golden_rhel_9-CM-7.36,the Dovecot mail server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.37,golden_rhel_9-CM-7.37,the Cyrus mail server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.38,golden_rhel_9-CM-7.38,the print server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.39,golden_rhel_9-CM-7.39,rpcbind is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.40,golden_rhel_9-CM-7.40,the rsync daemon is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.41,golden_rhel_9-CM-7.41,the SNMP agent is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.42,golden_rhel_9-CM-7.42,the TFTP server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.43,golden_rhel_9-CM-7.43,the Squid proxy is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.44,golden_rhel_9-CM-7.44,the Apache web server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.45,golden_rhel_9-CM-7.45,the nginx web server is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.46,golden_rhel_9-CM-7.46,the Bluetooth service is not in use,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.47,golden_rhel_9-CM-7.47,/home is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.48,golden_rhel_9-CM-7.48,/boot is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.49,golden_rhel_9-CM-7.49,/dev/shm is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.50,golden_rhel_9-CM-7.50,/tmp is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.51,golden_rhel_9-CM-7.51,/var is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.52,golden_rhel_9-CM-7.52,/var/log is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.53,golden_rhel_9-CM-7.53,/var/log/audit is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.54,golden_rhel_9-CM-7.54,/var/tmp is a file system of its own and allows only what it needs,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.55,golden_rhel_9-CM-7.55,programs on the EFI partition cannot gain privileges,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.56,golden_rhel_9-CM-7.56,the kernel keeps user and kernel page tables apart,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.57,golden_rhel_9-CM-7.57,packages come from supported repositories,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.58,golden_rhel_9-CM-7.58,the firewall is installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.59,golden_rhel_9-CM-7.59,the firewall is running,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.60,golden_rhel_9-CM-7.60,chrony does not serve time,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.61,golden_rhel_9-CM-7.61,chrony takes no commands from the network,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.62,golden_rhel_9-CM-7.62,the desktop starts nothing from removable media,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.63,golden_rhel_9-CM-7.63,USBGuard is installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.64,golden_rhel_9-CM-7.64,USBGuard is running,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.65,golden_rhel_9-CM-7.65,the application allow-list is installed,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.66,golden_rhel_9-CM-7.66,the application allow-list is running,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.67,golden_rhel_9-CM-7.67,the application allow-list denies what it does not name,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,CM-7.68,golden_rhel_9-CM-7.68,mail is accepted from this host only,security,aac,linux rhel,golden.rhel_9.cm_7,golden/rhel_9/cm_7.rego
+golden_rhel_9,golden_rhel_9,golden_rhel_9-golden_rhel_9,FAIL-CLOSED — the golden parameters are not loaded (data.golden.parameters.rhel_9); no check that uses one was decided,security,aac,linux rhel,golden.rhel_9,golden/rhel_9/golden_rhel_9_complete.rego
+golden_rhel_9,golden_rhel_9,golden_rhel_9-golden_rhel_9,FAIL-CLOSED — no facts supplied; the assessment could not be evaluated. This is not a passing result,security,aac,linux rhel,golden_rhel_9.main,golden/rhel_9/golden_rhel_9_main.rego
+golden_rhel_9,IA-5.01,golden_rhel_9-IA-5.01,a password expires,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.02,golden_rhel_9-IA-5.02,every account's password expires,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.03,golden_rhel_9-IA-5.03,a new password is kept for a while,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.04,golden_rhel_9-IA-5.04,every account's new password is kept for a while,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.05,golden_rhel_9-IA-5.05,a user is warned before the password expires,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.06,golden_rhel_9-IA-5.06,no password was changed in the future,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.07,golden_rhel_9-IA-5.07,a password is long,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.08,golden_rhel_9-IA-5.08,a new password differs from the old one,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.09,golden_rhel_9-IA-5.09,a password mixes character classes,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.10,golden_rhel_9-IA-5.10,a new password needs a digit,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.11,golden_rhel_9-IA-5.11,a new password needs a lower-case letter,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.12,golden_rhel_9-IA-5.12,a new password needs a special character,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.13,golden_rhel_9-IA-5.13,a new password needs an upper-case letter,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.14,golden_rhel_9-IA-5.14,a password does not repeat one character,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.15,golden_rhel_9-IA-5.15,a password does not stay in one character class,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.16,golden_rhel_9-IA-5.16,a password holds no long sequence,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.17,golden_rhel_9-IA-5.17,a password is checked against a dictionary,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.18,golden_rhel_9-IA-5.18,the password rules apply to root,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.19,golden_rhel_9-IA-5.19,password change prompts are limited,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.20,golden_rhel_9-IA-5.20,password-auth applies the password rules,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.21,golden_rhel_9-IA-5.21,system-auth applies the password rules,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.22,golden_rhel_9-IA-5.22,both stacks refuse an old password,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.23,golden_rhel_9-IA-5.23,old passwords are remembered,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.24,golden_rhel_9-IA-5.24,the password history applies to root,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.25,golden_rhel_9-IA-5.25,pam_unix takes the password the rules accepted,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.26,golden_rhel_9-IA-5.26,new passwords get a strong hash,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.27,golden_rhel_9-IA-5.27,password-auth stores a strong hash,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.28,golden_rhel_9-IA-5.28,system-auth stores a strong hash,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.29,golden_rhel_9-IA-5.29,stored passwords have a strong hash,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.30,golden_rhel_9-IA-5.30,password-auth hashes with many rounds,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.31,golden_rhel_9-IA-5.31,system-auth hashes with many rounds,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.32,golden_rhel_9-IA-5.32,libuser stores a strong hash,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.33,golden_rhel_9-IA-5.33,no password crosses the network in clear text over FTP,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.34,golden_rhel_9-IA-5.34,a private SSH key has a passphrase,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,IA-5.35,golden_rhel_9-IA-5.35,cached credentials expire,security,aac,linux rhel,golden.rhel_9.ia_5,golden/rhel_9/ia_5.rego
+golden_rhel_9,SC-13.01,golden_rhel_9-SC-13.01,the system-wide crypto policies are installed,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-13.02,golden_rhel_9-SC-13.02,the system crypto policy is an approved one,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-13.03,golden_rhel_9-SC-13.03,the crypto policy in force has no weak hash,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-13.04,golden_rhel_9-SC-13.04,the crypto policy in force refuses short RSA keys,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-13.05,golden_rhel_9-SC-13.05,the crypto policy in force has no weak message authentication code,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-13.06,golden_rhel_9-SC-13.06,the crypto policy in force has no CBC cipher for SSH,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-13.07,golden_rhel_9-SC-13.07,the crypto policy is not overridden,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-13.08,golden_rhel_9-SC-13.08,the system runs in FIPS mode,security,aac,linux rhel,golden.rhel_9.sc_13,golden/rhel_9/sc_13.rego
+golden_rhel_9,SC-8.01,golden_rhel_9-SC-8.01,the SSH server is installed,security,aac,linux rhel,golden.rhel_9.sc_8,golden/rhel_9/sc_8.rego
+golden_rhel_9,SC-8.02,golden_rhel_9-SC-8.02,the SSH server is running,security,aac,linux rhel,golden.rhel_9.sc_8,golden/rhel_9/sc_8.rego
+golden_rhel_9,SC-8.03,golden_rhel_9-SC-8.03,sshd renews session keys,security,aac,linux rhel,golden.rhel_9.sc_8,golden/rhel_9/sc_8.rego
+golden_rhel_9,SC-8.04,golden_rhel_9-SC-8.04,no wireless interface carries data,security,aac,linux rhel,golden.rhel_9.sc_8,golden/rhel_9/sc_8.rego
+golden_rhel_9,SC-8.05,golden_rhel_9-SC-8.05,the system runs in FIPS mode,security,aac,linux rhel,golden.rhel_9.sc_8,golden/rhel_9/sc_8.rego
+golden_rhel_9,SC-8.06,golden_rhel_9-SC-8.06,the DNS server follows the system crypto policy,security,aac,linux rhel,golden.rhel_9.sc_8,golden/rhel_9/sc_8.rego
 govramp,high,govramp-high,,compliance,govramp,us-state cloud,govramp.index,frameworks/federal/govramp/govramp_index.rego
 govramp,low,govramp-low,,compliance,govramp,us-state cloud,govramp.index,frameworks/federal/govramp/govramp_index.rego
 govramp,moderate,govramp-moderate,,compliance,govramp,us-state cloud,govramp.index,frameworks/federal/govramp/govramp_index.rego

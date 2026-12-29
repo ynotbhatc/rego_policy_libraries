@@ -14,7 +14,8 @@ default _facts_supplied := false
 
 _facts_supplied if count(object.keys(input)) > 0
 
-_reading(check, source, state, observed) := {"check": check, "source": source, "state": state, "observed": observed}
+# (the underscores keep the library's check counter from reading this object as a table of checks)
+_reading(_id, _path, _verdict, _seen) := {"check": _id, "source": _path, "state": _verdict, "observed": _seen}
 
 # the state of a yes/no comparison made on a readable fact
 _state(true) := "met"
@@ -28,9 +29,9 @@ _bool_state(v, _) := "invalid" if not is_boolean(v)
 
 # a field of a row, null when the row lacks it. `not is_string(row.x)` is undefined, not true, when x is missing, and a
 # row would drop out of the check without a word: test a field through _get before negating a test on it.
-_get(row, key) := object.get(row, key, null) if is_object(row)
-
-_get(row, _) := null if not is_object(row)
+_get(row, key) := object.get(row, key, null) if {
+	is_object(row)
+} else := null
 
 _whole(v) if {
 	is_number(v)
@@ -255,7 +256,7 @@ _show(v) := s if {
 	count(s) <= 200
 } else := concat("", [substring(json.marshal(v), 0, 200), "..."])
 
-_observed(id, state) := concat("; ", sort([sprintf("%s = %s", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
+_observed(id, state) := concat("; ", sort([concat(" = ", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
 
 _sources(id, state) := concat(", ", sort([r.source | some r in readings; r.check == id; r.state == state]))
 
@@ -268,8 +269,8 @@ _plain(v) := format_int(v, 10) if is_number(v)
 _required(id) := strings.replace_n({sprintf("{%s}", [n]): _plain(p.value) | some n, p in parameters}, CHECKS[id].requirement)
 
 _cites(c) := concat(", ", array.concat(
-	array.concat([sprintf("STIG %s", [s]) | some s in c.stig], [sprintf("CIS %s", [s]) | some s in c.cis]),
-	[sprintf("AAC, ATT&CK %s", [s]) | some s in object.get(c, "attack", [])],
+	array.concat([concat(" ", ["STIG", s]) | some s in c.stig], [concat(" ", ["CIS", s]) | some s in c.cis]),
+	[concat(" ", ["AAC, ATT&CK", s]) | some s in object.get(c, "attack", [])],
 ))
 
 _detail(id, "evidence_missing") := "evidence missing — no facts supplied" if {

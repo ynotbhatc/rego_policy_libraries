@@ -5,6 +5,15 @@
 #   framework: golden_rhel_9
 #   source: aac
 #   domains: [linux, rhel]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: section
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.8.0
 package golden.rhel_9.ac_12
 
 # sshd ends a session whose client no longer answers.
@@ -71,7 +80,8 @@ default _facts_supplied := false
 
 _facts_supplied if count(object.keys(input)) > 0
 
-_reading(check, source, state, observed) := {"check": check, "source": source, "state": state, "observed": observed}
+# (the underscores keep the library's check counter from reading this object as a table of checks)
+_reading(_id, _path, _verdict, _seen) := {"check": _id, "source": _path, "state": _verdict, "observed": _seen}
 
 # the state of a yes/no comparison made on a readable fact
 _state(true) := "met"
@@ -85,9 +95,9 @@ _bool_state(v, _) := "invalid" if not is_boolean(v)
 
 # a field of a row, null when the row lacks it. `not is_string(row.x)` is undefined, not true, when x is missing, and a
 # row would drop out of the check without a word: test a field through _get before negating a test on it.
-_get(row, key) := object.get(row, key, null) if is_object(row)
-
-_get(row, _) := null if not is_object(row)
+_get(row, key) := object.get(row, key, null) if {
+	is_object(row)
+} else := null
 
 _whole(v) if {
 	is_number(v)
@@ -312,7 +322,7 @@ _show(v) := s if {
 	count(s) <= 200
 } else := concat("", [substring(json.marshal(v), 0, 200), "..."])
 
-_observed(id, state) := concat("; ", sort([sprintf("%s = %s", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
+_observed(id, state) := concat("; ", sort([concat(" = ", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
 
 _sources(id, state) := concat(", ", sort([r.source | some r in readings; r.check == id; r.state == state]))
 
@@ -325,8 +335,8 @@ _plain(v) := format_int(v, 10) if is_number(v)
 _required(id) := strings.replace_n({sprintf("{%s}", [n]): _plain(p.value) | some n, p in parameters}, CHECKS[id].requirement)
 
 _cites(c) := concat(", ", array.concat(
-	array.concat([sprintf("STIG %s", [s]) | some s in c.stig], [sprintf("CIS %s", [s]) | some s in c.cis]),
-	[sprintf("AAC, ATT&CK %s", [s]) | some s in object.get(c, "attack", [])],
+	array.concat([concat(" ", ["STIG", s]) | some s in c.stig], [concat(" ", ["CIS", s]) | some s in c.cis]),
+	[concat(" ", ["AAC, ATT&CK", s]) | some s in object.get(c, "attack", [])],
 ))
 
 _detail(id, "evidence_missing") := "evidence missing — no facts supplied" if {
@@ -456,12 +466,10 @@ _decimal(s) := to_number(regex.replace(trim_space(s), `^(-?)0+([0-9])`, "$1$2"))
 
 # a number the collector reports as its own field, in a shape where an Ansible template may give "365" for 365:
 # the CIS modules of this library read both, so the golden modules do
-_field_num(v) := v if is_number(v)
-
 _field_num(v) := to_number(v) if {
 	is_string(v)
 	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
-} else := v if not is_number(v)
+} else := v
 
 # END golden block: conf
 
@@ -530,14 +538,14 @@ _sshd_csv_state(name, s) := "unset" if {
 _sshd_is_state(s, want) := "unset" if {
 	s.set == false
 } else := "invalid" if {
-	not is_string(s.value)
+	not is_string(_get(s, "value"))
 } else := _state(lower(trim_space(s.value)) == want)
 
 # a keyword whose value must match a pattern
 _sshd_match_state(s, pattern) := "unset" if {
 	s.set == false
 } else := "invalid" if {
-	not is_string(s.value)
+	not is_string(_get(s, "value"))
 } else := _state(regex.match(pattern, trim_space(s.value)))
 
 # END golden block: sshd

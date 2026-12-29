@@ -61,12 +61,12 @@ _sshd_csv_state(name, s) := "unset" if {
 _sshd_is_state(s, want) := "unset" if {
 	s.set == false
 } else := "invalid" if {
-	not is_string(s.value)
+	not is_string(_get(s, "value"))
 } else := _state(lower(trim_space(s.value)) == want)
 
 # a keyword whose value must match a pattern
 _sshd_match_state(s, pattern) := "unset" if {
 	s.set == false
 } else := "invalid" if {
-	not is_string(s.value)
+	not is_string(_get(s, "value"))
 } else := _state(regex.match(pattern, trim_space(s.value)))

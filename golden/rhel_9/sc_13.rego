@@ -5,6 +5,15 @@
 #   framework: golden_rhel_9
 #   source: aac
 #   domains: [linux, rhel]
+#   coverage:
+#     checks: 8
+#     cited: 8
+#     density: section
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.8.0
 package golden.rhel_9.sc_13
 
 # The host uses validated cryptography, set in one place and overridden nowhere.
@@ -199,13 +208,18 @@ readings contains _reading("SC-13.04", "crypto_policy.current_pol_raw: min_rsa_s
 
 # ---- SC-13.05 and .06
 
-readings contains _reading("SC-13.05", "crypto_policy.current_pol_raw", _pol_free_of(`(?i)^mac(@[^=\s]+)?\s*=.*-64\b`), "mac lines") if _pol != null
+readings contains _reading("SC-13.05", "crypto_policy.current_pol_raw", _pol_free_of(`(?i)^mac(@[^=\s]+)?\s*=`, `(?i)-64\b`), "mac lines") if _pol != null
 
-readings contains _reading("SC-13.06", "crypto_policy.current_pol_raw", _pol_free_of(`(?i)^cipher(@(lib|open)ssh(-server|-client)?)?\s*=.*-CBC\b`), "cipher lines") if _pol != null
+readings contains _reading("SC-13.06", "crypto_policy.current_pol_raw", _pol_free_of(`(?i)^cipher(@(lib|open)ssh(-server|-client)?)?\s*=`, `(?i)-CBC\b`), "cipher lines") if _pol != null
 
-_pol_free_of(_) := "invalid" if not _usable_text(_pol)
+# no line of the kind names the weak algorithm. A text without any such line is not a policy state, and shows nothing.
+_pol_free_of(kind, weak) := "invalid" if {
+	not _usable_text(_pol)
+} else := "invalid" if {
+	count(_pol_lines(kind)) == 0
+} else := _state(count([l | some l in _pol_lines(kind); regex.match(weak, l)]) == 0)
 
-_pol_free_of(pattern) := _state(count([l | some l in _lines(_pol); regex.match(pattern, l)]) == 0) if _usable_text(_pol)
+_pol_lines(kind) := [l | some l in _lines(_pol); regex.match(kind, l)]
 
 # ---- SC-13.07 and .08
 
@@ -285,7 +299,8 @@ default _facts_supplied := false
 
 _facts_supplied if count(object.keys(input)) > 0
 
-_reading(check, source, state, observed) := {"check": check, "source": source, "state": state, "observed": observed}
+# (the underscores keep the library's check counter from reading this object as a table of checks)
+_reading(_id, _path, _verdict, _seen) := {"check": _id, "source": _path, "state": _verdict, "observed": _seen}
 
 # the state of a yes/no comparison made on a readable fact
 _state(true) := "met"
@@ -299,9 +314,9 @@ _bool_state(v, _) := "invalid" if not is_boolean(v)
 
 # a field of a row, null when the row lacks it. `not is_string(row.x)` is undefined, not true, when x is missing, and a
 # row would drop out of the check without a word: test a field through _get before negating a test on it.
-_get(row, key) := object.get(row, key, null) if is_object(row)
-
-_get(row, _) := null if not is_object(row)
+_get(row, key) := object.get(row, key, null) if {
+	is_object(row)
+} else := null
 
 _whole(v) if {
 	is_number(v)
@@ -526,7 +541,7 @@ _show(v) := s if {
 	count(s) <= 200
 } else := concat("", [substring(json.marshal(v), 0, 200), "..."])
 
-_observed(id, state) := concat("; ", sort([sprintf("%s = %s", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
+_observed(id, state) := concat("; ", sort([concat(" = ", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
 
 _sources(id, state) := concat(", ", sort([r.source | some r in readings; r.check == id; r.state == state]))
 
@@ -539,8 +554,8 @@ _plain(v) := format_int(v, 10) if is_number(v)
 _required(id) := strings.replace_n({sprintf("{%s}", [n]): _plain(p.value) | some n, p in parameters}, CHECKS[id].requirement)
 
 _cites(c) := concat(", ", array.concat(
-	array.concat([sprintf("STIG %s", [s]) | some s in c.stig], [sprintf("CIS %s", [s]) | some s in c.cis]),
-	[sprintf("AAC, ATT&CK %s", [s]) | some s in object.get(c, "attack", [])],
+	array.concat([concat(" ", ["STIG", s]) | some s in c.stig], [concat(" ", ["CIS", s]) | some s in c.cis]),
+	[concat(" ", ["AAC, ATT&CK", s]) | some s in object.get(c, "attack", [])],
 ))
 
 _detail(id, "evidence_missing") := "evidence missing — no facts supplied" if {
@@ -670,12 +685,10 @@ _decimal(s) := to_number(regex.replace(trim_space(s), `^(-?)0+([0-9])`, "$1$2"))
 
 # a number the collector reports as its own field, in a shape where an Ansible template may give "365" for 365:
 # the CIS modules of this library read both, so the golden modules do
-_field_num(v) := v if is_number(v)
-
 _field_num(v) := to_number(v) if {
 	is_string(v)
 	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
-} else := v if not is_number(v)
+} else := v
 
 # END golden block: conf
 
@@ -702,7 +715,8 @@ _is_active_state(v) := _state(lower(trim_space(v)) == "active") if is_string(v)
 _is_active_state(v) := "invalid" if not is_string(v)
 
 _unit_entry_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), _unit_in_use_state(v), v) |
-	v := object.get(input, ["services", concat("", [name, ".service"])], null)
+	unit := concat("", [name, ".service"])
+	v := object.get(input, ["services", unit], null)
 	v != null
 }
 
@@ -721,7 +735,8 @@ _unit_in_use_state(v) := "invalid" if {
 # the unit inventory was collected and does not list the unit
 _unit_absent_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), "unset", null) |
 	unit := concat("", [name, ".service"])
-	not unit in object.keys(input.services)
+	is_object(input.services)
+	object.get(input.services, unit, null) == null
 	some u, _ in input.services
 	endswith(u, ".service")
 }

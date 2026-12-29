@@ -5,10 +5,11 @@ import data.golden.rhel_9.ia_5 as mod
 import data.golden.rhel_9.support_test as support
 import rego.v1
 
-# the two passing hosts, under names of this package so that make check-bad-input tries them against this module
-host_stig := fixtures.host_stig_facts
+# the two passing hosts, without the facts this control is not judged by, under names of this package: make
+# check-bad-input damages them one fact at a time
+host_stig := json.remove(fixtures.host_stig_facts, ["initial_setup", "services"])
 
-host_cis := fixtures.host_cis_facts
+host_cis := json.remove(fixtures.host_cis_facts, ["initial_setup", "services"])
 
 cases := [
 	{"check": "IA-5.01", "host": "stig", "why": "181 days", "status": "fail", "set": {"/password_policy/maxdays": 181}},
@@ -27,7 +28,7 @@ cases := [
 	{"check": "IA-5.05", "host": "cis", "why": "login.defs not collected", "status": "evidence_missing", "remove": ["/pam/pass_warn_age"]},
 	{"check": "IA-5.06", "host": "cis", "why": "tomorrow is not the past", "status": "fail", "set": {"/user_group/shadow_entries/0/last_change": 99999}},
 	{"check": "IA-5.06", "host": "cis", "why": "a row that does not say whether it has a password", "status": "evidence_missing", "set": {"/user_group/shadow_entries/0/has_password": null}, "also": {"IA-5.02": "evidence_missing", "IA-5.05": "evidence_missing"}},
-	{"check": "IA-5.06", "host": "cis", "why": "no last change: aging is off", "status": "pass", "set": {"/user_group/shadow_entries/0/last_change": null}},
+	{"check": "IA-5.06", "host": "cis", "why": "no last change: aging is off", "status": "fail", "set": {"/user_group/shadow_entries/0/last_change": null}},
 	{"check": "IA-5.07", "host": "stig", "why": "14 characters", "status": "fail", "set": {"/password_policy/minlen": 14}},
 	{"check": "IA-5.07", "host": "cis", "why": "14 satisfies CIS and not the golden default", "status": "fail", "edit": [["/pam/pwquality_conf_raw", "minlen = 15", "minlen = 14"]]},
 	{"check": "IA-5.07", "host": "cis", "why": "a module argument overrides the file", "status": "fail", "edit": [["/pam/password_auth", "pam_pwquality.so", "pam_pwquality.so minlen=8"]]},
@@ -60,7 +61,7 @@ cases := [
 	{"check": "IA-5.26", "host": "stig", "why": "an old hash", "status": "fail", "set": {"/login_defs/ENCRYPT_METHOD": "MD5"}},
 	{"check": "IA-5.26", "host": "cis", "why": "yescrypt satisfies CIS and not the golden default", "status": "fail", "set": {"/pam/encrypt_method": "YESCRYPT"}},
 	{"check": "IA-5.27", "host": "cis", "why": "yescrypt", "status": "fail", "edit": [["/pam/password_auth", "sha512", "yescrypt"]]},
-	{"check": "IA-5.27", "host": "stig", "why": "the collected lines name no scheme", "status": "fail", "set": {"/pam/password_auth/pam_unix_password_lines": ["password sufficient pam_unix.so shadow"]}},
+	{"check": "IA-5.27", "host": "stig", "why": "the collected lines name no scheme", "status": "fail", "set": {"/pam/password_auth": {"pam_unix_password_lines": ["password sufficient pam_unix.so shadow"]}}},
 	{"check": "IA-5.28", "host": "stig", "why": "md5", "status": "fail", "set": {"/pam_d/system-auth": ["password required pam_pwquality.so", "password required pam_pwhistory.so use_authtok", "password sufficient pam_unix.so md5 shadow use_authtok rounds=100000"]}},
 	{"check": "IA-5.29", "host": "stig", "why": "a stored MD5 hash", "status": "fail", "set": {"/interactive_shadow_hashes": [{"name": "admin1", "hash": "$1$"}]}},
 	{"check": "IA-5.29", "host": "stig", "why": "no hash in a row", "status": "evidence_missing", "set": {"/interactive_shadow_hashes": [{"name": "admin1"}]}},
@@ -153,7 +154,7 @@ test_ia_5_no_facts_no_pass if {
 
 # the STIG-shape list holds only accounts above 180 days, so it cannot show that nobody is above a stricter limit
 test_ia_5_a_stricter_age_is_not_decided_by_the_stig_list if {
-	host := object.union(host_stig, {"parameters": {"password_max_days": 90}, "password_policy": {"maxdays": 90}, "user_group": {"shadow_entries": null}})
+	host := object.union(host_stig, {"shadow_maxdays_out_of_range": [], "parameters": {"password_max_days": 90}, "password_policy": {"maxdays": 90}, "user_group": {"shadow_entries": null}})
 	rows := mod.control_results with input as host
 	support.status_of(rows, "IA-5.01") == "pass"
 	support.status_of(rows, "IA-5.02") == "evidence_missing"

@@ -5,6 +5,15 @@
 #   framework: golden_rhel_9
 #   source: aac
 #   domains: [linux, rhel]
+#   coverage:
+#     checks: 35
+#     cited: 35
+#     density: sized
+#     basis: size
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.8.0
 package golden.rhel_9.ia_5
 
 # Passwords are long, varied, not reused, aged, and stored with a strong hash; keys carry a passphrase.
@@ -496,13 +505,8 @@ readings contains _reading("IA-5.06", "user_group.shadow_entries", _shadow_state
 	bad := [u | some u in _with_password; not _changed_in_the_past(u)]
 }
 
-# shadow(5): an empty last-change field turns password aging off, and the collector sends null for it. IA-5.02 fails
-# such an account on its maximum age, so it is not judged a second time here.
-_changed_in_the_past(u) if {
-	"last_change" in object.keys(u)
-	u.last_change == null
-}
-
+# shadow(5): an empty last-change field turns password aging off, and the collector sends null for it. Such a password
+# never expires, whatever the maximum age says, so null fails here. (CIS leaves the account out.)
 _changed_in_the_past(u) if {
 	n := _field_num(u.last_change)
 	_whole(n)
@@ -646,7 +650,7 @@ _hash_list_state(v) := "invalid" if {
 } else := "invalid" if {
 	some h in v
 	not _usable_text(_get(h, "hash"))
-} else := _state(count([h | some h in v; not _hash_ok(h.hash)]) == 0)
+} else := _state(count([h | some h in v; not _hash_ok(_get(h, "hash"))]) == 0)
 
 _hash_ok(h) if startswith(h, "!")
 
@@ -728,7 +732,8 @@ default _facts_supplied := false
 
 _facts_supplied if count(object.keys(input)) > 0
 
-_reading(check, source, state, observed) := {"check": check, "source": source, "state": state, "observed": observed}
+# (the underscores keep the library's check counter from reading this object as a table of checks)
+_reading(_id, _path, _verdict, _seen) := {"check": _id, "source": _path, "state": _verdict, "observed": _seen}
 
 # the state of a yes/no comparison made on a readable fact
 _state(true) := "met"
@@ -742,9 +747,9 @@ _bool_state(v, _) := "invalid" if not is_boolean(v)
 
 # a field of a row, null when the row lacks it. `not is_string(row.x)` is undefined, not true, when x is missing, and a
 # row would drop out of the check without a word: test a field through _get before negating a test on it.
-_get(row, key) := object.get(row, key, null) if is_object(row)
-
-_get(row, _) := null if not is_object(row)
+_get(row, key) := object.get(row, key, null) if {
+	is_object(row)
+} else := null
 
 _whole(v) if {
 	is_number(v)
@@ -969,7 +974,7 @@ _show(v) := s if {
 	count(s) <= 200
 } else := concat("", [substring(json.marshal(v), 0, 200), "..."])
 
-_observed(id, state) := concat("; ", sort([sprintf("%s = %s", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
+_observed(id, state) := concat("; ", sort([concat(" = ", [r.source, _show(r.observed)]) | some r in readings; r.check == id; r.state == state]))
 
 _sources(id, state) := concat(", ", sort([r.source | some r in readings; r.check == id; r.state == state]))
 
@@ -982,8 +987,8 @@ _plain(v) := format_int(v, 10) if is_number(v)
 _required(id) := strings.replace_n({sprintf("{%s}", [n]): _plain(p.value) | some n, p in parameters}, CHECKS[id].requirement)
 
 _cites(c) := concat(", ", array.concat(
-	array.concat([sprintf("STIG %s", [s]) | some s in c.stig], [sprintf("CIS %s", [s]) | some s in c.cis]),
-	[sprintf("AAC, ATT&CK %s", [s]) | some s in object.get(c, "attack", [])],
+	array.concat([concat(" ", ["STIG", s]) | some s in c.stig], [concat(" ", ["CIS", s]) | some s in c.cis]),
+	[concat(" ", ["AAC, ATT&CK", s]) | some s in object.get(c, "attack", [])],
 ))
 
 _detail(id, "evidence_missing") := "evidence missing — no facts supplied" if {
@@ -1113,12 +1118,10 @@ _decimal(s) := to_number(regex.replace(trim_space(s), `^(-?)0+([0-9])`, "$1$2"))
 
 # a number the collector reports as its own field, in a shape where an Ansible template may give "365" for 365:
 # the CIS modules of this library read both, so the golden modules do
-_field_num(v) := v if is_number(v)
-
 _field_num(v) := to_number(v) if {
 	is_string(v)
 	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
-} else := v if not is_number(v)
+} else := v
 
 # END golden block: conf
 
@@ -1222,7 +1225,8 @@ _is_active_state(v) := _state(lower(trim_space(v)) == "active") if is_string(v)
 _is_active_state(v) := "invalid" if not is_string(v)
 
 _unit_entry_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), _unit_in_use_state(v), v) |
-	v := object.get(input, ["services", concat("", [name, ".service"])], null)
+	unit := concat("", [name, ".service"])
+	v := object.get(input, ["services", unit], null)
 	v != null
 }
 
@@ -1241,7 +1245,8 @@ _unit_in_use_state(v) := "invalid" if {
 # the unit inventory was collected and does not list the unit
 _unit_absent_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), "unset", null) |
 	unit := concat("", [name, ".service"])
-	not unit in object.keys(input.services)
+	is_object(input.services)
+	object.get(input.services, unit, null) == null
 	some u, _ in input.services
 	endswith(u, ".service")
 }

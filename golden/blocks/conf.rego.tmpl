@@ -51,9 +51,7 @@ _decimal(s) := to_number(regex.replace(trim_space(s), `^(-?)0+([0-9])`, "$1$2"))
 
 # a number the collector reports as its own field, in a shape where an Ansible template may give "365" for 365:
 # the CIS modules of this library read both, so the golden modules do
-_field_num(v) := v if is_number(v)
-
 _field_num(v) := to_number(v) if {
 	is_string(v)
 	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
-} else := v if not is_number(v)
+} else := v

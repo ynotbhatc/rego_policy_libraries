@@ -5,10 +5,11 @@ import data.golden.rhel_9.fixtures_test as fixtures
 import data.golden.rhel_9.support_test as support
 import rego.v1
 
-# the two passing hosts, under names of this package so that make check-bad-input tries them against this module
-host_stig := fixtures.host_stig_facts
+# the two passing hosts, without the facts this control is not judged by, under names of this package: make
+# check-bad-input damages them one fact at a time
+host_stig := json.remove(fixtures.host_stig_facts, ["services"])
 
-host_cis := fixtures.host_cis_facts
+host_cis := json.remove(fixtures.host_cis_facts, ["services"])
 
 cases := [
 	{"check": "AC-11.01", "host": "stig", "why": "removal does nothing", "status": "fail", "set": {"/gnome/smartcard_removal_action": "'none'"}},

@@ -1,0 +1,3086 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/golden_rhel_9/schema.json",
+ "title": "Input facts for golden_rhel_9",
+ "description": "Facts the module in golden/rhel_9/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "golden_rhel_9",
+ "x-entrypoint": "data.golden_rhel_9.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "golden/rhel_9/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.golden.rhel_9.fixtures_test.host_stig_facts",
+ "type": "object",
+ "properties": {
+  "ansible_facts": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "ansible_mounts": {
+     "description": "Read in cm_7.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "fstype": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "xfs"
+        ]
+       },
+       "mount": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "/"
+        ]
+       },
+       "options": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "rw,nodev,nosuid,noexec"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "audit_rules": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "string",
+    "x-type-source": "fixture",
+    "examples": [
+     "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k"
+    ]
+   },
+   "examples": [
+    [
+     "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k",
+     "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k",
+     "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=k"
+    ]
+   ]
+  },
+  "audit_rules_d": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "string",
+    "x-type-source": "fixture",
+    "examples": [
+     "-c"
+    ]
+   },
+   "examples": [
+    [
+     "-c",
+     "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k",
+     "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k"
+    ]
+   ]
+  },
+  "audit_rules_file": {
+   "description": "Read in au_12.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "string",
+    "x-type-source": "fixture",
+    "examples": [
+     "-D"
+    ]
+   },
+   "examples": [
+    [
+     "-D",
+     "-b 8192",
+     "-f 2"
+    ]
+   ]
+  },
+  "auditd": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "active_rules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k"
+      ]
+     },
+     "examples": [
+      [
+       "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k",
+       "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k",
+       "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=k"
+      ]
+     ]
+    },
+    "augenrules_check": {
+     "description": "Read in au_12.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "/usr/sbin/augenrules: No change"
+     ]
+    },
+    "config": {
+     "description": "Read in au_12.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "local_events = yes\nlog_group = root"
+     ]
+    },
+    "config_permissions": {
+     "description": "Read in au_12.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "stat": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "gr_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "root"
+          ]
+         },
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "0600"
+          ]
+         },
+         "pw_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "root"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "privileged_commands": {
+     "description": "Read in au_12.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "/usr/libexec/example-helper"
+      ]
+     },
+     "examples": [
+      [
+       "/usr/libexec/example-helper"
+      ]
+     ]
+    },
+    "rules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "-c"
+      ]
+     },
+     "examples": [
+      [
+       "-c",
+       "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k",
+       "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=-1 -F key=k"
+      ]
+     ]
+    }
+   }
+  },
+  "auditd_config": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "local_events": {
+     "description": "Read in au_12.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "yes"
+     ]
+    }
+   }
+  },
+  "boot_firmware": {
+   "description": "Read in cm_7.rego."
+  },
+  "bootloader": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "grub_config": {
+     "description": "Read in au_12.rego, cm_7.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "GRUB_CMDLINE_LINUX=\"audit=1 pti=on audit_backlog_limit=8192\""
+     ]
+    }
+   }
+  },
+  "chrony_conf": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "cmdport": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
+    },
+    "port": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in cm_7.rego."
+   },
+   "x-variable-key": "<key>"
+  },
+  "crypto_backends": {
+   "description": "Read in sc_13.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "is_symlink": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "openssh.config"
+      ]
+     },
+     "target": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": [
+       "null",
+       "string"
+      ],
+      "x-type-source": "fixture",
+      "examples": [
+       "/usr/share/crypto-policies/FIPS/openssh.txt"
+      ]
+     }
+    }
+   }
+  },
+  "crypto_policy": {
+   "description": "Read in sc_13.rego.",
+   "type": "object",
+   "properties": {
+    "current_pol_raw": {
+     "description": "Read in sc_13.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "hash = SHA2-256 SHA2-384 SHA2-512 SHA2-224 SHA3-256 SHA3-384 SHA3-512 SHAKE-256\nsign = RSA-PSS-SHA2-256 ECDSA-SHA2-256\nhash@RPM = SHA2-256 SHA1\nmin_rsa_size = 2048\nsha1_in_certs = 0\nmac = HMAC-SHA2-256 HMAC-SHA2-512\ncipher = AES-256-GCM AES-128-GCM\ncipher@openssh-server = AES-256-GCM AES-256-CTR"
+     ]
+    }
+   }
+  },
+  "crypto_policy_check": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "output": {
+     "description": "Read in sc_13.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "The configured policy matches the generated policy"
+     ]
+    }
+   }
+  },
+  "crypto_policy_state": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hash": {
+     "description": "Read in sc_13.rego."
+    },
+    "min_rsa_size": {
+     "description": "Read in sc_13.rego."
+    }
+   }
+  },
+  "disabled_filesystem_modules": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "modules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "disabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "loaded": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "module": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "firewire-core"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "disabled_network_modules": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "modules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "disabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "loaded": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "module": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "atm"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "dnf_repolist": {
+   "description": "Read in cm_7.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "rhel-9-for-x86_64-appstream-rpms"
+      ]
+     },
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)"
+      ]
+     }
+    }
+   }
+  },
+  "faillock_conf": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "audit": {
+     "description": "Read in ac_7.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "deny": {
+     "description": "Read in ac_7.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "dir": {
+     "description": "Read in ac_7.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "/var/log/faillock"
+     ]
+    },
+    "even_deny_root": {
+     "description": "Read in ac_7.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "fail_interval": {
+     "description": "Read in ac_7.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      900
+     ]
+    },
+    "unlock_time": {
+     "description": "Read in ac_7.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      0
+     ]
+    }
+   }
+  },
+  "faillock_dir": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "path": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "/var/log/faillock"
+     ]
+    },
+    "selinux_type": {
+     "description": "Read in ac_7.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "faillog_t"
+     ]
+    }
+   }
+  },
+  "fapolicyd": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "compiled_rules": {
+     "description": "Read in cm_7.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "allow perm=any uid=0 : dir=/var/tmp/"
+      ]
+     },
+     "examples": [
+      [
+       "allow perm=any uid=0 : dir=/var/tmp/",
+       "allow perm=open all : ftype=text/x-python trust=1",
+       "deny_audit perm=any pattern=ld_so : all"
+      ]
+     ]
+    },
+    "permissive": {
+     "description": "Read in cm_7.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
+    }
+   }
+  },
+  "file_permissions": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "audit_config_files": {
+     "description": "Read in au_12.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "mode": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "600"
+        ]
+       },
+       "path": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "/etc/audit/auditd.conf"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "filesystem_mounts": {
+   "description": "Read in cm_7.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "fstype": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "xfs"
+      ]
+     },
+     "mount": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "/"
+      ]
+     },
+     "options": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "array",
+      "x-type-source": "fixture",
+      "items": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "rw"
+       ]
+      },
+      "examples": [
+       [
+        "rw",
+        "nodev",
+        "nosuid"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "fips": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "fips_enabled": {
+     "description": "Read in ac_17.rego, sc_13.rego, sc_8.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "1"
+     ]
+    }
+   }
+  },
+  "gnome": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "autorun_never": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "true"
+     ]
+    },
+    "banner_message_enable": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "true"
+     ]
+    },
+    "banner_message_text": {
+     "description": "Read in ac_8.rego.",
+     "type": "string",
+     "x-type-source": "fixture"
+    },
+    "screensaver_lock_delay": {
+     "description": "Read in ac_11.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "uint32 5"
+     ]
+    },
+    "screensaver_lock_enabled": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "true"
+     ]
+    },
+    "session_idle_delay": {
+     "description": "Read in ac_11.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "uint32 600"
+     ]
+    },
+    "smartcard_removal_action": {
+     "description": "Read in ac_11.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "'lock-screen'"
+     ]
+    }
+   }
+  },
+  "gnome_writable": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "banner_message_enable": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "false"
+     ]
+    },
+    "screensaver_lock_delay": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "false"
+     ]
+    },
+    "screensaver_lock_enabled": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "false"
+     ]
+    },
+    "screensaver_picture_uri": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "false"
+     ]
+    },
+    "session_idle_delay": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "false"
+     ]
+    },
+    "smartcard_removal_action": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "false"
+     ]
+    }
+   }
+  },
+  "grub": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "default_cmdline_linux": {
+     "description": "Read in au_12.rego, cm_7.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_poison=1 init_on_free=1 pti=on audit_backlog_limit=8192"
+     ]
+    },
+    "kernel_args": {
+     "description": "Read in au_12.rego, cm_7.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_poison=1 init_on_free=1 pti=on audit_backlog_limit=8192"
+      ]
+     },
+     "examples": [
+      [
+       "root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_poison=1 init_on_free=1 pti=on audit_backlog_limit=8192",
+       "root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_poison=1 init_on_free=1 pti=on audit_backlog_limit=8192"
+      ]
+     ]
+    }
+   }
+  },
+  "initial_setup": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "crypto_policy": {
+     "description": "Read in sc_13.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "FIPS"
+     ]
+    },
+    "gdm_autorun_never_enabled": {
+     "description": "Read in cm_7.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "gdm_autorun_override_allowed": {
+     "description": "Read in cm_7.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "gdm_banner_configured": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "gdm_banner_override_allowed": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "gdm_idle_delay": {
+     "description": "Read in ac_11.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      600
+     ]
+    },
+    "gdm_lock_delay": {
+     "description": "Read in ac_11.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
+    },
+    "gdm_lock_override_allowed": {
+     "description": "Read in ac_11.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "issue_contains_sensitive_info": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "issue_exists": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "issue_net_contains_sensitive_info": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "issue_net_exists": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "motd_contains_sensitive_info": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "motd_exists": {
+     "description": "Read in ac_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "interactive_shadow_hashes": {
+   "description": "Read in ia_5.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "hash": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "$6$"
+      ]
+     },
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "nsauser"
+      ]
+     }
+    }
+   }
+  },
+  "ipsec": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "include_lines": {
+     "description": "Read in ac_17.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "include /etc/crypto-policies/back-ends/libreswan.config"
+      ]
+     },
+     "examples": [
+      [
+       "include /etc/crypto-policies/back-ends/libreswan.config"
+      ]
+     ]
+    }
+   }
+  },
+  "libuser_conf": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "defaults": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "crypt_style": {
+       "description": "Read in ia_5.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "sha512"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "login_banner": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "issue": {
+     "description": "Read in ac_8.rego.",
+     "type": "string",
+     "x-type-source": "fixture"
+    }
+   }
+  },
+  "login_defs": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "ENCRYPT_METHOD": {
+     "description": "Read in ia_5.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "SHA512"
+     ]
+    }
+   }
+  },
+  "modprobe": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "atm": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "bluetooth": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "can": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "cramfs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "dccp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "firewire-core": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "freevxfs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "hfs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "hfsplus": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "jffs2": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "overlay": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "rds": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "sctp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "squashfs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "tipc": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "udf": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    },
+    "usb-storage": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "blacklisted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "install": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/bin/false"
+       ]
+      }
+     }
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in cm_7.rego."
+   },
+   "x-variable-key": "<c.module>"
+  },
+  "mount_options": {
+   "description": "Read in cm_7.rego.",
+   "type": "object",
+   "properties": {
+    "dev_shm": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "has_nodev": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "has_noexec": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "has_nosuid": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "tmp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "Read in cm_7.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "has_nodev": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "has_noexec": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "has_nosuid": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in cm_7.rego."
+   },
+   "x-variable-key": "<_option_facts[c.mount]>"
+  },
+  "mta": {
+   "description": "Read in cm_7.rego.",
+   "type": "object",
+   "properties": {
+    "has_mta": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "inet_interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "loopback-only"
+     ]
+    },
+    "non_loopback_listeners": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    }
+   }
+  },
+  "named": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "include_lines": {
+     "description": "Read in sc_8.rego."
+    }
+   }
+  },
+  "openssh_config": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "Ciphers": {
+     "description": "Read in ac_17.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr"
+     ]
+    },
+    "MACs": {
+     "description": "Read in ac_17.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512"
+     ]
+    }
+   }
+  },
+  "opensshserver_config": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "Ciphers": {
+     "description": "Read in ac_17.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr"
+     ]
+    },
+    "MACs": {
+     "description": "Read in ac_17.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512"
+     ]
+    }
+   }
+  },
+  "openssl_cnf": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in ac_17.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "[ crypto_policy ]"
+      ]
+     },
+     "examples": [
+      [
+       "[ crypto_policy ]",
+       ".include = /etc/crypto-policies/back-ends/opensslcnf.config"
+      ]
+     ]
+    }
+   }
+  },
+  "packages": {
+   "description": "Read in ac_17.rego, cm_7.rego, ia_5.rego, sc_8.rego.",
+   "type": "object",
+   "properties": {
+    "audit": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "audit-libs": {
+     "description": "Read in au_12.rego."
+    },
+    "autofs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "avahi": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "bind": {
+     "description": "Read in sc_8.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "bluez": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "cockpit-ws": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "crypto-policies": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cups": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "cyrus-imapd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "dhcp-server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "dnsmasq": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "dovecot": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "fapolicyd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "firewalld": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "ftp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "gssproxy": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "httpd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "iprutils": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "libreswan": {
+     "description": "Read in ac_17.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "libuser": {
+     "description": "Read in ia_5.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "net-snmp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "nfs-utils": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "nginx": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "openldap-clients": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "openssh-server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "postfix": {
+     "description": "Read in cm_7.rego."
+    },
+    "rpcbind": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "rsync-daemon": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "samba": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "sendmail": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "squid": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "telnet": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "telnet-server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "tftp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "tftp-server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "tuned": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "usbguard": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "vsftpd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in ac_11.rego, ac_17.rego, ac_8.rego, au_12.rego and 4 more."
+   },
+   "x-variable-key": "<c.service>"
+  },
+  "pam": {
+   "description": "Read in ac_7.rego.",
+   "type": "object",
+   "properties": {
+    "encrypt_method": {
+     "description": "Read in ia_5.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "SHA512"
+     ]
+    },
+    "faillock_conf_raw": {
+     "description": "Read in ac_7.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "deny = 3\nfail_interval = 900\nunlock_time = 0\neven_deny_root\nroot_unlock_time = 60\ndir = /var/log/faillock\naudit"
+     ]
+    },
+    "pass_max_days": {
+     "description": "Read in ia_5.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      180
+     ]
+    },
+    "pass_warn_age": {
+     "description": "Read in ia_5.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      7
+     ]
+    },
+    "password_auth": {
+     "description": "Read in ac_7.rego, ia_5.rego.",
+     "type": [
+      "object",
+      "string"
+     ],
+     "x-type-source": "fixture",
+     "properties": {
+      "pam_unix_password_lines": {
+       "description": "Read in ia_5.rego."
+      }
+     }
+    },
+    "pwhistory_conf_raw": {
+     "description": "Read in ia_5.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "remember = 24\nenforce_for_root"
+     ]
+    },
+    "pwquality_conf_raw": {
+     "description": "Read in ia_5.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "maxsequence = 3\ndictcheck = 1"
+     ]
+    },
+    "system_auth": {
+     "description": "Read in ac_7.rego, ia_5.rego.",
+     "type": "string",
+     "x-type-source": "fixture"
+    },
+    "tmout": {
+     "description": "Read in ac_11.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      600
+     ]
+    },
+    "tmout_readonly_exported": {
+     "description": "Read in ac_11.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "pam_d": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "password-auth": {
+     "description": "Read in ac_7.rego, ia_5.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "auth required pam_env.so"
+      ]
+     },
+     "examples": [
+      [
+       "auth required pam_env.so",
+       "auth required pam_faillock.so preauth",
+       "auth sufficient pam_unix.so"
+      ]
+     ]
+    },
+    "system-auth": {
+     "description": "Read in ac_7.rego, ia_5.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "auth required pam_env.so"
+      ]
+     },
+     "examples": [
+      [
+       "auth required pam_env.so",
+       "auth required pam_faillock.so preauth",
+       "auth sufficient pam_unix.so"
+      ]
+     ]
+    }
+   }
+  },
+  "parameters": {
+   "description": "Read in golden_rhel_9_complete.rego.",
+   "additionalProperties": {
+    "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 7 more."
+   },
+   "x-variable-key": "<name>"
+  },
+  "password_policy": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "dcredit": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      -1
+     ]
+    },
+    "difok": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      8
+     ]
+    },
+    "enforce_for_root": {
+     "description": "Read in ia_5.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "lcredit": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      -1
+     ]
+    },
+    "maxclassrepeat": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      4
+     ]
+    },
+    "maxdays": {
+     "description": "Read in ia_5.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      180
+     ]
+    },
+    "maxrepeat": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "minclass": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      4
+     ]
+    },
+    "mindays": {
+     "description": "Read in ia_5.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "minlen": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      15
+     ]
+    },
+    "ocredit": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      -1
+     ]
+    },
+    "retry": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "ucredit": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      -1
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in ia_5.rego."
+   },
+   "x-variable-key": "<option>"
+  },
+  "profile_tmout": {
+   "description": "Read in ac_11.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "file": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "/etc/profile.d/tmout.sh"
+      ]
+     },
+     "value": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "number",
+      "x-type-source": "fixture",
+      "examples": [
+       600
+      ]
+     }
+    }
+   }
+  },
+  "rsyslog": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "config_lines": {
+     "description": "Read in ac_17.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "$DefaultNetstreamDriver gtls"
+      ]
+     },
+     "examples": [
+      [
+       "$DefaultNetstreamDriver gtls",
+       "$ActionSendStreamDriverMode 1",
+       "$ActionSendStreamDriverAuthMode x509/name"
+      ]
+     ]
+    },
+    "listening_sockets": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    }
+   }
+  },
+  "services": {
+   "description": "Read in ac_11.rego, ac_17.rego, ac_8.rego, au_12.rego and 4 more.",
+   "type": "object",
+   "properties": {
+    "auditd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "active"
+     ]
+    },
+    "auditd.service": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "running"
+       ]
+      },
+      "status": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "enabled"
+       ]
+      }
+     }
+    },
+    "fapolicyd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "active"
+     ]
+    },
+    "fapolicyd.service": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "running"
+       ]
+      },
+      "status": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "enabled"
+       ]
+      }
+     }
+    },
+    "firewalld": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "active"
+     ]
+    },
+    "firewalld.service": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "running"
+       ]
+      },
+      "status": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "enabled"
+       ]
+      }
+     }
+    },
+    "httpd.service": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "inactive"
+       ]
+      },
+      "status": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "disabled"
+       ]
+      }
+     }
+    },
+    "httpd.socket": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "inactive"
+       ]
+      },
+      "status": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "disabled"
+       ]
+      }
+     }
+    },
+    "sshd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "active"
+     ]
+    },
+    "sshd.service": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "running"
+       ]
+      },
+      "status": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "enabled"
+       ]
+      }
+     }
+    },
+    "tmp.mount": {
+     "description": "Read in cm_7.rego.",
+     "type": "object",
+     "properties": {
+      "status": {
+       "description": "Read in cm_7.rego."
+      }
+     }
+    },
+    "usbguard": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "active"
+     ]
+    },
+    "usbguard.service": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "running"
+       ]
+      },
+      "status": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "enabled"
+       ]
+      }
+     }
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in ac_11.rego, ac_17.rego, ac_8.rego, au_12.rego and 4 more."
+   },
+   "x-variable-key": "<name>"
+  },
+  "shadow_maxdays_out_of_range": {
+   "description": "Read in ia_5.rego."
+  },
+  "shadow_min_age_below_one": {
+   "description": "Read in ia_5.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
+  },
+  "ssh": {
+   "description": "Read in ac_12.rego, ac_17.rego, ac_7.rego, ac_8.rego and 1 more.",
+   "type": "object",
+   "properties": {
+    "banner_contains_sensitive_info": {
+     "description": "Read in ac_8.rego."
+    },
+    "sshd_config_raw": {
+     "description": "Read in ac_12.rego, ac_17.rego, ac_7.rego, ac_8.rego and 1 more.",
+     "type": "string",
+     "x-type-source": "fixture"
+    }
+   }
+  },
+  "ssh_config": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "Banner": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "/etc/issue"
+     ]
+    },
+    "ClientAliveCountMax": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "ClientAliveInterval": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      600
+     ]
+    },
+    "LogLevel": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "verbose"
+     ]
+    },
+    "RekeyLimit": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "1G 1h"
+     ]
+    }
+   }
+  },
+  "ssh_private_keys_without_passphrase": {
+   "description": "Read in ia_5.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
+  },
+  "sssd": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "cache_credentials_values": {
+     "description": "Read in ia_5.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "true"
+      ]
+     },
+     "examples": [
+      [
+       "true"
+      ]
+     ]
+    },
+    "offline_credentials_expiration": {
+     "description": "Read in ia_5.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "1"
+     ]
+    }
+   }
+  },
+  "sudo": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "sudoers_content": {
+     "description": "Read in au_12.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Defaults logfile=\"/var/log/sudo.log\""
+     ]
+    }
+   }
+  },
+  "usb_peripherals": {
+   "description": "Read in au_12.rego, cm_7.rego."
+  },
+  "usbguard_daemon_conf": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "AuditBackend": {
+     "description": "Read in au_12.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "LinuxAudit"
+     ]
+    }
+   }
+  },
+  "user_group": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "shadow_entries": {
+     "description": "Read in ia_5.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "has_password": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "last_change": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "null",
+         "number"
+        ],
+        "x-type-source": "fixture",
+        "examples": [
+         20000
+        ]
+       },
+       "max_days": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "null",
+         "number"
+        ],
+        "x-type-source": "fixture",
+        "examples": [
+         180
+        ]
+       },
+       "username": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "admin1"
+        ]
+       },
+       "warn_days": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "null",
+         "number"
+        ],
+        "x-type-source": "fixture",
+        "examples": [
+         7
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "virtual_machine": {
+   "description": "Read in au_12.rego, cm_7.rego."
+  },
+  "wireless_interfaces": {
+   "description": "Read in sc_8.rego.",
+   "type": [
+    "array",
+    "object"
+   ],
+   "x-type-source": "fixture",
+   "properties": {
+    "has_wireless": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "modules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "disabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "loaded": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "module": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "iwlwifi"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "ansible_facts",
+  "ansible_facts.ansible_mounts",
+  "ansible_facts.ansible_mounts[].fstype",
+  "ansible_facts.ansible_mounts[].mount",
+  "ansible_facts.ansible_mounts[].options",
+  "audit_rules",
+  "audit_rules_d",
+  "audit_rules_file",
+  "auditd",
+  "auditd.active_rules",
+  "auditd.augenrules_check",
+  "auditd.config",
+  "auditd.config_permissions",
+  "auditd.config_permissions[].stat",
+  "auditd.config_permissions[].stat.gr_name",
+  "auditd.config_permissions[].stat.mode",
+  "auditd.config_permissions[].stat.pw_name",
+  "auditd.privileged_commands",
+  "auditd.rules",
+  "auditd_config",
+  "auditd_config.local_events",
+  "boot_firmware",
+  "bootloader",
+  "bootloader.grub_config",
+  "chrony_conf",
+  "chrony_conf.cmdport",
+  "chrony_conf.port",
+  "crypto_backends",
+  "crypto_backends[].is_symlink",
+  "crypto_backends[].name",
+  "crypto_backends[].target",
+  "crypto_policy",
+  "crypto_policy.current_pol_raw",
+  "crypto_policy_check",
+  "crypto_policy_check.output",
+  "crypto_policy_state",
+  "crypto_policy_state.hash",
+  "crypto_policy_state.min_rsa_size",
+  "disabled_filesystem_modules",
+  "disabled_filesystem_modules.modules",
+  "disabled_filesystem_modules.modules[].disabled",
+  "disabled_filesystem_modules.modules[].loaded",
+  "disabled_filesystem_modules.modules[].module",
+  "disabled_network_modules",
+  "disabled_network_modules.modules",
+  "disabled_network_modules.modules[].disabled",
+  "disabled_network_modules.modules[].loaded",
+  "disabled_network_modules.modules[].module",
+  "dnf_repolist",
+  "dnf_repolist[].id",
+  "dnf_repolist[].name",
+  "faillock_conf",
+  "faillock_conf.audit",
+  "faillock_conf.deny",
+  "faillock_conf.dir",
+  "faillock_conf.even_deny_root",
+  "faillock_conf.fail_interval",
+  "faillock_conf.unlock_time",
+  "faillock_dir",
+  "faillock_dir.path",
+  "faillock_dir.selinux_type",
+  "fapolicyd",
+  "fapolicyd.compiled_rules",
+  "fapolicyd.permissive",
+  "file_permissions",
+  "file_permissions.audit_config_files",
+  "file_permissions.audit_config_files[].mode",
+  "file_permissions.audit_config_files[].path",
+  "filesystem_mounts",
+  "filesystem_mounts[].fstype",
+  "filesystem_mounts[].mount",
+  "filesystem_mounts[].options",
+  "fips",
+  "fips.fips_enabled",
+  "gnome",
+  "gnome.autorun_never",
+  "gnome.banner_message_enable",
+  "gnome.banner_message_text",
+  "gnome.screensaver_lock_delay",
+  "gnome.screensaver_lock_enabled",
+  "gnome.session_idle_delay",
+  "gnome.smartcard_removal_action",
+  "gnome_writable",
+  "gnome_writable.banner_message_enable",
+  "gnome_writable.screensaver_lock_delay",
+  "gnome_writable.screensaver_lock_enabled",
+  "gnome_writable.screensaver_picture_uri",
+  "gnome_writable.session_idle_delay",
+  "gnome_writable.smartcard_removal_action",
+  "grub",
+  "grub.default_cmdline_linux",
+  "grub.kernel_args",
+  "initial_setup",
+  "initial_setup.crypto_policy",
+  "initial_setup.gdm_autorun_never_enabled",
+  "initial_setup.gdm_autorun_override_allowed",
+  "initial_setup.gdm_banner_configured",
+  "initial_setup.gdm_banner_override_allowed",
+  "initial_setup.gdm_idle_delay",
+  "initial_setup.gdm_lock_delay",
+  "initial_setup.gdm_lock_override_allowed",
+  "initial_setup.issue_contains_sensitive_info",
+  "initial_setup.issue_exists",
+  "initial_setup.issue_net_contains_sensitive_info",
+  "initial_setup.issue_net_exists",
+  "initial_setup.motd_contains_sensitive_info",
+  "initial_setup.motd_exists",
+  "interactive_shadow_hashes",
+  "interactive_shadow_hashes[].hash",
+  "interactive_shadow_hashes[].name",
+  "ipsec",
+  "ipsec.include_lines",
+  "libuser_conf",
+  "libuser_conf.defaults",
+  "libuser_conf.defaults.crypt_style",
+  "login_banner",
+  "login_banner.issue",
+  "login_defs",
+  "login_defs.ENCRYPT_METHOD",
+  "modprobe",
+  "modprobe.atm",
+  "modprobe.atm.blacklisted",
+  "modprobe.atm.install",
+  "modprobe.bluetooth",
+  "modprobe.bluetooth.blacklisted",
+  "modprobe.bluetooth.install",
+  "modprobe.can",
+  "modprobe.can.blacklisted",
+  "modprobe.can.install",
+  "modprobe.cramfs",
+  "modprobe.cramfs.blacklisted",
+  "modprobe.cramfs.install",
+  "modprobe.dccp",
+  "modprobe.dccp.blacklisted",
+  "modprobe.dccp.install",
+  "modprobe.freevxfs",
+  "modprobe.freevxfs.blacklisted",
+  "modprobe.freevxfs.install",
+  "modprobe.hfs",
+  "modprobe.hfs.blacklisted",
+  "modprobe.hfs.install",
+  "modprobe.hfsplus",
+  "modprobe.hfsplus.blacklisted",
+  "modprobe.hfsplus.install",
+  "modprobe.jffs2",
+  "modprobe.jffs2.blacklisted",
+  "modprobe.jffs2.install",
+  "modprobe.overlay",
+  "modprobe.overlay.blacklisted",
+  "modprobe.overlay.install",
+  "modprobe.rds",
+  "modprobe.rds.blacklisted",
+  "modprobe.rds.install",
+  "modprobe.sctp",
+  "modprobe.sctp.blacklisted",
+  "modprobe.sctp.install",
+  "modprobe.squashfs",
+  "modprobe.squashfs.blacklisted",
+  "modprobe.squashfs.install",
+  "modprobe.tipc",
+  "modprobe.tipc.blacklisted",
+  "modprobe.tipc.install",
+  "modprobe.udf",
+  "modprobe.udf.blacklisted",
+  "modprobe.udf.install",
+  "modprobe[\"firewire-core\"]",
+  "modprobe[\"firewire-core\"].blacklisted",
+  "modprobe[\"firewire-core\"].install",
+  "modprobe[\"usb-storage\"]",
+  "modprobe[\"usb-storage\"].blacklisted",
+  "modprobe[\"usb-storage\"].install",
+  "mount_options",
+  "mount_options.dev_shm",
+  "mount_options.dev_shm.exists",
+  "mount_options.dev_shm.has_nodev",
+  "mount_options.dev_shm.has_noexec",
+  "mount_options.dev_shm.has_nosuid",
+  "mount_options.tmp",
+  "mount_options.tmp.exists",
+  "mount_options.tmp.has_nodev",
+  "mount_options.tmp.has_noexec",
+  "mount_options.tmp.has_nosuid",
+  "mta",
+  "mta.has_mta",
+  "mta.inet_interfaces",
+  "mta.non_loopback_listeners",
+  "named",
+  "named.include_lines",
+  "openssh_config",
+  "openssh_config.Ciphers",
+  "openssh_config.MACs",
+  "opensshserver_config",
+  "opensshserver_config.Ciphers",
+  "opensshserver_config.MACs",
+  "openssl_cnf",
+  "openssl_cnf.lines",
+  "packages",
+  "packages.audit",
+  "packages.autofs",
+  "packages.avahi",
+  "packages.bind",
+  "packages.bluez",
+  "packages.cups",
+  "packages.dnsmasq",
+  "packages.dovecot",
+  "packages.fapolicyd",
+  "packages.firewalld",
+  "packages.ftp",
+  "packages.gssproxy",
+  "packages.httpd",
+  "packages.iprutils",
+  "packages.libreswan",
+  "packages.libuser",
+  "packages.nginx",
+  "packages.postfix",
+  "packages.rpcbind",
+  "packages.samba",
+  "packages.sendmail",
+  "packages.squid",
+  "packages.telnet",
+  "packages.tftp",
+  "packages.tuned",
+  "packages.usbguard",
+  "packages.vsftpd",
+  "packages[\"audit-libs\"]",
+  "packages[\"cockpit-ws\"]",
+  "packages[\"crypto-policies\"]",
+  "packages[\"cyrus-imapd\"]",
+  "packages[\"dhcp-server\"]",
+  "packages[\"net-snmp\"]",
+  "packages[\"nfs-utils\"]",
+  "packages[\"openldap-clients\"]",
+  "packages[\"openssh-server\"]",
+  "packages[\"rsync-daemon\"]",
+  "packages[\"telnet-server\"]",
+  "packages[\"tftp-server\"]",
+  "pam",
+  "pam.encrypt_method",
+  "pam.faillock_conf_raw",
+  "pam.pass_max_days",
+  "pam.pass_warn_age",
+  "pam.password_auth",
+  "pam.password_auth.pam_unix_password_lines",
+  "pam.pwhistory_conf_raw",
+  "pam.pwquality_conf_raw",
+  "pam.system_auth",
+  "pam.tmout",
+  "pam.tmout_readonly_exported",
+  "pam_d",
+  "pam_d[\"password-auth\"]",
+  "pam_d[\"system-auth\"]",
+  "parameters",
+  "password_policy",
+  "password_policy.dcredit",
+  "password_policy.difok",
+  "password_policy.enforce_for_root",
+  "password_policy.lcredit",
+  "password_policy.maxclassrepeat",
+  "password_policy.maxdays",
+  "password_policy.maxrepeat",
+  "password_policy.minclass",
+  "password_policy.mindays",
+  "password_policy.minlen",
+  "password_policy.ocredit",
+  "password_policy.retry",
+  "password_policy.ucredit",
+  "profile_tmout",
+  "profile_tmout[].file",
+  "profile_tmout[].value",
+  "rsyslog",
+  "rsyslog.config_lines",
+  "rsyslog.listening_sockets",
+  "services",
+  "services.auditd",
+  "services.fapolicyd",
+  "services.firewalld",
+  "services.sshd",
+  "services.usbguard",
+  "services[\"auditd.service\"]",
+  "services[\"auditd.service\"].state",
+  "services[\"auditd.service\"].status",
+  "services[\"fapolicyd.service\"]",
+  "services[\"fapolicyd.service\"].state",
+  "services[\"fapolicyd.service\"].status",
+  "services[\"firewalld.service\"]",
+  "services[\"firewalld.service\"].state",
+  "services[\"firewalld.service\"].status",
+  "services[\"httpd.service\"]",
+  "services[\"httpd.service\"].state",
+  "services[\"httpd.service\"].status",
+  "services[\"httpd.socket\"]",
+  "services[\"httpd.socket\"].state",
+  "services[\"httpd.socket\"].status",
+  "services[\"sshd.service\"]",
+  "services[\"sshd.service\"].state",
+  "services[\"sshd.service\"].status",
+  "services[\"tmp.mount\"]",
+  "services[\"tmp.mount\"].status",
+  "services[\"usbguard.service\"]",
+  "services[\"usbguard.service\"].state",
+  "services[\"usbguard.service\"].status",
+  "shadow_maxdays_out_of_range",
+  "shadow_min_age_below_one",
+  "ssh",
+  "ssh.banner_contains_sensitive_info",
+  "ssh.sshd_config_raw",
+  "ssh_config",
+  "ssh_config.Banner",
+  "ssh_config.ClientAliveCountMax",
+  "ssh_config.ClientAliveInterval",
+  "ssh_config.LogLevel",
+  "ssh_config.RekeyLimit",
+  "ssh_private_keys_without_passphrase",
+  "sssd",
+  "sssd.cache_credentials_values",
+  "sssd.offline_credentials_expiration",
+  "sudo",
+  "sudo.sudoers_content",
+  "usb_peripherals",
+  "usbguard_daemon_conf",
+  "usbguard_daemon_conf.AuditBackend",
+  "user_group",
+  "user_group.shadow_entries",
+  "user_group.shadow_entries[].has_password",
+  "user_group.shadow_entries[].last_change",
+  "user_group.shadow_entries[].max_days",
+  "user_group.shadow_entries[].username",
+  "user_group.shadow_entries[].warn_days",
+  "virtual_machine",
+  "wireless_interfaces",
+  "wireless_interfaces.has_wireless",
+  "wireless_interfaces.modules",
+  "wireless_interfaces.modules[].disabled",
+  "wireless_interfaces.modules[].loaded",
+  "wireless_interfaces.modules[].module"
+ ]
+}
