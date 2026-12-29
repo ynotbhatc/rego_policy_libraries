@@ -1041,6 +1041,32 @@ Found while writing a passing test input for every framework that had none. Each
   and `SC-7` and `UA-9` in their themes; each is a gap until then. Re-confirm existing attestations against the new
   wording. The report adds `scope` and `requirements_version`; `themes_evaluated` stays 5. IASME's Danzell question set
   is not modelled.
+### Changed — read first: CJIS Security Policy v6.1, new control ids and a new input leaf (audit 2026-12-28, M-3)
+
+- `cjis.*` follows CJISSECPOL v6.1 (2026-06-25) instead of the v5.9.x areas: 77 checks under the policy's own ids. MFA is IA-2(1) and IA-2(2); IA-2 is
+  unique identification. The report covers 15 of 20 policy areas and 77 of 314 units; `not_assessed` lists the rest.
+- **Verdict:** `compliant` is false until the whole policy is assessed. `assessed_checks_compliant` is the result for the 77.
+- **Input:** `input.cjis.<area>.controls["<id>"]` replaces `.requirements["<id>"]`. The old leaf is not read, because ids such as `AC-3` changed
+  meaning; areas that still send it are in `legacy_input_areas`. New areas: `assessment_authorization_monitoring`,
+  `system_services_acquisition`, `system_information_integrity`. `formal_audits` is gone (now CA-5 and SA-9).
+- **Report:** `policy_area` is the family (`"AC"`, `"5.20"`), not a number; area names are the policy's. `edition_note` is removed. Findings cite
+  ids such as `IA-2(1)` and `5.20.2`; a parser that expects `XX-0` must accept them. The entry point is unchanged.
+- **Stricter values from v6.1:** 256-bit keys, training before access and annually, weekly audit review, incident reports within one hour, access
+  removed within 24 hours of termination, security updates within 15 to 90 days by severity.
+- **Dropped, no requirement behind them in v6.1:** witnessed destruction of media, incident evidence preservation, periodic reinvestigation (PS-3(b)
+  only recommends it), VoIP, a named contact in agreements, a documented physically secure location, NCIC/III use audits, and the triennial FBI and
+  CSA audits of the agency (permitting an inspection stays, in SA-9).
+- **Old id to v6.1 id** (one old attestation does not prove the new control: re-assess, the v6.1 text asks for more):
+  - IEA: 1 → CA-3, 5.1.1; 2, 3 → SA-9; 4, 6 → 5.1.1, CA-3; 5, 7 → CA-3. SAT: 1, 2, 6 → AT-2; 3, 4 → AT-3; 5 → AT-4; 7 → AT-2(3), AT-3
+  - IR: 1 → IR-8; 2, 8 → IR-4; 3 → IR-6; 4 → IR-5; 5 dropped; 6 → IR-3; 7 → IR-2
+  - AA: 1 → AU-2, AU-12; 2 → AU-3; 3 → AU-11; 4 → AU-6; 5 → AU-9; 6 → AU-8 (no authoritative-source duty); 7 → AU-5
+  - AC: 1 → AC-6; 2 → AC-2; 3 → AC-11; 4 → AC-7; 5 → AC-17, AC-17(1), AC-17(2); 6 → AC-8; 7 → AC-3
+  - IA: 1 → IA-2; 2 → IA-2(1), IA-2(2); 3 → IA-5(1); 4 → IA-5(6); 5 → IA-4; 6 → IA-6; 7 → IA-3
+  - CM: 1, 5 → CM-2; 2 → CM-7; 3 → CM-3; 4 → CM-5; 6 → CM-6; 7 → CM-4. MP: 1 → MP-2; 2 → MP-4; 3 → MP-4, MP-5, SC-28; 4 → MP-5; 5, 6 → MP-6; 7 dropped
+  - PP: 1 dropped; 2 → PE-2; 3, 4, 6 → PE-3; 5 → PE-8; 7 → PE-4. PS: 1, 2, 8 → PS-3; 3 dropped; 4 → PS-7; 5 → PS-4; 6 → PS-5; 7 → PS-8
+  - SC: 1 → SC-8(1), SC-13; 2, 12 → SC-28; 3, 4 → SC-7; 5 → SI-3; 6 → SI-3, SI-8; 7 → 5.20.4.3; 8, 10 → SI-2; 9 → SI-4; 11 dropped
+  - FA: 1, 2, 4 dropped; 3, 6 → SA-9; 5 → CA-5
+  - MD: 1, 3 → 5.20.2; 2 → AC-19(5); 4 → 5.20.1.1, AC-18(3); 5 → 5.20.7.1, 5.20.7.2; 6 → 5.20.7.2.1; 7 → 5.20.4.1, 5.20.4.2; 8 → AC-20
 
 ## [2.8.0] - 2026-12-16
 

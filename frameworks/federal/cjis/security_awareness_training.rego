@@ -1,56 +1,67 @@
 # METADATA
-# title: "FBI CJIS Security Policy — Policy Area 2: Security Awareness Training"
+# title: "FBI CJIS Security Policy v6.1 — Awareness and Training (AT)"
 # custom:
 #   class: compliance
 #   framework: cjis
 #   source: fbi
 #   domains: [us-federal, justice]
-#   coverage:
-#     checks: 8
-#     cited: 7
-#     density: section
-#     basis: role
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.4.2
 package cjis.security_awareness_training
 
 import rego.v1
 
-# FBI CJIS Security Policy — Policy Area 2: Security Awareness Training.
-# Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
-# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
-# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
-# and was not verified against one (see cjis_main.rego).
-requirements := {
-	"SAT-1": {"area": 2, "title": "Security awareness training is completed within six months of assignment for all personnel with access to CJI"},
-	"SAT-2": {"area": 2, "title": "Security awareness training is repeated at least once every two years (biennially)"},
-	"SAT-3": {"area": 2, "title": "Role-based training content matches each individual's level of access to CJI and information systems"},
-	"SAT-4": {"area": 2, "title": "Training covers proper handling, storage, dissemination, and protection of CJI"},
-	"SAT-5": {"area": 2, "title": "Training records are maintained and auditable for each individual"},
-	"SAT-6": {"area": 2, "title": "Personnel with physical or logical access to CJI, including IT and contractor staff, are covered by the training program"},
-	"SAT-7": {"area": 2, "title": "Training addresses incident reporting responsibilities and recognition of security threats such as social engineering"},
+# FBI CJIS Security Policy (CJISSECPOL) v6.1, 2026-06-25 — Awareness and Training (AT).
+# Ids and names are the policy's own; each title is this library's short statement of the whole duty.
+# Input: input.cjis.security_awareness_training.controls["<id>"] == true, attested by the assessor for the whole control.
+# Attest true only when every part is met, or when the condition the control names does not arise at the agency.
+# The v5.9.x leaf, `requirements`, is not read: its ids (such as "AC-3") meant something else.
+control_rows := [
+	{"id": "AT-2", "name": "Literacy Training and Awareness", "title": "Every system user, contractors included, completes security and privacy literacy training before accessing CJI, annually after that, and within 30 days of an incident they were involved in; content is updated annually"},
+	{"id": "AT-2(3)", "name": "Literacy Training and Awareness | Social Engineering and Mining", "title": "Training covers recognizing and reporting social engineering and social mining"},
+	{"id": "AT-3", "name": "Role-Based Training", "title": "Personnel complete role-based training with the topics the policy lists for their role before access is authorized and annually after that"},
+	{"id": "AT-4", "name": "Training Records", "title": "Training is documented and monitored, and individual training records are kept for at least three years"},
+]
+
+requirements := {r.id: r | some r in control_rows}
+
+# Every control, enhancement or numbered section of this policy area that carries a requirement in v6.1.
+standard_controls := {
+	"AT-1", "AT-2", "AT-2(2)", "AT-2(3)", "AT-3", "AT-3(5)", "AT-4",
 }
 
-attested(id) if input.cjis.security_awareness_training.requirements[id] == true
+attested(id) if input.cjis.security_awareness_training.controls[id] == true
 
-# Fail closed: an unattested requirement is a gap.
+# Fail closed: an unattested control is a gap.
 violation contains msg if {
 	some id, m in requirements
 	not attested(id)
-	msg := sprintf("CJIS [Security Awareness Training] %s: %s — not met", [id, m.title])
+	msg := sprintf("CJIS [Awareness and Training] %s: %s — not met", [id, m.title])
 }
 
+not_assessed := standard_controls - object.keys(requirements)
+
+# The result for the controls that have a check.
+default assessed_checks_compliant := false
+
+assessed_checks_compliant if count(violation) == 0
+
+# The result for the policy area: false while a control of the area has no check.
 default area_compliant := false
 
-area_compliant if count(violation) == 0
+area_compliant if {
+	assessed_checks_compliant
+	count(not_assessed) == 0
+}
 
 compliance_report := {
-	"policy_area": 2,
-	"area_name": "Security Awareness Training",
+	"policy_area": "AT",
+	"area_name": "Awareness and Training",
 	"requirements_evaluated": count(requirements),
+	"assessed_controls": count(requirements),
+	"failed_controls": count(violation),
+	"standard_total": count(standard_controls),
+	"not_assessed": not_assessed,
 	"violations": violation,
 	"violation_count": count(violation),
+	"assessed_checks_compliant": assessed_checks_compliant,
 	"compliant": area_compliant,
 }

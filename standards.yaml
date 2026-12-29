@@ -501,7 +501,7 @@ frameworks:
       - {standard: NSA/CISA Kubernetes Hardening Guidance, version: v1.2, publisher: NSA / CISA, literal: "Kubernetes Hardening Guidance v1.2", check: {method: manual, url: "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"}}
   cjis:
     standards:
-      - {standard: FBI CJIS Security Policy, version: unknown, publisher: FBI CJIS Division, check: {method: manual, url: "https://le.fbi.gov/cjis-division/cjis-security-policy-resource-center", note: "module states no CJIS Security Policy version; le.fbi.gov blocks scripted fetches (403)"}}
+      - {standard: FBI CJIS Security Policy, version: v6.1, publisher: FBI CJIS Division, literal: "CJIS Security Policy v6.1", check: {method: manual, url: "https://le.fbi.gov/cjis-division/cjis-security-policy-resource-center", note: "v6.1 is dated 2026-06-25. le.fbi.gov blocks scripted fetches (403): the text was read 2026-12-29 from a third-party copy (sha256 baad5cd7f060cc29d70f48191fc0ee65237e23cf7d23c6bd62b0c57d7d089886) and its v6.1 changes compared with California DOJ bulletin 2026-ISRS-001, not with the FBI file"}}
   cmmc:
     standards:
       - {standard: CMMC 2.0 (32 CFR Part 170), version: current, publisher: DoD CIO, literal: "32 CFR Part 170", check: {method: ecfr, title: 32, parts: [170], checked_through: "2024-12-16"}}

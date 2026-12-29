@@ -4,43 +4,56 @@ import rego.v1
 
 import data.cjis.information_exchange
 
-all_attested := {"cjis": {"information_exchange": {"requirements": {
-	"IEA-1": true,
-	"IEA-2": true,
-	"IEA-3": true,
-	"IEA-4": true,
-	"IEA-5": true,
-	"IEA-6": true,
-	"IEA-7": true,
-}}}}
+all_controls := {id: true | some id, _ in information_exchange.requirements}
 
-# Empty input: every requirement fires and the area is not compliant.
-test_empty_input_all_violations if {
-	count(information_exchange.violation) == count(information_exchange.requirements) with input as {}
-	not information_exchange.area_compliant with input as {}
+with_controls(c) := {"cjis": {"information_exchange": {"controls": c}}}
+
+# Pass: every control attested. The area is still not compliant, because it is assessed in part.
+test_all_attested if {
+	r := information_exchange.compliance_report with input as with_controls(all_controls)
+	r.violation_count == 0
+	r.failed_controls == 0
+	r.assessed_controls < r.standard_total
+	r.assessed_checks_compliant == true
+	count(r.not_assessed) > 0
+	r.compliant == false
 }
 
-# All attested: no violations and the area is compliant.
-test_all_attested_compliant if {
-	count(information_exchange.violation) == 0 with input as all_attested
-	information_exchange.area_compliant with input as all_attested
+# Fail: each control on its own is one finding that names it, for every value that is not true.
+test_each_control_fails_alone if {
+	every id, _ in information_exchange.requirements {
+		every bad in [false, null, "true", 1, {}] {
+			r := information_exchange.compliance_report with input as with_controls(object.union(all_controls, {id: bad}))
+			r.violation_count == 1
+			some msg in r.violations
+			contains(msg, sprintf(" %s: ", [id]))
+			r.assessed_checks_compliant == false
+			r.compliant == false
+		}
+	}
 }
 
-# Single flip: exactly one violation, naming its id.
-test_single_flip_one_violation if {
-	inp := json.remove(all_attested, ["cjis/information_exchange/requirements/IEA-3"])
-	violations := information_exchange.violation with input as inp
-	count(violations) == 1
-	some msg in violations
-	contains(msg, "IEA-3")
+# Missing evidence: every control is a finding.
+test_missing_input_fails_every_control if {
+	every inp in [{}, {"cjis": {}}, with_controls("all"), with_controls([true])] {
+		r := information_exchange.compliance_report with input as inp
+		r.violation_count == count(information_exchange.requirements)
+		r.assessed_checks_compliant == false
+		r.compliant == false
+	}
 }
 
-# compliance_report is populated on empty input.
-test_compliance_report_populated if {
-	report := information_exchange.compliance_report with input as {}
-	report.policy_area == 1
-	report.area_name == "Information Exchange Agreements"
-	report.requirements_evaluated == count(information_exchange.requirements)
-	report.violation_count == count(information_exchange.requirements)
-	report.compliant == false
+# The v5.9.x input leaf is not read.
+test_old_requirements_leaf_is_not_read if {
+	r := information_exchange.compliance_report with input as {"cjis": {"information_exchange": {"requirements": all_controls}}}
+	r.violation_count == count(information_exchange.requirements)
+}
+
+test_report_identifies_the_area if {
+	r := information_exchange.compliance_report with input as {}
+	r.policy_area == "5.1"
+	r.area_name == "Information Exchange Agreements"
+	r.requirements_evaluated == 1
+	r.standard_total == 4
+	count(r.not_assessed) == 3
 }
