@@ -102,6 +102,8 @@ _rows(field) := {id: v |
 	v != null
 }
 
+_first_parameter(id) := object.get(CHECKS, [id, "parameters", 0], null)
+
 _keys_read contains lower(path) if {
 	some path, values in input.registry
 	is_object(values)
@@ -158,7 +160,7 @@ _windows_not_applicable contains id if {
 
 _windows_not_applicable contains id if {
 	some id, name in _rows("function")
-	count({name} - {f | some f in _p(CHECKS[id].parameters[0])}) == 1
+	count({name} - {f | some f in _p(_first_parameter(id))}) == 1
 }
 
 # ---- registry
@@ -312,7 +314,7 @@ readings contains _reading(id, "secedit.privilege_rights", "invalid", "not an ob
 	_section_state(_section(["secedit", "privilege_rights"])) == "invalid"
 }
 
-readings contains _reading(id, sprintf("secedit.privilege_rights.%s", [right]), _right_state(parameters[CHECKS[id].parameters[0]], v), v) if {
+readings contains _reading(id, sprintf("secedit.privilege_rights.%s", [right]), _right_state(parameters[_first_parameter(id)], v), v) if {
 	_section_state(_section(["secedit", "privilege_rights"])) == "sent"
 	some id, right in _rows("right")
 	id in _judged
@@ -340,7 +342,7 @@ readings contains _reading(id, "audit_policy", "invalid", type_name(input.audit_
 }
 
 # a subcategory that is not in the facts gives no reading: the collector leaves out one it could not tell apart
-readings contains _reading(id, sprintf("audit_policy[%s]", [guid]), _audit_state(_p(CHECKS[id].parameters[0]), v), v) if {
+readings contains _reading(id, sprintf("audit_policy[%s]", [guid]), _audit_state(_p(_first_parameter(id)), v), v) if {
 	_section_state(_section(["audit_policy"])) == "sent"
 	some id, audit in _rows("audit")
 	id in _judged
