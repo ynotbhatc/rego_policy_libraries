@@ -11,9 +11,9 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package digital_sovereignty.dora_sovereignty
 
 import rego.v1
@@ -514,6 +514,9 @@ report := {
 	"violations": violations,
 	"violation_count": count(violations),
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report
 
 # Defaults for control rules — ensure report never collapses to {} on absent facts
 default business_continuity_current := false

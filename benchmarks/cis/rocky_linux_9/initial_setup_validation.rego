@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.8.0
 package cis_rocky_linux_9.initial_setup
@@ -40,6 +40,9 @@ report := {
 	"compliance_summary": {"overall_compliant": compliant, "controls_evaluated": count(controls)},
 	"collection_timestamp": collection_timestamp,
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report
 
 # null when it was not sent, and when there is no input document at all: the report stays defined
 default collection_timestamp := null

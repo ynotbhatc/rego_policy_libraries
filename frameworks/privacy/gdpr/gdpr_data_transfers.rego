@@ -11,9 +11,9 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package gdpr.data_transfers
 
 import rego.v1
@@ -297,3 +297,6 @@ report := {
 		"transparency_to_data_subjects": data_subjects_informed_of_transfers,
 	},
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

@@ -11,9 +11,9 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package gdpr.cookies_tracking
 
 import rego.v1
@@ -510,3 +510,6 @@ report := {
 		"unsubscribe_honored_within_10_days": "library practice; the GDPR and the ePrivacy Directive state no number of days",
 	},
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

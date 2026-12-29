@@ -1032,6 +1032,16 @@ none of their own: the `cis_windows_2019` / `cis_windows_2022` key entrypoints a
   platform's green fixture, and one removed fact with the rule ids it opens. Written by
   `tools/stig_generators/main_tests.py`. No policy or verdict changes.
 - Return-value tests for the Google Chrome and Microsoft Edge registry helpers (`lib.rego`).
+### Added — `compliance_report` on the modules that answered only at `report` (audit 2026-12-28, L-1)
+
+- 115 section and framework modules (CIS Amazon Linux 2023, Debian 11, RHEL 8 / 9, Rocky Linux 8 / 9, Ubuntu 20.04;
+  GDPR and HIPAA sections; Digital Sovereignty sections; `nerc_cip_main`) now export `compliance_report`. It is the
+  value of `report`, which stays; nothing a caller reads today changes. `nerc_cip_main.compliance_report` also
+  carries `compliant` and `violations`, which its `report` does not have. Their coverage stamps now read
+  `entrypoint: compliance_report`.
+- Not aliased: `crosswalk.editorial` and `crosswalk.pqc_readiness` (advisory data, no verdict) and
+  `git_audit.playbook_documentation`.
+- Object-only smoke tests (L-9) now assert the verdict or the helper values they cover.
 
 ## [2.8.0] - 2026-12-16
 
