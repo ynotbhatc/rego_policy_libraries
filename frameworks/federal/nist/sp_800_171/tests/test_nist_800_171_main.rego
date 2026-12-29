@@ -306,6 +306,7 @@ _facts := {
 			"mfa": {
 				"privileged_local_mfa": true,
 				"privileged_network_mfa": true,
+				"non_privileged_local_mfa": true,
 				"non_privileged_network_mfa": true,
 			},
 			"replay_resistant": {

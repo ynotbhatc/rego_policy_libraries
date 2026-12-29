@@ -1836,6 +1836,14 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
+        "non_privileged_local_mfa": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
         "non_privileged_network_mfa": {
          "description": "Read in nist_800_171_ia.rego.",
          "type": "boolean",
@@ -4410,6 +4418,7 @@
   "nist_800_171.identification_authentication.inactivity_disable.period_documented",
   "nist_800_171.identification_authentication.inactivity_disable.policy_defined",
   "nist_800_171.identification_authentication.mfa",
+  "nist_800_171.identification_authentication.mfa.non_privileged_local_mfa",
   "nist_800_171.identification_authentication.mfa.non_privileged_network_mfa",
   "nist_800_171.identification_authentication.mfa.privileged_local_mfa",
   "nist_800_171.identification_authentication.mfa.privileged_network_mfa",

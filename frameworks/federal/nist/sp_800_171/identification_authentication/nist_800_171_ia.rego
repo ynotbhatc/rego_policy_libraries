@@ -33,6 +33,8 @@ import rego.v1
 # different duty (audit 2026-12-14), the Rev 3 requirement has its own check written against the Rev 3
 # statements and the Rev 2 rule is marked SUPERSEDED: kept for lineage, it decides no Rev 3 requirement. Rev 3 status per requirement (attestation
 # plus these facts) is computed by nist_800_171_main.rego (package nist_800_171.main).
+# 03.05.03 (audit 2026-12-28) is one duty that Rev 3 widened: its Rev 3 check reads the three facts of the Rev 2 3.5.3
+# rule plus mfa.non_privileged_local_mfa. The Rev 2 rule is kept as multifactor_authentication for Rev 2 callers.
 # Family: 03.05 Identification and Authentication — Protecting Controlled Unclassified Information (CUI)
 
 # SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.5.1; 03.05.01 is decided by user_identification_authentication below): Identify system users, processes acting on behalf of users, and devices
@@ -54,13 +56,30 @@ identity_authentication if {
 	input.nist_800_171.identification_authentication.authentication.mechanism_documented == true
 }
 
-# 03.05.03 Multi-Factor Authentication (Rev 2 3.5.3): Use multifactor authentication for local and network access to privileged accounts
+# Rev 2 3.5.3, decides no Rev 3 requirement (03.05.03 is decided by multifactor_authentication_all_accounts below): Use multifactor authentication for local and network access to privileged accounts
 #         and for network access to non-privileged accounts
 default multifactor_authentication := false
 
 multifactor_authentication if {
 	input.nist_800_171.identification_authentication.mfa.privileged_local_mfa == true
 	input.nist_800_171.identification_authentication.mfa.privileged_network_mfa == true
+	input.nist_800_171.identification_authentication.mfa.non_privileged_network_mfa == true
+}
+
+# 03.05.03 Multi-Factor Authentication (Rev 3; source controls IA-2(1), IA-2(2)): Implement multi-factor authentication
+# for access to privileged and non-privileged accounts. The Rev 3 text names no access path and has no
+# organization-defined parameter, so local and network access both count, for both kinds of account.
+# Facts under input.nist_800_171.identification_authentication.mfa, each the boolean true when MFA is enforced:
+#   privileged_local_mfa          local access to privileged accounts
+#   privileged_network_mfa        network access to privileged accounts
+#   non_privileged_local_mfa      local access to non-privileged accounts (new 2026-12-28; not read by the Rev 2 rule)
+#   non_privileged_network_mfa    network access to non-privileged accounts
+default multifactor_authentication_all_accounts := false
+
+multifactor_authentication_all_accounts if {
+	input.nist_800_171.identification_authentication.mfa.privileged_local_mfa == true
+	input.nist_800_171.identification_authentication.mfa.privileged_network_mfa == true
+	input.nist_800_171.identification_authentication.mfa.non_privileged_local_mfa == true
 	input.nist_800_171.identification_authentication.mfa.non_privileged_network_mfa == true
 }
 
@@ -226,8 +245,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not multifactor_authentication
-	msg := "NIST SP 800-171 03.05.03: MFA must be used for local and network access to privileged accounts and network access to non-privileged accounts"
+	not multifactor_authentication_all_accounts
+	msg := "NIST SP 800-171 03.05.03: fact check failed — Implement multi-factor authentication for access to privileged and non-privileged accounts, local access and network access alike"
 }
 
 violations contains msg if {
@@ -353,12 +372,13 @@ compliance_report := {
 	"superseded_rev2_checks": {
 		"rev2_3.5.1_system_identification": system_identification,
 		"rev2_3.5.2_identity_authentication": identity_authentication,
+		"rev2_3.5.3_multifactor_authentication": multifactor_authentication,
 		"rev2_3.5.5_identifier_management": identifier_management,
 	},
 	"controls": {
 		"03.05.01_user_identification_authentication": user_identification_authentication,
 		"03.05.02_device_identification_authentication": device_identification_authentication,
-		"03.05.03_multifactor_authentication": multifactor_authentication,
+		"03.05.03_multifactor_authentication": multifactor_authentication_all_accounts,
 		"03.05.04_replay_resistant_authentication": replay_resistant_authentication,
 		"03.05.05_identifier_assignment_management": identifier_assignment_management,
 		"03.05.07_password_complexity": password_complexity,
