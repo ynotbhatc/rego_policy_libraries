@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT_DIRS = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk"]
+ROOT_DIRS = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden"]
 
 # class by top-level tree (frameworks/critical_infrastructure is the OT exception)
 CLASS_BY_TREE = {
@@ -30,6 +30,7 @@ CLASS_BY_TREE = {
     "enforcement": "enforcement",
     "threat_detection": "threat-detection",
     "crosswalk": "compliance",
+    "golden": "security",
 }
 
 # (source, domains) keyed by the framework directory, i.e. the path prefix up
@@ -265,6 +266,7 @@ TABLE: dict[str, tuple[str, list[str]]] = {
     # ---- other ----
     "threat_detection/crypto_mining": ("aac", ["threat", "cryptomining"]),
     "crosswalk": ("nist", ["crosswalk", "security-controls"]),
+    "golden/rhel_9": ("aac", ["linux", "rhel"]),
 }
 
 PKG_RE = re.compile(r"^package\s+([A-Za-z0-9_.]+)")

@@ -506,6 +506,11 @@ test_glba__main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_golden_rhel_9__main_fails_on_no_data if {
+	r := data.golden_rhel_9.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_govramp__main_fails_on_no_data if {
 	r := data.govramp.main.compliance_report with input as {}
 	_fails(r)

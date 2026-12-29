@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1052 of 1254 policy files have tests (84%).** 2419 test files, 202 policies still uncovered.
+**1062 of 1266 policy files have tests (84%).** 2432 test files, 204 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -14,7 +14,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
   covers a subset of the benchmark; the evidence column says what is missing.
 - **experimental**: generated or new, not yet run on real evidence. Treat its results as unverified.
 
-**277 framework keys: 4 validated, 6 partial, 267 experimental.**
+**278 framework keys: 4 validated, 6 partial, 268 experimental.**
 
 | framework key | label | modules | evidence |
 |---|---|---|---|
@@ -120,6 +120,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `ftc_red_flags` | experimental |  |  |
 | `gdpr` | experimental |  |  |
 | `glba` | experimental |  |  |
+| `golden_rhel_9` | experimental |  |  |
 | `govramp` | experimental |  |  |
 | `hipaa` | experimental |  |  |
 | `hitrust` | experimental |  |  |
@@ -322,6 +323,7 @@ took so two people do not write the same test.
 | `frameworks/privacy` | 3 |
 | `frameworks/critical_infrastructure` | 2 |
 | `frameworks/management` | 2 |
+| `golden/rhel_9` | 2 |
 | `enforcement/ansible` | 1 |
 | `enforcement/kubernetes` | 1 |
 | `enforcement/terraform` | 1 |
@@ -1055,6 +1057,13 @@ took so two people do not write the same test.
 <details><summary><code>frameworks/sovereignty/digital_sovereignty</code> — 1 file(s)</summary>
 
 - `evidence.rego`
+
+</details>
+
+<details><summary><code>golden/rhel_9</code> — 2 file(s)</summary>
+
+- `golden_rhel_9_complete.rego`
+- `golden_rhel_9_main.rego`
 
 </details>
 

@@ -34,7 +34,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "scripts" / "boolean_rule_templates"
 MANIFEST = TEMPLATES / "manifest.json"
-TREES = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk"]
+TREES = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden"]
 TEST_RE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test\.rego)$|/tests/")
 # names that read as a boolean-evidence helper; the rule must also read a fact as a boolean (SEMANTIC)
 NAME_RE = re.compile(r"^_(\w*_)?(bool|boolean|booleans|problem|unmet|finding|attestation_problem|attested|attested_bool|"

@@ -1,0 +1,57 @@
+# Configuration text as collected: comment and blank lines are dropped, "key = value" and "key value" are both read,
+# and the last occurrence of a key wins.
+
+_lines(text) := [l |
+	some raw in split(text, "\n")
+	l := trim_space(raw)
+	l != ""
+	not startswith(l, "#")
+]
+
+_conf_values(text, key) := [trim(m[1], "\"' ") |
+	some l in _lines(text)
+	some m in regex.find_all_string_submatch_n(sprintf(`(?i)^%s(?:\s*=\s*|\s+)(.*?)\s*$`, [key]), l, 1)
+]
+
+_conf_last(text, key) := vs[count(vs) - 1] if {
+	vs := _conf_values(text, key)
+	count(vs) > 0
+}
+
+# a bare option line such as `even_deny_root`
+_conf_flag(text, option) if {
+	some l in _lines(text)
+	regex.match(sprintf(`(?i)^%s(\s|=|$)`, [option]), l)
+}
+
+# {state, observed} of a numeric key in configuration text, against the parameter `name`
+_conf_num(name, text, key) := {"state": "invalid", "observed": type_name(text)} if {
+	not _usable_text(text)
+} else := {"state": "unset", "observed": null} if {
+	not _conf_last(text, key)
+} else := {"state": _num_state(name, _decimal(_conf_last(text, key))), "observed": _conf_last(text, key)} if {
+	_is_decimal(_conf_last(text, key))
+} else := {"state": "unmet", "observed": _conf_last(text, key)}
+
+_conf_flag_state(text, _) := "invalid" if not _usable_text(text)
+
+_conf_flag_state(text, option) := "met" if {
+	_usable_text(text)
+	_conf_flag(text, option)
+}
+
+_conf_flag_state(text, option) := "unset" if {
+	_usable_text(text)
+	not _conf_flag(text, option)
+}
+
+_is_decimal(s) if regex.match(`^\s*-?[0-9]+\s*$`, s)
+
+_decimal(s) := to_number(regex.replace(trim_space(s), `^(-?)0+([0-9])`, "$1$2"))
+
+# a number the collector reports as its own field, in a shape where an Ansible template may give "365" for 365:
+# the CIS modules of this library read both, so the golden modules do
+_field_num(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+} else := v

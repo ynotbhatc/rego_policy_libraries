@@ -1,8 +1,8 @@
 {
  "version": "2.8.0",
  "oscal-version": "1.2.3",
- "frameworks": 239,
- "controls": 28127,
+ "frameworks": 240,
+ "controls": 28369,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -773,6 +773,13 @@
    "controls": 29,
    "modules": 1,
    "uuid": "2f9a6b68-9194-5a52-bc6c-6cd373dfcec7"
+  },
+  {
+   "framework": "golden_rhel_9",
+   "file": "catalogs/golden_rhel_9.json",
+   "controls": 242,
+   "modules": 11,
+   "uuid": "c3b1460b-db66-59aa-a10b-b9fc7f10569b"
   },
   {
    "framework": "govramp",

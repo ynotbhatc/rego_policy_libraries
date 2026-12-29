@@ -1986,6 +1986,110 @@
     "variant": "regulated_flag_problem__data_residency"
    }
   ],
+  "golden/rhel_9/ac_11.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   }
+  ],
+  "golden/rhel_9/ac_12.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   }
+  ],
+  "golden/rhel_9/ac_17.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   }
+  ],
+  "golden/rhel_9/ac_7.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   }
+  ],
+  "golden/rhel_9/ac_8.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   }
+  ],
+  "golden/rhel_9/au_12.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   }
+  ],
+  "golden/rhel_9/cm_7.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   },
+   {
+    "root": "_interfaces_readable",
+    "variant": "interfaces_readable__cm_7"
+   }
+  ],
+  "golden/rhel_9/ia_5.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   },
+   {
+    "root": "_shadow_readable",
+    "variant": "shadow_readable__ia_5"
+   }
+  ],
+  "golden/rhel_9/sc_13.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   }
+  ],
+  "golden/rhel_9/sc_8.rego": [
+   {
+    "root": "_bool_state",
+    "variant": "bool_state__ac_11"
+   },
+   {
+    "root": "_gs_bool_state",
+    "variant": "gs_bool_state__ac_11"
+   },
+   {
+    "root": "_wireless_modules_readable",
+    "variant": "wireless_modules_readable__sc_8"
+   }
+  ],
   "governance/iso_42001/iso_42001_main.rego": [
    {
     "root": "_finding",
@@ -2213,6 +2317,11 @@
    "root": "_bool_problem",
    "template": "bool_problem__storage_encryption_validation.rego.tmpl"
   },
+  "bool_state__ac_11": {
+   "description": "first registered from golden/rhel_9/ac_11.rego",
+   "root": "_bool_state",
+   "template": "bool_state__ac_11.rego.tmpl"
+  },
   "bool_unmet__pt_controls": {
    "description": "NIST SP 800-53 family helper: the set of facts that are boolean false",
    "root": "_bool_unmet",
@@ -2298,6 +2407,11 @@
    "root": "_gs_bool",
    "template": "gs_bool__configuration_management.rego.tmpl"
   },
+  "gs_bool_state__ac_11": {
+   "description": "first registered from golden/rhel_9/ac_11.rego",
+   "root": "_gs_bool_state",
+   "template": "gs_bool_state__ac_11.rego.tmpl"
+  },
   "has_bool__cmmc_access_control": {
    "description": "first registered from frameworks/federal/cmmc/cmmc_access_control.rego",
    "root": "_has_bool",
@@ -2312,6 +2426,11 @@
    "description": "first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego",
    "root": "_in_esp_problem",
    "template": "in_esp_problem__nerc_cip_main.rego.tmpl"
+  },
+  "interfaces_readable__cm_7": {
+   "description": "first registered from golden/rhel_9/cm_7.rego",
+   "root": "_interfaces_readable",
+   "template": "interfaces_readable__cm_7.rego.tmpl"
   },
   "key_problem__lib": {
    "description": "first registered from benchmarks/cis/windows_10_modular/lib.rego",
@@ -2418,6 +2537,11 @@
    "root": "_setting_readable",
    "template": "setting_readable__entra_validation.rego.tmpl"
   },
+  "shadow_readable__ia_5": {
+   "description": "first registered from golden/rhel_9/ia_5.rego",
+   "root": "_shadow_readable",
+   "template": "shadow_readable__ia_5.rego.tmpl"
+  },
   "sign_in_readable__admin_center_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego",
    "root": "_sign_in_readable",
@@ -2507,6 +2631,11 @@
    "description": "first registered from frameworks/management/soc2/criteria/soc2_criteria.rego",
    "root": "_value_typed",
    "template": "value_typed__soc2_criteria.rego.tmpl"
+  },
+  "wireless_modules_readable__sc_8": {
+   "description": "first registered from golden/rhel_9/sc_8.rego",
+   "root": "_wireless_modules_readable",
+   "template": "wireless_modules_readable__sc_8.rego.tmpl"
   }
  }
 }
