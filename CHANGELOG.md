@@ -8,6 +8,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — six more reference policies (`policy_documents/`)
+- **Awareness and Training (AT), Assessment, Authorization and Monitoring (CA), Maintenance (MA), Media Protection (MP),
+  Physical and Environmental Protection (PE) and Personnel Security (PS)**, in the library's own words and in the same
+  form as the first eight. Every control of the six families that the NIST SP 800-53 Moderate baseline selects is
+  referenced by at least one statement; CA-8 and PE-18 (High baseline only) are included as common practice.
+- Where a library check fixes a value the Parameters table cites it; most of these controls are procedural or physical,
+  so most values are marked as conventions.
+- `information-security.md` is version 1.1: its list of topic policies is brought up to date.
+
 ### Added — per-control results for every DISA STIG module (61 platforms)
 
 Every STIG `compliance_report` (and so `stig.<platform>.main` and the framework-key bridges, which pass it through)
@@ -1098,6 +1107,11 @@ Found while writing a passing test input for every framework that had none. Each
   healthcare checks, not a CSF assessment.
 - **Standards watch:** the drafts IRS Publication 1075 Rev. 12-2026 and NIST SI RMF 2.0 (successor of AI RMF 1.0) are
   recorded; neither is followed.
+### Fixed — scheduled secret scan red on test fixtures (audit H-2026-12-28-1)
+
+All 314 gitleaks findings were fixture values or test identifiers, not credentials. `.gitleaks.toml` allows the two
+value shapes in the five generated unreadable-evidence tests (path and value must both match); the other four
+findings are accepted by fingerprint in `.gitleaksignore`. No rule or input contract changed.
 
 ## [2.8.0] - 2026-12-16
 
