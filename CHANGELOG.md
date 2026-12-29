@@ -1031,6 +1031,7 @@ none of their own: the `cis_windows_2019` / `cis_windows_2022` key entrypoints a
 - 88 STIG `.main` wrappers and framework-key bridges have tests under their own package name: empty input, the
   platform's green fixture, and one removed fact with the rule ids it opens. Written by
   `tools/stig_generators/main_tests.py`. No policy or verdict changes.
+- Return-value tests for the Google Chrome and Microsoft Edge registry helpers (`lib.rego`).
 
 ## [2.8.0] - 2026-12-16
 
