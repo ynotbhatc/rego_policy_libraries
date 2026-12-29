@@ -629,6 +629,24 @@ import rego.v1
 test_lib_rows_are_not_assessed_without_facts if {{
 	data.{PKG}.lib.results["1.1.1"] == "not_assessed"
 }}
+
+test_lib_section_report_fails_every_row_without_facts if {{
+	r := data.{PKG}.lib.section_reports.account_policies with input as {{}}
+	count(r.passed) == 0
+	count(r.violations) > 0
+	some v in r.violations
+	startswith(v, "CIS 1.1.1: ")
+	contains(v, "NOT ASSESSED, counted as failed")
+}}
+
+test_lib_section_report_names_the_value_that_fails if {{
+	facts := {{"cis_profile": {{"role": "member_server", "level": 1}}, "secedit": {{"system_access": {{"PasswordHistorySize": 5}}}}}}
+	r := data.{PKG}.lib.section_reports.account_policies with input as facts
+	"1.1.1" in r.failed
+	some v in r.violations
+	startswith(v, "CIS 1.1.1: ")
+	endswith(v, "-- found: 5")
+}}
 """
     return moved
 

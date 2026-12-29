@@ -10,5 +10,17 @@ test_debt_scoring_loads_on_empty_input if {
 	is_object(m)
 }
 
-# NO VERDICT (gen_tests.py --strengthen): on empty input the package exposes no verdict rule and no findings
-# collection, so there is nothing to assert beyond `loads`.
+# A scorer of findings another policy made: it has no verdict, only the debt those findings carry.
+test_debt_scoring_reports_no_debt_without_findings if {
+	data.technical_debt.scoring.debt_report == {} with input as {}
+	data.technical_debt.scoring.total_effort_hours == 0 with input as {}
+}
+
+test_debt_scoring_scores_a_finding if {
+	facts := {"hostname": "h", "framework": "cis_rhel9", "violations": ["CIS 5.4.1: x"], "debt_age_days": 0}
+	r := data.technical_debt.scoring.debt_report with input as facts
+	r.total_violations == 1
+	r.critical_count == 1
+	r.total_effort_hours == 3
+	r.by_category.security.item_count == 1
+}

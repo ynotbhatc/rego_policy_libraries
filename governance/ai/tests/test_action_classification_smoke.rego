@@ -10,5 +10,21 @@ test_action_classification_loads_on_empty_input if {
 	is_object(m)
 }
 
-# NO VERDICT (gen_tests.py --strengthen): on empty input the package exposes no verdict rule and no findings
-# collection, so there is nothing to assert beyond `loads`.
+# A classifier, not a verdict: authorization reads the risk level. Nothing stated is judged as the strictest one.
+test_an_unstated_action_is_critical if {
+	r := data.ai_governance.classification.classification_report with input as {}
+	r.action_stated == false
+	r.risk_level == "critical"
+	r.requires_approval == true
+	r.requires_multi_approval == true
+}
+
+test_a_known_action_is_classified_by_its_name if {
+	read := data.ai_governance.classification.classification_report with input as {"action": "view_inventory"}
+	read.risk_level == "read_only"
+	read.requires_approval == false
+	jewel := data.ai_governance.classification.classification_report with input as {"action": "Disable_Control"}
+	jewel.risk_level == "critical"
+	jewel.jewel_class == "business_rules"
+	jewel.requires_multi_approval == true
+}
