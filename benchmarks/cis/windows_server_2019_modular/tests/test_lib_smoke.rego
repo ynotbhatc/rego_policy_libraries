@@ -14,3 +14,21 @@ test_level_number_type_traps if {
 	data.cis_windows_server_2019.lib.level == 2 with input as {"cis_profile": {"level": null}}
 	data.cis_windows_server_2019.lib.level == 2 with input as {"cis_profile": {"level": "one"}}
 }
+
+test_lib_section_report_fails_every_row_without_facts if {
+	r := data.cis_windows_server_2019.lib.section_reports.account_policies with input as {}
+	count(r.passed) == 0
+	count(r.violations) > 0
+	some v in r.violations
+	startswith(v, "CIS 1.1.1: ")
+	contains(v, "NOT ASSESSED, counted as failed")
+}
+
+test_lib_section_report_names_the_value_that_fails if {
+	facts := {"cis_profile": {"role": "member_server", "level": 1}, "secedit": {"system_access": {"PasswordHistorySize": 5}}}
+	r := data.cis_windows_server_2019.lib.section_reports.account_policies with input as facts
+	"1.1.1" in r.failed
+	some v in r.violations
+	startswith(v, "CIS 1.1.1: ")
+	endswith(v, "-- found: 5")
+}
