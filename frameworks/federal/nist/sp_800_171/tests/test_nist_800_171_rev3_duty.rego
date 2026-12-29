@@ -87,15 +87,15 @@ _family_findings_for(vs, id) := [lower(v) | some v in vs; startswith(v, sprintf(
 
 test_counts_facts_attested_partial_superseded if {
 	count(main.fact_checks) == 79
-	count(main.partial_coverage) == 29
+	count(main.partial_coverage) == 28
 	count(main.superseded_rev2_checks) == 8
 	count(main.retired_rev2_checks) == 11
 	r := main.compliance_report with input as _green
 	r.requirements_fact_evaluated == 79
-	r.requirements_fact_full == 50
-	r.requirements_fact_partial == 29
+	r.requirements_fact_full == 51
+	r.requirements_fact_partial == 28
 	r.requirements_attested == 18
-	r.requirements_satisfied_on_partial_facts == 29
+	r.requirements_satisfied_on_partial_facts == 28
 	count(r.superseded_rev2_checks) == 8
 }
 
@@ -139,7 +139,7 @@ test_every_check_is_rev2_or_rev3_written if {
 			object.get(c, "rev3", id) == id
 		}
 	}
-	count({id | some id, checks in main.fact_checks; some c in checks; c.rev3}) == 8
+	count({id | some id, checks in main.fact_checks; some c in checks; c.rev3}) == 9
 }
 
 # The old Rev 2 fact alone no longer satisfies the id: Rev 2 facts all true, the Rev 3 facts absent.
@@ -252,6 +252,68 @@ test_03_04_08_still_carries_rev2_3_4_7_incorporated_by_nist if {
 	r.requirements["03.04.06"].fact_checks_failed == ["3.4.7"]
 }
 
+# ── 03.05.03: MFA for privileged and non-privileged accounts, local and network (audit 2026-12-28) ──────────────
+_mfa := ["nist_800_171", "identification_authentication", "mfa"]
+
+_mfa_facts := {"privileged_local_mfa", "privileged_network_mfa", "non_privileged_local_mfa", "non_privileged_network_mfa"}
+
+test_03_05_03_passes_with_all_four_facts_and_reads_full if {
+	object.keys(object.get(_green, _mfa, {})) == _mfa_facts
+	r := main.compliance_report with input as _green
+	row := r.requirements["03.05.03"]
+	row.satisfied == true
+	row.basis == "facts"
+	row.coverage == "full"
+	row.not_checked == []
+	r.compliant == true
+}
+
+test_03_05_03_each_fact_is_required_and_read_strictly if {
+	broken := [json.patch(_green, [{"op": "replace", "path": array.concat(_mfa, [k]), "value": bad}]) | some k in _mfa_facts; some bad in [false, "true", 1, null]]
+	missing := [json.remove(_green, [array.concat(_mfa, [k])]) | some k in _mfa_facts]
+	count(broken) == 16
+	count(missing) == 4
+	every inp in array.concat(broken, missing) {
+		r := main.compliance_report with input as inp
+		r.compliant == false
+		r.requirements["03.05.03"].satisfied == false
+		r.requirements["03.05.03"].fact_checks_failed == ["03.05.03"]
+		r.requirements_satisfied == 96
+	}
+}
+
+# What a caller that still sends the Rev 2 facts gets: the Rev 2 rule passes, the Rev 3 requirement does not.
+test_03_05_03_rev2_facts_alone_pass_rev2_and_fail_rev3 if {
+	inp := json.remove(_green, [array.concat(_mfa, ["non_privileged_local_mfa"])])
+	fam := data.nist.sp800_171.identification_authentication.compliance_report with input as inp
+	fam.superseded_rev2_checks["rev2_3.5.3_multifactor_authentication"] == true
+	fam.controls["03.05.03_multifactor_authentication"] == false
+	fam.compliant == false
+	found := _family_findings_for(fam.violations, "03.05.03")
+	count(found) == 1
+	contains(found[0], "local access and network access alike")
+
+	r := main.compliance_report with input as inp
+	in_main := _findings_for(r, "03.05.03")
+	count(in_main) == 1
+	contains(in_main[0], "privileged and non-privileged accounts")
+	not contains(in_main[0], "rev 2")
+}
+
+test_03_05_03_attestation_does_not_replace_the_missing_fact if {
+	inp := json.patch(json.remove(_green, [array.concat(_mfa, ["non_privileged_local_mfa"])]), [{"op": "add", "path": ["nist_sp_800_171", "requirements", "03.05.03"], "value": true}])
+	r := main.compliance_report with input as inp
+	r.requirements["03.05.03"].satisfied == false
+}
+
+test_03_05_03_empty_input_is_a_finding if {
+	r := main.compliance_report with input as {}
+	r.requirements["03.05.03"].satisfied == false
+	count(_findings_for(r, "03.05.03")) == 1
+	fam := data.nist.sp800_171.identification_authentication.compliance_report with input as {}
+	count(_family_findings_for(fam.violations, "03.05.03")) == 1
+}
+
 # ── 03.03.01 / 03.03.03: keyed by duty, not by slot ────────────────────────────────────────────────────────────
 test_event_type_review_decides_03_03_01_not_03_03_03 if {
 	inp := json.patch(_green, [{"op": "replace", "path": ["nist_800_171", "audit_accountability", "event_review", "periodic_review_performed"], "value": false}])
@@ -311,7 +373,7 @@ test_partial_coverage_names_fact_decided_requirements_and_real_statements if {
 
 test_a_requirement_with_a_rev3_written_check_only_is_not_partial if {
 	rev3_only := {id | some id, checks in main.fact_checks; count([c | some c in checks; c.rev2]) == 0}
-	count(rev3_only) == 7
+	count(rev3_only) == 8
 	count({id | some id in rev3_only; main.partial_coverage[id]}) == 0
 }
 
@@ -351,5 +413,5 @@ test_a_failed_partial_check_still_fails_its_requirement if {
 	r.compliant == false
 	r.requirements["03.01.05"].satisfied == false
 	r.requirements["03.01.05"].coverage == "partial"
-	r.requirements_satisfied_on_partial_facts == 28
+	r.requirements_satisfied_on_partial_facts == 27
 }

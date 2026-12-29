@@ -111,8 +111,9 @@ What the generator does with the sources, so the numbers can be checked against 
   enhancements (NIST's mapping has no row for them). `chain` keeps NIST's statement per row and `meta.chain_sha256`
   covers it. MARS-E 2.0 is superseded by ARC-AMPE 1.0 (compliance date 2026-03-04); CMS states no Rev 5 control
   for a MARS-E row, so the Rev 5 step is NIST's and the entry says so.
-- **CJIS Security Policy (not shipped).** The FBI's site refuses automated downloads, so no map was built; the
-  policy and its requirements companion document have to be downloaded by hand first.
+- **CJIS Security Policy (not shipped).** v6.1 numbers its controls as SP 800-53 Rev 5 does, and `cjis.main` reports
+  those ids. No map has been built; one would have to say that CJIS sets its own values in many controls. The FBI's
+  site refuses automated downloads, so its files have to be downloaded by hand.
 - **CIS Controls v8.1 (not shipped).** The workbook's "License for Use" sheet states CC BY-NC-ND 4.0:
   non-commercial redistribution only, and modified material may not be distributed. An id map extracted from it is
   a derivative, and this repository is Apache-2.0, so the map is not vendored. Download the workbook from CIS

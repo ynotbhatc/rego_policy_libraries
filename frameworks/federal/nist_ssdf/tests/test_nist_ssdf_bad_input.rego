@@ -17,8 +17,7 @@ _bool_paths := {path |
 # Documented in the PS input contract, not deciding a check by their value (see ps_protect_software.rego).
 _supporting := {
 	["source_control", "change_tracking"],
-	["provenance", "artifacts_signed"],
-	["release_management", "provenance_recorded"],
+	["signing", "artifacts_signed"],
 }
 
 _replaced(path, value) := json.patch(ok, [{"op": "replace", "path": path, "value": value}])
@@ -71,14 +70,55 @@ test_false_supporting_fact_does_not_decide if {
 }
 
 test_mistyped_supporting_fact_names_the_problem if {
-	vs := main.all_violations with input as _replaced(["provenance", "artifacts_signed"], "true")
-	vs == ["PS.2.1: Release integrity verification cannot be attested — evidence invalid: input.provenance.artifacts_signed is not a boolean (got string)"]
+	vs := main.all_violations with input as _replaced(["signing", "artifacts_signed"], "true")
+	vs == ["PS.2.1: Release integrity verification cannot be attested — evidence invalid: input.signing.artifacts_signed is not a boolean (got string)"]
 }
 
 # One finding per check: a mistyped supporting fact replaces the check's finding, it does not add a second.
 test_mistyped_supporting_fact_does_not_double_count if {
-	inp := {"source_control": {"change_tracking": "true"}, "provenance": {"artifacts_signed": null}, "release_management": {"provenance_recorded": 1}}
+	inp := {"source_control": {"change_tracking": "true"}, "signing": {"artifacts_signed": null}, "provenance": {"present": 1}}
 	report := main.compliance_report with input as inp
 	report.failing_controls == 42
 	report.passing_controls == 0
+}
+
+# --- the supply-chain contract names (issue #447) ------------------------------------------------------------------
+
+_retired := {
+	"PS.2.1": {"old": ["provenance", "artifacts_signed"], "new": ["signing", "artifacts_signed"]},
+	"PS.3.2": {"old": ["release_management", "provenance_recorded"], "new": ["provenance", "present"]},
+}
+
+# The retired name is a finding whatever its value, with or without the contract name beside it, and never passes.
+test_retired_name_is_evidence_invalid if {
+	every task, names in _retired {
+		every value in [true, false, null, "true"] {
+			with_both := json.patch(ok, [{"op": "add", "path": names.old, "value": value}])
+			only_old := json.patch(with_both, [{"op": "remove", "path": names.new}])
+			every inp in [with_both, only_old] {
+				_rejected(inp)
+				vs := main.all_violations with input as inp
+				count(vs) == 1
+				startswith(vs[0], concat("", [task, ": "]))
+				contains(vs[0], sprintf("evidence invalid: input.%s was renamed input.%s", [concat(".", names.old), concat(".", names.new)]))
+			}
+		}
+	}
+}
+
+# The facts that decide the two tasks fail when they are missing or false.
+test_deciding_facts_of_the_two_tasks_fail_when_missing_or_false if {
+	every path, task in {["provenance", "integrity_verification"]: "PS.2.1", ["release_management", "sbom_generated"]: "PS.3.2", ["provenance", "present"]: "PS.3.2"} {
+		every inp in [json.patch(ok, [{"op": "remove", "path": path}]), _replaced(path, false)] {
+			_rejected(inp)
+			vs := main.all_violations with input as inp
+			startswith(vs[0], concat("", [task, ": "]))
+		}
+	}
+}
+
+test_a_signing_section_that_is_not_an_object_never_passes if {
+	every bad in [null, [], "signed", true] {
+		_rejected(json.patch(ok, [{"op": "replace", "path": "/signing", "value": bad}]))
+	}
 }

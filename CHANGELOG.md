@@ -1093,6 +1093,85 @@ modules from `false` to `true`.
 `lib.missing_hklm` returned `[]` when input had no `registry` key, so HKLM rules read "check failed". They now read
 "evidence missing — registry not collected". The verdict is unchanged (not compliant); for a caller that sends no
 `registry`, counts move from `fail` to `evidence_missing` in `control_results`.
+### Changed — read first: NIST SP 800-171 Rev 3 03.05.03 needs MFA for local access to non-privileged accounts (audit 2026-12-28)
+
+- **New fact:** `input.nist_800_171.identification_authentication.mfa.non_privileged_local_mfa` (boolean). Rev 3
+  03.05.03 is MFA for access to privileged and non-privileged accounts; it was decided by the Rev 2 3.5.3 rule, which
+  leaves out local access to non-privileged accounts. **Callers:** until the fact is sent as `true`, 03.05.03 fails in
+  `nist_800_171.main` and in the 03.05 family report.
+- The requirement's row now reads `coverage: full` (51 full, 28 partial). `controls["03.05.03_multifactor_authentication"]`
+  carries the Rev 3 result; the unchanged Rev 2 rule `multifactor_authentication` is reported as
+  `superseded_rev2_checks["rev2_3.5.3_multifactor_authentication"]`. CMMC 3.5.3 reads its own facts and is unchanged.
+
+### Changed — read first: UK Cyber Essentials assesses Requirements for IT Infrastructure v3.3 (audit 2026-12-28)
+
+- **Changed in v3.3 (April 2026; was v3.2, "Willow"):** cloud services cannot be excluded from scope (`SCP-3`), a partial
+  scope is justified to the assessor (`SCP-4`), and FIDO2 authenticators count as MFA (`UA-3`). No technical control changed.
+- **Required before v3.3 and not modelled until now:** scope boundary (`SCP-1`) and end-user devices (`SCP-2`), user
+  authentication before access to data or services (`SC-7`), removal of special access privileges (`UA-9`). The wording
+  of FW-2, FW-3, FW-4, SC-4, SC-5, SC-6, SU-2, SU-4, UA-1, UA-3, UA-6, UA-7, UA-8, MW-1 and MW-4 now carries every
+  condition of the document (for example: inbound rules approved by an authorised person, code signing for allow lists).
+- **Callers:** 35 requirements (were 29). Attest `SCP-1` to `SCP-4` under `input.cyber_essentials.scope.requirements`,
+  and `SC-7` and `UA-9` in their themes; each is a gap until then. Re-confirm existing attestations against the new
+  wording. The report adds `scope` and `requirements_version`; `themes_evaluated` stays 5. IASME's Danzell question set
+  is not modelled.
+### Changed — read first: CJIS Security Policy v6.1, new control ids and a new input leaf (audit 2026-12-28, M-3)
+
+- `cjis.*` follows CJISSECPOL v6.1 (2026-06-25) instead of the v5.9.x areas: 77 checks under the policy's own ids. MFA is IA-2(1) and IA-2(2); IA-2 is
+  unique identification. The report covers 15 of 20 policy areas and 77 of 314 units; `not_assessed` lists the rest.
+- **Verdict:** `compliant` is false until the whole policy is assessed. `assessed_checks_compliant` is the result for the 77.
+- **Input:** `input.cjis.<area>.controls["<id>"]` replaces `.requirements["<id>"]`. The old leaf is not read, because ids such as `AC-3` changed
+  meaning; areas that still send it are in `legacy_input_areas`. New areas: `assessment_authorization_monitoring`,
+  `system_services_acquisition`, `system_information_integrity`. `formal_audits` is gone (now CA-5 and SA-9).
+- **Report:** `policy_area` is the family (`"AC"`, `"5.20"`), not a number; area names are the policy's. `edition_note` is removed. Findings cite
+  ids such as `IA-2(1)` and `5.20.2`; a parser that expects `XX-0` must accept them. The entry point is unchanged.
+- **Stricter values from v6.1:** 256-bit keys, training before access and annually, weekly audit review, incident reports within one hour, access
+  removed within 24 hours of termination, security updates within 15 to 90 days by severity.
+- **Dropped, no requirement behind them in v6.1:** witnessed destruction of media, incident evidence preservation, periodic reinvestigation (PS-3(b)
+  only recommends it), VoIP, a named contact in agreements, a documented physically secure location, NCIC/III use audits, and the triennial FBI and
+  CSA audits of the agency (permitting an inspection stays, in SA-9).
+- **Old id to v6.1 id** (one old attestation does not prove the new control: re-assess, the v6.1 text asks for more):
+  - IEA: 1 → CA-3, 5.1.1; 2, 3 → SA-9; 4, 6 → 5.1.1, CA-3; 5, 7 → CA-3. SAT: 1, 2, 6 → AT-2; 3, 4 → AT-3; 5 → AT-4; 7 → AT-2(3), AT-3
+  - IR: 1 → IR-8; 2, 8 → IR-4; 3 → IR-6; 4 → IR-5; 5 dropped; 6 → IR-3; 7 → IR-2
+  - AA: 1 → AU-2, AU-12; 2 → AU-3; 3 → AU-11; 4 → AU-6; 5 → AU-9; 6 → AU-8 (no authoritative-source duty); 7 → AU-5
+  - AC: 1 → AC-6; 2 → AC-2; 3 → AC-11; 4 → AC-7; 5 → AC-17, AC-17(1), AC-17(2); 6 → AC-8; 7 → AC-3
+  - IA: 1 → IA-2; 2 → IA-2(1), IA-2(2); 3 → IA-5(1); 4 → IA-5(6); 5 → IA-4; 6 → IA-6; 7 → IA-3
+  - CM: 1, 5 → CM-2; 2 → CM-7; 3 → CM-3; 4 → CM-5; 6 → CM-6; 7 → CM-4. MP: 1 → MP-2; 2 → MP-4; 3 → MP-4, MP-5, SC-28; 4 → MP-5; 5, 6 → MP-6; 7 dropped
+  - PP: 1 dropped; 2 → PE-2; 3, 4, 6 → PE-3; 5 → PE-8; 7 → PE-4. PS: 1, 2, 8 → PS-3; 3 dropped; 4 → PS-7; 5 → PS-4; 6 → PS-5; 7 → PS-8
+  - SC: 1 → SC-8(1), SC-13; 2, 12 → SC-28; 3, 4 → SC-7; 5 → SI-3; 6 → SI-3, SI-8; 7 → 5.20.4.3; 8, 10 → SI-2; 9 → SI-4; 11 dropped
+  - FA: 1, 2, 4 dropped; 3, 6 → SA-9; 5 → CA-5
+  - MD: 1, 3 → 5.20.2; 2 → AC-19(5); 4 → 5.20.1.1, AC-18(3); 5 → 5.20.7.1, 5.20.7.2; 6 → 5.20.7.2.1; 7 → 5.20.4.1, 5.20.4.2; 8 → AC-20
+### Changed — read first: GovRAMP parameters, SSDF fact names, IRS 1075 sections, MARS-E successor (audit 2026-12-28)
+
+- **GovRAMP (#443): stricter, new input.** The parameters GovRAMP's Controls Matrices define are now compared where they
+  state several values, a list or a condition, and the single periods missed before are added: 75 / 94 / 99 bounds at
+  Low / Moderate / High (were 42 / 60 / 60), and lists for IA-2(6), IA-2(8), AU-6(7) and CP-2(3). Nine facts the 800-53
+  module does not read are **required** under `input.govramp_parameters` where the scope selects the control:
+  `audit_record_retention_meets_government_requirements` (AU-11), `authorization_updated_on_significant_change` (CA-6),
+  `security_status_reported_to_sponsoring_body` (CA-7), `full_backup_frequency_days` (CP-9, at most 7),
+  `privileged_user_initial_training_days` (IR-2, 10), `high_risk_`, `moderate_risk_` and `low_risk_remediation_days`
+  (RA-5, 30 / 90 / 180) and `privileged_session_inactivity_seconds` (SC-10, 600; Moderate and High). **Until a caller sends
+  them those controls are `evidence_missing` or `not_attested` and the report is not compliant.** Backups must be daily
+  (CP-9). The report lists the controls with no parameter compared in `govramp_parameters.not_applied`; a
+  control with one compared can have others that are not, and `govramp_parameters_applied` on its row names what was.
+  `scripts/gen_govramp_parameters.py --check` no longer fails on the coverage stamp.
+- **NIST SSDF (#447): input names.** `provenance.artifacts_signed` is now `signing.artifacts_signed`, and
+  `release_management.provenance_recorded` is now `provenance.present`, the names of the supply-chain contract. An input
+  that still carries a retired name gets an `evidence invalid` finding on PS.2.1 or PS.3.2 and does not pass.
+  **Stricter:** PS.3.2 now needs `provenance.present: true` beside the SBOM; it did not decide the task before.
+- **IRS Publication 1075 (#433): section numbers and wording.** `section` on areas and requirements is the section of
+  Rev. 11-2021. Areas: 3 → 2.A, 4 → 2.B, 5 → 2.C, 6 → 2.D, 7 → 2.E, 8 → 2.F, 9 → "3.0 and 4.0", 10 → "1.8 and 4.8". The
+  requirement ids (`RK-1`, ...), which are the input keys, did not change. Six titles are corrected to the text; **re-check
+  an attestation of RA-4 (reinvestigation within five years, the module said ten) and IR-6 (written notice to the taxpayer
+  when disciplinary action is proposed)**; also RK-3, RK-6 (logs kept five years), SS-5 (combinations changed annually) and
+  RP-5 (live-data testing needs approval).
+- **CMS MARS-E 2.0 (#435):** the report gains `superseded_by` (ARC-AMPE 1.0, compliance date 2026-03-04, not modelled).
+- **SAP ABAP baseline:** source commit moved from `cb687307` to `38cc1c76` (2026-12-17). Nothing under `BaselinePolicies/`
+  changed between them, so the 355 checks are the same.
+- **HITRUST wording:** the README, the site generator, `standards.yaml` and the gap document call the module HITRUST-style
+  healthcare checks, not a CSF assessment.
+- **Standards watch:** the drafts IRS Publication 1075 Rev. 12-2026 and NIST SI RMF 2.0 (successor of AI RMF 1.0) are
+  recorded; neither is followed.
 ### Fixed — scheduled secret scan red on test fixtures (audit H-2026-12-28-1)
 
 All 314 gitleaks findings were fixture values or test identifiers, not credentials. `.gitleaks.toml` allows the two

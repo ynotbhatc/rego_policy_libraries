@@ -140,6 +140,10 @@ check.
 | `artifact.signing_identity` | `signing.identity` |
 | `dependencies` as a top-level array | `dependencies.packages` (array) inside the `dependencies` object |
 
+The NIST SSDF module (`frameworks/federal/nist_ssdf`) reads `signing.artifacts_signed` and `provenance.present` under
+these names too (2026-12-29); it reports its own two retired names, `provenance.artifacts_signed` and
+`release_management.provenance_recorded`, the same way.
+
 ## Run
 
 ```bash

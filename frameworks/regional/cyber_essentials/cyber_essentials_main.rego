@@ -1,8 +1,16 @@
 # UK Cyber Essentials — master orchestrator
 #
-# Aggregates the five Cyber Essentials technical control themes (Willow
-# question set, effective April 2025) into one compliance report with a
-# per-theme rollup. Cyber Essentials has no maturity tiers — straight
+# Source: NCSC "Cyber Essentials: Requirements for IT Infrastructure v3.3 (April 2026)",
+#   https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf
+#   sha256 e5a857de99cba9e1c0e3d2c9ac5d626edf7215e1c5b906fc18b4ef1a34684923, retrieved 2026-12-29.
+# 35 requirements: 31 in the five technical control themes (section E) and 4 on scope (section D). v3.3 changed no
+# technical control from v3.2; it tightened scope (cloud services cannot be excluded) and the definitions.
+# Backing up data (section C) is a recommendation in the document, "not a technical requirement", and is not checked.
+# IASME's question set for this version (Danzell, which follows Willow) is not modelled: neither its question
+# numbers nor its automatic-fail marking are reported here.
+#
+# Aggregates the five technical control themes and the scope requirements
+# into one compliance report with a per-theme rollup. Cyber Essentials has no maturity tiers — straight
 # fail-closed requirement pass/fail. Cyber Essentials Plus verifies the same
 # controls by independent technical audit; this module models the control
 # requirements, not the certification route. Fail-closed: an unattested
@@ -32,6 +40,7 @@ import rego.v1
 
 import data.cyber_essentials.firewalls
 import data.cyber_essentials.malware_protection
+import data.cyber_essentials.scope
 import data.cyber_essentials.secure_configuration
 import data.cyber_essentials.security_update_management
 import data.cyber_essentials.user_access_control
@@ -45,7 +54,8 @@ theme_reports := [
 	malware_protection.compliance_report,
 ]
 
-all_violations := [v | some r in theme_reports; some v in r.violations]
+# Scope is a precondition of the assessment, not a sixth theme: it is counted and reported beside the themes.
+all_violations := [v | some r in array.concat([scope.compliance_report], theme_reports); some v in r.violations]
 
 # Attestation object for a theme, defaulted to {} so the report is robust to
 # entirely-absent input (the standard bare `opa eval` verify command) and to
@@ -59,6 +69,7 @@ _attest(theme) := req if {
 }
 
 _specs := [
+	{"key": "scope", "req": scope.requirements},
 	{"key": "firewalls", "req": firewalls.requirements},
 	{"key": "secure_configuration", "req": secure_configuration.requirements},
 	{"key": "security_update_management", "req": security_update_management.requirements},
@@ -66,10 +77,10 @@ _specs := [
 	{"key": "malware_protection", "req": malware_protection.requirements},
 ]
 
-# id -> {theme, met}. Requirement ids are unique across themes (distinct prefixes).
-_all[id] := {"theme": m.theme, "met": object.get(_attest(spec.key), id, false) == true} if {
+# id -> {area, met}. Requirement ids are unique across areas (distinct prefixes).
+_all[id] := {"area": spec.key, "met": object.get(_attest(spec.key), id, false) == true} if {
 	some spec in _specs
-	some id, m in spec.req
+	some id, _ in spec.req
 }
 
 total_requirements := count(_all)
@@ -92,8 +103,9 @@ default compliant := false
 compliant if count(all_violations) == 0
 
 compliance_report := {
-	"framework": "UK Cyber Essentials (Willow question set, April 2025)",
-	"reference": "NCSC Cyber Essentials Requirements for IT infrastructure",
+	"framework": "UK Cyber Essentials (Requirements for IT Infrastructure v3.3, April 2026)",
+	"reference": "NCSC Cyber Essentials: Requirements for IT Infrastructure v3.3 (April 2026)",
+	"requirements_version": "3.3",
 	"themes_evaluated": count(theme_reports),
 	"total_requirements": total_requirements,
 	"total_controls": total_requirements, # same number under the name every consumer reads (#324)
@@ -101,6 +113,11 @@ compliance_report := {
 	"failed_controls": total_requirements - requirements_met,
 	"passed_controls": requirements_met,
 	"control_themes": control_themes,
+	"scope": {
+		"requirements": scope.compliance_report.requirements_evaluated,
+		"gaps": scope.compliance_report.violation_count,
+		"compliant": scope.compliance_report.compliant,
+	},
 	"violations": all_violations,
 	"violation_count": count(all_violations),
 	"compliant": compliant,

@@ -11850,6 +11850,39 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cms_mars_e-superseded_by",
+      "title": "Implemented by a Rego rule in frameworks/privacy/cms_mars_e/cms_mars_e_main.rego (package cms_mars_e.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "superseded_by"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "superseded_by"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cms_mars_e.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c3b1114f-2c3d-5397-84e6-85fe2a551d36",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cms_mars_e-superseded_by_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/privacy/cms_mars_e/cms_mars_e_main.rego (package cms_mars_e.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
      }
     ]
    }

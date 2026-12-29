@@ -28,7 +28,7 @@ test_cis_v8_counts if {
 }
 
 # ---- CJIS ----
-cjis_all := {"cjis": {s.key: {"requirements": {id: true | some id, _ in s.req}} | some s in data.cjis.main._specs}}
+cjis_all := {"cjis": {s.key: {"controls": {id: true | some id, _ in s.req}} | some s in data.cjis.main._specs}}
 
 test_cjis_counts if {
 	t := count(data.cjis.main._all)
@@ -41,9 +41,13 @@ test_cjis_counts if {
 	p.failed_controls == 0
 	p.passed_controls == t
 	p.total_controls == t
-	p.compliant == true
 
-	part := object.union(cjis_all, {"cjis": {"access_control": {"requirements": {"AC-1": false, "AC-2": "true"}}}})
+	# v6.1 is assessed in part, so the verdict on the policy stays false
+	p.assessed_checks_compliant == true
+	p.assessed_controls < p.standard_total
+	p.compliant == false
+
+	part := object.union(cjis_all, {"cjis": {"access_control": {"controls": {"AC-2": false, "AC-3": "true"}}}})
 	r := data.cjis.main.compliance_report with input as part
 	r.failed_controls == 2
 	r.passed_controls == t - 2

@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "78120a73-e035-5ad6-8f5a-a4f638182ad5",
   "metadata": {
-   "title": "Rego Policy Libraries — irs_1075 (IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9))",
+   "title": "Rego Policy Libraries — irs_1075 (IRS Publication 1075 (Rev. 11-2021) — Computer System Security (sections 3.0 and 4.0 of the publication))",
    "last-modified": "2026-12-16T00:00:00Z",
    "version": "2.8.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "irs_1075-computer_security",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (sections 3.0 and 4.0 of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -532,7 +532,7 @@
    {
     "id": "irs_1075-disposal",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (library area 8; section 2.F of the publication)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (section 2.F of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -787,7 +787,7 @@
    {
     "id": "irs_1075-incident_response",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (library area 10)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (sections 1.8 and 4.8 of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -973,7 +973,7 @@
      },
      {
       "id": "irs_1075-IR-6",
-      "title": "Taxpayer notification is coordinated with the IRS and TIGTA before the agency notifies affected individuals",
+      "title": "Taxpayers whose FTI was subject to unauthorized access or disclosure are notified in writing when disciplinary or adverse action is proposed, and the Office of Safeguards is told when the notice is ma",
       "props": [
        {
         "name": "label",
@@ -999,7 +999,7 @@
        {
         "id": "irs_1075-IR-6_stmt",
         "name": "statement",
-        "prose": "Taxpayer notification is coordinated with the IRS and TIGTA before the agency notifies affected individuals"
+        "prose": "Taxpayers whose FTI was subject to unauthorized access or disclosure are notified in writing when disciplinary or adverse action is proposed, and the Office of Safeguards is told when the notice is made"
        }
       ],
       "class": "compliance"
@@ -1099,7 +1099,7 @@
    {
     "id": "irs_1075-other_safeguards",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (library area 6; section 2.D of the publication)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (section 2.D of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -1354,7 +1354,7 @@
    {
     "id": "irs_1075-recordkeeping",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (library area 3)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (section 2.A of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -1441,7 +1441,7 @@
      },
      {
       "id": "irs_1075-RK-3",
-      "title": "Disclosures of FTI to authorized recipients are logged with date, recipient, and purpose",
+      "title": "Disclosures of FTI outside the agency are logged with the recipient, what was disclosed, why, and when",
       "props": [
        {
         "name": "label",
@@ -1467,7 +1467,7 @@
        {
         "id": "irs_1075-RK-3_stmt",
         "name": "statement",
-        "prose": "Disclosures of FTI to authorized recipients are logged with date, recipient, and purpose"
+        "prose": "Disclosures of FTI outside the agency are logged with the recipient, what was disclosed, why, and when"
        }
       ],
       "class": "compliance"
@@ -1540,7 +1540,7 @@
      },
      {
       "id": "irs_1075-RK-6",
-      "title": "Recordkeeping logs are retained and available for IRS Office of Safeguards review",
+      "title": "Recordkeeping logs are kept for at least five (5) years and are available for IRS Office of Safeguards review",
       "props": [
        {
         "name": "label",
@@ -1566,7 +1566,7 @@
        {
         "id": "irs_1075-RK-6_stmt",
         "name": "statement",
-        "prose": "Recordkeeping logs are retained and available for IRS Office of Safeguards review"
+        "prose": "Recordkeeping logs are kept for at least five (5) years and are available for IRS Office of Safeguards review"
        }
       ],
       "class": "compliance"
@@ -1609,7 +1609,7 @@
    {
     "id": "irs_1075-reporting",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (library area 7; section 2.E of the publication)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (section 2.E of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -1762,7 +1762,7 @@
      },
      {
       "id": "irs_1075-RP-5",
-      "title": "The Office of Safeguards is notified at least 45 days before FTI is used in live-data testing",
+      "title": "The Office of Safeguards is notified at least 45 days before FTI is used in live-data testing, and approves the request",
       "props": [
        {
         "name": "label",
@@ -1788,7 +1788,7 @@
        {
         "id": "irs_1075-RP-5_stmt",
         "name": "statement",
-        "prose": "The Office of Safeguards is notified at least 45 days before FTI is used in live-data testing"
+        "prose": "The Office of Safeguards is notified at least 45 days before FTI is used in live-data testing, and approves the request"
        }
       ],
       "class": "compliance"
@@ -1864,7 +1864,7 @@
    {
     "id": "irs_1075-restricting_access",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Restricting Access (library area 5; section 2.C of the publication)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Restricting Access (section 2.C of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -1984,7 +1984,7 @@
      },
      {
       "id": "irs_1075-RA-4",
-      "title": "Background reinvestigations are conducted at least every 10 years for personnel with FTI access",
+      "title": "Background reinvestigations are conducted within five (5) years of the previous investigation for personnel with FTI access",
       "props": [
        {
         "name": "label",
@@ -2010,7 +2010,7 @@
        {
         "id": "irs_1075-RA-4_stmt",
         "name": "statement",
-        "prose": "Background reinvestigations are conducted at least every 10 years for personnel with FTI access"
+        "prose": "Background reinvestigations are conducted within five (5) years of the previous investigation for personnel with FTI access"
        }
       ],
       "class": "compliance"
@@ -2152,7 +2152,7 @@
    {
     "id": "irs_1075-secure_storage",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Secure Storage (library area 4; section 2.B of the publication)",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Secure Storage (section 2.B of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -2305,7 +2305,7 @@
      },
      {
       "id": "irs_1075-SS-5",
-      "title": "Access devices (keys, combinations, badges) for FTI areas are controlled and updated when personnel change",
+      "title": "Access devices (keys, combinations, badges) for FTI areas are controlled; combinations are changed annually and when personnel who know them leave or transfer",
       "props": [
        {
         "name": "label",
@@ -2331,7 +2331,7 @@
        {
         "id": "irs_1075-SS-5_stmt",
         "name": "statement",
-        "prose": "Access devices (keys, combinations, badges) for FTI areas are controlled and updated when personnel change"
+        "prose": "Access devices (keys, combinations, badges) for FTI areas are controlled; combinations are changed annually and when personnel who know them leave or transfer"
        }
       ],
       "class": "compliance"
@@ -2442,7 +2442,7 @@
    "resources": [
     {
      "uuid": "1b8533fb-05be-5649-b8c7-66d584c3ed90",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (sections 3.0 and 4.0 of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2459,7 +2459,7 @@
     },
     {
      "uuid": "68f08845-361d-5e2a-adc6-07bd66e8420b",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (library area 8; section 2.F of the publication)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (section 2.F of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2476,7 +2476,7 @@
     },
     {
      "uuid": "5f467740-8d86-5330-9fdf-1ae90e3e664c",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (library area 10)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (sections 1.8 and 4.8 of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2510,7 +2510,7 @@
     },
     {
      "uuid": "24998f76-1f3c-59f9-a71e-8813def34187",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (library area 6; section 2.D of the publication)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (section 2.D of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2527,7 +2527,7 @@
     },
     {
      "uuid": "4689151c-66e5-5848-8083-fcde7c50507c",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (library area 3)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (section 2.A of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2544,7 +2544,7 @@
     },
     {
      "uuid": "4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (library area 7; section 2.E of the publication)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (section 2.E of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2561,7 +2561,7 @@
     },
     {
      "uuid": "d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Restricting Access (library area 5; section 2.C of the publication)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Restricting Access (section 2.C of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2578,7 +2578,7 @@
     },
     {
      "uuid": "204a03ef-3c90-54e6-a4d5-36d9fd90d694",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Secure Storage (library area 4; section 2.B of the publication)",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Secure Storage (section 2.B of the publication)",
      "props": [
       {
        "name": "rego-package",
