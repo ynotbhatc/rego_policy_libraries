@@ -493,15 +493,16 @@ _met["data_minimisation"] := data_minimisation
 
 _met["processor_agreements"] := processor_agreements
 
-_missing_titles := {finding.control: finding.title | some finding in evidence_missing}
+# a check with a finding under evidence_missing takes that finding's article and title, so the two agree
+_missing := {finding.control: finding | some finding in evidence_missing}
 
 violations := [violation |
 	some name in sort(object.keys(_articles))
 	not _met[name]
 	violation := {
 		"control": name,
-		"article": _articles[name],
-		"title": object.get(_missing_titles, name, sprintf("GDPR %v (%v): requirement not met", [_articles[name], name])),
+		"article": object.get(_missing, [name, "article"], _articles[name]),
+		"title": object.get(_missing, [name, "title"], sprintf("GDPR %v (%v): requirement not met", [_articles[name], name])),
 	}
 ]
 

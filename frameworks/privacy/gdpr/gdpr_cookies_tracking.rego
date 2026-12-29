@@ -491,7 +491,7 @@ _articles := {
 	"tracking_pixels_compliant": "ePrivacy Art. 5(3)",
 	"cmp_implementation": "Art. 7",
 	"consent_records": "Art. 7(1)",
-	"email_marketing_consent": "Art. 6-7",
+	"email_marketing_consent": "ePrivacy Art. 13",
 	"automated_decision_making": "Art. 22",
 	"behavioural_advertising": "Art. 6-7",
 	"childrens_data": "Art. 8",
@@ -530,15 +530,16 @@ _met["childrens_data"] := childrens_data
 
 _met["organization_parameters"] if not _op_block_not_object
 
-_missing_titles := {finding.control: finding.title | some finding in evidence_missing}
+# a check with a finding under evidence_missing takes that finding's article and title, so the two agree
+_missing := {finding.control: finding | some finding in evidence_missing}
 
 violations := [violation |
 	some name in sort(object.keys(_articles))
 	not _met[name]
 	violation := {
 		"control": name,
-		"article": _articles[name],
-		"title": object.get(_missing_titles, name, sprintf("GDPR %v (%v): requirement not met", [_articles[name], name])),
+		"article": object.get(_missing, [name, "article"], _articles[name]),
+		"title": object.get(_missing, [name, "title"], sprintf("GDPR %v (%v): requirement not met", [_articles[name], name])),
 	}
 ]
 

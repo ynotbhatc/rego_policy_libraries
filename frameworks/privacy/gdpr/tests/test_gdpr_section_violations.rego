@@ -80,3 +80,11 @@ test_one_failing_check_data_transfers if {
 	r := data_transfers.compliance_report with input as facts
 	_ids(r.violations) == {"transfer_inventory"}
 }
+
+test_unstated_fact_violation_takes_the_finding_article if {
+	r := compliance.compliance_report with input as {}
+	some v in r.violations
+	v.control == "dpo_requirements"
+	v.article == "Art. 37"
+	contains(v.title, "Art. 37")
+}
