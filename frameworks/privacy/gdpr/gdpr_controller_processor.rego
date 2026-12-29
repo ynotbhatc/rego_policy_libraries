@@ -11,9 +11,9 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package gdpr.controller_processor
 
 import rego.v1
@@ -294,3 +294,6 @@ report := {
 	"applicability": applicability,
 	"evidence_missing": evidence_missing,
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

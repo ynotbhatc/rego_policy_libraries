@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.8.0
 package digital_sovereignty.software_sovereignty
@@ -584,6 +584,9 @@ report := {
 	"violations": violations,
 	"violation_count": count(violations),
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report
 
 # Defaults for control rules — ensure report never collapses to {} on absent facts
 default all_artifacts_signed := false

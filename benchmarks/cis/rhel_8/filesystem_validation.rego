@@ -11,9 +11,9 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_rhel8.filesystem
 
 # CIS Red Hat Enterprise Linux 8 Benchmark v4.0.0, Section 1.1: Filesystem.
@@ -40,6 +40,9 @@ report := {
 	"compliance_summary": {"overall_compliant": compliant, "controls_evaluated": count(controls)},
 	"collection_timestamp": collection_timestamp,
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report
 
 # null when it was not sent, and when there is no input document at all: the report stays defined
 default collection_timestamp := null

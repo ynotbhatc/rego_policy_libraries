@@ -1019,6 +1019,17 @@ Found while writing a passing test input for every framework that had none. Each
   with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
   third, which leaves room under the limit on a shared runner.
 
+### Added — `compliance_report` on the modules that answered only at `report` (audit 2026-12-28, L-1)
+
+- 115 section and framework modules (CIS Amazon Linux 2023, Debian 11, RHEL 8 / 9, Rocky Linux 8 / 9, Ubuntu 20.04;
+  GDPR and HIPAA sections; Digital Sovereignty sections; `nerc_cip_main`) now export `compliance_report`. It is the
+  value of `report`, which stays; nothing a caller reads today changes. `nerc_cip_main.compliance_report` also
+  carries `compliant` and `violations`, which its `report` does not have. Their coverage stamps now read
+  `entrypoint: compliance_report`.
+- Not aliased: `crosswalk.editorial` and `crosswalk.pqc_readiness` (advisory data, no verdict) and
+  `git_audit.playbook_documentation`.
+- Object-only smoke tests (L-9) now assert the verdict or the helper values they cover.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
