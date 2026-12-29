@@ -1,7 +1,7 @@
 # Assurance: how this library is checked
 
-**Version:** v1.1
-**Date:** 2026-12-20
+**Version:** v1.2
+**Date:** 2026-12-29
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 This page is for someone deciding whether to rely on the library. It lists the gates every change passes, the
@@ -14,12 +14,12 @@ offers in place of a name is evidence that can be checked.
 ## What runs on every change
 
 A pull request merges only when the required check **Check and Test Rego Policies** is green. On a pull request it
-runs on the newest pinned OPA (1.23.2); after every merge it runs again on main with the oldest supported one (1.10.0)
+runs on the newest pinned OPA (1.23.3); after every merge it runs again on main with the oldest supported one (1.10.0)
 as well. A weekly job runs the newest OPA release.
 
 | Gate | What it proves | Reproduce |
 |---|---|---|
-| Unit tests | 63,823 tests pass (main at `1acde08c`, 2026-12-19, OPA 1.10.0 and 1.23.2) | `opa test . --ignore .github --ignore converters` |
+| Unit tests | Every test in the tree passes, and the build fails if the number discovered drops below the floor (`MIN_TESTS` in `.github/workflows/opa-test.yml`). The current number is printed by each [run](https://github.com/ynotbhatc/rego_policy_libraries/actions/workflows/opa-test.yml) | `opa test . --ignore .github --ignore converters` |
 | Strict compile on two OPA versions | Every module compiles, including on its own with no other package loaded | `make lint`, `make check-per-file-load` |
 | Bad-input harness | About 70,000 generated cases: a fact that is missing, null, wrongly typed or a string where a boolean is expected never produces a pass | `make check-bad-input` |
 | Empty input | Every framework entrypoint reports `compliant: false` with a `FAIL-CLOSED` reason when given no facts | `make check-no-data` |

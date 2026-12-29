@@ -537,7 +537,7 @@ class RedShardTest(unittest.TestCase):
         for event, old in (("pull_request", False), ("push", False), ("schedule", True)):
             legs = {(o, p) for o in choose(m["opa"], event) for p in m["part"]} - {
                 (x["opa"], x["part"]) for x in choose(m["exclude"], event)}
-            self.assertLessEqual({("1.23.2", s) for s in shards}, legs, event)
+            self.assertLessEqual({("1.23.3", s) for s in shards}, legs, event)
             self.assertEqual({p for o, p in legs if o == "1.10.0" and p.startswith("harness")}, shards if old else set(), event)
 
 

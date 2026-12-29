@@ -4,7 +4,7 @@ Ready-to-run compliance checks for [Open Policy Agent](https://www.openpolicyage
 
 It covers the benchmarks and regulations most teams are asked about: CIS Benchmarks and DISA STIGs for Linux, Windows, cloud, containers, databases and network gear; NIST, ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR, NERC CIP, IEC 62443, FedRAMP, CMMC, the EU AI Act, and regional rules from the UK, EU, India, Japan, Singapore, Malaysia, Hong Kong and Australia. The full list is in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md).
 
-**1,254 Rego policies** (3,673 including tests) holding **34,875 control-level checks** across 239 framework catalogs. CI recounts these numbers on every merge and fails if this line drifts. The check count is a per-file measure, not a count of distinct requirements in the standards: [what it is and is not](docs/COMPARISON.md#what-the-count-is-and-is-not). How that compares with other open libraries: [docs/COMPARISON.md](docs/COMPARISON.md). Most frameworks have not yet been run against real systems. [COVERAGE.md](COVERAGE.md) gives each one a label (validated, partial or experimental) and lists the policy files that still have no unit tests; treat the results of an experimental framework as unverified.
+**1,254 Rego policies** (3,673 including tests) holding **34,875 control-level checks** across 239 framework catalogs. CI recounts these numbers on every merge and fails if this line drifts. The check count is a per-file measure, not a count of distinct requirements in the standards: [what it is and is not](docs/COMPARISON.md#what-the-count-is-and-is-not). How that compares with other open libraries: [docs/COMPARISON.md](docs/COMPARISON.md), and why the framework counts on this page and the site differ: [what each count means](docs/GLOSSARY_COUNTS.md). Most frameworks have not yet been run against real systems. [COVERAGE.md](COVERAGE.md) gives each one a label (validated, partial or experimental) and lists the policy files that still have no unit tests; treat the results of an experimental framework as unverified.
 
 [![control-level checks](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fynotbhatc%2Frego_policy_libraries%2Fmain%2Fdocs%2Fmetrics.json)](docs/COMPARISON.md)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -146,7 +146,7 @@ What is measured, which modules use it today and which do not yet: [docs/SPINE.m
 | **Crosswalks** | 4 | The [compliance spine](docs/SPINE.md): STIG ↔ NIST 800-53 and framework-to-framework maps |
 | **Threat Detection** | 2 | Cryptocurrency miner indicators |
 
-Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md). The directory layout and ways to load it: [docs/TAXONOMY.md](docs/TAXONOMY.md). Which version of each standard is implemented and when it is next expected to change: [STANDARDS_UPDATE_REGISTRY.md](STANDARDS_UPDATE_REGISTRY.md).
+All documentation is indexed in [docs/README.md](docs/README.md). Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md). The directory layout and ways to load it: [docs/TAXONOMY.md](docs/TAXONOMY.md). Which version of each standard is implemented and when it is next expected to change: [STANDARDS_UPDATE_REGISTRY.md](STANDARDS_UPDATE_REGISTRY.md).
 
 ## Find your way in
 
@@ -171,7 +171,7 @@ The evaluation output and the policy source generate the artefacts an authorisat
 
 ## Requirements
 
-- Open Policy Agent or Enterprise OPA. Tested in CI on OPA 1.10.0 (oldest supported) and 1.23.2 (newest) on every merge to main, plus a weekly run on the newest OPA release; the published bundle is built with 1.23.2 and loads on 1.10.0. Other Rego engines are not supported ([docs/ENGINE_COMPATIBILITY.md](docs/ENGINE_COMPATIBILITY.md)).
+- Open Policy Agent or Enterprise OPA. Tested in CI on OPA 1.10.0 (oldest supported) and 1.23.3 (newest) on every merge to main, plus a weekly run on the newest OPA release; the published bundle is built with 1.23.2 and loads on 1.10.0. Other Rego engines are not supported ([docs/ENGINE_COMPATIBILITY.md](docs/ENGINE_COMPATIBILITY.md)).
 - Nothing else. Policies use `import rego.v1` and standard built-ins only.
 
 ## Who uses it

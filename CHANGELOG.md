@@ -1019,6 +1019,15 @@ Found while writing a passing test input for every framework that had none. Each
   with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
   third, which leaves room under the limit on a shared runner.
 
+### Changed — CI on OPA 1.23.3, documentation and published counts (audit 2026-12-28)
+
+- CI, the GHCR bundle build, the exports check and `make dev` move from OPA 1.23.2 to 1.23.3 (security release).
+  1.10.0 stays the oldest supported version. The release-asset build (`converters.yml`) is still on 1.23.2.
+- The site and `llms.txt` name their units: the homepage "230 Standards" figure is "Policy directories", and the
+  largest-library and comparison pages quote framework catalogs where they quoted the number of standard pages.
+  New [docs/GLOSSARY_COUNTS.md](docs/GLOSSARY_COUNTS.md) and [docs/README.md](docs/README.md).
+- Every site page carries a "Last updated" date that the site build sets when the page content changes.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The

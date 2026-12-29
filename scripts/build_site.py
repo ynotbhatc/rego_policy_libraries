@@ -25,6 +25,9 @@ import sys
 from collections import defaultdict
 from datetime import date
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from site_stamp import write_page
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://ynotbhatc.github.io/rego_policy_libraries"
 REPO = "https://github.com/ynotbhatc/rego_policy_libraries/blob/main"
@@ -336,7 +339,7 @@ first contribution — each is small, self-contained, and either passes
 <li><a href="https://www.openpolicyagent.org/">Open Policy Agent</a></li>
 </ul>
 """
-        (OUTDIR / f"{s}.html").write_text(page(title, desc, canonical, body, css))
+        write_page(OUTDIR / f"{s}.html", page(title, desc, canonical, body, css))
         built.append((s, name, len(files), badge))
         modified[canonical] = lastmod(key)
 
@@ -345,7 +348,7 @@ first contribution — each is small, self-contained, and either passes
     checks, files_n = fig["checks"], fig["files"]
     landing_title = "The Largest Open Policy Library: " + checks + " Executable Compliance Checks in OPA Rego"
     landing_desc = ("The largest open library of executable compliance policy anyone can verify: " + checks +
-                    " control-level checks across " + str(len(built)) + " standards (CIS, DISA STIG, NIST, ISO 27001, SOC 2, "
+                    " control-level checks across " + fig["catalogs"] + " framework catalogs (CIS, DISA STIG, NIST, ISO 27001, SOC 2, "
                     "PCI DSS, HIPAA, GDPR, CCPA, EU AI Act, NERC-CIP, MAS, APRA, HKMA, DPDP) in OPA Rego, Apache 2.0, "
                     "with the broadest regulatory coverage of any machine-readable policy library, open or closed.")
     jsonld = json.dumps({
@@ -365,7 +368,7 @@ first contribution — each is small, self-contained, and either passes
     landing_body = f"""<h1>{html.escape(landing_title)}</h1>
 <p><strong>{html.escape(landing_desc)}</strong></p>
 <h2>How big, measured</h2>
-<p>{checks} control-level checks and {files_n} policy files at the current release, counted by
+<p>{checks} control-level checks and {files_n} policy files on the main branch, counted by
 <code>make count</code> and re-verified by CI on every merge. Compared on 2026-10-12 against every public library we
 could find &mdash; Azure Policy built-ins (5,130 definitions), ComplianceAsCode (2,574 rules), KICS (1,813),
 Prowler (1,625), the Secure Controls Framework (1,534 catalogue controls, not executable) &mdash; this is the
@@ -378,14 +381,14 @@ probably larger per-setting. We claim what can be checked.</p>
 <h2>Start here</h2>
 <ul>
 <li><a href="https://github.com/ynotbhatc/rego_policy_libraries">The repository</a> (Apache 2.0, Rego v1)</li>
-<li><a href="{SITE}/standard/">{len(built)} standards, one page each</a></li>
+<li><a href="{SITE}/standard/">{len(built)} pages, one per policy directory with {MIN_POLICIES} or more policy files</a> (a page is not the same unit as a framework catalog: <a href="{REPO}/docs/GLOSSARY_COUNTS.md">what each count means</a>)</li>
 <li><a href="https://github.com/ynotbhatc/rego_policy_libraries/tree/main/converters">Converters: WASM, bundles, OSCAL, SARIF, OCSF, Ansible, SCAP and more</a></li>
 </ul>
 <script type="application/ld+json">
 {jsonld}
 </script>
 """
-    (ROOT / "largest-policy-library.html").write_text(page(landing_title, landing_desc, f"{SITE}/largest-policy-library.html", landing_body, css))
+    write_page(ROOT / "largest-policy-library.html", page(landing_title, landing_desc, f"{SITE}/largest-policy-library.html", landing_body, css))
 
     # one page per library people compare us with — each answers "<X> alternative" / "<X> vs" directly
     COMPETITORS = [
@@ -416,13 +419,13 @@ probably larger per-setting. We claim what can be checked.</p>
     compare_dir.mkdir(exist_ok=True)
     for cslug, cname, csize, cscope, clang, cnote in COMPETITORS:
         ctitle = f"{cname} vs Rego Policy Libraries — size, scope and whether it is an alternative"
-        cdesc = (f"{cname}: {csize}, {cscope}. Rego Policy Libraries: {checks} control-level checks across {len(built)} standards "
+        cdesc = (f"{cname}: {csize}, {cscope}. Rego Policy Libraries: {checks} control-level checks across {fig['catalogs']} framework catalogs "
                  f"in OPA Rego, covering hosts, cloud, SaaS, Kubernetes, IaC, AI governance and regulators on four continents. "
                  f"Measured side by side, with the counting method and what each one does not do.")
         cbody = f"""<h1>{html.escape(cname)} vs Rego Policy Libraries</h1>
 <table><tr><th></th><th>{html.escape(cname)}</th><th>Rego Policy Libraries</th></tr>
 <tr><td>Size</td><td>{html.escape(csize)}</td><td>{checks} control-level checks, {files_n} policy files</td></tr>
-<tr><td>Scope</td><td>{html.escape(cscope)}</td><td>hosts (CIS, STIG), cloud, SaaS, Kubernetes, IaC, AI governance, {len(built)} regulatory and management standards</td></tr>
+<tr><td>Scope</td><td>{html.escape(cscope)}</td><td>hosts (CIS, STIG), cloud, SaaS, Kubernetes, IaC, AI governance, {fig['catalogs']} framework catalogs</td></tr>
 <tr><td>Language</td><td>{html.escape(clang)}</td><td>OPA Rego v1, Apache 2.0</td></tr></table>
 <p>{html.escape(cnote)}</p>
 <p>Counts were taken from each project's public repository on 2026-10-12; ours is <code>make count</code>, re-verified by CI.
@@ -430,13 +433,13 @@ Method and the full table: <a href="https://github.com/ynotbhatc/rego_policy_lib
 Is one a replacement for the other? Usually not: {html.escape(cname)} is {html.escape(cscope)}; this library is the layer that evaluates every framework a regulator or auditor names, and runs inside the same OPA, Conftest, Gatekeeper and Kubewarden that the others plug into.</p>
 <p><a href="{SITE}/largest-policy-library.html">How big the library is, measured</a> &middot; <a href="https://github.com/ynotbhatc/rego_policy_libraries">The repository</a></p>
 """
-        (compare_dir / f"{cslug}.html").write_text(page(ctitle, cdesc, f"{SITE}/compare/{cslug}.html", cbody, css))
+        write_page(compare_dir / f"{cslug}.html", page(ctitle, cdesc, f"{SITE}/compare/{cslug}.html", cbody, css))
     compare_urls = [f"{SITE}/compare/{c[0]}.html" for c in COMPETITORS]
 
     # the coverage-label legend: what validated, partial and experimental mean, and every key's label
     counts = {x: sum(r[2] == x for r in label_rows) for x in LABEL_TEXT}
     ltitle = "Coverage Labels: Validated, Partial, Experimental"
-    ldesc = (f"How far each of the {len(label_rows)} frameworks in the Rego Policy Libraries has been validated: "
+    ldesc = (f"How far each of the {len(label_rows)} framework keys in the Rego Policy Libraries has been validated: "
              f"{counts['validated']} validated, {counts['partial']} partial, {counts['experimental']} experimental.")
     defs = "\n".join(f"<li>{label_badge([('', '', x, '')])} {html.escape(t)}</li>" for x, t in LABEL_TEXT.items())
     lbody = f"""<h1>{html.escape(ltitle)}</h1>
@@ -448,13 +451,13 @@ Is one a replacement for the other? Usually not: {html.escape(cname)} is {html.e
 {label_table(label_rows, page_for)}
 <p><a href="{SITE}/">All standards</a> &middot; <a href="{REPO}/COVERAGE.md">COVERAGE.md</a> (the same labels, with test coverage)</p>
 """
-    (ROOT / LABEL_PAGE).write_text(page(ltitle, ldesc, f"{SITE}/{LABEL_PAGE}", lbody, css))
+    write_page(ROOT / LABEL_PAGE, page(ltitle, ldesc, f"{SITE}/{LABEL_PAGE}", lbody, css))
     modified[f"{SITE}/{LABEL_PAGE}"] = lastmod("scripts/coverage_labels.json", "scripts/build_site.py")
 
     # the search page: docs/lookup.json (scripts/policy_lookup.py build) rendered as a search box and a table
     import gen_find_page
     ftitle, fdesc, fbody, fcss = gen_find_page.build(SITE, REPO)
-    (ROOT / gen_find_page.PAGE).write_text(page(ftitle, fdesc, f"{SITE}/{gen_find_page.PAGE}", f'<div class="wrap">\n{fbody}</div>', css + fcss))
+    write_page(ROOT / gen_find_page.PAGE, page(ftitle, fdesc, f"{SITE}/{gen_find_page.PAGE}", f'<div class="wrap">\n{fbody}</div>', css + fcss))
     modified[f"{SITE}/{gen_find_page.PAGE}"] = lastmod("docs/lookup.json", "scripts/gen_find_page.py")
 
     # sitemap
@@ -480,7 +483,7 @@ Is one a replacement for the other? Usually not: {html.escape(cname)} is {html.e
     scope = f"{checks} control-level checks in {files_n} policy files"
     if catalogs:
         scope += f", mapped to {catalogs} framework catalogs"
-    version_line = f"release {fig['version']}" if fig["version"] else "the current release"
+    tagged = f" (last tagged release: {fig['version']})" if fig["version"] else ""
     paged_files = sum(c for _, _, c, _ in built)
     standards = "\n".join(f"- [{n}]({SITE}/standard/{s}.html): {c} policy files"
                           for s, n, c, _ in sorted(built, key=lambda x: x[1]))
@@ -527,8 +530,9 @@ each named in `violations`. Drop `-i examples/rhel9/facts.json` and every contro
   (a list of strings, each starting with the control id). Most frameworks add `passed_controls`,
   `compliance_percentage` and per-section results.
 - Missing evidence fails: a control whose facts were not collected reports "evidence missing"; it never passes by default.
-- Size at {version_line}: {scope}.
-- Release bundle (OCI, built with OPA 1.23.2, loads on 1.10.0): `ghcr.io/ynotbhatc/rego_policy_libraries:<version>`, for example
+- Size of the current main branch{tagged}: {scope}.
+- Release bundle (OCI): `ghcr.io/ynotbhatc/rego_policy_libraries:<version>`. Release 2.8.0 was built with OPA 1.23.2 and
+  loads on 1.10.0; `latest` is built from main with the OPA version pinned in `publish-ghcr.yml`. For example
   `oras pull ghcr.io/ynotbhatc/rego_policy_libraries:latest`, then `opa run --server --bundle bundle.tar.gz`.
 
 ## Standards
@@ -536,6 +540,7 @@ each named in `violations`. Drop `-i examples/rhel9/facts.json` and every contro
 One page per standard directory that holds at least {MIN_POLICIES} policy files: {len(built)} pages covering {paged_files:,} of the
 {files_n} policy files. The other {int(files_n.replace(",", "")) - paged_files:,} files sit in smaller directories and in `crosswalk/`; the
 [homepage catalog]({SITE}/) lists every directory, and its sections add up to {files_n}.
+Pages, framework catalogs and framework keys are different units: [what each count means]({REPO}/docs/GLOSSARY_COUNTS.md).
 
 {standards}
 
@@ -549,17 +554,17 @@ One page per standard directory that holds at least {MIN_POLICIES} policy files:
         f'<span style="opacity:.7">{c} policies</span></li>'
         for s, n, c, b in sorted(built, key=lambda x: x[1]))
     body = f"""<h1>Standards covered</h1>
-<p>{len(built)} standards, each with its own page listing the policy modules and
-how to load them. Part of the
+<p>{len(built)} pages, one per policy directory with {MIN_POLICIES} or more policy files, each listing the policy modules
+and how to load them. Part of the
 <a href="{SITE}/">Rego Policy Libraries</a>. The badge is the standard's
 <a href="{SITE}/{LABEL_PAGE}">coverage label</a>.</p>
 <ul>
 {items}
 </ul>
 """
-    (OUTDIR / "index.html").write_text(page(
+    write_page(OUTDIR / "index.html", page(
         "Compliance Standards Covered by Rego Policy Libraries",
-        f"{len(built)} security and compliance standards encoded as Open Policy Agent Rego policies.",
+        f"{len(built)} pages of security and compliance standards encoded as Open Policy Agent Rego policies, one per policy directory.",
         f"{SITE}/standard/", body, css))
 
     print(f"built {len(built)} standard pages + index, sitemap ({len(urls)} urls), robots.txt, llms.txt")

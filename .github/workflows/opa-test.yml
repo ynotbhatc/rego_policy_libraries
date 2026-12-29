@@ -42,19 +42,19 @@ jobs:
       matrix:
         # 1.10.0 is the oldest supported OPA: the compatibility leg. Everything that is built or published
         # (the GHCR bundle, the exports, the release assets) uses the newest pinned version below.
-        # 1.23.2 is the newest stable release as of 2026-12-09. On a new OPA release, replace the
+        # 1.23.3 is the newest stable release as of 2026-12-29. On a new OPA release, replace the
         # version everywhere it appears in this file (the matrix, the Regal step's `if`, and the
         # wasm step's OPA_LEG test), in README.md, the Makefile header and docs/ENGINE_COMPATIBILITY.md.
         # The weekly latest-opa job tests the newest release unpinned.
-        # Pull requests run the full suite on 1.23.2 only (one ~18-minute leg instead of two) plus a
+        # Pull requests run the full suite on 1.23.3 only (one ~18-minute leg instead of two) plus a
         # parse and type check on 1.10.0 (step below); pushes to main and the weekly run keep both legs.
-        opa: ${{ fromJSON(github.event_name == 'pull_request' && '["1.23.2"]' || '["1.10.0", "1.23.2"]') }}
+        opa: ${{ fromJSON(github.event_name == 'pull_request' && '["1.23.3"]' || '["1.10.0", "1.23.3"]') }}
         # lint: compile, lint and the static checks. tests: the unit tests. coverage: make check-coverage-static.
         # harness-N: part N of eight of make check-bad-input (the entrypoints are spread by package; every part
         # checks its own share and its own floor). converters: wasm bundles and round-trip tests.
         part: [lint, tests, coverage, harness-1, harness-2, harness-3, harness-4, harness-5, harness-6, harness-7, harness-8, converters]
         # The harness judges the policies, not the engine, and is the most expensive part: on 1.10.0 it runs in the
-        # weekly run only. Pull requests and pushes to main run all eight parts on 1.23.2.
+        # weekly run only. Pull requests and pushes to main run all eight parts on 1.23.3.
         exclude: ${{ fromJSON(github.event_name == 'schedule' && '[]' || '[{"opa":"1.10.0","part":"harness-1"},{"opa":"1.10.0","part":"harness-2"},{"opa":"1.10.0","part":"harness-3"},{"opa":"1.10.0","part":"harness-4"},{"opa":"1.10.0","part":"harness-5"},{"opa":"1.10.0","part":"harness-6"},{"opa":"1.10.0","part":"harness-7"},{"opa":"1.10.0","part":"harness-8"}]') }}
 
     steps:
@@ -117,7 +117,7 @@ jobs:
 
       - name: Regal — the bugs category must stay clean (.regal/ci.yaml)
         # One leg is enough: the linter does not depend on the OPA version under test.
-        if: matrix.part == 'lint' && matrix.opa == '1.23.2'
+        if: matrix.part == 'lint' && matrix.opa == '1.23.3'
         env:
           REGAL_VERSION: "0.36.1"
           REGAL_SHA256: "75509b89de9d2fa12ac30157cc7269e7abc61e8c4c407a29ce897b681a78f8a4"
@@ -185,14 +185,14 @@ jobs:
         run: |
           # Per-class bundles only, the same build converters.yml runs on a release tag (make wasm).
           # The combined "all" bundle (make wasm-all) is a local build.
-          # The build runs on the newest pinned leg (1.23.2) only. On 1.10.0 the runner was shut down during this
+          # The build runs on the newest pinned leg (1.23.3) only. On 1.10.0 the runner was shut down during this
           # step often enough (main at ea38b446, and the next pull request) that the leg's tests
           # never ran; the bundle build does not depend on the OPA version under test, so one leg
           # proves it. The round-trip and dist/ staleness checks below still run on both legs.
-          if [ "${OPA_LEG}" = "1.23.2" ]; then
+          if [ "${OPA_LEG}" = "1.23.3" ]; then
             make wasm-classes
           else
-            echo "wasm bundle build skipped on OPA ${OPA_LEG}; it runs on the 1.23.2 leg"
+            echo "wasm bundle build skipped on OPA ${OPA_LEG}; it runs on the 1.23.3 leg"
           fi
           python3 -m pip install -q jsonschema
           # pipefail: without it the step takes tee's exit status and a failed check-converters passes
@@ -275,7 +275,7 @@ jobs:
           # The 1.10.0 leg gets a longer limit: `opa test` on that version runs every test several times
           # slower than `opa eval` runs the same query (measured 2026-12-17: one GovRAMP report 0.09 s in
           # eval, 0.6 s in a test), so the tests that build a report per parameter took minutes there and
-          # main was red from #439 to this change. 30 s stays on 1.23.2, the leg every pull request runs.
+          # main was red from #439 to this change. 30 s stays on 1.23.3, the leg every pull request runs.
           set -o pipefail
           opa test . --ignore .github --ignore converters --timeout "${TEST_TIMEOUT}" 2>&1 | tee /tmp/opa-test.log
 

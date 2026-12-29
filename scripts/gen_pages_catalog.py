@@ -184,6 +184,7 @@ def reconcile(headline=None):
 def main():
     # Headline figures are not counted here: they are the ones CI verifies (README count line and
     # docs/metrics.json, via build_site.figures), so the homepage cannot disagree with the README again.
+    from site_stamp import write_page
     from build_site import GITHUB, LABEL_PAGE, SITE, SITE_NAME, coverage_labels, figures, label_badge, labels_under, social_head
     os.chdir(pathlib.Path(__file__).resolve().parent.parent)
     fig = figures()
@@ -229,7 +230,7 @@ def main():
     title = f"{SITE_NAME} — Browse {total} OPA Compliance Policies by Standard"
     desc = (f"Browse {total} Open Policy Agent (OPA) Rego policies holding {checks} control-level checks, "
             f"by standard: CIS Benchmarks, DISA STIGs, NIST, NERC-CIP, IEC 62443, ISO 27001, SOC 2, PCI-DSS, EU AI Act: "
-            f"{framework_count} standards in all. Apache 2.0, Rego v1, OCI-ready.")
+            f"{framework_count} policy directories in all. Apache 2.0, Rego v1, OCI-ready.")
     jsonld = {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
@@ -313,11 +314,11 @@ def main():
       <div class="stats">
         <div class="stat"><b>{total}</b><span>Policies</span></div>
         <div class="stat"><b>{checks}</b><span>Control-level checks</span></div>
-        <div class="stat"><b>{framework_count}</b><span>Standards</span></div>
+        <div class="stat"><b>{framework_count}</b><span>Policy directories</span></div>
         <div class="stat"><b>{stig_platforms}</b><span>DISA STIG platforms</span></div>
         <div class="stat"><b>v1</b><span>Rego syntax</span></div>
       </div>
-      <p class="tag" style="font-size:.85em;margin:12px 0 0">The number beside each standard and section is policy files (tests excluded); the {len(cards)} sections add up to the {total} policies above.</p>
+      <p class="tag" style="font-size:.85em;margin:12px 0 0">The number beside each directory and section is policy files (tests excluded); the {len(cards)} sections add up to the {total} policies above. A directory is not the same unit as a framework catalog or a framework key: <a href="https://github.com/{REPO}/blob/{BRANCH}/docs/GLOSSARY_COUNTS.md">what each count means</a>.</p>
       <div class="cta">
         <a href="https://github.com/{REPO}">GitHub repo</a>
         <a class="ghost" href="https://github.com/{REPO}/blob/{BRANCH}/README.md">README</a>
@@ -366,9 +367,8 @@ def main():
 </body>
 </html>
 '''
-    with open("index.html", "w") as f:
-        f.write(html)
-    print(f"wrote index.html — {total} policies, {framework_count} standards across {len(SECTIONS)} sections")
+    write_page(pathlib.Path("index.html"), html)
+    print(f"wrote index.html — {total} policies, {framework_count} policy directories across {len(SECTIONS)} sections")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # How big is this library, measured?
 
-**Other projects measured 2026-10-12; this library re-measured 2026-11-17 on `main` after v2.5.0.** Every number below for
+**Other projects measured 2026-10-12; this library's figures are current `main`.** Every number below for
 another project was taken from that project's public repository on the first date (file counts by type), or from its
 published figures where no repository is public, and has not been re-measured since. Ours is `make count`
 (`scripts/count_controls.py`), which CI reruns on every merge and compares with the README and with the figures in
