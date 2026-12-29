@@ -10,10 +10,10 @@
 #     cited: 23
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.cisco_asa_ips.core
 
 # DISA STIG — Cisco ASA IPS Security Technical Implementation Guide

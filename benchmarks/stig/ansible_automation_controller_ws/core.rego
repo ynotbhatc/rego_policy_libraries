@@ -10,10 +10,10 @@
 #     cited: 28
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.ansible_automation_controller_ws.core
 
 # DISA STIG — Red Hat Ansible Automation Controller Web Server Security Technical Implementation Guide

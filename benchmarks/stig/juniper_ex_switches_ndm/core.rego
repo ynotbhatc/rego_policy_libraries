@@ -10,7 +10,7 @@
 #     cited: 55
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
 #     as_of: v2.8.0

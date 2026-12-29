@@ -10,10 +10,10 @@
 #     cited: 68
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.juniper_srx_sg_ndm.core
 
 # DISA STIG — Juniper SRX Services Gateway NDM Security Technical Implementation Guide

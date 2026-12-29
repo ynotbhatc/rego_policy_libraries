@@ -10,10 +10,10 @@
 #     cited: 0
 #     density: unrecognised
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package sap_abap_baseline.mappings.nist_csf_2_0
 
 import rego.v1

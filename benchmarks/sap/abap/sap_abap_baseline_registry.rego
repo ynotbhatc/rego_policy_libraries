@@ -13,10 +13,10 @@
 #     cited: 0
 #     density: unrecognised
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package sap_abap_baseline.registry
 
 import rego.v1
