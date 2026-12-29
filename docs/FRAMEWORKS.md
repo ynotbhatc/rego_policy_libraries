@@ -99,7 +99,7 @@ This page is written by hand and is not the full list: the [site catalog](https:
 | **CERT-In Directions under s.70B(6) IT Act (Apr 2022)** | `frameworks/regional/cert_in/` | India: 6-hour incident reporting, all 20 Annexure I incident types, 180-day in-country logs, NIC/NPL time sync, PoC; provider and VASP duties by declared sector flag |
 | **MAS Technology Risk Management Guidelines (Jan 2021)** | `frameworks/financial/mas_trm/` | 237 controls across chapters 3–15, per-chapter report; chapter 14 (online financial services) scoped by flag |
 | **ACSC Essential Eight (Nov 2023)** | `frameworks/regional/essential_eight/` | 8 mitigation strategies, 96 requirements; overall maturity = lowest strategy level |
-| **FBI CJIS Security Policy** | `frameworks/federal/cjis/` | All 13 Policy Areas, 98 requirements, NIST 800-53-mapped |
+| **FBI CJIS Security Policy** | `frameworks/federal/cjis/` | CJISSECPOL v6.1 (2026-06-25) under its own control ids: 77 of 314 controls, enhancements and numbered sections, in 15 of 20 policy areas; `not_assessed` lists the rest and `compliant` stays false |
 | **NIST SSDF (SP 800-218 v1.1)** | `frameworks/federal/nist_ssdf/` | 42 secure-software-development controls |
 | **NIST CSF 2.0** | `frameworks/federal/nist/cybersecurity_framework_2.0/` | all 106 subcategories (6 functions, 22 categories) with ids, text and the 363 implementation examples from NIST's CPRT export; 29 decided by facts, 77 attested; 79 withdrawn CSF 1.1 subcategories listed with their destination |
 | **NIST Privacy Framework 1.0** | `frameworks/privacy/nist_privacy_framework/` | all 100 subcategories (5 functions, 18 categories) from NIST's CPRT export, with each row's CSF relationship (identical / adapted / none) |

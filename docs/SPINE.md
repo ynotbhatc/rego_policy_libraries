@@ -130,8 +130,8 @@ no rule id. A row with no status counts as Open.
 - **The MARS-E map crosses a revision.** MARS-E 2.0 tailors SP 800-53 Rev 4, and CMS states no Rev 5 control. The
   step to Rev 5 is NIST's own comparison, row by row, and NIST marks most carried controls as changed. A Rev 5
   control relates to the MARS-E row; it is not its equivalent.
-- **CJIS is not on it yet.** The FBI's CJIS Security Policy names the 800-53 control behind its modernised
-  requirements, but the FBI's site refuses automated downloads, so no map has been built.
+- **CJIS is not on it yet.** CJIS Security Policy v6.1 numbers its controls as SP 800-53 Rev 5 does, and the module
+  reports those ids, but CJIS sets its own values in many of them. No map has been built.
 - **CIS benchmarks are not on it yet.** CIS publishes a CIS Controls v8.1 to 800-53 workbook, but its licence
   (CC BY-NC-ND 4.0) does not allow the map to be shipped here. `crosswalk/README.md` shows how to build it locally
   from your own copy.
@@ -190,7 +190,7 @@ Not yet wired: frameworks with no map on the spine.
 
 | Module | Control ids it reports | What a join needs |
 |---|---|---|
-| CJIS (`frameworks/federal/cjis`) | 800-53 ids (`AC-2`, ...) | A map from the FBI's Requirements Companion Document, whose rows carry 800-53 ids |
+| CJIS (`frameworks/federal/cjis`) | CJIS v6.1 ids, numbered as in 800-53 Rev 5 (`AC-2`, `IA-2(1)`, ...); sections `5.1.1` and `5.20.x` have no 800-53 id | An identity map for the controls, stating that a benchmark result does not prove the CJIS-specific values |
 | IRS Publication 1075 (`frameworks/federal/irs_1075`) | the library's own ids (`CS-1`, ...) naming an 800-53 family | Per-control rows under Pub 1075's 800-53 Rev 5 ids before any map can join |
 | CMS MARS-E 2.0 (`frameworks/privacy/cms_mars_e`) | 800-53 Rev 4 ids (`AC-11 (1)`, ...) | A Rev 4 to Rev 5 step, or a module for ARC-AMPE, which replaces MARS-E |
 
