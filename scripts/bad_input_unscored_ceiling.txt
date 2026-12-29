@@ -102,6 +102,7 @@ digital_sovereignty.main 6
 estate_continuity.main 1
 eu_ai_act.high_risk 2
 fisma.main 2
+gdpr.data_transfers 10
 gdpr.main 9
 governance.oidc/summary 1
 govramp.main 4
