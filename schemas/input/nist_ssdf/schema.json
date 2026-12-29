@@ -249,16 +249,16 @@
    "description": "Read in ps_protect_software.rego.",
    "type": "object",
    "properties": {
-    "artifacts_signed": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "integrity_verification": {
+     "description": "Read in ps_protect_software.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
       true
      ]
     },
-    "integrity_verification": {
-     "description": "Read in ps_protect_software.rego.",
+    "present": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -271,14 +271,6 @@
    "description": "Read in ps_protect_software.rego.",
    "type": "object",
    "properties": {
-    "provenance_recorded": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
     "releases_archived": {
      "description": "Read in ps_protect_software.rego.",
      "type": "boolean",
@@ -303,6 +295,20 @@
    "properties": {
     "enabled": {
      "description": "Read in pw_produce_secured_software.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "signing": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "artifacts_signed": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -522,14 +528,15 @@
   "organization.security_requirements_defined",
   "organization.third_party_requirements_communicated",
   "provenance",
-  "provenance.artifacts_signed",
   "provenance.integrity_verification",
+  "provenance.present",
   "release_management",
-  "release_management.provenance_recorded",
   "release_management.releases_archived",
   "release_management.sbom_generated",
   "sast",
   "sast.enabled",
+  "signing",
+  "signing.artifacts_signed",
   "source_control",
   "source_control.access_controlled",
   "source_control.branch_protection",
