@@ -1019,6 +1019,12 @@ Found while writing a passing test input for every framework that had none. Each
   with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
   third, which leaves room under the limit on a shared runner.
 
+### Tests — STIG entry points (audit 2026-12-28, M-6)
+
+- 88 STIG `.main` wrappers and framework-key bridges have tests under their own package name: empty input, the
+  platform's green fixture, and one removed fact with the rule ids it opens. Written by
+  `tools/stig_generators/main_tests.py`. No policy or verdict changes.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
