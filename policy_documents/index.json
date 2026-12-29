@@ -1262,7 +1262,7 @@
       {
         "id": "POL-ISP",
         "title": "Information Security Policy",
-        "version": "1.0",
+        "version": "1.1",
         "status": "published",
         "families": [
           "PL",
@@ -1443,6 +1443,1132 @@
             "id": "ISP-29",
             "spine": [
               "PL-1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-PT",
+        "title": "Personally Identifiable Information Processing and Transparency Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "PT"
+        ],
+        "file": "policy_documents/policies/pii-processing-and-transparency.md",
+        "statements": [
+          {
+            "id": "PTP-01",
+            "spine": [
+              "PL-1"
+            ]
+          },
+          {
+            "id": "PTP-02",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-03",
+            "spine": [
+              "AC-3"
+            ]
+          },
+          {
+            "id": "PTP-04",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-05",
+            "spine": [
+              "AC-3"
+            ]
+          },
+          {
+            "id": "PTP-06",
+            "spine": [
+              "CM-4"
+            ]
+          },
+          {
+            "id": "PTP-07",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "PTP-08",
+            "spine": [
+              "SA-8",
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-09",
+            "spine": [
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-10",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-11",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-12",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-13",
+            "spine": [
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-14",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-15",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-16",
+            "spine": [
+              "AC-22"
+            ]
+          },
+          {
+            "id": "PTP-17",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-18",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-19",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-20",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-21",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-22",
+            "spine": [
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-23",
+            "spine": [
+              "AC-3"
+            ]
+          },
+          {
+            "id": "PTP-24",
+            "spine": [
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-25",
+            "spine": [
+              "PL-2"
+            ]
+          },
+          {
+            "id": "PTP-26",
+            "spine": [
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-27",
+            "spine": [
+              "AC-21"
+            ]
+          },
+          {
+            "id": "PTP-28",
+            "spine": [
+              "AC-21"
+            ]
+          },
+          {
+            "id": "PTP-29",
+            "spine": [
+              "AC-21"
+            ]
+          },
+          {
+            "id": "PTP-30",
+            "spine": [
+              "AC-3"
+            ]
+          },
+          {
+            "id": "PTP-31",
+            "spine": [
+              "AC-3"
+            ]
+          },
+          {
+            "id": "PTP-32",
+            "spine": [
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-33",
+            "spine": [
+              "SI-12"
+            ]
+          },
+          {
+            "id": "PTP-34",
+            "spine": [
+              "AC-21"
+            ]
+          },
+          {
+            "id": "PTP-35",
+            "spine": [
+              "AC-21"
+            ]
+          },
+          {
+            "id": "PTP-36",
+            "spine": [
+              "SA-9"
+            ]
+          },
+          {
+            "id": "PTP-37",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "PTP-38",
+            "spine": [
+              "IR-6"
+            ]
+          },
+          {
+            "id": "PTP-39",
+            "spine": [
+              "IR-6"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-RA",
+        "title": "Risk Assessment Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "RA"
+        ],
+        "file": "policy_documents/policies/risk-assessment.md",
+        "statements": [
+          {
+            "id": "RAP-01",
+            "spine": [
+              "RA-1"
+            ]
+          },
+          {
+            "id": "RAP-02",
+            "spine": [
+              "RA-2"
+            ]
+          },
+          {
+            "id": "RAP-03",
+            "spine": [
+              "PL-2",
+              "RA-2"
+            ]
+          },
+          {
+            "id": "RAP-04",
+            "spine": [
+              "RA-2"
+            ]
+          },
+          {
+            "id": "RAP-05",
+            "spine": [
+              "RA-2"
+            ]
+          },
+          {
+            "id": "RAP-06",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "RAP-07",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "RAP-08",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "RAP-09",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "RAP-10",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "RAP-11",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "RAP-12",
+            "spine": [
+              "RA-3"
+            ]
+          },
+          {
+            "id": "RAP-13",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-14",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-15",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-16",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-17",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-18",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-19",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-20",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-21",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-22",
+            "spine": [
+              "RA-5",
+              "SI-2"
+            ]
+          },
+          {
+            "id": "RAP-23",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-24",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-25",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-26",
+            "spine": [
+              "RA-5"
+            ]
+          },
+          {
+            "id": "RAP-27",
+            "spine": [
+              "RA-7"
+            ]
+          },
+          {
+            "id": "RAP-28",
+            "spine": [
+              "CA-6",
+              "RA-7"
+            ]
+          },
+          {
+            "id": "RAP-29",
+            "spine": [
+              "CA-5",
+              "RA-7"
+            ]
+          },
+          {
+            "id": "RAP-30",
+            "spine": [
+              "CA-5",
+              "RA-7"
+            ]
+          },
+          {
+            "id": "RAP-31",
+            "spine": [
+              "RA-9"
+            ]
+          },
+          {
+            "id": "RAP-32",
+            "spine": [
+              "RA-9"
+            ]
+          },
+          {
+            "id": "RAP-33",
+            "spine": [
+              "RA-9"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-SR",
+        "title": "Supply Chain Risk Management Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "SR"
+        ],
+        "file": "policy_documents/policies/supply-chain-risk-management.md",
+        "statements": [
+          {
+            "id": "SRP-01",
+            "spine": [
+              "SR-1"
+            ]
+          },
+          {
+            "id": "SRP-02",
+            "spine": [
+              "SR-2"
+            ]
+          },
+          {
+            "id": "SRP-03",
+            "spine": [
+              "SR-2"
+            ]
+          },
+          {
+            "id": "SRP-04",
+            "spine": [
+              "SR-2"
+            ]
+          },
+          {
+            "id": "SRP-05",
+            "spine": [
+              "SR-2"
+            ]
+          },
+          {
+            "id": "SRP-06",
+            "spine": [
+              "SR-2"
+            ]
+          },
+          {
+            "id": "SRP-07",
+            "spine": [
+              "SR-3"
+            ]
+          },
+          {
+            "id": "SRP-08",
+            "spine": [
+              "SR-3"
+            ]
+          },
+          {
+            "id": "SRP-09",
+            "spine": [
+              "SR-3"
+            ]
+          },
+          {
+            "id": "SRP-10",
+            "spine": [
+              "SR-3",
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-11",
+            "spine": [
+              "SR-3"
+            ]
+          },
+          {
+            "id": "SRP-12",
+            "spine": [
+              "SR-3"
+            ]
+          },
+          {
+            "id": "SRP-13",
+            "spine": [
+              "SR-3",
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-14",
+            "spine": [
+              "SR-5"
+            ]
+          },
+          {
+            "id": "SRP-15",
+            "spine": [
+              "SR-5"
+            ]
+          },
+          {
+            "id": "SRP-16",
+            "spine": [
+              "SR-5"
+            ]
+          },
+          {
+            "id": "SRP-17",
+            "spine": [
+              "SR-6"
+            ]
+          },
+          {
+            "id": "SRP-18",
+            "spine": [
+              "SR-6"
+            ]
+          },
+          {
+            "id": "SRP-19",
+            "spine": [
+              "SR-6"
+            ]
+          },
+          {
+            "id": "SRP-20",
+            "spine": [
+              "RA-7",
+              "SR-6"
+            ]
+          },
+          {
+            "id": "SRP-21",
+            "spine": [
+              "SR-8"
+            ]
+          },
+          {
+            "id": "SRP-22",
+            "spine": [
+              "SR-8"
+            ]
+          },
+          {
+            "id": "SRP-23",
+            "spine": [
+              "IR-6",
+              "SR-8"
+            ]
+          },
+          {
+            "id": "SRP-24",
+            "spine": [
+              "SR-9"
+            ]
+          },
+          {
+            "id": "SRP-25",
+            "spine": [
+              "SR-10"
+            ]
+          },
+          {
+            "id": "SRP-26",
+            "spine": [
+              "SR-10"
+            ]
+          },
+          {
+            "id": "SRP-27",
+            "spine": [
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-28",
+            "spine": [
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-29",
+            "spine": [
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-30",
+            "spine": [
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-31",
+            "spine": [
+              "CM-3",
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-32",
+            "spine": [
+              "CM-3",
+              "SR-11"
+            ]
+          },
+          {
+            "id": "SRP-33",
+            "spine": [
+              "SR-12"
+            ]
+          },
+          {
+            "id": "SRP-34",
+            "spine": [
+              "MP-6",
+              "SR-12"
+            ]
+          },
+          {
+            "id": "SRP-35",
+            "spine": [
+              "SR-12"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-SC",
+        "title": "System and Communications Protection Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "SC"
+        ],
+        "file": "policy_documents/policies/system-and-communications-protection.md",
+        "statements": [
+          {
+            "id": "SCP-01",
+            "spine": [
+              "SC-1"
+            ]
+          },
+          {
+            "id": "SCP-02",
+            "spine": [
+              "SC-2"
+            ]
+          },
+          {
+            "id": "SCP-03",
+            "spine": [
+              "SC-3"
+            ]
+          },
+          {
+            "id": "SCP-04",
+            "spine": [
+              "SC-4"
+            ]
+          },
+          {
+            "id": "SCP-05",
+            "spine": [
+              "SC-39"
+            ]
+          },
+          {
+            "id": "SCP-06",
+            "spine": [
+              "SC-24"
+            ]
+          },
+          {
+            "id": "SCP-07",
+            "spine": [
+              "SC-5"
+            ]
+          },
+          {
+            "id": "SCP-08",
+            "spine": [
+              "SC-5"
+            ]
+          },
+          {
+            "id": "SCP-09",
+            "spine": [
+              "SC-5"
+            ]
+          },
+          {
+            "id": "SCP-10",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-11",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-12",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-13",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-14",
+            "spine": [
+              "AC-4",
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-15",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-16",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-17",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-18",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-19",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-20",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-21",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-22",
+            "spine": [
+              "SC-7"
+            ]
+          },
+          {
+            "id": "SCP-23",
+            "spine": [
+              "SC-10"
+            ]
+          },
+          {
+            "id": "SCP-24",
+            "spine": [
+              "SC-8"
+            ]
+          },
+          {
+            "id": "SCP-25",
+            "spine": [
+              "SC-8",
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-26",
+            "spine": [
+              "SC-8",
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-27",
+            "spine": [
+              "SC-8",
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-28",
+            "spine": [
+              "SC-8",
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-29",
+            "spine": [
+              "SC-8"
+            ]
+          },
+          {
+            "id": "SCP-30",
+            "spine": [
+              "SC-23"
+            ]
+          },
+          {
+            "id": "SCP-31",
+            "spine": [
+              "SC-17",
+              "SC-23"
+            ]
+          },
+          {
+            "id": "SCP-32",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-33",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-34",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-35",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-36",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-37",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-38",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-39",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-40",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-41",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-42",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-43",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-44",
+            "spine": [
+              "SC-8",
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-45",
+            "spine": [
+              "SC-12",
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-46",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-47",
+            "spine": [
+              "SA-4",
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-48",
+            "spine": [
+              "SC-13"
+            ]
+          },
+          {
+            "id": "SCP-49",
+            "spine": [
+              "SC-12"
+            ]
+          },
+          {
+            "id": "SCP-50",
+            "spine": [
+              "SC-12"
+            ]
+          },
+          {
+            "id": "SCP-51",
+            "spine": [
+              "SC-12"
+            ]
+          },
+          {
+            "id": "SCP-52",
+            "spine": [
+              "SC-12"
+            ]
+          },
+          {
+            "id": "SCP-53",
+            "spine": [
+              "SC-12"
+            ]
+          },
+          {
+            "id": "SCP-54",
+            "spine": [
+              "SC-12"
+            ]
+          },
+          {
+            "id": "SCP-55",
+            "spine": [
+              "SC-17"
+            ]
+          },
+          {
+            "id": "SCP-56",
+            "spine": [
+              "SC-17"
+            ]
+          },
+          {
+            "id": "SCP-57",
+            "spine": [
+              "SC-17"
+            ]
+          },
+          {
+            "id": "SCP-58",
+            "spine": [
+              "SC-20"
+            ]
+          },
+          {
+            "id": "SCP-59",
+            "spine": [
+              "SC-20"
+            ]
+          },
+          {
+            "id": "SCP-60",
+            "spine": [
+              "SC-20"
+            ]
+          },
+          {
+            "id": "SCP-61",
+            "spine": [
+              "SC-21"
+            ]
+          },
+          {
+            "id": "SCP-62",
+            "spine": [
+              "SC-22"
+            ]
+          },
+          {
+            "id": "SCP-63",
+            "spine": [
+              "SC-22"
+            ]
+          },
+          {
+            "id": "SCP-64",
+            "spine": [
+              "SC-18"
+            ]
+          },
+          {
+            "id": "SCP-65",
+            "spine": [
+              "SC-18"
+            ]
+          },
+          {
+            "id": "SCP-66",
+            "spine": [
+              "SC-15"
+            ]
+          },
+          {
+            "id": "SCP-67",
+            "spine": [
+              "SC-15"
+            ]
+          },
+          {
+            "id": "SCP-68",
+            "spine": [
+              "SC-28"
+            ]
+          },
+          {
+            "id": "SCP-69",
+            "spine": [
+              "SC-28"
             ]
           }
         ]
@@ -1656,6 +2782,297 @@
             ]
           }
         ]
+      },
+      {
+        "id": "POL-SA",
+        "title": "System and Services Acquisition Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "SA"
+        ],
+        "file": "policy_documents/policies/system-and-services-acquisition.md",
+        "statements": [
+          {
+            "id": "SAP-01",
+            "spine": [
+              "SA-1"
+            ]
+          },
+          {
+            "id": "SAP-02",
+            "spine": [
+              "SA-2"
+            ]
+          },
+          {
+            "id": "SAP-03",
+            "spine": [
+              "SA-2"
+            ]
+          },
+          {
+            "id": "SAP-04",
+            "spine": [
+              "SA-3"
+            ]
+          },
+          {
+            "id": "SAP-05",
+            "spine": [
+              "SA-3"
+            ]
+          },
+          {
+            "id": "SAP-06",
+            "spine": [
+              "RA-3",
+              "SA-3"
+            ]
+          },
+          {
+            "id": "SAP-07",
+            "spine": [
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-08",
+            "spine": [
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-09",
+            "spine": [
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-10",
+            "spine": [
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-11",
+            "spine": [
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-12",
+            "spine": [
+              "CM-6",
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-13",
+            "spine": [
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-14",
+            "spine": [
+              "SA-4"
+            ]
+          },
+          {
+            "id": "SAP-15",
+            "spine": [
+              "SA-5"
+            ]
+          },
+          {
+            "id": "SAP-16",
+            "spine": [
+              "SA-5"
+            ]
+          },
+          {
+            "id": "SAP-17",
+            "spine": [
+              "SA-5"
+            ]
+          },
+          {
+            "id": "SAP-18",
+            "spine": [
+              "SA-5"
+            ]
+          },
+          {
+            "id": "SAP-19",
+            "spine": [
+              "SA-5"
+            ]
+          },
+          {
+            "id": "SAP-20",
+            "spine": [
+              "SA-8"
+            ]
+          },
+          {
+            "id": "SAP-21",
+            "spine": [
+              "SA-8"
+            ]
+          },
+          {
+            "id": "SAP-22",
+            "spine": [
+              "SA-8"
+            ]
+          },
+          {
+            "id": "SAP-23",
+            "spine": [
+              "SA-9"
+            ]
+          },
+          {
+            "id": "SAP-24",
+            "spine": [
+              "SA-9"
+            ]
+          },
+          {
+            "id": "SAP-25",
+            "spine": [
+              "SA-9"
+            ]
+          },
+          {
+            "id": "SAP-26",
+            "spine": [
+              "SA-9"
+            ]
+          },
+          {
+            "id": "SAP-27",
+            "spine": [
+              "SA-9"
+            ]
+          },
+          {
+            "id": "SAP-28",
+            "spine": [
+              "SA-9"
+            ]
+          },
+          {
+            "id": "SAP-29",
+            "spine": [
+              "SA-10"
+            ]
+          },
+          {
+            "id": "SAP-30",
+            "spine": [
+              "SA-10"
+            ]
+          },
+          {
+            "id": "SAP-31",
+            "spine": [
+              "SA-10"
+            ]
+          },
+          {
+            "id": "SAP-32",
+            "spine": [
+              "SA-10"
+            ]
+          },
+          {
+            "id": "SAP-33",
+            "spine": [
+              "SA-10"
+            ]
+          },
+          {
+            "id": "SAP-34",
+            "spine": [
+              "SA-15"
+            ]
+          },
+          {
+            "id": "SAP-35",
+            "spine": [
+              "SA-15"
+            ]
+          },
+          {
+            "id": "SAP-36",
+            "spine": [
+              "RA-9",
+              "SA-15"
+            ]
+          },
+          {
+            "id": "SAP-37",
+            "spine": [
+              "SA-11"
+            ]
+          },
+          {
+            "id": "SAP-38",
+            "spine": [
+              "SA-11"
+            ]
+          },
+          {
+            "id": "SAP-39",
+            "spine": [
+              "SA-11"
+            ]
+          },
+          {
+            "id": "SAP-40",
+            "spine": [
+              "SA-11"
+            ]
+          },
+          {
+            "id": "SAP-41",
+            "spine": [
+              "SA-11"
+            ]
+          },
+          {
+            "id": "SAP-42",
+            "spine": [
+              "SA-11"
+            ]
+          },
+          {
+            "id": "SAP-43",
+            "spine": [
+              "SA-22"
+            ]
+          },
+          {
+            "id": "SAP-44",
+            "spine": [
+              "SA-22"
+            ]
+          },
+          {
+            "id": "SAP-45",
+            "spine": [
+              "SA-22"
+            ]
+          },
+          {
+            "id": "SAP-46",
+            "spine": [
+              "SA-22"
+            ]
+          }
+        ]
       }
     ],
     "planned": [
@@ -1688,31 +3105,6 @@
         "family": "PS",
         "title": "Personnel Security Policy",
         "scope": "Position risk, screening, termination and transfer, access agreements and sanctions."
-      },
-      {
-        "family": "PT",
-        "title": "Personally Identifiable Information Processing and Transparency Policy",
-        "scope": "Authority and purpose for processing personal data, consent, notices and data subject requests."
-      },
-      {
-        "family": "RA",
-        "title": "Risk Assessment Policy",
-        "scope": "Security categorisation, risk assessment, vulnerability monitoring and scanning."
-      },
-      {
-        "family": "SA",
-        "title": "System and Services Acquisition Policy",
-        "scope": "Acquisition, system development life cycle, developer testing and external services."
-      },
-      {
-        "family": "SC",
-        "title": "System and Communications Protection Policy",
-        "scope": "Boundary protection, transmission and storage protection, cryptography and network segmentation."
-      },
-      {
-        "family": "SR",
-        "title": "Supply Chain Risk Management Policy",
-        "scope": "Supply chain risk plan, supplier assessment, provenance and component authenticity."
       }
     ]
   }
