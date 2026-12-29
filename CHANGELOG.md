@@ -28,6 +28,15 @@ stricter of the values the library's DISA STIG (V2R10) and CIS (v3.0.0) RHEL 9 m
   benchmark, an edited shared block or a stale index. `make golden` regenerates.
 - The published bundle now has a second data root, `golden`.
 
+### Added — six more reference policies (`policy_documents/`)
+- **Awareness and Training (AT), Assessment, Authorization and Monitoring (CA), Maintenance (MA), Media Protection (MP),
+  Physical and Environmental Protection (PE) and Personnel Security (PS)**, in the library's own words and in the same
+  form as the first eight. Every control of the six families that the NIST SP 800-53 Moderate baseline selects is
+  referenced by at least one statement; CA-8 and PE-18 (High baseline only) are included as common practice.
+- Where a library check fixes a value the Parameters table cites it; most of these controls are procedural or physical,
+  so most values are marked as conventions.
+- `information-security.md` is version 1.1: its list of topic policies is brought up to date.
+
 ### Added — per-control results for every DISA STIG module (61 platforms)
 
 Every STIG `compliance_report` (and so `stig.<platform>.main` and the framework-key bridges, which pass it through)
@@ -1038,6 +1047,12 @@ Found while writing a passing test input for every framework that had none. Each
 - **The per-level GovRAMP parameter tests are four tests per level**, each a quarter of the level's parameters,
   with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
   third, which leaves room under the limit on a shared runner.
+
+### Fixed — scheduled secret scan red on test fixtures (audit H-2026-12-28-1)
+
+All 314 gitleaks findings were fixture values or test identifiers, not credentials. `.gitleaks.toml` allows the two
+value shapes in the five generated unreadable-evidence tests (path and value must both match); the other four
+findings are accepted by fingerprint in `.gitleaksignore`. No rule or input contract changed.
 
 ## [2.8.0] - 2026-12-16
 

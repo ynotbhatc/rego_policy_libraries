@@ -83,20 +83,20 @@ library's own. You may copy, adapt and adopt it under that licence.
 
 | Policy | Families | Version | Status | Statements | Scope |
 |---|---|---|---|---|---|
-| [Information Security Policy](policies/information-security.md) | PL, PM | 1.0 | published | 29 | The umbrella policy. Governance, roles, risk acceptance, exceptions, review and how the topic policies fit together. |
+| [Information Security Policy](policies/information-security.md) | PL, PM | 1.1 | published | 29 | The umbrella policy. Governance, roles, risk acceptance, exceptions, review and how the topic policies fit together. |
 | [Access Control Policy](policies/access-control.md) | AC | 1.0 | published | 55 | Who may have an account, what each account may do, and how access is limited, locked, ended and reviewed. |
+| [Awareness and Training Policy](policies/awareness-and-training.md) | AT | 1.0 | published | 25 | Security and privacy awareness for everyone, extra training for people in security-relevant roles, and the training records that prove it. |
 | [Audit and Accountability Policy](policies/audit-and-accountability.md) | AU | 1.0 | published | 27 | Which events systems record, what a record holds, how records are protected, reviewed and kept, and how clocks are kept in step. |
+| [Assessment, Authorization and Monitoring Policy](policies/assessment-authorization-and-monitoring.md) | CA | 1.0 | published | 42 | How security controls are assessed and tested, how systems are authorised to run and to exchange data, how weaknesses are tracked to closure and how security is monitored between assessments. |
 | [Configuration Management Policy](policies/configuration-management.md) | CM | 1.0 | published | 29 | Inventory, secure baselines, controlled change, least functionality and software use for every system. |
 | [Contingency Planning Policy](policies/contingency-planning.md) | CP | 1.0 | published | 26 | Plans, alternate sites, backups, training and tests that keep essential services running or bring them back after a disruption. |
 | [Identification and Authentication Policy](policies/identification-and-authentication.md) | IA | 1.0 | published | 39 | How people, devices and services prove who they are, and how passwords, keys and other authenticators are issued, protected and replaced. |
 | [Incident Response Policy](policies/incident-response.md) | IR | 1.0 | published | 21 | How security incidents are prepared for, reported, handled, recorded and learned from, and how the response is trained and tested. |
+| [Maintenance Policy](policies/maintenance.md) | MA | 1.0 | published | 36 | How systems are serviced and repaired, which tools and people may do the work, and how remote maintenance is approved, protected and ended. |
+| [Media Protection Policy](policies/media-protection.md) | MP | 1.0 | published | 32 | How paper and digital media are accessed, marked, stored, transported, erased and destroyed, and which portable storage may be used. |
+| [Physical and Environmental Protection Policy](policies/physical-and-environmental-protection.md) | PE | 1.0 | published | 54 | Who may enter the organisation's facilities, how entry and visitors are controlled and monitored, and how systems are protected from power loss, fire, heat, water and other hazards. |
+| [Personnel Security Policy](policies/personnel-security.md) | PS | 1.0 | published | 33 | How the risk of each position is rated, how people are screened, what they agree to before they get access, what happens when they move or leave, and how breaches are dealt with. |
 | [System and Information Integrity Policy](policies/system-and-information-integrity.md) | SI | 1.0 | published | 33 | Patching of flaws, protection against malicious code, system monitoring, integrity checking and safe handling of input, errors and output. |
-| Awareness and Training Policy | AT | | planned | | Security and privacy awareness, role-based training and training records. |
-| Assessment, Authorization and Monitoring Policy | CA | | planned | | Control assessments, system interconnections, remediation plans and continuous monitoring. |
-| Maintenance Policy | MA | | planned | | Controlled maintenance, maintenance tools and supervised remote and third-party maintenance. |
-| Media Protection Policy | MP | | planned | | Media access, marking, storage, transport and sanitisation. |
-| Physical and Environmental Protection Policy | PE | | planned | | Facility access, visitors, monitoring and environmental safeguards. |
-| Personnel Security Policy | PS | | planned | | Position risk, screening, termination and transfer, access agreements and sanctions. |
 | Personally Identifiable Information Processing and Transparency Policy | PT | | planned | | Authority and purpose for processing personal data, consent, notices and data subject requests. |
 | Risk Assessment Policy | RA | | planned | | Security categorisation, risk assessment, vulnerability monitoring and scanning. |
 | System and Services Acquisition Policy | SA | | planned | | Acquisition, system development life cycle, developer testing and external services. |
