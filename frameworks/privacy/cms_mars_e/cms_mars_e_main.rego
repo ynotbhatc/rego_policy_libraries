@@ -99,14 +99,14 @@
 #   source: hhs
 #   domains: [healthcare, privacy, us-federal, security-controls]
 #   coverage:
-#     checks: 358
-#     cited: 353
+#     checks: 359
+#     cited: 354
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cms_mars_e.main
 
 import rego.v1

@@ -28,7 +28,7 @@ package nist_ssdf.ps
 #   input.signing.artifacts_signed                  (supporting fact)
 #   input.release_management.releases_archived
 #   input.release_management.sbom_generated
-#   input.provenance.present                        (supporting fact)
+#   input.provenance.present
 #
 # Two names come from the supply-chain contract the SLSA overlay and gate read (benchmarks/supply_chain/README.md,
 # issue #447), so one collected document serves both: signing.artifacts_signed and provenance.present. Until
@@ -38,9 +38,10 @@ package nist_ssdf.ps
 # (hashes or signatures offered to consumers) or release_management.sbom_generated, so those names stay. No SSDF task
 # here reads build.hosted.
 #
-# Evidence rule (bad input never passes, issue #301): a check passes only on the boolean true. The three
-# supporting facts do not decide a check when they are true, false or absent (SP 800-218 names signing and an SBOM as
-# examples of how to meet PS.2.1 and PS.3.2, not as further conditions), but a supporting fact sent
+# Evidence rule (bad input never passes, issue #301): a check passes only on the boolean true. The two
+# supporting facts do not decide a check when they are true, false or absent (SP 800-218 names signing as an example of
+# how to meet PS.2.1, not as a further condition). PS.3.2 is about provenance data, so provenance.present decides it
+# together with the SBOM (issue #447; until 2026-12-29 it was a supporting fact), but a supporting fact sent
 # with the wrong type (the string "true", null, 1) is a collection error and fails the check it supports:
 # the verdict never rests on mistyped evidence.
 #
@@ -98,6 +99,11 @@ _provenance_problem := _renamed(["release_management", "provenance_recorded"], [
 	_mistyped(["provenance", "present"])
 }
 
+provenance_data_kept if {
+	input.release_management.sbom_generated == true
+	input.provenance.present == true
+}
+
 code_protected if {
 	input.source_control.access_controlled == true
 	input.source_control.branch_protection == true
@@ -123,9 +129,9 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not input.release_management.sbom_generated == true
+	not provenance_data_kept
 	not _provenance_problem
-	msg := "PS.3.2: An SBOM (provenance data) is not generated and retained for each release"
+	msg := "PS.3.2: Provenance data is not kept for each release (require an SBOM AND verified provenance for the released artifact, input.provenance.present)"
 }
 
 violations contains msg if {

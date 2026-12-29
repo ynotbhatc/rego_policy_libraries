@@ -6,14 +6,14 @@
 #   source: govramp
 #   domains: [us-state, cloud]
 #   coverage:
-#     checks: 17
+#     checks: 20
 #     cited: 5
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package govramp.main
 
 import data.govramp.index as govramp_index
@@ -132,8 +132,10 @@ import rego.v1
 #       privileged_session_inactivity_seconds                  SC-10, at most 600 (Moderate and High)
 #   a list                        the organisation's own list must hold every item GovRAMP names (govramp_parameters.lists:
 #                                 IA-2(6), IA-2(8), AU-6(7), and CP-2(3) "[all]")
-# A row carries govramp_parameters_applied (the facts compared) so a pass can be read. NOT applied: the controls listed in
-# the report's govramp_parameters.not_applied. Their text names roles, scopes or methods, or sets a period for which the
+# A row carries govramp_parameters_applied (the facts compared) so a pass can be read. A control
+# with one parameter compared can have others that are not (AU-2: the review period is compared, the event list is not);
+# the row names exactly what was. No parameter at all is compared for the controls in the report's
+# govramp_parameters.not_applied. Their text names roles, scopes or methods, or sets a period for which the
 # 800-53 module reads a yes/no fact and no value (AC-22, CM-8, SI-2, SI-3), or gives an alternative (AU-5(1) "[75%, or one
 # month before expected negative impact]"). GovRAMP's "Additional Requirements and Guidance" column is not applied either.
 # For those the 800-53 module's check with the organisation's own value stands, and a row for a control
@@ -630,5 +632,5 @@ _report := {
 		"not_applied": _parameters_not_applied,
 		"source": _parameter_source,
 	},
-	"coverage_note": "total_controls is the number of controls the GovRAMP Controls Matrix selects for the declared impact level and status. Each is checked by the NIST SP 800-53 module; the parameters GovRAMP defines are compared where they state a period, a list or a condition a fact can carry (govramp_parameters, and govramp_parameters_applied on the rows). For the controls in govramp_parameters.not_applied, and for GovRAMP's additional requirements and guidance, no comparison is made: there the 800-53 module's check with the organisation's own value stands (see federal_overlay_differs_from_fedramp on the rows). Not a GovRAMP verification or authorization.",
+	"coverage_note": "total_controls is the number of controls the GovRAMP Controls Matrix selects for the declared impact level and status. Each is checked by the NIST SP 800-53 module; the parameters GovRAMP defines are compared where they state a period, a list or a condition a fact can carry (govramp_parameters, and govramp_parameters_applied on the rows). A control with one parameter compared can have others that are not; govramp_parameters_applied names exactly what was. For the controls in govramp_parameters.not_applied, and for GovRAMP's additional requirements and guidance, no comparison is made: there the 800-53 module's check with the organisation's own value stands (see federal_overlay_differs_from_fedramp on the rows). Not a GovRAMP verification or authorization.",
 }

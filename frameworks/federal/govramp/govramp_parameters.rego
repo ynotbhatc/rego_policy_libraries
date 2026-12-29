@@ -6,14 +6,14 @@
 #   source: govramp
 #   domains: [us-state, cloud]
 #   coverage:
-#     checks: 0
-#     cited: 0
-#     density: section
-#     basis: role
+#     checks: 105
+#     cited: 81
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package govramp.parameters
 
 import rego.v1

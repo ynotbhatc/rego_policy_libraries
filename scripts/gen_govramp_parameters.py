@@ -331,6 +331,10 @@ def main(argv):
             sys.exit(f"{OUT.relative_to(ROOT)} is stale: run scripts/gen_govramp_parameters.py --from-xlsx")
         print(f"{OUT.relative_to(ROOT)} matches the workbooks")
         return 0
+    stamp = r"(?m)^#   coverage:\n(?:#     .*\n)+"
+    old = re.search(stamp, OUT.read_text()) if OUT.exists() else None
+    if old:  # keep the committed coverage stamp; `make coverage` refreshes it
+        text = re.sub(stamp, lambda _: old.group(0), text, count=1)
     OUT.write_text(text)
     print(f"wrote {OUT.relative_to(ROOT)}: " + ", ".join(f"{lv} {len(build(argv[1:])[1][lv])}" for lv in LEVELS))
     return 0
