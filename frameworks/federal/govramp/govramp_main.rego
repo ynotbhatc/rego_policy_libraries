@@ -396,7 +396,7 @@ _parameter_findings[id] contains msg if {
 	id := p.id
 	supplied := _gp[p.fact]
 	_period_ok(supplied)
-	supplied > p.value
+	_weaker("max", supplied, p.value)
 	msg := sprintf(
 		"GovRAMP %s: input.govramp_parameters.%s = %v is weaker than the GovRAMP-defined parameter [%s]: at most %v %s (cell %s)",
 		[id, p.fact, supplied, p.text, p.value, p.unit, p.cell],
