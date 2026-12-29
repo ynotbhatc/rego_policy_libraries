@@ -1043,6 +1043,9 @@ none of their own: the `cis_windows_2019` / `cis_windows_2022` key entrypoints a
   `git_audit.playbook_documentation`.
 - Nine object-only smoke test files (L-9) now assert the verdict or the helper values they cover.
   `enforcement/git/tests/test_playbook_documentation_smoke.rego` is unchanged (protected path).
+- The four GDPR section reports (`gdpr.compliance`, `controller_processor`, `cookies_tracking`, `data_transfers`)
+  now carry `violations`: one entry (`control`, `article`, `title`) per unmet check behind `compliant`. Added to
+  `report` and `compliance_report`; no verdict changes.
 
 ## [2.8.0] - 2026-12-16
 

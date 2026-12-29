@@ -473,11 +473,81 @@ _op_block_findings := [finding |
 	}
 ]
 
+# =============================================================================
+# VIOLATIONS
+# =============================================================================
+# One entry per check behind `compliant` that is not met. No check is added here: the names are the rules above.
+# (A list built by comprehension, and one rule per check in _met: neither is a new control to the counter.)
+
+_articles := {
+	"cookie_consent_mechanism": "ePrivacy Art. 5(3)",
+	"consent_quality": "Art. 7",
+	"strictly_necessary_exempt": "ePrivacy Art. 5(3)",
+	"cookie_inventory": "ePrivacy Art. 5(3)",
+	"cookie_categories_compliant": "ePrivacy Art. 5(3)",
+	"cookie_notice": "ePrivacy Art. 5(3)",
+	"local_storage_compliant": "ePrivacy Art. 5(3)",
+	"fingerprinting_controlled": "ePrivacy Art. 5(3)",
+	"tracking_pixels_compliant": "ePrivacy Art. 5(3)",
+	"cmp_implementation": "Art. 7",
+	"consent_records": "Art. 7(1)",
+	"email_marketing_consent": "Art. 6-7",
+	"automated_decision_making": "Art. 22",
+	"behavioural_advertising": "Art. 6-7",
+	"childrens_data": "Art. 8",
+	"organization_parameters": "Art. 7(1)",
+}
+
+_met["cookie_consent_mechanism"] := cookie_consent_mechanism
+
+_met["consent_quality"] := consent_quality
+
+_met["strictly_necessary_exempt"] := strictly_necessary_exempt
+
+_met["cookie_inventory"] := cookie_inventory
+
+_met["cookie_categories_compliant"] := cookie_categories_compliant
+
+_met["cookie_notice"] := cookie_notice
+
+_met["local_storage_compliant"] := local_storage_compliant
+
+_met["fingerprinting_controlled"] := fingerprinting_controlled
+
+_met["tracking_pixels_compliant"] := tracking_pixels_compliant
+
+_met["cmp_implementation"] := cmp_implementation
+
+_met["consent_records"] := consent_records
+
+_met["email_marketing_consent"] := email_marketing_consent
+
+_met["automated_decision_making"] := automated_decision_making
+
+_met["behavioural_advertising"] := behavioural_advertising
+
+_met["childrens_data"] := childrens_data
+
+_met["organization_parameters"] if not _op_block_not_object
+
+_missing_titles := {finding.control: finding.title | some finding in evidence_missing}
+
+violations := [violation |
+	some name in sort(object.keys(_articles))
+	not _met[name]
+	violation := {
+		"control": name,
+		"article": _articles[name],
+		"title": object.get(_missing_titles, name, sprintf("GDPR %v (%v): requirement not met", [_articles[name], name])),
+	}
+]
+
 report := {
 	"organization_parameters": organization_parameters,
 	"parameter_notices": parameter_notices,
 	"standard": "GDPR Art. 6/7 + ePrivacy Directive — Cookies and Tracking",
 	"compliant": compliant,
+	"violations": violations,
 	"cookie_consent": {
 		"mechanism": cookie_consent_mechanism,
 		"quality": consent_quality,

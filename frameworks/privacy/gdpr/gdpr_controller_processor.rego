@@ -269,9 +269,70 @@ compliant if {
 	joint_controller_arrangement # Art. 26; N/A only on explicit arrangement_exists == false (decisions 2026-10-19)
 }
 
+# =============================================================================
+# VIOLATIONS
+# =============================================================================
+# One entry per check behind `compliant` that is not met. No check is added here: the names are the rules above.
+# (A list built by comprehension, and one rule per check in _met: neither is a new control to the counter.)
+
+_articles := {
+	"controller_accountability": "Art. 24",
+	"data_protection_policies": "Art. 24",
+	"privacy_by_design_technical": "Art. 25",
+	"privacy_by_default": "Art. 25",
+	"joint_controller_arrangement": "Art. 26",
+	"processor_due_diligence": "Art. 28",
+	"processor_contract": "Art. 28",
+	"sub_processor_management": "Art. 28",
+	"processor_staff_obligations": "Art. 29",
+	"controller_records": "Art. 30",
+	"processor_records": "Art. 30",
+	"supervisory_authority_cooperation": "Art. 31",
+	"security_of_processing": "Art. 32",
+}
+
+_met["controller_accountability"] := controller_accountability
+
+_met["data_protection_policies"] := data_protection_policies
+
+_met["privacy_by_design_technical"] := privacy_by_design_technical
+
+_met["privacy_by_default"] := privacy_by_default
+
+_met["joint_controller_arrangement"] := joint_controller_arrangement
+
+_met["processor_due_diligence"] := processor_due_diligence
+
+_met["processor_contract"] := processor_contract
+
+_met["sub_processor_management"] := sub_processor_management
+
+_met["processor_staff_obligations"] := processor_staff_obligations
+
+_met["controller_records"] := controller_records
+
+_met["processor_records"] := processor_records
+
+_met["supervisory_authority_cooperation"] := supervisory_authority_cooperation
+
+_met["security_of_processing"] := security_of_processing
+
+_missing_titles := {finding.control: finding.title | some finding in evidence_missing}
+
+violations := [violation |
+	some name in sort(object.keys(_articles))
+	not _met[name]
+	violation := {
+		"control": name,
+		"article": _articles[name],
+		"title": object.get(_missing_titles, name, sprintf("GDPR %v (%v): requirement not met", [_articles[name], name])),
+	}
+]
+
 report := {
 	"standard": "GDPR Articles 24-32 — Controller/Processor Accountability",
 	"compliant": compliant,
+	"violations": violations,
 	"controller": {
 		"accountability": controller_accountability,
 		"data_protection_policies": data_protection_policies,
