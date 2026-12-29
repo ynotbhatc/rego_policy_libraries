@@ -1078,11 +1078,13 @@ Found while writing a passing test input for every framework that had none. Each
   `privileged_user_initial_training_days` (IR-2, 10), `high_risk_`, `moderate_risk_` and `low_risk_remediation_days`
   (RA-5, 30 / 90 / 180) and `privileged_session_inactivity_seconds` (SC-10, 600; Moderate and High). **Until a caller sends
   them those controls are `evidence_missing` or `not_attested` and the report is not compliant.** Backups must be daily
-  (CP-9). The report lists the controls whose GovRAMP text is still not compared in `govramp_parameters.not_applied`.
+  (CP-9). The report lists the controls with no parameter compared in `govramp_parameters.not_applied`; a
+  control with one compared can have others that are not, and `govramp_parameters_applied` on its row names what was.
   `scripts/gen_govramp_parameters.py --check` no longer fails on the coverage stamp.
 - **NIST SSDF (#447): input names.** `provenance.artifacts_signed` is now `signing.artifacts_signed`, and
   `release_management.provenance_recorded` is now `provenance.present`, the names of the supply-chain contract. An input
   that still carries a retired name gets an `evidence invalid` finding on PS.2.1 or PS.3.2 and does not pass.
+  **Stricter:** PS.3.2 now needs `provenance.present: true` beside the SBOM; it did not decide the task before.
 - **IRS Publication 1075 (#433): section numbers and wording.** `section` on areas and requirements is the section of
   Rev. 11-2021. Areas: 3 → 2.A, 4 → 2.B, 5 → 2.C, 6 → 2.D, 7 → 2.E, 8 → 2.F, 9 → "3.0 and 4.0", 10 → "1.8 and 4.8". The
   requirement ids (`RK-1`, ...), which are the input keys, did not change. Six titles are corrected to the text; **re-check

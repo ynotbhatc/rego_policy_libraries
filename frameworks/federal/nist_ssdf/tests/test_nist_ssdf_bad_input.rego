@@ -18,7 +18,6 @@ _bool_paths := {path |
 _supporting := {
 	["source_control", "change_tracking"],
 	["signing", "artifacts_signed"],
-	["provenance", "present"],
 }
 
 _replaced(path, value) := json.patch(ok, [{"op": "replace", "path": path, "value": value}])
@@ -109,7 +108,7 @@ test_retired_name_is_evidence_invalid if {
 
 # The facts that decide the two tasks fail when they are missing or false.
 test_deciding_facts_of_the_two_tasks_fail_when_missing_or_false if {
-	every path, task in {["provenance", "integrity_verification"]: "PS.2.1", ["release_management", "sbom_generated"]: "PS.3.2"} {
+	every path, task in {["provenance", "integrity_verification"]: "PS.2.1", ["release_management", "sbom_generated"]: "PS.3.2", ["provenance", "present"]: "PS.3.2"} {
 		every inp in [json.patch(ok, [{"op": "remove", "path": path}]), _replaced(path, false)] {
 			_rejected(inp)
 			vs := main.all_violations with input as inp
