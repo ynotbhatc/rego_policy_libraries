@@ -5,7 +5,7 @@
  "source": {
   "repository": "https://github.com/SAP-samples/frun-csa-policies-best-practices",
   "path": "BaselinePolicies/SOS/v2.6/ABAP_ALL",
-  "commit": "cb6873079e4038f0e1c5bf7669a1c3b82bff75a4",
+  "commit": "38cc1c76dcec9734ee715171340a16c38c95b058",
   "license": "Apache-2.0"
  },
  "counts": {
