@@ -4,7 +4,7 @@
 aac.aap.policy 93
 aac.repo.hygiene 55
 aac.repo.install_hygiene 51
-aca_155_260.main 296
+aca_155_260.main 297
 ai_governance 101
 ai_governance.authorization 26
 ai_governance.classification 8
@@ -670,6 +670,18 @@ golden.rhel_9.cm_7 19
 golden.rhel_9.ia_5 12
 golden.rhel_9.sc_13 7
 golden.rhel_9.sc_8 6
+golden.windows_server_2022 11
+golden.windows_server_2022.ac_11 9
+golden.windows_server_2022.ac_12 9
+golden.windows_server_2022.ac_17 9
+golden.windows_server_2022.ac_7 10
+golden.windows_server_2022.ac_8 7
+golden.windows_server_2022.au_12 11
+golden.windows_server_2022.cm_7 13
+golden.windows_server_2022.ia_5 10
+golden.windows_server_2022.sc_13 5
+golden.windows_server_2022.sc_8 9
+golden_windows_server_2022.main 6
 governance.geisa.adm 28
 governance.geisa.api 19
 governance.geisa.compliance 3

@@ -13,6 +13,7 @@ This page is written by hand and is not the full list: the [site catalog](https:
 | Standard / Framework | Path | Controls / Requirements |
 |---------------------|------|------------------------|
 | AAC Golden Benchmark, RHEL 9 | `golden/rhel_9/` | 241 checks on 10 NIST SP 800-53 controls, at the stricter of the DISA STIG and CIS values, each value replaceable by the adopting organisation and every looser value reported ([GOLDEN_BENCHMARK.md](GOLDEN_BENCHMARK.md)). Not a DISA or CIS publication |
+| AAC Golden Benchmark, Windows Server 2022 | `golden/windows_server_2022/` | 184 checks on the same 10 controls. The library holds the STIG values for its registry rules only, so most defaults are the CIS value ([GOLDEN_BENCHMARK.md](GOLDEN_BENCHMARK.md)). Not a DISA or CIS publication |
 | **CIS RHEL 9 v3.0.0** | `benchmarks/cis/rhel_9/` | All 352 recommendations, generated from the benchmark's workbook (20 modules, including three STIG/NIST extension modules that are not benchmark recommendations); the deprecated first-release `cis.rhel_9` package was removed |
 | CIS RHEL 8 v4.0.0 | `benchmarks/cis/rhel_8/` | All 322 recommendations (17 modules) |
 | CIS RHEL 10 v1.0.1 (draft) | `benchmarks/cis/rhel_10/` | A first subset: 25 checks in one module, not the whole benchmark |

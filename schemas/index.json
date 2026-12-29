@@ -1,11 +1,11 @@
 {
  "generated_by": "scripts/gen_input_schemas.py",
- "entrypoints": 278,
- "with_schema": 278,
+ "entrypoints": 279,
+ "with_schema": 279,
  "by_derivation": {
   "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 262,
+  "static-scan+fixture": 263,
   "paths-only": 2
  },
  "schemas": {
@@ -907,6 +907,15 @@
    "required_paths": 0,
    "source": [
     "golden/rhel_9/"
+   ]
+  },
+  "golden_windows_server_2022": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/golden_windows_server_2022/schema.json",
+   "known_paths": 302,
+   "required_paths": 0,
+   "source": [
+    "golden/windows_server_2022/"
    ]
   },
   "govramp": {

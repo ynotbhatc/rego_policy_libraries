@@ -786,6 +786,7 @@ frameworks:
   exceptions: {internal: true, note: AAC waiver handling}
   finops: {internal: true, note: tagging policy; FinOps Foundation framing only, no versioned standard}
   golden_rhel_9: {internal: true, note: "AAC golden benchmark for RHEL 9; the DISA STIG and CIS versions it compares are tracked on stig_rhel_9 and cis_rhel_9, and golden/editorial/rhel_9/data.json names them"}
+  golden_windows_server_2022: {internal: true, note: "AAC golden benchmark for Windows Server 2022; the DISA STIG and CIS versions it compares are tracked on stig_windows_server_2022 and cis_windows_server_2022_modular, and golden/editorial/windows_server_2022/data.json names them"}
   mcp: {internal: true, note: AAC MCP governance; the CIS MCP benchmark is cis_mcp_server}
   oidc: {internal: true, note: AAC token validation}
   technical_debt: {internal: true, note: AAC debt scoring}

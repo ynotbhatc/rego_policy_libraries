@@ -8,6 +8,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — the golden benchmark for Windows Server 2022 (`golden/windows_server_2022/`)
+
+The second platform: 184 checks on the ten controls RHEL 9 has. Entry point:
+`golden_windows_server_2022.main.compliance_report`. It compares the library's DISA STIG (V2R11) and CIS (v5.1.0) modules
+and reads the facts they read.
+
+- **Read this first:** the library's STIG module implements 103 registry rules of 277 and holds no STIG value
+  for account lockout (AC-7), password policy (IA-5) or the audit subcategories (AU-12). Those defaults are the CIS value, are marked "source not in library"
+  in `golden/parameters/windows_server_2022/data.json`, and may be looser than the STIG.
+- **Loading:** load `golden/parameters/windows_server_2022/data.json` at `data.golden.parameters.windows_server_2022`.
+- **Input:** a server role is needed (`cis_profile.role` or `system_info.domain_role`). Six STIG-only registry values are not
+  in the CIS collector list; without them six checks report `evidence_missing` (docs/GOLDEN_BENCHMARK.md names them).
+- **Contract:** a new shared block, `windows`; `scripts/gen_golden_index.py` follows a parameter that a row hands to it.
+
 ### Added — the golden benchmark, RHEL 9 first (`golden/`)
 
 Executable checks organised by NIST SP 800-53 control instead of by one publisher's benchmark. Each check takes the

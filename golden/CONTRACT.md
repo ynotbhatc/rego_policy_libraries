@@ -52,7 +52,9 @@ copied into each module between markers, from `golden/blocks/`:
 ```
 
 `core` is required. `conf` reads configuration text, `pam` PAM stacks, `sshd` sshd settings (needs `conf`), `host`
-packages, units and GNOME settings (needs `core` only). `make golden` fills the markers in. Edit the template, not the copy. **checked**
+packages, units and GNOME settings (needs `core` only). `windows` reads the registry, `secedit` and `auditpol` facts
+(needs `core` only): there a row names what it reads (`registry`, `user_registry`, `policy`, `right`, `audit`, `role`,
+`function`), and the block gives the readings. `make golden` fills the markers in. Edit the template, not the copy. **checked**
 
 ## Input
 
@@ -75,7 +77,7 @@ A value the two benchmarks state differently, or that an organisation may have t
 | `default` | the golden default. At least as strict as both recorded values, or the entry has a `deviation`. **checked** |
 | `floor` | for a number: the lowest value that still does something (0 failed logons is no lock) |
 | `closed` | for a list whose entries each have a check of their own: a name outside the golden list is refused |
-| `stig`, `cis` | `{ids, value}` as the library's module enforces it; `value` is null when it states none |
+| `stig`, `cis` | `{ids, value}` as the library's module enforces it; `value` is null when it states none. When the library does not hold the publisher's value, `note` says "source not in library", and the default may be looser than that value |
 | `stricter`, `why` | which one wins, and the reason |
 
 | Kind | Passes when | An override is stricter when |
@@ -99,7 +101,8 @@ adds `rationale` (why, and why the benchmarks do not cover it) and `attack` (ATT
 
 ## Tests
 
-- `tests/test_fixtures.rego` holds two hosts that pass every check, one per input shape. Extend both.
+- `tests/test_fixtures.rego` holds two hosts that pass every check, one per input shape. Extend both. On
+  Windows they are a member server in the CIS shape and a domain controller in the STIG shape.
 - `tests/test_<control>.rego` holds cases: damage one fact, name the check that must answer and how. A case also fails
   when any other check changes. Every check needs a failing case; a test compares the two lists.
 - `tests/golden/` proves "the stricter wins" against the STIG and CIS modules themselves: a host that passes golden

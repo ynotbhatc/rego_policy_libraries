@@ -4102,6 +4102,35 @@
    "gaps": []
   },
   {
+   "key": "golden_windows_server_2022",
+   "title": "AAC Golden Benchmark, Windows Server 2022 - entry point",
+   "internal": true,
+   "standards": [],
+   "class": [
+    "security"
+   ],
+   "domains": [
+    "windows"
+   ],
+   "directories": [
+    "golden/windows_server_2022"
+   ],
+   "paths": [
+    "golden/parameters/windows_server_2022",
+    "golden/windows_server_2022"
+   ],
+   "depends_on": [
+    "golden/parameters/windows_server_2022"
+   ],
+   "entrypoints": [
+    "data.golden_windows_server_2022.main.compliance_report"
+   ],
+   "policy_files": 12,
+   "label": "experimental",
+   "example": null,
+   "gaps": []
+  },
+  {
    "key": "govramp",
    "title": "GovRAMP (formerly StateRAMP) \u2014 Low / Moderate / High baselines and Core / Ready / Authorized statuses: one result per baseline control, taken from the NIST SP 800-53 module",
    "internal": false,

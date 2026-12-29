@@ -1,0 +1,274 @@
+# Windows facts, in the shape the library's STIG and CIS Windows modules read. A check names what it reads in its row:
+#   registry        list of [key, value name, comparison, wanted]     input.registry
+#   user_registry   the same, required in every loaded user profile   input.registry_users.<SID>
+#   policy          [key, comparison, wanted]                         input.secedit.system_access
+#   right           a privilege constant, held by SIDs; the row's first parameter lists them, and its kind says whether
+#                   they are the only ones allowed or the ones required            input.secedit.privilege_rights
+#   audit           a subcategory GUID; the row's first parameter lists the events required    input.audit_policy
+#   role            domain_controller or member_server, when the check is for one role only
+#   function        a name the row's first parameter lists; the check applies while the list holds it
+#   collected_by    "stig" when only the STIG module reads the value, so the CIS collector list does not hold it
+#
+# A key or a value name is matched without regard to case, as Windows does: the two modules spell some differently.
+# Role: input.system_info.domain_role (STIG shape) or input.cis_profile.role (CIS shape). A check for one role has no
+# answer until one of them is sent, and none when they disagree.
+
+_registry_values[[lower(path), lower(name)]] contains {"source": sprintf("registry[%s].%s", [path, name]), "value": v} if {
+	some path, values in input.registry
+	some name, v in values
+}
+
+_registry_unreadable[lower(path)] contains {"source": sprintf("registry[%s]", [path]), "value": values} if {
+	some path, values in input.registry
+	not is_object(values)
+}
+
+# {check id: what the row's field names}, for the rows that have the field
+_rows(field) := {id: v |
+	some id, c in CHECKS
+	v := object.get(c, field, null)
+	v != null
+}
+
+_section_state(v) := "sent" if {
+	is_object(v)
+	count(v) > 0
+} else := "not collected" if {
+	v in {null, {}}
+} else := "invalid"
+
+_section(path) := object.get(input, path, null)
+
+# ---- role
+
+_role_facts["system_info.domain_role"] := v if {
+	v := _section(["system_info", "domain_role"])
+	v != null
+}
+
+_role_facts["cis_profile.role"] := v if {
+	v := _section(["cis_profile", "role"])
+	v != null
+}
+
+_role_named := {"domain_controller": "domain_controller", "member": "member_server", "standalone": "member_server", "member_server": "member_server"}
+
+_role_of(v) := _role_named[v] if {
+	is_string(v)
+} else := "not readable"
+
+_role := r if {
+	roles := {_role_of(v) | some v in _role_facts}
+	count(roles) == 1
+	some r in roles
+	r in {"domain_controller", "member_server"}
+}
+
+# the checks that apply whatever the role is, and those of the role the host has
+_judged := (object.keys(CHECKS) - object.keys(_rows("role"))) | {id | some id, role in _rows("role"); role == _role}
+
+readings contains _reading(id, "system_info.domain_role, cis_profile.role", "invalid", _role_facts) if {
+	some id, _ in _rows("role")
+	not _role
+	_facts_supplied
+}
+
+# the host has the other role, or the adopting organisation took the function out of the list
+_windows_not_applicable contains id if {
+	some id, role in _rows("role")
+	role != _role
+}
+
+_windows_not_applicable contains id if {
+	some id, name in _rows("function")
+	count({name} - {f | some f in _p(CHECKS[id].parameters[0])}) == 1
+}
+
+# ---- registry
+
+readings contains _reading(id, "registry", "invalid", type_name(input.registry)) if {
+	some id, _ in _rows("registry")
+	_section_state(_section(["registry"])) == "invalid"
+}
+
+readings contains r if {
+	_section_state(_section(["registry"])) == "sent"
+	some id, settings in _rows("registry")
+	id in _judged
+	some s in settings
+	some r in _registry_readings(id, CHECKS[id], s)
+}
+
+_registry_readings(id, c, s) := (_present | _unreadable) | {_missing_reading(id, c, s) | count(_present | _unreadable) == 0} if {
+	key := lower(s[0])
+	_present := {_reading(id, row.source, _setting_state(s[2], s[3], row.value), row.value) | some row in _registry_values[[key, lower(s[1])]]}
+	_unreadable := {_reading(id, row.source, "invalid", row.value) | some row in _registry_unreadable[key]}
+}
+
+# the registry was read and the value is not in it. A check of several values fails here at once: `unset` would give
+# way to another value that is met.
+_missing_reading(id, c, s) := _reading(id, sprintf("registry[%s].%s", [s[0], s[1]]), state, "not in the collected registry values") if {
+	state := _missing_state(c, s)
+}
+
+_missing_state(c, s) := "met" if {
+	s[2] == "absent"
+} else := "invalid" if {
+	c.collected_by == "stig"
+} else := "unmet" if {
+	count(c.registry) > 1
+} else := "unset"
+
+# comparisons. A REG_DWORD arrives as a JSON number and a REG_SZ as text, also when it holds a number; the wrong type
+# is a fault of the collection and leaves the check without an answer.
+_setting_state("number", want, v) := "invalid" if {
+	not is_number(v)
+} else := _state(v == want)
+
+_setting_state("one_of", want, v) := "invalid" if {
+	not is_number(v)
+} else := _state(v in {x | some x in want})
+
+_setting_state("parameter", name, v) := _num_state(name, v)
+
+_setting_state("digits", want, v) := "invalid" if {
+	not _digits(v)
+} else := _state(to_number(trim_space(v)) == want)
+
+_setting_state("text", want, v) := "invalid" if {
+	not is_string(v)
+} else := _state(lower(trim_space(v)) == lower(want))
+
+_setting_state("any text", _, v) := "invalid" if {
+	not is_string(v)
+} else := _state(trim_space(v) != "")
+
+_setting_state("absent", _, v) := "invalid" if {
+	v == null
+} else := _state(v in {"", []})
+
+_digits(v) if {
+	is_string(v)
+	regex.match(`^\s*[0-9]+\s*$`, v)
+}
+
+# ---- user profiles: only real accounts (S-1-5-21-...) carry user policy, and each loaded one must comply
+
+_user_hives := {sid: hive |
+	some sid, hive in input.registry_users
+	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+}
+
+readings contains _reading(id, "registry_users", "invalid", type_name(input.registry_users)) if {
+	some id, _ in _rows("user_registry")
+	_section_state(_section(["registry_users"])) == "invalid"
+}
+
+readings contains _reading(id, sprintf("registry_users[%s][%s].%s", [sid, s[0], s[1]]), _user_state(hive, s), _user_value(hive, s)) if {
+	some id, settings in _rows("user_registry")
+	some s in settings
+	some sid, hive in _user_hives
+}
+
+_user_values(hive, s) := [v |
+	some path, values in hive
+	lower(path) == lower(s[0])
+	some name, v in values
+	lower(name) == lower(s[1])
+]
+
+_user_unreadable(hive, _) if not is_object(hive)
+
+_user_unreadable(hive, s) if {
+	some path, values in hive
+	lower(path) == lower(s[0])
+	not is_object(values)
+}
+
+_user_state(hive, s) := "invalid" if {
+	_user_unreadable(hive, s)
+} else := "unmet" if {
+	count(_user_values(hive, s)) == 0
+} else := "unmet" if {
+	some v in _user_values(hive, s)
+	_setting_state(s[2], s[3], v) == "unmet"
+} else := "invalid" if {
+	some v in _user_values(hive, s)
+	_setting_state(s[2], s[3], v) == "invalid"
+} else := "met"
+
+_user_value(hive, s) := "not readable" if {
+	_user_unreadable(hive, s)
+} else := "not set" if {
+	count(_user_values(hive, s)) == 0
+} else := _user_values(hive, s)
+
+# ---- account policy (secedit)
+
+readings contains _reading(id, "secedit.system_access", "invalid", "not an object") if {
+	some id, _ in _rows("policy")
+	_section_state(_section(["secedit", "system_access"])) == "invalid"
+}
+
+readings contains _reading(id, sprintf("secedit.system_access.%s", [policy[0]]), state, v) if {
+	_section_state(_section(["secedit", "system_access"])) == "sent"
+	some id, policy in _rows("policy")
+	some k, v in input.secedit.system_access
+	k == policy[0]
+	state := _setting_state(policy[1], policy[2], v)
+}
+
+readings contains _reading(id, sprintf("secedit.system_access.%s", [policy[0]]), "unset", null) if {
+	_section_state(_section(["secedit", "system_access"])) == "sent"
+	some id, policy in _rows("policy")
+	count({policy[0]} - object.keys(input.secedit.system_access)) == 1
+}
+
+# ---- user rights (secedit): a right nobody holds is left out of the export, so an absent one is an empty list
+
+readings contains _reading(id, "secedit.privilege_rights", "invalid", "not an object") if {
+	some id, _ in _rows("right")
+	_section_state(_section(["secedit", "privilege_rights"])) == "invalid"
+}
+
+readings contains _reading(id, sprintf("secedit.privilege_rights.%s", [right]), _right_state(parameters[CHECKS[id].parameters[0]], v), v) if {
+	_section_state(_section(["secedit", "privilege_rights"])) == "sent"
+	some id, right in _rows("right")
+	id in _judged
+	v := object.get(input.secedit.privilege_rights, right, [])
+}
+
+_right_state(p, v) := "invalid" if {
+	not _sid_list(v)
+} else := _state(count(_sids(v) - _sids(p.value)) == 0) if {
+	p.kind == "allowed"
+} else := _state(count(_sids(p.value) - _sids(v)) == 0)
+
+_sid_list(v) if {
+	is_array(v)
+	every s in v { is_string(s) }
+}
+
+_sids(v) := {upper(trim_left(trim_space(s), "*")) | some s in v}
+
+# ---- advanced audit policy: 0 none, 1 success, 2 failure, 3 both
+
+readings contains _reading(id, "audit_policy", "invalid", type_name(input.audit_policy)) if {
+	some id, _ in _rows("audit")
+	_section_state(_section(["audit_policy"])) == "invalid"
+}
+
+# a subcategory that is not in the facts gives no reading: the collector leaves out one it could not tell apart
+readings contains _reading(id, sprintf("audit_policy[%s]", [guid]), _audit_state(_p(CHECKS[id].parameters[0]), v), v) if {
+	_section_state(_section(["audit_policy"])) == "sent"
+	some id, audit in _rows("audit")
+	id in _judged
+	some guid, v in input.audit_policy
+	lower(guid) == audit
+}
+
+_audit_events := {0: set(), 1: {"success"}, 2: {"failure"}, 3: {"success", "failure"}}
+
+_audit_state(want, v) := "invalid" if {
+	not v in object.keys(_audit_events)
+} else := _state(count({lower(trim_space(e)) | some e in want} - _audit_events[v]) == 0)
