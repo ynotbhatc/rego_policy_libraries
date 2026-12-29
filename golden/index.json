@@ -19,6 +19,24 @@
      "SC-13"
     ],
     "parameters": 49
+   },
+   "windows_server_2022": {
+    "stig": "DISA STIG for Windows Server 2022 V2R11",
+    "cis": "CIS Microsoft Windows Server 2022 Benchmark v5.1.0",
+    "cis_to_control": "editorial (golden/editorial/windows_server_2022/data.json)",
+    "controls": [
+     "AC-7",
+     "AC-8",
+     "AC-11",
+     "AC-12",
+     "AC-17",
+     "AU-12",
+     "CM-7",
+     "IA-5",
+     "SC-8",
+     "SC-13"
+    ],
+    "parameters": 56
    }
   },
   "controls": {
@@ -164,6 +182,61 @@
       "sshd_max_auth_tries"
      ],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/ac_7.rego",
+     "package": "golden.windows_server_2022.ac_7",
+     "checks": {
+      "AC-7.01": {
+       "title": "an account locks after a few failed logons",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.2.2"
+       ],
+       "parameters": [
+        "lockout_threshold"
+       ]
+      },
+      "AC-7.02": {
+       "title": "a locked account stays locked",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.2.1"
+       ],
+       "parameters": [
+        "lockout_duration"
+       ]
+      },
+      "AC-7.03": {
+       "title": "failed logons are counted over a long enough interval",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.2.4"
+       ],
+       "parameters": [
+        "lockout_window"
+       ]
+      }
+     },
+     "stig": [],
+     "cis": [
+      "1.2.1",
+      "1.2.2",
+      "1.2.4"
+     ],
+     "parameters": [
+      "lockout_duration",
+      "lockout_threshold",
+      "lockout_window"
+     ],
+     "not_covered": {
+      "WN22-AC-000010": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000020": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000030": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "AC-8": {
@@ -275,6 +348,47 @@
       "sshd_banner_files"
      ],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/ac_8.rego",
+     "package": "golden.windows_server_2022.ac_8",
+     "checks": {
+      "AC-8.01": {
+       "title": "the logon screen shows the approved notice",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000130"
+       ],
+       "cis": [
+        "2.3.7.4"
+       ],
+       "parameters": [
+        "banner_text"
+       ]
+      },
+      "AC-8.02": {
+       "title": "the logon notice has a title",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.7.5"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-SO-000130"
+     ],
+     "cis": [
+      "2.3.7.4",
+      "2.3.7.5"
+     ],
+     "parameters": [
+      "banner_text"
+     ],
+     "not_covered": {
+      "WN22-SO-000140": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "AC-11": {
@@ -420,6 +534,55 @@
       "shell_timeout"
      ],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/ac_11.rego",
+     "package": "golden.windows_server_2022.ac_11",
+     "checks": {
+      "AC-11.01": {
+       "title": "an idle session locks in time",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000120"
+       ],
+       "cis": [
+        "2.3.7.3"
+       ],
+       "parameters": [
+        "inactivity_limit"
+       ]
+      },
+      "AC-11.02": {
+       "title": "the locked screen shows no application notices",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.29.5"
+       ],
+       "parameters": []
+      },
+      "AC-11.03": {
+       "title": "the locked screen shows no toast notices of a user",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.5.1.1"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-SO-000120"
+     ],
+     "cis": [
+      "2.3.7.3",
+      "18.9.29.5",
+      "19.5.1.1"
+     ],
+     "parameters": [
+      "inactivity_limit"
+     ],
+     "not_covered": {}
     }
    },
    "AC-12": {
@@ -466,6 +629,56 @@
       "sshd_client_alive_interval"
      ],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/ac_12.rego",
+     "package": "golden.windows_server_2022.ac_12",
+     "checks": {
+      "AC-12.01": {
+       "title": "an idle Remote Desktop session ends in time",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.57.3.10.1"
+       ],
+       "parameters": [
+        "rdp_idle_limit"
+       ]
+      },
+      "AC-12.02": {
+       "title": "an idle file-sharing session ends in time",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.9.1"
+       ],
+       "parameters": [
+        "smb_idle_limit"
+       ]
+      },
+      "AC-12.03": {
+       "title": "a file-sharing session ends when the logon hours do",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.9.3"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [],
+     "cis": [
+      "2.3.9.1",
+      "2.3.9.3",
+      "18.10.57.3.10.1"
+     ],
+     "parameters": [
+      "rdp_idle_limit",
+      "smb_idle_limit"
+     ],
+     "not_covered": {
+      "WN22-DC-000160": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "AC-17": {
@@ -716,6 +929,142 @@
       "sshd_max_startups"
      ],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/ac_17.rego",
+     "package": "golden.windows_server_2022.ac_17",
+     "checks": {
+      "AC-17.01": {
+       "title": "Remote Desktop accepts only secure RPC",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000370"
+       ],
+       "cis": [
+        "18.10.57.3.9.2"
+       ],
+       "parameters": []
+      },
+      "AC-17.02": {
+       "title": "Remote Desktop encrypts at the high level",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000380"
+       ],
+       "cis": [
+        "18.10.57.3.9.5"
+       ],
+       "parameters": []
+      },
+      "AC-17.03": {
+       "title": "Remote Desktop uses TLS",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.57.3.9.3"
+       ],
+       "parameters": []
+      },
+      "AC-17.04": {
+       "title": "Remote Desktop authenticates before it opens a session",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.57.3.9.4"
+       ],
+       "parameters": []
+      },
+      "AC-17.05": {
+       "title": "only the named groups log on to a domain controller over Remote Desktop",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.2.9"
+       ],
+       "parameters": [
+        "rdp_logon_domain_controller"
+       ]
+      },
+      "AC-17.06": {
+       "title": "only the named groups log on to a member server over Remote Desktop",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.2.10"
+       ],
+       "parameters": [
+        "rdp_logon_member_server"
+       ]
+      },
+      "AC-17.07": {
+       "title": "a domain controller refuses the named accounts over Remote Desktop",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.2.25"
+       ],
+       "parameters": [
+        "rdp_denied_domain_controller"
+       ]
+      },
+      "AC-17.08": {
+       "title": "a member server refuses the named accounts over Remote Desktop",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.2.26"
+       ],
+       "parameters": [
+        "rdp_denied_member_server"
+       ]
+      },
+      "AC-17.09": {
+       "title": "nobody can offer Remote Assistance unasked",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.37.1"
+       ],
+       "parameters": []
+      },
+      "AC-17.10": {
+       "title": "nobody can ask for Remote Assistance",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.37.2"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-CC-000370",
+      "WN22-CC-000380"
+     ],
+     "cis": [
+      "2.2.9",
+      "2.2.10",
+      "2.2.25",
+      "2.2.26",
+      "18.9.37.1",
+      "18.9.37.2",
+      "18.10.57.3.9.2",
+      "18.10.57.3.9.3",
+      "18.10.57.3.9.4",
+      "18.10.57.3.9.5"
+     ],
+     "parameters": [
+      "rdp_denied_domain_controller",
+      "rdp_denied_member_server",
+      "rdp_logon_domain_controller",
+      "rdp_logon_member_server"
+     ],
+     "not_covered": {
+      "WN22-AU-000190": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000200": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000410": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-MS-000120": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "AU-12": {
@@ -1567,6 +1916,613 @@
       "audit_time_syscalls"
      ],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/au_12.rego",
+     "package": "golden.windows_server_2022.au_12",
+     "checks": {
+      "AU-12.01": {
+       "title": "the audit subcategories are in force",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000050"
+       ],
+       "cis": [
+        "2.3.2.1"
+       ],
+       "parameters": []
+      },
+      "AU-12.02": {
+       "title": "Windows audits credential validation",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.1.1"
+       ],
+       "parameters": [
+        "audit_credential_validation"
+       ]
+      },
+      "AU-12.03": {
+       "title": "Windows audits Kerberos ticket requests",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.1.2"
+       ],
+       "parameters": [
+        "audit_kerberos_authentication"
+       ]
+      },
+      "AU-12.04": {
+       "title": "Windows audits Kerberos service ticket requests",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.1.3"
+       ],
+       "parameters": [
+        "audit_kerberos_service_tickets"
+       ]
+      },
+      "AU-12.05": {
+       "title": "Windows audits changes to application groups",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.2.1"
+       ],
+       "parameters": [
+        "audit_application_groups"
+       ]
+      },
+      "AU-12.06": {
+       "title": "Windows audits changes to computer accounts",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.2.2"
+       ],
+       "parameters": [
+        "audit_computer_accounts"
+       ]
+      },
+      "AU-12.07": {
+       "title": "Windows audits changes to distribution groups",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.2.3"
+       ],
+       "parameters": [
+        "audit_distribution_groups"
+       ]
+      },
+      "AU-12.08": {
+       "title": "Windows audits other account management",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.2.4"
+       ],
+       "parameters": [
+        "audit_other_account_management"
+       ]
+      },
+      "AU-12.09": {
+       "title": "Windows audits changes to security groups",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.2.5"
+       ],
+       "parameters": [
+        "audit_security_groups"
+       ]
+      },
+      "AU-12.10": {
+       "title": "Windows audits changes to user accounts",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.2.6"
+       ],
+       "parameters": [
+        "audit_user_accounts"
+       ]
+      },
+      "AU-12.11": {
+       "title": "Windows audits connected devices",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.3.1"
+       ],
+       "parameters": [
+        "audit_plug_and_play"
+       ]
+      },
+      "AU-12.12": {
+       "title": "Windows audits started processes",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.3.2"
+       ],
+       "parameters": [
+        "audit_process_creation"
+       ]
+      },
+      "AU-12.13": {
+       "title": "Windows audits access to directory objects",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.4.1"
+       ],
+       "parameters": [
+        "audit_directory_access"
+       ]
+      },
+      "AU-12.14": {
+       "title": "Windows audits changes to directory objects",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.4.2"
+       ],
+       "parameters": [
+        "audit_directory_changes"
+       ]
+      },
+      "AU-12.15": {
+       "title": "Windows audits locked accounts",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.5.1"
+       ],
+       "parameters": [
+        "audit_account_lockout"
+       ]
+      },
+      "AU-12.16": {
+       "title": "Windows audits the groups of a new logon",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.5.2"
+       ],
+       "parameters": [
+        "audit_group_membership"
+       ]
+      },
+      "AU-12.17": {
+       "title": "Windows audits logoffs",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.5.3"
+       ],
+       "parameters": [
+        "audit_logoff"
+       ]
+      },
+      "AU-12.18": {
+       "title": "Windows audits logons",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.5.4"
+       ],
+       "parameters": [
+        "audit_logon"
+       ]
+      },
+      "AU-12.19": {
+       "title": "Windows audits other logon and logoff events",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.5.5"
+       ],
+       "parameters": [
+        "audit_other_logon_events"
+       ]
+      },
+      "AU-12.20": {
+       "title": "Windows audits logons with special privileges",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.5.6"
+       ],
+       "parameters": [
+        "audit_special_logon"
+       ]
+      },
+      "AU-12.21": {
+       "title": "Windows audits access to single files on shares",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.6.1"
+       ],
+       "parameters": [
+        "audit_detailed_file_share"
+       ]
+      },
+      "AU-12.22": {
+       "title": "Windows audits access to file shares",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.6.2"
+       ],
+       "parameters": [
+        "audit_file_share"
+       ]
+      },
+      "AU-12.23": {
+       "title": "Windows audits other object access",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.6.3"
+       ],
+       "parameters": [
+        "audit_other_object_access"
+       ]
+      },
+      "AU-12.24": {
+       "title": "Windows audits access to removable storage",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.6.4"
+       ],
+       "parameters": [
+        "audit_removable_storage"
+       ]
+      },
+      "AU-12.25": {
+       "title": "Windows audits changes to the audit policy",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.7.1"
+       ],
+       "parameters": [
+        "audit_audit_policy_change"
+       ]
+      },
+      "AU-12.26": {
+       "title": "Windows audits changes to the authentication policy",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.7.2"
+       ],
+       "parameters": [
+        "audit_authentication_policy_change"
+       ]
+      },
+      "AU-12.27": {
+       "title": "Windows audits changes to the authorization policy",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.7.3"
+       ],
+       "parameters": [
+        "audit_authorization_policy_change"
+       ]
+      },
+      "AU-12.28": {
+       "title": "Windows audits changes to firewall rules",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.7.4"
+       ],
+       "parameters": [
+        "audit_firewall_rule_change"
+       ]
+      },
+      "AU-12.29": {
+       "title": "Windows audits other policy changes",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.7.5"
+       ],
+       "parameters": [
+        "audit_other_policy_change"
+       ]
+      },
+      "AU-12.30": {
+       "title": "Windows audits the use of sensitive privileges",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.8.1"
+       ],
+       "parameters": [
+        "audit_sensitive_privilege_use"
+       ]
+      },
+      "AU-12.31": {
+       "title": "Windows audits the IPsec driver",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.9.1"
+       ],
+       "parameters": [
+        "audit_ipsec_driver"
+       ]
+      },
+      "AU-12.32": {
+       "title": "Windows audits other system events",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.9.2"
+       ],
+       "parameters": [
+        "audit_other_system_events"
+       ]
+      },
+      "AU-12.33": {
+       "title": "Windows audits changes of the security state",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.9.3"
+       ],
+       "parameters": [
+        "audit_security_state_change"
+       ]
+      },
+      "AU-12.34": {
+       "title": "Windows audits extensions of the security system",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.9.4"
+       ],
+       "parameters": [
+        "audit_security_system_extension"
+       ]
+      },
+      "AU-12.35": {
+       "title": "Windows audits integrity violations",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "17.9.5"
+       ],
+       "parameters": [
+        "audit_system_integrity"
+       ]
+      },
+      "AU-12.36": {
+       "title": "incoming NTLM traffic is audited",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.11.11"
+       ],
+       "parameters": []
+      },
+      "AU-12.37": {
+       "title": "NTLM authentication in the domain is audited",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.11.12"
+       ],
+       "parameters": []
+      },
+      "AU-12.38": {
+       "title": "connections to the OneSettings service are recorded",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.16.4"
+       ],
+       "parameters": []
+      },
+      "AU-12.39": {
+       "title": "the firewall logs dropped packets (domain profile)",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "9.1.6"
+       ],
+       "parameters": []
+      },
+      "AU-12.40": {
+       "title": "the firewall logs accepted connections (domain profile)",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "9.1.7"
+       ],
+       "parameters": []
+      },
+      "AU-12.41": {
+       "title": "the firewall logs dropped packets (private profile)",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "9.2.6"
+       ],
+       "parameters": []
+      },
+      "AU-12.42": {
+       "title": "the firewall logs accepted connections (private profile)",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "9.2.7"
+       ],
+       "parameters": []
+      },
+      "AU-12.43": {
+       "title": "the firewall logs dropped packets (public profile)",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "9.3.8"
+       ],
+       "parameters": []
+      },
+      "AU-12.44": {
+       "title": "the firewall logs accepted connections (public profile)",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "9.3.9"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-SO-000050"
+     ],
+     "cis": [
+      "2.3.2.1",
+      "2.3.11.11",
+      "2.3.11.12",
+      "9.1.6",
+      "9.1.7",
+      "9.2.6",
+      "9.2.7",
+      "9.3.8",
+      "9.3.9",
+      "17.1.1",
+      "17.1.2",
+      "17.1.3",
+      "17.2.1",
+      "17.2.2",
+      "17.2.3",
+      "17.2.4",
+      "17.2.5",
+      "17.2.6",
+      "17.3.1",
+      "17.3.2",
+      "17.4.1",
+      "17.4.2",
+      "17.5.1",
+      "17.5.2",
+      "17.5.3",
+      "17.5.4",
+      "17.5.5",
+      "17.5.6",
+      "17.6.1",
+      "17.6.2",
+      "17.6.3",
+      "17.6.4",
+      "17.7.1",
+      "17.7.2",
+      "17.7.3",
+      "17.7.4",
+      "17.7.5",
+      "17.8.1",
+      "17.9.1",
+      "17.9.2",
+      "17.9.3",
+      "17.9.4",
+      "17.9.5",
+      "18.10.16.4"
+     ],
+     "parameters": [
+      "audit_account_lockout",
+      "audit_application_groups",
+      "audit_audit_policy_change",
+      "audit_authentication_policy_change",
+      "audit_authorization_policy_change",
+      "audit_computer_accounts",
+      "audit_credential_validation",
+      "audit_detailed_file_share",
+      "audit_directory_access",
+      "audit_directory_changes",
+      "audit_distribution_groups",
+      "audit_file_share",
+      "audit_firewall_rule_change",
+      "audit_group_membership",
+      "audit_ipsec_driver",
+      "audit_kerberos_authentication",
+      "audit_kerberos_service_tickets",
+      "audit_logoff",
+      "audit_logon",
+      "audit_other_account_management",
+      "audit_other_logon_events",
+      "audit_other_object_access",
+      "audit_other_policy_change",
+      "audit_other_system_events",
+      "audit_plug_and_play",
+      "audit_process_creation",
+      "audit_removable_storage",
+      "audit_security_groups",
+      "audit_security_state_change",
+      "audit_security_system_extension",
+      "audit_sensitive_privilege_use",
+      "audit_special_logon",
+      "audit_system_integrity",
+      "audit_user_accounts"
+     ],
+     "not_covered": {
+      "WN22-AU-000070": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000080": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000090": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000100": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000110": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000120": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000130": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000140": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000160": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000170": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000180": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000190": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000200": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000210": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000220": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000230": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000240": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000250": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000260": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000270": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000280": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000290": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000300": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000310": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000320": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000330": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000340": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000350": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000360": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000370": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000380": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000390": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000583": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000585": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000586": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000587": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AU-000588": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000170": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000180": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000190": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000200": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000210": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000220": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000230": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000240": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000250": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000260": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-UR-000170": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "CM-7": {
@@ -2479,6 +3435,875 @@
      "not_covered": {
       "RHEL-09-251035": "It is decided by a written attestation that the open services match the site's register of ports and services (PPSM). No collected fact decides it; stig_rhel_9 asks for the attestation."
      }
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/cm_7.rego",
+     "package": "golden.windows_server_2022.cm_7",
+     "checks": {
+      "CM-7.01": {
+       "title": "the locked screen shows no slide show",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000010"
+       ],
+       "cis": [
+        "18.1.1.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.02": {
+       "title": "WDigest keeps no password in memory",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000020"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.03": {
+       "title": "printer drivers are not downloaded over HTTP",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000150"
+       ],
+       "cis": [
+        "18.9.20.1.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.04": {
+       "title": "nothing is printed over HTTP",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000160"
+       ],
+       "cis": [
+        "18.9.20.1.6"
+       ],
+       "parameters": []
+      },
+      "CM-7.05": {
+       "title": "the logon screen offers no choice of network",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000170"
+       ],
+       "cis": [
+        "18.9.29.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.06": {
+       "title": "the program inventory is not sent out",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000200"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.07": {
+       "title": "AutoPlay is off for devices without a volume",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000210"
+       ],
+       "cis": [
+        "18.10.8.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.08": {
+       "title": "AutoRun commands are not run",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000220"
+       ],
+       "cis": [
+        "18.10.8.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.09": {
+       "title": "AutoPlay is off for every drive",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000230"
+       ],
+       "cis": [
+        "18.10.8.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.10": {
+       "title": "SmartScreen blocks what it warns about",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000300"
+       ],
+       "cis": [
+        "18.10.77.2.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.11": {
+       "title": "news feeds send no password unencrypted",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000400"
+       ],
+       "cis": [
+        "18.10.58.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.12": {
+       "title": "encrypted files are not indexed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-CC-000410"
+       ],
+       "cis": [
+        "18.10.59.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.13": {
+       "title": "a member server does not list its local users",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-MS-000030"
+       ],
+       "cis": [
+        "18.9.29.4"
+       ],
+       "parameters": []
+      },
+      "CM-7.14": {
+       "title": "the SMB version 1 server is off",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000390"
+       ],
+       "cis": [
+        "18.4.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.15": {
+       "title": "the SMB version 1 client is off",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000400"
+       ],
+       "cis": [
+        "18.4.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.16": {
+       "title": "the print spooler is disabled",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "5.1",
+        "5.2"
+       ],
+       "parameters": [
+        "unused_functions"
+       ]
+      },
+      "CM-7.17": {
+       "title": "the print spooler takes no remote clients",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.7.1"
+       ],
+       "parameters": [
+        "unused_functions"
+       ]
+      },
+      "CM-7.18": {
+       "title": "a member server gives no time to others",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.53.1.2"
+       ],
+       "parameters": [
+        "unused_functions"
+       ]
+      },
+      "CM-7.19": {
+       "title": "IPv6 is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.19.2.1"
+       ],
+       "parameters": [
+        "unused_functions"
+       ]
+      },
+      "CM-7.20": {
+       "title": "App Installer is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.18.1"
+       ],
+       "parameters": [
+        "unused_functions"
+       ]
+      },
+      "CM-7.21": {
+       "title": "the Windows package manager command line is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.18.7"
+       ],
+       "parameters": [
+        "unused_functions"
+       ]
+      },
+      "CM-7.22": {
+       "title": "the locked screen has no camera",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.1.1.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.23": {
+       "title": "no app uses the camera",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.11.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.24": {
+       "title": "speech is not sent to an online service",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.1.2.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.25": {
+       "title": "Settings loads no online tips",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.1.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.26": {
+       "title": "multicast DNS is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.4.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.27": {
+       "title": "multicast name resolution (LLMNR) is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.4.4"
+       ],
+       "parameters": []
+      },
+      "CM-7.28": {
+       "title": "fonts are not downloaded",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.5.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.29": {
+       "title": "peer-to-peer networking is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.10.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.30": {
+       "title": "nobody can set up a network bridge",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.11.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.31": {
+       "title": "nobody can share the internet connection",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.11.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.32": {
+       "title": "the Windows Connect Now wizards are off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.20.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.33": {
+       "title": "notifications do not come from the cloud",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.8.1.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.34": {
+       "title": "device apps are not downloaded by themselves",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.7.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.35": {
+       "title": "sessions do not move between devices",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.19.4"
+       ],
+       "parameters": []
+      },
+      "CM-7.36": {
+       "title": "handwriting samples are not shared",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.37": {
+       "title": "handwriting errors are not reported",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.38": {
+       "title": "the internet connection wizard does not call Microsoft",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.4"
+       ],
+       "parameters": []
+      },
+      "CM-7.39": {
+       "title": "web publishing wizards download nothing",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.5"
+       ],
+       "parameters": []
+      },
+      "CM-7.40": {
+       "title": "online registration is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.7"
+       ],
+       "parameters": []
+      },
+      "CM-7.41": {
+       "title": "search files are not updated from the internet",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.8"
+       ],
+       "parameters": []
+      },
+      "CM-7.42": {
+       "title": "Explorer offers no online print orders",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.9"
+       ],
+       "parameters": []
+      },
+      "CM-7.43": {
+       "title": "Explorer offers no publishing to the web",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.10"
+       ],
+       "parameters": []
+      },
+      "CM-7.44": {
+       "title": "Messenger sends no usage data",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.11"
+       ],
+       "parameters": []
+      },
+      "CM-7.45": {
+       "title": "Windows sends no usage data",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.12"
+       ],
+       "parameters": []
+      },
+      "CM-7.46": {
+       "title": "the clipboard is not shared between devices",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.33.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.47": {
+       "title": "user activity is not uploaded",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.33.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.48": {
+       "title": "the support tool does not talk to a provider",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.49.5.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.49": {
+       "title": "PerfTrack is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.49.11.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.50": {
+       "title": "the advertising ID is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.51.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.51": {
+       "title": "apps do not share data between users",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.4.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.52": {
+       "title": "no content of consumer accounts is shown",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.13.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.53": {
+       "title": "no cloud optimized content is shown",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.13.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.54": {
+       "title": "App Installer has no experimental features",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.18.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.55": {
+       "title": "App Installer does not skip the hash check",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.18.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.56": {
+       "title": "App Installer does not skip the malware scan",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.18.4"
+       ],
+       "parameters": []
+      },
+      "CM-7.57": {
+       "title": "App Installer does not skip the certificate check",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.18.5"
+       ],
+       "parameters": []
+      },
+      "CM-7.58": {
+       "title": "a web page cannot start App Installer",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.18.6"
+       ],
+       "parameters": []
+      },
+      "CM-7.59": {
+       "title": "the location service is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.36.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.60": {
+       "title": "messages are not kept in the cloud",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.40.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.61": {
+       "title": "apps cannot be pushed to the host",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.56.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.62": {
+       "title": "a search does not reach the cloud",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.59.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.63": {
+       "title": "the search box shows no highlights",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.59.4"
+       ],
+       "parameters": []
+      },
+      "CM-7.64": {
+       "title": "the ink workspace suggests no apps",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.81.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.65": {
+       "title": "the web proxy is not discovered by itself (WPAD)",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.11.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.66": {
+       "title": "NetBIOS names are not resolved on public networks",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.4.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.67": {
+       "title": "the ink workspace is off above the lock",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.81.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.68": {
+       "title": "the network mapper is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.9.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.69": {
+       "title": "the network responder is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.9.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.70": {
+       "title": "Windows Connect Now sets up no wireless network",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.20.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.71": {
+       "title": "Windows sends no error reports",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.20.1.13"
+       ],
+       "parameters": []
+      },
+      "CM-7.72": {
+       "title": "Help sends no feedback",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.6.6.1.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.73": {
+       "title": "Windows spotlight is off on the locked screen",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.7.8.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.74": {
+       "title": "spotlight shows nothing of third parties",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.7.8.2"
+       ],
+       "parameters": []
+      },
+      "CM-7.75": {
+       "title": "diagnostic data is not used for suggestions",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.7.8.3"
+       ],
+       "parameters": []
+      },
+      "CM-7.76": {
+       "title": "every spotlight feature is off",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.7.8.4"
+       ],
+       "parameters": []
+      },
+      "CM-7.77": {
+       "title": "the desktop has no spotlight pictures",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.7.8.5"
+       ],
+       "parameters": []
+      },
+      "CM-7.78": {
+       "title": "users do not share files of their profile",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.7.26.1"
+       ],
+       "parameters": []
+      },
+      "CM-7.79": {
+       "title": "codecs are not downloaded",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "19.7.46.2.1"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-00-000390",
+      "WN22-00-000400",
+      "WN22-CC-000010",
+      "WN22-CC-000020",
+      "WN22-CC-000150",
+      "WN22-CC-000160",
+      "WN22-CC-000170",
+      "WN22-CC-000200",
+      "WN22-CC-000210",
+      "WN22-CC-000220",
+      "WN22-CC-000230",
+      "WN22-CC-000300",
+      "WN22-CC-000400",
+      "WN22-CC-000410",
+      "WN22-MS-000030"
+     ],
+     "cis": [
+      "5.1",
+      "5.2",
+      "18.1.1.1",
+      "18.1.1.2",
+      "18.1.2.2",
+      "18.1.3",
+      "18.4.2",
+      "18.4.3",
+      "18.6.4.1",
+      "18.6.4.2",
+      "18.6.4.4",
+      "18.6.5.1",
+      "18.6.9.1",
+      "18.6.9.2",
+      "18.6.10.2",
+      "18.6.11.2",
+      "18.6.11.3",
+      "18.6.19.2.1",
+      "18.6.20.1",
+      "18.6.20.2",
+      "18.7.1",
+      "18.8.1.1",
+      "18.9.7.2",
+      "18.9.19.4",
+      "18.9.20.1.1",
+      "18.9.20.1.2",
+      "18.9.20.1.3",
+      "18.9.20.1.4",
+      "18.9.20.1.5",
+      "18.9.20.1.6",
+      "18.9.20.1.7",
+      "18.9.20.1.8",
+      "18.9.20.1.9",
+      "18.9.20.1.10",
+      "18.9.20.1.11",
+      "18.9.20.1.12",
+      "18.9.20.1.13",
+      "18.9.29.2",
+      "18.9.29.4",
+      "18.9.33.1",
+      "18.9.33.2",
+      "18.9.49.5.1",
+      "18.9.49.11.1",
+      "18.9.51.1",
+      "18.9.53.1.2",
+      "18.10.4.1",
+      "18.10.8.1",
+      "18.10.8.2",
+      "18.10.8.3",
+      "18.10.11.1",
+      "18.10.13.1",
+      "18.10.13.2",
+      "18.10.18.1",
+      "18.10.18.2",
+      "18.10.18.3",
+      "18.10.18.4",
+      "18.10.18.5",
+      "18.10.18.6",
+      "18.10.18.7",
+      "18.10.36.1",
+      "18.10.40.1",
+      "18.10.56.1",
+      "18.10.58.2",
+      "18.10.59.2",
+      "18.10.59.3",
+      "18.10.59.4",
+      "18.10.77.2.1",
+      "18.10.81.1",
+      "18.10.81.2",
+      "18.11.1",
+      "19.6.6.1.1",
+      "19.7.8.1",
+      "19.7.8.2",
+      "19.7.8.3",
+      "19.7.8.4",
+      "19.7.8.5",
+      "19.7.26.1",
+      "19.7.46.2.1"
+     ],
+     "parameters": [
+      "unused_functions"
+     ],
+     "not_covered": {
+      "WN22-00-000080": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000270": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000320": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000330": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000340": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000350": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000360": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000370": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000380": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000410": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000130": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "IA-5": {
@@ -2940,6 +4765,307 @@
       "RHEL-09-631010": "It requires a DoD root certificate authority in the SSSD trust store. That is one organisation's PKI, not a requirement of IA-5 for every adopter; stig_rhel_9 checks it.",
       "RHEL-09-631015": "It checks how certificates are mapped to accounts, or accepts a written explanation. What a correct mapping is depends on the organisation's PKI; stig_rhel_9 checks it."
      }
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/ia_5.rego",
+     "package": "golden.windows_server_2022.ia_5",
+     "checks": {
+      "IA-5.01": {
+       "title": "old passwords cannot be used again",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.1.1"
+       ],
+       "parameters": [
+        "password_history"
+       ]
+      },
+      "IA-5.02": {
+       "title": "a password expires",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.1.2"
+       ],
+       "parameters": [
+        "password_max_age"
+       ]
+      },
+      "IA-5.03": {
+       "title": "a new password cannot be changed at once",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.1.3"
+       ],
+       "parameters": [
+        "password_min_age"
+       ]
+      },
+      "IA-5.04": {
+       "title": "a password has a minimum length",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.1.4"
+       ],
+       "parameters": [
+        "password_min_length"
+       ]
+      },
+      "IA-5.05": {
+       "title": "a password mixes kinds of characters",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.1.5"
+       ],
+       "parameters": []
+      },
+      "IA-5.06": {
+       "title": "a minimum password length above 14 can be set",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.1.6"
+       ],
+       "parameters": []
+      },
+      "IA-5.07": {
+       "title": "passwords are not stored in a form that can be decrypted",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "1.1.7"
+       ],
+       "parameters": []
+      },
+      "IA-5.08": {
+       "title": "passwords are not sent unencrypted to an SMB server",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000180"
+       ],
+       "cis": [
+        "2.3.8.2"
+       ],
+       "parameters": []
+      },
+      "IA-5.09": {
+       "title": "the LAN Manager hash of a password is not stored",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000300"
+       ],
+       "cis": [
+        "2.3.11.5"
+       ],
+       "parameters": []
+      },
+      "IA-5.10": {
+       "title": "a stored private key asks for its password",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000350"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "IA-5.11": {
+       "title": "a user is told in time that the password expires",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.7.7"
+       ],
+       "parameters": [
+        "password_expiry_warning_min",
+        "password_expiry_warning_max"
+       ]
+      },
+      "IA-5.12": {
+       "title": "Windows does not store passwords for network authentication",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.10.4"
+       ],
+       "parameters": []
+      },
+      "IA-5.13": {
+       "title": "no password is kept for an automatic logon",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.5.1"
+       ],
+       "parameters": []
+      },
+      "IA-5.14": {
+       "title": "a domain user cannot log on with a convenience PIN",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.29.6"
+       ],
+       "parameters": []
+      },
+      "IA-5.15": {
+       "title": "a password is not passed on in logon notifications",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.10.83.1"
+       ],
+       "parameters": []
+      },
+      "IA-5.16": {
+       "title": "a domain controller blocks keys with the ROCA weakness",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.41.1"
+       ],
+       "parameters": []
+      },
+      "IA-5.17": {
+       "title": "the local administrator password is managed by Windows LAPS",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.1"
+       ],
+       "parameters": []
+      },
+      "IA-5.18": {
+       "title": "a managed password cannot outlive the policy",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.2"
+       ],
+       "parameters": []
+      },
+      "IA-5.19": {
+       "title": "a managed password is encrypted in the directory",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.3"
+       ],
+       "parameters": []
+      },
+      "IA-5.20": {
+       "title": "a managed password mixes all kinds of characters",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.4"
+       ],
+       "parameters": []
+      },
+      "IA-5.21": {
+       "title": "a managed password has a minimum length",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.5"
+       ],
+       "parameters": [
+        "laps_password_length"
+       ]
+      },
+      "IA-5.22": {
+       "title": "a managed password expires",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.6"
+       ],
+       "parameters": [
+        "laps_password_age"
+       ]
+      },
+      "IA-5.23": {
+       "title": "a managed password is replaced soon after it was used",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.7"
+       ],
+       "parameters": [
+        "laps_reset_delay"
+       ]
+      },
+      "IA-5.24": {
+       "title": "a used managed password is replaced and its session ended",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.26.8"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-SO-000180",
+      "WN22-SO-000300",
+      "WN22-SO-000350"
+     ],
+     "cis": [
+      "1.1.1",
+      "1.1.2",
+      "1.1.3",
+      "1.1.4",
+      "1.1.5",
+      "1.1.6",
+      "1.1.7",
+      "2.3.7.7",
+      "2.3.8.2",
+      "2.3.10.4",
+      "2.3.11.5",
+      "18.5.1",
+      "18.9.26.1",
+      "18.9.26.2",
+      "18.9.26.3",
+      "18.9.26.4",
+      "18.9.26.5",
+      "18.9.26.6",
+      "18.9.26.7",
+      "18.9.26.8",
+      "18.9.29.6",
+      "18.9.41.1",
+      "18.10.83.1"
+     ],
+     "parameters": [
+      "laps_password_age",
+      "laps_password_length",
+      "laps_reset_delay",
+      "password_expiry_warning_max",
+      "password_expiry_warning_min",
+      "password_history",
+      "password_max_age",
+      "password_min_age",
+      "password_min_length"
+     ],
+     "not_covered": {
+      "WN22-00-000020": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000050": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-00-000210": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000040": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000050": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000060": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000070": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000080": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-AC-000090": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000280": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000290": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-DC-000300": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-PK-000010": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-PK-000020": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
+      "WN22-PK-000030": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "SC-8": {
@@ -3017,6 +5143,195 @@
      ],
      "parameters": [],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/sc_8.rego",
+     "package": "golden.windows_server_2022.sc_8",
+     "checks": {
+      "SC-8.01": {
+       "title": "the secure channel is always signed or encrypted",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000060"
+       ],
+       "cis": [
+        "2.3.6.1"
+       ],
+       "parameters": []
+      },
+      "SC-8.02": {
+       "title": "the secure channel is encrypted when the peer can",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000070"
+       ],
+       "cis": [
+        "2.3.6.2"
+       ],
+       "parameters": []
+      },
+      "SC-8.03": {
+       "title": "the secure channel is signed when the peer can",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000080"
+       ],
+       "cis": [
+        "2.3.6.3"
+       ],
+       "parameters": []
+      },
+      "SC-8.04": {
+       "title": "the secure channel uses a strong session key",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000110"
+       ],
+       "cis": [
+        "2.3.6.6"
+       ],
+       "parameters": []
+      },
+      "SC-8.05": {
+       "title": "the SMB client always signs",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000160"
+       ],
+       "cis": [
+        "2.3.8.1"
+       ],
+       "parameters": []
+      },
+      "SC-8.06": {
+       "title": "the SMB client signs when the server agrees",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000170"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "SC-8.07": {
+       "title": "the SMB server always signs",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000190"
+       ],
+       "cis": [
+        "2.3.9.2"
+       ],
+       "parameters": []
+      },
+      "SC-8.08": {
+       "title": "the SMB server signs when the client agrees",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000200"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "SC-8.09": {
+       "title": "a domain controller requires signed LDAP",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-DC-000320"
+       ],
+       "cis": [
+        "2.3.5.4"
+       ],
+       "parameters": []
+      },
+      "SC-8.10": {
+       "title": "a domain controller binds LDAP to its TLS channel",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.5.3"
+       ],
+       "parameters": []
+      },
+      "SC-8.11": {
+       "title": "a domain controller lets no account use an unprotected secure channel",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "2.3.5.2"
+       ],
+       "parameters": []
+      },
+      "SC-8.12": {
+       "title": "the SMB server speaks only a recent version",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.7.1"
+       ],
+       "parameters": [
+        "smb_min_dialect"
+       ]
+      },
+      "SC-8.13": {
+       "title": "the SMB client requires encryption",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.6.8.2"
+       ],
+       "parameters": []
+      },
+      "SC-8.14": {
+       "title": "remote print calls are encrypted",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.7.8"
+       ],
+       "parameters": []
+      },
+      "SC-8.15": {
+       "title": "CredSSP refuses peers without the encryption oracle fix",
+       "origin": "benchmark",
+       "stig": [],
+       "cis": [
+        "18.9.4.1"
+       ],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-DC-000320",
+      "WN22-SO-000060",
+      "WN22-SO-000070",
+      "WN22-SO-000080",
+      "WN22-SO-000110",
+      "WN22-SO-000160",
+      "WN22-SO-000170",
+      "WN22-SO-000190",
+      "WN22-SO-000200"
+     ],
+     "cis": [
+      "2.3.5.2",
+      "2.3.5.3",
+      "2.3.5.4",
+      "2.3.6.1",
+      "2.3.6.2",
+      "2.3.6.3",
+      "2.3.6.6",
+      "2.3.8.1",
+      "2.3.9.2",
+      "18.6.7.1",
+      "18.6.8.2",
+      "18.7.8",
+      "18.9.4.1"
+     ],
+     "parameters": [
+      "smb_min_dialect"
+     ],
+     "not_covered": {
+      "WN22-00-000260": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    },
    "SC-13": {
@@ -3127,6 +5442,29 @@
       "crypto_policy_min_rsa"
      ],
      "not_covered": {}
+    },
+    "windows_server_2022": {
+     "module": "golden/windows_server_2022/sc_13.rego",
+     "package": "golden.windows_server_2022.sc_13",
+     "checks": {
+      "SC-13.01": {
+       "title": "Windows uses FIPS-validated algorithms",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-SO-000360"
+       ],
+       "cis": [],
+       "parameters": []
+      }
+     },
+     "stig": [
+      "WN22-SO-000360"
+     ],
+     "cis": [],
+     "parameters": [],
+     "not_covered": {
+      "WN22-DC-000140": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+     }
     }
    }
   }

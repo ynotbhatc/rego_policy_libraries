@@ -1,0 +1,2579 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/golden_windows_server_2022/schema.json",
+ "title": "Input facts for golden_windows_server_2022",
+ "description": "Facts the module in golden/windows_server_2022/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "golden_windows_server_2022",
+ "x-entrypoint": "data.golden_windows_server_2022.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "golden/windows_server_2022/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.golden.windows_server_2022.fixtures_test.host_member",
+ "type": "object",
+ "properties": {
+  "audit_policy": {
+   "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 6 more.",
+   "type": "object",
+   "properties": {
+    "{0cce9210-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9211-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9212-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9213-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9214-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9215-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9216-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9217-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "{0cce921b-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce921c-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9224-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9227-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9228-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce922b-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce922f-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9230-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9231-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9232-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9234-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "{0cce9235-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9236-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9237-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9238-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9239-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce923a-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce923b-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "{0cce923c-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce923f-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9240-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9242-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9244-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "{0cce9245-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9248-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9249-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    }
+   }
+  },
+  "cis_profile": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "level": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "next_generation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "role": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "member_server"
+     ]
+    }
+   }
+  },
+  "parameters": {
+   "description": "Read in golden_windows_server_2022_complete.rego.",
+   "additionalProperties": {
+    "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 7 more."
+   },
+   "x-variable-key": "<name>"
+  },
+  "registry": {
+   "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 6 more.",
+   "type": "object",
+   "properties": {
+    "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AutoAdminLogon": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "0"
+       ]
+      },
+      "PasswordExpiryWarning": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        14
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\WinHttp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableWpad": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowOnlineTips": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "NoAutorun": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "NoDriveTypeAutoRun": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        255
+       ]
+      },
+      "NoOnlinePrintsWizard": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "NoPublishingWizard": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "NoWebServices": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ADPasswordEncryptionEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "BackupDirectory": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "PasswordAgeDays": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
+      },
+      "PasswordComplexity": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        4
+       ]
+      },
+      "PasswordExpirationProtectionEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "PasswordLength": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        15
+       ]
+      },
+      "PostAuthenticationActions": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        3
+       ]
+      },
+      "PostAuthenticationResetDelay": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        8
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "EnableMPR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "InactivityTimeoutSecs": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        900
+       ]
+      },
+      "LegalNoticeCaption": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "Notice"
+       ]
+      },
+      "LegalNoticeText": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture"
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\CredSSP\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowEncryptionOracle": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\SAM": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "SamNGCKeyROCAValidation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "NoDriveTypeAutoRun": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        255
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Camera": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowCamera": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ForceKeyProtection": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowInputPersonalization": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowBasicAuthInClear": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Messenger\\Client": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "CEIP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\PCHealth\\ErrorReporting": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DoReport": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Peernet": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Disabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\PushToInstall": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisablePushToInstall": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "CEIPEnable": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\SearchCompanion": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableContentFileUpdates": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\W32Time\\TimeProviders\\NtpServer": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "EnableMDNS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableMulticast": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableNetbios": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableHTTPPrinting": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "DisableWebPnPDownload": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "MaxIdleTime": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        900000
+       ]
+      },
+      "MinEncryptionLevel": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        3
+       ]
+      },
+      "SecurityLayer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      },
+      "UserAuthentication": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "fAllowToGetHelp": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "fAllowUnsolicited": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "fEncryptRPCTraffic": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\Logging": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "LogDroppedPackets": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "LogSuccessfulConnections": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PrivateProfile\\Logging": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "LogDroppedPackets": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "LogSuccessfulConnections": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile\\Logging": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "LogDroppedPackets": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "LogSuccessfulConnections": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowSuggestedAppsInWindowsInkWorkspace": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "AllowWindowsInkWorkspace": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisabledByGroupPolicy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableInventory": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "EnableAppInstaller": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableBypassCertificatePinningForMicrosoftStore": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableExperimentalFeatures": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableHashOverride": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableLocalArchiveMalwareScanOverride": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableMSAppInstallerProtocol": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableWindowsPackageManagerCommandLineInterfaces": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableCloudOptimizedContent": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "DisableConsumerAccountStateContent": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\AppModel\\StateManager": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowSharedLocalAppData": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "NoCloudApplicationNotification": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "EnableOneSettingsAuditing": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "PreventDeviceMetadataFromNetwork": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "NoAutoplayfornonVolume": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "PreventHandwritingErrorReports": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Internet Connection Wizard": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ExitOnMSICW": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowLLTDIOOnDomain": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "AllowLLTDIOOnPublicNet": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "AllowRspndrOnDomain": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "AllowRspndrOnPublicNet": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableLLTDIO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableRspndr": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "ProhibitLLTDIOOnPrivateNet": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "ProhibitRspndrOnPrivateNet": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanServer": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "MinSmb2Dialect": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        785
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanWorkstation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "RequireEncryption": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableLocation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Messaging": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowMessageSync": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Network Connections": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "NC_AllowNetBridge_NLA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "NC_ShowSharedAccessUI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "NoLockScreenCamera": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "NoLockScreenSlideshow": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Registration Wizard Control": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "NoRegistration": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\ScriptedDiagnosticsProvider\\Policy": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableQueryRemoteServer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowCrossDeviceClipboard": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "AllowDomainPINLogon": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "DisableLockScreenAppNotifications": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "DontDisplayNetworkSelectionUI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "EnableCdp": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableFontProviders": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableSmartScreen": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "EnumerateLocalUsers": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "ShellSmartScreenLevel": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "Block"
+       ]
+      },
+      "UploadUserActivities": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\TabletPC": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "PreventHandwritingDataSharing": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\Registrars": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableFlashConfigRegistrar": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "DisableInBand802DOT11Registrar": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "DisableUPnPRegistrar": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "DisableWPDRegistrar": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableRegistrars": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\UI": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableWcnUi": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{9c5a40da-b965-4fc3-8781-88dd50a6299d}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ScenarioExecutionEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Disabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowCloudSearch": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "AllowIndexingEncryptedStoresOrItems": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableDynamicContentInWSB": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableDomainCreds": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "NoLMHash": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "SCENoApplyLegacyAuditPolicy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AuditReceivingNTLMTraffic": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Print": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "RpcAuthnLevelPrivacyEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "UseLogonCredential": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AutoDisconnect": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        15
+       ]
+      },
+      "EnableSecuritySignature": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "RequireSecuritySignature": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "enableforcedlogoff": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "SMB1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "EnablePlainTextPassword": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableSecuritySignature": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "RequireSecuritySignature": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "LDAPServerIntegrity": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      },
+      "LdapEnforceChannelBinding": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AuditNTLMInDomain": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        7
+       ]
+      },
+      "RequireSignOrSeal": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "RequireStrongKey": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "SealSecureChannel": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "SignSecureChannel": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Spooler": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Start": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        4
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\TCPIP6\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisabledComponents": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        255
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Start": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        4
+       ]
+      }
+     }
+    },
+    "HKLM\\Software\\Policies\\Microsoft\\Internet Explorer\\Feeds": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AllowBasicAuthInClear": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\Printers": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "RegisterSpoolerRemoteRpcEndPoint": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
+      }
+     }
+    },
+    "HKLM\\System\\CurrentControlSet\\Control\\SAM": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "RelaxMinimumPasswordLengthLimits": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    }
+   }
+  },
+  "registry_users": {
+   "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 6 more.",
+   "type": "object",
+   "properties": {
+    "S-1-5-21-1000000001-1000000002-1000000003-1001": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "DisableSpotlightCollectionOnDesktop": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "NoInplaceSharing": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "NoImplicitFeedback": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\WindowsMediaPlayer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "PreventCodecDownload": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\Windows\\CloudContent": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "ConfigureWindowsSpotlight": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DisableTailoredExperiencesWithDiagnosticData": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "DisableThirdPartySuggestions": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "DisableWindowsSpotlightFeatures": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "NoToastApplicationNotificationOnLockScreen": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "S-1-5-21-1000000001-1000000002-1000000003-1002": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "DisableSpotlightCollectionOnDesktop": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "NoInplaceSharing": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "NoImplicitFeedback": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\WindowsMediaPlayer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "PreventCodecDownload": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\Windows\\CloudContent": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "ConfigureWindowsSpotlight": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DisableTailoredExperiencesWithDiagnosticData": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "DisableThirdPartySuggestions": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "DisableWindowsSpotlightFeatures": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "NoToastApplicationNotificationOnLockScreen": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "secedit": {
+   "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 6 more.",
+   "type": "object",
+   "properties": {
+    "privilege_rights": {
+     "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 6 more.",
+     "type": "object",
+     "properties": {
+      "SeDenyRemoteInteractiveLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-546"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-546",
+         "S-1-5-113"
+        ]
+       ]
+      },
+      "SeNetworkLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544",
+         "S-1-5-11"
+        ]
+       ]
+      },
+      "SeRemoteInteractiveLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      }
+     }
+    },
+    "system_access": {
+     "description": "Read in ac_11.rego, ac_12.rego, ac_17.rego, ac_7.rego and 6 more.",
+     "type": "object",
+     "properties": {
+      "ClearTextPassword": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "LockoutBadCount": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        5
+       ]
+      },
+      "LockoutDuration": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        15
+       ]
+      },
+      "MaximumPasswordAge": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
+      },
+      "MinimumPasswordAge": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "MinimumPasswordLength": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        14
+       ]
+      },
+      "PasswordComplexity": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "PasswordHistorySize": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        24
+       ]
+      },
+      "ResetLockoutCount": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        15
+       ]
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "Read in sc_13.rego.",
+   "type": "object",
+   "properties": {
+    "domain_role": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "domain_controller"
+     ]
+    },
+    "sharepoint_server": {
+     "description": "Read in sc_13.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "audit_policy",
+  "audit_policy[\"{0cce9210-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9211-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9212-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9213-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9214-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9215-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9216-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9217-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce921b-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce921c-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9224-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9227-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9228-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce922b-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce922f-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9230-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9231-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9232-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9234-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9235-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9236-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9237-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9238-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9239-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923a-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923b-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923c-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923f-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9240-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9242-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9244-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9245-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9248-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9249-69ae-11d9-bed3-505054503030}\"]",
+  "cis_profile",
+  "cis_profile.level",
+  "cis_profile.next_generation",
+  "cis_profile.role",
+  "parameters",
+  "registry",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].AutoAdminLogon",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].PasswordExpiryWarning",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\WinHttp\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\WinHttp\"].DisableWpad",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].AllowOnlineTips",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].NoAutorun",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].NoDriveTypeAutoRun",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].NoOnlinePrintsWizard",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].NoPublishingWizard",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].NoWebServices",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].ADPasswordEncryptionEnabled",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].BackupDirectory",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].PasswordAgeDays",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].PasswordComplexity",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].PasswordExpirationProtectionEnabled",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].PasswordLength",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].PostAuthenticationActions",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS\"].PostAuthenticationResetDelay",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].EnableMPR",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].InactivityTimeoutSecs",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].LegalNoticeCaption",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].LegalNoticeText",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\CredSSP\\Parameters\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\CredSSP\\Parameters\"].AllowEncryptionOracle",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\SAM\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\SAM\"].SamNGCKeyROCAValidation",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer\"].NoDriveTypeAutoRun",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Camera\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Camera\"].AllowCamera",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography\"].ForceKeyProtection",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization\"].AllowInputPersonalization",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds\"].AllowBasicAuthInClear",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Messenger\\Client\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Messenger\\Client\"].CEIP",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\PCHealth\\ErrorReporting\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\PCHealth\\ErrorReporting\"].DoReport",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Peernet\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Peernet\"].Disabled",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\PushToInstall\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\PushToInstall\"].DisablePushToInstall",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows\"].CEIPEnable",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\SearchCompanion\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\SearchCompanion\"].DisableContentFileUpdates",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\W32Time\\TimeProviders\\NtpServer\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\W32Time\\TimeProviders\\NtpServer\"].Enabled",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient\"].EnableMDNS",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient\"].EnableMulticast",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient\"].EnableNetbios",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers\"].DisableHTTPPrinting",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers\"].DisableWebPnPDownload",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"].MaxIdleTime",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"].MinEncryptionLevel",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"].SecurityLayer",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"].UserAuthentication",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"].fAllowToGetHelp",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"].fAllowUnsolicited",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\"].fEncryptRPCTraffic",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\Logging\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\Logging\"].LogDroppedPackets",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\Logging\"].LogSuccessfulConnections",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PrivateProfile\\Logging\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PrivateProfile\\Logging\"].LogDroppedPackets",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PrivateProfile\\Logging\"].LogSuccessfulConnections",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile\\Logging\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile\\Logging\"].LogDroppedPackets",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile\\Logging\"].LogSuccessfulConnections",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace\"].AllowSuggestedAppsInWindowsInkWorkspace",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace\"].AllowWindowsInkWorkspace",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo\"].DisabledByGroupPolicy",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat\"].DisableInventory",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableAppInstaller",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableBypassCertificatePinningForMicrosoftStore",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableExperimentalFeatures",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableHashOverride",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableLocalArchiveMalwareScanOverride",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableMSAppInstallerProtocol",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableWindowsPackageManagerCommandLineInterfaces",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableCloudOptimizedContent",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableConsumerAccountStateContent",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\AppModel\\StateManager\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\AppModel\\StateManager\"].AllowSharedLocalAppData",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"].NoCloudApplicationNotification",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\"].EnableOneSettingsAuditing",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata\"].PreventDeviceMetadataFromNetwork",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer\"].NoAutoplayfornonVolume",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports\"].PreventHandwritingErrorReports",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Internet Connection Wizard\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Internet Connection Wizard\"].ExitOnMSICW",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].AllowLLTDIOOnDomain",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].AllowLLTDIOOnPublicNet",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].AllowRspndrOnDomain",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].AllowRspndrOnPublicNet",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].EnableLLTDIO",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].EnableRspndr",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].ProhibitLLTDIOOnPrivateNet",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD\"].ProhibitRspndrOnPrivateNet",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanServer\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanServer\"].MinSmb2Dialect",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanWorkstation\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanWorkstation\"].RequireEncryption",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors\"].DisableLocation",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Messaging\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Messaging\"].AllowMessageSync",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Network Connections\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Network Connections\"].NC_AllowNetBridge_NLA",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Network Connections\"].NC_ShowSharedAccessUI",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization\"].NoLockScreenCamera",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization\"].NoLockScreenSlideshow",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Registration Wizard Control\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Registration Wizard Control\"].NoRegistration",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\ScriptedDiagnosticsProvider\\Policy\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\ScriptedDiagnosticsProvider\\Policy\"].DisableQueryRemoteServer",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].AllowCrossDeviceClipboard",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].AllowDomainPINLogon",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].DisableLockScreenAppNotifications",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].DontDisplayNetworkSelectionUI",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].EnableCdp",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].EnableFontProviders",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].EnableSmartScreen",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].EnumerateLocalUsers",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].ShellSmartScreenLevel",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\"].UploadUserActivities",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\TabletPC\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\TabletPC\"].PreventHandwritingDataSharing",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\Registrars\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\Registrars\"].DisableFlashConfigRegistrar",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\Registrars\"].DisableInBand802DOT11Registrar",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\Registrars\"].DisableUPnPRegistrar",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\Registrars\"].DisableWPDRegistrar",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\Registrars\"].EnableRegistrars",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\UI\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WCN\\UI\"].DisableWcnUi",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{9c5a40da-b965-4fc3-8781-88dd50a6299d}\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{9c5a40da-b965-4fc3-8781-88dd50a6299d}\"].ScenarioExecutionEnabled",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting\"].Disabled",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\"].AllowCloudSearch",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\"].AllowIndexingEncryptedStoresOrItems",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\"].EnableDynamicContentInWSB",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].DisableDomainCreds",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].NoLMHash",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].SCENoApplyLegacyAuditPolicy",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy\"].Enabled",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0\"].AuditReceivingNTLMTraffic",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Print\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Print\"].RpcAuthnLevelPrivacyEnabled",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest\"].UseLogonCredential",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].AutoDisconnect",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].EnableSecuritySignature",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].RequireSecuritySignature",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].enableforcedlogoff",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\"].SMB1",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"].EnablePlainTextPassword",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"].EnableSecuritySignature",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"].RequireSecuritySignature",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters\"].LDAPServerIntegrity",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters\"].LdapEnforceChannelBinding",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].AuditNTLMInDomain",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].RequireSignOrSeal",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].RequireStrongKey",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].SealSecureChannel",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].SignSecureChannel",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Spooler\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Spooler\"].Start",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\TCPIP6\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\TCPIP6\\Parameters\"].DisabledComponents",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10\"].Start",
+  "registry[\"HKLM\\Software\\Policies\\Microsoft\\Internet Explorer\\Feeds\"]",
+  "registry[\"HKLM\\Software\\Policies\\Microsoft\\Internet Explorer\\Feeds\"].AllowBasicAuthInClear",
+  "registry[\"HKLM\\Software\\Policies\\Microsoft\\Windows NT\\Printers\"]",
+  "registry[\"HKLM\\Software\\Policies\\Microsoft\\Windows NT\\Printers\"].RegisterSpoolerRemoteRpcEndPoint",
+  "registry[\"HKLM\\System\\CurrentControlSet\\Control\\SAM\"]",
+  "registry[\"HKLM\\System\\CurrentControlSet\\Control\\SAM\"].RelaxMinimumPasswordLengthLimits",
+  "registry_users",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableSpotlightCollectionOnDesktop",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].NoInplaceSharing",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Assistance\\Client\\1.0\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Assistance\\Client\\1.0\"].NoImplicitFeedback",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\WindowsMediaPlayer\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\WindowsMediaPlayer\"].PreventCodecDownload",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].ConfigureWindowsSpotlight",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableTailoredExperiencesWithDiagnosticData",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableThirdPartySuggestions",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableWindowsSpotlightFeatures",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1001\"][\"Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"].NoToastApplicationNotificationOnLockScreen",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableSpotlightCollectionOnDesktop",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\"].NoInplaceSharing",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Assistance\\Client\\1.0\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Assistance\\Client\\1.0\"].NoImplicitFeedback",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\WindowsMediaPlayer\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\WindowsMediaPlayer\"].PreventCodecDownload",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].ConfigureWindowsSpotlight",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableTailoredExperiencesWithDiagnosticData",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableThirdPartySuggestions",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableWindowsSpotlightFeatures",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"]",
+  "registry_users[\"S-1-5-21-1000000001-1000000002-1000000003-1002\"][\"Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"].NoToastApplicationNotificationOnLockScreen",
+  "secedit",
+  "secedit.privilege_rights",
+  "secedit.privilege_rights.SeDenyRemoteInteractiveLogonRight",
+  "secedit.privilege_rights.SeNetworkLogonRight",
+  "secedit.privilege_rights.SeRemoteInteractiveLogonRight",
+  "secedit.system_access",
+  "secedit.system_access.ClearTextPassword",
+  "secedit.system_access.LockoutBadCount",
+  "secedit.system_access.LockoutDuration",
+  "secedit.system_access.MaximumPasswordAge",
+  "secedit.system_access.MinimumPasswordAge",
+  "secedit.system_access.MinimumPasswordLength",
+  "secedit.system_access.PasswordComplexity",
+  "secedit.system_access.PasswordHistorySize",
+  "secedit.system_access.ResetLockoutCount",
+  "system_info",
+  "system_info.domain_role",
+  "system_info.sharepoint_server"
+ ]
+}

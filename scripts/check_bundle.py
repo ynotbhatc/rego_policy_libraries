@@ -79,6 +79,9 @@ def eval_problems(bundle: pathlib.Path, opa: str) -> list[str]:
         lock, err = ev('data.golden_rhel_9.main.compliance_report.parameters.faillock_deny.value')
         if not isinstance(lock, int):
             errs.append(f"golden_rhel_9.main does not read its parameters from the bundle (faillock_deny is {lock!r}) {err}")
+        lock, err = ev('data.golden_windows_server_2022.main.compliance_report.parameters.lockout_threshold.value')
+        if not isinstance(lock, int):
+            errs.append(f"golden_windows_server_2022.main does not read its parameters from the bundle (lockout_threshold is {lock!r}) {err}")
         viol, err = ev("data.fedramp.main.compliance_report.violations")
         text = json.dumps(viol or [])
         if "FAIL-CLOSED" in text and "crosswalk" in text.lower():
@@ -107,7 +110,7 @@ def main() -> int:
         print("ERROR:", e)
     if errs:
         return 1
-    print(f"bundle ok: {bundle} carries the crosswalk, the golden parameters, LICENSE and NOTICE and no test module; fedramp and golden_rhel_9 read them")
+    print(f"bundle ok: {bundle} carries the crosswalk, the golden parameters, LICENSE and NOTICE and no test module; fedramp and the golden benchmarks read them")
     return 0
 
 

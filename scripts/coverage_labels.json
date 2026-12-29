@@ -321,6 +321,9 @@
    "golden_rhel_9": {
     "label": "experimental"
    },
+   "golden_windows_server_2022": {
+    "label": "experimental"
+   },
    "govramp": {
     "label": "experimental"
    },

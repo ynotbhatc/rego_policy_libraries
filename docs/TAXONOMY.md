@@ -67,6 +67,7 @@ rego_policy_libraries/
 │
 ├── golden/                      # The golden benchmark: checks by 800-53 control, stricter of STIG and CIS
 │   ├── rhel_9/                  # One module per control, roll-up, entry point
+│   ├── windows_server_2022/     # The same controls for Windows Server 2022
 │   ├── parameters/              # Golden defaults (data.golden.parameters.<platform>), load beside the policies
 │   └── editorial/               # CIS recommendation to control, the library's own judgement
 │

@@ -267,6 +267,7 @@ TABLE: dict[str, tuple[str, list[str]]] = {
     "threat_detection/crypto_mining": ("aac", ["threat", "cryptomining"]),
     "crosswalk": ("nist", ["crosswalk", "security-controls"]),
     "golden/rhel_9": ("aac", ["linux", "rhel"]),
+    "golden/windows_server_2022": ("aac", ["windows"]),
 }
 
 PKG_RE = re.compile(r"^package\s+([A-Za-z0-9_.]+)")

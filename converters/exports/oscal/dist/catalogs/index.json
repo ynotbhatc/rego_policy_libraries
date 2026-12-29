@@ -1,8 +1,8 @@
 {
  "version": "2.8.0",
  "oscal-version": "1.2.3",
- "frameworks": 240,
- "controls": 28392,
+ "frameworks": 241,
+ "controls": 28577,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -780,6 +780,13 @@
    "controls": 242,
    "modules": 11,
    "uuid": "c3b1460b-db66-59aa-a10b-b9fc7f10569b"
+  },
+  {
+   "framework": "golden_windows_server_2022",
+   "file": "catalogs/golden_windows_server_2022.json",
+   "controls": 185,
+   "modules": 11,
+   "uuid": "c0755dff-7ab9-5096-ab86-5a73fd626bdd"
   },
   {
    "framework": "govramp",

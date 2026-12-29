@@ -1,0 +1,6639 @@
+{
+ "catalog": {
+  "uuid": "c0755dff-7ab9-5096-ab86-5a73fd626bdd",
+  "metadata": {
+   "title": "Rego Policy Libraries — golden_windows_server_2022 (AAC Golden Benchmark, Windows Server 2022 - AC-11: session lock)",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "golden_windows_server_2022"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "golden_windows_server_2022-ac_11",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - AC-11: session lock",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.ac_11"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/ac_11.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-AC-11.01",
+      "title": "an idle session locks in time",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-11.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-11.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_11"
+       }
+      ],
+      "links": [
+       {
+        "href": "#dfe9281c-e1a3-5cc8-b75a-96ac79a7af11",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-11.01_stmt",
+        "name": "statement",
+        "prose": "an idle session locks in time"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-11.02",
+      "title": "the locked screen shows no application notices",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-11.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-11.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_11"
+       }
+      ],
+      "links": [
+       {
+        "href": "#dfe9281c-e1a3-5cc8-b75a-96ac79a7af11",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-11.02_stmt",
+        "name": "statement",
+        "prose": "the locked screen shows no application notices"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-11.03",
+      "title": "the locked screen shows no toast notices of a user",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-11.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-11.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_11"
+       }
+      ],
+      "links": [
+       {
+        "href": "#dfe9281c-e1a3-5cc8-b75a-96ac79a7af11",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-11.03_stmt",
+        "name": "statement",
+        "prose": "the locked screen shows no toast notices of a user"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-ac_12",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - AC-12: session termination",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.ac_12"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/ac_12.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-AC-12.01",
+      "title": "an idle Remote Desktop session ends in time",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-12.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-12.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3d16e62b-71fd-5a75-9986-7cf4ec1f05a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-12.01_stmt",
+        "name": "statement",
+        "prose": "an idle Remote Desktop session ends in time"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-12.02",
+      "title": "an idle file-sharing session ends in time",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-12.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-12.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3d16e62b-71fd-5a75-9986-7cf4ec1f05a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-12.02_stmt",
+        "name": "statement",
+        "prose": "an idle file-sharing session ends in time"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-12.03",
+      "title": "a file-sharing session ends when the logon hours do",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-12.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-12.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3d16e62b-71fd-5a75-9986-7cf4ec1f05a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-12.03_stmt",
+        "name": "statement",
+        "prose": "a file-sharing session ends when the logon hours do"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-ac_17",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - AC-17: remote access",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.ac_17"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/ac_17.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-AC-17.01",
+      "title": "Remote Desktop accepts only secure RPC",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.01_stmt",
+        "name": "statement",
+        "prose": "Remote Desktop accepts only secure RPC"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.02",
+      "title": "Remote Desktop encrypts at the high level",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.02_stmt",
+        "name": "statement",
+        "prose": "Remote Desktop encrypts at the high level"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.03",
+      "title": "Remote Desktop uses TLS",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.03_stmt",
+        "name": "statement",
+        "prose": "Remote Desktop uses TLS"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.04",
+      "title": "Remote Desktop authenticates before it opens a session",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.04"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.04"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.04_stmt",
+        "name": "statement",
+        "prose": "Remote Desktop authenticates before it opens a session"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.05",
+      "title": "only the named groups log on to a domain controller over Remote Desktop",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.05"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.05"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.05_stmt",
+        "name": "statement",
+        "prose": "only the named groups log on to a domain controller over Remote Desktop"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.06",
+      "title": "only the named groups log on to a member server over Remote Desktop",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.06"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.06"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.06_stmt",
+        "name": "statement",
+        "prose": "only the named groups log on to a member server over Remote Desktop"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.07",
+      "title": "a domain controller refuses the named accounts over Remote Desktop",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.07"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.07"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.07_stmt",
+        "name": "statement",
+        "prose": "a domain controller refuses the named accounts over Remote Desktop"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.08",
+      "title": "a member server refuses the named accounts over Remote Desktop",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.08"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.08"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.08_stmt",
+        "name": "statement",
+        "prose": "a member server refuses the named accounts over Remote Desktop"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.09",
+      "title": "nobody can offer Remote Assistance unasked",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.09"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.09"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.09_stmt",
+        "name": "statement",
+        "prose": "nobody can offer Remote Assistance unasked"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.10",
+      "title": "nobody can ask for Remote Assistance",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.10_stmt",
+        "name": "statement",
+        "prose": "nobody can ask for Remote Assistance"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-ac_7",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - AC-7: failed logon lockout",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.ac_7"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/ac_7.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-AC-7.01",
+      "title": "an account locks after a few failed logons",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-7.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-7.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6ebe9f95-9c40-533a-96b4-9d45b249cac6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-7.01_stmt",
+        "name": "statement",
+        "prose": "an account locks after a few failed logons"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-7.02",
+      "title": "a locked account stays locked",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-7.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-7.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6ebe9f95-9c40-533a-96b4-9d45b249cac6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-7.02_stmt",
+        "name": "statement",
+        "prose": "a locked account stays locked"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-7.03",
+      "title": "failed logons are counted over a long enough interval",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-7.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-7.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6ebe9f95-9c40-533a-96b4-9d45b249cac6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-7.03_stmt",
+        "name": "statement",
+        "prose": "failed logons are counted over a long enough interval"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-ac_8",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - AC-8: notice before logon",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.ac_8"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/ac_8.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-AC-8.01",
+      "title": "the logon screen shows the approved notice",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-8.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-8.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#dd723baf-c6ee-5454-b59b-e00aca145060",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-8.01_stmt",
+        "name": "statement",
+        "prose": "the logon screen shows the approved notice"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-8.02",
+      "title": "the logon notice has a title",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-8.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-8.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#dd723baf-c6ee-5454-b59b-e00aca145060",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-8.02_stmt",
+        "name": "statement",
+        "prose": "the logon notice has a title"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-au_12",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - AU-12: audit record generation",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.au_12"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/au_12.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-AU-12.01",
+      "title": "the audit subcategories are in force",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.01_stmt",
+        "name": "statement",
+        "prose": "the audit subcategories are in force"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.02",
+      "title": "Windows audits credential validation",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.02_stmt",
+        "name": "statement",
+        "prose": "Windows audits credential validation"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.03",
+      "title": "Windows audits Kerberos ticket requests",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.03_stmt",
+        "name": "statement",
+        "prose": "Windows audits Kerberos ticket requests"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.04",
+      "title": "Windows audits Kerberos service ticket requests",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.04"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.04"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.04_stmt",
+        "name": "statement",
+        "prose": "Windows audits Kerberos service ticket requests"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.05",
+      "title": "Windows audits changes to application groups",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.05"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.05"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.05_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to application groups"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.06",
+      "title": "Windows audits changes to computer accounts",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.06"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.06"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.06_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to computer accounts"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.07",
+      "title": "Windows audits changes to distribution groups",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.07"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.07"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.07_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to distribution groups"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.08",
+      "title": "Windows audits other account management",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.08"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.08"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.08_stmt",
+        "name": "statement",
+        "prose": "Windows audits other account management"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.09",
+      "title": "Windows audits changes to security groups",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.09"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.09"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.09_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to security groups"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.10",
+      "title": "Windows audits changes to user accounts",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.10_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to user accounts"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.11",
+      "title": "Windows audits connected devices",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.11_stmt",
+        "name": "statement",
+        "prose": "Windows audits connected devices"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.12",
+      "title": "Windows audits started processes",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.12_stmt",
+        "name": "statement",
+        "prose": "Windows audits started processes"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.13",
+      "title": "Windows audits access to directory objects",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.13_stmt",
+        "name": "statement",
+        "prose": "Windows audits access to directory objects"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.14",
+      "title": "Windows audits changes to directory objects",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.14_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to directory objects"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.15",
+      "title": "Windows audits locked accounts",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.15_stmt",
+        "name": "statement",
+        "prose": "Windows audits locked accounts"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.16",
+      "title": "Windows audits the groups of a new logon",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.16_stmt",
+        "name": "statement",
+        "prose": "Windows audits the groups of a new logon"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.17",
+      "title": "Windows audits logoffs",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.17_stmt",
+        "name": "statement",
+        "prose": "Windows audits logoffs"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.18",
+      "title": "Windows audits logons",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.18_stmt",
+        "name": "statement",
+        "prose": "Windows audits logons"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.19",
+      "title": "Windows audits other logon and logoff events",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.19"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.19"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.19_stmt",
+        "name": "statement",
+        "prose": "Windows audits other logon and logoff events"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.20",
+      "title": "Windows audits logons with special privileges",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.20_stmt",
+        "name": "statement",
+        "prose": "Windows audits logons with special privileges"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.21",
+      "title": "Windows audits access to single files on shares",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.21"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.21"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.21_stmt",
+        "name": "statement",
+        "prose": "Windows audits access to single files on shares"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.22",
+      "title": "Windows audits access to file shares",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.22"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.22"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.22_stmt",
+        "name": "statement",
+        "prose": "Windows audits access to file shares"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.23",
+      "title": "Windows audits other object access",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.23_stmt",
+        "name": "statement",
+        "prose": "Windows audits other object access"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.24",
+      "title": "Windows audits access to removable storage",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.24"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.24"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.24_stmt",
+        "name": "statement",
+        "prose": "Windows audits access to removable storage"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.25",
+      "title": "Windows audits changes to the audit policy",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.25"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.25"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.25_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to the audit policy"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.26",
+      "title": "Windows audits changes to the authentication policy",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.26"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.26"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.26_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to the authentication policy"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.27",
+      "title": "Windows audits changes to the authorization policy",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.27"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.27"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.27_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to the authorization policy"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.28",
+      "title": "Windows audits changes to firewall rules",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.28"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.28"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.28_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes to firewall rules"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.29",
+      "title": "Windows audits other policy changes",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.29"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.29"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.29_stmt",
+        "name": "statement",
+        "prose": "Windows audits other policy changes"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.30",
+      "title": "Windows audits the use of sensitive privileges",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.30"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.30"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.30_stmt",
+        "name": "statement",
+        "prose": "Windows audits the use of sensitive privileges"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.31",
+      "title": "Windows audits the IPsec driver",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.31"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.31"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.31_stmt",
+        "name": "statement",
+        "prose": "Windows audits the IPsec driver"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.32",
+      "title": "Windows audits other system events",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.32"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.32"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.32_stmt",
+        "name": "statement",
+        "prose": "Windows audits other system events"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.33",
+      "title": "Windows audits changes of the security state",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.33"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.33"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.33_stmt",
+        "name": "statement",
+        "prose": "Windows audits changes of the security state"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.34",
+      "title": "Windows audits extensions of the security system",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.34"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.34"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.34_stmt",
+        "name": "statement",
+        "prose": "Windows audits extensions of the security system"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.35",
+      "title": "Windows audits integrity violations",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.35"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.35"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.35_stmt",
+        "name": "statement",
+        "prose": "Windows audits integrity violations"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.36",
+      "title": "incoming NTLM traffic is audited",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.36"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.36"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.36_stmt",
+        "name": "statement",
+        "prose": "incoming NTLM traffic is audited"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.37",
+      "title": "NTLM authentication in the domain is audited",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.37"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.37"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.37_stmt",
+        "name": "statement",
+        "prose": "NTLM authentication in the domain is audited"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.38",
+      "title": "connections to the OneSettings service are recorded",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.38"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.38"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.38_stmt",
+        "name": "statement",
+        "prose": "connections to the OneSettings service are recorded"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.39",
+      "title": "the firewall logs dropped packets (domain profile)",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.39"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.39"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.39_stmt",
+        "name": "statement",
+        "prose": "the firewall logs dropped packets (domain profile)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.40",
+      "title": "the firewall logs accepted connections (domain profile)",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.40"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.40"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.40_stmt",
+        "name": "statement",
+        "prose": "the firewall logs accepted connections (domain profile)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.41",
+      "title": "the firewall logs dropped packets (private profile)",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.41"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.41"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.41_stmt",
+        "name": "statement",
+        "prose": "the firewall logs dropped packets (private profile)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.42",
+      "title": "the firewall logs accepted connections (private profile)",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.42"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.42"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.42_stmt",
+        "name": "statement",
+        "prose": "the firewall logs accepted connections (private profile)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.43",
+      "title": "the firewall logs dropped packets (public profile)",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.43"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.43"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.43_stmt",
+        "name": "statement",
+        "prose": "the firewall logs dropped packets (public profile)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.44",
+      "title": "the firewall logs accepted connections (public profile)",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.44"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.44"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.44_stmt",
+        "name": "statement",
+        "prose": "the firewall logs accepted connections (public profile)"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-cm_7",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - CM-7: least functionality",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.cm_7"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/cm_7.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-CM-7.01",
+      "title": "the locked screen shows no slide show",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.01_stmt",
+        "name": "statement",
+        "prose": "the locked screen shows no slide show"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.02",
+      "title": "WDigest keeps no password in memory",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.02_stmt",
+        "name": "statement",
+        "prose": "WDigest keeps no password in memory"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.03",
+      "title": "printer drivers are not downloaded over HTTP",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.03_stmt",
+        "name": "statement",
+        "prose": "printer drivers are not downloaded over HTTP"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.04",
+      "title": "nothing is printed over HTTP",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.04"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.04"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.04_stmt",
+        "name": "statement",
+        "prose": "nothing is printed over HTTP"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.05",
+      "title": "the logon screen offers no choice of network",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.05"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.05"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.05_stmt",
+        "name": "statement",
+        "prose": "the logon screen offers no choice of network"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.06",
+      "title": "the program inventory is not sent out",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.06"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.06"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.06_stmt",
+        "name": "statement",
+        "prose": "the program inventory is not sent out"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.07",
+      "title": "AutoPlay is off for devices without a volume",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.07"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.07"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.07_stmt",
+        "name": "statement",
+        "prose": "AutoPlay is off for devices without a volume"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.08",
+      "title": "AutoRun commands are not run",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.08"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.08"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.08_stmt",
+        "name": "statement",
+        "prose": "AutoRun commands are not run"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.09",
+      "title": "AutoPlay is off for every drive",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.09"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.09"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.09_stmt",
+        "name": "statement",
+        "prose": "AutoPlay is off for every drive"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.10",
+      "title": "SmartScreen blocks what it warns about",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.10_stmt",
+        "name": "statement",
+        "prose": "SmartScreen blocks what it warns about"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.11",
+      "title": "news feeds send no password unencrypted",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.11_stmt",
+        "name": "statement",
+        "prose": "news feeds send no password unencrypted"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.12",
+      "title": "encrypted files are not indexed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.12_stmt",
+        "name": "statement",
+        "prose": "encrypted files are not indexed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.13",
+      "title": "a member server does not list its local users",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.13_stmt",
+        "name": "statement",
+        "prose": "a member server does not list its local users"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.14",
+      "title": "the SMB version 1 server is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.14_stmt",
+        "name": "statement",
+        "prose": "the SMB version 1 server is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.15",
+      "title": "the SMB version 1 client is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.15_stmt",
+        "name": "statement",
+        "prose": "the SMB version 1 client is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.16",
+      "title": "the print spooler is disabled",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.16_stmt",
+        "name": "statement",
+        "prose": "the print spooler is disabled"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.17",
+      "title": "the print spooler takes no remote clients",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.17_stmt",
+        "name": "statement",
+        "prose": "the print spooler takes no remote clients"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.18",
+      "title": "a member server gives no time to others",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.18_stmt",
+        "name": "statement",
+        "prose": "a member server gives no time to others"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.19",
+      "title": "IPv6 is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.19"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.19"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.19_stmt",
+        "name": "statement",
+        "prose": "IPv6 is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.20",
+      "title": "App Installer is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.20_stmt",
+        "name": "statement",
+        "prose": "App Installer is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.21",
+      "title": "the Windows package manager command line is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.21"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.21"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.21_stmt",
+        "name": "statement",
+        "prose": "the Windows package manager command line is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.22",
+      "title": "the locked screen has no camera",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.22"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.22"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.22_stmt",
+        "name": "statement",
+        "prose": "the locked screen has no camera"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.23",
+      "title": "no app uses the camera",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.23_stmt",
+        "name": "statement",
+        "prose": "no app uses the camera"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.24",
+      "title": "speech is not sent to an online service",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.24"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.24"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.24_stmt",
+        "name": "statement",
+        "prose": "speech is not sent to an online service"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.25",
+      "title": "Settings loads no online tips",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.25"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.25"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.25_stmt",
+        "name": "statement",
+        "prose": "Settings loads no online tips"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.26",
+      "title": "multicast DNS is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.26"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.26"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.26_stmt",
+        "name": "statement",
+        "prose": "multicast DNS is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.27",
+      "title": "multicast name resolution (LLMNR) is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.27"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.27"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.27_stmt",
+        "name": "statement",
+        "prose": "multicast name resolution (LLMNR) is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.28",
+      "title": "fonts are not downloaded",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.28"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.28"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.28_stmt",
+        "name": "statement",
+        "prose": "fonts are not downloaded"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.29",
+      "title": "peer-to-peer networking is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.29"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.29"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.29_stmt",
+        "name": "statement",
+        "prose": "peer-to-peer networking is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.30",
+      "title": "nobody can set up a network bridge",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.30"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.30"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.30_stmt",
+        "name": "statement",
+        "prose": "nobody can set up a network bridge"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.31",
+      "title": "nobody can share the internet connection",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.31"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.31"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.31_stmt",
+        "name": "statement",
+        "prose": "nobody can share the internet connection"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.32",
+      "title": "the Windows Connect Now wizards are off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.32"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.32"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.32_stmt",
+        "name": "statement",
+        "prose": "the Windows Connect Now wizards are off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.33",
+      "title": "notifications do not come from the cloud",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.33"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.33"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.33_stmt",
+        "name": "statement",
+        "prose": "notifications do not come from the cloud"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.34",
+      "title": "device apps are not downloaded by themselves",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.34"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.34"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.34_stmt",
+        "name": "statement",
+        "prose": "device apps are not downloaded by themselves"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.35",
+      "title": "sessions do not move between devices",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.35"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.35"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.35_stmt",
+        "name": "statement",
+        "prose": "sessions do not move between devices"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.36",
+      "title": "handwriting samples are not shared",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.36"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.36"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.36_stmt",
+        "name": "statement",
+        "prose": "handwriting samples are not shared"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.37",
+      "title": "handwriting errors are not reported",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.37"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.37"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.37_stmt",
+        "name": "statement",
+        "prose": "handwriting errors are not reported"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.38",
+      "title": "the internet connection wizard does not call Microsoft",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.38"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.38"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.38_stmt",
+        "name": "statement",
+        "prose": "the internet connection wizard does not call Microsoft"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.39",
+      "title": "web publishing wizards download nothing",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.39"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.39"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.39_stmt",
+        "name": "statement",
+        "prose": "web publishing wizards download nothing"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.40",
+      "title": "online registration is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.40"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.40"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.40_stmt",
+        "name": "statement",
+        "prose": "online registration is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.41",
+      "title": "search files are not updated from the internet",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.41"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.41"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.41_stmt",
+        "name": "statement",
+        "prose": "search files are not updated from the internet"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.42",
+      "title": "Explorer offers no online print orders",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.42"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.42"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.42_stmt",
+        "name": "statement",
+        "prose": "Explorer offers no online print orders"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.43",
+      "title": "Explorer offers no publishing to the web",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.43"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.43"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.43_stmt",
+        "name": "statement",
+        "prose": "Explorer offers no publishing to the web"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.44",
+      "title": "Messenger sends no usage data",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.44"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.44"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.44_stmt",
+        "name": "statement",
+        "prose": "Messenger sends no usage data"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.45",
+      "title": "Windows sends no usage data",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.45"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.45"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.45_stmt",
+        "name": "statement",
+        "prose": "Windows sends no usage data"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.46",
+      "title": "the clipboard is not shared between devices",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.46"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.46"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.46_stmt",
+        "name": "statement",
+        "prose": "the clipboard is not shared between devices"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.47",
+      "title": "user activity is not uploaded",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.47"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.47"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.47_stmt",
+        "name": "statement",
+        "prose": "user activity is not uploaded"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.48",
+      "title": "the support tool does not talk to a provider",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.48"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.48"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.48_stmt",
+        "name": "statement",
+        "prose": "the support tool does not talk to a provider"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.49",
+      "title": "PerfTrack is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.49"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.49"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.49_stmt",
+        "name": "statement",
+        "prose": "PerfTrack is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.50",
+      "title": "the advertising ID is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.50"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.50"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.50_stmt",
+        "name": "statement",
+        "prose": "the advertising ID is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.51",
+      "title": "apps do not share data between users",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.51"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.51"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.51_stmt",
+        "name": "statement",
+        "prose": "apps do not share data between users"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.52",
+      "title": "no content of consumer accounts is shown",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.52"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.52"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.52_stmt",
+        "name": "statement",
+        "prose": "no content of consumer accounts is shown"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.53",
+      "title": "no cloud optimized content is shown",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.53"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.53"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.53_stmt",
+        "name": "statement",
+        "prose": "no cloud optimized content is shown"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.54",
+      "title": "App Installer has no experimental features",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.54"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.54"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.54_stmt",
+        "name": "statement",
+        "prose": "App Installer has no experimental features"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.55",
+      "title": "App Installer does not skip the hash check",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.55"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.55"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.55_stmt",
+        "name": "statement",
+        "prose": "App Installer does not skip the hash check"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.56",
+      "title": "App Installer does not skip the malware scan",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.56"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.56"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.56_stmt",
+        "name": "statement",
+        "prose": "App Installer does not skip the malware scan"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.57",
+      "title": "App Installer does not skip the certificate check",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.57"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.57"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.57_stmt",
+        "name": "statement",
+        "prose": "App Installer does not skip the certificate check"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.58",
+      "title": "a web page cannot start App Installer",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.58"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.58"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.58_stmt",
+        "name": "statement",
+        "prose": "a web page cannot start App Installer"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.59",
+      "title": "the location service is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.59"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.59"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.59_stmt",
+        "name": "statement",
+        "prose": "the location service is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.60",
+      "title": "messages are not kept in the cloud",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.60"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.60"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.60_stmt",
+        "name": "statement",
+        "prose": "messages are not kept in the cloud"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.61",
+      "title": "apps cannot be pushed to the host",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.61"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.61"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.61_stmt",
+        "name": "statement",
+        "prose": "apps cannot be pushed to the host"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.62",
+      "title": "a search does not reach the cloud",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.62"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.62"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.62_stmt",
+        "name": "statement",
+        "prose": "a search does not reach the cloud"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.63",
+      "title": "the search box shows no highlights",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.63"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.63"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.63_stmt",
+        "name": "statement",
+        "prose": "the search box shows no highlights"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.64",
+      "title": "the ink workspace suggests no apps",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.64"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.64"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.64_stmt",
+        "name": "statement",
+        "prose": "the ink workspace suggests no apps"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.65",
+      "title": "the web proxy is not discovered by itself (WPAD)",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.65"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.65"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.65_stmt",
+        "name": "statement",
+        "prose": "the web proxy is not discovered by itself (WPAD)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.66",
+      "title": "NetBIOS names are not resolved on public networks",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.66"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.66"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.66_stmt",
+        "name": "statement",
+        "prose": "NetBIOS names are not resolved on public networks"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.67",
+      "title": "the ink workspace is off above the lock",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.67"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.67"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.67_stmt",
+        "name": "statement",
+        "prose": "the ink workspace is off above the lock"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.68",
+      "title": "the network mapper is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.68"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.68"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.68_stmt",
+        "name": "statement",
+        "prose": "the network mapper is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.69",
+      "title": "the network responder is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.69"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.69"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.69_stmt",
+        "name": "statement",
+        "prose": "the network responder is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.70",
+      "title": "Windows Connect Now sets up no wireless network",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.70"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.70"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.70_stmt",
+        "name": "statement",
+        "prose": "Windows Connect Now sets up no wireless network"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.71",
+      "title": "Windows sends no error reports",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.71"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.71"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.71_stmt",
+        "name": "statement",
+        "prose": "Windows sends no error reports"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.72",
+      "title": "Help sends no feedback",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.72"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.72"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.72_stmt",
+        "name": "statement",
+        "prose": "Help sends no feedback"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.73",
+      "title": "Windows spotlight is off on the locked screen",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.73"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.73"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.73_stmt",
+        "name": "statement",
+        "prose": "Windows spotlight is off on the locked screen"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.74",
+      "title": "spotlight shows nothing of third parties",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.74"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.74"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.74_stmt",
+        "name": "statement",
+        "prose": "spotlight shows nothing of third parties"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.75",
+      "title": "diagnostic data is not used for suggestions",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.75"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.75"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.75_stmt",
+        "name": "statement",
+        "prose": "diagnostic data is not used for suggestions"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.76",
+      "title": "every spotlight feature is off",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.76"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.76"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.76_stmt",
+        "name": "statement",
+        "prose": "every spotlight feature is off"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.77",
+      "title": "the desktop has no spotlight pictures",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.77"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.77"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.77_stmt",
+        "name": "statement",
+        "prose": "the desktop has no spotlight pictures"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.78",
+      "title": "users do not share files of their profile",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.78"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.78"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.78_stmt",
+        "name": "statement",
+        "prose": "users do not share files of their profile"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.79",
+      "title": "codecs are not downloaded",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.79"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.79"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.79_stmt",
+        "name": "statement",
+        "prose": "codecs are not downloaded"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-golden_windows_server_2022_complete",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - roll-up",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/golden_windows_server_2022_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-golden_windows_server_2022",
+      "title": "FAIL-CLOSED — the golden parameters are not loaded (data.golden.parameters.windows_server_2022); no check that uses one was decided",
+      "props": [
+       {
+        "name": "label",
+        "value": "golden_windows_server_2022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "golden_windows_server_2022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022"
+       }
+      ],
+      "links": [
+       {
+        "href": "#10a0f010-b83a-5014-975c-09f5687c0638",
+        "rel": "implementation"
+       },
+       {
+        "href": "#ff2ae4b4-6b34-5c95-83b4-d4d4b5983764",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-golden_windows_server_2022_stmt",
+        "name": "statement",
+        "prose": "FAIL-CLOSED — the golden parameters are not loaded (data.golden.parameters.windows_server_2022); no check that uses one was decided"
+       },
+       {
+        "id": "golden_windows_server_2022-golden_windows_server_2022_obj.1",
+        "name": "assessment-objective",
+        "prose": "FAIL-CLOSED — no facts supplied; the assessment could not be evaluated. This is not a passing result"
+       },
+       {
+        "id": "golden_windows_server_2022-golden_windows_server_2022_obj.2",
+        "name": "assessment-objective",
+        "prose": "FAIL-CLOSED — the roll-up data.golden.windows_server_2022 is not loaded; nothing was assessed"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-ia_5",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - IA-5: passwords and other authenticators",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.ia_5"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/ia_5.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-IA-5.01",
+      "title": "old passwords cannot be used again",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.01_stmt",
+        "name": "statement",
+        "prose": "old passwords cannot be used again"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.02",
+      "title": "a password expires",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.02_stmt",
+        "name": "statement",
+        "prose": "a password expires"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.03",
+      "title": "a new password cannot be changed at once",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.03_stmt",
+        "name": "statement",
+        "prose": "a new password cannot be changed at once"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.04",
+      "title": "a password has a minimum length",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.04"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.04"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.04_stmt",
+        "name": "statement",
+        "prose": "a password has a minimum length"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.05",
+      "title": "a password mixes kinds of characters",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.05"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.05"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.05_stmt",
+        "name": "statement",
+        "prose": "a password mixes kinds of characters"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.06",
+      "title": "a minimum password length above 14 can be set",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.06"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.06"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.06_stmt",
+        "name": "statement",
+        "prose": "a minimum password length above 14 can be set"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.07",
+      "title": "passwords are not stored in a form that can be decrypted",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.07"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.07"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.07_stmt",
+        "name": "statement",
+        "prose": "passwords are not stored in a form that can be decrypted"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.08",
+      "title": "passwords are not sent unencrypted to an SMB server",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.08"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.08"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.08_stmt",
+        "name": "statement",
+        "prose": "passwords are not sent unencrypted to an SMB server"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.09",
+      "title": "the LAN Manager hash of a password is not stored",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.09"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.09"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.09_stmt",
+        "name": "statement",
+        "prose": "the LAN Manager hash of a password is not stored"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.10",
+      "title": "a stored private key asks for its password",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.10_stmt",
+        "name": "statement",
+        "prose": "a stored private key asks for its password"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.11",
+      "title": "a user is told in time that the password expires",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.11_stmt",
+        "name": "statement",
+        "prose": "a user is told in time that the password expires"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.12",
+      "title": "Windows does not store passwords for network authentication",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.12_stmt",
+        "name": "statement",
+        "prose": "Windows does not store passwords for network authentication"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.13",
+      "title": "no password is kept for an automatic logon",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.13_stmt",
+        "name": "statement",
+        "prose": "no password is kept for an automatic logon"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.14",
+      "title": "a domain user cannot log on with a convenience PIN",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.14_stmt",
+        "name": "statement",
+        "prose": "a domain user cannot log on with a convenience PIN"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.15",
+      "title": "a password is not passed on in logon notifications",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.15_stmt",
+        "name": "statement",
+        "prose": "a password is not passed on in logon notifications"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.16",
+      "title": "a domain controller blocks keys with the ROCA weakness",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.16_stmt",
+        "name": "statement",
+        "prose": "a domain controller blocks keys with the ROCA weakness"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.17",
+      "title": "the local administrator password is managed by Windows LAPS",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.17_stmt",
+        "name": "statement",
+        "prose": "the local administrator password is managed by Windows LAPS"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.18",
+      "title": "a managed password cannot outlive the policy",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.18_stmt",
+        "name": "statement",
+        "prose": "a managed password cannot outlive the policy"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.19",
+      "title": "a managed password is encrypted in the directory",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.19"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.19"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.19_stmt",
+        "name": "statement",
+        "prose": "a managed password is encrypted in the directory"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.20",
+      "title": "a managed password mixes all kinds of characters",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.20_stmt",
+        "name": "statement",
+        "prose": "a managed password mixes all kinds of characters"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.21",
+      "title": "a managed password has a minimum length",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.21"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.21"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.21_stmt",
+        "name": "statement",
+        "prose": "a managed password has a minimum length"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.22",
+      "title": "a managed password expires",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.22"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.22"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.22_stmt",
+        "name": "statement",
+        "prose": "a managed password expires"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.23",
+      "title": "a managed password is replaced soon after it was used",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.23_stmt",
+        "name": "statement",
+        "prose": "a managed password is replaced soon after it was used"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-IA-5.24",
+      "title": "a used managed password is replaced and its session ended",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5.24"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5.24"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ia_5"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6da1f4d8-3d6f-571f-b85c-0226984803fd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-IA-5.24_stmt",
+        "name": "statement",
+        "prose": "a used managed password is replaced and its session ended"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-sc_13",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - SC-13: approved cryptography",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.sc_13"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/sc_13.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-SC-13.01",
+      "title": "Windows uses FIPS-validated algorithms",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-13.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-13.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_13"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d30f7252-d1fe-5209-be44-f87d5bcba8eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-13.01_stmt",
+        "name": "statement",
+        "prose": "Windows uses FIPS-validated algorithms"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "golden_windows_server_2022-sc_8",
+    "class": "rego-module",
+    "title": "AAC Golden Benchmark, Windows Server 2022 - SC-8: protection of data in transit",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden.windows_server_2022.sc_8"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "golden/windows_server_2022/sc_8.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "golden_windows_server_2022-SC-8.01",
+      "title": "the secure channel is always signed or encrypted",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.01"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.01"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.01_stmt",
+        "name": "statement",
+        "prose": "the secure channel is always signed or encrypted"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.02",
+      "title": "the secure channel is encrypted when the peer can",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.02"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.02"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.02_stmt",
+        "name": "statement",
+        "prose": "the secure channel is encrypted when the peer can"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.03",
+      "title": "the secure channel is signed when the peer can",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.03"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.03"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.03_stmt",
+        "name": "statement",
+        "prose": "the secure channel is signed when the peer can"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.04",
+      "title": "the secure channel uses a strong session key",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.04"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.04"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.04_stmt",
+        "name": "statement",
+        "prose": "the secure channel uses a strong session key"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.05",
+      "title": "the SMB client always signs",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.05"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.05"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.05_stmt",
+        "name": "statement",
+        "prose": "the SMB client always signs"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.06",
+      "title": "the SMB client signs when the server agrees",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.06"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.06"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.06_stmt",
+        "name": "statement",
+        "prose": "the SMB client signs when the server agrees"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.07",
+      "title": "the SMB server always signs",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.07"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.07"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.07_stmt",
+        "name": "statement",
+        "prose": "the SMB server always signs"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.08",
+      "title": "the SMB server signs when the client agrees",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.08"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.08"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.08_stmt",
+        "name": "statement",
+        "prose": "the SMB server signs when the client agrees"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.09",
+      "title": "a domain controller requires signed LDAP",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.09"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.09"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.09_stmt",
+        "name": "statement",
+        "prose": "a domain controller requires signed LDAP"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.10",
+      "title": "a domain controller binds LDAP to its TLS channel",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.10_stmt",
+        "name": "statement",
+        "prose": "a domain controller binds LDAP to its TLS channel"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.11",
+      "title": "a domain controller lets no account use an unprotected secure channel",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.11_stmt",
+        "name": "statement",
+        "prose": "a domain controller lets no account use an unprotected secure channel"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.12",
+      "title": "the SMB server speaks only a recent version",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.12_stmt",
+        "name": "statement",
+        "prose": "the SMB server speaks only a recent version"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.13",
+      "title": "the SMB client requires encryption",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.13_stmt",
+        "name": "statement",
+        "prose": "the SMB client requires encryption"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.14",
+      "title": "remote print calls are encrypted",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.14_stmt",
+        "name": "statement",
+        "prose": "remote print calls are encrypted"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-SC-8.15",
+      "title": "CredSSP refuses peers without the encryption oracle fix",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-8.15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-8.15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.sc_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-SC-8.15_stmt",
+        "name": "statement",
+        "prose": "CredSSP refuses peers without the encryption oracle fix"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "dfe9281c-e1a3-5cc8-b75a-96ac79a7af11",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - AC-11: session lock",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.ac_11"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/ac_11.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "3d16e62b-71fd-5a75-9986-7cf4ec1f05a3",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - AC-12: session termination",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.ac_12"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/ac_12.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - AC-17: remote access",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.ac_17"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/ac_17.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "6ebe9f95-9c40-533a-96b4-9d45b249cac6",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - AC-7: failed logon lockout",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.ac_7"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/ac_7.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "dd723baf-c6ee-5454-b59b-e00aca145060",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - AC-8: notice before logon",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.ac_8"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/ac_8.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - AU-12: audit record generation",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.au_12"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/au_12.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - CM-7: least functionality",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.cm_7"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/cm_7.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "10a0f010-b83a-5014-975c-09f5687c0638",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - roll-up",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/golden_windows_server_2022_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "ff2ae4b4-6b34-5c95-83b4-d4d4b5983764",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - entry point",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden_windows_server_2022.main"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/golden_windows_server_2022_main.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "6da1f4d8-3d6f-571f-b85c-0226984803fd",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - IA-5: passwords and other authenticators",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.ia_5"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/ia_5.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "d30f7252-d1fe-5209-be44-f87d5bcba8eb",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - SC-13: approved cryptography",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.sc_13"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/sc_13.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "a5fdfd90-abab-5ac5-bb77-2c3aee196ce3",
+     "title": "AAC Golden Benchmark, Windows Server 2022 - SC-8: protection of data in transit",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "golden.windows_server_2022.sc_8"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/golden/windows_server_2022/sc_8.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

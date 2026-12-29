@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1268 of 1269 policy files have tests (100%).** 2542 test files, 1 policies still uncovered.
+**1280 of 1281 policy files have tests (100%).** 2556 test files, 1 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -14,7 +14,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
   covers a subset of the benchmark; the evidence column says what is missing.
 - **experimental**: generated or new, not yet run on real evidence. Treat its results as unverified.
 
-**278 framework keys: 4 validated, 6 partial, 268 experimental.**
+**279 framework keys: 4 validated, 6 partial, 269 experimental.**
 
 | framework key | label | modules | evidence |
 |---|---|---|---|
@@ -121,6 +121,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `gdpr` | experimental |  |  |
 | `glba` | experimental |  |  |
 | `golden_rhel_9` | experimental |  |  |
+| `golden_windows_server_2022` | experimental |  |  |
 | `govramp` | experimental |  |  |
 | `hipaa` | experimental |  |  |
 | `hitrust` | experimental |  |  |
