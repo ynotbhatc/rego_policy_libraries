@@ -3,8 +3,8 @@
 package stig.microsoft_edge.lib_test
 
 import data.stig.microsoft_edge.lib
-import data.stig.microsoft_edge.rules
 import data.stig.microsoft_edge.main
+import data.stig.microsoft_edge.rules
 import rego.v1
 
 _key := `HKLM\SOFTWARE\Policies\Example`

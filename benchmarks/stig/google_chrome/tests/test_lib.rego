@@ -3,8 +3,8 @@
 package stig.google_chrome.lib_test
 
 import data.stig.google_chrome.lib
-import data.stig.google_chrome.rules
 import data.stig.google_chrome.main
+import data.stig.google_chrome.rules
 import rego.v1
 
 _key := `HKLM\SOFTWARE\Policies\Example`

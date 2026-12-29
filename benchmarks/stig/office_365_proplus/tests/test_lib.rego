@@ -3,8 +3,8 @@
 package stig.office_365_proplus.lib_test
 
 import data.stig.office_365_proplus.lib
-import data.stig.office_365_proplus.rules_co
 import data.stig.office_365_proplus.main
+import data.stig.office_365_proplus.rules_co
 import rego.v1
 
 _key := `HKLM\SOFTWARE\Policies\Example`
