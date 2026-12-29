@@ -337,7 +337,7 @@ Profile counts in brackets are the number of SCF columns collapsed into that doc
 | EU \| PSD2 \| 2015 | gap |  |
 | UK \| CAF 4.0 | covered | frameworks/compliance/ncsc_caf |
 | UK \| CAP 1850 \| 2020 | gap |  |
-| UK \| Cyber Essentials 3.3 | covered | frameworks/regional/cyber_essentials (Willow 2025) |
+| UK \| Cyber Essentials 3.3 | covered | frameworks/regional/cyber_essentials (Requirements for IT Infrastructure v3.3) |
 | UK \| DEFSTAN 05-138 \| 2024 | covered | frameworks/regional/dcc (all four risk profiles) |
 | UK \| DEFSTAN 05-138 (4 profiles) | covered | frameworks/regional/dcc (all four risk profiles) |
 | UK \| DPA \| 2018 | covered | frameworks/privacy/uk_dpa_2018 (151 duty rows from the legislation.gov.uk XML, point in time 2026-09-30; Part 3 gated by competent_authority) |

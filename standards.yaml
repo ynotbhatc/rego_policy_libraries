@@ -686,7 +686,7 @@ frameworks:
       - {standard: NCSC Cyber Assessment Framework, version: "4.0", publisher: UK NCSC, literal: "NCSC Cyber Assessment Framework 4.0", check: {method: page_regex, url: "https://www.ncsc.gov.uk/collection/cyber-assessment-framework", pattern: 'CAF (?:v|version )?(\d\.\d)'}}
   cyber_essentials:
     standards:
-      - {standard: UK Cyber Essentials requirements (question set), version: Willow, publisher: UK NCSC / IASME, literal: "Willow question set, effective April 2025", check: {method: manual, url: "https://www.ncsc.gov.uk/cyberessentials/overview", note: "question sets are tree-named (Montpellier, Willow, Danzell ...), released each April"}}
+      - {standard: "UK Cyber Essentials: Requirements for IT Infrastructure", version: "3.3", publisher: UK NCSC, literal: "Requirements for IT Infrastructure v3.3 (April 2026)", check: {method: manual, url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", note: "new versions take effect in April; IASME publishes the matching tree-named question set (Willow for v3.2, Danzell for v3.3), which is not modelled"}}
   dcc:
     standards:
       - {standard: UK MoD DEF STAN 05-138, version: Issue 4, publisher: UK MoD DStan / IASME, literal: "DEF STAN 05-138 Issue 4", check: {method: manual, url: "https://www.gov.uk/government/publications/defence-cyber-certification"}}

@@ -1,5 +1,5 @@
 # METADATA
-# title: "UK Cyber Essentials (Willow question set, effective April 2025) — Control"
+# title: "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Security Update Management"
 # custom:
 #   class: compliance
 #   framework: cyber_essentials
@@ -18,15 +18,14 @@ package cyber_essentials.security_update_management
 
 import rego.v1
 
-# UK Cyber Essentials (Willow question set, effective April 2025) — Control
-# theme 3: Security Update Management. Requirements are AAC's
-# operationalization of the NCSC "Cyber Essentials Requirements for IT
-# infrastructure" document.
+# UK Cyber Essentials, control theme 3: Security Update Management.
+# Source: NCSC "Cyber Essentials: Requirements for IT Infrastructure v3.3 (April 2026)",
+# section E.3. The ids are this library's own (the document numbers no requirement) and the titles are paraphrased.
 requirements := {
 	"SU-1": {"theme": 3, "title": "All in-scope software is licensed and vendor-supported"},
-	"SU-2": {"theme": 3, "title": "Unsupported software is removed from devices, or moved out of scope by preventing its access to and from the internet"},
+	"SU-2": {"theme": 3, "title": "Unsupported software is removed from devices, or moved out of scope into a defined sub-set that prevents all traffic to and from the internet"},
 	"SU-3": {"theme": 3, "title": "Automatic updates are enabled wherever the software supports them"},
-	"SU-4": {"theme": 3, "title": "Updates fixing vulnerabilities the vendor rates critical or high risk (CVSS 7 and above) are applied within 14 days of release"},
+	"SU-4": {"theme": 3, "title": "Updates and other vulnerability fixes (configuration changes and scripts included) are applied within 14 days of release where the vendor rates the vulnerability critical or high risk, or its CVSS v3 base score is 7 or above"},
 	"SU-5": {"theme": 3, "title": "Where the vendor publishes no severity detail, all updates are applied within 14 days of release"},
 }
 

@@ -1029,6 +1029,19 @@ Found while writing a passing test input for every framework that had none. Each
   carries the Rev 3 result; the unchanged Rev 2 rule `multifactor_authentication` is reported as
   `superseded_rev2_checks["rev2_3.5.3_multifactor_authentication"]`. CMMC 3.5.3 reads its own facts and is unchanged.
 
+### Changed — read first: UK Cyber Essentials assesses Requirements for IT Infrastructure v3.3 (audit 2026-12-28)
+
+- **Changed in v3.3 (April 2026; was v3.2, "Willow"):** cloud services cannot be excluded from scope (`SCP-3`), a partial
+  scope is justified to the assessor (`SCP-4`), and FIDO2 authenticators count as MFA (`UA-3`). No technical control changed.
+- **Required before v3.3 and not modelled until now:** scope boundary (`SCP-1`) and end-user devices (`SCP-2`), user
+  authentication before access to data or services (`SC-7`), removal of special access privileges (`UA-9`). The wording
+  of FW-2, FW-3, FW-4, SC-4, SC-5, SC-6, SU-2, SU-4, UA-1, UA-3, UA-6, UA-7, UA-8, MW-1 and MW-4 now carries every
+  condition of the document (for example: inbound rules approved by an authorised person, code signing for allow lists).
+- **Callers:** 35 requirements (were 29). Attest `SCP-1` to `SCP-4` under `input.cyber_essentials.scope.requirements`,
+  and `SC-7` and `UA-9` in their themes; each is a gap until then. Re-confirm existing attestations against the new
+  wording. The report adds `scope` and `requirements_version`; `themes_evaluated` stays 5. IASME's Danzell question set
+  is not modelled.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
