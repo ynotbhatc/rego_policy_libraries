@@ -629,7 +629,7 @@
      },
      {
       "id": "nist_ssdf-PS.3.2",
-      "title": "An SBOM (provenance data) is not generated and retained for each release",
+      "title": "Provenance data is not kept for each release (require an SBOM AND verified provenance for the released artifact, input.provenance.present)",
       "props": [
        {
         "name": "label",
@@ -655,7 +655,7 @@
        {
         "id": "nist_ssdf-PS.3.2_stmt",
         "name": "statement",
-        "prose": "An SBOM (provenance data) is not generated and retained for each release"
+        "prose": "Provenance data is not kept for each release (require an SBOM AND verified provenance for the released artifact, input.provenance.present)"
        },
        {
         "id": "nist_ssdf-PS.3.2_obj.1",

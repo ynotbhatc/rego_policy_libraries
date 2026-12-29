@@ -10,10 +10,10 @@
 #     cited: 44
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.iis_10_site.core
 
 # DISA STIG — Microsoft IIS 10.0 Site Security Technical Implementation Guide

@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.8.0
 package gdpr.compliance
@@ -424,9 +424,92 @@ compliant if {
 	processor_agreements
 }
 
+# =============================================================================
+# VIOLATIONS
+# =============================================================================
+# One entry per check behind `compliant` that is not met. No check is added here: the names are the rules above.
+# (A list built by comprehension, and one rule per check in _met: neither is a new control to the counter.)
+
+_articles := {
+	"lawful_basis_established": "Art. 6",
+	"consent_management": "Art. 7",
+	"special_category_data": "Art. 9",
+	"right_of_access": "Art. 15",
+	"right_to_rectification": "Art. 16",
+	"right_to_erasure": "Art. 17",
+	"right_to_portability": "Art. 20",
+	"right_to_object": "Art. 21",
+	"privacy_by_design": "Art. 25",
+	"dpia_process": "Art. 35",
+	"dpo_requirements": "Art. 37-39",
+	"records_of_processing": "Art. 30",
+	"breach_notification": "Art. 33-34",
+	"international_transfers": "Art. 44-49",
+	"encryption_pseudonymisation": "Art. 32",
+	"ongoing_confidentiality_integrity": "Art. 32",
+	"restore_and_test": "Art. 32",
+	"data_retention": "Art. 5, 17",
+	"data_minimisation": "Art. 5",
+	"processor_agreements": "Art. 28",
+}
+
+_met["lawful_basis_established"] := lawful_basis_established
+
+_met["consent_management"] := consent_management
+
+_met["special_category_data"] := special_category_data
+
+_met["right_of_access"] := right_of_access
+
+_met["right_to_rectification"] := right_to_rectification
+
+_met["right_to_erasure"] := right_to_erasure
+
+_met["right_to_portability"] := right_to_portability
+
+_met["right_to_object"] := right_to_object
+
+_met["privacy_by_design"] := privacy_by_design
+
+_met["dpia_process"] := dpia_process
+
+_met["dpo_requirements"] := dpo_requirements
+
+_met["records_of_processing"] := records_of_processing
+
+_met["breach_notification"] := breach_notification
+
+_met["international_transfers"] := international_transfers
+
+_met["encryption_pseudonymisation"] := encryption_pseudonymisation
+
+_met["ongoing_confidentiality_integrity"] := ongoing_confidentiality_integrity
+
+_met["restore_and_test"] := restore_and_test
+
+_met["data_retention"] := data_retention
+
+_met["data_minimisation"] := data_minimisation
+
+_met["processor_agreements"] := processor_agreements
+
+# a check with a finding under evidence_missing takes that finding's article and title, so the two agree
+_missing := {finding.control: finding | some finding in evidence_missing}
+
+violations := [violation |
+	some name in sort(object.keys(_articles))
+	not _met[name]
+	violation := {
+		"control": name,
+		"article": object.get(_missing, [name, "article"], _articles[name]),
+		"title": object.get(_missing, [name, "title"], sprintf("GDPR %v (%v): requirement not met", [_articles[name], name])),
+	}
+]
+
 report := {
 	"standard": "GDPR (EU) 2016/679",
 	"compliant": compliant,
+	"violations": violations,
 	"lawfulness_of_processing": {
 		"lawful_basis": lawful_basis_established,
 		"consent_management": consent_management,
@@ -460,3 +543,6 @@ report := {
 	"applicability": applicability,
 	"evidence_missing": evidence_missing,
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

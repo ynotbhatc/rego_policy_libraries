@@ -13,10 +13,18 @@ What is taken: for each row of SPEC below, the one bracket of that column that s
 it states, in the unit of the fact the NIST SP 800-53 module reads (`input.<family>_controls...odp.<name>`).
 Only a bracket that states exactly one period is taken (value() returns None otherwise and the script stops):
 "at least annually" is 365 days, "at least every 3 years" 1095, "at least monthly" 31 (no month is longer),
-"at least quarterly" 92 (no quarter is longer). A parameter that is not one number (AU-11 "a time period in
-compliance with government requirements", CP-9 "daily incremental; weekly full", RA-5 per-asset frequencies) is
-not in SPEC and stays with the organization-supplied value; the module's report lists which controls have a
-GovRAMP parameter applied.
+"at least quarterly" 92 (no quarter is longer), "at least every six (6) months" 184 (no six months are longer).
+
+A parameter that is not one number is represented in one of three ways, and its bracket text is pinned here word
+for word, so a changed workbook stops the run instead of being misread:
+  PINNED      the bracket states several values for one fact ("daily incremental; weekly full"): the bound that holds
+              for every case goes on the fact the 800-53 module reads; the tighter part is a STATEMENT.
+  LISTS       the bracket is a list, and the 800-53 module reads the organization's own list (or choice) for it: the
+              organization's list must hold every item the publisher names.
+  STATEMENTS  the 800-53 module reads no fact for it (AU-11, CA-6, CA-7, the RA-5 remediation times, the limits for
+              privileged users): a fact of its own under input.govramp_parameters, a number with a bound or a yes/no
+              attestation.
+What none of the three covers is listed per level in `not_applied` (control ids), and the module's report shows it.
 
 The xlsx is read with the standard library only (zipfile + ElementTree): no formula is evaluated, no macro run.
 """
@@ -107,23 +115,86 @@ SPEC = [
 ("SR-2","sr_controls.scrm_plan.odp.frequency_days","max",r"SR-2 \(b\) \[([^\]]*)\]"),
 ("SR-6","sr_controls.supplier_assessments.odp.frequency_days","max",r"SR-6 \[([^\]]*)\]"),
 ]
+SPEC += [
+("AU-2","au_controls.event_logging.review.odp.frequency_days","max",r"AU-2 \(e\) \[([^\]]*)\]"),
+("AU-6","au_controls.review_and_analysis.odp.frequency_days","max",r"AU-6 \(a\)-1 \[([^\]]*)\]"),
+("AU-8","au_controls.time_stamps.odp.granularity_ms","max",r"AU-8 \(b\) \[([^\]]*)\]"),
+("AU-9(2)","au_controls.protection_of_records.separate_system.odp.frequency_hours","max",r"AU-9 \(2\) \[([^\]]*)\]"),
+("CA-2(2)","ca_controls.control_assessment.specialized_assessments.odp.frequency_days","max",r"CA-2 \(2\) \[([^\]]*)\]"),
+("CM-2","cm_controls.baseline_config.review.odp.frequency_days","max",r"CM-2 \(b\) \(1\) \[([^\]]*)\]"),
+("CP-8(4)","cp_controls.telecommunications.provider_contingency_plans.testing_evidence.odp.frequency_days","max",r"CP-8 \(4\) \(c\) \[([^\]]*)\]"),
+("CP-9","cp_controls.backup.user_level.odp.frequency_days","max",r"CP-9 \(a\)-2 \[([^\]]*)\]"),
+("CP-9","cp_controls.backup.system_level.odp.frequency_days","max",r"CP-9 \(b\) \[([^\]]*)\]"),
+("CP-9","cp_controls.backup.documentation.odp.frequency_days","max",r"CP-9 \(c\) \[([^\]]*)\]"),
+("IR-2","ir_controls.training.odp.initial_training_days","max",r"IR-2 \(a\) \(1\) \[([^\]]*)\]"),
+("IR-2","ir_controls.training.content_update.odp.frequency_days","max",r"IR-2 \(b\) \[([^\]]*)\]"),
+("IR-8","ir_controls.plan.review.odp.frequency_days","max",r"IR-8 \(a\) \(9\)-2 \[([^\]]*)\]"),
+("MP-6(2)","mp_controls.media_sanitization.equipment_testing.odp.frequency_days","max",r"MP-6 \(2\) \[([^\]]*)\]"),
+("MP-6(2)","mp_controls.media_sanitization.procedure_testing.odp.frequency_days","max",r"MP-6 \(2\) \[([^\]]*)\]"),
+("PL-4","pl_controls.rules_of_behavior.odp.frequency_days","max",r"PL-4 \(c\) \[([^\]]*)\]"),
+("PS-6","ps_controls.access_agreements.odp.frequency_days","max",r"PS-6 \(b\) \[([^\]]*)\]"),
+("RA-5","ra_controls.vulnerability_scanning.odp.frequency_days","max",r"RA-5 \(a\) \[([^\]]*)\]"),
+("SC-10","sc_controls.network_disconnect.odp.max_inactivity_seconds","max",r"SC-10 \[([^\]]*)\]"),
+]
+for fam in ("AU","CM","IA","IR","MA","MP","PE"):
+    sec = fam.lower() + "_controls"
+    SPEC.append((f"{fam}-1",f"{sec}.policy.review.odp.frequency_days","max",rf"{fam}-1 \(c\) \(1\) \[([^\]]*)\]"))
+    SPEC.append((f"{fam}-1",f"{sec}.procedures.review.odp.frequency_days","max",rf"{fam}-1 \(c\) \(2\) \[([^\]]*)\]"))
 for fam,sec in [("AT","at_controls.policy_procedures"),("CA","ca_controls.policy_procedures"),("CP","cp_controls.policy_procedures")]:
     SPEC.append((f"{fam}-1",f"{sec}.policy_review.odp.frequency_days","max",rf"{fam}-1 \(c\) \(1\) \[([^\]]*)\]"))
     SPEC.append((f"{fam}-1",f"{sec}.procedures_review.odp.frequency_days","max",rf"{fam}-1 \(c\) \(2\) \[([^\]]*)\]"))
-for fam,sec in [("PL","pl_controls"),("PS","ps_controls")]:
+for fam,sec in [("PL","pl_controls"),("PS","ps_controls"),("RA","ra_controls"),("SA","sa_controls"),("SR","sr_controls")]:
     SPEC.append((f"{fam}-1",f"{sec}.policy.odp.frequency_days","max",rf"{fam}-1 \(c\) \(1\) \[([^\]]*)\]"))
     SPEC.append((f"{fam}-1",f"{sec}.procedures.odp.frequency_days","max",rf"{fam}-1 \(c\) \(2\) \[([^\]]*)\]"))
+
+
+# Brackets that state more than one value for the one fact the 800-53 module reads: (unit, text) -> the bound that
+# holds for every case the bracket names. The tighter value is a STATEMENT below.
+PINNED = {
+    ("days", "daily incremental; weekly full"): 1,  # a backup of some kind every day; the weekly full one is a statement
+    ("days", "ten (10) days for privileged users, thirty (30) days for Incident Response roles"): 30,
+    ("days", "monthly operating system/infrastructure; monthly web applications (including APIs) and databases"): 31,
+    ("minutes", "no longer than ten (10) minutes for privileged sessions and no longer than fifteen (15) minutes for user sessions"): 15,
+    ("ms", "one second granularity of time measurement"): 1000,
+}
+
+# (control, fact path under input, items the organization's list must hold, bracket, pinned text). A path whose fact is
+# one word, not a list, must be that word. The items are the words the 800-53 module's fact uses.
+LISTS = [
+("AU-6(7)","au_controls.review_and_analysis.permitted_actions.odp.defined_for",["role","system process","user"],r"AU-6 \(7\) \[([^\]]*)\]","information system process; role; user"),
+("CP-2(3)","cp_controls.contingency_plan.resumption.odp.function_scope",["all"],r"CP-2 \(3\)-1 \[([^\]]*)\]","all"),
+("IA-2(6)","ia_controls.user_id_auth.separate_device.odp.access_types",["local","network","remote"],r"IA-2 \(6\)-1 \[([^\]]*)\]","local, network and remote"),
+("IA-2(6)","ia_controls.user_id_auth.separate_device.odp.account_types",["non_privileged","privileged"],r"IA-2 \(6\)-2 \[([^\]]*)\]","privileged accounts; non-privileged accounts"),
+("IA-2(8)","ia_controls.user_id_auth.replay_resistance.odp.account_types",["non_privileged","privileged"],r"IA-2 \(8\) \[([^\]]*)\]","privileged accounts; non-privileged accounts"),
+]
+
+_RA5D = "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+# (control, fact under input.govramp_parameters, largest value or None for a yes/no attestation, unit, bracket, pinned text)
+STATEMENTS = [
+("AU-11","audit_record_retention_meets_government_requirements",None,"",r"AU-11 \[([^\]]*)\]","a time period in compliance with government requirements"),
+("CA-6","authorization_updated_on_significant_change",None,"",r"CA-6 \(e\) \[([^\]]*)\]","when a significant change occurs"),
+("CA-7","security_status_reported_to_sponsoring_body",None,"",r"CA-7 \(g\)-1 \[([^\]]*)\]","to include the sponsoring body"),
+("CP-9","full_backup_frequency_days",7,"days",r"CP-9 \(a\)-2 \[([^\]]*)\]","daily incremental; weekly full"),
+("IR-2","privileged_user_initial_training_days",10,"days",r"IR-2 \(a\) \(1\) \[([^\]]*)\]","ten (10) days for privileged users, thirty (30) days for Incident Response roles"),
+("RA-5","high_risk_remediation_days",30,"days",r"RA-5 \(d\) \[([^\]]*)\]",_RA5D),
+("RA-5","moderate_risk_remediation_days",90,"days",r"RA-5 \(d\) \[([^\]]*)\]",_RA5D),
+("RA-5","low_risk_remediation_days",180,"days",r"RA-5 \(d\) \[([^\]]*)\]",_RA5D),
+("SC-10","privileged_session_inactivity_seconds",600,"seconds",r"SC-10 \[([^\]]*)\]","no longer than ten (10) minutes for privileged sessions and no longer than fifteen (15) minutes for user sessions"),
+]
 
 
 WORD=r"(?:\w+(?:-\w+)? )?\((\d+)\) |(\d+) "
 def value(text,u):
     """The number of `u` the bracket states, or None when it does not state exactly one such period."""
+    if (u, text) in PINNED: return PINNED[(u, text)]
     t=text.lower().strip()
     def n(m): return int(m.group(1) or m.group(2))
     if u=='days':
         if re.search(r"annually",t) and not re.search(r"quarterly|monthly|years|days",t): return 365
         m=re.fullmatch(r"(?:at least )?every (?:three \(3\)|three|3) years(?: and when a significant change occurs)?",t)
         if m: return 1095
+        if re.fullmatch(r"at least weekly",t): return 7
+        if re.fullmatch(r"at least every six \(6\) months",t): return 184
         if re.fullmatch(r"at least monthly",t): return 31
         if re.fullmatch(r"at least quarterly(?: or when there is a change)?",t): return 92
         m=re.fullmatch(r"(?:at least every )?("+WORD+r")days(?: or whenever.*)?",t)
@@ -133,6 +204,7 @@ def value(text,u):
         m=re.fullmatch(r"(?:within )?(?:twenty-four \(24\)|24) hours(?: for user accounts)?",t)
         if m: return 1
     if u=='hours':
+        if t=="at least weekly": return 168
         m=re.fullmatch(r"(?:within |no more than )?("+WORD+r")hours?(?: from last use)?",t)
         if m: return int(re.search(r"\d+",m.group(1)).group(0))
     if u=='minutes':
@@ -145,6 +217,10 @@ def unit(path):
     leaf = path.rsplit(".", 1)[1]
     if leaf == "inactivity_timeout":
         return "seconds"  # ac_controls.rego: "(seconds, same unit as inactivity_timeout)"
+    if leaf.endswith("_ms"):
+        return "ms"
+    if leaf.endswith("_seconds"):
+        return "seconds"
     return "hours" if "hours" in leaf else "minutes" if "minutes" in leaf else "days"
 
 
@@ -165,7 +241,7 @@ def matrix(path):
 
 def build(paths):
     base = json.loads((ROOT / "scripts" / "govramp_baselines.json").read_text())["sources"]
-    levels, sources = {}, {}
+    levels, sources, lists, statements, not_applied = {}, {}, {}, {}, {}
     for lv, p in zip(LEVELS, paths):
         digest = hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
         src = base[f"matrix_{lv}"]
@@ -188,10 +264,28 @@ def build(paths):
                 sys.exit(f"{lv} {cid}: the bracket [{quote}] does not state one period in {u}")
             entries.append({"id": cid, "path": path.split("."), "bound": bound, "value": v * 60 if u == "seconds" else v, "unit": u, "text": quote, "cell": f"{col}{row}"})
         levels[lv] = entries
-    return sources, levels
+
+        def pinned(cid, rx, text):
+            row, cell = rows[cid]
+            m = re.search(rx, cell)
+            got = re.sub(r"\s+", " ", m.group(1)).strip() if m else None
+            if got != text:
+                sys.exit(f"{lv} {cid}: the bracket reads {got!r}, this script pins {text!r}: read the workbook and update the entry")
+            return f"{col}{row}"
+
+        lists[lv] = [{"id": cid, "path": path.split("."), "items": items, "text": text, "cell": pinned(cid, rx, text)}
+                     for cid, path, items, rx, text in LISTS if cid in rows]
+        statements[lv] = [{"id": cid, "fact": fact, "kind": "attestation" if v is None else "max", **({} if v is None else {"value": v, "unit": u}),
+                           "text": text, "cell": pinned(cid, rx, text)}
+                          for cid, fact, v, u, rx, text in STATEMENTS if cid in rows]
+        applied = {e["id"] for t in (entries, lists[lv], statements[lv]) for e in t}
+        # the workbook writes AC-6(3) as "AC-6 (03)" once
+        not_applied[lv] = sorted({re.sub(r"\(0+", "(", c) for c, (_, text) in rows.items() if text} - applied,
+                                 key=lambda c: (c[:2], [int(n) for n in re.findall(r"\d+", c)]))
+    return sources, levels, lists, statements, not_applied
 
 
-def render(sources, levels):
+def render(sources, levels, lists, statements, not_applied):
     L = ["# METADATA",
          '# title: "GovRAMP: the parameter values the publisher sets for NIST SP 800-53 organization-defined parameters; generated"',
          "# custom:", "#   class: compliance", "#   framework: govramp", "#   source: govramp", "#   domains: [us-state, cloud]",
@@ -213,6 +307,18 @@ def render(sources, levels):
             L.append("\t\t" + json.dumps(e, ensure_ascii=False) + ",")
         L.append("\t],")
     L.append("}")
+    for name, what, table in (
+        ("lists", "Parameters that are a list: the organization's own list at `path` (or its one word) must hold every item.", lists),
+        ("statements", "Parameters the 800-53 module reads no fact for: input.govramp_parameters.<fact>, a number no larger than value, or a yes/no attestation.", statements),
+    ):
+        L += ["", f"# {what}", name + " := {"]
+        for lv in LEVELS:
+            L.append(f'\t"{lv}": [')
+            L += ["\t\t" + json.dumps(e, ensure_ascii=False) + "," for e in table[lv]]
+            L.append("\t],")
+        L.append("}")
+    L += ["", "# Controls with text in the publisher's column that none of the tables above compares."]
+    L.append("not_applied := " + json.dumps(not_applied, indent="\t"))
     return "\n".join(L) + "\n"
 
 
@@ -225,13 +331,18 @@ def main(argv):
             sys.exit(f"{OUT.relative_to(ROOT)} is stale: run scripts/gen_govramp_parameters.py --from-xlsx")
         print(f"{OUT.relative_to(ROOT)} matches the workbooks")
         return 0
+    stamp = r"(?m)^#   coverage:\n(?:#     .*\n)+"
+    old = re.search(stamp, OUT.read_text()) if OUT.exists() else None
+    if old:  # keep the committed coverage stamp; `make coverage` refreshes it
+        text = re.sub(stamp, lambda _: old.group(0), text, count=1)
     OUT.write_text(text)
     print(f"wrote {OUT.relative_to(ROOT)}: " + ", ".join(f"{lv} {len(build(argv[1:])[1][lv])}" for lv in LEVELS))
     return 0
 
 
 def json_free(text):
-    """The file without layout (opa fmt re-wraps it)."""
+    """The file without layout (opa fmt re-wraps it) and without the coverage stamp (`make coverage` writes it)."""
+    text = re.sub(r"(?m)^#   coverage:\n(?:#     .*\n)+", "", text)
     return re.sub(r",(?=[}\]])", "", re.sub(r"\s+", "", text))
 
 

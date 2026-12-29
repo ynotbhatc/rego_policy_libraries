@@ -262,7 +262,7 @@ python3 policy_lookup.py get pci_dss --ref main --tar pci_dss.tar.gz
 
 | Standard | Version | Key | Entrypoint | Label | Sample |
 |---|---|---|---|---|---|
-| [FBI CJIS Security Policy](../frameworks/federal/cjis/)<br><sub>FBI CJIS Security Policy — master orchestrator</sub> | unknown | `cjis` | `data.cjis.main.compliance_report` | experimental | — |
+| [FBI CJIS Security Policy](../frameworks/federal/cjis/)<br><sub>FBI CJIS Security Policy v6.1 — master orchestrator</sub> | v6.1 | `cjis` | `data.cjis.main.compliance_report` | experimental | — |
 
 ### FDA
 
@@ -320,7 +320,7 @@ python3 policy_lookup.py get pci_dss --ref main --tar pci_dss.tar.gz
 
 | Standard | Version | Key | Entrypoint | Label | Sample |
 |---|---|---|---|---|---|
-| [HITRUST CSF](../frameworks/management/hitrust/)<br><sub>HIPAA-oriented healthcare checks (HITRUST-style) — not an assessment against the HITRUST CSF</sub> | v11.3.0 | `hitrust` | `data.hitrust.main.compliance_report` | experimental | — |
+| [HITRUST CSF (reference only: the module does not assess the CSF)](../frameworks/management/hitrust/)<br><sub>HIPAA-oriented healthcare checks (HITRUST-style) — not an assessment against the HITRUST CSF</sub> | v11.3.0 | `hitrust` | `data.hitrust.main.compliance_report` | experimental | — |
 
 ### HKMA
 
@@ -472,7 +472,7 @@ python3 policy_lookup.py get pci_dss --ref main --tar pci_dss.tar.gz
 
 | Standard | Version | Key | Entrypoint | Label | Sample |
 |---|---|---|---|---|---|
-| [SAP Security Baseline Template (ABAP) (v2.6); SAP-samples frun-csa-policies-best-practices (imported commit) (cb687307)](../benchmarks/sap/abap/)<br><sub>SAP Security Baseline Template v2.6 — ABAP stack, host-collectable checks</sub> | 2 documents | `sap_abap_baseline` | `data.sap_abap_baseline.main.compliance_report` | experimental | — |
+| [SAP Security Baseline Template (ABAP) (v2.6); SAP-samples frun-csa-policies-best-practices (imported commit) (38cc1c76)](../benchmarks/sap/abap/)<br><sub>SAP Security Baseline Template v2.6 — ABAP stack, host-collectable checks</sub> | 2 documents | `sap_abap_baseline` | `data.sap_abap_baseline.main.compliance_report` | experimental | — |
 
 ### SEC
 
@@ -521,12 +521,7 @@ python3 policy_lookup.py get pci_dss --ref main --tar pci_dss.tar.gz
 | Standard | Version | Key | Entrypoint | Label | Sample |
 |---|---|---|---|---|---|
 | [NCSC Cyber Assessment Framework](../frameworks/compliance/ncsc_caf/)<br><sub>NCSC Cyber Assessment Framework 4.0</sub> | 4.0 | `ncsc_caf` | `data.ncsc_caf.main.compliance_report` | experimental | — |
-
-### UK NCSC / IASME
-
-| Standard | Version | Key | Entrypoint | Label | Sample |
-|---|---|---|---|---|---|
-| [UK Cyber Essentials requirements (question set)](../frameworks/regional/cyber_essentials/)<br><sub>UK Cyber Essentials — master orchestrator</sub> | Willow | `cyber_essentials` | `data.cyber_essentials.main.compliance_report` | experimental | — |
+| [UK Cyber Essentials: Requirements for IT Infrastructure](../frameworks/regional/cyber_essentials/)<br><sub>UK Cyber Essentials — master orchestrator</sub> | 3.3 | `cyber_essentials` | `data.cyber_essentials.main.compliance_report` | experimental | — |
 
 ### UK Parliament
 
@@ -616,12 +611,12 @@ Generated from the same index. Each is a contribution someone can pick up; [CONT
 | Not yet run on real evidence (`experimental`) | 193 | Run the key on real facts and record the result in `scripts/coverage_labels.json` |
 | Evidence or collector incomplete (`partial`) | 4 | The missing facts are named in the label's evidence note and the module headers |
 | No worked sample input | 213 | Add `examples/<name>/` with `facts.json`, a README and a `check.sh` (7 keys have one) |
-| Version of the standard not stated | 15 | State the version in the module header and in `standards.yaml` |
+| Version of the standard not stated | 14 | State the version in the module header and in `standards.yaml` |
 | No `<key>.main.compliance_report` entrypoint | 20 | Add a `<key>_main.rego` orchestrator that reports fail-closed |
 
 **Label `partial`: run on real evidence, with collector or coverage gaps open:** `cis_amazon_linux_2023`, `cis_ubuntu_22_04`, `pqc`, `stig_rhel_9`.
 
-**The module does not state which version of the standard it implements:** `cis_cloud`, `cis_containers`, `cis_databases`, `cis_mobile_devices`, `cis_network`, `cis_saas`, `cis_vmware`, `cis_web_servers`, `cjis`, `geisa`, `iec_62443`, `sec_cyber`, `sox`, `supply_chain_ssdf`, `supply_chain_ssdf_genai`.
+**The module does not state which version of the standard it implements:** `cis_cloud`, `cis_containers`, `cis_databases`, `cis_mobile_devices`, `cis_network`, `cis_saas`, `cis_vmware`, `cis_web_servers`, `geisa`, `iec_62443`, `sec_cyber`, `sox`, `supply_chain_ssdf`, `supply_chain_ssdf_genai`.
 
 **No `<key>.main.compliance_report` entrypoint in the key's own directories:** `cis_apache`, `cis_containers`, `cis_databases`, `cis_mysql`, `cis_network`, `cis_nginx`, `cis_oracle`, `cis_oracle_23ai`, `cis_oracle_26ai`, `cis_os`, `cis_web_servers`, `cis_windows_server_2022`, `enforcement_supply_chain`, `geisa`, `stig_ubuntu_20_04`, `supply_chain_s2c2f`, `supply_chain_scrm_800_161`, `supply_chain_slsa`, `supply_chain_ssdf`, `supply_chain_ssdf_genai`.
 

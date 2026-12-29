@@ -22,10 +22,10 @@
 #     cited: 0
 #     density: orchestrator
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.ansible_automation_controller_ws.main
 
 import data.stig.ansible_automation_controller_ws

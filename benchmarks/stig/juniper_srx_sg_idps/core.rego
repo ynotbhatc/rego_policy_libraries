@@ -10,10 +10,10 @@
 #     cited: 28
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.juniper_srx_sg_idps.core
 
 # DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide

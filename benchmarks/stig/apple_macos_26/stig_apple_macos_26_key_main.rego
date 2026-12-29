@@ -10,10 +10,10 @@
 #     cited: 0
 #     density: orchestrator
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig_apple_macos_26.main
 
 # Framework-key entrypoint bridge. The product addresses every framework by key at

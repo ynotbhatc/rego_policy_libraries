@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.8.0
 package cis_ubuntu_20_04.pam
@@ -513,3 +513,6 @@ report := {
 	"section": "5.4-5.5 PAM and Password Policies",
 	"benchmark": "CIS Ubuntu 20.04 v3.0.0",
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

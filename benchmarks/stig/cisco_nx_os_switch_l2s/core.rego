@@ -10,10 +10,10 @@
 #     cited: 22
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.cisco_nx_os_switch_l2s.core
 
 # DISA STIG — Cisco NX OS Switch L2S Security Technical Implementation Guide

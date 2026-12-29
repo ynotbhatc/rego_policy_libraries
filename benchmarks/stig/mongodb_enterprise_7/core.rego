@@ -10,10 +10,10 @@
 #     cited: 51
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.mongodb_enterprise_7.core
 
 # DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide

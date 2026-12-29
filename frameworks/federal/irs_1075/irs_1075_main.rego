@@ -7,13 +7,15 @@
 # rollup. Pub 1075 has no maturity tiers — straight fail-closed requirement
 # pass/fail. Fail-closed: an unattested requirement is a gap.
 #
-# Area numbering: the "section" value each area reports (3 Recordkeeping to 8 Disposal, 9 Computer Security,
-# 10 Incident Response) is the library's own area label and follows an earlier layout of the publication. It is
-# not the section numbering of Rev. 11-2021, which has the six safeguard requirements in 2.A to 2.F, the
-# cybersecurity requirements in 3.0, the NIST SP 800-53 controls in 4.0 and incident reporting in 1.8 and 4.8
-# (contents of https://www.irs.gov/pub/irs-pdf/p1075.pdf, read 2026-12-16). Rev. 11-2021 says it supersedes
-# the November 2016 revision; that revision was not retrieved to confirm it is the source of these numbers.
-# The requirement ids (RK-1, CS-1, ...) are the library's own and are not Pub 1075 or NIST control ids.
+# Section numbers: `section` on each area and on each requirement is the section of Rev. 11-2021 (contents of
+# https://www.irs.gov/pub/irs-pdf/p1075.pdf, read 2026-12-29): the six safeguard requirements are 2.A to 2.F, the
+# cybersecurity requirements 3.0, the NIST SP 800-53 controls 4.0, incident reporting 1.8 and 4.8. Until 2026-12-29 the
+# areas carried the library's own labels 3 to 10. A requirement can come from a section outside its area (RK-5
+# commingling is 2.C.5; RA-2 and RA-5 training are 2.D.2.1).
+# The requirement ids (RK-1, CS-1, ...) are the library's own and are not Pub 1075 or NIST control ids; they are the
+# input keys and did not change.
+# Rev. 11-2021 is the final publication. A draft Rev. 12-2026 is posted ("DRAFT - NOT FOR FILING",
+# https://www.irs.gov/pub/irs-dft/p1075--dft.pdf, read 2026-12-29); nothing here follows it.
 #
 # Entry point: data.irs_1075.main.compliance_report
 #

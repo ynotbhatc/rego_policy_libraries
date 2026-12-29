@@ -102,6 +102,7 @@ digital_sovereignty.main 6
 estate_continuity.main 1
 eu_ai_act.high_risk 2
 fisma.main 2
+gdpr.data_transfers 10
 gdpr.main 9
 governance.oidc/summary 1
 govramp.main 4
@@ -127,7 +128,6 @@ nerc_cip_main 2
 nist.sp800_171.system_communications 7
 nist.sp800_53.main 3
 nist_800_171.main 24
-nist_ssdf.main 1
 pci_dss.access_control.requirement_8/pci_requirement_8_compliant 2
 pci_dss.data_protection.requirement_3/pci_requirement_3_compliant 3
 pci_dss.main 173

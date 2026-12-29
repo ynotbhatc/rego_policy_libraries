@@ -12,6 +12,17 @@ The untested list is a work queue, not an accusation. Every entry is a small,
 self-contained, verifiable contribution: copy the shape of an existing test,
 write cases for the violations the policy defines, and `opa test` either passes
 or it does not. See CONTRIBUTING.md for the pattern.
+
+When does a policy file count as tested? When its package is, by either of:
+
+  1. name: a test package is named for it (`x.y_test` tests `x.y`; `pci_dss_tests.x_test` tests `pci_dss.x`);
+  2. reference: a test file with at least one `test_*` rule reads a rule that package defines, as
+     `data.<package>.<rule>` or through an import of the package or a parent of it.
+
+For 2, comments, strings and `with data.... as` mocks are not reads, and neither is a test package's own fixture.
+The library-wide sweeps (SWEEPS below) do not count: they only show that an entrypoint fails on empty input, and
+counting them would mark every entrypoint as tested. A package reached only through another package (a section
+behind a master report) does not count either. The measure is per package and is not line coverage.
 """
 
 import collections
@@ -25,6 +36,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {".git", ".github", "scripts"}
 LABELS_FILE = ROOT / "scripts" / "coverage_labels.json"
 LABELS = ("validated", "partial", "experimental")
+SWEEPS = ("tests/framework_keys/", "tests/no_data/", "benchmarks/cis/_framework_key_tests/")
 
 
 def is_test(p: pathlib.Path) -> bool:
@@ -34,6 +46,67 @@ def is_test(p: pathlib.Path) -> bool:
 def package_of(p: pathlib.Path) -> str:
     m = re.search(r"^package\s+([\w.]+)", p.read_text(errors="ignore"), re.M)
     return m.group(1) if m else ""
+
+
+def named_package(test_pkg: str) -> str:
+    """Rule 1: `pci_dss_tests.x_test` tests `pci_dss.x`: a test tree kept out of the policy namespace so that
+    evaluating `data.pci_dss` does not also run the tests. Only a suffix is removed, so that a name such as
+    `security_testing` is left whole."""
+    return re.sub(r"_test(?=\.|$)", "", re.sub(r"^(\w+)_tests\.", r"\1.", test_pkg))
+
+
+NOISE_RE = re.compile(r'"(?:\\.|[^"\\\n])*"|`[^`]*`|#[^\n]*')
+IMPORT_RE = re.compile(r"(?m)^import\s+data\.([\w.]+)(?:\s+as\s+(\w+))?[ \t]*$")
+MOCK_RE = re.compile(r"\bwith\s+data\.[\w.]+")
+RULE_RE = re.compile(r"(?m)^(?:default\s+)?(?!(?:package|import)\b)([A-Za-z_]\w*)")
+TEST_RULE_RE = re.compile(r"(?m)^test_\w+")
+
+
+def referenced_packages(sources: list[str], rules: dict[str, set], packages: set) -> set:
+    """Rule 2: the packages in `rules` ({policy package: names of its rules}) that the test sources read.
+    `packages` is every package, test packages included, so that a read of `data.x.y_test.fixture` resolves to
+    the test package and not to a rule of `x`."""
+    found = set()
+    for src in sources:
+        # strings and comments go; a backslash-escaped quote inside a string is part of the string
+        code = NOISE_RE.sub(" ", src)
+        if not TEST_RULE_RE.search(code):
+            continue
+        aliases = {m.group(2) or m.group(1).rsplit(".", 1)[-1]: m.group(1) for m in IMPORT_RE.finditer(code)}
+        body = MOCK_RE.sub(" ", IMPORT_RE.sub(" ", code))
+        refs = re.findall(r"(?<![\w.])data\.([A-Za-z_][\w.]*)", body)
+        for alias, target in aliases.items():
+            refs += [f"{target}.{m}" for m in re.findall(rf"(?<![\w.]){alias}\.([A-Za-z_][\w.]*)", body)]
+        for ref in refs:
+            parts = ref.split(".")
+            for i in range(len(parts) - 1, 0, -1):
+                pkg = ".".join(parts[:i])
+                if pkg in packages:
+                    if parts[i] in rules.get(pkg, ()):
+                        found.add(pkg)
+                    break
+    return found
+
+
+def tree_files(root: pathlib.Path = ROOT) -> tuple[list, list]:
+    """(policy files, test files) under `root`. Tracked and new files only, so ignored build output
+    (converters/packaging/*/out) never counts; CI sees the same set."""
+    listed = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard", "*.rego"],
+                            capture_output=True, text=True, check=True).stdout.split()
+    regos = [root / f for f in listed
+             if (root / f).is_file() and not any(part in SKIP for part in pathlib.Path(f).parts)]
+    return [p for p in regos if not is_test(p)], [p for p in regos if is_test(p)]
+
+
+def tested_packages(policies: list, tests: list, root: pathlib.Path = ROOT) -> set:
+    """The tested policy packages, by the rule at the top of this file. scripts/coverage_stamp.py uses it too."""
+    rules = collections.defaultdict(set)
+    for p in policies:
+        rules[package_of(p)] |= set(RULE_RE.findall(p.read_text(errors="ignore")))
+    packages = set(rules) | {package_of(p) for p in tests}
+    counted = [p.read_text(errors="ignore") for p in tests
+               if not p.relative_to(root).as_posix().startswith(SWEEPS)]
+    return {named_package(package_of(p)) for p in tests} | referenced_packages(counted, rules, packages)
 
 
 def _wasm_build():
@@ -102,17 +175,9 @@ def label_of(labels: dict, key: str) -> str:
 
 
 def main() -> int:
-    # Tracked files only, so ignored build output (converters/packaging/*/out) never counts; CI sees the same set.
-    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard", "*.rego"],
-                             capture_output=True, text=True, check=True).stdout.split()
-    regos = [ROOT / f for f in tracked
-             if (ROOT / f).is_file() and not any(part in SKIP for part in pathlib.Path(f).parts)]
-    policies = [p for p in regos if not is_test(p)]
-    tests = [p for p in regos if is_test(p)]
+    policies, tests = tree_files()
 
-    # `pci_dss_tests.x_test` tests `pci_dss.x`: a test tree kept out of the policy namespace so that evaluating
-    # `data.pci_dss` does not also run the tests
-    tested = {re.sub(r"^(\w+)_tests\.", r"\1.", package_of(p)).replace("_test", "") for p in tests}
+    tested = tested_packages(policies, tests)
     untested = sorted(p for p in policies if package_of(p) not in tested)
 
     total = len(policies)
@@ -161,6 +226,9 @@ def main() -> int:
     w("the gap is cheaper than hiding it, and it answers \"where can I help?\"")
     w("directly — every uncovered policy below is a real, bounded,")
     w("mergeable contribution.\n")
+    w("A file counts as tested when a test is named for its package, or a test reads a rule of its package;")
+    w("the library-wide empty-input sweeps do not count. The exact rule is at the top of")
+    w("`scripts/coverage_report.py`.\n")
     w("**Each one is small.** Copy the shape of a test that already exists next to")
     w("a covered policy, write cases for the violations the policy defines, and run")
     w("`opa test`. It passes or it does not — there is no judgement call. See")

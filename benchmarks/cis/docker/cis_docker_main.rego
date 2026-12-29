@@ -10,10 +10,10 @@
 #     cited: 1
 #     density: orchestrator
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_docker.main
 
 # OPA query path: /v1/data/cis_docker/main/compliance_report (the framework key cis_docker).

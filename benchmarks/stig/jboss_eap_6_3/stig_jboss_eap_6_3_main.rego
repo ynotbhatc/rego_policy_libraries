@@ -22,10 +22,10 @@
 #     cited: 0
 #     density: orchestrator
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.jboss_eap_6_3.main
 
 import data.stig.jboss_eap_6_3

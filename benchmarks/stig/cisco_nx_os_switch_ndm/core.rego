@@ -10,10 +10,10 @@
 #     cited: 42
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.cisco_nx_os_switch_ndm.core
 
 # DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide

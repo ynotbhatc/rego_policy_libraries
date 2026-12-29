@@ -10,10 +10,10 @@
 #     cited: 7
 #     density: section
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.active_directory_forest.core
 
 # DISA STIG — Active Directory Forest Security Technical Implementation Guide

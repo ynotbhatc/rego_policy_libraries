@@ -10,5 +10,13 @@ test_collapse_loads_on_empty_input if {
 	is_object(m)
 }
 
-# NO VERDICT (gen_tests.py --strengthen): on empty input the package exposes no verdict rule and no findings
-# collection, so there is nothing to assert beyond `loads`.
+# A measurement over the library itself, not of a host: it reads no input, so the same figures come back with or
+# without one.
+test_collapse_report_figures if {
+	r := data.supply_chain.metrics.collapse_report with input as {}
+	r.frameworks == 5
+	r.substrate_themes_total == 7
+	r.distinct_themes_referenced == 7
+	r.framework_theme_references == 20
+	r == data.supply_chain.metrics.collapse_report with input as {"sbom": {"present": false}}
+}

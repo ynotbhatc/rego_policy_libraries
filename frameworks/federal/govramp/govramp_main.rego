@@ -6,14 +6,14 @@
 #   source: govramp
 #   domains: [us-state, cloud]
 #   coverage:
-#     checks: 17
+#     checks: 20
 #     cited: 5
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package govramp.main
 
 import data.govramp.index as govramp_index
@@ -116,11 +116,29 @@ import rego.v1
 # with the value the organisation supplies under `...odp.<name>`; GovRAMP's value is applied here as a bound on that
 # supplied value: where the publisher's bracket states one period (for example AC-11 (a) "[fifteen (15) minutes]", PS-4 (a)
 # "[four (4) hours]", CA-2 (d) "[at least annually]"), an organisation value weaker than it fails the control in this
-# report, whatever the 800-53 module said. 42 parameters at Low, 60 at Moderate and at High (govramp_parameters.values).
-# A row carries govramp_parameters_applied (the facts bounded) so a pass can be read. NOT applied: a parameter that is
-# not one number (AU-11 "[a time period in compliance with government requirements]", CP-9 "[daily incremental; weekly
-# full]", RA-5 per-asset frequencies and remediation times, lists of roles), and GovRAMP's "Additional Requirements and
-# Guidance" column. For those the 800-53 module's check with the organisation's own value stands, and a row for a control
+# report, whatever the 800-53 module said. 75 bounds at Low, 94 at Moderate, 99 at High (govramp_parameters.values).
+# A parameter that is not one number (issue #443) is held in one of these ways:
+#   several values for one fact   the bound that holds for every case goes on the fact the 800-53 module reads (CP-9
+#                                 "[daily incremental; weekly full]": a backup every day; RA-5 (a): monthly; IR-2 (a) (1):
+#                                 30 days; SC-10: 15 minutes) and the tighter part is a fact of its own, next item
+#   no fact in the 800-53 module  input.govramp_parameters.<fact> (govramp_parameters.statements), required where the scope
+#                                 selects the control; a missing number is evidence_missing, a missing yes/no fact not_attested:
+#       audit_record_retention_meets_government_requirements   AU-11, attestation
+#       authorization_updated_on_significant_change            CA-6 (e), attestation
+#       security_status_reported_to_sponsoring_body            CA-7 (g), attestation
+#       full_backup_frequency_days                             CP-9, at most 7
+#       privileged_user_initial_training_days                  IR-2 (a) (1), at most 10
+#       high_risk_ / moderate_risk_ / low_risk_remediation_days  RA-5 (d), at most 30 / 90 / 180
+#       privileged_session_inactivity_seconds                  SC-10, at most 600 (Moderate and High)
+#   a list                        the organisation's own list must hold every item GovRAMP names (govramp_parameters.lists:
+#                                 IA-2(6), IA-2(8), AU-6(7), and CP-2(3) "[all]")
+# A row carries govramp_parameters_applied (the facts compared) so a pass can be read. A control
+# with one parameter compared can have others that are not (AU-2: the review period is compared, the event list is not);
+# the row names exactly what was. No parameter at all is compared for the controls in the report's
+# govramp_parameters.not_applied. Their text names roles, scopes or methods, or sets a period for which the
+# 800-53 module reads a yes/no fact and no value (AC-22, CM-8, SI-2, SI-3), or gives an alternative (AU-5(1) "[75%, or one
+# month before expected negative impact]"). GovRAMP's "Additional Requirements and Guidance" column is not applied either.
+# For those the 800-53 module's check with the organisation's own value stands, and a row for a control
 # the Federal Overlay v1.0 lists (Low AU-11 and CA-6; Moderate also CP-9(8), IA-2(6), MP-5, SC-8(1), SC-13; High also
 # SI-4(10)) still carries federal_overlay_differs_from_fedramp: true.
 # =============================================================================
@@ -305,7 +323,15 @@ _govramp_message(m) := concat("", ["GovRAMP ", trim_prefix(m, "NIST ")])
 # the observed value with the organisation's own parameter; here that parameter is held to GovRAMP's value.
 default parameters_loaded := false
 
-parameters_loaded if count(govramp_parameters.values[scope_level]) > 0
+parameters_loaded if {
+	count(govramp_parameters.values[scope_level]) > 0
+	count(govramp_parameters.lists[scope_level]) > 0
+	count(govramp_parameters.statements[scope_level]) > 0
+}
+
+default _parameters_not_applied := []
+
+_parameters_not_applied := [id | some id in govramp_parameters.not_applied[scope_level]; id in _scope_ids]
 
 # {} when the table is not loaded, so the report stays defined.
 default _parameter_source := {}
@@ -334,7 +360,82 @@ _parameter_findings[id] contains msg if {
 	)
 }
 
-_parameter_messages(id) := sort(object.get(_parameter_findings, id, set()))
+# A parameter that is a list: the organisation's own list must hold every item GovRAMP names. A value that is not a list
+# (or, for CP-2(3), not the one word) is already missing evidence in the 800-53 module's row.
+_lists := [p | parameters_loaded; some p in govramp_parameters.lists[scope_level]; p.id in _scope_ids]
+
+_supplied_items(v) := {x | some x in v} if is_array(v)
+
+_supplied_items(v) := {v} if is_string(v)
+
+_parameter_findings[id] contains msg if {
+	some p in _lists
+	id := p.id
+	supplied := _supplied_items(object.get(input, p.path, null))
+	lacking := {x | some x in p.items} - supplied
+	count(lacking) > 0
+	msg := sprintf(
+		"GovRAMP %s: the organization-defined value input.%s does not include %s, which the GovRAMP-defined parameter [%s] names (%s, %s, cell %s)",
+		[id, concat(".", p.path), concat(", ", sort(lacking)), p.text, object.get(_parameter_source, "file", "Controls Matrix"), object.get(_parameter_source, "sheet", "Controls sheet"), p.cell],
+	)
+}
+
+# Parameters the 800-53 module reads no fact for: input.govramp_parameters.<fact>.
+_statements := [p | parameters_loaded; some p in govramp_parameters.statements[scope_level]; p.id in _scope_ids]
+
+_gp := _section("govramp_parameters")
+
+_period_ok(v) if {
+	is_number(v)
+	v > 0
+}
+
+_parameter_findings[id] contains msg if {
+	some p in _statements
+	p.kind == "max"
+	id := p.id
+	supplied := _gp[p.fact]
+	_period_ok(supplied)
+	_weaker("max", supplied, p.value)
+	msg := sprintf(
+		"GovRAMP %s: input.govramp_parameters.%s = %v is weaker than the GovRAMP-defined parameter [%s]: at most %v %s (cell %s)",
+		[id, p.fact, supplied, p.text, p.value, p.unit, p.cell],
+	)
+}
+
+_parameter_findings[id] contains msg if {
+	some p in _statements
+	p.kind == "attestation"
+	id := p.id
+	_gp[p.fact] == false
+	msg := sprintf("GovRAMP %s: the GovRAMP-defined parameter [%s] is not met; input.govramp_parameters.%s is false (cell %s)", [id, p.text, p.fact, p.cell])
+}
+
+# id -> the statement findings that are about evidence, not about a value.
+_parameter_evidence[id] contains msg if {
+	some p in _statements
+	p.kind == "max"
+	id := p.id
+	v := object.get(_gp, p.fact, null)
+	not _period_ok(v)
+	msg := sprintf("GovRAMP %s: evidence missing or invalid — input.govramp_parameters.%s must be a number of %s above zero (GovRAMP-defined parameter [%s], cell %s)", [id, p.fact, p.unit, p.text, p.cell])
+}
+
+_parameter_unattested[id] contains msg if {
+	some p in _statements
+	p.kind == "attestation"
+	id := p.id
+	not is_boolean(object.get(_gp, p.fact, null))
+	msg := sprintf("GovRAMP %s: not attested — the GovRAMP-defined parameter [%s] (cell %s) is not stated as met.%s", [id, p.text, p.cell, _bool_problem(_gp, "govramp_parameters", p.fact)])
+}
+
+_failing_messages(id) := object.get(_parameter_findings, id, set())
+
+_evidence_messages(id) := object.get(_parameter_evidence, id, set())
+
+_unattested_messages(id) := object.get(_parameter_unattested, id, set())
+
+_parameter_messages(id) := sort(((_failing_messages(id) | _evidence_messages(id)) | _unattested_messages(id)))
 
 # Grouped once per report; a comprehension over every parameter for every row was the largest share of a report.
 _parameter_paths_by_id[id] contains path if {
@@ -343,13 +444,31 @@ _parameter_paths_by_id[id] contains path if {
 	path := concat(".", p.path)
 }
 
+_parameter_paths_by_id[id] contains path if {
+	some p in _lists
+	id := p.id
+	path := concat(".", p.path)
+}
+
+_parameter_paths_by_id[id] contains path if {
+	some p in _statements
+	id := p.id
+	path := concat(".", ["govramp_parameters", p.fact])
+}
+
 _parameters_applied(id) := sort(object.get(_parameter_paths_by_id, id, set()))
 
 # A control that passed the 800-53 module's check fails here when a GovRAMP parameter is not met; any other status
 # stays (it is not a pass already).
 _status_with_parameters(id, status) := "fail" if {
 	status == "pass"
-	count(_parameter_messages(id)) > 0
+	count(_failing_messages(id)) > 0
+} else := "evidence_missing" if {
+	status == "pass"
+	count(_evidence_messages(id)) > 0
+} else := "not_attested" if {
+	status == "pass"
+	count(_unattested_messages(id)) > 0
 } else := status
 
 _row(id) := object.union(base, bench) if {
@@ -508,9 +627,10 @@ _report := {
 	"benchmark_gaps_outside_scope": benchmark_gaps_outside_scope,
 	"parameters_loaded": parameters_loaded,
 	"govramp_parameters": {
-		"applied": count(_parameters),
-		"controls": sort({p.id | some p in _parameters}),
+		"applied": (count(_parameters) + count(_lists)) + count(_statements),
+		"controls": sort({id | some id, _ in _parameter_paths_by_id}),
+		"not_applied": _parameters_not_applied,
 		"source": _parameter_source,
 	},
-	"coverage_note": "total_controls is the number of controls the GovRAMP Controls Matrix selects for the declared impact level and status. Each is checked by the NIST SP 800-53 module; where GovRAMP's parameter column states one period, the organisation's parameter value is held to it (govramp_parameters, and govramp_parameters_applied on the rows). A GovRAMP parameter that is not one number, and GovRAMP's additional requirements and guidance, are not applied: there the 800-53 module's check with the organisation's own value stands (see federal_overlay_differs_from_fedramp on the rows). Not a GovRAMP verification or authorization.",
+	"coverage_note": "total_controls is the number of controls the GovRAMP Controls Matrix selects for the declared impact level and status. Each is checked by the NIST SP 800-53 module; the parameters GovRAMP defines are compared where they state a period, a list or a condition a fact can carry (govramp_parameters, and govramp_parameters_applied on the rows). A control with one parameter compared can have others that are not; govramp_parameters_applied names exactly what was. For the controls in govramp_parameters.not_applied, and for GovRAMP's additional requirements and guidance, no comparison is made: there the 800-53 module's check with the organisation's own value stands (see federal_overlay_differs_from_fedramp on the rows). Not a GovRAMP verification or authorization.",
 }

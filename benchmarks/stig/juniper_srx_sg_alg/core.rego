@@ -10,10 +10,10 @@
 #     cited: 24
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.juniper_srx_sg_alg.core
 
 # DISA STIG — Juniper SRX Services Gateway ALG Security Technical Implementation Guide

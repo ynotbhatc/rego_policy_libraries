@@ -88,3 +88,9 @@ f5418019e901ec5c78ac6ae51d92d3ad2aafa86b:schemas/input/stig_mariadb_enterprise_1
 88c279e17c643700464ff01bf8decaa05c49614c:benchmarks/stig/rhel_9/tests/test_acceptance_r3.rego:generic-api-key:94
 899af5b017390423991e714127a4dcb344b1051e:frameworks/critical_infrastructure/nerc_cip/tests/test_cip_002_control_results.rego:generic-api-key:80
 c081cc7225dfa075523a9115b7c0e57e84f7305b:frameworks/critical_infrastructure/nerc_cip/tests/test_cip_002_control_results.rego:generic-api-key:80
+# Reviewed 2026-12-29 (Claude): the same two test identifiers as above, at the
+# pre-squash commits on the merged branches fix/frameworks-evidence and
+# fix/val-ot-nerc. The scan reads every branch, so they count until those
+# branches are deleted.
+278b6ab891967d33c3c94ce16cdd5da217e77ab3:benchmarks/stig/rhel_9/tests/test_acceptance_r3.rego:generic-api-key:94
+8302438d0ccd3021b36a44b454c72bec9acaf84e:frameworks/critical_infrastructure/nerc_cip/tests/test_cip_006_declared_none.rego:generic-api-key:14

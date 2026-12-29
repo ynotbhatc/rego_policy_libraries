@@ -10,10 +10,10 @@
 #     cited: 0
 #     density: section
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_rhel8.l2
 
 # CIS Red Hat Enterprise Linux 8 Benchmark v4.0.0: the Level 2 - Server recommendations, i.e. what the level2_server profile adds to level1_server.

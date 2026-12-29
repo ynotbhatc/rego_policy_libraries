@@ -12,10 +12,10 @@
 #     cited: 0
 #     density: unrecognised
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis.amazon_linux_2023
 
 # DEPRECATED. Kept only because the compliance repo's cis_amazon_linux_2023_assessment.yml still POSTs to

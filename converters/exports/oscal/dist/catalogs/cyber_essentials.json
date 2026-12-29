@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "f6871c7a-7174-586f-866e-45dec384a9c5",
   "metadata": {
-   "title": "Rego Policy Libraries — cyber_essentials (UK Cyber Essentials (Willow question set, effective April 2025) — Control)",
+   "title": "Rego Policy Libraries — cyber_essentials (UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Firewalls)",
    "last-modified": "2026-12-16T00:00:00Z",
    "version": "2.8.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cyber_essentials-firewalls",
     "class": "rego-module",
-    "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+    "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Firewalls",
     "props": [
      {
       "name": "rego-package",
@@ -100,7 +100,7 @@
      },
      {
       "id": "cyber_essentials-FW-2",
-      "title": "Default administrative passwords on firewalls are changed to strong, unique passwords",
+      "title": "Default administrative passwords on firewalls are changed to strong, unique passwords, or remote administrative access is disabled entirely",
       "props": [
        {
         "name": "label",
@@ -126,14 +126,14 @@
        {
         "id": "cyber_essentials-FW-2_stmt",
         "name": "statement",
-        "prose": "Default administrative passwords on firewalls are changed to strong, unique passwords"
+        "prose": "Default administrative passwords on firewalls are changed to strong, unique passwords, or remote administrative access is disabled entirely"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cyber_essentials-FW-3",
-      "title": "Inbound connections are blocked by default; each open inbound service is documented with a business need",
+      "title": "Unauthenticated inbound connections are blocked by default; each inbound rule is approved and documented by an authorised person, with its business need",
       "props": [
        {
         "name": "label",
@@ -159,14 +159,14 @@
        {
         "id": "cyber_essentials-FW-3_stmt",
         "name": "statement",
-        "prose": "Inbound connections are blocked by default; each open inbound service is documented with a business need"
+        "prose": "Unauthenticated inbound connections are blocked by default; each inbound rule is approved and documented by an authorised person, with its business need"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cyber_essentials-FW-4",
-      "title": "Firewall administrative interfaces are not reachable from the internet unless protected by MFA or an IP allow list, with a documented business need",
+      "title": "Firewall administrative interfaces are not reachable from the internet unless there is a documented business need and the interface is protected by MFA, or by an IP allow list of trusted addresses com",
       "props": [
        {
         "name": "label",
@@ -192,7 +192,7 @@
        {
         "id": "cyber_essentials-FW-4_stmt",
         "name": "statement",
-        "prose": "Firewall administrative interfaces are not reachable from the internet unless protected by MFA or an IP allow list, with a documented business need"
+        "prose": "Firewall administrative interfaces are not reachable from the internet unless there is a documented business need and the interface is protected by MFA, or by an IP allow list of trusted addresses combined with managed password authentication"
        }
       ],
       "class": "compliance"
@@ -301,7 +301,7 @@
    {
     "id": "cyber_essentials-malware_protection",
     "class": "rego-module",
-    "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+    "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Malware Protection",
     "props": [
      {
       "name": "rego-package",
@@ -322,7 +322,7 @@
     "controls": [
      {
       "id": "cyber_essentials-MW-1",
-      "title": "Every in-scope device is protected by anti-malware software or an application allow list",
+      "title": "Every in-scope device has an active malware protection mechanism: anti-malware software or application allow-listing",
       "props": [
        {
         "name": "label",
@@ -348,7 +348,7 @@
        {
         "id": "cyber_essentials-MW-1_stmt",
         "name": "statement",
-        "prose": "Every in-scope device is protected by anti-malware software or an application allow list"
+        "prose": "Every in-scope device has an active malware protection mechanism: anti-malware software or application allow-listing"
        }
       ],
       "class": "compliance"
@@ -421,7 +421,7 @@
      },
      {
       "id": "cyber_essentials-MW-4",
-      "title": "Where application allow-listing is used, only approved applications execute and the approved list is actively maintained",
+      "title": "Where application allow-listing is used, only approved applications restricted by code signing execute, each is approved before deployment, the list is kept current, and users cannot install an applic",
       "props": [
        {
         "name": "label",
@@ -447,7 +447,7 @@
        {
         "id": "cyber_essentials-MW-4_stmt",
         "name": "statement",
-        "prose": "Where application allow-listing is used, only approved applications execute and the approved list is actively maintained"
+        "prose": "Where application allow-listing is used, only approved applications restricted by code signing execute, each is approved before deployment, the list is kept current, and users cannot install an application that is unsigned or has an invalid signature"
        }
       ],
       "class": "compliance"
@@ -488,9 +488,198 @@
     ]
    },
    {
+    "id": "cyber_essentials-scope",
+    "class": "rego-module",
+    "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Scope",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "cyber_essentials.scope"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/regional/cyber_essentials/scope.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "cyber_essentials-SCP-1",
+      "title": "The scope boundary is defined by business unit, network boundary and physical location, and agreed with the Certification Body before the assessment",
+      "props": [
+       {
+        "name": "label",
+        "value": "SCP-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SCP-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.scope"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0876cb9c-ebc9-55a2-a5fb-307701905021",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-SCP-1_stmt",
+        "name": "statement",
+        "prose": "The scope boundary is defined by business unit, network boundary and physical location, and agreed with the Certification Body before the assessment"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cyber_essentials-SCP-2",
+      "title": "End-user devices are in scope, including home and remote working devices and user-owned devices that access organisational data or services",
+      "props": [
+       {
+        "name": "label",
+        "value": "SCP-2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SCP-2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.scope"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0876cb9c-ebc9-55a2-a5fb-307701905021",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-SCP-2_stmt",
+        "name": "statement",
+        "prose": "End-user devices are in scope, including home and remote working devices and user-owned devices that access organisational data or services"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cyber_essentials-SCP-3",
+      "title": "Every cloud service that hosts the organisation's data or services is in scope; none is excluded",
+      "props": [
+       {
+        "name": "label",
+        "value": "SCP-3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SCP-3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.scope"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0876cb9c-ebc9-55a2-a5fb-307701905021",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-SCP-3_stmt",
+        "name": "statement",
+        "prose": "Every cloud service that hosts the organisation's data or services is in scope; none is excluded"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cyber_essentials-SCP-4",
+      "title": "Where part of the IT infrastructure is excluded, the scope is a well-defined, separately managed sub-set and the reason for the partial scope is justified to the assessor",
+      "props": [
+       {
+        "name": "label",
+        "value": "SCP-4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SCP-4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.scope"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0876cb9c-ebc9-55a2-a5fb-307701905021",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-SCP-4_stmt",
+        "name": "statement",
+        "prose": "Where part of the IT infrastructure is excluded, the scope is a well-defined, separately managed sub-set and the reason for the partial scope is justified to the assessor"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cyber_essentials-cyber_essentials.scope-1",
+      "title": "Cyber Essentials [Scope] %s: %s — not met",
+      "props": [
+       {
+        "name": "label",
+        "value": "cyber_essentials.scope#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cyber_essentials.scope#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.scope"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0876cb9c-ebc9-55a2-a5fb-307701905021",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-cyber_essentials.scope-1_stmt",
+        "name": "statement",
+        "prose": "Cyber Essentials [Scope] %s: %s — not met"
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
+   {
     "id": "cyber_essentials-secure_configuration",
     "class": "rego-module",
-    "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+    "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Secure Configuration",
     "props": [
      {
       "name": "rego-package",
@@ -610,7 +799,7 @@
      },
      {
       "id": "cyber_essentials-SC-4",
-      "title": "Auto-run and auto-play of files from removable media or the network is disabled",
+      "title": "Auto-run features that execute files without user authorisation are disabled",
       "props": [
        {
         "name": "label",
@@ -636,14 +825,14 @@
        {
         "id": "cyber_essentials-SC-4_stmt",
         "name": "statement",
-        "prose": "Auto-run and auto-play of files from removable media or the network is disabled"
+        "prose": "Auto-run features that execute files without user authorisation are disabled"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cyber_essentials-SC-5",
-      "title": "Device unlocking requires biometrics or a PIN/password of at least 6 characters",
+      "title": "Device unlocking requires a credential (biometric, password or PIN); a password or PIN used only to unlock the device has at least 6 characters, and one also used for authentication meets the full pas",
       "props": [
        {
         "name": "label",
@@ -669,14 +858,14 @@
        {
         "id": "cyber_essentials-SC-5_stmt",
         "name": "statement",
-        "prose": "Device unlocking requires biometrics or a PIN/password of at least 6 characters"
+        "prose": "Device unlocking requires a credential (biometric, password or PIN); a password or PIN used only to unlock the device has at least 6 characters, and one also used for authentication meets the full password requirements of User Access Control"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cyber_essentials-SC-6",
-      "title": "Brute-force unlock protection: throttling to no more than 10 guesses in 5 minutes, or lockout after no more than 10 unsuccessful attempts",
+      "title": "Brute-force unlock protection: throttling to no more than 10 guesses in 5 minutes, or lockout after no more than 10 unsuccessful attempts; the vendor default applies only where neither can be configur",
       "props": [
        {
         "name": "label",
@@ -702,7 +891,40 @@
        {
         "id": "cyber_essentials-SC-6_stmt",
         "name": "statement",
-        "prose": "Brute-force unlock protection: throttling to no more than 10 guesses in 5 minutes, or lockout after no more than 10 unsuccessful attempts"
+        "prose": "Brute-force unlock protection: throttling to no more than 10 guesses in 5 minutes, or lockout after no more than 10 unsuccessful attempts; the vendor default applies only where neither can be configured"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cyber_essentials-SC-7",
+      "title": "Users are authenticated before they can access organisational data or services",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.secure_configuration"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f06c9794-2358-5be9-a563-3a3cc2c29ef2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-SC-7_stmt",
+        "name": "statement",
+        "prose": "Users are authenticated before they can access organisational data or services"
        }
       ],
       "class": "compliance"
@@ -745,7 +967,7 @@
    {
     "id": "cyber_essentials-security_update_management",
     "class": "rego-module",
-    "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+    "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Security Update Management",
     "props": [
      {
       "name": "rego-package",
@@ -799,7 +1021,7 @@
      },
      {
       "id": "cyber_essentials-SU-2",
-      "title": "Unsupported software is removed from devices, or moved out of scope by preventing its access to and from the internet",
+      "title": "Unsupported software is removed from devices, or moved out of scope into a defined sub-set that prevents all traffic to and from the internet",
       "props": [
        {
         "name": "label",
@@ -825,7 +1047,7 @@
        {
         "id": "cyber_essentials-SU-2_stmt",
         "name": "statement",
-        "prose": "Unsupported software is removed from devices, or moved out of scope by preventing its access to and from the internet"
+        "prose": "Unsupported software is removed from devices, or moved out of scope into a defined sub-set that prevents all traffic to and from the internet"
        }
       ],
       "class": "compliance"
@@ -865,7 +1087,7 @@
      },
      {
       "id": "cyber_essentials-SU-4",
-      "title": "Updates fixing vulnerabilities the vendor rates critical or high risk (CVSS 7 and above) are applied within 14 days of release",
+      "title": "Updates and other vulnerability fixes (configuration changes and scripts included) are applied within 14 days of release where the vendor rates the vulnerability critical or high risk, or its CVSS v3 ",
       "props": [
        {
         "name": "label",
@@ -891,7 +1113,7 @@
        {
         "id": "cyber_essentials-SU-4_stmt",
         "name": "statement",
-        "prose": "Updates fixing vulnerabilities the vendor rates critical or high risk (CVSS 7 and above) are applied within 14 days of release"
+        "prose": "Updates and other vulnerability fixes (configuration changes and scripts included) are applied within 14 days of release where the vendor rates the vulnerability critical or high risk, or its CVSS v3 base score is 7 or above"
        }
       ],
       "class": "compliance"
@@ -967,7 +1189,7 @@
    {
     "id": "cyber_essentials-user_access_control",
     "class": "rego-module",
-    "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+    "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — User Access Control",
     "props": [
      {
       "name": "rego-package",
@@ -988,7 +1210,7 @@
     "controls": [
      {
       "id": "cyber_essentials-UA-1",
-      "title": "User accounts are created only through an approval process and are unique to one person",
+      "title": "User accounts are created only through an approval process, and each user authenticates with unique credentials before access to applications or devices",
       "props": [
        {
         "name": "label",
@@ -1014,7 +1236,7 @@
        {
         "id": "cyber_essentials-UA-1_stmt",
         "name": "statement",
-        "prose": "User accounts are created only through an approval process and are unique to one person"
+        "prose": "User accounts are created only through an approval process, and each user authenticates with unique credentials before access to applications or devices"
        }
       ],
       "class": "compliance"
@@ -1054,7 +1276,7 @@
      },
      {
       "id": "cyber_essentials-UA-3",
-      "title": "Multi-factor authentication is enabled for all users of cloud services",
+      "title": "Multi-factor authentication is used wherever it is available, and always for authentication to cloud services (FIDO2 authenticators count as multi-factor authentication)",
       "props": [
        {
         "name": "label",
@@ -1080,7 +1302,7 @@
        {
         "id": "cyber_essentials-UA-3_stmt",
         "name": "statement",
-        "prose": "Multi-factor authentication is enabled for all users of cloud services"
+        "prose": "Multi-factor authentication is used wherever it is available, and always for authentication to cloud services (FIDO2 authenticators count as multi-factor authentication)"
        }
       ],
       "class": "compliance"
@@ -1153,7 +1375,7 @@
      },
      {
       "id": "cyber_essentials-UA-6",
-      "title": "Password quality is managed technically by one of: multi-factor authentication; a minimum length of at least 12 characters with no maximum length; or a minimum length of at least 8 characters with no ",
+      "title": "Password quality is managed technically by one of: multi-factor authentication, whose password element has at least 8 characters and no maximum length; a minimum length of at least 12 characters with ",
       "props": [
        {
         "name": "label",
@@ -1179,14 +1401,14 @@
        {
         "id": "cyber_essentials-UA-6_stmt",
         "name": "statement",
-        "prose": "Password quality is managed technically by one of: multi-factor authentication; a minimum length of at least 12 characters with no maximum length; or a minimum length of at least 8 characters with no maximum length and automatic blocking of common passwords by a deny list"
+        "prose": "Password quality is managed technically by one of: multi-factor authentication, whose password element has at least 8 characters and no maximum length; a minimum length of at least 12 characters with no maximum length; or a minimum length of at least 8 characters with no maximum length and automatic blocking of common passwords by a deny list"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cyber_essentials-UA-7",
-      "title": "Users can change their own passwords easily, and passwords are changed promptly on suspected compromise — with no forced periodic expiry",
+      "title": "An established process changes passwords promptly on known or suspected compromise, and users are supported in choosing unique passwords, with no enforced periodic expiry or complexity rules",
       "props": [
        {
         "name": "label",
@@ -1212,14 +1434,14 @@
        {
         "id": "cyber_essentials-UA-7_stmt",
         "name": "statement",
-        "prose": "Users can change their own passwords easily, and passwords are changed promptly on suspected compromise — with no forced periodic expiry"
+        "prose": "An established process changes passwords promptly on known or suspected compromise, and users are supported in choosing unique passwords, with no enforced periodic expiry or complexity rules"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cyber_essentials-UA-8",
-      "title": "Password-based authentication is protected against brute-force guessing by at least one of: multi-factor authentication; throttling the rate of attempts; or locking the account after no more than 10 u",
+      "title": "Password-based authentication is protected against brute-force guessing by at least one of: multi-factor authentication; throttling the rate of attempts to no more than 10 guesses in 5 minutes; or loc",
       "props": [
        {
         "name": "label",
@@ -1245,7 +1467,40 @@
        {
         "id": "cyber_essentials-UA-8_stmt",
         "name": "statement",
-        "prose": "Password-based authentication is protected against brute-force guessing by at least one of: multi-factor authentication; throttling the rate of attempts; or locking the account after no more than 10 unsuccessful attempts"
+        "prose": "Password-based authentication is protected against brute-force guessing by at least one of: multi-factor authentication; throttling the rate of attempts to no more than 10 guesses in 5 minutes; or locking after no more than 10 unsuccessful attempts"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cyber_essentials-UA-9",
+      "title": "Special access privileges are removed or disabled when no longer required, for example when a member of staff changes role",
+      "props": [
+       {
+        "name": "label",
+        "value": "UA-9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "UA-9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cyber_essentials.user_access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa543c7c-1171-5b68-b339-3a294d9e57ee",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cyber_essentials-UA-9_stmt",
+        "name": "statement",
+        "prose": "Special access privileges are removed or disabled when no longer required, for example when a member of staff changes role"
        }
       ],
       "class": "compliance"
@@ -1290,7 +1545,7 @@
    "resources": [
     {
      "uuid": "2fcd42d0-6e6f-522f-b10b-d0c66d2d6558",
-     "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+     "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Firewalls",
      "props": [
       {
        "name": "rego-package",
@@ -1307,7 +1562,7 @@
     },
     {
      "uuid": "ab49182a-efdc-52d1-a9eb-3228258e2a0d",
-     "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+     "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Malware Protection",
      "props": [
       {
        "name": "rego-package",
@@ -1323,8 +1578,25 @@
      ]
     },
     {
+     "uuid": "0876cb9c-ebc9-55a2-a5fb-307701905021",
+     "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Scope",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "cyber_essentials.scope"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/regional/cyber_essentials/scope.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
      "uuid": "f06c9794-2358-5be9-a563-3a3cc2c29ef2",
-     "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+     "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Secure Configuration",
      "props": [
       {
        "name": "rego-package",
@@ -1341,7 +1613,7 @@
     },
     {
      "uuid": "c597e367-3b86-53f5-ae89-9691770f63da",
-     "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+     "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — Security Update Management",
      "props": [
       {
        "name": "rego-package",
@@ -1358,7 +1630,7 @@
     },
     {
      "uuid": "aa543c7c-1171-5b68-b339-3a294d9e57ee",
-     "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
+     "title": "UK Cyber Essentials Requirements for IT Infrastructure v3.3 (April 2026) — User Access Control",
      "props": [
       {
        "name": "rego-package",

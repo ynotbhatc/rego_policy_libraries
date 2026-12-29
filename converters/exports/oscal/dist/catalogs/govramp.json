@@ -13972,7 +13972,7 @@
      },
      {
       "id": "govramp-govramp.main-11",
-      "title": "FAIL-CLOSED: the GovRAMP parameter table (govramp_parameters.rego, generated) is not loaded next to this module, so the GovRAMP-defined parameter values could not be applied; this is not a passing res",
+      "title": "GovRAMP %s: the organization-defined value input.%s does not include %s, which the GovRAMP-defined parameter [%s] names (%s, %s, cell %s)",
       "props": [
        {
         "name": "label",
@@ -13998,14 +13998,14 @@
        {
         "id": "govramp-govramp.main-11_stmt",
         "name": "statement",
-        "prose": "FAIL-CLOSED: the GovRAMP parameter table (govramp_parameters.rego, generated) is not loaded next to this module, so the GovRAMP-defined parameter values could not be applied; this is not a passing result"
+        "prose": "GovRAMP %s: the organization-defined value input.%s does not include %s, which the GovRAMP-defined parameter [%s] names (%s, %s, cell %s)"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "govramp-govramp.main-12",
-      "title": "FAIL-CLOSED: the GovRAMP control index (govramp_index.rego, generated) or the NIST SP 800-53 module (frameworks/federal/nist/sp_800_53/) is not loaded next to this module, so no control could be evalu",
+      "title": "GovRAMP %s: input.govramp_parameters.%s = %v is weaker than the GovRAMP-defined parameter [%s]: at most %v %s (cell %s)",
       "props": [
        {
         "name": "label",
@@ -14030,6 +14030,105 @@
       "parts": [
        {
         "id": "govramp-govramp.main-12_stmt",
+        "name": "statement",
+        "prose": "GovRAMP %s: input.govramp_parameters.%s = %v is weaker than the GovRAMP-defined parameter [%s]: at most %v %s (cell %s)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-govramp.main-13",
+      "title": "GovRAMP %s: the GovRAMP-defined parameter [%s] is not met; input.govramp_parameters.%s is false (cell %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "govramp.main#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "govramp.main#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5b5c38f3-33bc-5af0-b363-e123be30afd4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-govramp.main-13_stmt",
+        "name": "statement",
+        "prose": "GovRAMP %s: the GovRAMP-defined parameter [%s] is not met; input.govramp_parameters.%s is false (cell %s)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-govramp.main-14",
+      "title": "FAIL-CLOSED: the GovRAMP parameter table (govramp_parameters.rego, generated) is not loaded next to this module, so the GovRAMP-defined parameter values could not be applied; this is not a passing res",
+      "props": [
+       {
+        "name": "label",
+        "value": "govramp.main#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "govramp.main#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5b5c38f3-33bc-5af0-b363-e123be30afd4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-govramp.main-14_stmt",
+        "name": "statement",
+        "prose": "FAIL-CLOSED: the GovRAMP parameter table (govramp_parameters.rego, generated) is not loaded next to this module, so the GovRAMP-defined parameter values could not be applied; this is not a passing result"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-govramp.main-15",
+      "title": "FAIL-CLOSED: the GovRAMP control index (govramp_index.rego, generated) or the NIST SP 800-53 module (frameworks/federal/nist/sp_800_53/) is not loaded next to this module, so no control could be evalu",
+      "props": [
+       {
+        "name": "label",
+        "value": "govramp.main#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "govramp.main#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5b5c38f3-33bc-5af0-b363-e123be30afd4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-govramp.main-15_stmt",
         "name": "statement",
         "prose": "FAIL-CLOSED: the GovRAMP control index (govramp_index.rego, generated) or the NIST SP 800-53 module (frameworks/federal/nist/sp_800_53/) is not loaded next to this module, so no control could be evaluated; this is not a passing result"
        }
@@ -14998,7 +15097,7 @@
      },
      {
       "id": "govramp-IR-2",
-      "title": "at least annually",
+      "title": "ten (10) days for privileged users, thirty (30) days for Incident Response roles",
       "props": [
        {
         "name": "label",
@@ -15024,15 +15123,60 @@
        {
         "id": "govramp-IR-2_stmt",
         "name": "statement",
-        "prose": "at least annually"
+        "prose": "ten (10) days for privileged users, thirty (30) days for Incident Response roles"
        },
        {
         "id": "govramp-IR-2_obj.1",
         "name": "assessment-objective",
-        "prose": "at least annually"
+        "prose": "ten (10) days for privileged users, thirty (30) days for Incident Response roles"
        },
        {
         "id": "govramp-IR-2_obj.2",
+        "name": "assessment-objective",
+        "prose": "ten (10) days for privileged users, thirty (30) days for Incident Response roles"
+       },
+       {
+        "id": "govramp-IR-2_obj.3",
+        "name": "assessment-objective",
+        "prose": "ten (10) days for privileged users, thirty (30) days for Incident Response roles"
+       },
+       {
+        "id": "govramp-IR-2_obj.4",
+        "name": "assessment-objective",
+        "prose": "ten (10) days for privileged users, thirty (30) days for Incident Response roles"
+       },
+       {
+        "id": "govramp-IR-2_obj.5",
+        "name": "assessment-objective",
+        "prose": "ten (10) days for privileged users, thirty (30) days for Incident Response roles"
+       },
+       {
+        "id": "govramp-IR-2_obj.6",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-2_obj.7",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-2_obj.8",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-2_obj.9",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-2_obj.10",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-2_obj.11",
         "name": "assessment-objective",
         "prose": "at least annually"
        }
@@ -15963,6 +16107,1074 @@
       "class": "compliance"
      },
      {
+      "id": "govramp-AU-2",
+      "title": "annually and whenever there is a change in the threat environment",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-AU-2_stmt",
+        "name": "statement",
+        "prose": "annually and whenever there is a change in the threat environment"
+       },
+       {
+        "id": "govramp-AU-2_obj.1",
+        "name": "assessment-objective",
+        "prose": "annually and whenever there is a change in the threat environment"
+       },
+       {
+        "id": "govramp-AU-2_obj.2",
+        "name": "assessment-objective",
+        "prose": "annually and whenever there is a change in the threat environment"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-AU-6",
+      "title": "at least weekly",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-AU-6_stmt",
+        "name": "statement",
+        "prose": "at least weekly"
+       },
+       {
+        "id": "govramp-AU-6_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least weekly"
+       },
+       {
+        "id": "govramp-AU-6_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least weekly"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-AU-8",
+      "title": "one second granularity of time measurement",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-AU-8_stmt",
+        "name": "statement",
+        "prose": "one second granularity of time measurement"
+       },
+       {
+        "id": "govramp-AU-8_obj.1",
+        "name": "assessment-objective",
+        "prose": "one second granularity of time measurement"
+       },
+       {
+        "id": "govramp-AU-8_obj.2",
+        "name": "assessment-objective",
+        "prose": "one second granularity of time measurement"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-AU-9-2",
+      "title": "at least weekly",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-9(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-9(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-AU-9-2_stmt",
+        "name": "statement",
+        "prose": "at least weekly"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CA-2-2",
+      "title": "at least annually",
+      "props": [
+       {
+        "name": "label",
+        "value": "CA-2(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CA-2(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CA-2-2_stmt",
+        "name": "statement",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CM-2",
+      "title": "at least annually and when a significant change occurs",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CM-2_stmt",
+        "name": "statement",
+        "prose": "at least annually and when a significant change occurs"
+       },
+       {
+        "id": "govramp-CM-2_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually and when a significant change occurs"
+       },
+       {
+        "id": "govramp-CM-2_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least annually and when a significant change occurs"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CP-8-4",
+      "title": "annually",
+      "props": [
+       {
+        "name": "label",
+        "value": "CP-8(4)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CP-8(4)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CP-8-4_stmt",
+        "name": "statement",
+        "prose": "annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CP-9",
+      "title": "daily incremental; weekly full",
+      "props": [
+       {
+        "name": "label",
+        "value": "CP-9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CP-9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CP-9_stmt",
+        "name": "statement",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.1",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.2",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.3",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.4",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.5",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.6",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.7",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.8",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.9",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.10",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       },
+       {
+        "id": "govramp-CP-9_obj.11",
+        "name": "assessment-objective",
+        "prose": "daily incremental; weekly full"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-IR-8",
+      "title": "at least annually",
+      "props": [
+       {
+        "name": "label",
+        "value": "IR-8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IR-8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-IR-8_stmt",
+        "name": "statement",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-8_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-8_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-MP-6-2",
+      "title": "at least every six (6) months",
+      "props": [
+       {
+        "name": "label",
+        "value": "MP-6(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MP-6(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-MP-6-2_stmt",
+        "name": "statement",
+        "prose": "at least every six (6) months"
+       },
+       {
+        "id": "govramp-MP-6-2_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least every six (6) months"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-PL-4",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "PL-4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "PL-4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-PL-4_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-PL-4_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-PL-4_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-PS-6",
+      "title": "at least annually",
+      "props": [
+       {
+        "name": "label",
+        "value": "PS-6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "PS-6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-PS-6_stmt",
+        "name": "statement",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-PS-6_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-PS-6_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-RA-5",
+      "title": "monthly operating system/infrastructure; monthly web applications (including APIs) and databases",
+      "props": [
+       {
+        "name": "label",
+        "value": "RA-5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "RA-5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-RA-5_stmt",
+        "name": "statement",
+        "prose": "monthly operating system/infrastructure; monthly web applications (including APIs) and databases"
+       },
+       {
+        "id": "govramp-RA-5_obj.1",
+        "name": "assessment-objective",
+        "prose": "monthly operating system/infrastructure; monthly web applications (including APIs) and databases"
+       },
+       {
+        "id": "govramp-RA-5_obj.2",
+        "name": "assessment-objective",
+        "prose": "monthly operating system/infrastructure; monthly web applications (including APIs) and databases"
+       },
+       {
+        "id": "govramp-RA-5_obj.3",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.4",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.5",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.6",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.7",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.8",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.9",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.10",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       },
+       {
+        "id": "govramp-RA-5_obj.11",
+        "name": "assessment-objective",
+        "prose": "high-risk vulnerabilities mitigated within thirty (30) days from date of discovery; moderate-risk vulnerabilities mitigated within ninety (90) days from date of discovery; low risk vulnerabilities mitigated within one hundred and eighty (180) days from date of discovery"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-SC-10",
+      "title": "no longer than ten (10) minutes for privileged sessions and no longer than fifteen (15) minutes for user sessions",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-SC-10_stmt",
+        "name": "statement",
+        "prose": "no longer than ten (10) minutes for privileged sessions and no longer than fifteen (15) minutes for user sessions"
+       },
+       {
+        "id": "govramp-SC-10_obj.1",
+        "name": "assessment-objective",
+        "prose": "no longer than ten (10) minutes for privileged sessions and no longer than fifteen (15) minutes for user sessions"
+       },
+       {
+        "id": "govramp-SC-10_obj.2",
+        "name": "assessment-objective",
+        "prose": "no longer than ten (10) minutes for privileged sessions and no longer than fifteen (15) minutes for user sessions"
+       },
+       {
+        "id": "govramp-SC-10_obj.3",
+        "name": "assessment-objective",
+        "prose": "no longer than ten (10) minutes for privileged sessions and no longer than fifteen (15) minutes for user sessions"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-AU-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-AU-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-AU-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-AU-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-AU-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-AU-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-AU-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CM-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CM-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-CM-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-CM-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-CM-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-CM-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-CM-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-IA-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-IA-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-IA-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IA-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-IA-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IA-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-IA-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-IR-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "IR-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IR-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-IR-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-IR-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-IR-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-IR-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-IR-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-MA-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "MA-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MA-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-MA-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-MA-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-MA-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-MA-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-MA-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-MA-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-MP-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "MP-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MP-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-MP-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-MP-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-MP-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-MP-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-MP-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-MP-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-PE-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "PE-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "PE-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-PE-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-PE-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-PE-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-PE-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-PE-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-PE-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "govramp-AT-1",
       "title": "at least every 3 years",
       "props": [
@@ -16248,6 +17460,471 @@
         "id": "govramp-PS-1_obj.5",
         "name": "assessment-objective",
         "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-RA-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "RA-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "RA-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-RA-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-RA-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-RA-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-RA-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-RA-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-RA-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-SA-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "SA-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SA-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-SA-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-SA-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-SA-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-SA-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-SA-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-SA-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-SR-1",
+      "title": "at least every 3 years",
+      "props": [
+       {
+        "name": "label",
+        "value": "SR-1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SR-1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-SR-1_stmt",
+        "name": "statement",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-SR-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-SR-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-SR-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       },
+       {
+        "id": "govramp-SR-1_obj.4",
+        "name": "assessment-objective",
+        "prose": "at least every 3 years"
+       },
+       {
+        "id": "govramp-SR-1_obj.5",
+        "name": "assessment-objective",
+        "prose": "at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-AU-6-7",
+      "title": "information system process; role; user",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-6(7)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-6(7)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-AU-6-7_stmt",
+        "name": "statement",
+        "prose": "information system process; role; user"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CP-2-3",
+      "title": "all",
+      "props": [
+       {
+        "name": "label",
+        "value": "CP-2(3)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CP-2(3)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CP-2-3_stmt",
+        "name": "statement",
+        "prose": "all"
+       },
+       {
+        "id": "govramp-CP-2-3_obj.1",
+        "name": "assessment-objective",
+        "prose": "all"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-IA-2-6",
+      "title": "local, network and remote",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-2(6)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-2(6)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-IA-2-6_stmt",
+        "name": "statement",
+        "prose": "local, network and remote"
+       },
+       {
+        "id": "govramp-IA-2-6_obj.1",
+        "name": "assessment-objective",
+        "prose": "privileged accounts; non-privileged accounts"
+       },
+       {
+        "id": "govramp-IA-2-6_obj.2",
+        "name": "assessment-objective",
+        "prose": "local, network and remote"
+       },
+       {
+        "id": "govramp-IA-2-6_obj.3",
+        "name": "assessment-objective",
+        "prose": "privileged accounts; non-privileged accounts"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-IA-2-8",
+      "title": "privileged accounts; non-privileged accounts",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-2(8)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-2(8)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-IA-2-8_stmt",
+        "name": "statement",
+        "prose": "privileged accounts; non-privileged accounts"
+       },
+       {
+        "id": "govramp-IA-2-8_obj.1",
+        "name": "assessment-objective",
+        "prose": "privileged accounts; non-privileged accounts"
+       },
+       {
+        "id": "govramp-IA-2-8_obj.2",
+        "name": "assessment-objective",
+        "prose": "privileged accounts; non-privileged accounts"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-AU-11",
+      "title": "a time period in compliance with government requirements",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-AU-11_stmt",
+        "name": "statement",
+        "prose": "a time period in compliance with government requirements"
+       },
+       {
+        "id": "govramp-AU-11_obj.1",
+        "name": "assessment-objective",
+        "prose": "a time period in compliance with government requirements"
+       },
+       {
+        "id": "govramp-AU-11_obj.2",
+        "name": "assessment-objective",
+        "prose": "a time period in compliance with government requirements"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CA-6",
+      "title": "when a significant change occurs",
+      "props": [
+       {
+        "name": "label",
+        "value": "CA-6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CA-6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CA-6_stmt",
+        "name": "statement",
+        "prose": "when a significant change occurs"
+       },
+       {
+        "id": "govramp-CA-6_obj.1",
+        "name": "assessment-objective",
+        "prose": "when a significant change occurs"
+       },
+       {
+        "id": "govramp-CA-6_obj.2",
+        "name": "assessment-objective",
+        "prose": "when a significant change occurs"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "govramp-CA-7",
+      "title": "to include the sponsoring body",
+      "props": [
+       {
+        "name": "label",
+        "value": "CA-7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CA-7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "govramp.parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ecaeb01-e1c8-590a-832a-d9aa6a28f278",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "govramp-CA-7_stmt",
+        "name": "statement",
+        "prose": "to include the sponsoring body"
+       },
+       {
+        "id": "govramp-CA-7_obj.1",
+        "name": "assessment-objective",
+        "prose": "to include the sponsoring body"
+       },
+       {
+        "id": "govramp-CA-7_obj.2",
+        "name": "assessment-objective",
+        "prose": "to include the sponsoring body"
        }
       ],
       "class": "compliance"

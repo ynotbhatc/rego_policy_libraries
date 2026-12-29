@@ -38,8 +38,9 @@ _row_or_failure(i, id) := _pass_row(i) if i != id
 
 # The all-pass fixtures: the 800-53 module's all-pass input (every control GovRAMP selects is one that module
 # evaluates) plus the programme facts of the declared level and status.
-# The 800-53 fixture supplies organisation parameter values that suit that module and are weaker than GovRAMP's in six
-# places; the GovRAMP fixtures hold them (and the observed values they bound) at GovRAMP's values.
+# The 800-53 fixture supplies organisation parameter values that suit that module and are weaker than GovRAMP's in some
+# places; the GovRAMP fixtures hold them (and the observed values they bound) at GovRAMP's values. What GovRAMP asks
+# beyond the 800-53 module's facts is govramp_parameters, see _facts.
 _govramp_fully_compliant_input := json.patch(fully_compliant_input, [
 	{"op": "replace", "path": "/pe_controls/visitor_access_records/review/odp/frequency_days", "value": 31},
 	{"op": "replace", "path": "/ps_controls/termination/odp/disable_within_hours", "value": 4},
@@ -53,6 +54,14 @@ _govramp_fully_compliant_input := json.patch(fully_compliant_input, [
 	{"op": "replace", "path": "/ps_controls/sanctions/odp/notify_within_hours", "value": 24},
 	{"op": "replace", "path": "/ps_controls/sanctions/max_hours_to_notify", "value": 20},
 	{"op": "replace", "path": "/sc_controls/boundary_protection/external_telecom/exception_review/odp/frequency_days", "value": 180},
+	{"op": "replace", "path": "/cp_controls/backup/system_level", "value": {"days_since_last": 1, "odp": {"frequency_days": 1}}},
+	{"op": "replace", "path": "/cp_controls/backup/documentation", "value": {"days_since_last": 1, "odp": {"frequency_days": 1}}},
+	{"op": "replace", "path": "/mp_controls/media_sanitization/equipment_testing/odp/frequency_days", "value": 184},
+	{"op": "replace", "path": "/mp_controls/media_sanitization/procedure_testing/odp/frequency_days", "value": 184},
+	{"op": "replace", "path": "/au_controls/review_and_analysis/permitted_actions/odp/defined_for", "value": ["system process", "role", "user"]},
+	{"op": "replace", "path": "/cp_controls/contingency_plan/resumption/odp/function_scope", "value": "all"},
+	{"op": "replace", "path": "/ia_controls/user_id_auth/separate_device/odp/access_types", "value": ["local", "network", "remote"]},
+	{"op": "replace", "path": "/ia_controls/user_id_auth/separate_device/odp/account_types", "value": ["privileged", "non_privileged"]},
 ])
 
 # The 800-53 fixture holds the facts of every control that module evaluates. No GovRAMP level selects a control of
@@ -68,8 +77,26 @@ _govramp_scoped_input := json.remove(_govramp_fully_compliant_input, [
 	"/si_controls/pii_quality",
 ])
 
+# input.govramp_parameters at GovRAMP's values. SC-10 is in no Low baseline, so the Low fixture leaves its fact out.
+_parameter_facts := {
+	"audit_record_retention_meets_government_requirements": true,
+	"authorization_updated_on_significant_change": true,
+	"security_status_reported_to_sponsoring_body": true,
+	"full_backup_frequency_days": 7,
+	"privileged_user_initial_training_days": 10,
+	"high_risk_remediation_days": 30,
+	"moderate_risk_remediation_days": 90,
+	"low_risk_remediation_days": 180,
+	"privileged_session_inactivity_seconds": 600,
+}
+
+_level_parameter_facts("low") := object.remove(_parameter_facts, ["privileged_session_inactivity_seconds"])
+
+_level_parameter_facts(level) := _parameter_facts if level != "low"
+
 _facts(level, status, extra) := object.union(_govramp_scoped_input, object.union(
 	{
+		"govramp_parameters": _level_parameter_facts(level),
 		"impact_level": level,
 		"verification_status": status,
 		"verification": {"status_valid_days_remaining": 200},
@@ -111,7 +138,7 @@ test_real_empty_input_fails_closed_on_the_high_baseline if {
 	r.passed_controls == 0
 	r.scope == {"impact_level": "high", "status": "authorized", "map": "govramp_high"}
 	_empty_scope(r)
-	count(r.violations) == 409 # 406 controls and three programme findings
+	count(r.violations) == 418 # 406 controls, nine missing govramp_parameters facts and three programme findings
 }
 
 test_real_empty_input_names_the_missing_selectors if {

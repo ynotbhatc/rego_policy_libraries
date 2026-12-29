@@ -6,6 +6,7 @@ import rego.v1
 import data.cyber_essentials.main
 
 _themes := {
+	"scope": data.cyber_essentials.scope.requirements,
 	"firewalls": data.cyber_essentials.firewalls.requirements,
 	"secure_configuration": data.cyber_essentials.secure_configuration.requirements,
 	"security_update_management": data.cyber_essentials.security_update_management.requirements,
@@ -75,4 +76,59 @@ test_report_carries_numeric_total_controls if {
 	is_number(r.total_controls)
 	r.total_controls > 0
 	r.total_controls == r.total_requirements
+}
+
+# ── Requirements for IT Infrastructure v3.3 (audit 2026-12-28) ──────────────────────────────────────────────────
+test_report_names_v3_3_and_counts_35 if {
+	r := main.compliance_report with input as {}
+	r.requirements_version == "3.3"
+	contains(r.framework, "v3.3")
+	not contains(r.framework, "Willow")
+	r.total_requirements == 35
+	r.failed_controls == 35
+}
+
+# Every requirement gates the verdict: false, missing or a non-boolean value is exactly one gap.
+test_every_requirement_gates_the_verdict if {
+	every theme, reqs in _themes {
+		every id, _ in reqs {
+			path := ["cyber_essentials", theme, "requirements", id]
+			every inp in [
+				json.remove(all_true, [path]),
+				json.patch(all_true, [{"op": "replace", "path": path, "value": false}]),
+				json.patch(all_true, [{"op": "replace", "path": path, "value": "true"}]),
+			] {
+				r := main.compliance_report with input as inp
+				r.compliant == false
+				r.violation_count == 1
+				r.failed_controls == 1
+				contains(r.violations[0], sprintf(" %s: ", [id]))
+			}
+		}
+	}
+}
+
+# v3.3: cloud services cannot be excluded from scope. All five themes met does not make up for it.
+test_excluded_cloud_service_fails_with_every_theme_met if {
+	inp := json.patch(all_true, [{"op": "replace", "path": "/cyber_essentials/scope/requirements/SCP-3", "value": false}])
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	r.scope == {"requirements": 4, "gaps": 1, "compliant": false}
+	r.themes_evaluated == 5
+	every _, t in r.control_themes {
+		t.compliant == true
+	}
+}
+
+# A caller that still sends the Willow-era input (29 ids, no scope block) is told what is missing.
+test_willow_era_input_is_not_compliant if {
+	inp := json.remove(all_true, [
+		["cyber_essentials", "scope"],
+		["cyber_essentials", "secure_configuration", "requirements", "SC-7"],
+		["cyber_essentials", "user_access_control", "requirements", "UA-9"],
+	])
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	r.requirements_met == 29
+	r.violation_count == 6
 }

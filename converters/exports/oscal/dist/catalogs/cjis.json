@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "31d3be56-c569-5edb-8017-444f7ccb8f03",
   "metadata": {
-   "title": "Rego Policy Libraries — cjis (Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP)",
+   "title": "Rego Policy Libraries — cjis (FBI CJIS Security Policy v6.1 — Access Control (AC))",
    "last-modified": "2026-12-16T00:00:00Z",
    "version": "2.8.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cjis-access_control",
     "class": "rego-module",
-    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+    "title": "FBI CJIS Security Policy v6.1 — Access Control (AC)",
     "props": [
      {
       "name": "rego-package",
@@ -66,41 +66,8 @@
     ],
     "controls": [
      {
-      "id": "cjis-AC-1",
-      "title": "Access to CJI is granted on least-privilege and need-to-know basis",
-      "props": [
-       {
-        "name": "label",
-        "value": "AC-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "AC-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.access_control"
-       }
-      ],
-      "links": [
-       {
-        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-AC-1_stmt",
-        "name": "statement",
-        "prose": "Access to CJI is granted on least-privilege and need-to-know basis"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cjis-AC-2",
-      "title": "Account management: accounts are created, reviewed, and disabled per authorization",
+      "title": "Accounts are approved, created, modified, disabled and removed under agency policy, account managers are told within one day of a termination, transfer or change of need, and all accounts are reviewed",
       "props": [
        {
         "name": "label",
@@ -126,14 +93,14 @@
        {
         "id": "cjis-AC-2_stmt",
         "name": "statement",
-        "prose": "Account management: accounts are created, reviewed, and disabled per authorization"
+        "prose": "Accounts are approved, created, modified, disabled and removed under agency policy, account managers are told within one day of a termination, transfer or change of need, and all accounts are reviewed at least annually"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-AC-3",
-      "title": "Session lock is enforced after a maximum 30 minutes of inactivity",
+      "title": "Approved authorizations for logical access to CJI and system resources are enforced",
       "props": [
        {
         "name": "label",
@@ -159,80 +126,14 @@
        {
         "id": "cjis-AC-3_stmt",
         "name": "statement",
-        "prose": "Session lock is enforced after a maximum 30 minutes of inactivity"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-AC-4",
-      "title": "Unsuccessful login attempts are limited (lockout after no more than 5 attempts)",
-      "props": [
-       {
-        "name": "label",
-        "value": "AC-4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "AC-4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.access_control"
-       }
-      ],
-      "links": [
-       {
-        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-AC-4_stmt",
-        "name": "statement",
-        "prose": "Unsuccessful login attempts are limited (lockout after no more than 5 attempts)"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-AC-5",
-      "title": "Remote access to CJI is controlled, encrypted, and monitored",
-      "props": [
-       {
-        "name": "label",
-        "value": "AC-5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "AC-5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.access_control"
-       }
-      ],
-      "links": [
-       {
-        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-AC-5_stmt",
-        "name": "statement",
-        "prose": "Remote access to CJI is controlled, encrypted, and monitored"
+        "prose": "Approved authorizations for logical access to CJI and system resources are enforced"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-AC-6",
-      "title": "A system-use notification (warning banner) is displayed before access is granted",
+      "title": "Users and processes hold only the access their assigned tasks need",
       "props": [
        {
         "name": "label",
@@ -258,14 +159,14 @@
        {
         "id": "cjis-AC-6_stmt",
         "name": "statement",
-        "prose": "A system-use notification (warning banner) is displayed before access is granted"
+        "prose": "Users and processes hold only the access their assigned tasks need"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-AC-7",
-      "title": "Access enforcement restricts CJI to authorized users, processes, and devices",
+      "title": "No more than five consecutive invalid logon attempts are allowed in 15 minutes, and the account or node then stays locked until an administrator releases it",
       "props": [
        {
         "name": "label",
@@ -291,7 +192,271 @@
        {
         "id": "cjis-AC-7_stmt",
         "name": "statement",
-        "prose": "Access enforcement restricts CJI to authorized users, processes, and devices"
+        "prose": "No more than five consecutive invalid logon attempts are allowed in 15 minutes, and the account or node then stays locked until an administrator releases it"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-8",
+      "title": "A system use notification with the four required statements is shown before access and stays on screen until the user acknowledges it",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-8_stmt",
+        "name": "statement",
+        "prose": "A system use notification with the four required statements is shown before access and stays on screen until the user acknowledges it"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-11",
+      "title": "A device lock starts after at most 30 minutes of inactivity, users lock devices they leave unattended, and the lock holds until the user authenticates again (exempt: conveyance, dispatch and receive-o",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-11_stmt",
+        "name": "statement",
+        "prose": "A device lock starts after at most 30 minutes of inactivity, users lock devices they leave unattended, and the lock holds until the user authenticates again (exempt: conveyance, dispatch and receive-only devices as the policy defines them)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-17",
+      "title": "Each type of remote access has documented restrictions and connection requirements and is authorized before it is allowed",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-17_stmt",
+        "name": "statement",
+        "prose": "Each type of remote access has documented restrictions and connection requirements and is authorized before it is allowed"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-17-1",
+      "title": "Automated mechanisms monitor and control remote access",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-17-1_stmt",
+        "name": "statement",
+        "prose": "Automated mechanisms monitor and control remote access"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-17-2",
+      "title": "Remote access sessions are encrypted",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-17-2_stmt",
+        "name": "statement",
+        "prose": "Remote access sessions are encrypted"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-18-3",
+      "title": "Embedded wireless networking that is not intended for use is disabled before a component is issued",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-18(3)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-18(3)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-18-3_stmt",
+        "name": "statement",
+        "prose": "Embedded wireless networking that is not intended for use is disabled before a component is issued"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-19-5",
+      "title": "Mobile devices authorized to process, store or transmit CJI use full-device encryption",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-19(5)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-19(5)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-19-5_stmt",
+        "name": "statement",
+        "prose": "Mobile devices authorized to process, store or transmit CJI use full-device encryption"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AC-20",
+      "title": "Agency policy governs access and CJI handling from external systems, or personally owned (BYOD) and publicly accessible systems are prohibited for CJI",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#408c281a-dcf8-5e41-8d65-6962e664bf01",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AC-20_stmt",
+        "name": "statement",
+        "prose": "Agency policy governs access and CJI handling from external systems, or personally owned (BYOD) and publicly accessible systems are prohibited for CJI"
        }
       ],
       "class": "compliance"
@@ -332,9 +497,132 @@
     ]
    },
    {
+    "id": "cjis-assessment_authorization_monitoring",
+    "class": "rego-module",
+    "title": "FBI CJIS Security Policy v6.1 — Assessment, Authorization, and Monitoring (CA)",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "cjis.assessment_authorization_monitoring"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/federal/cjis/assessment_authorization_monitoring.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "cjis-CA-3",
+      "title": "The applicable signed CJIS user agreements are in place, each documents interfaces, controls and responsibilities, they are reviewed at least triennially or on a change of signatory, and secondary dis",
+      "props": [
+       {
+        "name": "label",
+        "value": "CA-3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CA-3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.assessment_authorization_monitoring"
+       }
+      ],
+      "links": [
+       {
+        "href": "#95395181-1064-520b-8463-de1029029df4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-CA-3_stmt",
+        "name": "statement",
+        "prose": "The applicable signed CJIS user agreements are in place, each documents interfaces, controls and responsibilities, they are reviewed at least triennially or on a change of signatory, and secondary dissemination of CHRI is logged and the requestor validated"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-CA-5",
+      "title": "Weaknesses found in assessments and audits are tracked to correction in a plan of action and milestones that is updated at least every six months",
+      "props": [
+       {
+        "name": "label",
+        "value": "CA-5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CA-5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.assessment_authorization_monitoring"
+       }
+      ],
+      "links": [
+       {
+        "href": "#95395181-1064-520b-8463-de1029029df4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-CA-5_stmt",
+        "name": "statement",
+        "prose": "Weaknesses found in assessments and audits are tracked to correction in a plan of action and milestones that is updated at least every six months"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-cjis.assessment_authorization_monitoring-1",
+      "title": "CJIS [Assessment, Authorization, and Monitoring] %s: %s — not met",
+      "props": [
+       {
+        "name": "label",
+        "value": "cjis.assessment_authorization_monitoring#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cjis.assessment_authorization_monitoring#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.assessment_authorization_monitoring"
+       }
+      ],
+      "links": [
+       {
+        "href": "#95395181-1064-520b-8463-de1029029df4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-cjis.assessment_authorization_monitoring-1_stmt",
+        "name": "statement",
+        "prose": "CJIS [Assessment, Authorization, and Monitoring] %s: %s — not met"
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
+   {
     "id": "cjis-auditing_accountability",
     "class": "rego-module",
-    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+    "title": "FBI CJIS Security Policy v6.1 — Audit and Accountability (AU)",
     "props": [
      {
       "name": "rego-package",
@@ -354,16 +642,16 @@
     ],
     "controls": [
      {
-      "id": "cjis-AA-1",
-      "title": "Auditable events are defined and logged (successful/failed logons, access to CJI)",
+      "id": "cjis-AU-2",
+      "title": "The event types the policy lists (logon, permission use, password change, privileged action, audit log access) are selected for logging, with a rationale, and the selection is reviewed annually",
       "props": [
        {
         "name": "label",
-        "value": "AA-1"
+        "value": "AU-2"
        },
        {
         "name": "alt-identifier",
-        "value": "AA-1"
+        "value": "AU-2"
        },
        {
         "name": "rego-package",
@@ -379,24 +667,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-AA-1_stmt",
+        "id": "cjis-AU-2_stmt",
         "name": "statement",
-        "prose": "Auditable events are defined and logged (successful/failed logons, access to CJI)"
+        "prose": "The event types the policy lists (logon, permission use, password change, privileged action, audit log access) are selected for logging, with a rationale, and the selection is reviewed annually"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-AA-2",
-      "title": "Audit records capture required content (event type, timestamp, source, outcome, user identity)",
+      "id": "cjis-AU-3",
+      "title": "Audit records show what happened, when, where, the source, the outcome and the identity involved",
       "props": [
        {
         "name": "label",
-        "value": "AA-2"
+        "value": "AU-3"
        },
        {
         "name": "alt-identifier",
-        "value": "AA-2"
+        "value": "AU-3"
        },
        {
         "name": "rego-package",
@@ -412,24 +700,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-AA-2_stmt",
+        "id": "cjis-AU-3_stmt",
         "name": "statement",
-        "prose": "Audit records capture required content (event type, timestamp, source, outcome, user identity)"
+        "prose": "Audit records show what happened, when, where, the source, the outcome and the identity involved"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-AA-3",
-      "title": "Audit logs are retained for a minimum of one year",
+      "id": "cjis-AU-5",
+      "title": "The responsible personnel are alerted within one hour of an audit logging failure, and logging is restarted and verified",
       "props": [
        {
         "name": "label",
-        "value": "AA-3"
+        "value": "AU-5"
        },
        {
         "name": "alt-identifier",
-        "value": "AA-3"
+        "value": "AU-5"
        },
        {
         "name": "rego-package",
@@ -445,24 +733,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-AA-3_stmt",
+        "id": "cjis-AU-5_stmt",
         "name": "statement",
-        "prose": "Audit logs are retained for a minimum of one year"
+        "prose": "The responsible personnel are alerted within one hour of an audit logging failure, and logging is restarted and verified"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-AA-4",
-      "title": "Audit records are reviewed and analyzed for indications of inappropriate activity",
+      "id": "cjis-AU-6",
+      "title": "Audit records are reviewed and analyzed weekly for inappropriate or unusual activity and the findings are reported",
       "props": [
        {
         "name": "label",
-        "value": "AA-4"
+        "value": "AU-6"
        },
        {
         "name": "alt-identifier",
-        "value": "AA-4"
+        "value": "AU-6"
        },
        {
         "name": "rego-package",
@@ -478,24 +766,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-AA-4_stmt",
+        "id": "cjis-AU-6_stmt",
         "name": "statement",
-        "prose": "Audit records are reviewed and analyzed for indications of inappropriate activity"
+        "prose": "Audit records are reviewed and analyzed weekly for inappropriate or unusual activity and the findings are reported"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-AA-5",
-      "title": "Audit logs are protected from unauthorized access, modification, and deletion",
+      "id": "cjis-AU-8",
+      "title": "Audit time stamps come from system clocks, are recorded to hundredths of a second, and use UTC or carry the offset from UTC",
       "props": [
        {
         "name": "label",
-        "value": "AA-5"
+        "value": "AU-8"
        },
        {
         "name": "alt-identifier",
-        "value": "AA-5"
+        "value": "AU-8"
        },
        {
         "name": "rego-package",
@@ -511,24 +799,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-AA-5_stmt",
+        "id": "cjis-AU-8_stmt",
         "name": "statement",
-        "prose": "Audit logs are protected from unauthorized access, modification, and deletion"
+        "prose": "Audit time stamps come from system clocks, are recorded to hundredths of a second, and use UTC or carry the offset from UTC"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-AA-6",
-      "title": "Time is synchronized to an authoritative source for accurate audit timestamps",
+      "id": "cjis-AU-9",
+      "title": "Audit information and logging tools are protected from unauthorized access, modification and deletion, and such an event raises an alert",
       "props": [
        {
         "name": "label",
-        "value": "AA-6"
+        "value": "AU-9"
        },
        {
         "name": "alt-identifier",
-        "value": "AA-6"
+        "value": "AU-9"
        },
        {
         "name": "rego-package",
@@ -544,24 +832,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-AA-6_stmt",
+        "id": "cjis-AU-9_stmt",
         "name": "statement",
-        "prose": "Time is synchronized to an authoritative source for accurate audit timestamps"
+        "prose": "Audit information and logging tools are protected from unauthorized access, modification and deletion, and such an event raises an alert"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-AA-7",
-      "title": "Personnel are alerted upon audit processing or storage failure",
+      "id": "cjis-AU-11",
+      "title": "Audit records are kept for at least one year, or longer while they are needed",
       "props": [
        {
         "name": "label",
-        "value": "AA-7"
+        "value": "AU-11"
        },
        {
         "name": "alt-identifier",
-        "value": "AA-7"
+        "value": "AU-11"
        },
        {
         "name": "rego-package",
@@ -577,16 +865,49 @@
       ],
       "parts": [
        {
-        "id": "cjis-AA-7_stmt",
+        "id": "cjis-AU-11_stmt",
         "name": "statement",
-        "prose": "Personnel are alerted upon audit processing or storage failure"
+        "prose": "Audit records are kept for at least one year, or longer while they are needed"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-AU-12",
+      "title": "Systems generate audit records for the selected event types with the content AU-3 requires",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.auditing_accountability"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97f0f0ab-3aca-593e-aae2-d28db8f1e208",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-AU-12_stmt",
+        "name": "statement",
+        "prose": "Systems generate audit records for the selected event types with the content AU-3 requires"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-cjis.auditing_accountability-1",
-      "title": "CJIS [Auditing and Accountability] %s: %s — not met",
+      "title": "CJIS [Audit and Accountability] %s: %s — not met",
       "props": [
        {
         "name": "label",
@@ -612,7 +933,7 @@
        {
         "id": "cjis-cjis.auditing_accountability-1_stmt",
         "name": "statement",
-        "prose": "CJIS [Auditing and Accountability] %s: %s — not met"
+        "prose": "CJIS [Audit and Accountability] %s: %s — not met"
        }
       ],
       "class": "compliance"
@@ -622,7 +943,7 @@
    {
     "id": "cjis-configuration_management",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 7: Configuration Management",
+    "title": "FBI CJIS Security Policy v6.1 — Configuration Management (CM)",
     "props": [
      {
       "name": "rego-package",
@@ -642,41 +963,8 @@
     ],
     "controls": [
      {
-      "id": "cjis-CM-1",
-      "title": "A documented, current baseline configuration is maintained for information systems that store, process, or transmit CJI",
-      "props": [
-       {
-        "name": "label",
-        "value": "CM-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CM-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.configuration_management"
-       }
-      ],
-      "links": [
-       {
-        "href": "#5956bd48-465b-558b-b978-6de0465db422",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-CM-1_stmt",
-        "name": "statement",
-        "prose": "A documented, current baseline configuration is maintained for information systems that store, process, or transmit CJI"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cjis-CM-2",
-      "title": "The principle of least functionality is enforced — only essential ports, protocols, services, and capabilities are enabled",
+      "title": "A current baseline configuration and a complete topological drawing of the connections to CJI systems are maintained and are reviewed at least annually and after relevant changes",
       "props": [
        {
         "name": "label",
@@ -702,14 +990,14 @@
        {
         "id": "cjis-CM-2_stmt",
         "name": "statement",
-        "prose": "The principle of least functionality is enforced — only essential ports, protocols, services, and capabilities are enabled"
+        "prose": "A current baseline configuration and a complete topological drawing of the connections to CJI systems are maintained and are reviewed at least annually and after relevant changes"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-CM-3",
-      "title": "A formal change control process governs and documents changes to CJI systems before they are applied",
+      "title": "Changes are reviewed for security and privacy impact, approved or disapproved, documented, overseen by a change control function, and their records kept for two years",
       "props": [
        {
         "name": "label",
@@ -735,14 +1023,14 @@
        {
         "id": "cjis-CM-3_stmt",
         "name": "statement",
-        "prose": "A formal change control process governs and documents changes to CJI systems before they are applied"
+        "prose": "Changes are reviewed for security and privacy impact, approved or disapproved, documented, overseen by a change control function, and their records kept for two years"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-CM-4",
-      "title": "Access to make configuration changes is restricted to authorized personnel with an approval and audit trail",
+      "title": "Changes are analyzed for security and privacy impact before they are implemented",
       "props": [
        {
         "name": "label",
@@ -768,14 +1056,14 @@
        {
         "id": "cjis-CM-4_stmt",
         "name": "statement",
-        "prose": "Access to make configuration changes is restricted to authorized personnel with an approval and audit trail"
+        "prose": "Changes are analyzed for security and privacy impact before they are implemented"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-CM-5",
-      "title": "A current network topology (system architecture) diagram documenting the CJI environment is maintained and protected",
+      "title": "Physical and logical access restrictions for making changes are defined, documented, approved and enforced",
       "props": [
        {
         "name": "label",
@@ -801,14 +1089,14 @@
        {
         "id": "cjis-CM-5_stmt",
         "name": "statement",
-        "prose": "A current network topology (system architecture) diagram documenting the CJI environment is maintained and protected"
+        "prose": "Physical and logical access restrictions for making changes are defined, documented, approved and enforced"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-CM-6",
-      "title": "Security-relevant configuration settings are hardened to a documented standard and enforced across CJI systems",
+      "title": "Components are set to a documented hardening standard in the most restrictive mode operations allow, deviations are approved, and changes to settings are monitored",
       "props": [
        {
         "name": "label",
@@ -834,14 +1122,14 @@
        {
         "id": "cjis-CM-6_stmt",
         "name": "statement",
-        "prose": "Security-relevant configuration settings are hardened to a documented standard and enforced across CJI systems"
+        "prose": "Components are set to a documented hardening standard in the most restrictive mode operations allow, deviations are approved, and changes to settings are monitored"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-CM-7",
-      "title": "Security impact of proposed configuration changes is analyzed prior to implementation",
+      "title": "Systems provide only essential capabilities; functions, ports, protocols, software and services that are not required are prohibited or restricted",
       "props": [
        {
         "name": "label",
@@ -867,7 +1155,7 @@
        {
         "id": "cjis-CM-7_stmt",
         "name": "statement",
-        "prose": "Security impact of proposed configuration changes is analyzed prior to implementation"
+        "prose": "Systems provide only essential capabilities; functions, ports, protocols, software and services that are not required are prohibited or restricted"
        }
       ],
       "class": "compliance"
@@ -908,264 +1196,9 @@
     ]
    },
    {
-    "id": "cjis-formal_audits",
-    "class": "rego-module",
-    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
-    "props": [
-     {
-      "name": "rego-package",
-      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-      "value": "cjis.formal_audits"
-     },
-     {
-      "name": "rego-file",
-      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-      "value": "frameworks/federal/cjis/formal_audits.rego"
-     },
-     {
-      "name": "class",
-      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-      "value": "compliance"
-     }
-    ],
-    "controls": [
-     {
-      "id": "cjis-FA-1",
-      "title": "The agency is subject to a triennial CJIS Security Policy compliance audit conducted by the FBI CJIS Division (or CSA on its behalf)",
-      "props": [
-       {
-        "name": "label",
-        "value": "FA-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "FA-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.formal_audits"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-FA-1_stmt",
-        "name": "statement",
-        "prose": "The agency is subject to a triennial CJIS Security Policy compliance audit conducted by the FBI CJIS Division (or CSA on its behalf)"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-FA-2",
-      "title": "The CSA/SIB conducts audits of the agency, and the agency cooperates with and remediates findings from those audits",
-      "props": [
-       {
-        "name": "label",
-        "value": "FA-2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "FA-2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.formal_audits"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-FA-2_stmt",
-        "name": "statement",
-        "prose": "The CSA/SIB conducts audits of the agency, and the agency cooperates with and remediates findings from those audits"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-FA-3",
-      "title": "The agency audits its contractors, vendors, and subordinate/servicing agencies with access to CJI at least triennially",
-      "props": [
-       {
-        "name": "label",
-        "value": "FA-3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "FA-3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.formal_audits"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-FA-3_stmt",
-        "name": "statement",
-        "prose": "The agency audits its contractors, vendors, and subordinate/servicing agencies with access to CJI at least triennially"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-FA-4",
-      "title": "Use of NCIC, III, and other CJIS systems is audited for authorized purpose and compliance (transaction/log review)",
-      "props": [
-       {
-        "name": "label",
-        "value": "FA-4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "FA-4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.formal_audits"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-FA-4_stmt",
-        "name": "statement",
-        "prose": "Use of NCIC, III, and other CJIS systems is audited for authorized purpose and compliance (transaction/log review)"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-FA-5",
-      "title": "Audit findings are documented and tracked to remediation through a corrective action plan",
-      "props": [
-       {
-        "name": "label",
-        "value": "FA-5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "FA-5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.formal_audits"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-FA-5_stmt",
-        "name": "statement",
-        "prose": "Audit findings are documented and tracked to remediation through a corrective action plan"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-FA-6",
-      "title": "The agency permits FBI/CSA inspection and can produce records demonstrating CJIS Security Policy compliance on request",
-      "props": [
-       {
-        "name": "label",
-        "value": "FA-6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "FA-6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.formal_audits"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-FA-6_stmt",
-        "name": "statement",
-        "prose": "The agency permits FBI/CSA inspection and can produce records demonstrating CJIS Security Policy compliance on request"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-cjis.formal_audits-1",
-      "title": "CJIS [Formal Audits] %s: %s — not met",
-      "props": [
-       {
-        "name": "label",
-        "value": "cjis.formal_audits#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cjis.formal_audits#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.formal_audits"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-cjis.formal_audits-1_stmt",
-        "name": "statement",
-        "prose": "CJIS [Formal Audits] %s: %s — not met"
-       }
-      ],
-      "class": "compliance"
-     }
-    ]
-   },
-   {
     "id": "cjis-identification_authentication",
     "class": "rego-module",
-    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+    "title": "FBI CJIS Security Policy v6.1 — Identification and Authentication (IA)",
     "props": [
      {
       "name": "rego-package",
@@ -1185,41 +1218,8 @@
     ],
     "controls": [
      {
-      "id": "cjis-IA-1",
-      "title": "Each user is uniquely identified before access to CJI is granted",
-      "props": [
-       {
-        "name": "label",
-        "value": "IA-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IA-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.identification_authentication"
-       }
-      ],
-      "links": [
-       {
-        "href": "#af46645b-d809-5c6a-9307-af0088543614",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IA-1_stmt",
-        "name": "statement",
-        "prose": "Each user is uniquely identified before access to CJI is granted"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cjis-IA-2",
-      "title": "Advanced authentication (MFA) is enforced for access to CJI",
+      "title": "Each organizational user is uniquely identified and authenticated, and processes acting for a user are tied to that identity",
       "props": [
        {
         "name": "label",
@@ -1245,14 +1245,80 @@
        {
         "id": "cjis-IA-2_stmt",
         "name": "statement",
-        "prose": "Advanced authentication (MFA) is enforced for access to CJI"
+        "prose": "Each organizational user is uniquely identified and authenticated, and processes acting for a user are tied to that identity"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-IA-2-1",
+      "title": "Multi-factor authentication is enforced for privileged accounts",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-2(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-2(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#af46645b-d809-5c6a-9307-af0088543614",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-IA-2-1_stmt",
+        "name": "statement",
+        "prose": "Multi-factor authentication is enforced for privileged accounts"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-IA-2-2",
+      "title": "Multi-factor authentication is enforced for non-privileged accounts",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-2(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-2(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#af46645b-d809-5c6a-9307-af0088543614",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-IA-2-2_stmt",
+        "name": "statement",
+        "prose": "Multi-factor authentication is enforced for non-privileged accounts"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IA-3",
-      "title": "Password/authenticator standards meet CJIS complexity and length requirements",
+      "title": "Agency-managed devices are uniquely identified and authenticated before they connect",
       "props": [
        {
         "name": "label",
@@ -1278,14 +1344,14 @@
        {
         "id": "cjis-IA-3_stmt",
         "name": "statement",
-        "prose": "Password/authenticator standards meet CJIS complexity and length requirements"
+        "prose": "Agency-managed devices are uniquely identified and authenticated before they connect"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IA-4",
-      "title": "Authenticators are protected in storage and transmission (no plaintext)",
+      "title": "Identifiers are assigned with authorization to the intended user, role, service or device, and are not reused for one year",
       "props": [
        {
         "name": "label",
@@ -1311,22 +1377,22 @@
        {
         "id": "cjis-IA-4_stmt",
         "name": "statement",
-        "prose": "Authenticators are protected in storage and transmission (no plaintext)"
+        "prose": "Identifiers are assigned with authorization to the intended user, role, service or device, and are not reused for one year"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-IA-5",
-      "title": "Identifiers are managed: no shared accounts, and reuse is prevented",
+      "id": "cjis-IA-5-1",
+      "title": "Each authenticator type in use meets its IA-5(1) requirements; user-chosen passwords have at least 8 characters and are compared with a list of common and compromised passwords that is updated quarter",
       "props": [
        {
         "name": "label",
-        "value": "IA-5"
+        "value": "IA-5(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "IA-5"
+        "value": "IA-5(1)"
        },
        {
         "name": "rego-package",
@@ -1342,16 +1408,49 @@
       ],
       "parts": [
        {
-        "id": "cjis-IA-5_stmt",
+        "id": "cjis-IA-5-1_stmt",
         "name": "statement",
-        "prose": "Identifiers are managed: no shared accounts, and reuse is prevented"
+        "prose": "Each authenticator type in use meets its IA-5(1) requirements; user-chosen passwords have at least 8 characters and are compared with a list of common and compromised passwords that is updated quarterly"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-IA-5-6",
+      "title": "Authenticators are protected to the level of the information they give access to",
+      "props": [
+       {
+        "name": "label",
+        "value": "IA-5(6)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IA-5(6)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#af46645b-d809-5c6a-9307-af0088543614",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-IA-5-6_stmt",
+        "name": "statement",
+        "prose": "Authenticators are protected to the level of the information they give access to"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IA-6",
-      "title": "Authentication feedback (e.g. password entry) is obscured",
+      "title": "Authentication feedback, such as a typed password, is obscured",
       "props": [
        {
         "name": "label",
@@ -1377,40 +1476,7 @@
        {
         "id": "cjis-IA-6_stmt",
         "name": "statement",
-        "prose": "Authentication feedback (e.g. password entry) is obscured"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IA-7",
-      "title": "Device identification and authentication is enforced before connection",
-      "props": [
-       {
-        "name": "label",
-        "value": "IA-7"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IA-7"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.identification_authentication"
-       }
-      ],
-      "links": [
-       {
-        "href": "#af46645b-d809-5c6a-9307-af0088543614",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IA-7_stmt",
-        "name": "statement",
-        "prose": "Device identification and authentication is enforced before connection"
+        "prose": "Authentication feedback, such as a typed password, is obscured"
        }
       ],
       "class": "compliance"
@@ -1453,7 +1519,7 @@
    {
     "id": "cjis-incident_response",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 3: Incident Response",
+    "title": "FBI CJIS Security Policy v6.1 — Incident Response (IR)",
     "props": [
      {
       "name": "rego-package",
@@ -1473,41 +1539,8 @@
     ],
     "controls": [
      {
-      "id": "cjis-IR-1",
-      "title": "A documented incident response plan defines roles, responsibilities, and handling procedures",
-      "props": [
-       {
-        "name": "label",
-        "value": "IR-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IR-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.incident_response"
-       }
-      ],
-      "links": [
-       {
-        "href": "#98161b41-d278-5564-a695-20ce9351c577",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IR-1_stmt",
-        "name": "statement",
-        "prose": "A documented incident response plan defines roles, responsibilities, and handling procedures"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cjis-IR-2",
-      "title": "An incident handling capability covers preparation, detection, analysis, containment, eradication, and recovery",
+      "title": "Users receive incident response training for their role before they take the role or gain access, and annually after that",
       "props": [
        {
         "name": "label",
@@ -1533,14 +1566,14 @@
        {
         "id": "cjis-IR-2_stmt",
         "name": "statement",
-        "prose": "An incident handling capability covers preparation, detection, analysis, containment, eradication, and recovery"
+        "prose": "Users receive incident response training for their role before they take the role or gain access, and annually after that"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IR-3",
-      "title": "Security incidents are reported to the CJIS Systems Officer (CSO) and the FBI CJIS Information Security Officer (ISO)",
+      "title": "The incident response capability is tested annually",
       "props": [
        {
         "name": "label",
@@ -1566,14 +1599,14 @@
        {
         "id": "cjis-IR-3_stmt",
         "name": "statement",
-        "prose": "Security incidents are reported to the CJIS Systems Officer (CSO) and the FBI CJIS Information Security Officer (ISO)"
+        "prose": "The incident response capability is tested annually"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IR-4",
-      "title": "Incidents are tracked and documented from detection through resolution",
+      "title": "Incident handling covers preparation, detection and analysis, containment, eradication and recovery, and lessons learned change the procedures, training and testing",
       "props": [
        {
         "name": "label",
@@ -1599,14 +1632,14 @@
        {
         "id": "cjis-IR-4_stmt",
         "name": "statement",
-        "prose": "Incidents are tracked and documented from detection through resolution"
+        "prose": "Incident handling covers preparation, detection and analysis, containment, eradication and recovery, and lessons learned change the procedures, training and testing"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IR-5",
-      "title": "Incident information and evidence are collected and preserved for analysis and reporting",
+      "title": "Incidents are tracked and documented",
       "props": [
        {
         "name": "label",
@@ -1632,14 +1665,14 @@
        {
         "id": "cjis-IR-5_stmt",
         "name": "statement",
-        "prose": "Incident information and evidence are collected and preserved for analysis and reporting"
+        "prose": "Incidents are tracked and documented"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IR-6",
-      "title": "The incident response capability is tested and exercised on a defined schedule",
+      "title": "Suspected incidents are reported internally within one hour of discovery, and incident information goes to the CSO, SIB Chief or Interface Agency Official and to the FBI CJIS ISO",
       "props": [
        {
         "name": "label",
@@ -1665,47 +1698,14 @@
        {
         "id": "cjis-IR-6_stmt",
         "name": "statement",
-        "prose": "The incident response capability is tested and exercised on a defined schedule"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IR-7",
-      "title": "Personnel receive incident response training appropriate to their role",
-      "props": [
-       {
-        "name": "label",
-        "value": "IR-7"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IR-7"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.incident_response"
-       }
-      ],
-      "links": [
-       {
-        "href": "#98161b41-d278-5564-a695-20ce9351c577",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IR-7_stmt",
-        "name": "statement",
-        "prose": "Personnel receive incident response training appropriate to their role"
+        "prose": "Suspected incidents are reported internally within one hour of discovery, and incident information goes to the CSO, SIB Chief or Interface Agency Official and to the FBI CJIS ISO"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-IR-8",
-      "title": "Lessons learned from incidents are used to update controls and the incident response plan",
+      "title": "An incident response plan with the content the policy lists is maintained, distributed, updated and protected",
       "props": [
        {
         "name": "label",
@@ -1731,7 +1731,7 @@
        {
         "id": "cjis-IR-8_stmt",
         "name": "statement",
-        "prose": "Lessons learned from incidents are used to update controls and the incident response plan"
+        "prose": "An incident response plan with the content the policy lists is maintained, distributed, updated and protected"
        }
       ],
       "class": "compliance"
@@ -1774,7 +1774,7 @@
    {
     "id": "cjis-information_exchange",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 1: Information Exchange Agreements",
+    "title": "FBI CJIS Security Policy v6.1 — Information Exchange Agreements",
     "props": [
      {
       "name": "rego-package",
@@ -1794,16 +1794,16 @@
     ],
     "controls": [
      {
-      "id": "cjis-IEA-1",
-      "title": "A signed information exchange agreement governs sharing of CJI between agencies",
+      "id": "cjis-5.1.1",
+      "title": "Before CJI is exchanged, a formal agreement is in place that sets out roles, responsibilities, data ownership and the security controls and conditions of the CJIS Security Policy",
       "props": [
        {
         "name": "label",
-        "value": "IEA-1"
+        "value": "5.1.1"
        },
        {
         "name": "alt-identifier",
-        "value": "IEA-1"
+        "value": "5.1.1"
        },
        {
         "name": "rego-package",
@@ -1819,207 +1819,9 @@
       ],
       "parts": [
        {
-        "id": "cjis-IEA-1_stmt",
+        "id": "cjis-5.1.1_stmt",
         "name": "statement",
-        "prose": "A signed information exchange agreement governs sharing of CJI between agencies"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IEA-2",
-      "title": "A management control agreement is in place where another agency administers CJI systems on the agency's behalf",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEA-2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEA-2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.information_exchange"
-       }
-      ],
-      "links": [
-       {
-        "href": "#db5ebada-052a-52d2-b60c-ece373c5e1d1",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IEA-2_stmt",
-        "name": "statement",
-        "prose": "A management control agreement is in place where another agency administers CJI systems on the agency's behalf"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IEA-3",
-      "title": "A signed CJIS Security Addendum covers every private contractor with access to CJI",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEA-3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEA-3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.information_exchange"
-       }
-      ],
-      "links": [
-       {
-        "href": "#db5ebada-052a-52d2-b60c-ece373c5e1d1",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IEA-3_stmt",
-        "name": "statement",
-        "prose": "A signed CJIS Security Addendum covers every private contractor with access to CJI"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IEA-4",
-      "title": "Inter-agency and information exchange agreements define roles, responsibilities, and security controls in writing",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEA-4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEA-4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.information_exchange"
-       }
-      ],
-      "links": [
-       {
-        "href": "#db5ebada-052a-52d2-b60c-ece373c5e1d1",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IEA-4_stmt",
-        "name": "statement",
-        "prose": "Inter-agency and information exchange agreements define roles, responsibilities, and security controls in writing"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IEA-5",
-      "title": "Secondary dissemination of CJI is authorized and recorded",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEA-5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEA-5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.information_exchange"
-       }
-      ],
-      "links": [
-       {
-        "href": "#db5ebada-052a-52d2-b60c-ece373c5e1d1",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IEA-5_stmt",
-        "name": "statement",
-        "prose": "Secondary dissemination of CJI is authorized and recorded"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IEA-6",
-      "title": "Agreements require CJI to be handled, stored, and destroyed in accordance with the CJIS Security Policy",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEA-6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEA-6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.information_exchange"
-       }
-      ],
-      "links": [
-       {
-        "href": "#db5ebada-052a-52d2-b60c-ece373c5e1d1",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IEA-6_stmt",
-        "name": "statement",
-        "prose": "Agreements require CJI to be handled, stored, and destroyed in accordance with the CJIS Security Policy"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-IEA-7",
-      "title": "Agreements are reviewed and current, with a designated point of contact for each party",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEA-7"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEA-7"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.information_exchange"
-       }
-      ],
-      "links": [
-       {
-        "href": "#db5ebada-052a-52d2-b60c-ece373c5e1d1",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-IEA-7_stmt",
-        "name": "statement",
-        "prose": "Agreements are reviewed and current, with a designated point of contact for each party"
+        "prose": "Before CJI is exchanged, a formal agreement is in place that sets out roles, responsibilities, data ownership and the security controls and conditions of the CJIS Security Policy"
        }
       ],
       "class": "compliance"
@@ -2062,7 +1864,7 @@
    {
     "id": "cjis-media_protection",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 8: Media Protection",
+    "title": "FBI CJIS Security Policy v6.1 — Media Protection (MP)",
     "props": [
      {
       "name": "rego-package",
@@ -2082,41 +1884,8 @@
     ],
     "controls": [
      {
-      "id": "cjis-MP-1",
-      "title": "Access to digital and physical media containing CJI is restricted to authorized users",
-      "props": [
-       {
-        "name": "label",
-        "value": "MP-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "MP-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.media_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#aeb9026e-8d13-543d-b7b5-4a3032b455fa",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-MP-1_stmt",
-        "name": "statement",
-        "prose": "Access to digital and physical media containing CJI is restricted to authorized users"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cjis-MP-2",
-      "title": "Digital and physical media containing CJI is securely stored within physically secure or controlled areas",
+      "title": "Access to digital and non-digital media is restricted to authorized individuals",
       "props": [
        {
         "name": "label",
@@ -2142,47 +1911,14 @@
        {
         "id": "cjis-MP-2_stmt",
         "name": "statement",
-        "prose": "Digital and physical media containing CJI is securely stored within physically secure or controlled areas"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-MP-3",
-      "title": "CJI is encrypted while at rest on digital media and while in transit outside physically secure locations",
-      "props": [
-       {
-        "name": "label",
-        "value": "MP-3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "MP-3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.media_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#aeb9026e-8d13-543d-b7b5-4a3032b455fa",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-MP-3_stmt",
-        "name": "statement",
-        "prose": "CJI is encrypted while at rest on digital media and while in transit outside physically secure locations"
+        "prose": "Access to digital and non-digital media is restricted to authorized individuals"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-MP-4",
-      "title": "Media containing CJI is protected and controlled during transport outside of controlled areas, with accountability maintained",
+      "title": "Media is stored securely in physically secure locations or controlled areas until it is sanitized or destroyed, and CJI on digital media is encrypted where physical and personnel restrictions are not ",
       "props": [
        {
         "name": "label",
@@ -2208,14 +1944,14 @@
        {
         "id": "cjis-MP-4_stmt",
         "name": "statement",
-        "prose": "Media containing CJI is protected and controlled during transport outside of controlled areas, with accountability maintained"
+        "prose": "Media is stored securely in physically secure locations or controlled areas until it is sanitized or destroyed, and CJI on digital media is encrypted where physical and personnel restrictions are not feasible"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-MP-5",
-      "title": "Digital media is sanitized or destroyed using approved methods before disposal or reuse",
+      "title": "Media in transport outside secure areas is encrypted or equally protected, accounted for, documented and handled only by authorized personnel",
       "props": [
        {
         "name": "label",
@@ -2241,14 +1977,14 @@
        {
         "id": "cjis-MP-5_stmt",
         "name": "statement",
-        "prose": "Digital media is sanitized or destroyed using approved methods before disposal or reuse"
+        "prose": "Media in transport outside secure areas is encrypted or equally protected, accounted for, documented and handled only by authorized personnel"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-MP-6",
-      "title": "Physical media containing CJI is destroyed by shredding, incineration, or another approved method when no longer needed",
+      "title": "Digital media is overwritten at least three times, degaussed or destroyed before disposal, release or reuse, and non-digital media is destroyed by crosscut shredding or incineration",
       "props": [
        {
         "name": "label",
@@ -2274,40 +2010,7 @@
        {
         "id": "cjis-MP-6_stmt",
         "name": "statement",
-        "prose": "Physical media containing CJI is destroyed by shredding, incineration, or another approved method when no longer needed"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-MP-7",
-      "title": "Sanitization and destruction of media containing CJI is witnessed or carried out by authorized personnel and documented",
-      "props": [
-       {
-        "name": "label",
-        "value": "MP-7"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "MP-7"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.media_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#aeb9026e-8d13-543d-b7b5-4a3032b455fa",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-MP-7_stmt",
-        "name": "statement",
-        "prose": "Sanitization and destruction of media containing CJI is witnessed or carried out by authorized personnel and documented"
+        "prose": "Digital media is overwritten at least three times, degaussed or destroyed before disposal, release or reuse, and non-digital media is destroyed by crosscut shredding or incineration"
        }
       ],
       "class": "compliance"
@@ -2350,7 +2053,7 @@
    {
     "id": "cjis-mobile_devices",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 13: Mobile Devices",
+    "title": "FBI CJIS Security Policy v6.1 — Mobile Devices",
     "props": [
      {
       "name": "rego-package",
@@ -2370,16 +2073,16 @@
     ],
     "controls": [
      {
-      "id": "cjis-MD-1",
-      "title": "Mobile devices that access, process, or store CJI are enrolled in centralized mobile device management (MDM)",
+      "id": "cjis-5.20.1.1",
+      "title": "Agency-managed wireless access points meet the 16 controls of the section, and WEP and WPA are not used",
       "props": [
        {
         "name": "label",
-        "value": "MD-1"
+        "value": "5.20.1.1"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-1"
+        "value": "5.20.1.1"
        },
        {
         "name": "rego-package",
@@ -2395,24 +2098,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-1_stmt",
+        "id": "cjis-5.20.1.1_stmt",
         "name": "statement",
-        "prose": "Mobile devices that access, process, or store CJI are enrolled in centralized mobile device management (MDM)"
+        "prose": "Agency-managed wireless access points meet the 16 controls of the section, and WEP and WPA are not used"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-MD-2",
-      "title": "Data at rest and CJI on mobile devices is protected with FIPS 140-validated encryption",
+      "id": "cjis-5.20.2",
+      "title": "Limited-feature devices that access CJI directly are under centrally administered MDM with the listed functions, remote lock and remote wipe included, and rooted or jailbroken devices are never used f",
       "props": [
        {
         "name": "label",
-        "value": "MD-2"
+        "value": "5.20.2"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-2"
+        "value": "5.20.2"
        },
        {
         "name": "rego-package",
@@ -2428,24 +2131,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-2_stmt",
+        "id": "cjis-5.20.2_stmt",
         "name": "statement",
-        "prose": "Data at rest and CJI on mobile devices is protected with FIPS 140-validated encryption"
+        "prose": "Limited-feature devices that access CJI directly are under centrally administered MDM with the listed functions, remote lock and remote wipe included, and rooted or jailbroken devices are never used for CJI"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-MD-3",
-      "title": "Lost or stolen mobile devices can be remotely locked and remotely wiped of CJI",
+      "id": "cjis-5.20.4.1",
+      "title": "Mobile devices are monitored to ensure their patch and update state is current",
       "props": [
        {
         "name": "label",
-        "value": "MD-3"
+        "value": "5.20.4.1"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-3"
+        "value": "5.20.4.1"
        },
        {
         "name": "rego-package",
@@ -2461,24 +2164,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-3_stmt",
+        "id": "cjis-5.20.4.1_stmt",
         "name": "statement",
-        "prose": "Lost or stolen mobile devices can be remotely locked and remotely wiped of CJI"
+        "prose": "Mobile devices are monitored to ensure their patch and update state is current"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-MD-4",
-      "title": "Wireless connectivity (cellular, Wi-Fi, Bluetooth) is secured and unapproved interfaces are disabled",
+      "id": "cjis-5.20.4.2",
+      "title": "A process approves the software and applications used on smartphones and tablets that access CJI",
       "props": [
        {
         "name": "label",
-        "value": "MD-4"
+        "value": "5.20.4.2"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-4"
+        "value": "5.20.4.2"
        },
        {
         "name": "rego-package",
@@ -2494,24 +2197,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-4_stmt",
+        "id": "cjis-5.20.4.2_stmt",
         "name": "statement",
-        "prose": "Wireless connectivity (cellular, Wi-Fi, Bluetooth) is secured and unapproved interfaces are disabled"
+        "prose": "A process approves the software and applications used on smartphones and tablets that access CJI"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-MD-5",
-      "title": "Mobile devices enforce authentication, session lock, and automatic device lock after inactivity",
+      "id": "cjis-5.20.4.3",
+      "title": "A personal firewall with the five listed functions runs on every mobile device with a full-feature operating system",
       "props": [
        {
         "name": "label",
-        "value": "MD-5"
+        "value": "5.20.4.3"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-5"
+        "value": "5.20.4.3"
        },
        {
         "name": "rego-package",
@@ -2527,24 +2230,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-5_stmt",
+        "id": "cjis-5.20.4.3_stmt",
         "name": "statement",
-        "prose": "Mobile devices enforce authentication, session lock, and automatic device lock after inactivity"
+        "prose": "A personal firewall with the five listed functions runs on every mobile device with a full-feature operating system"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-MD-6",
-      "title": "Compensating controls are applied to limited-feature (pocket/handheld) and tablet devices that cannot meet full requirements",
+      "id": "cjis-5.20.7.1",
+      "title": "Mobile devices authorized for CJI require local device authentication that meets the IA requirements to unlock",
       "props": [
        {
         "name": "label",
-        "value": "MD-6"
+        "value": "5.20.7.1"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-6"
+        "value": "5.20.7.1"
        },
        {
         "name": "rego-package",
@@ -2560,24 +2263,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-6_stmt",
+        "id": "cjis-5.20.7.1_stmt",
         "name": "statement",
-        "prose": "Compensating controls are applied to limited-feature (pocket/handheld) and tablet devices that cannot meet full requirements"
+        "prose": "Mobile devices authorized for CJI require local device authentication that meets the IA requirements to unlock"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-MD-7",
-      "title": "Mobile devices are patched and run only approved, malware-protected applications",
+      "id": "cjis-5.20.7.2",
+      "title": "Advanced authentication, or a CSO-approved compensating control, is used when CJI is accessed directly from a mobile device",
       "props": [
        {
         "name": "label",
-        "value": "MD-7"
+        "value": "5.20.7.2"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-7"
+        "value": "5.20.7.2"
        },
        {
         "name": "rego-package",
@@ -2593,24 +2296,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-7_stmt",
+        "id": "cjis-5.20.7.2_stmt",
         "name": "statement",
-        "prose": "Mobile devices are patched and run only approved, malware-protected applications"
+        "prose": "Advanced authentication, or a CSO-approved compensating control, is used when CJI is accessed directly from a mobile device"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-MD-8",
-      "title": "Personally owned (BYOD) devices accessing CJI are governed by policy and technical controls before access is granted",
+      "id": "cjis-5.20.7.2.1",
+      "title": "Every compensating control used instead of advanced authentication is approved by the CSO, limited in time, preceded by MDM and includes the minimum controls of the section",
       "props": [
        {
         "name": "label",
-        "value": "MD-8"
+        "value": "5.20.7.2.1"
        },
        {
         "name": "alt-identifier",
-        "value": "MD-8"
+        "value": "5.20.7.2.1"
        },
        {
         "name": "rego-package",
@@ -2626,9 +2329,9 @@
       ],
       "parts": [
        {
-        "id": "cjis-MD-8_stmt",
+        "id": "cjis-5.20.7.2.1_stmt",
         "name": "statement",
-        "prose": "Personally owned (BYOD) devices accessing CJI are governed by policy and technical controls before access is granted"
+        "prose": "Every compensating control used instead of advanced authentication is approved by the CSO, limited in time, preceded by MDM and includes the minimum controls of the section"
        }
       ],
       "class": "compliance"
@@ -2671,7 +2374,7 @@
    {
     "id": "cjis-personnel_security",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 12: Personnel Security",
+    "title": "FBI CJIS Security Policy v6.1 — Personnel Security (PS)",
     "props": [
      {
       "name": "rego-package",
@@ -2691,74 +2394,8 @@
     ],
     "controls": [
      {
-      "id": "cjis-PS-1",
-      "title": "A state of residency and national fingerprint-based background check is completed before authorizing access to CJI",
-      "props": [
-       {
-        "name": "label",
-        "value": "PS-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "PS-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.personnel_security"
-       }
-      ],
-      "links": [
-       {
-        "href": "#46cea072-c694-5acf-9ac9-5e97e77b3737",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-PS-1_stmt",
-        "name": "statement",
-        "prose": "A state of residency and national fingerprint-based background check is completed before authorizing access to CJI"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-PS-2",
-      "title": "Access to CJI is not granted until the background check adjudication is favorably resolved",
-      "props": [
-       {
-        "name": "label",
-        "value": "PS-2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "PS-2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.personnel_security"
-       }
-      ],
-      "links": [
-       {
-        "href": "#46cea072-c694-5acf-9ac9-5e97e77b3737",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-PS-2_stmt",
-        "name": "statement",
-        "prose": "Access to CJI is not granted until the background check adjudication is favorably resolved"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cjis-PS-3",
-      "title": "Personnel with access to CJI are re-investigated on a defined periodic basis",
+      "title": "State of residency and national fingerprint-based record checks are completed before access is authorized, and access waits for the designated official to review any criminal history record",
       "props": [
        {
         "name": "label",
@@ -2784,14 +2421,14 @@
        {
         "id": "cjis-PS-3_stmt",
         "name": "statement",
-        "prose": "Personnel with access to CJI are re-investigated on a defined periodic basis"
+        "prose": "State of residency and national fingerprint-based record checks are completed before access is authorized, and access waits for the designated official to review any criminal history record"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-PS-4",
-      "title": "Contractors, vendors, and third-party personnel are screened to the same personnel security standard before CJI access",
+      "title": "On termination, system access is disabled within 24 hours, authenticators and credentials are revoked, an exit interview is held and agency property is retrieved",
       "props": [
        {
         "name": "label",
@@ -2817,14 +2454,14 @@
        {
         "id": "cjis-PS-4_stmt",
         "name": "statement",
-        "prose": "Contractors, vendors, and third-party personnel are screened to the same personnel security standard before CJI access"
+        "prose": "On termination, system access is disabled within 24 hours, authenticators and credentials are revoked, an exit interview is held and agency property is retrieved"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-PS-5",
-      "title": "Access authorizations are revoked immediately upon termination of employment or contract",
+      "title": "On transfer or reassignment, the need for access is reviewed and access is changed within 24 hours",
       "props": [
        {
         "name": "label",
@@ -2850,47 +2487,14 @@
        {
         "id": "cjis-PS-5_stmt",
         "name": "statement",
-        "prose": "Access authorizations are revoked immediately upon termination of employment or contract"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-PS-6",
-      "title": "Access authorizations are reviewed and adjusted upon personnel transfer or reassignment",
-      "props": [
-       {
-        "name": "label",
-        "value": "PS-6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "PS-6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.personnel_security"
-       }
-      ],
-      "links": [
-       {
-        "href": "#46cea072-c694-5acf-9ac9-5e97e77b3737",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-PS-6_stmt",
-        "name": "statement",
-        "prose": "Access authorizations are reviewed and adjusted upon personnel transfer or reassignment"
+        "prose": "On transfer or reassignment, the need for access is reviewed and access is changed within 24 hours"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-PS-7",
-      "title": "A documented process governs personnel security incidents, sanctions, and disqualifying criteria",
+      "title": "External providers must comply with the agency's personnel security requirements and give notice of transfers and terminations within 24 hours, and their compliance is monitored",
       "props": [
        {
         "name": "label",
@@ -2916,14 +2520,14 @@
        {
         "id": "cjis-PS-7_stmt",
         "name": "statement",
-        "prose": "A documented process governs personnel security incidents, sanctions, and disqualifying criteria"
+        "prose": "External providers must comply with the agency's personnel security requirements and give notice of transfers and terminations within 24 hours, and their compliance is monitored"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-PS-8",
-      "title": "Personnel with access to unescorted CJI are subject to state and agency support-personnel screening requirements",
+      "title": "A formal sanctions process applies to individuals who break security and privacy policy, and the responsible personnel are notified within 24 hours when it starts",
       "props": [
        {
         "name": "label",
@@ -2949,7 +2553,7 @@
        {
         "id": "cjis-PS-8_stmt",
         "name": "statement",
-        "prose": "Personnel with access to unescorted CJI are subject to state and agency support-personnel screening requirements"
+        "prose": "A formal sanctions process applies to individuals who break security and privacy policy, and the responsible personnel are notified within 24 hours when it starts"
        }
       ],
       "class": "compliance"
@@ -2992,7 +2596,7 @@
    {
     "id": "cjis-physical_protection",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 9: Physical Protection",
+    "title": "FBI CJIS Security Policy v6.1 — Physical and Environmental Protection (PE)",
     "props": [
      {
       "name": "rego-package",
@@ -3012,16 +2616,16 @@
     ],
     "controls": [
      {
-      "id": "cjis-PP-1",
-      "title": "A physically secure location is established and documented for the storage, processing, and access of CJI",
+      "id": "cjis-PE-2",
+      "title": "A list of individuals with authorized facility access is approved, backed by issued credentials, reviewed annually and on personnel changes, and cleared of those who no longer need access",
       "props": [
        {
         "name": "label",
-        "value": "PP-1"
+        "value": "PE-2"
        },
        {
         "name": "alt-identifier",
-        "value": "PP-1"
+        "value": "PE-2"
        },
        {
         "name": "rego-package",
@@ -3037,24 +2641,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-PP-1_stmt",
+        "id": "cjis-PE-2_stmt",
         "name": "statement",
-        "prose": "A physically secure location is established and documented for the storage, processing, and access of CJI"
+        "prose": "A list of individuals with authorized facility access is approved, backed by issued credentials, reviewed annually and on personnel changes, and cleared of those who no longer need access"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-PP-2",
-      "title": "Physical access authorizations to the CJI area are issued, maintained, and reviewed for authorized personnel only",
+      "id": "cjis-PE-3",
+      "title": "Entry is granted only after authorization is verified, access logs are kept, visitors are escorted, access devices are secured and inventoried annually, and keys and combinations are changed after a l",
       "props": [
        {
         "name": "label",
-        "value": "PP-2"
+        "value": "PE-3"
        },
        {
         "name": "alt-identifier",
-        "value": "PP-2"
+        "value": "PE-3"
        },
        {
         "name": "rego-package",
@@ -3070,24 +2674,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-PP-2_stmt",
+        "id": "cjis-PE-3_stmt",
         "name": "statement",
-        "prose": "Physical access authorizations to the CJI area are issued, maintained, and reviewed for authorized personnel only"
+        "prose": "Entry is granted only after authorization is verified, access logs are kept, visitors are escorted, access devices are secured and inventoried annually, and keys and combinations are changed after a loss, compromise or departure"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-PP-3",
-      "title": "Physical access to the secure area is controlled and enforced at entry points to prevent unauthorized entry",
+      "id": "cjis-PE-4",
+      "title": "Physical access to distribution and transmission lines and devices in the facility is controlled",
       "props": [
        {
         "name": "label",
-        "value": "PP-3"
+        "value": "PE-4"
        },
        {
         "name": "alt-identifier",
-        "value": "PP-3"
+        "value": "PE-4"
        },
        {
         "name": "rego-package",
@@ -3103,24 +2707,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-PP-3_stmt",
+        "id": "cjis-PE-4_stmt",
         "name": "statement",
-        "prose": "Physical access to the secure area is controlled and enforced at entry points to prevent unauthorized entry"
+        "prose": "Physical access to distribution and transmission lines and devices in the facility is controlled"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-PP-4",
-      "title": "Visitors to the physically secure area are identified, authorized, escorted, and monitored at all times",
+      "id": "cjis-PE-8",
+      "title": "Visitor access records are kept for one year and reviewed quarterly, and anomalies are reported",
       "props": [
        {
         "name": "label",
-        "value": "PP-4"
+        "value": "PE-8"
        },
        {
         "name": "alt-identifier",
-        "value": "PP-4"
+        "value": "PE-8"
        },
        {
         "name": "rego-package",
@@ -3136,115 +2740,16 @@
       ],
       "parts": [
        {
-        "id": "cjis-PP-4_stmt",
+        "id": "cjis-PE-8_stmt",
         "name": "statement",
-        "prose": "Visitors to the physically secure area are identified, authorized, escorted, and monitored at all times"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-PP-5",
-      "title": "A visitor access record for the secure area is maintained and retained for the required period",
-      "props": [
-       {
-        "name": "label",
-        "value": "PP-5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "PP-5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.physical_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#294ca161-dd5c-5f83-aaea-be0bd4057d66",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-PP-5_stmt",
-        "name": "statement",
-        "prose": "A visitor access record for the secure area is maintained and retained for the required period"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-PP-6",
-      "title": "Physical access devices (keys, badges, combinations) are inventoried, controlled, and changed when personnel change or devices are lost",
-      "props": [
-       {
-        "name": "label",
-        "value": "PP-6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "PP-6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.physical_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#294ca161-dd5c-5f83-aaea-be0bd4057d66",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-PP-6_stmt",
-        "name": "statement",
-        "prose": "Physical access devices (keys, badges, combinations) are inventoried, controlled, and changed when personnel change or devices are lost"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-PP-7",
-      "title": "Information system distribution and transmission lines within the secure area are protected from interception and damage",
-      "props": [
-       {
-        "name": "label",
-        "value": "PP-7"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "PP-7"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.physical_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#294ca161-dd5c-5f83-aaea-be0bd4057d66",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-PP-7_stmt",
-        "name": "statement",
-        "prose": "Information system distribution and transmission lines within the secure area are protected from interception and damage"
+        "prose": "Visitor access records are kept for one year and reviewed quarterly, and anomalies are reported"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-cjis.physical_protection-1",
-      "title": "CJIS [Physical Protection] %s: %s — not met",
+      "title": "CJIS [Physical and Environmental Protection] %s: %s — not met",
       "props": [
        {
         "name": "label",
@@ -3270,7 +2775,7 @@
        {
         "id": "cjis-cjis.physical_protection-1_stmt",
         "name": "statement",
-        "prose": "CJIS [Physical Protection] %s: %s — not met"
+        "prose": "CJIS [Physical and Environmental Protection] %s: %s — not met"
        }
       ],
       "class": "compliance"
@@ -3280,7 +2785,7 @@
    {
     "id": "cjis-security_awareness_training",
     "class": "rego-module",
-    "title": "FBI CJIS Security Policy — Policy Area 2: Security Awareness Training",
+    "title": "FBI CJIS Security Policy v6.1 — Awareness and Training (AT)",
     "props": [
      {
       "name": "rego-package",
@@ -3300,16 +2805,16 @@
     ],
     "controls": [
      {
-      "id": "cjis-SAT-1",
-      "title": "Security awareness training is completed within six months of assignment for all personnel with access to CJI",
+      "id": "cjis-AT-2",
+      "title": "Every system user, contractors included, completes security and privacy literacy training before accessing CJI, annually after that, and within 30 days of an incident they were involved in; content is",
       "props": [
        {
         "name": "label",
-        "value": "SAT-1"
+        "value": "AT-2"
        },
        {
         "name": "alt-identifier",
-        "value": "SAT-1"
+        "value": "AT-2"
        },
        {
         "name": "rego-package",
@@ -3325,24 +2830,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-SAT-1_stmt",
+        "id": "cjis-AT-2_stmt",
         "name": "statement",
-        "prose": "Security awareness training is completed within six months of assignment for all personnel with access to CJI"
+        "prose": "Every system user, contractors included, completes security and privacy literacy training before accessing CJI, annually after that, and within 30 days of an incident they were involved in; content is updated annually"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-SAT-2",
-      "title": "Security awareness training is repeated at least once every two years (biennially)",
+      "id": "cjis-AT-2-3",
+      "title": "Training covers recognizing and reporting social engineering and social mining",
       "props": [
        {
         "name": "label",
-        "value": "SAT-2"
+        "value": "AT-2(3)"
        },
        {
         "name": "alt-identifier",
-        "value": "SAT-2"
+        "value": "AT-2(3)"
        },
        {
         "name": "rego-package",
@@ -3358,24 +2863,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-SAT-2_stmt",
+        "id": "cjis-AT-2-3_stmt",
         "name": "statement",
-        "prose": "Security awareness training is repeated at least once every two years (biennially)"
+        "prose": "Training covers recognizing and reporting social engineering and social mining"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-SAT-3",
-      "title": "Role-based training content matches each individual's level of access to CJI and information systems",
+      "id": "cjis-AT-3",
+      "title": "Personnel complete role-based training with the topics the policy lists for their role before access is authorized and annually after that",
       "props": [
        {
         "name": "label",
-        "value": "SAT-3"
+        "value": "AT-3"
        },
        {
         "name": "alt-identifier",
-        "value": "SAT-3"
+        "value": "AT-3"
        },
        {
         "name": "rego-package",
@@ -3391,24 +2896,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-SAT-3_stmt",
+        "id": "cjis-AT-3_stmt",
         "name": "statement",
-        "prose": "Role-based training content matches each individual's level of access to CJI and information systems"
+        "prose": "Personnel complete role-based training with the topics the policy lists for their role before access is authorized and annually after that"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-SAT-4",
-      "title": "Training covers proper handling, storage, dissemination, and protection of CJI",
+      "id": "cjis-AT-4",
+      "title": "Training is documented and monitored, and individual training records are kept for at least three years",
       "props": [
        {
         "name": "label",
-        "value": "SAT-4"
+        "value": "AT-4"
        },
        {
         "name": "alt-identifier",
-        "value": "SAT-4"
+        "value": "AT-4"
        },
        {
         "name": "rego-package",
@@ -3424,115 +2929,16 @@
       ],
       "parts": [
        {
-        "id": "cjis-SAT-4_stmt",
+        "id": "cjis-AT-4_stmt",
         "name": "statement",
-        "prose": "Training covers proper handling, storage, dissemination, and protection of CJI"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SAT-5",
-      "title": "Training records are maintained and auditable for each individual",
-      "props": [
-       {
-        "name": "label",
-        "value": "SAT-5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SAT-5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.security_awareness_training"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d52193d5-21cc-544a-94b8-89c785c2856e",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SAT-5_stmt",
-        "name": "statement",
-        "prose": "Training records are maintained and auditable for each individual"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SAT-6",
-      "title": "Personnel with physical or logical access to CJI, including IT and contractor staff, are covered by the training program",
-      "props": [
-       {
-        "name": "label",
-        "value": "SAT-6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SAT-6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.security_awareness_training"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d52193d5-21cc-544a-94b8-89c785c2856e",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SAT-6_stmt",
-        "name": "statement",
-        "prose": "Personnel with physical or logical access to CJI, including IT and contractor staff, are covered by the training program"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SAT-7",
-      "title": "Training addresses incident reporting responsibilities and recognition of security threats such as social engineering",
-      "props": [
-       {
-        "name": "label",
-        "value": "SAT-7"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SAT-7"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.security_awareness_training"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d52193d5-21cc-544a-94b8-89c785c2856e",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SAT-7_stmt",
-        "name": "statement",
-        "prose": "Training addresses incident reporting responsibilities and recognition of security threats such as social engineering"
+        "prose": "Training is documented and monitored, and individual training records are kept for at least three years"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-cjis.security_awareness_training-1",
-      "title": "CJIS [Security Awareness Training] %s: %s — not met",
+      "title": "CJIS [Awareness and Training] %s: %s — not met",
       "props": [
        {
         "name": "label",
@@ -3558,7 +2964,286 @@
        {
         "id": "cjis-cjis.security_awareness_training-1_stmt",
         "name": "statement",
-        "prose": "CJIS [Security Awareness Training] %s: %s — not met"
+        "prose": "CJIS [Awareness and Training] %s: %s — not met"
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
+   {
+    "id": "cjis-system_information_integrity",
+    "class": "rego-module",
+    "title": "FBI CJIS Security Policy v6.1 — System and Information Integrity (SI)",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "cjis.system_information_integrity"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/federal/cjis/system_information_integrity.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "cjis-SI-2",
+      "title": "Flaws are identified, reported and corrected, updates are tested, and security updates are installed after release within 15 days (critical), 30 (high), 60 (medium) or 90 (low)",
+      "props": [
+       {
+        "name": "label",
+        "value": "SI-2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SI-2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#131189ac-f1a7-5f67-8783-21044c0e3673",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-SI-2_stmt",
+        "name": "statement",
+        "prose": "Flaws are identified, reported and corrected, updates are tested, and security updates are installed after release within 15 days (critical), 30 (high), 60 (medium) or 90 (low)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-SI-3",
+      "title": "Malicious code protection runs at entry and exit points, updates automatically, scans at least daily and in real time, blocks or quarantines what it finds and raises an alert",
+      "props": [
+       {
+        "name": "label",
+        "value": "SI-3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SI-3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#131189ac-f1a7-5f67-8783-21044c0e3673",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-SI-3_stmt",
+        "name": "statement",
+        "prose": "Malicious code protection runs at entry and exit points, updates automatically, scans at least daily and in real time, blocks or quarantines what it finds and raises an alert"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-SI-4",
+      "title": "The system is monitored for attacks and unauthorized connections, with intrusion detection and prevention, and the monitoring logs go to information security personnel weekly",
+      "props": [
+       {
+        "name": "label",
+        "value": "SI-4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SI-4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#131189ac-f1a7-5f67-8783-21044c0e3673",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-SI-4_stmt",
+        "name": "statement",
+        "prose": "The system is monitored for attacks and unauthorized connections, with intrusion detection and prevention, and the monitoring logs go to information security personnel weekly"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-SI-8",
+      "title": "Spam protection runs at system entry and exit points and is kept up to date",
+      "props": [
+       {
+        "name": "label",
+        "value": "SI-8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SI-8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#131189ac-f1a7-5f67-8783-21044c0e3673",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-SI-8_stmt",
+        "name": "statement",
+        "prose": "Spam protection runs at system entry and exit points and is kept up to date"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-cjis.system_information_integrity-1",
+      "title": "CJIS [System and Information Integrity] %s: %s — not met",
+      "props": [
+       {
+        "name": "label",
+        "value": "cjis.system_information_integrity#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cjis.system_information_integrity#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#131189ac-f1a7-5f67-8783-21044c0e3673",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-cjis.system_information_integrity-1_stmt",
+        "name": "statement",
+        "prose": "CJIS [System and Information Integrity] %s: %s — not met"
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
+   {
+    "id": "cjis-system_services_acquisition",
+    "class": "rego-module",
+    "title": "FBI CJIS Security Policy v6.1 — System and Services Acquisition (SA)",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "cjis.system_services_acquisition"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/federal/cjis/system_services_acquisition.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "cjis-SA-9",
+      "title": "External providers with access to CJI are bound by the applicable management control agreement, CJIS Security Addendum or outsourcing standard and are audited at least triennially, and the agency perm",
+      "props": [
+       {
+        "name": "label",
+        "value": "SA-9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SA-9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.system_services_acquisition"
+       }
+      ],
+      "links": [
+       {
+        "href": "#632cb2e0-e95b-54ee-9517-632c9a999a77",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-SA-9_stmt",
+        "name": "statement",
+        "prose": "External providers with access to CJI are bound by the applicable management control agreement, CJIS Security Addendum or outsourcing standard and are audited at least triennially, and the agency permits inspection of alleged violations"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-cjis.system_services_acquisition-1",
+      "title": "CJIS [System and Services Acquisition] %s: %s — not met",
+      "props": [
+       {
+        "name": "label",
+        "value": "cjis.system_services_acquisition#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cjis.system_services_acquisition#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.system_services_acquisition"
+       }
+      ],
+      "links": [
+       {
+        "href": "#632cb2e0-e95b-54ee-9517-632c9a999a77",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-cjis.system_services_acquisition-1_stmt",
+        "name": "statement",
+        "prose": "CJIS [System and Services Acquisition] %s: %s — not met"
        }
       ],
       "class": "compliance"
@@ -3568,7 +3253,7 @@
    {
     "id": "cjis-systems_communications_protection",
     "class": "rego-module",
-    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+    "title": "FBI CJIS Security Policy v6.1 — System and Communications Protection (SC)",
     "props": [
      {
       "name": "rego-package",
@@ -3588,305 +3273,8 @@
     ],
     "controls": [
      {
-      "id": "cjis-SC-1",
-      "title": "CJI in transit is encrypted with FIPS 140-2/140-3 validated cryptography (minimum 128-bit)",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-1_stmt",
-        "name": "statement",
-        "prose": "CJI in transit is encrypted with FIPS 140-2/140-3 validated cryptography (minimum 128-bit)"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-10",
-      "title": "Information integrity: system and information flaws are identified, reported, and corrected",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-10"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-10"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-10_stmt",
-        "name": "statement",
-        "prose": "Information integrity: system and information flaws are identified, reported, and corrected"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-11",
-      "title": "Voice over Internet Protocol (VoIP) transmitting CJI is protected consistent with encryption requirements",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-11"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-11"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-11_stmt",
-        "name": "statement",
-        "prose": "Voice over Internet Protocol (VoIP) transmitting CJI is protected consistent with encryption requirements"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-12",
-      "title": "Cloud services storing or transmitting CJI meet CJIS encryption and boundary-protection requirements",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-12"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-12"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-12_stmt",
-        "name": "statement",
-        "prose": "Cloud services storing or transmitting CJI meet CJIS encryption and boundary-protection requirements"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-2",
-      "title": "CJI at rest is encrypted with FIPS 140-2/140-3 validated cryptography when stored outside a physically secure location",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-2_stmt",
-        "name": "statement",
-        "prose": "CJI at rest is encrypted with FIPS 140-2/140-3 validated cryptography when stored outside a physically secure location"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-3",
-      "title": "Boundary protection is enforced (firewall between the CJI network and untrusted networks)",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-3_stmt",
-        "name": "statement",
-        "prose": "Boundary protection is enforced (firewall between the CJI network and untrusted networks)"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-4",
-      "title": "The network is segmented so that CJI systems are isolated (VLAN/subnet separation) from non-criminal-justice systems",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-4_stmt",
-        "name": "statement",
-        "prose": "The network is segmented so that CJI systems are isolated (VLAN/subnet separation) from non-criminal-justice systems"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-5",
-      "title": "Malicious code protection (antivirus/anti-malware) is deployed and signatures are kept current",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-5_stmt",
-        "name": "statement",
-        "prose": "Malicious code protection (antivirus/anti-malware) is deployed and signatures are kept current"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cjis-SC-6",
-      "title": "Spam and spyware protection is deployed at gateways and workstations",
-      "props": [
-       {
-        "name": "label",
-        "value": "SC-6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SC-6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cjis.systems_communications_protection"
-       }
-      ],
-      "links": [
-       {
-        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cjis-SC-6_stmt",
-        "name": "statement",
-        "prose": "Spam and spyware protection is deployed at gateways and workstations"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cjis-SC-7",
-      "title": "A personal firewall is enabled on mobile/remote devices that access CJI outside the agency network",
+      "title": "Traffic is monitored and controlled at external and key internal interfaces, publicly accessible components sit in separated subnetworks, and external connections pass only through managed boundary de",
       "props": [
        {
         "name": "label",
@@ -3912,22 +3300,22 @@
        {
         "id": "cjis-SC-7_stmt",
         "name": "statement",
-        "prose": "A personal firewall is enabled on mobile/remote devices that access CJI outside the agency network"
+        "prose": "Traffic is monitored and controlled at external and key internal interfaces, publicly accessible components sit in separated subnetworks, and external connections pass only through managed boundary devices"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-SC-8",
-      "title": "Security patches and critical updates are applied in a timely, documented manner (patch management)",
+      "id": "cjis-SC-8-1",
+      "title": "Cryptography prevents disclosure and detects change of CJI during transmission",
       "props": [
        {
         "name": "label",
-        "value": "SC-8"
+        "value": "SC-8(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "SC-8"
+        "value": "SC-8(1)"
        },
        {
         "name": "rego-package",
@@ -3943,24 +3331,24 @@
       ],
       "parts": [
        {
-        "id": "cjis-SC-8_stmt",
+        "id": "cjis-SC-8-1_stmt",
         "name": "statement",
-        "prose": "Security patches and critical updates are applied in a timely, documented manner (patch management)"
+        "prose": "Cryptography prevents disclosure and detects change of CJI during transmission"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cjis-SC-9",
-      "title": "Intrusion detection/prevention capability monitors the CJI environment for malicious activity",
+      "id": "cjis-SC-13",
+      "title": "CJI in transit outside a physically secure location is encrypted with a FIPS 140-3 certified module or a FIPS 197 (AES) validated algorithm and a symmetric key of at least 256 bits",
       "props": [
        {
         "name": "label",
-        "value": "SC-9"
+        "value": "SC-13"
        },
        {
         "name": "alt-identifier",
-        "value": "SC-9"
+        "value": "SC-13"
        },
        {
         "name": "rego-package",
@@ -3976,16 +3364,49 @@
       ],
       "parts": [
        {
-        "id": "cjis-SC-9_stmt",
+        "id": "cjis-SC-13_stmt",
         "name": "statement",
-        "prose": "Intrusion detection/prevention capability monitors the CJI environment for malicious activity"
+        "prose": "CJI in transit outside a physically secure location is encrypted with a FIPS 140-3 certified module or a FIPS 197 (AES) validated algorithm and a symmetric key of at least 256 bits"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cjis-SC-28",
+      "title": "CJI at rest outside physically secure locations is encrypted with a FIPS 140-3 certified module or FIPS 197 (AES) and a key of at least 256 bits, and CJI in a cloud stays inside, and under the legal a",
+      "props": [
+       {
+        "name": "label",
+        "value": "SC-28"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SC-28"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cjis.systems_communications_protection"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1fe35246-8167-5124-b096-318cc4d16c44",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cjis-SC-28_stmt",
+        "name": "statement",
+        "prose": "CJI at rest outside physically secure locations is encrypted with a FIPS 140-3 certified module or FIPS 197 (AES) and a key of at least 256 bits, and CJI in a cloud stays inside, and under the legal authority of, an APB-member country"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cjis-cjis.systems_communications_protection-1",
-      "title": "CJIS [Systems and Communications Protection and Information Integrity] %s: %s — not met",
+      "title": "CJIS [System and Communications Protection] %s: %s — not met",
       "props": [
        {
         "name": "label",
@@ -4011,7 +3432,7 @@
        {
         "id": "cjis-cjis.systems_communications_protection-1_stmt",
         "name": "statement",
-        "prose": "CJIS [Systems and Communications Protection and Information Integrity] %s: %s — not met"
+        "prose": "CJIS [System and Communications Protection] %s: %s — not met"
        }
       ],
       "class": "compliance"
@@ -4023,7 +3444,7 @@
    "resources": [
     {
      "uuid": "408c281a-dcf8-5e41-8d65-6962e664bf01",
-     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+     "title": "FBI CJIS Security Policy v6.1 — Access Control (AC)",
      "props": [
       {
        "name": "rego-package",
@@ -4039,8 +3460,25 @@
      ]
     },
     {
+     "uuid": "95395181-1064-520b-8463-de1029029df4",
+     "title": "FBI CJIS Security Policy v6.1 — Assessment, Authorization, and Monitoring (CA)",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "cjis.assessment_authorization_monitoring"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/cjis/assessment_authorization_monitoring.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
      "uuid": "97f0f0ab-3aca-593e-aae2-d28db8f1e208",
-     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+     "title": "FBI CJIS Security Policy v6.1 — Audit and Accountability (AU)",
      "props": [
       {
        "name": "rego-package",
@@ -4057,7 +3495,7 @@
     },
     {
      "uuid": "5956bd48-465b-558b-b978-6de0465db422",
-     "title": "FBI CJIS Security Policy — Policy Area 7: Configuration Management",
+     "title": "FBI CJIS Security Policy v6.1 — Configuration Management (CM)",
      "props": [
       {
        "name": "rego-package",
@@ -4073,25 +3511,8 @@
      ]
     },
     {
-     "uuid": "d2b6f75c-0ccd-5e4a-abd6-2159d8181f76",
-     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
-     "props": [
-      {
-       "name": "rego-package",
-       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-       "value": "cjis.formal_audits"
-      }
-     ],
-     "rlinks": [
-      {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/cjis/formal_audits.rego",
-       "media-type": "text/plain"
-      }
-     ]
-    },
-    {
      "uuid": "af46645b-d809-5c6a-9307-af0088543614",
-     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+     "title": "FBI CJIS Security Policy v6.1 — Identification and Authentication (IA)",
      "props": [
       {
        "name": "rego-package",
@@ -4108,7 +3529,7 @@
     },
     {
      "uuid": "98161b41-d278-5564-a695-20ce9351c577",
-     "title": "FBI CJIS Security Policy — Policy Area 3: Incident Response",
+     "title": "FBI CJIS Security Policy v6.1 — Incident Response (IR)",
      "props": [
       {
        "name": "rego-package",
@@ -4125,7 +3546,7 @@
     },
     {
      "uuid": "db5ebada-052a-52d2-b60c-ece373c5e1d1",
-     "title": "FBI CJIS Security Policy — Policy Area 1: Information Exchange Agreements",
+     "title": "FBI CJIS Security Policy v6.1 — Information Exchange Agreements",
      "props": [
       {
        "name": "rego-package",
@@ -4142,7 +3563,7 @@
     },
     {
      "uuid": "aeb9026e-8d13-543d-b7b5-4a3032b455fa",
-     "title": "FBI CJIS Security Policy — Policy Area 8: Media Protection",
+     "title": "FBI CJIS Security Policy v6.1 — Media Protection (MP)",
      "props": [
       {
        "name": "rego-package",
@@ -4159,7 +3580,7 @@
     },
     {
      "uuid": "5e9e62de-2b90-56fe-b94e-8bd5b9dc5958",
-     "title": "FBI CJIS Security Policy — Policy Area 13: Mobile Devices",
+     "title": "FBI CJIS Security Policy v6.1 — Mobile Devices",
      "props": [
       {
        "name": "rego-package",
@@ -4176,7 +3597,7 @@
     },
     {
      "uuid": "46cea072-c694-5acf-9ac9-5e97e77b3737",
-     "title": "FBI CJIS Security Policy — Policy Area 12: Personnel Security",
+     "title": "FBI CJIS Security Policy v6.1 — Personnel Security (PS)",
      "props": [
       {
        "name": "rego-package",
@@ -4193,7 +3614,7 @@
     },
     {
      "uuid": "294ca161-dd5c-5f83-aaea-be0bd4057d66",
-     "title": "FBI CJIS Security Policy — Policy Area 9: Physical Protection",
+     "title": "FBI CJIS Security Policy v6.1 — Physical and Environmental Protection (PE)",
      "props": [
       {
        "name": "rego-package",
@@ -4210,7 +3631,7 @@
     },
     {
      "uuid": "d52193d5-21cc-544a-94b8-89c785c2856e",
-     "title": "FBI CJIS Security Policy — Policy Area 2: Security Awareness Training",
+     "title": "FBI CJIS Security Policy v6.1 — Awareness and Training (AT)",
      "props": [
       {
        "name": "rego-package",
@@ -4226,8 +3647,42 @@
      ]
     },
     {
+     "uuid": "131189ac-f1a7-5f67-8783-21044c0e3673",
+     "title": "FBI CJIS Security Policy v6.1 — System and Information Integrity (SI)",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "cjis.system_information_integrity"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/cjis/system_information_integrity.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "632cb2e0-e95b-54ee-9517-632c9a999a77",
+     "title": "FBI CJIS Security Policy v6.1 — System and Services Acquisition (SA)",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "cjis.system_services_acquisition"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/cjis/system_services_acquisition.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
      "uuid": "1fe35246-8167-5124-b096-318cc4d16c44",
-     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
+     "title": "FBI CJIS Security Policy v6.1 — System and Communications Protection (SC)",
      "props": [
       {
        "name": "rego-package",
