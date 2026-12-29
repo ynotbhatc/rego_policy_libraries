@@ -11,9 +11,9 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package gdpr.data_transfers
 
 import rego.v1
@@ -277,9 +277,54 @@ transfer_mechanism_in_place if {
 	derogation_if_used
 }
 
+# =============================================================================
+# VIOLATIONS
+# =============================================================================
+# One entry per check behind `compliant` that is not met. No check is added here: the names are the rules above.
+# (A list built by comprehension, and one rule per check in _met: neither is a new control to the counter.)
+
+_articles := {
+	"transfer_principles": "Art. 44",
+	"transfer_inventory": "Art. 44-49",
+	"data_subjects_informed_of_transfers": "Art. 44-49",
+	"transfer_mechanism_in_place": "Art. 45-49",
+}
+
+_met["transfer_principles"] := transfer_principles
+
+_met["transfer_inventory"] := transfer_inventory
+
+_met["data_subjects_informed_of_transfers"] := data_subjects_informed_of_transfers
+
+_met["transfer_mechanism_in_place"] := transfer_mechanism_in_place
+
+# No entry when Chapter V is declared not applicable; when the condition is not stated, that is an entry too.
+_check_violations := [violation |
+	applicability != "not_applicable"
+	some name in sort(object.keys(_articles))
+	not _met[name]
+	violation := {
+		"control": name,
+		"article": _articles[name],
+		"title": sprintf("GDPR %v (%v): requirement not met", [_articles[name], name]),
+	}
+]
+
+_applicability_violations := [violation |
+	applicability == "evidence_missing"
+	violation := {
+		"control": "international_transfers",
+		"article": "Art. 44-49",
+		"title": "GDPR Art. 44-49 (international_transfers): evidence missing — input.gdpr.international_transfers.occur must be true or false",
+	}
+]
+
+violations := array.concat(_applicability_violations, _check_violations)
+
 report := {
 	"standard": "GDPR Chapter V — International Data Transfers",
 	"compliant": compliant,
+	"violations": violations,
 	"applicability": applicability,
 	"transfer_principles": transfer_principles,
 	"mechanisms": {
@@ -297,3 +342,6 @@ report := {
 		"transparency_to_data_subjects": data_subjects_informed_of_transfers,
 	},
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

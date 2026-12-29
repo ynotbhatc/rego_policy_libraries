@@ -10,10 +10,10 @@
 #     cited: 36
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.active_directory_domain.core
 
 # DISA STIG — Active Directory Domain Security Technical Implementation Guide

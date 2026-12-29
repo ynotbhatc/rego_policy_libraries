@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.8.0
 package cis_ubuntu_20_04.apparmor
@@ -288,3 +288,6 @@ report := {
 	"section": "1.6 Mandatory Access Controls (AppArmor)",
 	"benchmark": "CIS Ubuntu 20.04 v3.0.0",
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

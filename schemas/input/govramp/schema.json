@@ -3255,11 +3255,12 @@
             "type": "string",
             "x-type-source": "fixture",
             "examples": [
-             "role"
+             "system process"
             ]
            },
            "examples": [
             [
+             "system process",
              "role",
              "user"
             ]
@@ -5534,7 +5535,7 @@
          "type": "number",
          "x-type-source": "fixture",
          "examples": [
-          10
+          1
          ]
         },
         "odp": {
@@ -5546,7 +5547,7 @@
            "type": "number",
            "x-type-source": "fixture",
            "examples": [
-            30
+            1
            ]
           }
          }
@@ -5606,7 +5607,7 @@
          "type": "number",
          "x-type-source": "fixture",
          "examples": [
-          3
+          1
          ]
         },
         "odp": {
@@ -5618,7 +5619,7 @@
            "type": "number",
            "x-type-source": "fixture",
            "examples": [
-            7
+            1
            ]
           }
          }
@@ -5951,7 +5952,7 @@
            "type": "string",
            "x-type-source": "fixture",
            "examples": [
-            "essential"
+            "all"
            ]
           },
           "resumption_hours": {
@@ -6668,6 +6669,84 @@
   },
   "findings": {
    "description": "Read in govramp_main.rego."
+  },
+  "govramp_parameters": {
+   "description": "Read in govramp_main.rego.",
+   "type": "object",
+   "properties": {
+    "audit_record_retention_meets_government_requirements": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "authorization_updated_on_significant_change": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "full_backup_frequency_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      7
+     ]
+    },
+    "high_risk_remediation_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      30
+     ]
+    },
+    "low_risk_remediation_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      180
+     ]
+    },
+    "moderate_risk_remediation_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      90
+     ]
+    },
+    "privileged_session_inactivity_seconds": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      600
+     ]
+    },
+    "privileged_user_initial_training_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      10
+     ]
+    },
+    "security_status_reported_to_sponsoring_body": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
   },
   "ia_controls": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -7764,11 +7843,12 @@
             "type": "string",
             "x-type-source": "fixture",
             "examples": [
-             "network"
+             "local"
             ]
            },
            "examples": [
             [
+             "local",
              "network",
              "remote"
             ]
@@ -7788,7 +7868,8 @@
            },
            "examples": [
             [
-             "privileged"
+             "privileged",
+             "non_privileged"
             ]
            ]
           }
@@ -9240,7 +9321,7 @@
            "type": "number",
            "x-type-source": "fixture",
            "examples": [
-            365
+            184
            ]
           }
          }
@@ -9314,7 +9395,7 @@
            "type": "number",
            "x-type-source": "fixture",
            "examples": [
-            365
+            184
            ]
           }
          }
@@ -17273,6 +17354,16 @@
   "cp_controls.telecommunications.single_point_of_failure.diversity_assessed",
   "cp_controls.telecommunications.single_point_of_failure.shared_points_of_failure",
   "findings",
+  "govramp_parameters",
+  "govramp_parameters.audit_record_retention_meets_government_requirements",
+  "govramp_parameters.authorization_updated_on_significant_change",
+  "govramp_parameters.full_backup_frequency_days",
+  "govramp_parameters.high_risk_remediation_days",
+  "govramp_parameters.low_risk_remediation_days",
+  "govramp_parameters.moderate_risk_remediation_days",
+  "govramp_parameters.privileged_session_inactivity_seconds",
+  "govramp_parameters.privileged_user_initial_training_days",
+  "govramp_parameters.security_status_reported_to_sponsoring_body",
   "ia_controls",
   "ia_controls.adaptive_authentication",
   "ia_controls.adaptive_authentication.enforced_circumstances",

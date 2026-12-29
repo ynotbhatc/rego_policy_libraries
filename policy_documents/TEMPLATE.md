@@ -35,6 +35,9 @@ statements:                     # mirrors the numbered statements of the body, i
 
 `spine` holds base-control ids of the NIST SP 800-53 Rev. 5 spine, exactly as they appear in
 `converters/exports/crosswalk_csv/dist/spine_800_53.csv` (enhancements are cited through their base control).
+A family that no Low, Moderate or High baseline selects (PM, PT) has no control in the spine: its statements name the
+nearest spine control they carry out, and the policy states by hand which controls of the family it covers and on
+what basis. The PT policy also records them per statement under `privacy_controls`, which the script does not read.
 `parameters` lists the bracketed parameters that the statement's text uses. Checked: every id exists in the spine
 file, and the list equals the parameters found in the statement.
 

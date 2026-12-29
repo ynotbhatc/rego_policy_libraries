@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.8.0
 package cis_debian_11.sudo
@@ -278,3 +278,6 @@ report := {
 	"section": "5.3 Configure Sudo",
 	"benchmark": "DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 (applied to Debian 11)",
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

@@ -65,6 +65,11 @@ rego_policy_libraries/
 │   ├── oidc/                    # OIDC token validation for portal/MCP access control
 │   └── finops/                  # Resource tagging policies
 │
+├── golden/                      # The golden benchmark: checks by 800-53 control, stricter of STIG and CIS
+│   ├── rhel_9/                  # One module per control, roll-up, entry point
+│   ├── parameters/              # Golden defaults (data.golden.parameters.<platform>), load beside the policies
+│   └── editorial/               # CIS recommendation to control, the library's own judgement
+│
 └── threat_detection/
     └── crypto_mining/           # Detect unauthorized cryptocurrency miners
 ```

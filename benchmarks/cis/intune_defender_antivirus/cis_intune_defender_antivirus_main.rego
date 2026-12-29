@@ -10,10 +10,10 @@
 #     cited: 0
 #     density: orchestrator
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis.intune_defender_antivirus.main
 
 # OPA query path: /v1/data/cis/intune_defender_antivirus/main/compliance_report

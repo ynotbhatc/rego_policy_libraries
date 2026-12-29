@@ -25,7 +25,8 @@ modules, and the three `crosswalk/*/data.json` documents sit under the same
 `crosswalk` root. A bundle built without it still loads, but those modules then
 report every benchmark-derived control as not evaluated. The build step must not
 `--ignore crosswalk` or `--ignore '*.json'` (in bundle mode OPA reads only files
-named data.json / data.yaml, and the crosswalk ones are the only ones in the tree).
+named data.json / data.yaml: the crosswalk ones and the golden benchmark's parameters).
+`golden/` is a tree of its own: its policies read data.golden.parameters.<platform>, which ships under the same root.
 
 Usage: gen_bundle_manifest.py <revision> [policy_dir ...]
 Writes ./.manifest.
@@ -38,7 +39,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_DIRS = ["benchmarks", "frameworks", "enforcement", "governance", "threat_detection", "crosswalk"]
+DEFAULT_DIRS = ["benchmarks", "frameworks", "enforcement", "governance", "threat_detection", "crosswalk", "golden"]
 _PKG = re.compile(r"^package\s+([A-Za-z0-9_.]+)", re.MULTILINE)
 
 

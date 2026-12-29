@@ -33,7 +33,7 @@ test_single_flip_one_violation if {
 # compliance_report is a populated object even on empty input.
 test_compliance_report_populated if {
 	report := recordkeeping.compliance_report with input as {}
-	report.section == "3"
+	report.section == "2.A"
 	report.area_name == "Recordkeeping"
 	report.requirements_evaluated == count(recordkeeping.requirements)
 	report.violation_count == count(recordkeeping.requirements)

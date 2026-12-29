@@ -63,8 +63,7 @@ stricter.
 ## What is not verified
 
 - **Some ids and thresholds.** The threshold review of 2026-12-04 is closed, but a few modules still wait for their source
-  document: the numbers in NISTIR 7628 ([#432](https://github.com/ynotbhatc/rego_policy_libraries/issues/432)), the section layout of IRS Publication 1075
-  ([#433](https://github.com/ynotbhatc/rego_policy_libraries/issues/433)) and two SWIFT CSCF controls ([#436](https://github.com/ynotbhatc/rego_policy_libraries/issues/436)). In CI, control ids are compared with
+  document: the numbers in NISTIR 7628 ([#432](https://github.com/ynotbhatc/rego_policy_libraries/issues/432)) and two SWIFT CSCF controls ([#436](https://github.com/ynotbhatc/rego_policy_libraries/issues/436)). In CI, control ids are compared with
   the publisher's own list for three CIS benchmarks only.
 - **Most frameworks on real evidence.** [COVERAGE.md](../COVERAGE.md) labels each framework key validated, partial or
   experimental; most are experimental, which means tested against written inputs and not yet against a real system.

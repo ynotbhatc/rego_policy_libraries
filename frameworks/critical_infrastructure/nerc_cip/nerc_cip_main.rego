@@ -11,7 +11,7 @@
 #     density: orchestrator
 #     basis: role
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.8.0
 package nerc_cip_main
@@ -682,6 +682,13 @@ report := {
 		"enforced_by": "FERC (US) / Provincial Regulators (Canada)",
 	},
 }
+
+# Library entrypoint name; `report` stays for existing callers. The two keys every compliance_report carries
+# (compliant, violations) are added here, from the values `report` is built on.
+compliance_report := object.union(report, {
+	"compliant": nerc_cip_compliant,
+	"violations": all_violations,
+})
 
 # =============================================================================
 # PER-REQUIREMENT RESULTS: the union of the section modules' control_results

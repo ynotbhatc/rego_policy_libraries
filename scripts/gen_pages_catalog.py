@@ -38,6 +38,7 @@ ACRONYMS = {
     "adm", "lee", "ios", "xe", "pims", "aims",
 }
 OVERRIDES = {
+    "hitrust": "HITRUST-style checks (not a CSF assessment)",  # HIPAA-oriented; the module does not assess the CSF
     "rhel_9": "RHEL 9", "rhel_8": "RHEL 8", "rhel_10": "RHEL 10",
     "iso27001": "ISO 27001", "iso27701": "ISO 27701", "iso_42001": "ISO 42001",
     "soc2": "SOC 2", "pci_dss": "PCI-DSS", "nist_800_82": "NIST 800-82",
@@ -147,6 +148,7 @@ SECTIONS = [
     ("Enforcement Gates", "Ansible, Terraform, Dockerfile, Kubernetes, CI/CD, SLSA", "enforcement"),
     ("Crosswalks", "Control correlation between frameworks (STIG to NIST SP 800-53, framework overlays)", "crosswalk"),
     ("Threat Detection", "Behavioral detection policies", "threat_detection"),
+    ("Golden Benchmark", "One check set per NIST SP 800-53 control and platform, at the stricter of the STIG and CIS values", "golden"),
 ]
 
 

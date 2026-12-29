@@ -1,0 +1,90 @@
+# Packages, units and the desktop. input.packages.<name> is a boolean in both shapes. input.services holds two
+# shapes: services.<name> is the text of `systemctl is-active` (STIG shape) and services["<name>.service"] is
+# {status, state} (CIS shape), where "in use" means enabled and running.
+
+_package_readings(check, name, want) := {_reading(check, sprintf("packages.%s", [name]), _bool_state(v, want), v) |
+	v := object.get(input, ["packages", name], null)
+	v != null
+}
+
+_unit_in_use_readings(check, name) := (_is_active_readings(check, name) | _unit_entry_readings(check, name)) | _unit_absent_readings(check, name)
+
+# a unit that has to come back after a restart as well. `systemctl is-active` says nothing about that, so its text can
+# fail the check and cannot pass it: without the unit's entry the check has no answer.
+_unit_enabled_readings(check, name) := (_unit_entry_readings(check, name) | _unit_absent_readings(check, name)) | _is_active_only_readings(check, name)
+
+_is_active_only_readings(check, name) := {r | some r in _is_active_readings(check, name); r.state != "met"} | {_reading(check, sprintf("services[%s.service]", [name]), "invalid", "active, and whether it is enabled was not collected") |
+	some r in _is_active_readings(check, name)
+	r.state == "met"
+	unit := concat("", [name, ".service"])
+	object.get(input, ["services", unit], null) == null
+}
+
+_is_active_readings(check, name) := {_reading(check, sprintf("services.%s", [name]), _is_active_state(v), v) |
+	v := object.get(input, ["services", name], null)
+	v != null
+}
+
+_is_active_state(v) := _state(lower(trim_space(v)) == "active") if is_string(v)
+
+_is_active_state(v) := "invalid" if not is_string(v)
+
+_unit_entry_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), _unit_in_use_state(v), v) |
+	unit := concat("", [name, ".service"])
+	v := object.get(input, ["services", unit], null)
+	v != null
+}
+
+_unit_readable(v) if {
+	_usable_text(v.status)
+	_usable_text(v.state)
+}
+
+_unit_in_use_state(v) := "invalid" if {
+	not _unit_readable(v)
+} else := "met" if {
+	v.status == "enabled"
+	lower(v.state) in {"running", "active"}
+} else := "unmet"
+
+# the unit inventory was collected and does not list the unit
+_unit_absent_readings(check, name) := {_reading(check, sprintf("services[%s.service]", [name]), "unset", null) |
+	unit := concat("", [name, ".service"])
+	is_object(input.services)
+	object.get(input.services, unit, null) == null
+	some u, _ in input.services
+	endswith(u, ".service")
+}
+
+# A host without a graphical login has nothing for the GNOME checks to read: input.gui_installed (STIG shape) or
+# input.initial_setup.gdm_installed (CIS shape) is false. When both are sent, both must be.
+default _no_gui := false
+
+_no_gui if {
+	flags := [v |
+		some path in [["gui_installed"], ["initial_setup", "gdm_installed"]]
+		v := object.get(input, path, null)
+		v != null
+	]
+	count(flags) > 0
+	every v in flags { v == false }
+}
+
+# `gsettings get` / `gsettings writable` output, or a JSON boolean
+_gs_bool_state(v, want) := _state(v == want) if is_boolean(v)
+
+_gs_bool_state(v, want) := _state((lower(trim_space(v)) == "true") == want) if {
+	is_string(v)
+	lower(trim_space(v)) in {"true", "false"}
+} else := "invalid" if not is_boolean(v)
+
+_gs_readings(check, path, want) := {_reading(check, concat(".", path), _gs_bool_state(v, want), v) |
+	v := object.get(input, path, null)
+	v != null
+}
+
+# a GNOME unsigned value: a JSON number or the text gsettings prints ("uint32 600")
+_gs_number(v) := to_number(regex.find_all_string_submatch_n(`^\s*uint32\s+([0-9]+)\s*$`, v, 1)[0][1]) if {
+	is_string(v)
+	regex.match(`^\s*uint32\s+[0-9]+\s*$`, v)
+} else := v

@@ -48,15 +48,18 @@
 #                 input.cui_access). Every mapped check must pass. An attestation for one of these ids is accepted
 #                 but does not decide it. The checks were reviewed one by one against the Rev 3 statements and
 #                 NIST's Rev 2 -> Rev 3 change analysis (2026-12-14); the row's `coverage` says what a pass means:
-#                   full     50 requirements: there is a fact for every lettered statement of the Rev 3
+#                   full     51 requirements: there is a fact for every lettered statement of the Rev 3
 #                            requirement. 8 of them (03.01.01, 03.01.02, 03.03.02, 03.03.07, 03.04.08, 03.05.01,
 #                            03.05.02, 03.05.05) are decided by checks written against the Rev 3 statements,
 #                            because the Rev 2 check in the same slot is a different duty; those 8 Rev 2 rules are
-#                            listed in superseded_rev2_checks and decide nothing. 03.03.01 and 03.03.03 are
+#                            listed in superseded_rev2_checks and decide nothing. 03.05.03 is decided by a check
+#                            written against the Rev 3 statement too: the same duty as Rev 2 3.5.3, widened to local
+#                            access to non-privileged accounts (audit 2026-12-28); the Rev 2 rule stays in the family
+#                            module and decides no Rev 3 requirement. 03.03.01 and 03.03.03 are
 #                            decided by the Rev 2 checks of the other's slot (3.3.3 and 3.3.1), where the duty is.
 #                            The other 40 are decided by Rev 2-written checks of the same duty; a Rev 2 slot
 #                            withdrawn in Rev 3 as "Incorporated into X" is keyed to X.
-#                   partial  29 requirements: the Rev 2-written checks cover part of the Rev 3 requirement. The
+#                   partial  28 requirements: the Rev 2-written checks cover part of the Rev 3 requirement. The
 #                            row lists the Rev 3 statements no fact checks in `not_checked` (table
 #                            partial_coverage). A satisfied row is partial evidence, not a Rev 3 determination;
 #                            the report counts them in requirements_satisfied_on_partial_facts.
@@ -94,14 +97,14 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 69
-#     cited: 61
+#     checks: 68
+#     cited: 60
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package nist_800_171.main
 
 import rego.v1
@@ -1463,9 +1466,10 @@ fact_checks := {
 		"requires": "uniquely identify and authenticate the organization-defined devices or types of devices before establishing a system connection",
 	}],
 	"03.05.03": [{
-		"rev2": "3.5.3",
+		"rev3": "03.05.03",
 		"pkg": "identification_authentication",
-		"rule": "multifactor_authentication",
+		"rule": "multifactor_authentication_all_accounts",
+		"requires": "implement multi-factor authentication for access to privileged and non-privileged accounts, local access and network access alike",
 	}],
 	"03.05.04": [{
 		"rev2": "3.5.4",
@@ -1844,7 +1848,6 @@ partial_coverage := {
 	"03.03.06": ["SR-03.03.06.b"],
 	"03.04.03": ["SR-03.04.03.a", "SR-03.04.03.d"],
 	"03.04.04": ["SR-03.04.04.b"],
-	"03.05.03": ["SR-03.05.03: local access to non-privileged accounts"],
 	"03.05.07": ["SR-03.05.07.a", "SR-03.05.07.b", "SR-03.05.07.e"],
 	"03.06.01": ["SR-03.06.01: eradication; consistency with the incident response plan"],
 	"03.06.02": ["SR-03.06.02.d"],

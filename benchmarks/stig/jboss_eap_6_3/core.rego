@@ -10,10 +10,10 @@
 #     cited: 67
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.jboss_eap_6_3.core
 
 # DISA STIG — JBoss Enterprise Application Platform 6.3 Security Technical Implementation Guide

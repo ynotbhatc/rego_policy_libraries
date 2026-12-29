@@ -27,7 +27,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_DIRS = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk"]
+DEFAULT_DIRS = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden"]
 SLUG = re.compile(r"^[a-z0-9_]+$")
 
 # Directories whose policies are not library content and carry no METADATA block, each with its reason.
@@ -74,7 +74,7 @@ def inspect_annotations(root: str = ".") -> dict[str, list[dict]]:
     """
     # One invocation per policy tree: the converters/ tree holds generated copies of policies (packaging
     # outputs, Conftest layouts) that redeclare package annotations and must never be inspected here.
-    trees = [d for d in ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk")
+    trees = [d for d in ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden")
              if Path(root, d).is_dir()] or [root]
     anns: list[dict] = []
     for tree in trees:

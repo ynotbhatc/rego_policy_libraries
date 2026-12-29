@@ -1,0 +1,13 @@
+# Variant interfaces_readable__cm_7: first registered from golden/rhel_9/cm_7.rego (root rule _interfaces_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.interfaces_readable__cm_7
+
+import rego.v1
+
+_interfaces_readable(v) if is_string(v.inet_interfaces)
+
+_interfaces_readable(v) if {
+	object.get(v, "inet_interfaces", null) == null
+	input.packages.postfix == false
+}

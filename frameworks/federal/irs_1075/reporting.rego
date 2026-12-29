@@ -1,5 +1,5 @@
 # METADATA
-# title: "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (library area 7; section 2.E of the publication)"
+# title: "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (section 2.E of the publication)"
 # custom:
 #   class: compliance
 #   framework: irs_1075
@@ -18,19 +18,18 @@ package irs_1075.reporting
 
 import rego.v1
 
-# IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (library area 7).
-# Area number: "7" is the library's own area label and follows an earlier layout of the publication
-# (sections 3 to 10). Rev. 11-2021 is laid out as 2.A to 2.F, 3.0 and 4.0 and has this material in
-# section 2.E. The label and the requirement ids were not renumbered.
+# IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements.
+# Area: section 2.E of the publication. Each requirement names the section it is taken from, which can be
+# in another area. Source: https://www.irs.gov/pub/irs-pdf/p1075.pdf, read 2026-12-29.
 # Authority: IRC 6103(p)(4)(E).
 # Requirements are AAC's operationalization of the section (Pub 1075 maps to NIST SP 800-53 Rev 5).
 requirements := {
-	"RP-1": {"section": "7", "title": "A Safeguard Security Report (SSR) is submitted annually to the IRS Office of Safeguards"},
-	"RP-2": {"section": "7", "title": "The SSR reflects the current processing environment — locations, systems, contractors, and safeguards"},
-	"RP-3": {"section": "7", "title": "The Office of Safeguards is notified at least 45 days before FTI enters a cloud computing environment"},
-	"RP-4": {"section": "7", "title": "The Office of Safeguards is notified at least 45 days before contractor or agent access, consolidated data center use, or off-site storage of FTI"},
-	"RP-5": {"section": "7", "title": "The Office of Safeguards is notified at least 45 days before FTI is used in live-data testing"},
-	"RP-6": {"section": "7", "title": "New facilities, systems, or uses of FTI are reported through SSR updates or 45-day notifications as applicable"},
+	"RP-1": {"section": "2.E.4.3", "title": "A Safeguard Security Report (SSR) is submitted annually to the IRS Office of Safeguards"},
+	"RP-2": {"section": "2.E.4.3", "title": "The SSR reflects the current processing environment — locations, systems, contractors, and safeguards"},
+	"RP-3": {"section": "2.E.6.1", "title": "The Office of Safeguards is notified at least 45 days before FTI enters a cloud computing environment"},
+	"RP-4": {"section": "2.E.6.2", "title": "The Office of Safeguards is notified at least 45 days before contractor or agent access, consolidated data center use, or off-site storage of FTI"},
+	"RP-5": {"section": "2.E.6.4", "title": "The Office of Safeguards is notified at least 45 days before FTI is used in live-data testing, and approves the request"},
+	"RP-6": {"section": "2.E.4.3", "title": "New facilities, systems, or uses of FTI are reported through SSR updates or 45-day notifications as applicable"},
 }
 
 attested(id) if input.irs_1075.reporting.requirements[id] == true
@@ -47,7 +46,7 @@ default area_compliant := false
 area_compliant if count(violation) == 0
 
 compliance_report := {
-	"section": "7",
+	"section": "2.E",
 	"area_name": "Reporting",
 	"authority": "IRC 6103(p)(4)(E)",
 	"requirements_evaluated": count(requirements),

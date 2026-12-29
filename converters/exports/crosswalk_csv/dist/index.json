@@ -1,9 +1,9 @@
 {
  "files": {
-  "controls.csv": 29688,
+  "controls.csv": 29954,
   "stig_to_800_53.csv": 6807,
   "framework_to_800_53.csv": 4159,
-  "spine_800_53.csv": 215
+  "spine_800_53.csv": 232
  },
  "stig_platforms": [
   "AS24",

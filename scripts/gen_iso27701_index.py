@@ -118,13 +118,35 @@ import rego.v1
     return "\n".join(L)
 
 
+def _coverage_block(lines):
+    """Start and end line numbers of the METADATA coverage block, or None."""
+    if "#   coverage:" not in lines:
+        return None
+    i = lines.index("#   coverage:")
+    j = i + 1
+    while j < len(lines) and lines[j].startswith("#     "):
+        j += 1
+    return i, j
+
+
+def keep_stamp(text):
+    """Carry over the coverage block scripts/coverage_stamp.py writes into the METADATA: the stamp is the stamper's."""
+    if not OUT.exists():
+        return text
+    new, old = text.splitlines(), OUT.read_text(encoding="utf-8").splitlines()
+    a, b = _coverage_block(new), _coverage_block(old)
+    if not a or not b:
+        return text
+    return "\n".join(new[:a[0]] + old[b[0]:b[1]] + new[a[1]:]) + "\n"
+
+
 def main():
     d = load()
     text = render(d)
     r = subprocess.run([OPA, "fmt"], input=text, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit("opa fmt failed: " + r.stderr)
-    text = r.stdout
+    text = keep_stamp(r.stdout)
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
             print(f"{OUT.relative_to(ROOT)} is stale: run python3 scripts/gen_iso27701_index.py")

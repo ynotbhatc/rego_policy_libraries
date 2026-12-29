@@ -4,38 +4,56 @@ import rego.v1
 
 import data.cjis.configuration_management
 
-# Build an input that attests every requirement as true.
-all_true := {"cjis": {"configuration_management": {"requirements": all_reqs}}} if {
-	all_reqs := {id: true | some id, _ in configuration_management.requirements}
+all_controls := {id: true | some id, _ in configuration_management.requirements}
+
+with_controls(c) := {"cjis": {"configuration_management": {"controls": c}}}
+
+# Pass: every control attested. The area is still not compliant, because it is assessed in part.
+test_all_attested if {
+	r := configuration_management.compliance_report with input as with_controls(all_controls)
+	r.violation_count == 0
+	r.failed_controls == 0
+	r.assessed_controls < r.standard_total
+	r.assessed_checks_compliant == true
+	count(r.not_assessed) > 0
+	r.compliant == false
 }
 
-# Empty input -> every requirement fires as a violation and the area is not compliant.
-test_empty_input_all_fire if {
-	count(configuration_management.violation) == count(configuration_management.requirements) with input as {}
-	count(configuration_management.violation) > 0 with input as {}
-	not configuration_management.area_compliant with input as {}
+# Fail: each control on its own is one finding that names it, for every value that is not true.
+test_each_control_fails_alone if {
+	every id, _ in configuration_management.requirements {
+		every bad in [false, null, "true", 1, {}] {
+			r := configuration_management.compliance_report with input as with_controls(object.union(all_controls, {id: bad}))
+			r.violation_count == 1
+			some msg in r.violations
+			contains(msg, sprintf(" %s: ", [id]))
+			r.assessed_checks_compliant == false
+			r.compliant == false
+		}
+	}
 }
 
-# Fully attested -> no violations and the area is compliant.
-test_all_attested_compliant if {
-	count(configuration_management.violation) == 0 with input as all_true
-	configuration_management.area_compliant with input as all_true
+# Missing evidence: every control is a finding.
+test_missing_input_fails_every_control if {
+	every inp in [{}, {"cjis": {}}, with_controls("all"), with_controls([true])] {
+		r := configuration_management.compliance_report with input as inp
+		r.violation_count == count(configuration_management.requirements)
+		r.assessed_checks_compliant == false
+		r.compliant == false
+	}
 }
 
-# Flip a single requirement to false -> exactly one violation naming that id.
-test_single_flip_one_violation if {
-	broken := object.union(all_true, {"cjis": {"configuration_management": {"requirements": object.union(all_true.cjis.configuration_management.requirements, {"CM-3": false})}}})
-	count(configuration_management.violation) == 1 with input as broken
-	some msg in configuration_management.violation with input as broken
-	contains(msg, "CM-3") with input as broken
+# The v5.9.x input leaf is not read.
+test_old_requirements_leaf_is_not_read if {
+	r := configuration_management.compliance_report with input as {"cjis": {"configuration_management": {"requirements": all_controls}}}
+	r.violation_count == count(configuration_management.requirements)
 }
 
-# compliance_report is a populated object even on empty input.
-test_compliance_report_populated if {
-	report := configuration_management.compliance_report with input as {}
-	report.policy_area == 7
-	report.area_name == "Configuration Management"
-	report.requirements_evaluated == count(configuration_management.requirements)
-	report.violation_count == count(configuration_management.requirements)
-	report.compliant == false
+test_report_identifies_the_area if {
+	r := configuration_management.compliance_report with input as {}
+	r.policy_area == "CM"
+	r.area_name == "Configuration Management"
+	r.requirements_evaluated == 6
+	r.standard_total == 24
+	count(r.not_assessed) == 18
 }

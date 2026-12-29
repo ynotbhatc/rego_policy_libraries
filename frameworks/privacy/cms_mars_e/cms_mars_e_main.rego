@@ -13,14 +13,17 @@
 #   sha256 1a031a48c66ae15d5d79a5ea72c921eda6f9175ad71fb006996e1e292776e051, retrieved 2026-10-14.
 # CMS federal work: no copyright notice in either volume; US Government work (17 U.S.C. 105), public domain.
 #
-# STATUS (checked 2026-10-14): SUPERSEDED. MARS-E 2.0 was followed by MARS-E 2.2 (a state exchange site hosts
-# "MARS-E-v2-2-Vol-1_08032021.pdf"; not downloaded, no cms.gov copy found) and both are replaced by
+# STATUS (checked 2026-10-14 and 2026-12-29): SUPERSEDED. MARS-E 2.0 was followed by MARS-E 2.2 (Volume I on cms.gov:
+# https://www.cms.gov/files/document/mars-e-v2-2-vol-1final-signed08032021-1.pdf; not modelled) and both are replaced by
 # ARC-AMPE — Acceptable Risk Controls for ACA, Medicaid, and Partner Entities, Version 1.0 (released 2025-03-04,
 # compliance date 2026-03-04). The CMS CCIIO Regulations and Guidance page
 # (https://www.cms.gov/marketplace/resources/regulations-guidance, page sha256
 # 3ebf578e432904749c24e3def4d0ffb82316309cbc8dc30df002e8608563864a) now lists only ARC-AMPE; the MARS-E 2.0 PDFs
 # are still served at the unlisted CCIIO URLs above. This module is kept for historical/contractual assessments
 # and for SCF crosswalks that still map MARS-E 2.0; new ACA assessments should use ARC-AMPE.
+# ARC-AMPE Volume I, Version 1.02 (https://www.cms.gov/files/document/arc-ampe-vol-1-v102-508-5cr-04112025.pdf, read
+# 2026-12-29): "ARC-AMPE supersedes and replaces MARS-E and the NEE GRC Framework effective upon publication."
+# ARC-AMPE IS NOT MODELLED in this library (issue #435): a compliant MARS-E report says nothing about ARC-AMPE.
 #
 # Extraction (generator, text layer of the PDF; nothing paraphrased):
 #   rows: 352 control/enhancement tables (Table 1 AC-1 .. Table 352 UL-2): 316 security controls in 18
@@ -96,14 +99,14 @@
 #   source: hhs
 #   domains: [healthcare, privacy, us-federal, security-controls]
 #   coverage:
-#     checks: 358
-#     cited: 353
+#     checks: 359
+#     cited: 354
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cms_mars_e.main
 
 import rego.v1
@@ -786,6 +789,14 @@ _report := {
 	"standard": "Minimum Acceptable Risk Standards for Exchanges, Version 2.0 (2015-11-10) — Volume III control catalog",
 	"source": source,
 	"status": "superseded by ARC-AMPE v1.0 (compliance date 2026-03-04)",
+	"superseded_by": {
+		"standard": "CMS Acceptable Risk Controls for ACA, Medicaid, and Partner Entities (ARC-AMPE)",
+		"version": "1.0",
+		"released": "2025-03-04",
+		"compliance_date": "2026-03-04",
+		"modelled": false,
+		"note": "ARC-AMPE is not modelled in this library; this report is no evidence of ARC-AMPE compliance.",
+	},
 	"compliant": compliant,
 	"standard_total": 352, # control and enhancement tables in Volume III (Table 1 .. Table 352)
 	"total_controls": count(control_rows),

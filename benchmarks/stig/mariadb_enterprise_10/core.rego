@@ -10,10 +10,10 @@
 #     cited: 107
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.mariadb_enterprise_10.core
 
 # DISA STIG — MariaDB Enterprise 10.x Security Technical Implementation Guide

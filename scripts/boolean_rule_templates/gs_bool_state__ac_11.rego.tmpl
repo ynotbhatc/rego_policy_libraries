@@ -1,0 +1,17 @@
+# Variant gs_bool_state__ac_11: first registered from golden/rhel_9/ac_11.rego (root rule _gs_bool_state).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.gs_bool_state__ac_11
+
+import rego.v1
+
+_gs_bool_state(v, want) := _state(v == want) if is_boolean(v)
+
+_gs_bool_state(v, want) := _state((lower(trim_space(v)) == "true") == want) if {
+	is_string(v)
+	lower(trim_space(v)) in {"true", "false"}
+} else := "invalid" if not is_boolean(v)
+
+_state(true) := "met"
+
+_state(false) := "unmet"

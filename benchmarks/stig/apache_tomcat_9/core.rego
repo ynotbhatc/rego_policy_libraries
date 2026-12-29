@@ -10,10 +10,10 @@
 #     cited: 79
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.apache_tomcat_9.core
 
 # DISA STIG — Apache Tomcat Application Server 9 Security Technical Implementation Guide

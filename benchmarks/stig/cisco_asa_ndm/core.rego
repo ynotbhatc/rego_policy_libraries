@@ -10,10 +10,10 @@
 #     cited: 47
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.cisco_asa_ndm.core
 
 # DISA STIG — Cisco ASA NDM Security Technical Implementation Guide

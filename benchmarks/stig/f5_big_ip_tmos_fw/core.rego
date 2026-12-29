@@ -10,10 +10,10 @@
 #     cited: 14
 #     density: sized
 #     basis: size
-#     tested: false
+#     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.f5_big_ip_tmos_fw.core
 
 # DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide

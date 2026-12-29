@@ -31,7 +31,8 @@ What is stamped (custom.coverage):
              orchestrator   0 checks and the file only aggregates section modules (<name>_main / _complete)
              unrecognised   0 checks in a shape the counter does not read: a work item for the counter
   basis      declared-total | size | role
-  tested     a test file exists for the package
+  tested     a test is named for the package or reads one of its rules: the rule of COVERAGE.md, from the
+             same function (scripts/coverage_report.py, tested_packages)
   guard      where fail-closed is enforced for this module, measured by evaluating the whole tree on empty input:
              self          the module's own report is not compliant (or it emits violations) on empty input
              orchestrator  the module is silent on empty input, but an orchestrator in its tree that references
@@ -52,6 +53,7 @@ import argparse, collections, json, os, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
+from coverage_report import tested_packages, tree_files  # noqa: E402
 from rego_ast import parse_tree, checks, items, tables, package, rule_name, constants, declared_number  # noqa: E402
 
 ORCH = re.compile(r"(_main|_complete|_simplified)\.rego$")
@@ -148,10 +150,10 @@ def empty_input_state(root=ROOT):
     import json, subprocess, tempfile
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         f.write("{}"); empty = f.name
-    trees = [d for d in ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk") if (root / d).is_dir()]
+    trees = [d for d in ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden") if (root / d).is_dir()]
     cmd = [os.environ.get("OPA", "opa"), "eval", "-f", "json", "--ignore", ".github", "--ignore", "converters", "--ignore", "tests", "-i", empty, "data"]
     for d in trees:
-        cmd += ["-d", str(root / d)]
+        cmd += ["-d", f"golden:{root / d}" if d == "golden" else str(root / d)]
     out = subprocess.run(cmd, capture_output=True, text=True)
     if out.returncode != 0:
         raise SystemExit("opa eval on empty input failed:\n" + out.stderr[:500])
@@ -183,23 +185,9 @@ def empty_input_state(root=ROOT):
     return record, state
 
 
-def tested_packages():
-    out = set()
-    for f in ROOT.rglob("*.rego"):
-        rel = f.relative_to(ROOT).as_posix()
-        if re.search(r"(^|/)(test_|.*_test\.rego$)", rel) or "/tests/" in rel:
-            m = re.search(r"^package\s+([\w.]+)", f.read_text(errors="ignore"), re.M)
-            if m:
-                # a test tree kept out of the policy namespace (`pci_dss_tests.x_test` tests `pci_dss.x`), so that
-                # evaluating `data.pci_dss` does not also run the tests
-                p = re.sub(r"^(\w+)_tests\.", r"\1.", m.group(1))
-                out.add(p); out.add(re.sub(r"(_test|\.test|\.tests?)$", "", p)); out.add(p.rsplit(".", 1)[0])
-    return out
-
-
 def scan(root=ROOT):
     asts = parse_tree(root)
-    tested = tested_packages()
+    tested = tested_packages(*tree_files(root), root=root)
     ver = version()
     record, state = empty_input_state(root)
     rows = {}
@@ -426,7 +414,7 @@ def report(rows, out_path):
           "Measured by evaluating the whole tree on empty input. `self`: the module's own report is not compliant on empty input. `orchestrator`: the module is silent on empty input, but an orchestrator in its tree that references it is fail-closed, so the gap is caught one level up (by design for sectioned benchmarks). `none`: silent on empty input and nothing above it catches that — **these are fail-open**, the work queue for the library's fail-closed rule.", "",
           f"### Fail-open modules, no guard ({len(none)})", ""] + [f"- `{rel}`" for rel in none]
     untested = [rel for rel, r in rows.items() if not r["tested"] and r["checks"] > 0]
-    L += ["", f"## Modules with checks but no test file ({len(untested)})", "", "Work queue, same as COVERAGE.md.", ""]
+    L += ["", f"## Modules with checks but no test ({len(untested)})", "", "Work queue, same rule as COVERAGE.md.", ""]
     L += [f"- `{rel}`" for rel in sorted(untested)]
     nometa = [rel for rel, r in rows.items() if not r["_has_meta"]]
     L += ["", f"## Modules without a METADATA block ({len(nometa)}) — not stamped", ""] + [f"- `{rel}`" for rel in sorted(nometa)]

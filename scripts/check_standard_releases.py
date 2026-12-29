@@ -69,7 +69,7 @@ METHODS = {
     "page_regex": ["url", "pattern"], "manual": [], "none": [],
 }
 FAMILY_METHODS = {"cis_monthly": ["url", "checked_against"], "disa_compilation": ["checked_against"]}
-POLICY_TREES = ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk")
+POLICY_TREES = ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden")
 
 
 def load_registry(path: Path) -> dict:
@@ -121,7 +121,7 @@ def bare(v: str) -> str:
 
 
 DOC = ROOT / "docs" / "FRAMEWORKS.md"
-DOC_PATH = re.compile(r"`((?:benchmarks|frameworks|governance|enforcement|threat_detection|crosswalk)/[^`\s]*)`")
+DOC_PATH = re.compile(r"`((?:benchmarks|frameworks|governance|enforcement|threat_detection|crosswalk|golden)/[^`\s]*)`")
 DOC_VERSION = re.compile(r"(?<![\w.])(v\d+(?:\.\d+)+|V\d+R\d+)\b")
 # "352 recommendations", "112 requirements", "197 controls". Not the tail of another token ("800-53 controls",
 # "Rev 2 requirements").

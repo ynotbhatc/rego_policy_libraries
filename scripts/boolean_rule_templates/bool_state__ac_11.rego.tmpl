@@ -1,0 +1,14 @@
+# Variant bool_state__ac_11: first registered from golden/rhel_9/ac_11.rego (root rule _bool_state).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.bool_state__ac_11
+
+import rego.v1
+
+_bool_state(v, want) := _state(v == want) if is_boolean(v)
+
+_bool_state(v, _) := "invalid" if not is_boolean(v)
+
+_state(true) := "met"
+
+_state(false) := "unmet"

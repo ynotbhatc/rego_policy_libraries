@@ -3763,7 +3763,7 @@
      },
      {
       "id": "nist_sp_800_171-NIST-SP-800-171-03.05.03",
-      "title": "MFA must be used for local and network access to privileged accounts and network access to non-privileged accounts",
+      "title": "fact check failed — Implement multi-factor authentication for access to privileged and non-privileged accounts, local access and network access alike",
       "props": [
        {
         "name": "label",
@@ -3789,7 +3789,7 @@
        {
         "id": "nist_sp_800_171-NIST-SP-800-171-03.05.03_stmt",
         "name": "statement",
-        "prose": "MFA must be used for local and network access to privileged accounts and network access to non-privileged accounts"
+        "prose": "fact check failed — Implement multi-factor authentication for access to privileged and non-privileged accounts, local access and network access alike"
        }
       ],
       "class": "compliance"
@@ -4390,7 +4390,7 @@
      },
      {
       "id": "nist_sp_800_171-nist.sp800_171.identification_authentication-15",
-      "title": "rev2 3.5.5 identifier management",
+      "title": "rev2 3.5.3 multifactor authentication",
       "props": [
        {
         "name": "label",
@@ -4415,6 +4415,39 @@
       "parts": [
        {
         "id": "nist_sp_800_171-nist.sp800_171.identification_authentication-15_stmt",
+        "name": "statement",
+        "prose": "rev2 3.5.3 multifactor authentication"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "nist_sp_800_171-nist.sp800_171.identification_authentication-16",
+      "title": "rev2 3.5.5 identifier management",
+      "props": [
+       {
+        "name": "label",
+        "value": "nist.sp800_171.identification_authentication#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nist.sp800_171.identification_authentication#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nist.sp800_171.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#21b6f09d-b611-5249-b9ca-4d8ef8950593",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nist_sp_800_171-nist.sp800_171.identification_authentication-16_stmt",
         "name": "statement",
         "prose": "rev2 3.5.5 identifier management"
        }
@@ -7021,39 +7054,6 @@
         "id": "nist_sp_800_171-3.5.5_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body."
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "nist_sp_800_171-SR-03.05.03",
-      "title": "local access to non-privileged accounts",
-      "props": [
-       {
-        "name": "label",
-        "value": "SR-03.05.03"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SR-03.05.03"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "nist_800_171.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#63d7cdb2-3ffc-5c28-8775-3b897ca052e0",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "nist_sp_800_171-SR-03.05.03_stmt",
-        "name": "statement",
-        "prose": "local access to non-privileged accounts"
        }
       ],
       "class": "compliance"

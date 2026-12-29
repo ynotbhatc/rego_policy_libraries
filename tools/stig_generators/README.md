@@ -25,9 +25,12 @@ content — tooling that regenerates it from DISA's own XCCDF data.
 4. Run `python3 tools/stig_generators/control_results.py`: the generators write each aggregator without the
    per-control results block (`control_results`, `control_result_counts`), and `make check-generated` fails until
    it is stamped back. It also writes `tests/test_control_results.rego` in each module.
-5. `opa test benchmarks/stig/` must be green (green-fixture tests regenerate
+5. Run `OPA=<opa> python3 tools/stig_generators/main_tests.py`: tests for the `.main` and framework-key entry
+   points (`tests/test_generated_main.rego`, `tests/test_generated_key_main.rego`): empty input, the green fixture,
+   and one removed fact with the rule ids it opens. `--check` reports stale files.
+6. `opa test benchmarks/stig/` must be green (green-fixture tests regenerate
    with the modules).
-6. **Spot-check semantics, not just IDs**: diff titles for rules whose logic
+7. **Spot-check semantics, not just IDs**: diff titles for rules whose logic
    you didn't change — the ID gate cannot catch a rule whose meaning moved.
    This caught three rounds of drift during the 2026-09-03 build.
 

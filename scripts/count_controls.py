@@ -120,6 +120,7 @@ if "--check-readme" in sys.argv:
         "Governance": under("governance"),
         "Crosswalks": under("crosswalk"),
         "Threat Detection": under("threat_detection"),
+        "Golden benchmark": under("golden"),
     }
     for label, actual in rows.items():
         expect(f"What's-in-the-box row {label!r}", quote(r"\| \*\*" + re.escape(label) + r"\*\* \| ([0-9,]+) \|", f"the {label!r} row"), actual)

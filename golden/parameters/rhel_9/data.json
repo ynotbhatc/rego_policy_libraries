@@ -1,0 +1,1461 @@
+{
+ "faillock_deny": {
+  "controls": [
+   "AC-7"
+  ],
+  "kind": "at_most",
+  "default": 3,
+  "floor": 1,
+  "unit": "failed logons",
+  "description": "Consecutive failed logons before pam_faillock locks the account.",
+  "stig": {
+   "ids": [
+    "RHEL-09-411075"
+   ],
+   "value": 3
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.1.1"
+   ],
+   "value": 5
+  },
+  "stricter": "stig",
+  "why": "Fewer guesses before the lock is stricter. 0 turns the lock off, so the lowest value is 1."
+ },
+ "faillock_root_unlock_time": {
+  "controls": [
+   "AC-7"
+  ],
+  "kind": "at_least",
+  "default": 60,
+  "floor": 1,
+  "unit": "seconds",
+  "description": "Lowest root_unlock_time accepted when the option is set. When it is not set, root follows unlock_time.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.1.3"
+   ],
+   "value": 60
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value; the STIG asks that root is locked and does not limit a separate root timer."
+ },
+ "faillock_fail_interval": {
+  "controls": [
+   "AC-7"
+  ],
+  "kind": "at_most",
+  "default": 900,
+  "floor": 1,
+  "unit": "seconds",
+  "description": "Longest interval over which pam_faillock counts failed logons.",
+  "stig": {
+   "ids": [
+    "RHEL-09-411085"
+   ],
+   "value": 900
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value. The rule sets 900 as the longest interval; 0 would count nothing, so the lowest value is 1."
+ },
+ "faillock_unlock_time": {
+  "controls": [
+   "AC-7"
+  ],
+  "kind": "zero_or_at_least",
+  "default": 0,
+  "floor": 0,
+  "unit": "seconds",
+  "description": "How long a locked account stays locked. 0 means until an administrator unlocks it.",
+  "stig": {
+   "ids": [
+    "RHEL-09-411090"
+   ],
+   "value": 0
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.1.2"
+   ],
+   "value": 900
+  },
+  "stricter": "stig",
+  "why": "CIS accepts 0 or at least 900 seconds; the STIG accepts only 0. An account that never unlocks by itself is stricter than one that does."
+ },
+ "sshd_max_auth_tries": {
+  "controls": [
+   "AC-7"
+  ],
+  "kind": "at_most",
+  "default": 4,
+  "floor": 1,
+  "unit": "attempts",
+  "description": "Authentication attempts sshd allows on one connection.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.1.17"
+   ],
+   "value": 4
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value. 0 would refuse every logon, so the lowest value is 1."
+ },
+ "banner_text": {
+  "controls": [
+   "AC-8"
+  ],
+  "kind": "text",
+  "default": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.",
+  "unit": "text",
+  "description": "The notice shown before logon.",
+  "stig": {
+   "ids": [
+    "RHEL-09-211020",
+    "RHEL-09-271011"
+   ],
+   "value": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "Only the STIG prescribes a text. It speaks for the United States Government: an organisation that is not under the STIG must replace it with the notice it approved."
+ },
+ "sshd_banner_files": {
+  "controls": [
+   "AC-8"
+  ],
+  "kind": "allowed",
+  "default": [
+   "/etc/issue",
+   "/etc/issue.net"
+  ],
+  "unit": "paths",
+  "description": "The files the sshd Banner keyword may name.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "equal",
+  "why": "Both benchmarks accept any file with a suitable text. The golden check accepts the two files whose content AC-8.02 and AC-8.03 judge, so the notice sshd shows is one that was checked."
+ },
+ "desktop_idle_delay": {
+  "controls": [
+   "AC-11"
+  ],
+  "kind": "at_most",
+  "default": 600,
+  "floor": 1,
+  "unit": "seconds",
+  "description": "Idle time before the desktop locks.",
+  "stig": {
+   "ids": [
+    "RHEL-09-271065"
+   ],
+   "value": 600
+  },
+  "cis": {
+   "ids": [
+    "1.8.3"
+   ],
+   "value": 900
+  },
+  "stricter": "stig",
+  "why": "A shorter unattended time is stricter. 0 turns idle detection off, so the lowest value is 1."
+ },
+ "desktop_lock_delay": {
+  "controls": [
+   "AC-11"
+  ],
+  "kind": "at_most",
+  "default": 5,
+  "floor": 0,
+  "unit": "seconds",
+  "description": "Time between the screen saver and the lock.",
+  "stig": {
+   "ids": [
+    "RHEL-09-271075"
+   ],
+   "value": 5
+  },
+  "cis": {
+   "ids": [
+    "1.8.3"
+   ],
+   "value": 5
+  },
+  "stricter": "equal",
+  "why": "Both ask for at most 5 seconds. 0 locks at once and is allowed."
+ },
+ "shell_timeout": {
+  "controls": [
+   "AC-11"
+  ],
+  "kind": "at_most",
+  "default": 600,
+  "floor": 1,
+  "unit": "seconds",
+  "description": "Idle time before a shell ends (TMOUT).",
+  "stig": {
+   "ids": [
+    "RHEL-09-412035"
+   ],
+   "value": 600
+  },
+  "cis": {
+   "ids": [
+    "5.4.3.2"
+   ],
+   "value": 900
+  },
+  "stricter": "stig",
+  "why": "A shorter idle time is stricter. 0 turns the timeout off, so the lowest value is 1."
+ },
+ "sshd_client_alive_count_max": {
+  "controls": [
+   "AC-12"
+  ],
+  "kind": "at_most",
+  "default": 1,
+  "floor": 1,
+  "unit": "messages",
+  "description": "Unanswered messages before sshd ends a session.",
+  "stig": {
+   "ids": [
+    "RHEL-09-255095"
+   ],
+   "value": 1
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "CIS 5.1.10 asks only for a value above 0. 0 turns the check off, so the lowest value is 1."
+ },
+ "sshd_client_alive_interval": {
+  "controls": [
+   "AC-12"
+  ],
+  "kind": "at_most",
+  "default": 600,
+  "floor": 1,
+  "unit": "seconds",
+  "description": "Silence before sshd asks the client for an answer.",
+  "stig": {
+   "ids": [
+    "RHEL-09-255100"
+   ],
+   "value": 600
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "CIS 5.1.10 asks only for a value above 0. 0 turns the check off, so the lowest value is 1."
+ },
+ "sshd_log_level": {
+  "controls": [
+   "AC-17"
+  ],
+  "kind": "allowed",
+  "default": [
+   "VERBOSE"
+  ],
+  "unit": "sshd LogLevel",
+  "description": "Log levels sshd may run at.",
+  "stig": {
+   "ids": [
+    "RHEL-09-255030"
+   ],
+   "value": [
+    "VERBOSE"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "5.1.16"
+   ],
+   "value": [
+    "INFO",
+    "VERBOSE"
+   ]
+  },
+  "stricter": "stig",
+  "why": "CIS accepts INFO or VERBOSE. VERBOSE also records the fingerprint of the key a user logged on with."
+ },
+ "ssh_ciphers": {
+  "controls": [
+   "AC-17"
+  ],
+  "kind": "allowed",
+  "default": [
+   "aes256-gcm@openssh.com",
+   "aes256-ctr",
+   "aes128-gcm@openssh.com",
+   "aes128-ctr"
+  ],
+  "unit": "OpenSSH cipher names",
+  "description": "Ciphers the SSH client and server may offer.",
+  "stig": {
+   "ids": [
+    "RHEL-09-255064",
+    "RHEL-09-255065"
+   ],
+   "value": [
+    "aes256-gcm@openssh.com",
+    "aes256-ctr",
+    "aes128-gcm@openssh.com",
+    "aes128-ctr"
+   ]
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "The STIG lists what is allowed; CIS 5.1.5 lists weak ciphers to leave out, none of which is on the STIG's list. A list of what is allowed is stricter."
+ },
+ "ssh_macs": {
+  "controls": [
+   "AC-17"
+  ],
+  "kind": "allowed",
+  "default": [
+   "hmac-sha2-256-etm@openssh.com",
+   "hmac-sha2-512-etm@openssh.com",
+   "hmac-sha2-256",
+   "hmac-sha2-512"
+  ],
+  "unit": "OpenSSH MAC names",
+  "description": "Message authentication codes the SSH client and server may offer.",
+  "stig": {
+   "ids": [
+    "RHEL-09-255070",
+    "RHEL-09-255075"
+   ],
+   "value": [
+    "hmac-sha2-256-etm@openssh.com",
+    "hmac-sha2-512-etm@openssh.com",
+    "hmac-sha2-256",
+    "hmac-sha2-512"
+   ]
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "The STIG lists what is allowed; CIS 5.1.7 lists weak codes to leave out, none of which is on the STIG's list. A list of what is allowed is stricter."
+ },
+ "ssh_kex_denied": {
+  "controls": [
+   "AC-17"
+  ],
+  "kind": "required",
+  "default": [
+   "diffie-hellman-group1-sha1",
+   "diffie-hellman-group14-sha1",
+   "diffie-hellman-group-exchange-sha1"
+  ],
+  "unit": "OpenSSH key exchange names",
+  "description": "Key exchange methods sshd must not offer.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.1.6"
+   ],
+   "value": [
+    "diffie-hellman-group1-sha1",
+    "diffie-hellman-group14-sha1",
+    "diffie-hellman-group-exchange-sha1"
+   ]
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value. More denied methods is stricter."
+ },
+ "sshd_login_grace_time": {
+  "controls": [
+   "AC-17"
+  ],
+  "kind": "at_most",
+  "default": 60,
+  "floor": 1,
+  "unit": "seconds",
+  "description": "Time a client has to authenticate.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.1.15"
+   ],
+   "value": 60
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value. 0 means no limit, so the lowest value is 1."
+ },
+ "sshd_max_startups": {
+  "controls": [
+   "AC-17"
+  ],
+  "kind": "text",
+  "default": "10:30:60",
+  "unit": "start:rate:full",
+  "description": "Largest accepted MaxStartups: connections before sshd starts to refuse, the percentage it refuses, and the limit.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.1.18"
+   ],
+   "value": "10:30:60"
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value. The three numbers have no single order, so any other value is reported as replaced."
+ },
+ "password_max_days": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_most",
+  "default": 180,
+  "floor": 1,
+  "unit": "days",
+  "description": "Longest time a password may be used.",
+  "stig": {
+   "ids": [
+    "RHEL-09-411010",
+    "RHEL-09-411015"
+   ],
+   "value": 180
+  },
+  "cis": {
+   "ids": [
+    "5.4.1.1"
+   ],
+   "value": 365
+  },
+  "stricter": "stig",
+  "why": "A shorter life is stricter. -1 and 0 set no limit, so the lowest value is 1."
+ },
+ "password_min_days": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_least",
+  "default": 1,
+  "floor": 0,
+  "unit": "days",
+  "description": "Shortest time a password must be kept, so that a user cannot cycle through the history at once.",
+  "stig": {
+   "ids": [
+    "RHEL-09-611075",
+    "RHEL-09-611080"
+   ],
+   "value": 1
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "CIS 5.4.1.2 is a manual recommendation and states nothing a fact can decide."
+ },
+ "password_warn_days": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_least",
+  "default": 7,
+  "floor": 0,
+  "unit": "days",
+  "description": "Days of warning before a password expires.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.4.1.3"
+   ],
+   "value": 7
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value."
+ },
+ "password_min_length": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_least",
+  "default": 15,
+  "floor": 1,
+  "unit": "characters",
+  "description": "Shortest password (minlen).",
+  "stig": {
+   "ids": [
+    "RHEL-09-611090"
+   ],
+   "value": 15
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.2.2"
+   ],
+   "value": 14
+  },
+  "stricter": "stig",
+  "why": "A longer password is stricter."
+ },
+ "password_min_changed": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_least",
+  "default": 8,
+  "floor": 0,
+  "unit": "characters",
+  "description": "Characters of a new password that must not be in the old one (difok).",
+  "stig": {
+   "ids": [
+    "RHEL-09-611115"
+   ],
+   "value": 8
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.2.1"
+   ],
+   "value": 2
+  },
+  "stricter": "stig",
+  "why": "More changed characters is stricter."
+ },
+ "password_min_classes": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_least",
+  "default": 4,
+  "floor": 0,
+  "unit": "classes",
+  "description": "Character classes a password must mix (minclass).",
+  "stig": {
+   "ids": [
+    "RHEL-09-611130"
+   ],
+   "value": 4
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "CIS 5.3.3.2.3 is a manual recommendation and states nothing a fact can decide."
+ },
+ "password_class_credit": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_most",
+  "default": -1,
+  "floor": -128,
+  "unit": "credit",
+  "description": "dcredit, lcredit, ocredit and ucredit. A negative value is the number of characters of that class required.",
+  "stig": {
+   "ids": [
+    "RHEL-09-611070",
+    "RHEL-09-611065",
+    "RHEL-09-611100",
+    "RHEL-09-611110"
+   ],
+   "value": 0
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "The STIG rules require one character of each class and set -1, and their check text accepts 0, which requires none. The golden default is the value that carries out the requirement."
+ },
+ "password_max_repeat": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_most",
+  "default": 3,
+  "floor": 1,
+  "unit": "characters",
+  "description": "Longest run of one character (maxrepeat).",
+  "stig": {
+   "ids": [
+    "RHEL-09-611125"
+   ],
+   "value": 3
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.2.4"
+   ],
+   "value": 3
+  },
+  "stricter": "cis",
+  "why": "Both ask for at most 3. The STIG check accepts 0, which turns the test off; CIS does not, so the lowest value is 1."
+ },
+ "password_max_class_repeat": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_most",
+  "default": 4,
+  "floor": 1,
+  "unit": "characters",
+  "description": "Longest run of one character class (maxclassrepeat).",
+  "stig": {
+   "ids": [
+    "RHEL-09-611120"
+   ],
+   "value": 4
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value. 0 turns the test off, so the lowest value is 1."
+ },
+ "password_max_sequence": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_most",
+  "default": 3,
+  "floor": 1,
+  "unit": "characters",
+  "description": "Longest sequence such as abc or 321 (maxsequence).",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.2.5"
+   ],
+   "value": 3
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value. 0 turns the test off, so the lowest value is 1."
+ },
+ "password_retry": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_most",
+  "default": 3,
+  "floor": 1,
+  "unit": "prompts",
+  "description": "Prompts for a new password before the change fails (retry).",
+  "stig": {
+   "ids": [
+    "RHEL-09-611010"
+   ],
+   "value": 3
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value."
+ },
+ "password_history": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_least",
+  "default": 24,
+  "floor": 1,
+  "unit": "passwords",
+  "description": "Old passwords that cannot be used again (remember).",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "5.3.3.3.1"
+   ],
+   "value": 24
+  },
+  "stricter": "cis",
+  "why": "Only CIS states a value."
+ },
+ "password_hash_methods": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "allowed",
+  "default": [
+   "SHA512"
+  ],
+  "unit": "crypt schemes",
+  "description": "Schemes a password may be stored with.",
+  "stig": {
+   "ids": [
+    "RHEL-09-611140",
+    "RHEL-09-671025",
+    "RHEL-09-671015",
+    "RHEL-09-611135"
+   ],
+   "value": [
+    "SHA512"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "5.4.1.4",
+    "5.3.3.4.3"
+   ],
+   "value": [
+    "SHA512",
+    "YESCRYPT"
+   ]
+  },
+  "stricter": "stig",
+  "why": "CIS also accepts yescrypt, which is a strong scheme and not FIPS-approved. The shorter list is stricter. A host that does not have to run in FIPS mode has a good reason to allow YESCRYPT; the report then shows the override."
+ },
+ "password_hash_rounds": {
+  "controls": [
+   "IA-5"
+  ],
+  "kind": "at_least",
+  "default": 100000,
+  "floor": 1000,
+  "unit": "rounds",
+  "description": "Rounds of the password hash.",
+  "stig": {
+   "ids": [
+    "RHEL-09-611050",
+    "RHEL-09-611055"
+   ],
+   "value": 100000
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value."
+ },
+ "audit_config_mode": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "text",
+  "default": "0600",
+  "unit": "octal mode",
+  "description": "Most permissive mode of the audit rule and configuration files.",
+  "stig": {
+   "ids": [
+    "RHEL-09-653110"
+   ],
+   "value": "0600"
+  },
+  "cis": {
+   "ids": [
+    "6.2.4.5"
+   ],
+   "value": "0640"
+  },
+  "stricter": "stig",
+  "why": "CIS lets the group read the files. 0600 lets nobody but the owner read what is audited.",
+  "deviation": "A mode is compared bit by bit by the module, and 0600 grants a subset of what 0640 grants. The kind is text, so the generic comparison does not apply."
+ },
+ "audit_mode_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "chmod",
+   "fchmod",
+   "fchmodat"
+  ],
+  "unit": "system calls",
+  "description": "Calls that change a file's mode.",
+  "stig": {
+   "ids": [
+    "RHEL-09-654015"
+   ],
+   "value": [
+    "chmod",
+    "fchmod",
+    "fchmodat"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.18"
+   ],
+   "value": [
+    "chmod",
+    "fchmod",
+    "fchmodat"
+   ]
+  },
+  "stricter": "equal",
+  "why": "Both name the same calls."
+ },
+ "audit_owner_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "chown",
+   "fchown",
+   "fchownat",
+   "lchown"
+  ],
+  "unit": "system calls",
+  "description": "Calls that change a file's owner.",
+  "stig": {
+   "ids": [
+    "RHEL-09-654020"
+   ],
+   "value": [
+    "chown",
+    "fchown",
+    "fchownat",
+    "lchown"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.19"
+   ],
+   "value": [
+    "chown",
+    "fchown",
+    "fchownat",
+    "lchown"
+   ]
+  },
+  "stricter": "equal",
+  "why": "Both name the same calls."
+ },
+ "audit_attribute_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "setxattr",
+   "fsetxattr",
+   "lsetxattr",
+   "removexattr",
+   "fremovexattr",
+   "lremovexattr"
+  ],
+  "unit": "system calls",
+  "description": "Calls that change extended attributes.",
+  "stig": {
+   "ids": [
+    "RHEL-09-654025"
+   ],
+   "value": [
+    "setxattr",
+    "fsetxattr",
+    "lsetxattr",
+    "removexattr",
+    "fremovexattr",
+    "lremovexattr"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.20"
+   ],
+   "value": [
+    "setxattr",
+    "fsetxattr",
+    "lsetxattr",
+    "removexattr",
+    "fremovexattr",
+    "lremovexattr"
+   ]
+  },
+  "stricter": "equal",
+  "why": "Both name the same calls."
+ },
+ "audit_delete_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "rename",
+   "unlink",
+   "rmdir",
+   "renameat",
+   "unlinkat",
+   "renameat2"
+  ],
+  "unit": "system calls",
+  "description": "Calls that delete or rename a file.",
+  "stig": {
+   "ids": [
+    "RHEL-09-654065"
+   ],
+   "value": [
+    "rename",
+    "unlink",
+    "rmdir",
+    "renameat",
+    "unlinkat"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.24",
+    "6.2.3.25"
+   ],
+   "value": [
+    "unlink",
+    "unlinkat",
+    "rename",
+    "renameat",
+    "renameat2"
+   ]
+  },
+  "stricter": "union",
+  "why": "The STIG adds rmdir and CIS adds renameat2; the golden list is both."
+ },
+ "audit_access_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "truncate",
+   "ftruncate",
+   "creat",
+   "open",
+   "openat",
+   "open_by_handle_at"
+  ],
+  "unit": "system calls",
+  "description": "Calls whose refusal (EPERM, EACCES) is audited.",
+  "stig": {
+   "ids": [
+    "RHEL-09-654070"
+   ],
+   "value": [
+    "truncate",
+    "ftruncate",
+    "creat",
+    "open",
+    "openat",
+    "open_by_handle_at"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.11"
+   ],
+   "value": [
+    "creat",
+    "open",
+    "openat",
+    "truncate",
+    "ftruncate"
+   ]
+  },
+  "stricter": "union",
+  "why": "The STIG adds open_by_handle_at."
+ },
+ "audit_module_unload_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "delete_module"
+  ],
+  "unit": "system calls",
+  "description": "Calls that remove a kernel module.",
+  "stig": {
+   "ids": [
+    "RHEL-09-654075"
+   ],
+   "value": [
+    "delete_module"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.33"
+   ],
+   "value": [
+    "delete_module"
+   ]
+  },
+  "stricter": "equal",
+  "why": "Both name the same call."
+ },
+ "audit_module_load_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "init_module",
+   "finit_module"
+  ],
+  "unit": "system calls",
+  "description": "Calls that load a kernel module.",
+  "stig": {
+   "ids": [
+    "RHEL-09-654080"
+   ],
+   "value": [
+    "init_module",
+    "finit_module"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.32"
+   ],
+   "value": [
+    "init_module",
+    "finit_module"
+   ]
+  },
+  "stricter": "equal",
+  "why": "Both name the same calls."
+ },
+ "audit_time_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "adjtimex",
+   "settimeofday",
+   "clock_settime"
+  ],
+  "unit": "system calls",
+  "description": "Calls that set the clock.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.4"
+   ],
+   "value": [
+    "adjtimex",
+    "settimeofday",
+    "clock_settime"
+   ]
+  },
+  "stricter": "cis",
+  "why": "Only CIS asks for these."
+ },
+ "audit_hostname_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "sethostname",
+   "setdomainname"
+  ],
+  "unit": "system calls",
+  "description": "Calls that set the host or domain name.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.5"
+   ],
+   "value": [
+    "sethostname",
+    "setdomainname"
+   ]
+  },
+  "stricter": "cis",
+  "why": "Only CIS asks for these."
+ },
+ "audit_mount_syscalls": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "required",
+  "default": [
+   "mount"
+  ],
+  "unit": "system calls",
+  "description": "Calls that mount a file system.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "6.2.3.21"
+   ],
+   "value": [
+    "mount"
+   ]
+  },
+  "stricter": "cis",
+  "why": "Only CIS asks for the call; the STIG audits the mount program (AU-12, use of mount)."
+ },
+ "disabled_kernel_modules": {
+  "controls": [
+   "CM-7"
+  ],
+  "kind": "required",
+  "default": [
+   "atm",
+   "can",
+   "firewire-core",
+   "sctp",
+   "tipc",
+   "cramfs",
+   "usb-storage",
+   "bluetooth",
+   "dccp",
+   "rds",
+   "freevxfs",
+   "hfs",
+   "hfsplus",
+   "jffs2",
+   "overlay",
+   "squashfs",
+   "udf"
+  ],
+  "unit": "module names",
+  "description": "Kernel modules that must not be loadable.",
+  "stig": {
+   "ids": [
+    "RHEL-09-213045",
+    "RHEL-09-213050",
+    "RHEL-09-213055",
+    "RHEL-09-213060",
+    "RHEL-09-213065",
+    "RHEL-09-231195",
+    "RHEL-09-291010",
+    "RHEL-09-291035"
+   ],
+   "value": [
+    "atm",
+    "can",
+    "firewire-core",
+    "sctp",
+    "tipc",
+    "cramfs",
+    "usb-storage",
+    "bluetooth"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "1.1.1.1",
+    "1.1.1.2",
+    "1.1.1.3",
+    "1.1.1.4",
+    "1.1.1.5",
+    "1.1.1.6",
+    "1.1.1.7",
+    "1.1.1.8",
+    "1.1.1.9",
+    "1.1.1.10",
+    "3.2.1",
+    "3.2.2",
+    "3.2.3",
+    "3.2.4",
+    "3.2.5",
+    "3.2.6"
+   ],
+   "value": [
+    "atm",
+    "can",
+    "firewire-core",
+    "sctp",
+    "tipc",
+    "cramfs",
+    "usb-storage",
+    "dccp",
+    "rds",
+    "freevxfs",
+    "hfs",
+    "hfsplus",
+    "jffs2",
+    "overlay",
+    "squashfs",
+    "udf"
+   ]
+  },
+  "stricter": "union",
+  "why": "Each benchmark names modules the other does not; the golden list is both. Remove a name when the host's role needs the module (overlay on a container host, usb-storage where removable media is allowed).",
+  "closed": true
+ },
+ "absent_packages": {
+  "controls": [
+   "CM-7"
+  ],
+  "kind": "required",
+  "default": [
+   "sendmail",
+   "nfs-utils",
+   "telnet-server",
+   "vsftpd",
+   "gssproxy",
+   "iprutils",
+   "tuned",
+   "ftp",
+   "openldap-clients",
+   "telnet",
+   "tftp"
+  ],
+  "unit": "package names",
+  "description": "Packages that must not be installed.",
+  "stig": {
+   "ids": [
+    "RHEL-09-215020",
+    "RHEL-09-215025",
+    "RHEL-09-215040",
+    "RHEL-09-215015",
+    "RHEL-09-215045",
+    "RHEL-09-215050",
+    "RHEL-09-215055"
+   ],
+   "value": [
+    "sendmail",
+    "nfs-utils",
+    "telnet-server",
+    "vsftpd",
+    "gssproxy",
+    "iprutils",
+    "tuned"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "2.1.8",
+    "2.1.10",
+    "2.1.15",
+    "2.2.1",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4"
+   ],
+   "value": [
+    "nfs-utils",
+    "telnet-server",
+    "vsftpd",
+    "ftp",
+    "openldap-clients",
+    "telnet",
+    "tftp"
+   ]
+  },
+  "stricter": "union",
+  "why": "Each benchmark names packages the other does not; the golden list is both. CIS accepts nfs-utils, telnet-server and vsftpd when their units are off; the STIG wants the packages gone, which is stricter.",
+  "closed": true
+ },
+ "unused_services": {
+  "controls": [
+   "CM-7"
+  ],
+  "kind": "required",
+  "default": [
+   "autofs",
+   "avahi",
+   "cockpit-ws",
+   "dhcp-server",
+   "bind",
+   "dnsmasq",
+   "samba",
+   "dovecot",
+   "cyrus-imapd",
+   "cups",
+   "rpcbind",
+   "rsync-daemon",
+   "net-snmp",
+   "tftp-server",
+   "squid",
+   "httpd",
+   "nginx",
+   "bluez"
+  ],
+  "unit": "package names",
+  "description": "Server packages that must be absent, or have every unit off.",
+  "stig": {
+   "ids": [],
+   "value": null
+  },
+  "cis": {
+   "ids": [
+    "2.1.1",
+    "2.1.2",
+    "2.1.3",
+    "2.1.4",
+    "2.1.5",
+    "2.1.6",
+    "2.1.7",
+    "2.1.9",
+    "2.1.11",
+    "2.1.12",
+    "2.1.13",
+    "2.1.14",
+    "2.1.16",
+    "2.1.17",
+    "2.1.18",
+    "3.1.3"
+   ],
+   "value": [
+    "autofs",
+    "avahi",
+    "cockpit-ws",
+    "dhcp-server",
+    "bind",
+    "dnsmasq",
+    "samba",
+    "dovecot",
+    "cyrus-imapd",
+    "cups",
+    "rpcbind",
+    "rsync-daemon",
+    "net-snmp",
+    "tftp-server",
+    "squid",
+    "httpd",
+    "nginx",
+    "bluez"
+   ]
+  },
+  "stricter": "cis",
+  "why": "Only CIS names these. Remove a name when it is the host's role (httpd on a web server).",
+  "closed": true
+ },
+ "crypto_policies": {
+  "controls": [
+   "SC-13"
+  ],
+  "kind": "allowed",
+  "default": [
+   "FIPS"
+  ],
+  "unit": "policy names",
+  "description": "System-wide crypto policies a host may use.",
+  "stig": {
+   "ids": [
+    "RHEL-09-215105",
+    "RHEL-09-672020"
+   ],
+   "value": [
+    "FIPS"
+   ]
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "CIS 1.6.1 refuses only LEGACY. CIS 1.6.7 asks for the PQ subpolicy where the host has it, which the STIG does not accept: the two cannot both be met, and the golden default follows the STIG."
+ },
+ "crypto_policy_hashes": {
+  "controls": [
+   "SC-13"
+  ],
+  "kind": "required",
+  "default": [
+   "SHA2-256",
+   "SHA2-384",
+   "SHA2-512",
+   "SHA2-224",
+   "SHA3-256",
+   "SHA3-384",
+   "SHA3-512",
+   "SHAKE-256"
+  ],
+  "unit": "hash names",
+  "description": "Hashes the policy in force must offer.",
+  "stig": {
+   "ids": [
+    "RHEL-09-215105"
+   ],
+   "value": [
+    "SHA2-256",
+    "SHA2-384",
+    "SHA2-512",
+    "SHA2-224",
+    "SHA3-256",
+    "SHA3-384",
+    "SHA3-512",
+    "SHAKE-256"
+   ]
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value. CIS 1.6.2 asks only that SHA-1 is off, which the check tests as well."
+ },
+ "crypto_policy_min_rsa": {
+  "controls": [
+   "SC-13"
+  ],
+  "kind": "at_least",
+  "default": 2048,
+  "floor": 1024,
+  "unit": "bits",
+  "description": "Shortest RSA key the policy in force accepts.",
+  "stig": {
+   "ids": [
+    "RHEL-09-215105"
+   ],
+   "value": 2048
+  },
+  "cis": {
+   "ids": [],
+   "value": null
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value."
+ }
+}

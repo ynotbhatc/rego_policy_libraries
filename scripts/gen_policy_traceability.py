@@ -70,17 +70,6 @@ FAMILY_DIRS = {
 
 # Families whose written policy is not published yet: (family, title, file name, one-line scope).
 PLANNED = [
-    ("AT", "Awareness and Training Policy", "awareness-and-training", "Security and privacy awareness, role-based training and training records."),
-    ("CA", "Assessment, Authorization and Monitoring Policy", "assessment-authorization-and-monitoring", "Control assessments, system interconnections, remediation plans and continuous monitoring."),
-    ("MA", "Maintenance Policy", "maintenance", "Controlled maintenance, maintenance tools and supervised remote and third-party maintenance."),
-    ("MP", "Media Protection Policy", "media-protection", "Media access, marking, storage, transport and sanitisation."),
-    ("PE", "Physical and Environmental Protection Policy", "physical-and-environmental-protection", "Facility access, visitors, monitoring and environmental safeguards."),
-    ("PS", "Personnel Security Policy", "personnel-security", "Position risk, screening, termination and transfer, access agreements and sanctions."),
-    ("PT", "Personally Identifiable Information Processing and Transparency Policy", "pii-processing-and-transparency", "Authority and purpose for processing personal data, consent, notices and data subject requests."),
-    ("RA", "Risk Assessment Policy", "risk-assessment", "Security categorisation, risk assessment, vulnerability monitoring and scanning."),
-    ("SA", "System and Services Acquisition Policy", "system-and-services-acquisition", "Acquisition, system development life cycle, developer testing and external services."),
-    ("SC", "System and Communications Protection Policy", "system-and-communications-protection", "Boundary protection, transmission and storage protection, cryptography and network segmentation."),
-    ("SR", "Supply Chain Risk Management Policy", "supply-chain-risk-management", "Supply chain risk plan, supplier assessment, provenance and component authenticity."),
 ]
 
 BEGIN_CTRL, END_CTRL = "<!-- BEGIN GENERATED DOCUMENT CONTROL: do not edit; run make policy-documents -->", "<!-- END GENERATED DOCUMENT CONTROL -->"

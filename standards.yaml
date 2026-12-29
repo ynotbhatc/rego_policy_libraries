@@ -444,7 +444,7 @@ frameworks:
       - {standard: NIST Cybersecurity Framework, version: "2.0", publisher: NIST, literal: "NIST Cybersecurity Framework 2.0", check: {method: page_regex, url: "https://www.nist.gov/cyberframework", pattern: '(?:CSF|Cybersecurity Framework) ?(\d\.\d)'}}
   nist_ai_rmf:
     standards:
-      - {standard: NIST AI Risk Management Framework (AI 100-1), version: "1.0", publisher: NIST, literal: "NIST AI RMF 1.0", check: {method: manual, url: "https://www.nist.gov/itl/ai-risk-management-framework"}}
+      - {standard: NIST AI Risk Management Framework (AI 100-1), version: "1.0", publisher: NIST, literal: "NIST AI RMF 1.0", check: {method: manual, url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "1.0 is the final version. Watch the draft successor: NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0 on 2026-12-09, comments until 2027-02-08 (page read 2026-12-29). Nothing here follows the draft; review when it is final"}}
   nist_ai_600_1:
     standards:
       - {standard: NIST AI 600-1 Generative AI Profile, version: "1.0", publisher: NIST, literal: "AI RMF 1.0", check: {method: manual, url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "AI 600-1 has no revision number; the literal pins the AI RMF version it profiles"}}
@@ -465,7 +465,7 @@ frameworks:
       - {standard: NIST SP 800-82, version: Revision 3, publisher: NIST, literal: "NIST Special Publication 800-82 Revision 3", check: {method: manual, url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"}}
   nist_ssdf:
     standards:
-      - {standard: NIST SP 800-218 SSDF, version: v1.1, publisher: NIST, literal: "SP 800-218 v1.1", check: {method: oscal_catalog, implemented: "1.0.0", url: "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json", note: "implemented = catalog file version reviewed; SP 800-218 r1 (v1.2) drafts watched by hand"}}
+      - {standard: NIST SP 800-218 SSDF, version: v1.1, publisher: NIST, literal: "SP 800-218 v1.1", check: {method: oscal_catalog, implemented: "1.0.0", url: "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json", note: "implemented = catalog file version reviewed; SP 800-218 Rev. 1 (SSDF v1.2) is an initial public draft of 2025-12-17, still not final 2026-12-29; watched by hand"}}
   ami:
     standards:
       - {standard: NIST IR 7628 Guidelines for Smart Grid Cybersecurity, version: Rev 1, publisher: NIST, literal: "NIST IR 7628 Rev 1", check: {method: manual, url: "https://csrc.nist.gov/pubs/ir/7628/r1/final"}}
@@ -501,7 +501,7 @@ frameworks:
       - {standard: NSA/CISA Kubernetes Hardening Guidance, version: v1.2, publisher: NSA / CISA, literal: "Kubernetes Hardening Guidance v1.2", check: {method: manual, url: "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"}}
   cjis:
     standards:
-      - {standard: FBI CJIS Security Policy, version: unknown, publisher: FBI CJIS Division, check: {method: manual, url: "https://le.fbi.gov/cjis-division/cjis-security-policy-resource-center", note: "module states no CJIS Security Policy version; le.fbi.gov blocks scripted fetches (403)"}}
+      - {standard: FBI CJIS Security Policy, version: v6.1, publisher: FBI CJIS Division, literal: "CJIS Security Policy v6.1", check: {method: manual, url: "https://le.fbi.gov/cjis-division/cjis-security-policy-resource-center", note: "v6.1 is dated 2026-06-25. le.fbi.gov blocks scripted fetches (403): the text was read 2026-12-29 from a third-party copy (sha256 baad5cd7f060cc29d70f48191fc0ee65237e23cf7d23c6bd62b0c57d7d089886) and its v6.1 changes compared with California DOJ bulletin 2026-ISRS-001, not with the FBI file"}}
   cmmc:
     standards:
       - {standard: CMMC 2.0 (32 CFR Part 170), version: current, publisher: DoD CIO, literal: "32 CFR Part 170", check: {method: ecfr, title: 32, parts: [170], checked_through: "2024-12-16"}}
@@ -516,7 +516,7 @@ frameworks:
       - {standard: Executive Order 14028, version: "2021", publisher: The White House, literal: "Executive Order 14028 (May 12, 2021)", check: {method: manual, url: "https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity"}}
   irs_1075:
     standards:
-      - {standard: IRS Publication 1075, version: Rev. 11-2021, publisher: IRS, literal: "IRS Publication 1075 (Rev. 11-2021)", check: {method: page_regex, url: "https://www.irs.gov/pub/irs-pdf/p1075.pdf", pattern: 'Rev\. (\d{1,2}-\d{4})', note: "flags any revision string other than the one implemented", known: ["11-2021"]}}
+      - {standard: IRS Publication 1075, version: Rev. 11-2021, publisher: IRS, literal: "IRS Publication 1075 (Rev. 11-2021)", check: {method: page_regex, url: "https://www.irs.gov/pub/irs-pdf/p1075.pdf", pattern: 'Rev\. (\d{1,2}-\d{4})', note: "flags any revision string other than the one implemented. A draft Rev. 12-2026 is posted at https://www.irs.gov/pub/irs-dft/p1075--dft.pdf, marked not for filing (read 2026-12-29); not modelled", known: ["11-2021"]}}
   nispom_32cfr117:
     standards:
       - {standard: 32 CFR Part 117 (NISPOM), version: current, publisher: DoD, literal: "32 CFR Part 117 (NISPOM)", check: {method: ecfr, title: 32, parts: [117], checked_through: "2021-08-19"}}
@@ -545,7 +545,7 @@ frameworks:
       - {standard: 45 CFR 155.260, version: current, publisher: HHS CMS, literal: "45 CFR 155.260", check: {method: ecfr, title: 45, parts: [155], checked_through: "2026-09-23", note: "part 155 changes often; a hit needs a look at §155.260 only"}}
   cms_mars_e:
     standards:
-      - {standard: CMS MARS-E, version: "2.0", publisher: HHS CMS, literal: "CMS MARS-E 2.0", check: {method: manual, url: "https://www.cms.gov/marketplace/resources/regulations-guidance", note: "superseded upstream by ARC-AMPE; kept for legacy assessments"}}
+      - {standard: CMS MARS-E, version: "2.0", publisher: HHS CMS, literal: "CMS MARS-E 2.0", check: {method: manual, url: "https://www.cms.gov/marketplace/resources/regulations-guidance", note: "superseded: CMS ARC-AMPE (Acceptable Risk Controls for ACA, Medicaid, and Partner Entities) Version 1.0, released 2025-03-04, compliance date 2026-03-04; Volume I is at 1.02 and says it supersedes and replaces MARS-E upon publication (read 2026-12-29). MARS-E 2.2 came between. ARC-AMPE is not modelled (issue #435); this key is kept for legacy assessments"}}
   hipaa:
     standards:
       - {standard: HIPAA Security, Privacy and Breach Notification Rules (45 CFR Part 164), version: current, publisher: HHS OCR, literal: "45 CFR 164", check: {method: ecfr, title: 45, parts: [160, 162, 164], checked_through: "2026-11-19", note: "Part 162 2025-02-11/2025-04-14/2025-08-21 NCPDP F6 rule (89 FR 100763, 90 FR 9289, 90 FR 40746) reviewed 2026-11-21: hipaa.part162 already carries the August 14, 2027 / April 14, 2028 dates; 2026-05-26 subpart T (claims attachments, compliance 2028-05-26) not yet in hipaa.part162. Part 160 2026-03-24/2026-05-26 amendment (91 FR 14350, claims attachments; 160.103 Transaction (10) only) reviewed 2026-11-21, nothing hipaa.part160 evaluates. Part 164 2026-11-19 amendment reviewed 2026-11-21: Privacy Rule final rule 91 FR 74848 (FR doc 2026-23429), Subpart E only (164.501-.525, .532), Subpart C untouched; effective 2027-01-19, compliance 2027-07-19; hipaa.privacy_rule regeneration due before 2027-07-19 (see STANDARDS_UPDATE_REGISTRY.md)"}}
@@ -604,7 +604,7 @@ frameworks:
       - {standard: COBIT, version: "2019", publisher: ISACA, literal: "COBIT 2019", check: {method: page_regex, url: "https://www.isaca.org/resources/cobit", pattern: 'COBIT(?:®)? ?(\d{1,4})\b', known: ["2019", "19", "5", "7"], note: "COBIT 7 (2026-11-19) blocked by vendor: paid commercial licence for software use; not planned (#194)"}}
   hitrust:
     standards:
-      - {standard: HITRUST CSF, version: v11.3.0, publisher: HITRUST Alliance, literal: "HITRUST CSF v11.3.0 (2024-04-16; decommissioned by HAA 2026-007)", check: {method: page_regex, url: "https://hitrustalliance.net/advisories", pattern: 'CSF (?:[Vv]ersion |v)(1\d\.\d+(?:\.\d+)?)', note: "v11.0-11.3 decommissioned (HAA 2026-007; new r2 objects from 2026-12-23 must use v11.4+); upstream v11.9.0; rebuild needs HITRUST's written consent (licence excludes security vendors)"}}
+      - {standard: "HITRUST CSF (reference only: the module does not assess the CSF)", version: v11.3.0, publisher: HITRUST Alliance, literal: "HITRUST CSF v11.3.0 (2024-04-16; decommissioned by HAA 2026-007)", check: {method: page_regex, url: "https://hitrustalliance.net/advisories", pattern: 'CSF (?:[Vv]ersion |v)(1\d\.\d+(?:\.\d+)?)', note: "v11.0-11.3 decommissioned (HAA 2026-007; new r2 objects from 2026-12-23 must use v11.4+); upstream v11.9.0; rebuild needs HITRUST's written consent (licence excludes security vendors)"}}
   tisax:
     standards:
       - {standard: VDA ISA (TISAX), version: ISA2027.1, publisher: ENX / VDA, literal: "VDA ISA2027.1 (English workbook 2026-09-30)", check: {method: page_regex, url: "https://portal.enx.com/en-US/TISAX/downloads/", pattern: 'ISA ?(20\d\d(?:\.\d)?|6\.\d\.\d)', note: "ISA2027.1 (EN 2026-09-30), applies to orders from 2027-01-01; rebuilt 2026-11-22 on catalogue control numbers, checks in our own words (CC BY-ND 4.0 + ENX grant, not approved by ENX); next: ISA2028 (summer 2027)"}}
@@ -686,7 +686,7 @@ frameworks:
       - {standard: NCSC Cyber Assessment Framework, version: "4.0", publisher: UK NCSC, literal: "NCSC Cyber Assessment Framework 4.0", check: {method: page_regex, url: "https://www.ncsc.gov.uk/collection/cyber-assessment-framework", pattern: 'CAF (?:v|version )?(\d\.\d)'}}
   cyber_essentials:
     standards:
-      - {standard: UK Cyber Essentials requirements (question set), version: Willow, publisher: UK NCSC / IASME, literal: "Willow question set, effective April 2025", check: {method: manual, url: "https://www.ncsc.gov.uk/cyberessentials/overview", note: "question sets are tree-named (Montpellier, Willow, Danzell ...), released each April"}}
+      - {standard: "UK Cyber Essentials: Requirements for IT Infrastructure", version: "3.3", publisher: UK NCSC, literal: "Requirements for IT Infrastructure v3.3 (April 2026)", check: {method: manual, url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", note: "new versions take effect in April; IASME publishes the matching tree-named question set (Willow for v3.2, Danzell for v3.3), which is not modelled"}}
   dcc:
     standards:
       - {standard: UK MoD DEF STAN 05-138, version: Issue 4, publisher: UK MoD DStan / IASME, literal: "DEF STAN 05-138 Issue 4", check: {method: manual, url: "https://www.gov.uk/government/publications/defence-cyber-certification"}}
@@ -738,7 +738,7 @@ frameworks:
   sap_abap_baseline:
     standards:
       - {standard: SAP Security Baseline Template (ABAP), version: v2.6, publisher: SAP, literal: "SAP Security Baseline Template v2.6", check: {method: manual, url: "https://support.sap.com/en/offerings-programs/support-services/security-optimization-services-portfolio/security-baseline-template.html"}}
-      - {standard: SAP-samples frun-csa-policies-best-practices (imported commit), version: cb687307, publisher: SAP, literal: "cb687307", check: {method: github_commit, repo: SAP-samples/frun-csa-policies-best-practices}}
+      - {standard: SAP-samples frun-csa-policies-best-practices (imported commit), version: 38cc1c76, publisher: SAP, literal: "38cc1c76", check: {method: github_commit, repo: SAP-samples/frun-csa-policies-best-practices}}
   geisa:
     standards:
       - {standard: GEISA application manifest specification, version: unknown, publisher: GEISA, check: {method: none, note: "no public machine-readable release feed known"}}
@@ -785,6 +785,7 @@ frameworks:
   estate_continuity: {internal: true, note: AAC estate continuity}
   exceptions: {internal: true, note: AAC waiver handling}
   finops: {internal: true, note: tagging policy; FinOps Foundation framing only, no versioned standard}
+  golden_rhel_9: {internal: true, note: "AAC golden benchmark for RHEL 9; the DISA STIG and CIS versions it compares are tracked on stig_rhel_9 and cis_rhel_9, and golden/editorial/rhel_9/data.json names them"}
   mcp: {internal: true, note: AAC MCP governance; the CIS MCP benchmark is cis_mcp_server}
   oidc: {internal: true, note: AAC token validation}
   technical_debt: {internal: true, note: AAC debt scoring}

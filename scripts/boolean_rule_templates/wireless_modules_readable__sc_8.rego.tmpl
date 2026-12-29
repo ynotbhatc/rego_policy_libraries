@@ -1,0 +1,20 @@
+# Variant wireless_modules_readable__sc_8: first registered from golden/rhel_9/sc_8.rego (root rule _wireless_modules_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.wireless_modules_readable__sc_8
+
+import rego.v1
+
+_wireless_modules_readable(v) if {
+	v.has_wireless == true
+	is_array(v.modules)
+	count(v.modules) > 0
+	every m in v.modules { _module_readable(m) }
+}
+
+_module_readable(m) if is_boolean(m.available)
+
+_module_readable(m) if {
+	is_boolean(m.disabled)
+	is_boolean(m.loaded)
+}

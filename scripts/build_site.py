@@ -70,7 +70,7 @@ NAMES = {
     "frameworks/management/iso27001": ("ISO 27001", "ISO/IEC 27001 information security management"),
     "frameworks/management/soc2": ("SOC 2", "SOC 2 Trust Services Criteria"),
     "frameworks/management/csa_ccm": ("CSA CCM", "Cloud Security Alliance Cloud Controls Matrix"),
-    "frameworks/management/hitrust": ("HITRUST", "HITRUST CSF"),
+    "frameworks/management/hitrust": ("HITRUST-style checks", "HIPAA-oriented healthcare checks (HITRUST-style), not an assessment against the HITRUST CSF"),
     "frameworks/privacy/gdpr": ("GDPR", "EU General Data Protection Regulation"),
     "frameworks/privacy/hipaa": ("HIPAA", "HIPAA Security Rule"),
     "frameworks/privacy/ccpa": ("CCPA / CPRA", "California Consumer Privacy Act"),
@@ -253,7 +253,7 @@ def main():
     for p in sorted(ROOT.rglob("*.rego")):
         rel = p.relative_to(ROOT)
         if rel.parts[0] not in ("benchmarks", "frameworks", "governance",
-                                "enforcement", "threat_detection"):
+                                "enforcement", "threat_detection", "golden"):
             continue
         if is_test(p):
             continue
@@ -463,7 +463,7 @@ Is one a replacement for the other? Usually not: {html.escape(cname)} is {html.e
     # sitemap
     # <lastmod> is the last commit that touched what the page is made from: the policy directory for a
     # standard page, the policy trees for the homepage, and this script plus the README count line for the rest.
-    policy_trees = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection"]
+    policy_trees = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "golden"]
     modified[f"{SITE}/"] = lastmod(*policy_trees, "scripts/gen_pages_catalog.py")
     generated = lastmod("scripts/build_site.py", "README.md", "docs/metrics.json")
     urls = [f"{SITE}/", f"{SITE}/largest-policy-library.html", f"{SITE}/{LABEL_PAGE}", f"{SITE}/find.html"] + compare_urls + [f"{SITE}/standard/{s}.html" for s, _, _, _ in built]

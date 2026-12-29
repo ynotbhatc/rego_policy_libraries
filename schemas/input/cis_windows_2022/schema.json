@@ -10,7 +10,7 @@
   "benchmarks/cis/windows_server_2022_modular/data/collector_manifest.json"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.cis_windows_server_2022.fixtures_test.fixture_ms",
+ "x-fixture": "data.cis_windows_2022.main_test._ms",
  "type": "object",
  "properties": {
   "attestations": {

@@ -236,34 +236,42 @@ test_mut_cisa_tic3_unknown_and_section if {
 }
 
 # ---- cjis ----
-_good_cjis := {"cjis": {s.key: {"requirements": {id: true | some id, _ in s.req}} | some s in data.cjis.main._specs}}
+_good_cjis := {"cjis": {s.key: {"controls": {id: true | some id, _ in s.req}} | some s in data.cjis.main._specs}}
 
 _r_cjis(inp) := r if {
 	r := data.cjis.main.compliance_report with input as inp
 }
 
+# v6.1 is assessed in part (77 of 314 units): nothing failed, and still not compliant with the policy
+_cjis_clean(r) if {
+	r.failed_controls == 0
+	r.passed_controls == r.total_controls
+	count(r.violations) == 0
+	r.assessed_checks_compliant == true
+	r.assessed_controls < r.standard_total
+	r.compliant == false
+}
+
 test_mut_cjis_leaf if {
 	g := _r_cjis(_good_cjis)
-	_ok(g)
-	g.compliant == true
-	g.failed_controls == 0
+	_cjis_clean(g)
 	every inp in [
-		_rm(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10"),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", null),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", "x"),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", "true"),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", 0),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", -1),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", []),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", {}),
-		_put(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10", false),
+		_rm(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13"),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", null),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", "x"),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", "true"),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", 0),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", -1),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", []),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", {}),
+		_put(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13", false),
 	] {
 		_damaged(_r_cjis(inp))
 	}
 }
 
 test_mut_cjis_one_control_counts_once if {
-	r := _r_cjis(_rm(_good_cjis, "/cjis/systems_communications_protection/requirements/SC-10"))
+	r := _r_cjis(_rm(_good_cjis, "/cjis/systems_communications_protection/controls/SC-13"))
 	_damaged(r)
 	r.failed_controls == 1
 	r.passed_controls == (r.total_controls - 1) - _na(r)
@@ -271,10 +279,10 @@ test_mut_cjis_one_control_counts_once if {
 
 test_mut_cjis_unknown_and_section if {
 	# an unknown id is ignored by this module (no finding), and the counts stay consistent
-	u := _r_cjis(_put(_good_cjis, concat("/", ["/cjis/systems_communications_protection/requirements", "__unknown_id__"]), true))
-	_ok(u)
-	v := _r_cjis(_put(_good_cjis, concat("/", ["/cjis/systems_communications_protection/requirements", "__unknown_id__"]), "x"))
-	_ok(v)
+	u := _r_cjis(_put(_good_cjis, concat("/", ["/cjis/systems_communications_protection/controls", "__unknown_id__"]), true))
+	_cjis_clean(u)
+	v := _r_cjis(_put(_good_cjis, concat("/", ["/cjis/systems_communications_protection/controls", "__unknown_id__"]), "x"))
+	_cjis_clean(v)
 
 	# a whole section removed
 	s := _r_cjis(_rm(_good_cjis, "/cjis/systems_communications_protection"))

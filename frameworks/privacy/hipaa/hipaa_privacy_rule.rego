@@ -68,9 +68,9 @@
 #     density: full
 #     basis: declared-total
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package hipaa.privacy_rule
 
 import rego.v1
@@ -722,3 +722,6 @@ report := {
 	"violations": violations,
 	"advisories": advisories,
 }
+
+# Library entrypoint name; `report` stays for existing callers.
+compliance_report := report

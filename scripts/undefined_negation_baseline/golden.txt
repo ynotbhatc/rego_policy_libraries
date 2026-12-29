@@ -1,0 +1,25 @@
+# Undefined-negation baseline for golden/ (scripts/check_undefined_negation.py).
+# Hits that were read and left as they are. Every entry needs a reason: a `# reason:` line applies to the entries
+# below it until the next one. Entry = file<TAB>rule<TAB>kind<TAB>expression. Fix a hit rather than adding it here;
+# the check fails on an entry that no longer matches (delete it) and on an entry with no reason.
+
+# reason: the line before it requires readable text, and _conf_last is undefined exactly when the text does not set the key; that is the case this rule reports as unset
+golden/rhel_9/ac_7.rego	readings	neg-call	not _conf_last(input.pam.faillock_conf_raw, "dir")
+
+# reason: every caller takes source from an iteration over _rule_lists, so the list exists; an unreadable one gives invalid
+golden/rhel_9/au_12.rego	_calls_state	neg-call	not _readable_list(_rule_lists[source])
+
+# reason: every mode was shown to be octal by the branch before it; an audit_config_mode that is not octal leaves _mode_within undefined, so every file counts as too open (fail closed)
+golden/rhel_9/au_12.rego	_modes_state	neg-partial-fn	not _mode_within(m, _p("audit_config_mode"))
+
+# reason: _mounts_readable was required first, and it needs _options to be defined for every row
+golden/rhel_9/cm_7.rego	_mount_problems	neg-partial-fn	not o in _options(m)
+
+# reason: subject is c[field], which only the rows of one kind have; when the parameter is not loaded the rule gives nothing, and _parameters_missing leaves the check evidence_missing (tested)
+golden/rhel_9/cm_7.rego	_not_applicable	neg-var	not lower(subject) in {lower(x) | some x in _p(name)}
+
+# reason: _option_facts is a constant of the module and c.mount exists on every mount row; rows of other kinds are meant to be skipped
+golden/rhel_9/cm_7.rego	readings	neg-in	not c.mount in object.keys(_option_facts)
+
+# reason: the line before it matches digits only; a hash without a digest size has no size to judge and is caught by the SHA-1 and MD5 clauses
+golden/rhel_9/sc_13.rego	_weak_hash	to-number	bits := to_number(m[0][1])
