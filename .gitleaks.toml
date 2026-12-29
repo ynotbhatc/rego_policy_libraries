@@ -1,21 +1,46 @@
 # gitleaks configuration for the scheduled secret scan
 # (.github/workflows/secret-scan.yml).
 #
-# The default rules apply. Two generated files are allowed by path: the
-# bad-input harness's known-failure lists hold policy field paths and the
-# words "pass:"/"fail:", which the generic-api-key rule matches on words
-# such as "password_policy" and "token_encryption". They contain no values.
+# The default rules apply, with two narrow allowances:
+#
+#  1. Two generated files are allowed by path: the bad-input harness's
+#     known-failure lists hold policy field paths and the words "pass:"/"fail:",
+#     which the generic-api-key rule matches on words such as "password_policy"
+#     and "token_encryption". They contain no values.
+#  2. The unreadable-evidence tests written by
+#     tools/stig_generators/evidence_guard.py are allowed for two value shapes
+#     only: the placeholder GRUB hash and RHEL 9 "detail_rhel_09_NNNNNN" rule
+#     names. Path AND value must both match, so any other value in those files
+#     is still reported. By fingerprint instead, each regeneration would turn
+#     the scan red again, because a fingerprint includes the commit.
 #
 # Every other accepted finding is listed by exact fingerprint in
-# .gitleaksignore, so a new finding anywhere, even in an allowed-by-
-# fingerprint file, fails the scan. Re-check a finding before adding it.
+# .gitleaksignore, so a new finding fails the scan. Re-check a finding before
+# adding it.
 
 [extend]
 useDefault = true
 
-[allowlist]
+[[allowlists]]
 description = "Generated harness lists of policy field paths"
 paths = [
   '''^scripts/bad_input_known_failures\.txt$''',
   '''^scripts/bad_input_section_known_failures\.txt$''',
+]
+
+[[allowlists]]
+description = "Fixture values in generated STIG unreadable-evidence tests"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+paths = [
+  '''^benchmarks/stig/almalinux_9/tests/test_almalinux_9_unreadable_evidence\.rego$''',
+  '''^benchmarks/stig/oracle_linux_8/tests/test_oracle_linux_8_unreadable_evidence\.rego$''',
+  '''^benchmarks/stig/oracle_linux_9/tests/test_oracle_linux_9_unreadable_evidence\.rego$''',
+  '''^benchmarks/stig/rhel_9/tests/test_rhel_9_unreadable_evidence\.rego$''',
+  '''^benchmarks/stig/rhel_10/tests/test_rhel_10_unreadable_evidence\.rego$''',
+]
+regexes = [
+  '''^grub\.pbkdf2\.sha512\.10000\.ABCD(EF)?$''',
+  '''^detail_rhel_09_[0-9]{6}$''',
 ]
