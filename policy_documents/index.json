@@ -348,6 +348,273 @@
         ]
       },
       {
+        "id": "POL-CA",
+        "title": "Assessment, Authorization and Monitoring Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "CA"
+        ],
+        "file": "policy_documents/policies/assessment-authorization-and-monitoring.md",
+        "statements": [
+          {
+            "id": "CAP-01",
+            "spine": [
+              "CA-1"
+            ]
+          },
+          {
+            "id": "CAP-02",
+            "spine": [
+              "CA-2"
+            ]
+          },
+          {
+            "id": "CAP-03",
+            "spine": [
+              "CA-2",
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-04",
+            "spine": [
+              "CA-2"
+            ]
+          },
+          {
+            "id": "CAP-05",
+            "spine": [
+              "CA-2"
+            ]
+          },
+          {
+            "id": "CAP-06",
+            "spine": [
+              "CA-2"
+            ]
+          },
+          {
+            "id": "CAP-07",
+            "spine": [
+              "CA-2"
+            ]
+          },
+          {
+            "id": "CAP-08",
+            "spine": [
+              "CA-2"
+            ]
+          },
+          {
+            "id": "CAP-09",
+            "spine": [
+              "CA-8"
+            ]
+          },
+          {
+            "id": "CAP-10",
+            "spine": [
+              "CA-8"
+            ]
+          },
+          {
+            "id": "CAP-11",
+            "spine": [
+              "CA-8"
+            ]
+          },
+          {
+            "id": "CAP-12",
+            "spine": [
+              "CA-8"
+            ]
+          },
+          {
+            "id": "CAP-13",
+            "spine": [
+              "CA-8"
+            ]
+          },
+          {
+            "id": "CAP-14",
+            "spine": [
+              "CA-3"
+            ]
+          },
+          {
+            "id": "CAP-15",
+            "spine": [
+              "CA-3"
+            ]
+          },
+          {
+            "id": "CAP-16",
+            "spine": [
+              "CA-3"
+            ]
+          },
+          {
+            "id": "CAP-17",
+            "spine": [
+              "CA-3"
+            ]
+          },
+          {
+            "id": "CAP-18",
+            "spine": [
+              "CA-3"
+            ]
+          },
+          {
+            "id": "CAP-19",
+            "spine": [
+              "CA-9"
+            ]
+          },
+          {
+            "id": "CAP-20",
+            "spine": [
+              "CA-9"
+            ]
+          },
+          {
+            "id": "CAP-21",
+            "spine": [
+              "CA-9"
+            ]
+          },
+          {
+            "id": "CAP-22",
+            "spine": [
+              "CA-9"
+            ]
+          },
+          {
+            "id": "CAP-23",
+            "spine": [
+              "CA-5"
+            ]
+          },
+          {
+            "id": "CAP-24",
+            "spine": [
+              "CA-5"
+            ]
+          },
+          {
+            "id": "CAP-25",
+            "spine": [
+              "CA-5"
+            ]
+          },
+          {
+            "id": "CAP-26",
+            "spine": [
+              "CA-5"
+            ]
+          },
+          {
+            "id": "CAP-27",
+            "spine": [
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-28",
+            "spine": [
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-29",
+            "spine": [
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-30",
+            "spine": [
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-31",
+            "spine": [
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-32",
+            "spine": [
+              "CA-6",
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-33",
+            "spine": [
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-34",
+            "spine": [
+              "CA-6"
+            ]
+          },
+          {
+            "id": "CAP-35",
+            "spine": [
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-36",
+            "spine": [
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-37",
+            "spine": [
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-38",
+            "spine": [
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-39",
+            "spine": [
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-40",
+            "spine": [
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-41",
+            "spine": [
+              "CA-5",
+              "CA-7"
+            ]
+          },
+          {
+            "id": "CAP-42",
+            "spine": [
+              "CA-7"
+            ]
+          }
+        ]
+      },
+      {
         "id": "POL-AU",
         "title": "Audit and Accountability Policy",
         "version": "1.0",
@@ -517,6 +784,171 @@
             "id": "AUP-27",
             "spine": [
               "AU-12"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-AT",
+        "title": "Awareness and Training Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "AT"
+        ],
+        "file": "policy_documents/policies/awareness-and-training.md",
+        "statements": [
+          {
+            "id": "ATP-01",
+            "spine": [
+              "AT-1"
+            ]
+          },
+          {
+            "id": "ATP-02",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-03",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-04",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-05",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-06",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-07",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-08",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-09",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-10",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-11",
+            "spine": [
+              "AT-2"
+            ]
+          },
+          {
+            "id": "ATP-12",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-13",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-14",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-15",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-16",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-17",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-18",
+            "spine": [
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-19",
+            "spine": [
+              "AT-2",
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-20",
+            "spine": [
+              "AT-2",
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-21",
+            "spine": [
+              "AT-4"
+            ]
+          },
+          {
+            "id": "ATP-22",
+            "spine": [
+              "AT-4"
+            ]
+          },
+          {
+            "id": "ATP-23",
+            "spine": [
+              "AT-2",
+              "AT-3"
+            ]
+          },
+          {
+            "id": "ATP-24",
+            "spine": [
+              "AT-4"
+            ]
+          },
+          {
+            "id": "ATP-25",
+            "spine": [
+              "AT-4"
             ]
           }
         ]
@@ -1443,6 +1875,986 @@
             "id": "ISP-29",
             "spine": [
               "PL-1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-MA",
+        "title": "Maintenance Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "MA"
+        ],
+        "file": "policy_documents/policies/maintenance.md",
+        "statements": [
+          {
+            "id": "MAP-01",
+            "spine": [
+              "MA-1"
+            ]
+          },
+          {
+            "id": "MAP-02",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-03",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-04",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-05",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-06",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-07",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-08",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-09",
+            "spine": [
+              "MA-2"
+            ]
+          },
+          {
+            "id": "MAP-10",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-11",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-12",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-13",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-14",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-15",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-16",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-17",
+            "spine": [
+              "MA-3"
+            ]
+          },
+          {
+            "id": "MAP-18",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-19",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-20",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-21",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-22",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-23",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-24",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-25",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-26",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-27",
+            "spine": [
+              "MA-4"
+            ]
+          },
+          {
+            "id": "MAP-28",
+            "spine": [
+              "MA-5"
+            ]
+          },
+          {
+            "id": "MAP-29",
+            "spine": [
+              "MA-5"
+            ]
+          },
+          {
+            "id": "MAP-30",
+            "spine": [
+              "MA-5"
+            ]
+          },
+          {
+            "id": "MAP-31",
+            "spine": [
+              "MA-5"
+            ]
+          },
+          {
+            "id": "MAP-32",
+            "spine": [
+              "MA-5"
+            ]
+          },
+          {
+            "id": "MAP-33",
+            "spine": [
+              "MA-5"
+            ]
+          },
+          {
+            "id": "MAP-34",
+            "spine": [
+              "MA-6"
+            ]
+          },
+          {
+            "id": "MAP-35",
+            "spine": [
+              "MA-6"
+            ]
+          },
+          {
+            "id": "MAP-36",
+            "spine": [
+              "MA-6"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-MP",
+        "title": "Media Protection Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "MP"
+        ],
+        "file": "policy_documents/policies/media-protection.md",
+        "statements": [
+          {
+            "id": "MPP-01",
+            "spine": [
+              "MP-1"
+            ]
+          },
+          {
+            "id": "MPP-02",
+            "spine": [
+              "MP-2"
+            ]
+          },
+          {
+            "id": "MPP-03",
+            "spine": [
+              "MP-2"
+            ]
+          },
+          {
+            "id": "MPP-04",
+            "spine": [
+              "MP-2"
+            ]
+          },
+          {
+            "id": "MPP-05",
+            "spine": [
+              "MP-3"
+            ]
+          },
+          {
+            "id": "MPP-06",
+            "spine": [
+              "MP-3"
+            ]
+          },
+          {
+            "id": "MPP-07",
+            "spine": [
+              "MP-3"
+            ]
+          },
+          {
+            "id": "MPP-08",
+            "spine": [
+              "MP-4"
+            ]
+          },
+          {
+            "id": "MPP-09",
+            "spine": [
+              "MP-4"
+            ]
+          },
+          {
+            "id": "MPP-10",
+            "spine": [
+              "MP-4"
+            ]
+          },
+          {
+            "id": "MPP-11",
+            "spine": [
+              "MP-4"
+            ]
+          },
+          {
+            "id": "MPP-12",
+            "spine": [
+              "MP-4"
+            ]
+          },
+          {
+            "id": "MPP-13",
+            "spine": [
+              "MP-5"
+            ]
+          },
+          {
+            "id": "MPP-14",
+            "spine": [
+              "MP-5"
+            ]
+          },
+          {
+            "id": "MPP-15",
+            "spine": [
+              "MP-5"
+            ]
+          },
+          {
+            "id": "MPP-16",
+            "spine": [
+              "MP-5"
+            ]
+          },
+          {
+            "id": "MPP-17",
+            "spine": [
+              "MP-5"
+            ]
+          },
+          {
+            "id": "MPP-18",
+            "spine": [
+              "MP-5"
+            ]
+          },
+          {
+            "id": "MPP-19",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-20",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-21",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-22",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-23",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-24",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-25",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-26",
+            "spine": [
+              "MP-6"
+            ]
+          },
+          {
+            "id": "MPP-27",
+            "spine": [
+              "MP-7"
+            ]
+          },
+          {
+            "id": "MPP-28",
+            "spine": [
+              "MP-7"
+            ]
+          },
+          {
+            "id": "MPP-29",
+            "spine": [
+              "MP-7"
+            ]
+          },
+          {
+            "id": "MPP-30",
+            "spine": [
+              "MP-7"
+            ]
+          },
+          {
+            "id": "MPP-31",
+            "spine": [
+              "MP-7"
+            ]
+          },
+          {
+            "id": "MPP-32",
+            "spine": [
+              "MP-6",
+              "MP-7"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-PS",
+        "title": "Personnel Security Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "PS"
+        ],
+        "file": "policy_documents/policies/personnel-security.md",
+        "statements": [
+          {
+            "id": "PSP-01",
+            "spine": [
+              "PS-1"
+            ]
+          },
+          {
+            "id": "PSP-02",
+            "spine": [
+              "PS-2"
+            ]
+          },
+          {
+            "id": "PSP-03",
+            "spine": [
+              "PS-2"
+            ]
+          },
+          {
+            "id": "PSP-04",
+            "spine": [
+              "PS-2"
+            ]
+          },
+          {
+            "id": "PSP-05",
+            "spine": [
+              "PS-9"
+            ]
+          },
+          {
+            "id": "PSP-06",
+            "spine": [
+              "PS-3"
+            ]
+          },
+          {
+            "id": "PSP-07",
+            "spine": [
+              "PS-3"
+            ]
+          },
+          {
+            "id": "PSP-08",
+            "spine": [
+              "PS-3"
+            ]
+          },
+          {
+            "id": "PSP-09",
+            "spine": [
+              "PS-3"
+            ]
+          },
+          {
+            "id": "PSP-10",
+            "spine": [
+              "PS-3"
+            ]
+          },
+          {
+            "id": "PSP-11",
+            "spine": [
+              "PS-6"
+            ]
+          },
+          {
+            "id": "PSP-12",
+            "spine": [
+              "PS-6"
+            ]
+          },
+          {
+            "id": "PSP-13",
+            "spine": [
+              "PS-6"
+            ]
+          },
+          {
+            "id": "PSP-14",
+            "spine": [
+              "PS-6"
+            ]
+          },
+          {
+            "id": "PSP-15",
+            "spine": [
+              "PS-5"
+            ]
+          },
+          {
+            "id": "PSP-16",
+            "spine": [
+              "PS-5"
+            ]
+          },
+          {
+            "id": "PSP-17",
+            "spine": [
+              "PS-5"
+            ]
+          },
+          {
+            "id": "PSP-18",
+            "spine": [
+              "PS-5"
+            ]
+          },
+          {
+            "id": "PSP-19",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-20",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-21",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-22",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-23",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-24",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-25",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-26",
+            "spine": [
+              "PS-4"
+            ]
+          },
+          {
+            "id": "PSP-27",
+            "spine": [
+              "PS-7"
+            ]
+          },
+          {
+            "id": "PSP-28",
+            "spine": [
+              "PS-7"
+            ]
+          },
+          {
+            "id": "PSP-29",
+            "spine": [
+              "PS-7"
+            ]
+          },
+          {
+            "id": "PSP-30",
+            "spine": [
+              "PS-7"
+            ]
+          },
+          {
+            "id": "PSP-31",
+            "spine": [
+              "PS-8"
+            ]
+          },
+          {
+            "id": "PSP-32",
+            "spine": [
+              "PS-8"
+            ]
+          },
+          {
+            "id": "PSP-33",
+            "spine": [
+              "PS-8"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POL-PE",
+        "title": "Physical and Environmental Protection Policy",
+        "version": "1.0",
+        "status": "published",
+        "families": [
+          "PE"
+        ],
+        "file": "policy_documents/policies/physical-and-environmental-protection.md",
+        "statements": [
+          {
+            "id": "PEP-01",
+            "spine": [
+              "PE-1"
+            ]
+          },
+          {
+            "id": "PEP-02",
+            "spine": [
+              "PE-2"
+            ]
+          },
+          {
+            "id": "PEP-03",
+            "spine": [
+              "PE-2"
+            ]
+          },
+          {
+            "id": "PEP-04",
+            "spine": [
+              "PE-2"
+            ]
+          },
+          {
+            "id": "PEP-05",
+            "spine": [
+              "PE-2"
+            ]
+          },
+          {
+            "id": "PEP-06",
+            "spine": [
+              "PE-2"
+            ]
+          },
+          {
+            "id": "PEP-07",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-08",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-09",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-10",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-11",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-12",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-13",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-14",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-15",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-16",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-17",
+            "spine": [
+              "PE-3",
+              "PE-16"
+            ]
+          },
+          {
+            "id": "PEP-18",
+            "spine": [
+              "PE-4"
+            ]
+          },
+          {
+            "id": "PEP-19",
+            "spine": [
+              "PE-5"
+            ]
+          },
+          {
+            "id": "PEP-20",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-21",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-22",
+            "spine": [
+              "PE-3"
+            ]
+          },
+          {
+            "id": "PEP-23",
+            "spine": [
+              "PE-8"
+            ]
+          },
+          {
+            "id": "PEP-24",
+            "spine": [
+              "PE-8"
+            ]
+          },
+          {
+            "id": "PEP-25",
+            "spine": [
+              "PE-8"
+            ]
+          },
+          {
+            "id": "PEP-26",
+            "spine": [
+              "PE-8"
+            ]
+          },
+          {
+            "id": "PEP-27",
+            "spine": [
+              "PE-8"
+            ]
+          },
+          {
+            "id": "PEP-28",
+            "spine": [
+              "PE-6"
+            ]
+          },
+          {
+            "id": "PEP-29",
+            "spine": [
+              "PE-6"
+            ]
+          },
+          {
+            "id": "PEP-30",
+            "spine": [
+              "PE-6"
+            ]
+          },
+          {
+            "id": "PEP-31",
+            "spine": [
+              "PE-6"
+            ]
+          },
+          {
+            "id": "PEP-32",
+            "spine": [
+              "PE-9"
+            ]
+          },
+          {
+            "id": "PEP-33",
+            "spine": [
+              "PE-10"
+            ]
+          },
+          {
+            "id": "PEP-34",
+            "spine": [
+              "PE-10"
+            ]
+          },
+          {
+            "id": "PEP-35",
+            "spine": [
+              "PE-11"
+            ]
+          },
+          {
+            "id": "PEP-36",
+            "spine": [
+              "PE-11"
+            ]
+          },
+          {
+            "id": "PEP-37",
+            "spine": [
+              "PE-12"
+            ]
+          },
+          {
+            "id": "PEP-38",
+            "spine": [
+              "PE-12"
+            ]
+          },
+          {
+            "id": "PEP-39",
+            "spine": [
+              "PE-13"
+            ]
+          },
+          {
+            "id": "PEP-40",
+            "spine": [
+              "PE-13"
+            ]
+          },
+          {
+            "id": "PEP-41",
+            "spine": [
+              "PE-13"
+            ]
+          },
+          {
+            "id": "PEP-42",
+            "spine": [
+              "PE-14"
+            ]
+          },
+          {
+            "id": "PEP-43",
+            "spine": [
+              "PE-14"
+            ]
+          },
+          {
+            "id": "PEP-44",
+            "spine": [
+              "PE-14"
+            ]
+          },
+          {
+            "id": "PEP-45",
+            "spine": [
+              "PE-14"
+            ]
+          },
+          {
+            "id": "PEP-46",
+            "spine": [
+              "PE-15"
+            ]
+          },
+          {
+            "id": "PEP-47",
+            "spine": [
+              "PE-15"
+            ]
+          },
+          {
+            "id": "PEP-48",
+            "spine": [
+              "PE-16"
+            ]
+          },
+          {
+            "id": "PEP-49",
+            "spine": [
+              "PE-16"
+            ]
+          },
+          {
+            "id": "PEP-50",
+            "spine": [
+              "PE-18"
+            ]
+          },
+          {
+            "id": "PEP-51",
+            "spine": [
+              "PE-17"
+            ]
+          },
+          {
+            "id": "PEP-52",
+            "spine": [
+              "PE-17"
+            ]
+          },
+          {
+            "id": "PEP-53",
+            "spine": [
+              "PE-17"
+            ]
+          },
+          {
+            "id": "PEP-54",
+            "spine": [
+              "PE-17"
             ]
           }
         ]
@@ -3075,37 +4487,6 @@
         ]
       }
     ],
-    "planned": [
-      {
-        "family": "AT",
-        "title": "Awareness and Training Policy",
-        "scope": "Security and privacy awareness, role-based training and training records."
-      },
-      {
-        "family": "CA",
-        "title": "Assessment, Authorization and Monitoring Policy",
-        "scope": "Control assessments, system interconnections, remediation plans and continuous monitoring."
-      },
-      {
-        "family": "MA",
-        "title": "Maintenance Policy",
-        "scope": "Controlled maintenance, maintenance tools and supervised remote and third-party maintenance."
-      },
-      {
-        "family": "MP",
-        "title": "Media Protection Policy",
-        "scope": "Media access, marking, storage, transport and sanitisation."
-      },
-      {
-        "family": "PE",
-        "title": "Physical and Environmental Protection Policy",
-        "scope": "Facility access, visitors, monitoring and environmental safeguards."
-      },
-      {
-        "family": "PS",
-        "title": "Personnel Security Policy",
-        "scope": "Position risk, screening, termination and transfer, access agreements and sanctions."
-      }
-    ]
+    "planned": []
   }
 }

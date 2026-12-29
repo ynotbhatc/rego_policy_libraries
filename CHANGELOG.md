@@ -8,6 +8,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — six more reference policies (`policy_documents/`)
+- **Awareness and Training (AT), Assessment, Authorization and Monitoring (CA), Maintenance (MA), Media Protection (MP),
+  Physical and Environmental Protection (PE) and Personnel Security (PS)**, in the library's own words and in the same
+  form as the first eight. Every control of the six families that the NIST SP 800-53 Moderate baseline selects is
+  referenced by at least one statement; CA-8 and PE-18 (High baseline only) are included as common practice.
+- Where a library check fixes a value the Parameters table cites it; most of these controls are procedural or physical,
+  so most values are marked as conventions.
+- `information-security.md` is version 1.1: its list of topic policies is brought up to date.
+
 ### Added — five more reference policy documents: PT, RA, SA, SC and SR (`policy_documents/`, 2026-12-29)
 - **Personally Identifiable Information Processing and Transparency, Risk Assessment, System and Services Acquisition,
   System and Communications Protection, and Supply Chain Risk Management** are published as version 1.0. Every

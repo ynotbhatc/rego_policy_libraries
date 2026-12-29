@@ -189,12 +189,12 @@ legal offence may be reported to the authorities.
 
 ## 7. Related documents
 
-The topic policies, one for each family of the NIST SP 800-53 Rev. 5 catalog. Published: Access Control,
-Identification and Authentication, Audit and Accountability, Configuration Management, Incident Response,
-Contingency Planning, System and Information Integrity, Personally Identifiable Information Processing and
-Transparency, Risk Assessment, System and Services Acquisition, System and Communications Protection, Supply Chain
-Risk Management. Planned: Awareness and Training; Assessment, Authorization and Monitoring; Maintenance; Media
-Protection; Physical and Environmental Protection; Personnel Security. The README of this section lists them with
+The topic policies, one for each family of the NIST SP 800-53 Rev. 5 catalog, are all published: Access Control;
+Awareness and Training; Audit and Accountability; Assessment, Authorization and Monitoring; Configuration
+Management; Contingency Planning; Identification and Authentication; Incident Response; Maintenance; Media
+Protection; Physical and Environmental Protection; Personnel Security; Personally Identifiable Information
+Processing and Transparency; Risk Assessment; System and Services Acquisition; System and Communications
+Protection; System and Information Integrity; Supply Chain Risk Management. The README of this section lists them with
 their status.
 
 ## 8. Definitions
@@ -210,7 +210,7 @@ their status.
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | [date of approval] | First published version of the reference policy. |
-| 1.1 | [date of approval] | Related documents: five more topic policies are published. No statement changed. |
+| 1.1 | [date of approval] | Section 7 lists the eleven further published topic policies. No statement changed. |
 
 <!-- BEGIN GENERATED TRACEABILITY: do not edit; run make policy-documents -->
 

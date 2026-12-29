@@ -70,12 +70,6 @@ FAMILY_DIRS = {
 
 # Families whose written policy is not published yet: (family, title, file name, one-line scope).
 PLANNED = [
-    ("AT", "Awareness and Training Policy", "awareness-and-training", "Security and privacy awareness, role-based training and training records."),
-    ("CA", "Assessment, Authorization and Monitoring Policy", "assessment-authorization-and-monitoring", "Control assessments, system interconnections, remediation plans and continuous monitoring."),
-    ("MA", "Maintenance Policy", "maintenance", "Controlled maintenance, maintenance tools and supervised remote and third-party maintenance."),
-    ("MP", "Media Protection Policy", "media-protection", "Media access, marking, storage, transport and sanitisation."),
-    ("PE", "Physical and Environmental Protection Policy", "physical-and-environmental-protection", "Facility access, visitors, monitoring and environmental safeguards."),
-    ("PS", "Personnel Security Policy", "personnel-security", "Position risk, screening, termination and transfer, access agreements and sanctions."),
 ]
 
 BEGIN_CTRL, END_CTRL = "<!-- BEGIN GENERATED DOCUMENT CONTROL: do not edit; run make policy-documents -->", "<!-- END GENERATED DOCUMENT CONTROL -->"
