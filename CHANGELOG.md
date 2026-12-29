@@ -1028,7 +1028,8 @@ Found while writing a passing test input for every framework that had none. Each
   `entrypoint: compliance_report`.
 - Not aliased: `crosswalk.editorial` and `crosswalk.pqc_readiness` (advisory data, no verdict) and
   `git_audit.playbook_documentation`.
-- Object-only smoke tests (L-9) now assert the verdict or the helper values they cover.
+- Nine object-only smoke test files (L-9) now assert the verdict or the helper values they cover.
+  `enforcement/git/tests/test_playbook_documentation_smoke.rego` is unchanged (protected path).
 
 ## [2.8.0] - 2026-12-16
 
