@@ -414,7 +414,7 @@ def report(rows, out_path):
           "Measured by evaluating the whole tree on empty input. `self`: the module's own report is not compliant on empty input. `orchestrator`: the module is silent on empty input, but an orchestrator in its tree that references it is fail-closed, so the gap is caught one level up (by design for sectioned benchmarks). `none`: silent on empty input and nothing above it catches that — **these are fail-open**, the work queue for the library's fail-closed rule.", "",
           f"### Fail-open modules, no guard ({len(none)})", ""] + [f"- `{rel}`" for rel in none]
     untested = [rel for rel, r in rows.items() if not r["tested"] and r["checks"] > 0]
-    L += ["", f"## Modules with checks but no test file ({len(untested)})", "", "Work queue, same as COVERAGE.md.", ""]
+    L += ["", f"## Modules with checks but no test ({len(untested)})", "", "Work queue, same rule as COVERAGE.md.", ""]
     L += [f"- `{rel}`" for rel in sorted(untested)]
     nometa = [rel for rel, r in rows.items() if not r["_has_meta"]]
     L += ["", f"## Modules without a METADATA block ({len(nometa)}) — not stamped", ""] + [f"- `{rel}`" for rel in sorted(nometa)]

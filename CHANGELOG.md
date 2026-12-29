@@ -1026,6 +1026,8 @@ Found while writing a passing test input for every framework that had none. Each
 library-wide empty-input sweeps do not count. A test package name such as `security_testing` is no longer
 mangled. Most of the previous queue was tested and not seen. New tests for the three non-STIG files that had
 none of their own: the `cis_windows_2019` / `cis_windows_2022` key entrypoints and the SAP requirement view.
+The `tested` stamp in METADATA and `docs/COVERAGE_SCAN.md` now comes from the same function, so restamping moves
+modules from `false` to `true`.
 ### Tests — STIG entry points (audit 2026-12-28, M-6)
 
 - 88 STIG `.main` wrappers and framework-key bridges have tests under their own package name: empty input, the
