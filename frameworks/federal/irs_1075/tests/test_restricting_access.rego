@@ -33,7 +33,7 @@ test_single_flip_one_violation if {
 # compliance_report is a populated object even on empty input.
 test_compliance_report_populated if {
 	report := restricting_access.compliance_report with input as {}
-	report.section == "5"
+	report.section == "2.C"
 	report.area_name == "Restricting Access"
 	report.requirements_evaluated == count(restricting_access.requirements)
 	report.violation_count == count(restricting_access.requirements)
