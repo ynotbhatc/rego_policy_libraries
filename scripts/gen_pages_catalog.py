@@ -147,6 +147,7 @@ SECTIONS = [
     ("Enforcement Gates", "Ansible, Terraform, Dockerfile, Kubernetes, CI/CD, SLSA", "enforcement"),
     ("Crosswalks", "Control correlation between frameworks (STIG to NIST SP 800-53, framework overlays)", "crosswalk"),
     ("Threat Detection", "Behavioral detection policies", "threat_detection"),
+    ("Golden Benchmark", "One check set per NIST SP 800-53 control and platform, at the stricter of the STIG and CIS values", "golden"),
 ]
 
 

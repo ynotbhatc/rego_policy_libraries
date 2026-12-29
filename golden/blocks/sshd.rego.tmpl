@@ -1,0 +1,72 @@
+# sshd settings, one entry per shape supplied: input.ssh_config.<Keyword> (STIG shape: a number for numeric keywords,
+# null when the keyword is not set) and input.ssh.sshd_config_raw (CIS shape: `sshd -T` output, or sshd_config text, of
+# which only the lines before the first Match block are the host's own settings; the first occurrence wins).
+
+_sshd_field(path) := {{"source": concat(".", path), "raw": false, "set": true, "value": v} |
+	v := object.get(input, path, null)
+	v != null
+}
+
+_sshd_text(keyword) := {{"source": sprintf("ssh.sshd_config_raw: %s", [keyword]), "raw": true, "set": count(vs) > 0, "value": _first_or_null(vs)} |
+	_usable_text(input.ssh.sshd_config_raw)
+	vs := _sshd_values(keyword)
+}
+
+_first_or_null(vs) := vs[0] if count(vs) > 0
+
+_first_or_null(vs) := null if count(vs) == 0
+
+_sshd_unreadable := {{"source": "ssh.sshd_config_raw", "raw": true, "set": true, "value": {"unreadable": type_name(v)}} |
+	v := object.get(input, ["ssh", "sshd_config_raw"], null)
+	v != null
+	not _usable_text(v)
+}
+
+_sshd(path, keyword) := (_sshd_field(path) | _sshd_text(keyword)) | _sshd_unreadable
+
+_sshd_global := array.slice(ls, 0, end) if {
+	ls := _lines(input.ssh.sshd_config_raw)
+	end := min(array.concat([i | some i, l in ls; regex.match(`(?i)^match\s`, l)], [count(ls)]))
+}
+
+_sshd_values(keyword) := [trim_space(m[2]) |
+	some l in _sshd_global
+	some m in regex.find_all_string_submatch_n(`^([A-Za-z0-9]+)(?:\s*=\s*|\s+)(.*)$`, l, 1)
+	lower(m[1]) == keyword
+]
+
+# a numeric keyword against the parameter `name`
+_sshd_num_state(name, s) := "unset" if {
+	s.set == false
+} else := "invalid" if {
+	is_object(s.value)
+} else := _num_state(name, _decimal(s.value)) if {
+	s.raw == true
+	_is_decimal(s.value)
+} else := "unmet" if {
+	s.raw == true
+} else := _num_state(name, s.value)
+
+# a keyword with a value from an `allowed` parameter
+_sshd_allowed_state(name, s) := "unset" if {
+	s.set == false
+} else := _allowed_state(name, s.value)
+
+# a comma-separated keyword whose every entry must be in an `allowed` parameter
+_sshd_csv_state(name, s) := "unset" if {
+	s.set == false
+} else := _csv_state(name, s.value)
+
+# a keyword with a fixed value
+_sshd_is_state(s, want) := "unset" if {
+	s.set == false
+} else := "invalid" if {
+	not is_string(s.value)
+} else := _state(lower(trim_space(s.value)) == want)
+
+# a keyword whose value must match a pattern
+_sshd_match_state(s, pattern) := "unset" if {
+	s.set == false
+} else := "invalid" if {
+	not is_string(s.value)
+} else := _state(regex.match(pattern, trim_space(s.value)))

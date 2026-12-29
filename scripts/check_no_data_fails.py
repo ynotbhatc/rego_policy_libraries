@@ -37,10 +37,10 @@ def entrypoints():
 def evaluate(eps, inp):
     refs = ", ".join(f'"{e}": object.get(data, {json.dumps(e.split("/"))}, null)' for e in eps)
     q = "{" + refs + "}"
-    dirs = sorted({p.split("/")[0] for p in ("benchmarks", "frameworks", "governance", "threat_detection", "crosswalk", "enforcement") if (ROOT / p).exists()})
+    dirs = sorted({p.split("/")[0] for p in ("benchmarks", "frameworks", "governance", "threat_detection", "crosswalk", "enforcement", "golden") if (ROOT / p).exists()})
     cmd = ["opa", "eval", "-I", "-f", "json", "--ignore", "tests", "--ignore", "test_*", "--ignore", "*_test.rego", q]
     for d in dirs:
-        cmd += ["-d", str(ROOT / d)]
+        cmd += ["-d", f"golden:{ROOT / d}" if d == "golden" else str(ROOT / d)]
     out = subprocess.run(cmd, input=json.dumps(inp), capture_output=True, text=True, cwd=ROOT)
     if out.returncode:
         sys.exit(out.stderr)

@@ -250,7 +250,7 @@ def main():
     for p in sorted(ROOT.rglob("*.rego")):
         rel = p.relative_to(ROOT)
         if rel.parts[0] not in ("benchmarks", "frameworks", "governance",
-                                "enforcement", "threat_detection"):
+                                "enforcement", "threat_detection", "golden"):
             continue
         if is_test(p):
             continue
@@ -460,7 +460,7 @@ Is one a replacement for the other? Usually not: {html.escape(cname)} is {html.e
     # sitemap
     # <lastmod> is the last commit that touched what the page is made from: the policy directory for a
     # standard page, the policy trees for the homepage, and this script plus the README count line for the rest.
-    policy_trees = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection"]
+    policy_trees = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "golden"]
     modified[f"{SITE}/"] = lastmod(*policy_trees, "scripts/gen_pages_catalog.py")
     generated = lastmod("scripts/build_site.py", "README.md", "docs/metrics.json")
     urls = [f"{SITE}/", f"{SITE}/largest-policy-library.html", f"{SITE}/{LABEL_PAGE}", f"{SITE}/find.html"] + compare_urls + [f"{SITE}/standard/{s}.html" for s, _, _, _ in built]

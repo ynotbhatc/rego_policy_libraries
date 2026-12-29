@@ -1,0 +1,72 @@
+# PAM stacks, one entry per shape supplied: input.pam_d[<file>] is a list of lines (STIG shape); input.pam.system_auth
+# and input.pam.password_auth are text (CIS shape), the first with every file under an "=== <name> ===" header.
+# In the STIG shape input.pam.password_auth is an object with other facts, which is not a stack and is not read here.
+
+_pam_stacks["system-auth"] contains {"source": "pam_d.system-auth", "lines": _pam_list(v)} if {
+	v := object.get(input, ["pam_d", "system-auth"], null)
+	v != null
+}
+
+_pam_stacks["password-auth"] contains {"source": "pam_d.password-auth", "lines": _pam_list(v)} if {
+	v := object.get(input, ["pam_d", "password-auth"], null)
+	v != null
+}
+
+_pam_stacks["system-auth"] contains {"source": "pam.system_auth", "lines": _pam_text(v)} if {
+	v := object.get(input, ["pam", "system_auth"], null)
+	v != null
+}
+
+_pam_stacks["password-auth"] contains {"source": "pam.password_auth", "lines": _pam_text(v)} if {
+	v := object.get(input, ["pam", "password_auth"], null)
+	v != null
+	not is_object(v)
+}
+
+# null marks a stack that was sent and cannot be read
+_pam_list(v) := [trim_space(l) | some l in v] if {
+	is_array(v)
+	count(v) > 0
+	every l in v {
+		is_string(l)
+		trim_space(l) != ""
+	}
+} else := null
+
+_pam_text(v) := _lines(split(split(v, "=== system-auth ===")[1], "\n===")[0]) if {
+	is_string(v)
+	contains(v, "=== system-auth ===")
+} else := _lines(v) if {
+	_usable_text(v)
+} else := null
+
+# the lines of one management group (auth, account, password, session) that call a module
+_pam_calls(lines, group, module) := [l |
+	some l in lines
+	regex.match(sprintf(`^-?%s\s+(\[[^\]]*\]|\S+)\s+%s(\s|$)`, [group, replace(module, ".", `\.`)]), l)
+]
+
+_pam_has(lines, group, module, argument) if {
+	some l in _pam_calls(lines, group, module)
+	regex.match(argument, l)
+}
+
+# every line that calls the module (at least one in the group) carries the argument
+_pam_all(lines, group, module, argument) if {
+	count(_pam_calls(lines, group, module)) > 0
+	every l in _pam_calls(lines, group, module) { regex.match(argument, l) }
+}
+
+# `option=<n>` on a module's lines overrides the configuration file. {source, value} for every one found.
+_pam_overrides(module, option) := {{"source": sprintf("%s: %s %s", [s.source, module, option]), "value": to_number(m[1])} |
+	some file in ["system-auth", "password-auth"]
+	some s in _pam_stacks[file]
+	some l in s.lines
+	contains(l, module)
+	some m in regex.find_all_string_submatch_n(sprintf(`\s%s=([0-9]+)(?:\s|$)`, [option]), l, -1)
+}
+
+# what a finding shows of a stack: the lines that name the module
+_module_lines(null, _) := "unreadable"
+
+_module_lines(lines, module) := [l | some l in lines; contains(l, module)] if is_array(lines)

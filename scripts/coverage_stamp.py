@@ -148,10 +148,10 @@ def empty_input_state(root=ROOT):
     import json, subprocess, tempfile
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         f.write("{}"); empty = f.name
-    trees = [d for d in ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk") if (root / d).is_dir()]
+    trees = [d for d in ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden") if (root / d).is_dir()]
     cmd = [os.environ.get("OPA", "opa"), "eval", "-f", "json", "--ignore", ".github", "--ignore", "converters", "--ignore", "tests", "-i", empty, "data"]
     for d in trees:
-        cmd += ["-d", str(root / d)]
+        cmd += ["-d", f"golden:{root / d}" if d == "golden" else str(root / d)]
     out = subprocess.run(cmd, capture_output=True, text=True)
     if out.returncode != 0:
         raise SystemExit("opa eval on empty input failed:\n" + out.stderr[:500])

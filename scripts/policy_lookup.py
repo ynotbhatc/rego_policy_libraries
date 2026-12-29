@@ -38,7 +38,7 @@ ROOT = HERE.parent
 IN_CLONE = (ROOT / "standards.yaml").is_file() and (ROOT / "benchmarks").is_dir()
 LOOKUP_JSON = "docs/lookup.json"
 LOOKUP_MD = "docs/LOOKUP.md"
-POLICY_TREES = ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk")
+POLICY_TREES = ("benchmarks", "frameworks", "governance", "enforcement", "threat_detection", "crosswalk", "golden")
 LABEL_RANK = {"validated": 0, "partial": 1, "experimental": 2}
 ROADMAP = "docs/FRAMEWORK_ROADMAP.md"
 REQUEST_URL = f"https://github.com/{REPO}/issues/new?template=framework_request.yml"
