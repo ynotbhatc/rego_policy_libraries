@@ -96,7 +96,7 @@ def main():
                 spine[c]["stig"][fw[len("stig_"):]].append(sid)
     for e in inv:
         for c in e["controls"]:
-            if ID_800_53.match(c["id"]) and e["framework"] not in OVERLAY_CATALOGS:  # only ids in a real 800-53 family (CJIS "AA-1" is not one)
+            if ID_800_53.match(c["id"]) and e["framework"] not in OVERLAY_CATALOGS:  # only ids in a real 800-53 family (CJIS "5.20.2" is not one)
                 spine[c["id"]]["lib"].append(f"{e['framework']}:{c['id']}")
     for cid in [k for k in spine if not ID_800_53.match(k)]:
         del spine[cid]
