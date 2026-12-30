@@ -1,7 +1,7 @@
 # The Compliance Spine
 
-**Version:** v1.3
-**Date:** 2026-12-16
+**Version:** v1.4
+**Date:** 2026-12-30
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 A technical check is run once, on the system it applies to. Its result is then reported against every standard
@@ -36,14 +36,15 @@ RHEL-09-411075       AC-7                NIST 800-53 AC-7, FedRAMP AC-7, 800-171
 
 ## What is measured
 
-Counted from `crosswalk/` on 2026-12-05, after 37 STIGs were added.
+Counted from `crosswalk/` on 2026-12-30: 37 STIGs were added on 2026-12-05, and two Windows Server 2022 rules that V2R11
+no longer holds were taken out on 2026-12-30.
 
 | Measure | Value |
 |---|---|
-| STIG rules on the spine | 6,803 |
+| STIG rules on the spine | 6,801 |
 | STIG platforms | 60 (Linux, Windows, macOS, directory and DNS, databases, containers, network, virtualisation, web and application servers, browsers and office software, automation) |
 | Distinct 800-53 base controls those rules reach | 76, in 11 control families |
-| Rule-to-control pairs | 8,315: 8,310 in the main table and 5 held per benchmark, where two STIGs give one rule id different controls (907 rules map to more than one control) |
+| Rule-to-control pairs | 8,313: 8,308 in the main table and 5 held per benchmark, where two STIGs give one rule id different controls (907 rules map to more than one control) |
 | Controls checked on 20 or more of the 60 platforms | 36 |
 | Controls checked on 40 or more | 6: CM-6 (53), CM-7 (51), IA-5 (45), AU-3 (45), AU-12 (44), SC-5 (42) |
 | Controls checked on all 60 platforms | none |

@@ -9,9 +9,9 @@
 #     checks: 2
 #     cited: 2
 #     expected: 277
-#     found: 103
+#     found: 277
 #     scope: directory
-#     density: sparse
+#     density: full
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report

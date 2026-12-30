@@ -286,6 +286,39 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-12.04",
+      "title": "a domain controller ends an idle LDAP connection in time",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-12.04"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-12.04"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3d16e62b-71fd-5a75-9986-7cf4ec1f05a3",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-12.04_stmt",
+        "name": "statement",
+        "prose": "a domain controller ends an idle LDAP connection in time"
+       }
+      ],
+      "class": "security"
      }
     ]
    },
@@ -637,6 +670,39 @@
         "id": "golden_windows_server_2022-AC-17.10_stmt",
         "name": "statement",
         "prose": "nobody can ask for Remote Assistance"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AC-17.11",
+      "title": "a member of a domain refuses the domain's most privileged groups over Remote Desktop",
+      "props": [
+       {
+        "name": "label",
+        "value": "AC-17.11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AC-17.11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.ac_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#467c9c5a-2f54-5e6f-8fb0-8c80be1f54f1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AC-17.11_stmt",
+        "name": "statement",
+        "prose": "a member of a domain refuses the domain's most privileged groups over Remote Desktop"
        }
       ],
       "class": "security"
@@ -2326,6 +2392,105 @@
         "id": "golden_windows_server_2022-AU-12.44_stmt",
         "name": "statement",
         "prose": "the firewall logs accepted connections (public profile)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.45",
+      "title": "Windows audits refused handles to audited objects",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.45"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.45"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.45_stmt",
+        "name": "statement",
+        "prose": "Windows audits refused handles to audited objects"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.46",
+      "title": "Windows audits access to audited registry keys",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.46"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.46"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.46_stmt",
+        "name": "statement",
+        "prose": "Windows audits access to audited registry keys"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-AU-12.47",
+      "title": "only the named groups manage the audit settings and the security log",
+      "props": [
+       {
+        "name": "label",
+        "value": "AU-12.47"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AU-12.47"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.au_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5462bd9b-e561-5cd7-acad-d7b2ef0a3f7b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-AU-12.47_stmt",
+        "name": "statement",
+        "prose": "only the named groups manage the audit settings and the security log"
        }
       ],
       "class": "security"
@@ -4957,6 +5122,270 @@
         "id": "golden_windows_server_2022-CM-7.79_stmt",
         "name": "statement",
         "prose": "codecs are not downloaded"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.80",
+      "title": "the fax server is not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.80"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.80"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.80_stmt",
+        "name": "statement",
+        "prose": "the fax server is not installed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.81",
+      "title": "the FTP server is not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.81"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.81"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.81_stmt",
+        "name": "statement",
+        "prose": "the FTP server is not installed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.82",
+      "title": "the Peer Name Resolution Protocol is not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.82"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.82"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.82_stmt",
+        "name": "statement",
+        "prose": "the Peer Name Resolution Protocol is not installed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.83",
+      "title": "the simple TCP/IP services are not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.83"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.83"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.83_stmt",
+        "name": "statement",
+        "prose": "the simple TCP/IP services are not installed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.84",
+      "title": "the Telnet client is not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.84"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.84"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.84_stmt",
+        "name": "statement",
+        "prose": "the Telnet client is not installed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.85",
+      "title": "the TFTP client is not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.85"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.85"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.85_stmt",
+        "name": "statement",
+        "prose": "the TFTP client is not installed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.86",
+      "title": "the SMB version 1 feature is not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.86"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.86"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.86_stmt",
+        "name": "statement",
+        "prose": "the SMB version 1 feature is not installed"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "golden_windows_server_2022-CM-7.87",
+      "title": "PowerShell 2.0 is not installed",
+      "props": [
+       {
+        "name": "label",
+        "value": "CM-7.87"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CM-7.87"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "golden.windows_server_2022.cm_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9dc93d0-7740-5384-a8a6-3c1c523112ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "golden_windows_server_2022-CM-7.87_stmt",
+        "name": "statement",
+        "prose": "PowerShell 2.0 is not installed"
        }
       ],
       "class": "security"

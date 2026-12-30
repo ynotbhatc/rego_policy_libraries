@@ -5,6 +5,15 @@
 #   framework: stig_windows_server_2022
 #   source: disa
 #   domains: [windows]
+#   coverage:
+#     checks: 8
+#     cited: 8
+#     density: section
+#     basis: role
+#     tested: true
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.8.0
 package stig.windows_server_2022.windows_features
 
 # DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide

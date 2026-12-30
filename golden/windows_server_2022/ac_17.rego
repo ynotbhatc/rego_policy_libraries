@@ -6,8 +6,8 @@
 #   source: aac
 #   domains: [windows]
 #   coverage:
-#     checks: 10
-#     cited: 10
+#     checks: 11
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true

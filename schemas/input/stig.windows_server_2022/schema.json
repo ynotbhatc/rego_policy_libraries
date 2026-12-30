@@ -13,16 +13,769 @@
  "x-fixture": "data.stig.windows_server_2022_acceptance_r3.base",
  "type": "object",
  "properties": {
+  "accounts": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "enabled": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "renamed-admin"
+      ]
+     },
+     "password_required": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "smartcard_required": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
+    }
+   }
+  },
   "attest": {
-   "description": "Read in registry_cc.rego.",
+   "description": "Read in registry_cc.rego, reviews.rego, windows_features.rego.",
    "type": "object",
    "properties": {
+    "wn22_00_000010_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000020_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000030_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000040_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000050_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000060_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000070_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000080_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000100_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000110_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000120_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000140_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000150_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000160_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000170_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000180_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000190_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000210_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000220_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000230_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000240_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000250_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000260_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000270_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000280_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000300_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000310_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000420_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000430_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000440_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_00_000450_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_au_000010_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_au_000020_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_au_000030_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_au_000040_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_au_000050_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_au_000060_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "wn22_cc_000530_transcript_directory_acl": {
      "description": "Read in registry_cc.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
       true
+     ]
+    },
+    "wn22_dc_000010_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000070_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000080_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000090_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000100_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000110_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000120_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000130_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000140_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000150_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000170_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000180_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000190_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000200_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000210_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000220_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000280_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000290_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000300_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_dc_000406_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_ms_000010_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_pk_000010_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_pk_000020_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wn22_pk_000030_met": {
+     "description": "Read in reviews.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "audit_policy": {
+   "description": "Read in audit_policy.rego.",
+   "type": "object",
+   "properties": {
+    "{0cce9210-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9211-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9212-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9213-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9214-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9215-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9216-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9217-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "{0cce921b-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce921e-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9223-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "{0cce9227-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9228-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce922b-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce922f-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9230-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9231-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9235-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9236-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9237-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce923a-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce923b-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce923c-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce923f-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9245-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
+    },
+    "{0cce9248-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "{0cce9249-69ae-11d9-bed3-505054503030}": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
      ]
     }
    }
@@ -77,8 +830,58 @@
     }
    }
   },
+  "directory_service": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "max_conn_idle_time": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      300
+     ]
+    }
+   }
+  },
+  "firmware": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "mode": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "UEFI"
+     ]
+    },
+    "secure_boot": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "krbtgt": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "password_age_days": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      180
+     ]
+    }
+   }
+  },
   "registry": {
-   "description": "Read in registry_cc.rego, registry_other.rego, registry_so.rego.",
+   "description": "Read in registry_cc.rego, registry_other.rego, registry_so.rego, windows_features.rego.",
    "type": "object",
    "properties": {
     "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments": {
@@ -92,15 +895,6 @@
        "examples": [
         2
        ]
-      }
-     }
-    },
-    "HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments": {
-     "description": "Read in registry_other.rego.",
-     "type": "object",
-     "properties": {
-      "SaveZoneInformation": {
-       "description": "Read in registry_other.rego."
       }
      }
     },
@@ -1237,13 +2031,10 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "NoAutorun": {
-       "description": "Read in registry_cc.rego."
-      },
-      "PreXPSP2ShellProtocolBehavior": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1327,12 +2118,9 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "AllowBasicAuthInClear": {
-       "description": "Read in registry_cc.rego."
-      },
       "DisableEnclosureDownload": {
        "description": "Read in registry_cc.rego."
       }
@@ -1456,16 +2244,10 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "NoAutoplayfornonVolume": {
-       "description": "Read in registry_cc.rego."
-      },
-      "NoDataExecutionPrevention": {
-       "description": "Read in registry_cc.rego."
-      },
-      "NoHeapTerminationOnCorruption": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1480,16 +2262,13 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "AlwaysInstallElevated": {
        "description": "Read in registry_cc.rego."
       },
       "EnableUserControl": {
-       "description": "Read in registry_cc.rego."
-      },
-      "SafeForScripting": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1692,15 +2471,6 @@
       }
      }
     },
-    "HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Policies\\\\EarlyLaunch": {
-     "description": "Read in registry_cc.rego.",
-     "type": "object",
-     "properties": {
-      "DriverLoadPolicy": {
-       "description": "Read in registry_cc.rego."
-      }
-     }
-    },
     "HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LDAP": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -1826,15 +2596,632 @@
     }
    }
   },
+  "registry_users": {
+   "description": "Read in registry_other.rego."
+  },
+  "secedit": {
+   "description": "Read in account_policy.rego, user_rights.rego.",
+   "type": "object",
+   "properties": {
+    "kerberos_policy": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "MaxClockSkew": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        5
+       ]
+      },
+      "MaxRenewAge": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        7
+       ]
+      },
+      "MaxServiceAge": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        600
+       ]
+      },
+      "MaxTicketAge": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        10
+       ]
+      },
+      "TicketValidateClient": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "privilege_rights": {
+     "description": "Read in user_rights.rego.",
+     "type": "object",
+     "properties": {
+      "SeAuditPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-19"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-19",
+         "S-1-5-20"
+        ]
+       ]
+      },
+      "SeBackupPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeCreateGlobalPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544",
+         "S-1-5-6",
+         "S-1-5-19"
+        ]
+       ]
+      },
+      "SeCreatePagefilePrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeCreateSymbolicLinkPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeDebugPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeDenyBatchLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-21-1000000001-1000000002-1000000003-512"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-21-1000000001-1000000002-1000000003-512",
+         "S-1-5-21-1000000001-1000000002-1000000003-519",
+         "S-1-5-32-546"
+        ]
+       ]
+      },
+      "SeDenyInteractiveLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-21-1000000001-1000000002-1000000003-512"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-21-1000000001-1000000002-1000000003-512",
+         "S-1-5-21-1000000001-1000000002-1000000003-519",
+         "S-1-5-32-546"
+        ]
+       ]
+      },
+      "SeDenyNetworkLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-113"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-113",
+         "S-1-5-21-1000000001-1000000002-1000000003-512",
+         "S-1-5-21-1000000001-1000000002-1000000003-519"
+        ]
+       ]
+      },
+      "SeDenyRemoteInteractiveLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-113"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-113",
+         "S-1-5-21-1000000001-1000000002-1000000003-512",
+         "S-1-5-21-1000000001-1000000002-1000000003-519"
+        ]
+       ]
+      },
+      "SeImpersonatePrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544",
+         "S-1-5-6",
+         "S-1-5-19"
+        ]
+       ]
+      },
+      "SeIncreaseBasePriorityPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeInteractiveLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeLoadDriverPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeMachineAccountPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeManageVolumePrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeNetworkLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544",
+         "S-1-5-11"
+        ]
+       ]
+      },
+      "SeProfileSingleProcessPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeRemoteInteractiveLogonRight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeRemoteShutdownPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeRestorePrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeSecurityPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeSystemEnvironmentPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      },
+      "SeTakeOwnershipPrivilege": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S-1-5-32-544"
+        ]
+       },
+       "examples": [
+        [
+         "S-1-5-32-544"
+        ]
+       ]
+      }
+     }
+    },
+    "system_access": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ClearTextPassword": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "EnableGuestAccount": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "LSAAnonymousNameLookup": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "LockoutBadCount": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        3
+       ]
+      },
+      "LockoutDuration": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        15
+       ]
+      },
+      "MaximumPasswordAge": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        180
+       ]
+      },
+      "MinimumPasswordAge": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "MinimumPasswordLength": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        14
+       ]
+      },
+      "NewAdministratorName": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "RenamedAdmin"
+       ]
+      },
+      "NewGuestName": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "RenamedGuest"
+       ]
+      },
+      "PasswordComplexity": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "PasswordHistorySize": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        24
+       ]
+      },
+      "ResetLockoutCount": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        15
+       ]
+      }
+     }
+    }
+   }
+  },
   "system_info": {
-   "description": "Read in registry_cc.rego, registry_other.rego, registry_so.rego.",
+   "description": "Read in account_policy.rego, audit_policy.rego, registry_cc.rego, registry_other.rego and 5 more.",
    "type": "object",
    "properties": {
     "classification": {
-     "description": "Read in registry_cc.rego."
+     "description": "Read in registry_cc.rego, reviews.rego."
     },
     "domain_role": {
-     "description": "Read in registry_cc.rego, registry_other.rego."
+     "description": "Read in account_policy.rego, audit_policy.rego, registry_cc.rego, registry_other.rego and 4 more."
     },
     "events_written_to_audit_server": {
      "description": "Read in registry_cc.rego."
@@ -1846,30 +3233,275 @@
      "description": "Read in stig_windows_server_2022_complete.rego."
     },
     "installation_type": {
-     "description": "Read in registry_so.rego."
+     "description": "Read in registry_so.rego, reviews.rego."
     },
     "sharepoint_server": {
      "description": "Read in registry_so.rego."
     },
     "smb1_feature_removed": {
      "description": "Read in registry_other.rego."
+    },
+    "windows_domain_member": {
+     "description": "Read in user_rights.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    }
+   }
+  },
+  "tpm": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "present": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "ready": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "spec_version": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2.0, 0, 1.59"
+     ]
+    }
+   }
+  },
+  "volumes": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "file_system": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "NTFS"
+      ]
+     },
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "C:"
+      ]
+     },
+     "system_partition": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       false
+      ]
+     }
+    }
+   }
+  },
+  "windows_features": {
+   "description": "Read in user_rights.rego, windows_features.rego.",
+   "type": "object",
+   "properties": {
+    "FS-SMB1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Available"
+     ]
+    },
+    "Fax": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Available"
+     ]
+    },
+    "Hyper-V": {
+     "description": "Read in user_rights.rego."
+    },
+    "PNRP": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Absent"
+     ]
+    },
+    "PowerShell-v2": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Removed"
+     ]
+    },
+    "Simple-TCPIP": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Available"
+     ]
+    },
+    "TFTP-Client": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Absent"
+     ]
+    },
+    "Telnet-Client": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Removed"
+     ]
+    },
+    "Web-Ftp-Service": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Removed"
+     ]
     }
    }
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
+  "accounts",
+  "accounts[].enabled",
+  "accounts[].name",
+  "accounts[].password_required",
+  "accounts[].smartcard_required",
   "attest",
+  "attest.wn22_00_000010_met",
+  "attest.wn22_00_000020_met",
+  "attest.wn22_00_000030_met",
+  "attest.wn22_00_000040_met",
+  "attest.wn22_00_000050_met",
+  "attest.wn22_00_000060_met",
+  "attest.wn22_00_000070_met",
+  "attest.wn22_00_000080_met",
+  "attest.wn22_00_000100_met",
+  "attest.wn22_00_000110_met",
+  "attest.wn22_00_000120_met",
+  "attest.wn22_00_000140_met",
+  "attest.wn22_00_000150_met",
+  "attest.wn22_00_000160_met",
+  "attest.wn22_00_000170_met",
+  "attest.wn22_00_000180_met",
+  "attest.wn22_00_000190_met",
+  "attest.wn22_00_000210_met",
+  "attest.wn22_00_000220_met",
+  "attest.wn22_00_000230_met",
+  "attest.wn22_00_000240_met",
+  "attest.wn22_00_000250_met",
+  "attest.wn22_00_000260_met",
+  "attest.wn22_00_000270_met",
+  "attest.wn22_00_000280_met",
+  "attest.wn22_00_000300_met",
+  "attest.wn22_00_000310_met",
+  "attest.wn22_00_000420_met",
+  "attest.wn22_00_000430_met",
+  "attest.wn22_00_000440_met",
+  "attest.wn22_00_000450_met",
+  "attest.wn22_au_000010_met",
+  "attest.wn22_au_000020_met",
+  "attest.wn22_au_000030_met",
+  "attest.wn22_au_000040_met",
+  "attest.wn22_au_000050_met",
+  "attest.wn22_au_000060_met",
   "attest.wn22_cc_000530_transcript_directory_acl",
+  "attest.wn22_dc_000010_met",
+  "attest.wn22_dc_000070_met",
+  "attest.wn22_dc_000080_met",
+  "attest.wn22_dc_000090_met",
+  "attest.wn22_dc_000100_met",
+  "attest.wn22_dc_000110_met",
+  "attest.wn22_dc_000120_met",
+  "attest.wn22_dc_000130_met",
+  "attest.wn22_dc_000140_met",
+  "attest.wn22_dc_000150_met",
+  "attest.wn22_dc_000170_met",
+  "attest.wn22_dc_000180_met",
+  "attest.wn22_dc_000190_met",
+  "attest.wn22_dc_000200_met",
+  "attest.wn22_dc_000210_met",
+  "attest.wn22_dc_000220_met",
+  "attest.wn22_dc_000280_met",
+  "attest.wn22_dc_000290_met",
+  "attest.wn22_dc_000300_met",
+  "attest.wn22_dc_000406_met",
+  "attest.wn22_ms_000010_met",
+  "attest.wn22_pk_000010_met",
+  "attest.wn22_pk_000020_met",
+  "attest.wn22_pk_000030_met",
+  "audit_policy",
+  "audit_policy[\"{0cce9210-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9211-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9212-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9213-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9214-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9215-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9216-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9217-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce921b-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce921e-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9223-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9227-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9228-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce922b-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce922f-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9230-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9231-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9235-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9236-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9237-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923a-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923b-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923c-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce923f-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9245-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9248-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9249-69ae-11d9-bed3-505054503030}\"]",
   "device_guard",
   "device_guard.RequiredSecurityProperties",
   "device_guard.SecurityServicesRunning",
   "device_guard.VirtualizationBasedSecurityStatus",
+  "directory_service",
+  "directory_service.max_conn_idle_time",
+  "firmware",
+  "firmware.mode",
+  "firmware.secure_boot",
+  "krbtgt",
+  "krbtgt.password_age_days",
   "registry",
   "registry[\"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments\"]",
   "registry[\"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments\"].SaveZoneInformation",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments\"]",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments\"].SaveZoneInformation",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"]",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].CachedLogonsCount",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].scremoveoption",
@@ -2029,7 +3661,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\CredUI\"].EnumerateAdministrators",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"].NoAutorun",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"].PreXPSP2ShellProtocolBehavior",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"].ConsentPromptBehaviorAdmin",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"].ConsentPromptBehaviorUser",
@@ -2052,7 +3683,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Cryptography\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Cryptography\"].ForceKeyProtection",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"]",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"].AllowBasicAuthInClear",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"].DisableEnclosureDownload",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Power\\\\PowerSettings\\\\0e796bdb-100d-47d6-a2d5-f7d2daa51f51\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Power\\\\PowerSettings\\\\0e796bdb-100d-47d6-a2d5-f7d2daa51f51\"].ACSettingIndex",
@@ -2084,14 +3714,11 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\EventLog\\\\System\"].MaxSize",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoAutoplayfornonVolume",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoDataExecutionPrevention",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoHeapTerminationOnCorruption",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Group Policy\\\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Group Policy\\\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\"].NoGPOListChanges",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].AlwaysInstallElevated",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].EnableUserControl",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].SafeForScripting",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\LanmanWorkstation\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\LanmanWorkstation\"].AllowInsecureGuestAuth",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\NetworkProvider\\\\HardenedPaths\"]",
@@ -2141,8 +3768,6 @@
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\SecurityProviders\\\\Wdigest\"].UseLogonCredential",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Session Manager\"]",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Session Manager\"].ProtectionMode",
-  "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Policies\\\\EarlyLaunch\"]",
-  "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Policies\\\\EarlyLaunch\"].DriverLoadPolicy",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LDAP\"]",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LDAP\"].LDAPClientIntegrity",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LanManServer\\\\Parameters\"]",
@@ -2174,6 +3799,53 @@
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\Tcpip\\\\Parameters\"].EnableICMPRedirect",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\mrxsmb10\"]",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\mrxsmb10\"].Start",
+  "registry_users",
+  "secedit",
+  "secedit.kerberos_policy",
+  "secedit.kerberos_policy.MaxClockSkew",
+  "secedit.kerberos_policy.MaxRenewAge",
+  "secedit.kerberos_policy.MaxServiceAge",
+  "secedit.kerberos_policy.MaxTicketAge",
+  "secedit.kerberos_policy.TicketValidateClient",
+  "secedit.privilege_rights",
+  "secedit.privilege_rights.SeAuditPrivilege",
+  "secedit.privilege_rights.SeBackupPrivilege",
+  "secedit.privilege_rights.SeCreateGlobalPrivilege",
+  "secedit.privilege_rights.SeCreatePagefilePrivilege",
+  "secedit.privilege_rights.SeCreateSymbolicLinkPrivilege",
+  "secedit.privilege_rights.SeDebugPrivilege",
+  "secedit.privilege_rights.SeDenyBatchLogonRight",
+  "secedit.privilege_rights.SeDenyInteractiveLogonRight",
+  "secedit.privilege_rights.SeDenyNetworkLogonRight",
+  "secedit.privilege_rights.SeDenyRemoteInteractiveLogonRight",
+  "secedit.privilege_rights.SeImpersonatePrivilege",
+  "secedit.privilege_rights.SeIncreaseBasePriorityPrivilege",
+  "secedit.privilege_rights.SeInteractiveLogonRight",
+  "secedit.privilege_rights.SeLoadDriverPrivilege",
+  "secedit.privilege_rights.SeMachineAccountPrivilege",
+  "secedit.privilege_rights.SeManageVolumePrivilege",
+  "secedit.privilege_rights.SeNetworkLogonRight",
+  "secedit.privilege_rights.SeProfileSingleProcessPrivilege",
+  "secedit.privilege_rights.SeRemoteInteractiveLogonRight",
+  "secedit.privilege_rights.SeRemoteShutdownPrivilege",
+  "secedit.privilege_rights.SeRestorePrivilege",
+  "secedit.privilege_rights.SeSecurityPrivilege",
+  "secedit.privilege_rights.SeSystemEnvironmentPrivilege",
+  "secedit.privilege_rights.SeTakeOwnershipPrivilege",
+  "secedit.system_access",
+  "secedit.system_access.ClearTextPassword",
+  "secedit.system_access.EnableGuestAccount",
+  "secedit.system_access.LSAAnonymousNameLookup",
+  "secedit.system_access.LockoutBadCount",
+  "secedit.system_access.LockoutDuration",
+  "secedit.system_access.MaximumPasswordAge",
+  "secedit.system_access.MinimumPasswordAge",
+  "secedit.system_access.MinimumPasswordLength",
+  "secedit.system_access.NewAdministratorName",
+  "secedit.system_access.NewGuestName",
+  "secedit.system_access.PasswordComplexity",
+  "secedit.system_access.PasswordHistorySize",
+  "secedit.system_access.ResetLockoutCount",
   "system_info",
   "system_info.classification",
   "system_info.domain_role",
@@ -2182,6 +3854,25 @@
   "system_info.hostname",
   "system_info.installation_type",
   "system_info.sharepoint_server",
-  "system_info.smb1_feature_removed"
+  "system_info.smb1_feature_removed",
+  "system_info.windows_domain_member",
+  "tpm",
+  "tpm.present",
+  "tpm.ready",
+  "tpm.spec_version",
+  "volumes",
+  "volumes[].file_system",
+  "volumes[].name",
+  "volumes[].system_partition",
+  "windows_features",
+  "windows_features.Fax",
+  "windows_features.PNRP",
+  "windows_features[\"FS-SMB1\"]",
+  "windows_features[\"Hyper-V\"]",
+  "windows_features[\"PowerShell-v2\"]",
+  "windows_features[\"Simple-TCPIP\"]",
+  "windows_features[\"TFTP-Client\"]",
+  "windows_features[\"Telnet-Client\"]",
+  "windows_features[\"Web-Ftp-Service\"]"
  ]
 }

@@ -53,8 +53,8 @@ copied into each module between markers, from `golden/blocks/`:
 
 `core` is required. `conf` reads configuration text, `pam` PAM stacks, `sshd` sshd settings (needs `conf`), `host`
 packages, units and GNOME settings (needs `core` only). `windows` reads the registry, `secedit` and `auditpol` facts
-(needs `core` only): there a row names what it reads (`registry`, `user_registry`, `policy`, `right`, `audit`, `role`,
-`function`), and the block gives the readings. A registry value that must be absent passes only when its key is in the
+(needs `core` only), and the installed features: there a row names what it reads (`registry`, `user_registry`, `policy`,
+`right`, `audit`, `feature`, `fact`, `role`, `function`), and the block gives the readings. A registry value that must be absent passes only when its key is in the
 facts. `make golden` fills the markers in. Edit the template, not the copy. **checked**
 
 ## Input
@@ -78,7 +78,7 @@ A value the two benchmarks state differently, or that an organisation may have t
 | `default` | the golden default. At least as strict as both recorded values, or the entry has a `deviation`. **checked** |
 | `floor` | for a number: the lowest value that still does something (0 failed logons is no lock) |
 | `closed` | for a list whose entries each have a check of their own: a name outside the golden list is refused |
-| `stig`, `cis` | `{ids, value}` as the library's module enforces it; `value` is null when it states none. When the library does not hold the publisher's value, `note` says "source not in library", and the default may be looser than that value |
+| `stig`, `cis` | `{ids, value}` as the library's module enforces it; `value` is null when it states none. `note` then says why: the publisher states none, or its rule cannot be cited here. If the library does not hold the publisher's value, `note` says "source not in library", and the default may be looser than that value |
 | `stricter`, `why` | which one wins, and the reason |
 
 | Kind | Passes when | An override is stricter when |

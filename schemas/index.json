@@ -588,7 +588,7 @@
   "cis_windows_2022": {
    "derivation": "manifest",
    "schema": "schemas/input/cis_windows_2022/schema.json",
-   "known_paths": 553,
+   "known_paths": 601,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/windows_server_2022_modular/data/collector_manifest.json"
@@ -615,7 +615,7 @@
   "cis_windows_server_2022": {
    "derivation": "manifest",
    "schema": "schemas/input/cis_windows_server_2022/schema.json",
-   "known_paths": 553,
+   "known_paths": 601,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/windows_server_2022_modular/data/collector_manifest.json"
@@ -912,7 +912,7 @@
   "golden_windows_server_2022": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/golden_windows_server_2022/schema.json",
-   "known_paths": 302,
+   "known_paths": 337,
    "required_paths": 0,
    "source": [
     "golden/windows_server_2022/"
@@ -1979,7 +1979,7 @@
   "stig.windows_server_2022": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2022/schema.json",
-   "known_paths": 324,
+   "known_paths": 482,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2022/"
@@ -2448,7 +2448,7 @@
   "stig_windows_server_2022": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_windows_server_2022/schema.json",
-   "known_paths": 324,
+   "known_paths": 482,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2022/"
