@@ -428,13 +428,15 @@ _missing_seen(s) := "the value is not in the key" if {
 	lower(s[0]) in _keys_read
 } else := "the key is not in the facts"
 
-_missing_state(c, s) := "invalid" if {
-	not lower(s[0]) in _keys_read
-} else := "met" if {
+_missing_state(c, s) := "met" if {
+	lower(s[0]) in _keys_read
 	s[2] == "absent"
 } else := "unmet" if {
+	lower(s[0]) in _keys_read
 	count(c.registry) > 1
-} else := "unset"
+} else := "unset" if {
+	lower(s[0]) in _keys_read
+} else := "invalid"
 
 # comparisons. A REG_DWORD arrives as a JSON number and a REG_SZ as text, also when it holds a number; the wrong type
 # is a fault of the collection and leaves the check without an answer.
