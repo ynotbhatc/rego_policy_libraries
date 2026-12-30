@@ -956,7 +956,12 @@ def index_doc(recs, section_names):
             "recommendations": out}
 
 
-def manifest(checks):
+STIG_READS = "stig_reads_windows_server_2022.json"
+
+
+def manifest(checks, stig_reads=None):
+    """What a collector sends for the module. `stig_reads` names the list of what only the STIG and golden modules of the
+    same platform read (written by tools/stig_generators/gen_windows.py); a platform without one lists its own reads."""
     reg, ureg, guids, secedit, rights = set(), set(), set(), set(), set()
     for c in checks.values():
         k = c["kind"]
@@ -972,20 +977,39 @@ def manifest(checks):
             secedit.add(c["key"])
         elif k == "rights":
             rights.add(c["privilege"])
-    # what only the STIG and golden modules of this platform read: one collector feeds all three
-    stig = json.loads((pathlib.Path(__file__).parent / "stig_reads_windows_server_2022.json").read_text())["stig_reads"]
-    reg.update(tuple(x) for x in stig["registry"])
-    guids.update(stig["audit_policy_guids"])
-    secedit.update(stig["secedit_system_access"])
-    rights.update(stig["privilege_rights"])
-    return {
+    out = {
         "benchmark": f"{BENCHMARK} v{VERSION}",
         "contract": {
             "cis_profile": "{role: member_server|domain_controller, level: 1|2, next_generation: bool}",
-            "registry": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist, and send {} for a key that was looked up and holds none of its listed values: a key that is not in the document was not read. A key or value listed in two spellings is sent under each. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
-            "registry_users": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive; other HKU keys are ignored",
+            "registry": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist, and send {} for a key that was looked up and holds none of its listed values: a key that is not in the document was not read. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
+            "registry_users": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive, {} for a key that was looked up and holds none of its listed values; other HKU keys are ignored",
             "audit_policy": "{'<subcategory GUID, lower case, braces>': <auditpol /backup Setting Value as a JSON number: 0 none, 1 success, 2 failure, 3 both>}",
-            "secedit": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}, kerberos_policy: {<key>: <JSON number>} on a domain controller} from secedit /export; omit a right nobody holds",
+            "secedit": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}} from secedit /export; omit a right nobody holds",
+            "attestations": "[{control_id, attested_by, attested_on, evidence_ref}] for the Manual recommendations",
+        },
+        "registry": [list(x) for x in sorted(reg)],
+        "registry_users": [list(x) for x in sorted(ureg)],
+        "audit_policy_guids": sorted(guids),
+        "secedit_system_access": sorted(secedit),
+        "privilege_rights": sorted(rights),
+    }
+    if not stig_reads:
+        return out
+    # what only the STIG and golden modules of this platform read: one collector feeds all three
+    stig = json.loads((pathlib.Path(__file__).parent / stig_reads).read_text())["stig_reads"]
+    for name, found in (("registry", reg), ("audit_policy_guids", guids), ("secedit_system_access", secedit),
+                        ("privilege_rights", rights)):
+        found.update(tuple(x) if isinstance(x, list) else x for x in stig[name])
+        out[name] = [list(x) if isinstance(x, tuple) else x for x in sorted(found)]
+    out["secedit_kerberos_policy"] = stig["secedit_kerberos_policy"]
+    out["windows_features"] = stig["windows_features"]
+    contract = out["contract"]
+    contract["registry"] = contract["registry"].replace(
+        "was not read. The type", "was not read. A key or value listed in two spellings is sent under each. The type")
+    contract["secedit"] = contract["secedit"].replace(
+        "} from secedit", ", kerberos_policy: {<key>: <JSON number>} on a domain controller} from secedit")
+    attestations = contract.pop("attestations")
+    contract.update({
             "system_info": "{domain_role: domain_controller|member|standalone; windows_domain_member, exchange_server, sharepoint_server, smb1_feature_removed, events_written_to_audit_server: boolean; classification, installation_type: text}; read by the STIG and golden modules, no list below names it",
             "device_guard": "{RequiredSecurityProperties, SecurityServicesRunning: list of numbers; VirtualizationBasedSecurityStatus: number} from Win32_DeviceGuard; read by the STIG module, no list below names it",
             "tpm": "{present, ready: boolean; spec_version: text} from Win32_Tpm; read by the STIG module, no list below names it",
@@ -995,16 +1019,9 @@ def manifest(checks):
             "directory_service": "{max_conn_idle_time: seconds, or null when LDAPAdminLimits does not specify it} on a domain controller; read by the STIG and golden modules, no list below names it",
             "krbtgt": "{password_age_days: number} on a domain controller; read by the STIG module, no list below names it",
             "windows_features": "{<name>: Installed|Available|Removed, or Absent for a name Get-WindowsFeature does not know}, from ansible.windows.win_feature_info; read by the STIG and golden modules",
-            "attestations": "[{control_id, attested_by, attested_on, evidence_ref}] for the Manual recommendations",
-        },
-        "registry": [list(x) for x in sorted(reg)],
-        "registry_users": [list(x) for x in sorted(ureg)],
-        "audit_policy_guids": sorted(guids),
-        "secedit_system_access": sorted(secedit),
-        "privilege_rights": sorted(rights),
-        "secedit_kerberos_policy": stig["secedit_kerberos_policy"],
-        "windows_features": stig["windows_features"],
-    }
+        "attestations": attestations,
+    })
+    return out
 
 
 def main():
@@ -1058,7 +1075,7 @@ def main():
     # nested under its own key: OPA loads every JSON file in data/ at the same path, and a second top-level
     # "benchmark" key would collide with the index's
     (OUT / "data" / "collector_manifest.json").write_text(
-        json.dumps({"collector_manifest": manifest(checks)}, indent=2) + "\n")
+        json.dumps({"collector_manifest": manifest(checks, STIG_READS)}, indent=2) + "\n")
     import gen_windows_server_2022_tests as t  # noqa: E402  kept separate: fixtures are their own logic
     for name, content in t.tests(PKG, SECTIONS, recs, checks, MANUAL).items():
         write_generated(OUT / "tests" / name, content, me)

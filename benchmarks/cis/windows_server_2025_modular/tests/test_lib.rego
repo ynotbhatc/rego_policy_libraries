@@ -160,11 +160,16 @@ test_a_missing_value_fails if {
 	status(reg("eq", 1)) == "fail" with input as {"cis_profile": ms, "registry": {"HKLM\\Other": {"V": 1}}}
 }
 
-# a service that is not installed has no key: compliant for an "or Not Installed" row, never for a plain one
+# a service that is not installed has no key, which the collector sends as {}: compliant for an "or Not Installed" row,
+# never for a plain one
 test_eq_or_absent_accepts_the_value_or_no_value if {
 	status(reg("eq_or_absent", 4)) == "pass" with input as with_value(4)
-	status(reg("eq_or_absent", 4)) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\Other": {"V": 1}}}
-	status(reg("eq_or_absent", 4)) == "fail" with input as with_value(2)
+	status(reg("eq_or_absent", 4)) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\X": {}}}
+	status(reg("eq_or_absent", 4)) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\X": {"W": 1}}}
+	status(reg("eq", 4)) == "fail" with input as {"cis_profile": ms, "registry": {"HKLM\\X": {}}}
+	every bad in [2, "4", "", null, [], true] {
+		status(reg("eq_or_absent", 4)) == "fail" with input as with_value(bad)
+	}
 	status(reg("eq_or_absent", 4)) == "not_assessed" with input as {"cis_profile": ms, "secedit": {"system_access": {"A": 1}}}
 }
 
@@ -174,15 +179,98 @@ test_registry_not_collected_is_not_assessed if {
 
 test_absent_accepts_missing_or_empty if {
 	row := {"kind": "reg_absent", "profiles": ["L1_MS"], "path": "HKLM\\X", "name": "V"}
-	status(row) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\Y": {}}}
+	status(row) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\X": {}}}
+	status(row) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\X": {"W": 1}}}
 	status(row) == "pass" with input as with_value([])
-	status(row) == "fail" with input as with_value(0)
+	status(row) == "pass" with input as with_value("")
+	every bad in [0, null, false, {}, "x", ["x"]] {
+		status(row) == "fail" with input as with_value(bad)
+	}
+}
+
+absent_rows := [
+	{"kind": "reg_absent", "profiles": ["L1_DC", "L1_MS"], "path": "HKLM\\Soft\\Key", "name": "Value", "msg": "CIS T"},
+	{"kind": "reg", "profiles": ["L1_DC", "L1_MS"], "path": "HKLM\\Soft\\Key", "name": "Value", "op": "eq_or_absent", "value": 4, "msg": "CIS T"},
+	{"kind": "reg_all", "profiles": ["L1_DC", "L1_MS"], "items": [["HKLM\\Soft\\Key", "Value", "eq_or_absent", 4]], "msg": "CIS T"},
+]
+
+# A key that is not in the facts was not read: nothing shows that the value is absent.
+test_a_key_that_is_not_in_the_facts_is_missing_evidence if {
+	inp := {"cis_profile": ms, "registry": {"HKLM\\Other": {"V": 1}}}
+	every row in absent_rows {
+		status(row) == "fail" with input as inp
+		msgs := findings(row) with input as inp
+		count(msgs) == 1
+		startswith(msgs[0], "CIS T -- evidence missing — registry")
+		contains(msgs[0], "Key")
+		endswith(msgs[0], "not collected (counted as failed)")
+	}
+}
+
+# Windows ignores letter case in key and value names: a wrong value is found under any spelling, beside a good one too.
+test_a_wrong_value_in_other_letter_case_is_found if {
+	every row in absent_rows {
+		every keys in [
+			{"HKLM\\Soft\\Key": {"vALUE": 2}},
+			{"HKLM\\SOFT\\KEY": {"Value": 2}},
+			{"HKLM\\Soft\\Key": {}, "hklm\\soft\\key": {"value": 2}},
+			{"HKLM\\Soft\\Key": {"value": 2, "Value": ""}},
+		] {
+			status(row) == "fail" with input as {"cis_profile": ms, "registry": keys}
+			msgs := findings(row) with input as {"cis_profile": ms, "registry": keys}
+			count(msgs) == 1
+			contains(msgs[0], "-- found: ")
+			contains(msgs[0], "2")
+		}
+		status(row) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\SOFT\\KEY": {}}}
+	}
+	status(absent_rows[1]) == "pass" with input as {"cis_profile": ms, "registry": {"HKLM\\SOFT\\KEY": {"VALUE": 4}}}
+}
+
+test_an_unreadable_key_in_other_letter_case_is_named if {
+	inp := {"cis_profile": ms, "registry": {"HKLM\\SOFT\\KEY": "text"}}
+	every row in absent_rows {
+		status(row) == "fail" with input as inp
+		msgs := findings(row) with input as inp
+		count(msgs) == 1
+		contains(msgs[0], "registry.HKLM\\SOFT\\KEY is not an object (got string)")
+	}
+}
+
+users(b) := {"cis_profile": ms, "registry_users": {"S-1-5-21-1": {"Software\\P": {"V": 2}}, "S-1-5-21-2": b}}
+
+# every loaded profile, and every spelling in it, for a per-user row that absence can satisfy
+test_an_absent_user_value_needs_the_key_in_every_profile if {
+	row := {"kind": "ureg", "profiles": ["L1_DC", "L1_MS"], "path": "Software\\P", "name": "V", "op": "eq_or_absent", "value": 2, "msg": "CIS T"}
+	status(row) == "pass" with input as users({"SOFTWARE\\P": {}})
+	every bad in [{}, {"Software\\P": {"v": 1}}, {"SOFTWARE\\P": {"V": 1}}, {"Software\\P": null}, "loaded"] {
+		status(row) == "fail" with input as users(bad)
+	}
 }
 
 test_rights_only_allows_a_narrower_assignment if {
 	row := {"kind": "rights", "profiles": ["L1_MS"], "privilege": "SeX", "mode": "only", "sids": ["S-1-5-32-544", "S-1-5-83-0"]}
 	status(row) == "pass" with input as {"cis_profile": ms, "secedit": {"privilege_rights": {"SeX": ["*S-1-5-32-544"]}}}
 	status(row) == "fail" with input as {"cis_profile": ms, "secedit": {"privilege_rights": {"SeX": ["*S-1-5-32-544", "*S-1-5-32-551"]}}}
+}
+
+rights(r) := {"cis_profile": ms, "secedit": {"privilege_rights": r}}
+
+# A right sent under another spelling of its constant is that right, not one nobody holds; two spellings must both comply.
+test_a_right_in_other_letter_case_is_read if {
+	none := {"kind": "rights", "profiles": ["L1_DC", "L1_MS"], "privilege": "SeTcbPrivilege", "mode": "none", "sids": [], "msg": "CIS T"}
+	only := object.union(none, {"mode": "only", "sids": ["S-1-5-32-544"]})
+	include := object.union(none, {"mode": "include", "sids": ["S-1-5-32-546"]})
+	every row in [none, only] {
+		status(row) == "fail" with input as rights({"SETCBPRIVILEGE": ["*S-1-1-0"]})
+		status(row) == "fail" with input as rights({"SeTcbPrivilege": [], "setcbprivilege": ["*S-1-1-0"]})
+		status(row) == "fail" with input as rights({"SeTcbPrivilege": [], "setcbprivilege": null})
+	}
+	msgs := findings(none) with input as rights({"setcbprivilege": ["*S-1-1-0"]})
+	msgs == ["CIS T -- found: [\"S-1-1-0\"]"]
+	status(only) == "pass" with input as rights({"setcbprivilege": ["*S-1-5-32-544"]})
+	status(include) == "pass" with input as rights({"setcbprivilege": ["*S-1-5-32-546"]})
+	status(include) == "fail" with input as rights({"SeTcbPrivilege": ["*S-1-5-32-546"], "setcbprivilege": []})
 }
 
 test_rights_include_needs_every_named_principal if {
@@ -245,7 +333,7 @@ test_a_mistyped_tier_selector_is_not_assessed if {
 # Data-driven, on the all-pass fixture and the benchmark's own rows: every number the rows compare is sent as the
 # other JSON type (90 -> "90"; a number held as REG_SZ, "4" -> 4), then as null. Every row that reads a number must
 # fail; none may pass. The exceptions are stated by the rows themselves: a row whose audit procedure accepts either
-# registry type ("vtype": "any"), and, for null, a service row that is compliant when the value does not exist.
+# registry type ("vtype": "any"). A null is not a value that does not exist, for a service row either.
 # ---------------------------------------------------------------------------------------------------------------
 
 all_pass := data.cis_windows_server_2025_tests.fixtures_test.fixture_ms
@@ -325,7 +413,7 @@ test_fixture_every_number_of_the_wrong_type_fails_its_row if {
 test_fixture_every_number_sent_as_null_fails_its_row if {
 	before := data.cis_windows_server_2025.lib.results with input as all_pass
 	after := data.cis_windows_server_2025.lib.results with input as facts_with("nulled")
-	checked := {cid | some cid, ops in typed_rows; before[cid] == "pass"; not "eq_or_absent" in ops}
+	checked := {cid | some cid, _ in typed_rows; before[cid] == "pass"}
 	count(checked) > 150
 	every cid in checked {
 		after[cid] == "fail"

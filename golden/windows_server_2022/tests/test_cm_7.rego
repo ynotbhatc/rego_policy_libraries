@@ -119,6 +119,8 @@ cases := [
 	{"check": "CM-7.80", "host": "dc", "why": "a state that is not known", "status": "evidence_missing", "set": {"/windows_features/Fax": "installed"}},
 	{"check": "CM-7.80", "host": "dc", "why": "the feature was removed", "status": "pass", "set": {"/windows_features/Fax": "Removed"}},
 	{"check": "CM-7.80", "host": "member", "why": "the features are not readable", "status": "evidence_missing", "set": {"/windows_features": "Fax"}, "also": {"CM-7.81": "evidence_missing", "CM-7.82": "evidence_missing", "CM-7.83": "evidence_missing", "CM-7.84": "evidence_missing", "CM-7.85": "evidence_missing", "CM-7.86": "evidence_missing", "CM-7.87": "evidence_missing"}},
+	{"check": "CM-7.68", "host": "dc", "why": "the key of several values holds none of them", "status": "fail", "set": {"/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD": {}}, "also": {"CM-7.69": "fail"}},
+	{"check": "CM-7.68", "host": "dc", "why": "the key of several values is not in the facts", "status": "evidence_missing", "remove": ["/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LLTD"], "also": {"CM-7.69": "evidence_missing"}},
 ]
 
 test_cm_7_passes_on_both_hosts if {
@@ -162,14 +164,14 @@ test_cm_7_cases_80_to_99 if {
 	count(wrong) == 0
 }
 
-test_cm_7_cases_100_to_106 if {
-	count(_facts(100, 106)) == 7
-	wrong := _wrong(100, 106)
+test_cm_7_cases_100_to_108 if {
+	count(_facts(100, 108)) == 9
+	wrong := _wrong(100, 108)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_cm_7_no_case_is_left_out if count(cases) == 107
+test_cm_7_no_case_is_left_out if count(cases) == 109
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}

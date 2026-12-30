@@ -571,7 +571,8 @@ def _first(order, recs, checks, tag, kinds_not=("manual",)):
 
 
 def _not_installed_tests(checks, fx):
-    """A service that is not installed has no key under Services: an "or Not Installed" row passes, a plain row fails."""
+    """A service that is not installed has no key under Services, which the collector sends as {}: an "or Not Installed" row
+    passes and a plain row fails. A key that is not in the facts was not read, and both fail."""
     rid, plain = NOT_INSTALLED_EXAMPLE, PLAIN_DISABLED_EXAMPLE
     c, p = checks[rid], checks[plain]
     if (c["kind"], c["op"], c["value"]) != ("reg", "eq_or_absent", 4) or (p["kind"], p["op"], p["value"]) != ("reg", "eq", 4):
@@ -579,8 +580,13 @@ def _not_installed_tests(checks, fx):
     t, tp = rid.replace(".", "_"), plain.replace(".", "_")
     return f"""# Semantic review 2026-11-13 regressions: a service that is not installed has no Start value.
 test_{t}_not_installed_passes if {{
-	absent := json.remove({fx}, [{json.dumps("registry/" + c["path"])}])
+	absent := json.patch({fx}, [{{"op": "add", "path": {json.dumps("/registry/" + c["path"])}, "value": {{}}}}])
 	data.{PKG}.lib.results["{rid}"] == "pass" with input as absent
+}}
+
+test_{t}_key_not_in_the_facts_fails if {{
+	unread := json.remove({fx}, [{json.dumps("registry/" + c["path"])}])
+	data.{PKG}.lib.results["{rid}"] == "fail" with input as unread
 }}
 
 test_{t}_installed_but_enabled_still_fails if {{
@@ -588,7 +594,7 @@ test_{t}_installed_but_enabled_still_fails if {{
 }}
 
 test_{tp}_plain_disabled_row_absent_still_fails if {{
-	absent := json.remove({fx}, [{json.dumps("registry/" + p["path"])}])
+	absent := json.patch({fx}, [{{"op": "add", "path": {json.dumps("/registry/" + p["path"])}, "value": {{}}}}])
 	data.{PKG}.lib.results["{plain}"] == "fail" with input as absent
 }}
 """
@@ -985,6 +991,12 @@ The same shape the Windows Server modules and the Windows STIG modules read, so 
 A recommendation whose input is missing or empty is **not assessed** (counted as failed, and the section is
 listed in `sections_not_assessed` with the missing input). A value missing from a collected key fails: the
 benchmark's state is a configured value, not the operating system default.
+
+A recommendation that an absent value satisfies (a value that must not exist, a service "or Not Installed") passes
+only when the key itself is in the facts. The collector sends `{{}}` for a key it looked up that holds none of the values,
+or that the host does not have; a key that is not in the facts was not read, and the finding says "evidence missing".
+Names of keys and values in these recommendations, and names of user rights, are matched in any letter case, and every
+match must comply.
 
 ## How each recommendation is decided
 

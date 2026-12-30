@@ -847,7 +847,9 @@ def readme(t, cat, label, registry):
     out += [f"| `{m}.rego` | {n[m]} | {reads[m]} |" for m in ORDER]
     out += ["", "The header of each file gives the shape of what it reads. `system_info.domain_role` (`domain_controller`, `member` or",
             "`standalone`) decides which rules are Not Applicable; without it every rule is judged. Evidence that was not collected",
-            "leaves a rule Open.", "", "## Rules a person decides", "",
+            "leaves a rule Open. A registry key that was looked up and holds none of the values is sent as `{}`: a key that is not in the",
+            "facts was not read ([what the registry rules need](../README.md#windows-platforms-october-2026-library-verified-2026-11-10)).",
+            "", "## Rules a person decides", "",
             "Each is Open until `input.attest.<rule>_met` is `true`, for example `wn22_00_000010_met`. The last column names the Ansible",
             "module that reads evidence for the reviewer.", "", "| Rule | Severity | Why a person decides | Evidence |", "|---|---|---|---|"]
     out += [f"| {sid} | {r['severity']} | {r['why'][0].upper() + r['why'][1:]} | {r['evidence_from']} |"

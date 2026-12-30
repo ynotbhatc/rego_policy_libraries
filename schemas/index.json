@@ -1952,7 +1952,7 @@
   "stig.windows_11": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_11/schema.json",
-   "known_paths": 369,
+   "known_paths": 357,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_11/"
@@ -1961,7 +1961,7 @@
   "stig.windows_server_2016": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2016/schema.json",
-   "known_paths": 322,
+   "known_paths": 311,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2016/"
@@ -1970,7 +1970,7 @@
   "stig.windows_server_2019": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2019/schema.json",
-   "known_paths": 325,
+   "known_paths": 317,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2019/"
@@ -1988,7 +1988,7 @@
   "stig.windows_server_2025": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.windows_server_2025/schema.json",
-   "known_paths": 295,
+   "known_paths": 287,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2025/"
@@ -2439,7 +2439,7 @@
   "stig_windows_11": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_windows_11/schema.json",
-   "known_paths": 369,
+   "known_paths": 357,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_11/"
@@ -2457,7 +2457,7 @@
   "stig_windows_server_2025": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_windows_server_2025/schema.json",
-   "known_paths": 295,
+   "known_paths": 287,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2025/"

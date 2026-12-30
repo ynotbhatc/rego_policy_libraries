@@ -545,8 +545,13 @@ test_5_45_evidence_missing_is_not_a_pass if {
 
 # Semantic review 2026-11-13 regressions: a service that is not installed has no Start value.
 test_5_6_not_installed_passes if {
-	absent := json.remove(data.cis_windows_10.fixtures_test.fixture_all, ["registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\IISADMIN"])
+	absent := json.patch(data.cis_windows_10.fixtures_test.fixture_all, [{"op": "add", "path": "/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\IISADMIN", "value": {}}])
 	data.cis_windows_10.lib.results["5.6"] == "pass" with input as absent
+}
+
+test_5_6_key_not_in_the_facts_fails if {
+	unread := json.remove(data.cis_windows_10.fixtures_test.fixture_all, ["registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\IISADMIN"])
+	data.cis_windows_10.lib.results["5.6"] == "fail" with input as unread
 }
 
 test_5_6_installed_but_enabled_still_fails if {
@@ -554,6 +559,6 @@ test_5_6_installed_but_enabled_still_fails if {
 }
 
 test_5_1_plain_disabled_row_absent_still_fails if {
-	absent := json.remove(data.cis_windows_10.fixtures_test.fixture_all, ["registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\BTAGService"])
+	absent := json.patch(data.cis_windows_10.fixtures_test.fixture_all, [{"op": "add", "path": "/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\BTAGService", "value": {}}])
 	data.cis_windows_10.lib.results["5.1"] == "fail" with input as absent
 }
