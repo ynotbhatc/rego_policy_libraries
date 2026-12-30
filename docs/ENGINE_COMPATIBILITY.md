@@ -1,6 +1,6 @@
 # Rego engine compatibility
 
-**Version:** v1.6
+**Version:** v1.7
 **Date:** 2026-11-22
 **Authors:** Tim Coulter · Claude (Anthropic)
 
@@ -8,14 +8,14 @@
 
 This library is written for, and tested against, **Open Policy Agent** and **Enterprise OPA**.
 CI runs `opa check --strict` and the full test suite on two releases
-(`.github/workflows/opa-test.yml`): **v1.10.0**, the oldest supported release, and **v1.23.2**, the newest stable
+(`.github/workflows/opa-test.yml`): **v1.20.2**, the oldest supported release, and **v1.23.2**, the newest stable
 release as of 2026-12-09. Every push to main runs both and both must pass, with the same test count;
-pull requests run the full suite on v1.23.2 and a parse and type check (`opa check`) on v1.10.0. The bad-input
-harness runs on v1.23.2 for pull requests and merges, and on v1.10.0 in the weekly run only. A weekly job also runs the
+pull requests run the full suite on v1.23.2 and a parse and type check (`opa check`) on v1.20.2. The bad-input
+harness runs on v1.23.2 for pull requests and merges, and on v1.20.2 in the weekly run only. A weekly job also runs the
 strict check and the full suite on whatever OPA release is newest that day, so a change in a new
 OPA shows up within a week; it does not gate pull requests. The GHCR bundle, the exports
 check and the release assets are built with v1.23.2; a bundle built that way was loaded and queried on v1.10.0
-(2026-12-16). v1.10.0 is used only as the compatibility test leg. Tools that embed OPA's Go evaluator
+(2026-12-16), the oldest supported release until 2026-12-30. v1.20.2 is used only as the compatibility test leg. Tools that embed OPA's Go evaluator
 (Conftest, Gatekeeper, Trivy, Regula and the others listed in the README) evaluate the same way
 when they embed one of those releases.
 
@@ -104,6 +104,7 @@ Not a supported configuration, but if a policy must run on rego-cpp 1.5.2:
 
 | Version | Date | Change |
 |---|---|---|
+| v1.7 | 2026-12-30 | Oldest supported OPA raised from 1.10.0 to 1.20.2. The 1.10.0 leg ran each test far slower and the runner was shut down mid-run on main, so main's push runs had been failing; 1.20.2 is the release the AAC bundle role deploys. Releases older than 1.20.2 are no longer tested. |
 | v1.6 | 2026-12-16 | One build version: the GHCR bundle and the exports check move from 1.10.0 to 1.23.2. 1.10.0 stays as the compatibility test leg. |
 | v1.5 | 2026-12-16 | Newest pinned leg moved from 1.23.0 to 1.23.2 (released 2026-12-09; carries the fix for GHSA-3286-9922-cjp3). |
 | v1.4 | 2026-11-29 | Newest pinned leg moved from 1.22.4 to 1.23.0 (released 2026-11-26). |
