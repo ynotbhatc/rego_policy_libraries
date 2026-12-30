@@ -77,7 +77,8 @@ content — tooling that regenerates it from DISA's own XCCDF data.
   each module's METADATA block and names the library / verification date in `LIBRARY` / `VERIFIED`.
 - `gen_crosswalk.py <U_CCI_List.xml> <key> …` — stig_id → CCI → 800-53 Rev 5
   join for the given catalogs, merged into `crosswalk/stig_800_53/data.json`.
-  `--retire <key>=<rule id prefix> …` drops a platform's ids that its current release no longer holds (no CCI list needed).
+  `--retire <key>=<rule id prefix> …` drops a platform's ids that its current release no longer holds (no CCI list needed). It reads no CCIs, so `make check-spine-releases` keeps
+  failing until the platform is joined.
   `--add <U_CCI_List.xml> <key>=<framework key> …` is the mode for a STIG whose rule ids another STIG also uses.
   Each such benchmark records the map entries it wrote (`meta.benchmarks[*].ids`) and the ones it relies on without
   owning (`shared`). Neither mode removes or rewrites an entry another benchmark still needs: the entry is handed

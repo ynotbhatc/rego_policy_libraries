@@ -17,6 +17,8 @@ it does not yet.
   - `meta.benchmarks[<framework key>]` records, for each STIG joined with
     `tools/stig_generators/gen_crosswalk.py --add`, its title and release, how many rules map, and the rule ids it
     owns in `map`. STIGs joined before December 2026 are recorded in `meta.platforms`, keyed by rule-id prefix.
+  - `meta.joined_from[<framework key>]` is the release whose CCIs were read for each STIG. `make
+    check-spine-releases` compares it with the release in `standards.yaml`.
 - `correlation.rego` (`package crosswalk.correlation`) — given
   `input.findings` (any stig aggregator's finding list), emits
   `control_status[<800-53>] = "satisfied" | "gap"` (absent = not evaluated)
