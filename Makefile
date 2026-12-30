@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: dev test test-module lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-test-floor check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases golden policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: dev test test-module lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-test-floor check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load check-spine-releases schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases golden policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -14,6 +14,7 @@ help:
 	@echo "  make metadata      Verify every package carries a conforming METADATA block"
 	@echo "  make check         lint + test + metadata"
 	@echo "  make check-standards  Verify standards.yaml covers every framework key and matches the module text, the registry and docs/FRAMEWORKS.md (offline)"
+	@echo "  make check-spine-releases  The STIG release the 800-53 spine was joined from is the release each module implements (offline)"
 	@echo "  make standards-releases  Check upstream sources for releases newer than standards.yaml (network)"
 	@echo "  make mutation MODULE=<dir> [ARGS=...]  Mutation-test one module directory (slow; not run in CI)"
 	@echo "  make check-bad-input  Empty / null / string-typed input, string and null facts, and mutated fixtures never pass (known failures listed, accepted cases carry a reason)"
@@ -190,7 +191,7 @@ check-coverage-static:
 # 27018 (2019 and 2025) indexes match scripts/iso_cloud_controls.json, and, for the
 # NIST-published maps,
 # their recorded map hash and pinned sources (no network)
-check-generated: check-no-data check-standards
+check-generated: check-no-data check-standards check-spine-releases
 	@OPA=$(OPA) python3 scripts/policy_lookup.py build --check --verify
 	@OPA=$(OPA) python3 scripts/gen_nist_800_53_index.py --check
 	@echo "NIST 800-53 index current; the evaluated-id count stated in the module header and docs matches"
@@ -236,6 +237,9 @@ schemas:
 # standards.yaml must list every custom.framework key and each version must match literal module text (no network)
 check-standards:
 	@python3 scripts/check_standard_releases.py --offline --quiet
+
+check-spine-releases:
+	@python3 scripts/check_spine_releases.py
 
 # network: upstream releases newer than what standards.yaml records (monthly job); exit 1 = something to review
 standards-releases:

@@ -170,6 +170,20 @@ class Case(unittest.TestCase):
         self.assertEqual(d["meta"]["platforms"], {"WN22": "win V1R1 (01 Jan 2026)",
                                                   "WN11": "eleven V1R1 (01 Jan 2026)"})
 
+    def test_a_join_records_its_release_and_a_retire_does_not(self):
+        self.catalog("a", {"AD.0017": ["CCI-1"]})
+        self.catalog("win", {"WN22-00-000010": ["CCI-1"]})
+        self.run_main("win")
+        d = self.run_add("a=stig_a")
+        first = {"version": "V1R1", "release_date": "01 Jan 2026"}
+        self.assertEqual(d["meta"]["joined_from"], {"stig_win": first, "stig_a": first})
+        cat = json.load(open(os.path.join(g.CATS, "win.json")))
+        json.dump(dict(cat, version="V9R9"), open(os.path.join(g.CATS, "win.json"), "w"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            g.retire(["win=WN22"])
+        d = json.load(open(self.data))
+        self.assertEqual(d["meta"]["joined_from"]["stig_win"], first)
+
 
 if __name__ == "__main__":
     unittest.main()
