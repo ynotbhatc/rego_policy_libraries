@@ -4,7 +4,7 @@ import data.stig.windows_server_2019.registry_cc
 import rego.v1
 
 # WN19-CC-000130 (V-205865): 1, 3 and 8 pass, 7 is a finding, an absent value is
-# not a finding once registry facts exist, and no registry facts at all is open.
+# not a finding once the key itself is in the facts, and a key that was not read is open.
 _with(v) := {"registry": {"HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch": {"DriverLoadPolicy": v}}}
 
 _other := {"registry": {"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System": {"EnableSmartScreen": 1}}}
@@ -24,8 +24,9 @@ test_unexpected_value_is_open if {
 	not registry_cc.r_wn19_cc_000130 with input as _with(0)
 }
 
-test_absent_value_with_registry_facts_passes if {
-	registry_cc.r_wn19_cc_000130 with input as _other
+test_absent_value_passes_when_its_key_was_read if {
+	registry_cc.r_wn19_cc_000130 with input as {"registry": {"HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch": {}}}
+	not registry_cc.r_wn19_cc_000130 with input as _other
 }
 
 test_no_registry_facts_is_open if {

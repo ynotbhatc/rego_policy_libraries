@@ -54,8 +54,7 @@ copied into each module between markers, from `golden/blocks/`:
 `core` is required. `conf` reads configuration text, `pam` PAM stacks, `sshd` sshd settings (needs `conf`), `host`
 packages, units and GNOME settings (needs `core` only). `windows` reads the registry, `secedit` and `auditpol` facts
 (needs `core` only), and the installed features: there a row names what it reads (`registry`, `user_registry`, `policy`,
-`right`, `audit`, `feature`, `fact`, `role`, `function`), and the block gives the readings. A registry value that must be absent passes only when its key is in the
-facts. `make golden` fills the markers in. Edit the template, not the copy. **checked**
+`right`, `audit`, `feature`, `fact`, `role`, `function`), and the block gives the readings. `make golden` fills the markers in. Edit the template, not the copy. **checked**
 
 ## Input
 
@@ -63,6 +62,10 @@ facts. `make golden` fills the markers in. Edit the template, not the copy. **ch
 - Where the two read one setting from two shapes, give a reading for each. When one shape shows only part of what the
   check asks (`systemctl is-active` says nothing about the next boot), it may fail the check and may not pass it. Where they read two different facts (the
   crypto-policy back-end and the running sshd), write two checks.
+- On Windows a registry key is evidence of its own. The collector sends `{}` for every key it looked up that holds none of
+  the values, or that the host does not have. A key that is not in the facts was not read, and every check that reads it,
+  in `registry` or in a user profile, is `evidence_missing`. `{}` answers: a required value is not set and fails, and a
+  value that must be absent passes.
 - List every path in the module's header.
 - `not is_string(row.x)` is undefined, not true, when `x` is missing, and the row drops out. Use `_get(row, "x")`.
 

@@ -20,9 +20,12 @@ cases := [
 	{"check": "AC-11.01", "host": "dc", "why": "the limit is not set", "status": "fail", "remove": ["/registry/HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System/InactivityTimeoutSecs"]},
 	{"check": "AC-11.01", "host": "dc", "why": "the same key in another spelling disagrees", "status": "fail", "set": {"/registry/HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System": {"inactivitytimeoutsecs": 901}}},
 	{"check": "AC-11.01", "host": "member", "why": "the key is not readable", "status": "evidence_missing", "set": {"/registry/HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System": "access denied"}},
-	{"check": "AC-11.03", "host": "member", "why": "one profile lacks the setting", "status": "fail", "set": {"/registry_users/S-1-5-21-1000000001-1000000002-1000000003-1002": {}}},
+	{"check": "AC-11.03", "host": "member", "why": "one profile lacks the setting", "status": "fail", "set": {"/registry_users/S-1-5-21-1000000001-1000000002-1000000003-1002": {"Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications": {}}}},
 	{"check": "AC-11.03", "host": "member", "why": "a profile is not readable", "status": "evidence_missing", "set": {"/registry_users/S-1-5-21-1000000001-1000000002-1000000003-1002": "access denied"}},
 	{"check": "AC-11.03", "host": "member", "why": "no real account has a loaded profile", "status": "evidence_missing", "set": {"/registry_users": {"S-1-5-18": {}}}},
+	{"check": "AC-11.03", "host": "member", "why": "one profile was sent without the key", "status": "evidence_missing", "set": {"/registry_users/S-1-5-21-1000000001-1000000002-1000000003-1002": {}}},
+	{"check": "AC-11.01", "host": "member", "why": "the key was looked up and holds no value", "status": "fail", "set": {"/registry/HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System": {}}},
+	{"check": "AC-11.01", "host": "member", "why": "the key is not in the facts", "status": "evidence_missing", "remove": ["/registry/HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"]},
 ]
 
 test_ac_11_passes_on_both_hosts if {
@@ -31,14 +34,14 @@ test_ac_11_passes_on_both_hosts if {
 	}
 }
 
-test_ac_11_cases_0_to_10 if {
-	count(_facts(0, 10)) == 11
-	wrong := _wrong(0, 10)
+test_ac_11_cases_0_to_13 if {
+	count(_facts(0, 13)) == 14
+	wrong := _wrong(0, 13)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_ac_11_no_case_is_left_out if count(cases) == 11
+test_ac_11_no_case_is_left_out if count(cases) == 14
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}

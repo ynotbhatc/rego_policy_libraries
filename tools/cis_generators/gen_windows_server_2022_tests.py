@@ -77,7 +77,8 @@ def _facts(c, good):
             out.setdefault(path, {})[name] = _as_collected(v, item[4] if len(item) > 4 else None)
         return {"registry": out}
     if k == "reg_absent":
-        return {} if good else {"registry": {c["path"]: {c["name"]: 1}}}
+        # the key was looked up and does not hold the value
+        return {"registry": {c["path"]: {} if good else {c["name"]: 1}}}
     if k == "ureg":
         return {"registry_users": {USER_SID: {c["path"]: {c["name"]: pick(c["op"], c["value"])}}}}
     if k == "secedit":
@@ -96,7 +97,7 @@ def _facts(c, good):
 def _merge(dst, src, where, owner, owners):
     for key, val in src.items():
         path = where + (key,)
-        if isinstance(val, dict) and val:
+        if isinstance(val, dict):
             node = dst.setdefault(key, {})
             if not isinstance(node, dict):
                 raise SystemExit(f"fixture conflict at {path}")

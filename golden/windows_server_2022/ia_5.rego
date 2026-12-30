@@ -314,6 +314,8 @@ not_applicable := _windows_not_applicable
 #   fact            [path in the input, comparison, wanted]; null is read as "not set"
 #
 # A key or a value name is matched without regard to case, as Windows does: the two modules spell some differently.
+# A key that is not in the facts was not read, and the check has no answer. The collector sends {} for a key it looked up
+# that holds none of the values: then a required value is not set and the check fails.
 # Role: input.system_info.domain_role (STIG shape) or input.cis_profile.role (CIS shape). A check for one role has no
 # answer until one of them is sent, and none when they disagree.
 
@@ -416,17 +418,19 @@ _registry_readings(id, c, s) := (_present | _unreadable) | {_missing_reading(id,
 	_unreadable := {_reading(id, row.source, "invalid", row.value) | some row in _registry_unreadable[key]}
 }
 
-# the registry was read and the value is not in it. A check of several values fails here at once: `unset` would give
-# way to another value that is met. A value that must be absent passes only when its key is in the facts: the collector
-# leaves out a value that does not exist, and a key it could not open, so without the key nothing shows it was read.
-_missing_reading(id, c, s) := _reading(id, sprintf("registry[%s].%s", [s[0], s[1]]), state, "not in the collected registry values") if {
-	state := _missing_state(c, s)
-}
+# the registry was read and the value is not in it. The collector leaves out a value that does not exist, and a key it could
+# not open: without the key nothing shows that it was read, whatever the check asks of the value. When the key is there, a
+# value that must be absent is met, and a check of several values fails at once: `unset` would give way to another value
+# that is met.
+_missing_reading(id, c, s) := _reading(id, sprintf("registry[%s].%s", [s[0], s[1]]), _missing_state(c, s), _missing_seen(s))
 
-_missing_state(c, s) := "met" if {
-	s[2] == "absent"
+_missing_seen(s) := "the value is not in the key" if {
 	lower(s[0]) in _keys_read
-} else := "invalid" if {
+} else := "the key is not in the facts"
+
+_missing_state(c, s) := "invalid" if {
+	not lower(s[0]) in _keys_read
+} else := "met" if {
 	s[2] == "absent"
 } else := "unmet" if {
 	count(c.registry) > 1
@@ -498,8 +502,16 @@ _user_unreadable(hive, s) if {
 	not is_object(values)
 }
 
+# the profile holds the key, with or without the value
+_user_key_read(hive, s) if {
+	some path, _ in hive
+	lower(path) == lower(s[0])
+}
+
 _user_state(hive, s) := "invalid" if {
 	_user_unreadable(hive, s)
+} else := "invalid" if {
+	not _user_key_read(hive, s)
 } else := "unmet" if {
 	count(_user_values(hive, s)) == 0
 } else := "unmet" if {
@@ -512,6 +524,8 @@ _user_state(hive, s) := "invalid" if {
 
 _user_value(hive, s) := "not readable" if {
 	_user_unreadable(hive, s)
+} else := "the key is not in the facts" if {
+	not _user_key_read(hive, s)
 } else := "not set" if {
 	count(_user_values(hive, s)) == 0
 } else := _user_values(hive, s)

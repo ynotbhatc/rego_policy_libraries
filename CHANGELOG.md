@@ -8,6 +8,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — Windows: a registry key nobody read, a name in other letter case and a second user profile no longer pass
+
+- **Read this first: some results that passed now report Open, a failure or missing evidence. That is correct.** The old
+  pass was not evidence: nothing in the facts showed that the key had been read, or the facts held a wrong value that the
+  rule did not look at. The host did not change. Send `{}` for every registry key the collector looks up that holds none
+  of the values, or that the host does not have, and the rules that accept an absent value pass again. Update the
+  collector before this version of the library.
+- **DISA STIG for Windows 11, Windows Server 2016, 2019 and 2025** (Windows Server 2022 had this already): a rule that
+  accepts an absent value passes only when its key is in the facts, and finds a wrong value under any spelling of the key
+  or value name. Eight rules on Windows 11 and seven on each server.
+- **HKEY_CURRENT_USER rules** on the same platforms read every loaded profile in `input.registry_users`, and the one `HKCU`
+  hive too when it is sent. One profile that does not comply is a finding. This includes three rules that need a value:
+  WN11-CC-000390, WN11-UC-000015 and WN16-CC-000421.
+- **CIS Windows 10, 11, Server 2016, 2019, 2022 and 2025** (one shared evaluator): values that must not exist and services
+  "or Not Installed" follow the same two rules, and an explicit `null` is not an absent value. A user right sent in other
+  letter case is read, where it used to count as held by nobody. A key that was not read fails with "evidence missing —
+  registry key … not collected".
+- **Golden benchmark for Windows Server 2022:** a registry key that is not in the facts is `evidence_missing` for every kind
+  of check, in user profiles too. A required value used to report `fail`. `{}` is still a `fail` for a required value.
+- **Collector contract:** the six `collector_manifest.json` files, `golden/CONTRACT.md` and the READMEs state the `{}` rule.
+
 ### Changed — DISA STIG for Windows Server 2022 V2R11: every rule has a check, and the golden defaults use its values
 
 - **STIG module:** 277 of 277 rules (103 before). The 103 were all the rules with a registry block. Of the other 174, 113
