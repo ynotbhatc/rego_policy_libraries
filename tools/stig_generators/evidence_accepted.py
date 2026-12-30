@@ -22,8 +22,9 @@ ACCEPTED = [
     *[("oracle_database_19c", sid, at, dmg, "either auditing mode meets the rule: standard auditing (audit_trail) or an enabled unified "
        "audit policy; the one that is not used may be absent or null") for sid in ("O19C-00-001800", "O19C-00-002000")
       for at in ("oracle.unified_audit_policies_enabled", "oracle.parameters.audit_trail") for dmg in ("null",)],
-    ("windows_server_2022", "*", "registry[]", "empty object",
-     "a key that was read and holds none of the values asked for is sent as {}; DISA's check says an absent value is not a finding"),
+    *[(p, "*", "registry[]", "empty object",
+       "a key that was read and holds none of the values asked for is sent as {}; DISA's check says an absent value is not a finding")
+      for p in ("windows_11", "windows_server_2016", "windows_server_2019", "windows_server_2022", "windows_server_2025")],
     ("kubernetes", "*", "*.flags[]", "blank", FLAG),
     *[(p, "*", "*[]", "blank", LINES + " (LINUX_COLLECTOR_CONTRACT.md)")
       for p in ("rhel_9", "rhel_10", "oracle_linux_8", "oracle_linux_9", "almalinux_9")],

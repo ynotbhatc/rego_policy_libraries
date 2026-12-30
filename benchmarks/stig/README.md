@@ -40,7 +40,7 @@ type, accepted forms, pass example and the rules that read it. Generated from th
 
 | Platform | STIG | Rules | How it was built |
 |---|---|---|---|
-| `windows_11` | V2R11, 30 Sep 2026 | 117 of 257 | `tools/stig_generators/gen_windows.py`: every rule whose check is one or more registry value blocks, read as DISA writes them (exact, `in {…}` for "X, Y, or Z", `<=`/`>=` bounds, "excluding 0", "or if the Value Name does not exist" as a second rule body, numeric REG_SZ by `to_number`). The remainder are non-registry checks (audit policy, user rights, services, certificates, documentation) — tracked follow-up. |
+| `windows_11` | V2R11, 30 Sep 2026 | 117 of 257 | `tools/stig_generators/gen_windows.py`: every rule whose check is one or more registry value blocks, read as DISA writes them (exact, `in {…}` for "X, Y, or Z", `<=`/`>=` bounds, "excluding 0", "or if the Value Name does not exist" as an absent value, see below, numeric REG_SZ by `to_number`). The remainder are non-registry checks (audit policy, user rights, services, certificates, documentation) — tracked follow-up. |
 | `windows_server_2016` | V2R10, 15 Jan 2025 | 103 of 273 | Same generator. Returned to the DISA library (it was marked sunset against the July 2026 compilation); replaces the 5-finding hand-written stub, whose ids were Server 2022's. |
 | `windows_server_2019` | V3R9, 01 Jul 2026 | 104 of 282 | Same generator; same return and same replaced stub. |
 | `windows_server_2022` | V2R11, 30 Sep 2026 | 277 of 277 | The 103 rules with a registry block from the same generator, and 174 from `windows_policy_rules.py`: 113 decided from facts (account and Kerberos policy, audit policy, user rights, features, system state) and 61 by an attested review. [What is reviewed, and why](windows_server_2022/README.md). |
@@ -48,6 +48,18 @@ type, accepted forms, pass example and the rules that read it. Generated from th
 
 Every generated rule's `stig_id`, `vuln_id`, severity and title come from the XCCDF; the rule
 bodies are derived, not copied. Windows 10 left the library (final V3R6) — see `SUNSET.md`.
+
+What the registry rules of all five platforms need from the facts:
+
+- **An absent value needs its key.** Where the check says an absent value is not a finding, the rule passes only when the
+  key itself is in `input.registry`: send `{}` for a key that was looked up and holds none of the values, or that the host
+  does not have. A key that is not in the facts was not read, and the rule is Open.
+- **Letter case does not hide a value.** In those rules key and value names match in any letter case, as Windows matches
+  them, and every match must comply. The other rules need a value and look up the exact name, so another spelling can only
+  leave them Open.
+- **Every user profile counts.** A rule on `HKEY_CURRENT_USER` reads every loaded profile in
+  `input.registry_users.<SID>` (`S-1-5-21-…`, paths below the hive), and the one `HKCU` hive in `input.registry` when that is
+  sent. All of them must comply, and at least one must be there.
 
 ## Oracle platforms (October 2026 library)
 

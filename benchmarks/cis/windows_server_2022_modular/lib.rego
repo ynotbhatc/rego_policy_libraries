@@ -273,12 +273,6 @@ _cmp(v, "ne", want) if {
 	_str(v) != lower(want)
 }
 
-# "Disabled or Not Installed": a service that is not installed has no Start value at all, which is as compliant
-# as Start = 4. Only used by rows whose title says "or Not Installed"; the facts must still have been collected.
-_cmp(v, "eq_or_absent", want) if _num(v) == _num(want)
-
-_cmp(v, "eq_or_absent", _) if _empty(v)
-
 # the audit procedure lists every accepted value ("`1` or `2`")
 _cmp(v, "in", want) if _num(v) in {x | some x in want}
 
@@ -343,28 +337,77 @@ _empty("") := true
 
 _empty([]) := true
 
+# The comparisons a value that does not exist can satisfy. "absent" is a reg_absent row. "eq_or_absent" is "Disabled
+# or Not Installed": a service that is not installed has no Start value, which is as compliant as Start = 4.
+#
+# Absent is something the facts must show. The key itself has to be there, {} when it was looked up and holds none of
+# the values asked for (or does not exist on the host); a key that is not in the facts was not read, and the row
+# fails with "evidence missing". Windows ignores letter case in key and value names, so every spelling in the facts is
+# looked at and every match must comply: a value read as absent because of its case would hide a finding. The other
+# comparisons need a value, so the exact lookup of _value can only fail them.
+ABSENT_OPS := {"absent", "eq_or_absent"}
+
+_op(c) := "absent" if c.kind == "reg_absent"
+
+_op(c) := c.op if c.kind in {"reg", "ureg"}
+
+# the contents of a key, under every spelling of its path
+_spelled(hive, path) := [values | some p, values in hive; lower(p) == lower(path)]
+
+# the data of a value, under every spelling of its name
+_named(keys, name) := [v | some values in keys; some n, v in values; lower(n) == lower(name)]
+
+_read(keys) if {
+	count(keys) > 0
+	every values in keys { is_object(values) }
+}
+
+_setting_ok(hive, path, name, vtype, op, want) if {
+	not op in ABSENT_OPS
+	_cmp(_as(_value(hive, path, name), vtype), op, want)
+}
+
+_setting_ok(hive, path, name, vtype, "eq_or_absent", want) if {
+	keys := _spelled(hive, path)
+	_read(keys)
+	every v in _named(keys, name) { _cmp(_as(v, vtype), "eq", want) }
+}
+
+# a blank text or an empty list is as good as no value; null is not something the registry holds
+_setting_ok(hive, path, name, _, "absent", _) if {
+	keys := _spelled(hive, path)
+	_read(keys)
+	every v in _named(keys, name) { v in ["", []] }
+}
+
+# the value a finding shows: for a comparison absence can satisfy, whatever is there under any spelling
+_seen(hive, path, name, op) := _shown(hive, path, name) if not op in ABSENT_OPS
+
+_seen(hive, path, name, op) := _one_or_all(_named(_spelled(hive, path), name)) if op in ABSENT_OPS
+
+_one_or_all(vs) := null if count(vs) == 0
+
+_one_or_all(vs) := vs[0] if count(vs) == 1
+
+_one_or_all(vs) := vs if count(vs) > 1
+
 _passes(c) if {
-	c.kind == "reg"
-	_cmp(_as(_value(input.registry, c.path, c.name), _vtype(c)), c.op, c.value)
+	c.kind in {"reg", "reg_absent"}
+	_setting_ok(input.registry, c.path, c.name, _vtype(c), _op(c), object.get(c, "value", null))
 }
 
 _passes(c) if {
 	c.kind == "reg_all"
 	every i in c.items {
-		_cmp(_as(_value(input.registry, i[0], i[1]), _item_vtype(i)), i[2], i[3])
+		_setting_ok(input.registry, i[0], i[1], _item_vtype(i), i[2], i[3])
 	}
-}
-
-_passes(c) if {
-	c.kind == "reg_absent"
-	_empty(_value(input.registry, c.path, c.name))
 }
 
 # per-user policy: every loaded user hive must comply
 _passes(c) if {
 	c.kind == "ureg"
 	every _, hive in _user_hives {
-		_cmp(_as(_value(hive, c.path, c.name), _vtype(c)), c.op, c.value)
+		_setting_ok(hive, c.path, c.name, _vtype(c), c.op, c.value)
 	}
 }
 
@@ -373,18 +416,34 @@ _passes(c) if {
 	_cmp(object.get(object.get(input.secedit, "system_access", {}), c.key, null), c.op, c.value)
 }
 
-_holders(privilege) := {upper(trim_left(s, "*")) |
-	some s in object.get(object.get(input.secedit, "privilege_rights", {}), privilege, [])
+# {name as sent: holders} for a right, under every spelling of its constant: one sent in other letter case must not
+# read as "nobody holds it"
+_right_sent(privilege) := {name: v |
+	some name, v in object.get(input.secedit, "privilege_rights", {})
+	lower(name) == lower(privilege)
 }
 
-# secedit omits a right nobody holds, so an absent right is an empty list. A right that is present must be a
-# list of SID strings: a string or null in its place would read as "nobody holds it" and pass every "No One" row.
-_holders_typed(privilege) if {
-	v := object.get(object.get(input.secedit, "privilege_rights", {}), privilege, [])
+# secedit omits a right nobody holds, so an absent right is an empty list
+_right_lists(privilege) := [v | some v in _right_sent(privilege)] if count(_right_sent(privilege)) > 0
+
+_right_lists(privilege) := [[]] if count(_right_sent(privilege)) == 0
+
+_sids(v) := {upper(trim_left(s, "*")) | some s in v}
+
+_holders(privilege) := {sid |
+	some v in _right_lists(privilege)
+	some sid in _sids(v)
+}
+
+# A right that is present must be a list of SID strings: a string or null in its place would read as "nobody
+# holds it" and pass every "No One" row.
+_sid_list(v) if {
 	is_array(v)
-	every s in v {
-		is_string(s)
-	}
+	every s in v { is_string(s) }
+}
+
+_holders_typed(privilege) if {
+	every v in _right_lists(privilege) { _sid_list(v) }
 }
 
 _passes(c) if {
@@ -408,7 +467,7 @@ _passes(c) if {
 	c.kind == "rights"
 	c.mode == "include"
 	_holders_typed(c.privilege)
-	count({upper(s) | some s in c.sids} - _holders(c.privilege)) == 0
+	every v in _right_lists(c.privilege) { count({upper(s) | some s in c.sids} - _sids(v)) == 0 }
 }
 
 # auditpol /backup Setting Value: 1 success, 2 failure, 3 both. The benchmark's setting is a minimum.
@@ -441,11 +500,11 @@ status(c) := "fail" if {
 	not _passes(c)
 }
 
-_found(c) := sprintf("%v", [_shown(input.registry, c.path, c.name)]) if c.kind in {"reg", "reg_absent"}
+_found(c) := sprintf("%v", [_seen(input.registry, c.path, c.name, _op(c))]) if c.kind in {"reg", "reg_absent"}
 
-_found(c) := sprintf("%v", [[_shown(input.registry, i[0], i[1]) | some i in c.items]]) if c.kind == "reg_all"
+_found(c) := sprintf("%v", [[_seen(input.registry, i[0], i[1], i[2]) | some i in c.items]]) if c.kind == "reg_all"
 
-_found(c) := sprintf("%v", [{sid: _shown(hive, c.path, c.name) | some sid, hive in _user_hives}]) if c.kind == "ureg"
+_found(c) := sprintf("%v", [{sid: _seen(hive, c.path, c.name, c.op) | some sid, hive in _user_hives}]) if c.kind == "ureg"
 
 _found(c) := sprintf("%v", [object.get(object.get(input.secedit, "system_access", {}), c.key, null)]) if c.kind == "secedit"
 
@@ -455,17 +514,40 @@ _found(c) := sprintf("%v", [object.get(input.audit_policy, c.guid, null)]) if c.
 
 # Every value a row compares, as [input path, value as collected, vtype, comparison, required value]: what the
 # finding names when a value is of the wrong type for its setting.
-_reads(c) := [[sprintf("registry.%s.%s", [c.path, c.name]), _shown(input.registry, c.path, c.name), _vtype(c), c.op, c.value]] if c.kind == "reg"
+_reads(c) := _setting_reads("registry", input.registry, c.path, c.name, _vtype(c), c.op, c.value) if c.kind == "reg"
 
-_reads(c) := [[sprintf("registry.%s.%s", [i[0], i[1]]), _shown(input.registry, i[0], i[1]), _item_vtype(i), i[2], i[3]] | some i in c.items] if c.kind == "reg_all"
+_reads(c) := [r |
+	some i in c.items
+	some r in _setting_reads("registry", input.registry, i[0], i[1], _item_vtype(i), i[2], i[3])
+] if c.kind == "reg_all"
 
-_reads(c) := [[sprintf("registry_users.%s.%s.%s", [sid, c.path, c.name]), _shown(hive, c.path, c.name), _vtype(c), c.op, c.value] | some sid, hive in _user_hives] if c.kind == "ureg"
+_reads(c) := [r |
+	some sid, hive in _user_hives
+	some r in _setting_reads(sprintf("registry_users.%s", [sid]), hive, c.path, c.name, _vtype(c), c.op, c.value)
+] if c.kind == "ureg"
 
 _reads(c) := [[sprintf("secedit.system_access.%s", [c.key]), object.get(object.get(input.secedit, "system_access", {}), c.key, null), "dword", c.op, c.value]] if c.kind == "secedit"
 
 _reads(c) := [[sprintf("audit_policy.%s", [c.guid]), object.get(input.audit_policy, c.guid, null), "dword", "bits", c.bits]] if c.kind == "auditpol"
 
 _reads(c) := [] if not c.kind in {"reg", "reg_all", "ureg", "secedit", "auditpol"}
+
+_setting_reads(at, hive, path, name, vtype, op, want) := [r |
+	some found in _found_as(hive, path, name, op)
+	r := [concat(".", [at, found[0], found[1]]), found[2], vtype, op, want]
+]
+
+# [key path, value name, data] of what a comparison looks at: the exact names, or every spelling in the facts
+_found_as(hive, path, name, op) := {[path, name, _shown(hive, path, name)]} if not op in ABSENT_OPS
+
+_found_as(hive, path, name, op) := {[p, n, v] |
+	some p, values in hive
+	lower(p) == lower(path)
+	some n, v in values
+	lower(n) == lower(name)
+} if {
+	op in ABSENT_OPS
+}
 
 _wants_number(op, _) if op in {"ge", "ge_or_forever", "le", "le_not0", "range", "in", "bits"}
 
@@ -508,26 +590,26 @@ _type_problem(r) := sprintf("%s is not a list (got %s)", [r[0], type_name(r[1])]
 	not is_array(r[1])
 }
 
-_rights_problems(c) := [sprintf("secedit.privilege_rights.%s is not a list of SID strings (got %s)", [c.privilege, type_name(input.secedit.privilege_rights[c.privilege])])] if {
-	c.kind == "rights"
-	not _holders_typed(c.privilege)
-}
-
-_rights_problems(c) := [] if {
-	c.kind == "rights"
-	_holders_typed(c.privilege)
-}
+_rights_problems(c) := [sprintf("secedit.privilege_rights.%s is not a list of SID strings (got %s)", [name, type_name(v)]) |
+	some name, v in _right_sent(c.privilege)
+	not _sid_list(v)
+] if c.kind == "rights"
 
 _rights_problems(c) := [] if c.kind != "rights"
 
 # Every registry key a row reads, as [input path of the key, hive, key, input path of the hive].
-_keys(c) := [[sprintf("registry.%s", [c.path]), input.registry, c.path, "registry"]] if c.kind in {"reg", "reg_absent"}
+_keys(c) := [[sprintf("registry.%s", [p]), input.registry, p, "registry"] | some p in _paths(input.registry, c.path, _op(c))] if c.kind in {"reg", "reg_absent"}
 
-_keys(c) := [[sprintf("registry.%s", [i[0]]), input.registry, i[0], "registry"] | some i in c.items] if c.kind == "reg_all"
+_keys(c) := [[sprintf("registry.%s", [p]), input.registry, p, "registry"] | some i in c.items; some p in _paths(input.registry, i[0], i[2])] if c.kind == "reg_all"
 
-_keys(c) := [[sprintf("registry_users.%s.%s", [sid, c.path]), hive, c.path, sprintf("registry_users.%s", [sid])] | some sid, hive in _user_hives] if c.kind == "ureg"
+_keys(c) := [[sprintf("registry_users.%s.%s", [sid, p]), hive, p, sprintf("registry_users.%s", [sid])] | some sid, hive in _user_hives; some p in _paths(hive, c.path, c.op)] if c.kind == "ureg"
 
 _keys(c) := [] if not c.kind in {"reg", "reg_absent", "reg_all", "ureg"}
+
+# the path a comparison looks up, and for one absence can satisfy its other spellings in the facts
+_paths(_, path, op) := {path} if not op in ABSENT_OPS
+
+_paths(hive, path, op) := {path} | {p | some p, _ in hive; lower(p) == lower(path)} if op in ABSENT_OPS
 
 _key_problem(k) := sprintf("%s is not an object (got %s)", [k[3], type_name(k[1])]) if not is_object(k[1])
 
@@ -548,22 +630,34 @@ _type_note(c) := sprintf(" -- evidence: %s", [concat("; ", _type_problems(c))]) 
 
 # A value absent from a collected input fails (the benchmark's state is a configured value), and the message
 # says the evidence was missing rather than reporting "found: null". A value under a key that is not an object
-# is not "absent": that row keeps the "found:" form and its evidence note names the key.
+# is not "absent": that row keeps the "found:" form and its evidence note names the key. For a comparison absence can
+# satisfy, what is missing is the key itself.
 _missing(c) if {
-	c.kind == "reg"
-	_value(input.registry, c.path, c.name) == null
+	c.kind in {"reg", "reg_absent"}
+	_setting_missing(input.registry, c.path, c.name, _op(c))
 }
 
 _missing(c) if {
 	c.kind == "reg_all"
 	some i in c.items
-	_value(input.registry, i[0], i[1]) == null
+	_setting_missing(input.registry, i[0], i[1], i[2])
 }
 
 _missing(c) if {
 	c.kind == "ureg"
 	some _, hive in _user_hives
-	_value(hive, c.path, c.name) == null
+	_setting_missing(hive, c.path, c.name, c.op)
+}
+
+_setting_missing(hive, path, name, op) if {
+	not op in ABSENT_OPS
+	_value(hive, path, name) == null
+}
+
+_setting_missing(hive, path, _, op) if {
+	op in ABSENT_OPS
+	is_object(hive)
+	count(_spelled(hive, path)) == 0
 }
 
 _missing(c) if {
@@ -576,7 +670,15 @@ _missing(c) if {
 	object.get(input.audit_policy, c.guid, null) == null
 }
 
-_field(c) := sprintf("registry %s\\%s", [c.path, c.name]) if c.kind == "reg"
+_field(c) := sprintf("registry %s\\%s", [c.path, c.name]) if {
+	c.kind == "reg"
+	not c.op in ABSENT_OPS
+}
+
+_field(c) := sprintf("registry key %s", [c.path]) if {
+	c.kind in {"reg", "reg_absent"}
+	_op(c) in ABSENT_OPS
+}
 
 _field(c) := sprintf("registry %v", [[sprintf("%s\\%s", [i[0], i[1]]) | some i in c.items]]) if c.kind == "reg_all"
 

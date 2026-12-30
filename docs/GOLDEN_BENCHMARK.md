@@ -1,6 +1,6 @@
 # The Golden Benchmark
 
-**Version:** v1.2
+**Version:** v1.3
 **Date:** 2026-12-30
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
@@ -62,7 +62,7 @@ Checks changed too. Other account management is audited on every server and no l
 idle limit of LDAP connections (AC-12.04), two audit subcategories and the holders of the audit right (AU-12.45 to
 AU-12.47), and eight features that must not be installed (CM-7.80 to CM-7.87).
 
-Three things differ from RHEL 9.
+Four things differ from RHEL 9.
 
 - **The server role must be known.** It comes from `system_info.domain_role` or `cis_profile.role`. A check for domain
   controllers or member servers has no answer without it, or when the two disagree. A standalone server is judged as a
@@ -71,6 +71,10 @@ Three things differ from RHEL 9.
   subcategories, `secedit` keys, user rights and features for the STIG, CIS and golden modules together. Two facts of the
   golden checks are only described in its `contract`: `system_info.domain_role` and the LDAP idle limit,
   `directory_service.max_conn_idle_time`. What was not collected is reported as missing.
+- **A registry key must be sent to count as read.** The collector sends `{}` for a key it looked up that holds none of the
+  values, or that the host does not have: then a required value is not set and the check fails. A key that is not in the
+  facts was not read, and the check is reported as missing evidence. Until now a required value read as a failure in both
+  cases.
 - **Both CIS levels are checked.** `cis_profile.level` does not narrow the golden benchmark. Seven functions a server's role
   may need, such as the print spooler and IPv6, are names in the parameter `unused_functions`: take out what the host is for.
 

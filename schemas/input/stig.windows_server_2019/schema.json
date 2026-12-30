@@ -90,15 +90,6 @@
       }
      }
     },
-    "HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments": {
-     "description": "Read in registry_other.rego.",
-     "type": "object",
-     "properties": {
-      "SaveZoneInformation": {
-       "description": "Read in registry_other.rego."
-      }
-     }
-    },
     "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -1240,13 +1231,10 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "NoAutorun": {
-       "description": "Read in registry_cc.rego."
-      },
-      "PreXPSP2ShellProtocolBehavior": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1333,12 +1321,9 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "AllowBasicAuthInClear": {
-       "description": "Read in registry_cc.rego."
-      },
       "DisableEnclosureDownload": {
        "description": "Read in registry_cc.rego."
       }
@@ -1462,16 +1447,10 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "NoAutoplayfornonVolume": {
-       "description": "Read in registry_cc.rego."
-      },
-      "NoDataExecutionPrevention": {
-       "description": "Read in registry_cc.rego."
-      },
-      "NoHeapTerminationOnCorruption": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1486,16 +1465,13 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "AlwaysInstallElevated": {
        "description": "Read in registry_cc.rego."
       },
       "EnableUserControl": {
-       "description": "Read in registry_cc.rego."
-      },
-      "SafeForScripting": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1698,15 +1674,6 @@
       }
      }
     },
-    "HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Policies\\\\EarlyLaunch": {
-     "description": "Read in registry_cc.rego.",
-     "type": "object",
-     "properties": {
-      "DriverLoadPolicy": {
-       "description": "Read in registry_cc.rego."
-      }
-     }
-    },
     "HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LDAP": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -1832,6 +1799,9 @@
     }
    }
   },
+  "registry_users": {
+   "description": "Read in registry_other.rego."
+  },
   "system_info": {
    "description": "Read in registry_cc.rego, registry_other.rego, registry_so.rego.",
    "type": "object",
@@ -1871,8 +1841,6 @@
   "registry",
   "registry[\"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments\"]",
   "registry[\"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments\"].SaveZoneInformation",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments\"]",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments\"].SaveZoneInformation",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"]",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].CachedLogonsCount",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].scremoveoption",
@@ -2033,7 +2001,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\CredUI\"].EnumerateAdministrators",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"].NoAutorun",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"].PreXPSP2ShellProtocolBehavior",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"].ConsentPromptBehaviorAdmin",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"].ConsentPromptBehaviorUser",
@@ -2057,7 +2024,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Cryptography\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Cryptography\"].ForceKeyProtection",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"]",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"].AllowBasicAuthInClear",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"].DisableEnclosureDownload",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Power\\\\PowerSettings\\\\0e796bdb-100d-47d6-a2d5-f7d2daa51f51\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Power\\\\PowerSettings\\\\0e796bdb-100d-47d6-a2d5-f7d2daa51f51\"].ACSettingIndex",
@@ -2089,14 +2055,11 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\EventLog\\\\System\"].MaxSize",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoAutoplayfornonVolume",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoDataExecutionPrevention",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoHeapTerminationOnCorruption",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Group Policy\\\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Group Policy\\\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\"].NoGPOListChanges",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].AlwaysInstallElevated",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].EnableUserControl",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].SafeForScripting",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\LanmanWorkstation\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\LanmanWorkstation\"].AllowInsecureGuestAuth",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\NetworkProvider\\\\HardenedPaths\"]",
@@ -2146,8 +2109,6 @@
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\SecurityProviders\\\\Wdigest\"].UseLogonCredential",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Session Manager\"]",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Session Manager\"].ProtectionMode",
-  "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Policies\\\\EarlyLaunch\"]",
-  "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Policies\\\\EarlyLaunch\"].DriverLoadPolicy",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LDAP\"]",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LDAP\"].LDAPClientIntegrity",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\LanManServer\\\\Parameters\"]",
@@ -2179,6 +2140,7 @@
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\Tcpip\\\\Parameters\"].EnableICMPRedirect",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\mrxsmb10\"]",
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\mrxsmb10\"].Start",
+  "registry_users",
   "system_info",
   "system_info.classification",
   "system_info.domain_role",
