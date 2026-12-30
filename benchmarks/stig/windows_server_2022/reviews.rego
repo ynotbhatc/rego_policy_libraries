@@ -93,12 +93,6 @@ RULES := {
 	"WN22-PK-000030": {"vuln_id": "V-254444", "severity": "CAT II", "rule_title": "Windows Server 2022 must have the US DoW CCEB Interoperability Root CA cross-certificates in the Untrusted Certificates Store on unclassified systems.", "attest": "wn22_pk_000030_met", "why": "the list of valid cross-certificates is published outside the host and changes", "evidence_from": "community.windows.win_certificate_info", "na_on": "classified", "requires": "input.attest.wn22_pk_000030_met is true: a person made DISA's check, because the list of valid cross-certificates is published outside the host and changes"},
 }
 
-_missing(_) := set()
-
-_place(r) := sprintf("attest.%s", [r.attest])
-
-_readable(_) := true
-
 _met(r) if input.attest[r.attest] == true
 
 _not_applicable[id] := "the system is classified" if {
@@ -128,15 +122,10 @@ _finding(id, r) := {
 	v := _verdict(id, r)
 }
 
-# evidence that was not collected, or cannot be read, never passes and never makes a rule Not_Applicable
 _verdict(id, r) := ["Not_Applicable", _not_applicable[id]] if {
 	_not_applicable[id]
-} else := ["Open", sprintf("evidence missing — %s not collected", [concat(", ", sort(_missing(r)))])] if {
-	count(_missing(r)) > 0
 } else := ["Not_a_Finding", "Not_a_Finding"] if {
 	_met(r)
-} else := ["Open", sprintf("evidence invalid — %s cannot be read", [_place(r)])] if {
-	not _readable(r)
 } else := ["Open", sprintf("not attested — %s", [r.requires])]
 
 # the server role: domain_controller, member (joined to a domain) or standalone

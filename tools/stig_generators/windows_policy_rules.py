@@ -285,10 +285,10 @@ _holds("forever_or_at_least", v, want) if v >= want
 _holds("forever_or_at_least", v, _) if v in {0, -1}
 
 # secedit writes the name in double quotes
-_holds("renamed_from", v, old) if {
+_holds("renamed_from", v, want) if {
 	name := lower(trim_space(trim(trim_space(v), "\"")))
 	name != ""
-	name != lower(old)
+	name != lower(want)
 }
 ''',
     "audit_policy": r'''
@@ -560,12 +560,6 @@ _format_accepted(x) if x.system_partition
 _format_accepted(x) if x.file_system in {"NTFS", "ReFS", "CSVFS"}
 ''',
     "reviews": r'''
-_missing(_) := set()
-
-_place(r) := sprintf("attest.%s", [r.attest])
-
-_readable(_) := true
-
 _met(r) if input.attest[r.attest] == true
 
 _not_applicable[id] := "the system is classified" if {
@@ -596,7 +590,14 @@ def module(name, rows, pkg, cat, bench, release, metadata):
         f'CHECK_TYPE := "{"attestation" if name == "reviews" else "machine"}"', "",
         "RULES := {"] + [f"\t{json.dumps(s)}: {json.dumps(r, ensure_ascii=False)}," for s, r in sorted(rows.items())] + ["}"]
     word = "not attested" if name == "reviews" else "check failed"
-    return "\n".join(lines) + "\n" + LOGIC[name] + EVALUATOR.replace("FAILWORD", word)
+    body = EVALUATOR.replace("FAILWORD", word)
+    if name == "reviews":                    # an attestation is there or not: no evidence to be missing or unreadable
+        cut = re.compile(r'\} else := \["Open", sprintf\("evidence (?:missing|invalid)[^\n]*\n[^\n]*\n')
+        body, n = cut.subn("", body)
+        if n != 2:
+            raise SystemExit("windows_policy_rules: the evaluator changed; update the cut for reviews")
+        body = body.replace("# evidence that was not collected, or cannot be read, never passes and never makes a rule Not_Applicable\n", "")
+    return "\n".join(lines) + "\n" + LOGIC[name] + body
 
 
 # ── facts for the tests ───────────────────────────────────────────────────────────────────────────

@@ -90,10 +90,10 @@ _holds("forever_or_at_least", v, want) if v >= want
 _holds("forever_or_at_least", v, _) if v in {0, -1}
 
 # secedit writes the name in double quotes
-_holds("renamed_from", v, old) if {
+_holds("renamed_from", v, want) if {
 	name := lower(trim_space(trim(trim_space(v), "\"")))
 	name != ""
-	name != lower(old)
+	name != lower(want)
 }
 
 findings := [_finding(id, RULES[id]) | some id in sort(object.keys(RULES))]
