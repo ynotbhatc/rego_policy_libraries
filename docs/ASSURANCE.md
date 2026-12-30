@@ -14,7 +14,7 @@ offers in place of a name is evidence that can be checked.
 ## What runs on every change
 
 A pull request merges only when the required check **Check and Test Rego Policies** is green. On a pull request it
-runs on the newest pinned OPA (1.23.2); after every merge it runs again on main with the oldest supported one (1.10.0)
+runs on the newest pinned OPA (1.23.2); after every merge it runs again on main with the oldest supported one (1.20.2)
 as well. A weekly job runs the newest OPA release.
 
 | Gate | What it proves | Reproduce |

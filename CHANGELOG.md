@@ -8,6 +8,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — the oldest supported OPA is 1.20.2 (was 1.10.0)
+
+- CI's compatibility leg moves from OPA 1.10.0 to 1.20.2. On 1.10.0 `opa test` ran each test far slower, and the
+  runner was shut down mid-run on pushes to main, so main's runs had been failing without any policy test failing.
+  1.20.2 is the release the AAC bundle role deploys. Releases older than 1.20.2 are no longer tested; the library may
+  still load on them, but nothing checks it. `docs/ENGINE_COMPATIBILITY.md` v1.7.
+
 ### Changed — the spine is joined with DISA's CCI list of 2026-12-14 (was 2025-01-23)
 
 - **21 STIG rules lost an 800-53 control** and none gained one: apache_2_4_unix 1, openshift_4 2, postgresql_16 4,

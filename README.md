@@ -83,7 +83,7 @@ Prefer a running server? Pull the pre-built bundle instead of cloning:
 ```bash
 oras pull ghcr.io/ynotbhatc/rego_policy_libraries:latest
 podman run -d --name opa -p 8181:8181 -v "$(pwd)/bundle.tar.gz:/bundle.tar.gz:ro" \
-  openpolicyagent/opa:1.10.0 run --server --addr :8181 --bundle /bundle.tar.gz
+  openpolicyagent/opa:1.20.2 run --server --addr :8181 --bundle /bundle.tar.gz
 # the data API wants the facts wrapped as {"input": ...}; the sample file is in this repository
 curl -s -X POST http://localhost:8181/v1/data/cis_rhel9/main/compliance_report \
   -H 'Content-Type: application/json' -d "{\"input\": $(cat examples/rhel9/facts.json)}"
@@ -172,7 +172,7 @@ The evaluation output and the policy source generate the artefacts an authorisat
 
 ## Requirements
 
-- Open Policy Agent or Enterprise OPA. Tested in CI on OPA 1.10.0 (oldest supported) and 1.23.2 (newest) on every merge to main, plus a weekly run on the newest OPA release; the published bundle is built with 1.23.2 and loads on 1.10.0. Other Rego engines are not supported ([docs/ENGINE_COMPATIBILITY.md](docs/ENGINE_COMPATIBILITY.md)).
+- Open Policy Agent or Enterprise OPA. Tested in CI on OPA 1.20.2 (oldest supported) and 1.23.2 (newest) on every merge to main, plus a weekly run on the newest OPA release; the published bundle is built with 1.23.2 and loads on 1.10.0. Other Rego engines are not supported ([docs/ENGINE_COMPATIBILITY.md](docs/ENGINE_COMPATIBILITY.md)).
 - Nothing else. Policies use `import rego.v1` and standard built-ins only.
 
 ## Who uses it
