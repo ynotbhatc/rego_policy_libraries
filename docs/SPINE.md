@@ -37,21 +37,23 @@ RHEL-09-411075       AC-7                NIST 800-53 AC-7, FedRAMP AC-7, 800-171
 ## What is measured
 
 Counted from `crosswalk/` on 2026-12-30: 37 STIGs were added on 2026-12-05, and two Windows Server 2022 rules that V2R11
-no longer holds were taken out on 2026-12-30.
+no longer holds were taken out on 2026-12-30. The same day the map was re-joined with DISA's CCI list of 2026-12-14:
+17 rules lost a control and 4 PostgreSQL rules left the map, which takes CA-3 and IA-4 off the spine. These 21 rules
+still carried Rev 4 references from the first join; the change is not one DISA made to the list.
 
 | Measure | Value |
 |---|---|
-| STIG rules on the spine | 6,801 |
+| STIG rules on the spine | 6,797 |
 | STIG platforms | 60 (Linux, Windows, macOS, directory and DNS, databases, containers, network, virtualisation, web and application servers, browsers and office software, automation) |
-| Distinct 800-53 base controls those rules reach | 76, in 11 control families |
-| Rule-to-control pairs | 8,313: 8,308 in the main table and 5 held per benchmark, where two STIGs give one rule id different controls (907 rules map to more than one control) |
+| Distinct 800-53 base controls those rules reach | 74, in 10 control families |
+| Rule-to-control pairs | 8,292: 8,287 in the main table and 5 held per benchmark, where two STIGs give one rule id different controls (893 rules map to more than one control) |
 | Controls checked on 20 or more of the 60 platforms | 36 |
 | Controls checked on 40 or more | 6: CM-6 (53), CM-7 (51), IA-5 (45), AU-3 (45), AU-12 (44), SC-5 (42) |
 | Controls checked on all 60 platforms | none |
-| Controls with the most rules | CM-6 (1,271), AU-12 (904), CM-7 (667), AU-3 (415), IA-5 (408), MA-4 (397) |
+| Controls with the most rules | CM-6 (1,271), AU-12 (904), CM-7 (667), AU-3 (414), IA-5 (407), MA-4 (397) |
 
 The set of controls is small, and it grows slowly. The first measurement, in September 2026, covered 2,767 rules on
-15 platforms and found 65 controls. Eight more platforms and 1,843 more rules, all operating systems, databases and
+15 platforms and found 65 controls (the 2,755 of those rules still on the spine reach 63 when joined on Rev 5 references alone). Eight more platforms and 1,843 more rules, all operating systems, databases and
 containers, added none. The 37 STIGs added in December 2026 brought 2,193 more rules and eleven more controls,
 because they cover technology the earlier ones did not: DNS servers (SC-20, SC-21), routers (SC-47), intrusion
 prevention (SI-4), browsers and office software (SC-18), and six controls with one to nine rules each (AC-23, AC-24,
@@ -79,7 +81,7 @@ and pinned by sha256 (the CMMC map from two NIST files, chained):
 | CMS MARS-E 2.0 (Rev 4 ids, carried to Rev 5 by NIST's comparison) | `cms_mars_e_2_0_via_r4_r5` | 337 of 352 rows |
 
 A separate lookup, `crosswalk/attack_800_53`, maps 109 controls to the 470 MITRE ATT&CK Enterprise techniques they
-mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 76 spine controls reach all 470.
+mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 74 spine controls reach all 470.
 
 ## Where the library uses it today
 
@@ -93,7 +95,7 @@ mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 76 spine contro
 | NIST CSF 2.0 | `frameworks/federal/nist/cybersecurity_framework_2.0` (`nist.csf.main`, key `nist_csf`) | The same rule, per Subcategory, through NIST's informative references (OLIR 186). All 106 Subcategory ids join. |
 | ISO/IEC 27001:2022 | `frameworks/management/iso27001` (`iso27001`, key `iso27001`) | The same rule, per Annex A control, through NIST's 800-53 to ISO table (OLIR 155, inverted); NIST's caution, a relationship and not an equivalence, is printed in the report. The map's 30 ISMS clause keys are listed, never findings: the module does not evaluate clauses. A gap also makes `iso27001_assessment` non-compliant. |
 | CMMC Level 2 (and Level 1 through it) | `frameworks/federal/cmmc` (`cmmc`, key `cmmc`) | The same rule, per practice, through a composed map: NIST's Rev 2 → Rev 3 change analysis names the Rev 3 requirement(s) each practice is carried into, and their source controls join. A gap also fails every Level 1 practice that carries the same requirement. Each finding prints the chain. 6 practices NIST withdrew with no successor are not joined; the 24 Level 3 (SP 800-172) practices are not covered. |
-| IRS Publication 1075 (Rev. 11-2021) | `frameworks/federal/irs_1075` (`irs_1075.main`, key `irs_1075`) | The same rule, per control of Section 4.0, which prints the NIST SP 800-53 Rev 5 controls the IRS selected. The module's own requirements carry no control id in the publication and take no benchmark verdict. 62 of the 186 base controls are on the spine. |
+| IRS Publication 1075 (Rev. 11-2021) | `frameworks/federal/irs_1075` (`irs_1075.main`, key `irs_1075`) | The same rule, per control of Section 4.0, which prints the NIST SP 800-53 Rev 5 controls the IRS selected. The module's own requirements carry no control id in the publication and take no benchmark verdict. 60 of the 186 base controls are on the spine. |
 | CMS MARS-E 2.0 | `frameworks/privacy/cms_mars_e` (`cms_mars_e.main`, key `cms_mars_e`) | The same rule, per row. A row is a Rev 4 control; the Rev 5 control it reads is the one NIST's Rev 4 to Rev 5 comparison gives, and each finding prints NIST's statement. 15 rows NIST names no Rev 5 control for are not joined. MARS-E 2.0 is superseded by ARC-AMPE. |
 | STIG reports | every `benchmarks/stig/*/..._complete.rego` | Each report carries `rule_results`, every rule's DISA status, which is the shape the spine reads. A STIG report goes in as it comes out. |
 | Written policies | [`policy_documents/`](../policy_documents/README.md) | Each policy statement traces to 800-53 controls, and through them to the checks. |
@@ -117,8 +119,8 @@ no rule id. A row with no status counts as Open.
 
 ## What the spine does not do
 
-- **It does not cover a framework.** The STIGs reach 76 base controls. The NIST Moderate baseline has 177 base
-  controls, and the spine addresses 60 of them. The rest are policy, process, personnel and physical controls that
+- **It does not cover a framework.** The STIGs reach 74 base controls. The NIST Moderate baseline has 177 base
+  controls, and the spine addresses 58 of them. The rest are policy, process, personnel and physical controls that
   need other evidence.
 - **It works at base-control level.** An enhancement such as AC-2(1) never gets a verdict from STIG results.
 - **A mapping is a relationship, not an equivalence.** NIST says so of its own ISO table, and the library keeps
@@ -180,10 +182,10 @@ the NIST-published maps and the composed CMMC map:
 
 | Map | Framework ids | Reached by at least one STIG rule | Can read satisfied | Module reads it |
 |---|---|---|---|---|
-| `nist_800_171_r3` | 97 | 46 | 27 | yes |
-| `iso_27001_2022` | 121 | 50 | 13 | yes, the 91 Annex A ids; the 30 clause ids are listed only |
+| `nist_800_171_r3` | 97 | 44 | 26 | yes |
+| `iso_27001_2022` | 121 | 49 | 12 | yes, the 91 Annex A ids; the 30 clause ids are listed only |
 | `nist_csf_2_0` | 106 | 38 | 2 | yes |
-| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 58 | 27 | yes; 6 practices not joined |
+| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 57 | 27 | yes; 6 practices not joined |
 
 Reach counts the framework ids a rule can speak to. It is not a count of ids that are met.
 

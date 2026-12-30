@@ -8,13 +8,15 @@ id normalised to family-number (enhancements fold into their base control, as th
 Existing entries for other platforms are kept; entries for the given catalogs' prefixes are replaced, except
 entries a benchmark joined with --add owns (meta.benchmarks[*].ids), which this mode never changes or removes.
 """
-import datetime, json, os, re, sys
+import datetime, hashlib, json, os, re, sys
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATS = os.path.join(HERE, "catalogs")
 DATA = os.path.join(HERE, "..", "..", "crosswalk", "stig_800_53", "data.json")
 NS = {"c": "http://iase.disa.mil/cci"}
+# DISA's public download of the CCI list; the U_CCI_List.xml inside it is what this script reads
+CCI_URL = "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/CCI_List.zip"
 # provenance appended to meta.source when a platform is (re)joined from a newer compilation
 SOURCE_NOTES = {
     "oracle_linux_9": "Oracle platforms from the October 2026 compilation",
@@ -36,6 +38,25 @@ def cci_map(path):
         out[it.get("id")] = ctls
     ver = root.find("c:metadata/c:version", NS)
     return out, (ver.text if ver is not None else "")
+
+
+def pin(data, path, ver):
+    """Record which CCI list the map was joined from: its own date, where DISA serves it and the sha256 of the XML
+    read. A join of one platform stamps the whole file, so after a new list, re-join every platform with it."""
+    meta = data["meta"]
+    meta["cci_list"] = ver
+    meta["cci_list_url"] = CCI_URL
+    with open(path, "rb") as f:
+        meta["cci_list_sha256"] = hashlib.sha256(f.read()).hexdigest()
+    meta["source"] = re.sub(r"CCI List \d{4}-\d{2}-\d{2}", f"CCI List {ver}", meta.get("source", ""))
+
+
+def platform_key(platforms, benchmark, prefixes):
+    """meta.platforms key of this STIG: the one it already has, else the id prefix its rules share ("WN11")."""
+    for k, v in platforms.items():
+        if v.startswith(benchmark + " V"):
+            return k
+    return os.path.commonprefix(prefixes).rstrip("-.")
 
 
 def carriers(bench, k, exclude=None):
@@ -108,9 +129,11 @@ def main(cci_path, keys):
         merged.update(fresh)
         data["map"] = merged
         print(f"{key}: {n} of {len(cat['rules'])} rules mapped ({prefix}), {cat['benchmark'][:50]} {cat['version']}")
-        data["meta"].setdefault("platforms", {})[prefix] = f"{cat['benchmark']} {cat['version']} ({cat['release_date']})"
+        platforms = data["meta"].setdefault("platforms", {})
+        name = platform_key(platforms, cat["benchmark"], prefixes)
+        platforms[name] = f"{cat['benchmark']} {cat['version']} ({cat['release_date']})"
     data["meta"]["rule_count"] = len(data["map"])
-    data["meta"]["cci_list"] = cci_ver
+    pin(data, cci_path, cci_ver)
     data["meta"]["generated"] = datetime.date.today().isoformat()
     for k in keys:
         note = SOURCE_NOTES.get(k)
@@ -173,7 +196,7 @@ def add(cci_path, pairs):
         print(f"{fw}: {len(fresh)} of {len(cat['rules'])} rules mapped, {len(mine)} in map, "
               f"{len(shared)} shared with another STIG, {len(ov)} overrides")
     data["meta"]["rule_count"] = len(data["map"])
-    data["meta"]["cci_list"] = cci_ver
+    pin(data, cci_path, cci_ver)
     data["meta"]["generated"] = datetime.date.today().isoformat()
     open(DATA, "w").write(json.dumps(data, indent=0) + "\n")
 
