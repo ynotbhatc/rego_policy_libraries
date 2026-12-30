@@ -35,12 +35,12 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-ubuntu-24-04.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-ubuntu-26-04.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-vmware.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-10-modular.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-11-modular.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2016-modular.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2019-modular.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-10-modular.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-11-modular.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2016-modular.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2019-modular.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2022-modular.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2025-modular.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2025-modular.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-sap-abap.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-scuba-m365.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-active-directory-domain.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -95,11 +95,11 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-sles-15.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-ubuntu-22-04.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-vmware-vsphere-8.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-11.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2016.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2019.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-11.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2016.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2019.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2022.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2025.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-dns.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/enforcement-aap.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-compliance-cra.html</loc><lastmod>2026-12-26</lastmod></url>
