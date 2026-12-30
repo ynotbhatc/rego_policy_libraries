@@ -33,7 +33,7 @@ CHECKS := {
 	"AC-7.01": {
 		"title": "an account locks after a few failed logons",
 		"requirement": "LockoutBadCount from 1 to {lockout_threshold}",
-		"stig": [],
+		"stig": ["WN22-AC-000020"],
 		"cis": ["1.2.2"],
 		"origin": "benchmark",
 		"parameters": ["lockout_threshold"],
@@ -43,7 +43,7 @@ CHECKS := {
 	"AC-7.02": {
 		"title": "a locked account stays locked",
 		"requirement": "LockoutDuration 0 or -1 (an administrator unlocks) or, when the parameter is not 0, at least that many minutes; parameter: {lockout_duration}",
-		"stig": [],
+		"stig": ["WN22-AC-000010"],
 		"cis": ["1.2.1"],
 		"origin": "benchmark",
 		"parameters": ["lockout_duration"],
@@ -53,7 +53,7 @@ CHECKS := {
 	"AC-7.03": {
 		"title": "failed logons are counted over a long enough interval",
 		"requirement": "ResetLockoutCount at least {lockout_window} minutes",
-		"stig": [],
+		"stig": ["WN22-AC-000030"],
 		"cis": ["1.2.4"],
 		"origin": "benchmark",
 		"parameters": ["lockout_window"],
@@ -63,15 +63,7 @@ CHECKS := {
 }
 
 # STIG rules the spine puts on this control that no check covers, each with its reason
-NOT_COVERED := {rule: _not_in_library | some rule in _not_implemented}
-
-_not_in_library := "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
-
-_not_implemented := [
-	"WN22-AC-000010",
-	"WN22-AC-000020",
-	"WN22-AC-000030",
-]
+NOT_COVERED := {}
 
 not_applicable := _windows_not_applicable
 
@@ -91,7 +83,8 @@ _setting_state("minutes or forever", name, v) := _num_state(name, v) if v != -1
 #   audit           a subcategory GUID; the row's first parameter lists the events required    input.audit_policy
 #   role            domain_controller or member_server, when the check is for one role only
 #   function        a name the row's first parameter lists; the check applies while the list holds it
-#   collected_by    "stig" when only the STIG module reads the value, so the CIS collector list does not hold it
+#   feature         a Windows feature that must not be installed               input.windows_features
+#   fact            [path in the input, comparison, wanted]; null is read as "not set"
 #
 # A key or a value name is matched without regard to case, as Windows does: the two modules spell some differently.
 # Role: input.system_info.domain_role (STIG shape) or input.cis_profile.role (CIS shape). A check for one role has no
@@ -208,8 +201,6 @@ _missing_state(c, s) := "met" if {
 	lower(s[0]) in _keys_read
 } else := "invalid" if {
 	s[2] == "absent"
-} else := "invalid" if {
-	c.collected_by == "stig"
 } else := "unmet" if {
 	count(c.registry) > 1
 } else := "unset"
@@ -330,8 +321,14 @@ readings contains _reading(id, sprintf("secedit.privilege_rights.%s", [right]), 
 	_section_state(_section(["secedit", "privilege_rights"])) == "sent"
 	some id, right in _rows("right")
 	id in _judged
-	v := object.get(input.secedit.privilege_rights, right, [])
+	some v in _holders_sent(right)
 }
+
+# what the facts say of a right, under any spelling of its name; an empty list when it is not there
+_holders_sent(right) := found if {
+	found := [v | some name, v in input.secedit.privilege_rights; lower(name) == lower(right)]
+	count(found) > 0
+} else := [[]]
 
 _right_state(p, v) := "invalid" if {
 	not _sid_list(v)
@@ -367,6 +364,40 @@ _audit_events := {0: set(), 1: {"success"}, 2: {"failure"}, 3: {"success", "fail
 _audit_state(want, v) := "invalid" if {
 	not v in object.keys(_audit_events)
 } else := _state(count({lower(trim_space(e)) | some e in want} - _audit_events[v]) == 0)
+
+# ---- Windows features: "Absent" is a name the host's Windows does not know
+
+readings contains _reading(id, "windows_features", "invalid", type_name(input.windows_features)) if {
+	some id, _ in _rows("feature")
+	_section_state(_section(["windows_features"])) == "invalid"
+}
+
+readings contains _reading(id, sprintf("windows_features.%s", [name]), _feature_state(v), v) if {
+	_section_state(_section(["windows_features"])) == "sent"
+	some id, name in _rows("feature")
+	v := input.windows_features[name]
+}
+
+_feature_state(v) := "unmet" if {
+	v == "Installed"
+} else := "met" if {
+	v in {"Available", "Removed", "Absent"}
+} else := "invalid"
+
+# ---- one value at a path of its own
+
+readings contains _reading(id, concat(".", fact[0]), _fact_state(fact, v), v) if {
+	some id, fact in _rows("fact")
+	id in _judged
+	v := object.get(input, fact[0], _not_sent)
+	v != _not_sent
+}
+
+_not_sent := {"golden": "not sent"}
+
+_fact_state(_, v) := "unset" if v == null
+
+_fact_state(fact, v) := _setting_state(fact[1], fact[2], v) if v != null
 
 # END golden block: windows
 # BEGIN golden block: core (stamped by scripts/gen_golden_index.py; edit golden/blocks/core.rego.tmpl)

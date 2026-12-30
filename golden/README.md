@@ -13,21 +13,21 @@ How to add a control or a platform: [`CONTRACT.md`](CONTRACT.md).
 | Control | Platform | Module | Checks | STIG rules | CIS recommendations | Parameters |
 |---|---|---|---|---|---|---|
 | AC-7 | rhel_9 | [`ac_7.rego`](rhel_9/ac_7.rego) | 10 | 9 | 5 | 5 |
-| AC-7 | windows_server_2022 | [`ac_7.rego`](windows_server_2022/ac_7.rego) | 3 | 0 | 3 | 3 |
+| AC-7 | windows_server_2022 | [`ac_7.rego`](windows_server_2022/ac_7.rego) | 3 | 3 | 3 | 3 |
 | AC-8 | rhel_9 | [`ac_8.rego`](rhel_9/ac_8.rego) | 8 | 5 | 5 | 2 |
 | AC-8 | windows_server_2022 | [`ac_8.rego`](windows_server_2022/ac_8.rego) | 2 | 1 | 2 | 1 |
 | AC-11 | rhel_9 | [`ac_11.rego`](rhel_9/ac_11.rego) | 11 | 10 | 2 | 3 |
 | AC-11 | windows_server_2022 | [`ac_11.rego`](windows_server_2022/ac_11.rego) | 3 | 1 | 3 | 1 |
 | AC-12 | rhel_9 | [`ac_12.rego`](rhel_9/ac_12.rego) | 2 | 2 | 1 | 2 |
-| AC-12 | windows_server_2022 | [`ac_12.rego`](windows_server_2022/ac_12.rego) | 3 | 0 | 3 | 2 |
+| AC-12 | windows_server_2022 | [`ac_12.rego`](windows_server_2022/ac_12.rego) | 4 | 1 | 3 | 3 |
 | AC-17 | rhel_9 | [`ac_17.rego`](rhel_9/ac_17.rego) | 20 | 12 | 10 | 6 |
-| AC-17 | windows_server_2022 | [`ac_17.rego`](windows_server_2022/ac_17.rego) | 10 | 2 | 10 | 4 |
+| AC-17 | windows_server_2022 | [`ac_17.rego`](windows_server_2022/ac_17.rego) | 11 | 4 | 10 | 4 |
 | AU-12 | rhel_9 | [`au_12.rego`](rhel_9/au_12.rego) | 73 | 57 | 38 | 11 |
-| AU-12 | windows_server_2022 | [`au_12.rego`](windows_server_2022/au_12.rego) | 44 | 1 | 44 | 34 |
+| AU-12 | windows_server_2022 | [`au_12.rego`](windows_server_2022/au_12.rego) | 47 | 43 | 46 | 37 |
 | CM-7 | rhel_9 | [`cm_7.rego`](rhel_9/cm_7.rego) | 68 | 48 | 69 | 3 |
-| CM-7 | windows_server_2022 | [`cm_7.rego`](windows_server_2022/cm_7.rego) | 79 | 15 | 78 | 1 |
+| CM-7 | windows_server_2022 | [`cm_7.rego`](windows_server_2022/cm_7.rego) | 87 | 23 | 78 | 1 |
 | IA-5 | rhel_9 | [`ia_5.rego`](rhel_9/ia_5.rego) | 35 | 25 | 19 | 14 |
-| IA-5 | windows_server_2022 | [`ia_5.rego`](windows_server_2022/ia_5.rego) | 24 | 3 | 23 | 9 |
+| IA-5 | windows_server_2022 | [`ia_5.rego`](windows_server_2022/ia_5.rego) | 24 | 9 | 23 | 9 |
 | SC-8 | rhel_9 | [`sc_8.rego`](rhel_9/sc_8.rego) | 6 | 6 | 1 | 0 |
 | SC-8 | windows_server_2022 | [`sc_8.rego`](windows_server_2022/sc_8.rego) | 15 | 9 | 13 | 1 |
 | SC-13 | rhel_9 | [`sc_13.rego`](rhel_9/sc_13.rego) | 8 | 4 | 4 | 3 |

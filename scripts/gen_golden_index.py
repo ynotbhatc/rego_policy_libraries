@@ -117,7 +117,7 @@ def strict_enough(spec, value):
 def row_reads(c):
     """The parameters a row hands to a shared block by itself (golden/blocks/windows.rego.tmpl): the last item of a setting,
     or the first parameter of a row that names a right, an audit subcategory or a function."""
-    settings = c.get("registry", []) + c.get("user_registry", []) + ([c["policy"]] if "policy" in c else [])
+    settings = c.get("registry", []) + c.get("user_registry", []) + [c[k] for k in ("policy", "fact") if k in c]
     named = {s[-1] for s in settings if isinstance(s[-1], str)}
     return named | set(c["parameters"][:1] if {"right", "audit", "function"} & set(c) else [])
 
@@ -345,7 +345,7 @@ SEEDS = [  # (what, file, text to find, replacement, text the finding must hold)
     ("an edited shared block", "golden/rhel_9/ac_7.rego", "\tcount(control_results) > 0\n", "", "a shared block differs"),
     ("a parameter no Windows setting reads", "golden/windows_server_2022/ac_11.rego", '"parameter", "inactivity_limit"', '"number", 900', "a check names parameter 'inactivity_limit' but the module never reads it"),
     ("a manual CIS recommendation", "golden/windows_server_2022/ac_7.rego", '"cis": ["1.2.4"]', '"cis": ["1.2.4", "1.2.3"]', "CIS 1.2.3 is a manual recommendation"),
-    ("a Windows STIG rule left out without a reason", "golden/windows_server_2022/ac_12.rego", '_not_implemented := ["WN22-DC-000160"]', "_not_implemented := []", "WN22-DC-000160 maps to AC-12 on the spine and is neither"),
+    ("a Windows STIG rule left out without a reason", "golden/windows_server_2022/ac_12.rego", '"stig": ["WN22-DC-000160"]', '"stig": []', "WN22-DC-000160 maps to AC-12 on the spine and is neither"),
     ("a stale index", "golden/index.json", '"AC-7.01"', '"AC-7.99"', "index.json is stale"),
 ]
 

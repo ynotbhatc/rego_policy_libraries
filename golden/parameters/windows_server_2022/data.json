@@ -4,14 +4,15 @@
    "AC-7"
   ],
   "kind": "at_most",
-  "default": 5,
+  "default": 3,
   "floor": 1,
   "unit": "failed logons",
   "description": "Failed logons before Windows locks the account.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-AC-000010, WN22-AC-000020, WN22-AC-000030, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AC-000020"
+   ],
+   "value": 3
   },
   "cis": {
    "ids": [
@@ -19,8 +20,8 @@
    ],
    "value": 5
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Fewer guesses before the lock is stricter. 0 turns the lock off, so the lowest value is 1."
+  "stricter": "stig",
+  "why": "The STIG allows 3, CIS 5. Fewer guesses before the lock is stricter. 0 turns the lock off, so the lowest value is 1."
  },
  "lockout_duration": {
   "controls": [
@@ -32,9 +33,10 @@
   "unit": "minutes",
   "description": "How long a locked account stays locked. 0 means until an administrator unlocks it; secedit may write that as -1.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-AC-000010, WN22-AC-000020, WN22-AC-000030, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AC-000010"
+   ],
+   "value": 15
   },
   "cis": {
    "ids": [
@@ -42,8 +44,8 @@
    ],
    "value": 15
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. CIS accepts 0 or at least 15 minutes. An account that never unlocks by itself is stricter than one that does."
+  "stricter": "equal",
+  "why": "Both accept 0 or at least 15 minutes. An account that never unlocks by itself is stricter than one that does."
  },
  "lockout_window": {
   "controls": [
@@ -55,9 +57,10 @@
   "unit": "minutes",
   "description": "Shortest time over which failed logons are counted.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-AC-000010, WN22-AC-000020, WN22-AC-000030, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AC-000030"
+   ],
+   "value": 15
   },
   "cis": {
    "ids": [
@@ -65,8 +68,8 @@
    ],
    "value": 15
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. A longer count catches slower guessing."
+  "stricter": "equal",
+  "why": "Both ask for 15 minutes. A longer count catches slower guessing."
  },
  "inactivity_limit": {
   "controls": [
@@ -104,7 +107,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-DC-000160, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -113,7 +116,7 @@
    "value": 900000
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. 0 means no limit, so the lowest value is 1."
+  "why": "Only CIS states a value. 0 means no limit, so the lowest value is 1."
  },
  "smb_idle_limit": {
   "controls": [
@@ -127,7 +130,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-DC-000160, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -136,7 +139,7 @@
    "value": 15
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. 0 suspends an idle session as soon as it can."
+  "why": "Only CIS states a value. 0 suspends an idle session as soon as it can."
  },
  "rdp_logon_domain_controller": {
   "controls": [
@@ -151,7 +154,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-AU-000190, WN22-AU-000200, WN22-DC-000410, WN22-MS-000120, so whether the STIG states a value here is not known"
+   "note": "The STIG states the same holders in WN22-DC-000360, which belongs to AC-3 on the spine, so no check of this control can cite it."
   },
   "cis": {
    "ids": [
@@ -162,7 +165,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Fewer holders is stricter."
+  "why": "The two values are the same. Fewer holders is stricter."
  },
  "rdp_logon_member_server": {
   "controls": [
@@ -178,7 +181,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-AU-000190, WN22-AU-000200, WN22-DC-000410, WN22-MS-000120, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -190,7 +193,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Fewer holders is stricter."
+  "why": "Only CIS states a value. Fewer holders is stricter."
  },
  "rdp_denied_domain_controller": {
   "controls": [
@@ -203,9 +206,12 @@
   "unit": "security identifiers",
   "description": "Who a domain controller must refuse over Remote Desktop: Guests.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-AU-000190, WN22-AU-000200, WN22-DC-000410, WN22-MS-000120, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-DC-000410"
+   ],
+   "value": [
+    "S-1-5-32-546"
+   ]
   },
   "cis": {
    "ids": [
@@ -215,8 +221,8 @@
     "S-1-5-32-546"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. More refused accounts is stricter."
+  "stricter": "equal",
+  "why": "Both refuse Guests. More refused accounts is stricter."
  },
  "rdp_denied_member_server": {
   "controls": [
@@ -230,9 +236,13 @@
   "unit": "security identifiers",
   "description": "Who a member server must refuse over Remote Desktop: Guests and local accounts.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-AU-000190, WN22-AU-000200, WN22-DC-000410, WN22-MS-000120, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-MS-000120"
+   ],
+   "value": [
+    "S-1-5-32-546",
+    "S-1-5-113"
+   ]
   },
   "cis": {
    "ids": [
@@ -243,8 +253,8 @@
     "S-1-5-113"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. More refused accounts is stricter."
+  "stricter": "equal",
+  "why": "Both refuse Guests and local accounts. The STIG also refuses two groups of the domain, whose SIDs differ in every domain: AC-17.11 checks them."
  },
  "audit_credential_validation": {
   "controls": [
@@ -258,9 +268,14 @@
   "unit": "audit events",
   "description": "Events audited for credential validation. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000070",
+    "WN22-AU-000080"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -271,8 +286,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_kerberos_authentication": {
   "controls": [
@@ -288,7 +303,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -300,7 +315,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_kerberos_service_tickets": {
   "controls": [
@@ -316,7 +331,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -328,7 +343,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_application_groups": {
   "controls": [
@@ -344,7 +359,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -356,7 +371,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_computer_accounts": {
   "controls": [
@@ -369,9 +384,12 @@
   "unit": "audit events",
   "description": "Events audited for changes to computer accounts (domain controllers). The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-DC-000230"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -381,8 +399,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_distribution_groups": {
   "controls": [
@@ -397,7 +415,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -408,7 +426,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_other_account_management": {
   "controls": [
@@ -421,9 +439,12 @@
   "unit": "audit events",
   "description": "Events audited for other account management (domain controllers). The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000090"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -433,8 +454,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for Success. CIS asks for it on a domain controller only and the STIG on every server, so the check applies to every server."
  },
  "audit_security_groups": {
   "controls": [
@@ -447,9 +468,12 @@
   "unit": "audit events",
   "description": "Events audited for changes to security groups. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000100"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -459,8 +483,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_user_accounts": {
   "controls": [
@@ -474,9 +498,14 @@
   "unit": "audit events",
   "description": "Events audited for changes to user accounts. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000110",
+    "WN22-AU-000120"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -487,8 +516,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_plug_and_play": {
   "controls": [
@@ -501,9 +530,12 @@
   "unit": "audit events",
   "description": "Events audited for connected devices. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000130"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -513,8 +545,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_process_creation": {
   "controls": [
@@ -527,9 +559,12 @@
   "unit": "audit events",
   "description": "Events audited for started processes. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000140"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -539,8 +574,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_directory_access": {
   "controls": [
@@ -548,14 +583,20 @@
   ],
   "kind": "required",
   "default": [
+   "Success",
    "Failure"
   ],
   "unit": "audit events",
   "description": "Events audited for access to directory objects (domain controllers). The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-DC-000240",
+    "WN22-DC-000250"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -565,8 +606,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "stig",
+  "why": "The STIG asks for Success and Failure, CIS for Failure. Auditing more events is stricter."
  },
  "audit_directory_changes": {
   "controls": [
@@ -579,9 +620,12 @@
   "unit": "audit events",
   "description": "Events audited for changes to directory objects (domain controllers). The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-DC-000260"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -591,8 +635,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_account_lockout": {
   "controls": [
@@ -605,9 +649,12 @@
   "unit": "audit events",
   "description": "Events audited for locked accounts. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000160"
+   ],
+   "value": [
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -617,8 +664,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_group_membership": {
   "controls": [
@@ -631,9 +678,12 @@
   "unit": "audit events",
   "description": "Events audited for the groups of a new logon. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000170"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -643,8 +693,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_logoff": {
   "controls": [
@@ -657,9 +707,12 @@
   "unit": "audit events",
   "description": "Events audited for logoffs. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000180"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -669,8 +722,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_logon": {
   "controls": [
@@ -684,9 +737,14 @@
   "unit": "audit events",
   "description": "Events audited for logons. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000190",
+    "WN22-AU-000200"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -697,8 +755,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_other_logon_events": {
   "controls": [
@@ -714,7 +772,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -726,7 +784,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_special_logon": {
   "controls": [
@@ -739,9 +797,12 @@
   "unit": "audit events",
   "description": "Events audited for logons with special privileges. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000210"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -751,8 +812,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_detailed_file_share": {
   "controls": [
@@ -767,7 +828,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -778,7 +839,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_file_share": {
   "controls": [
@@ -794,7 +855,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -806,7 +867,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_other_object_access": {
   "controls": [
@@ -820,9 +881,14 @@
   "unit": "audit events",
   "description": "Events audited for other object access. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000220",
+    "WN22-AU-000230"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -833,8 +899,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_removable_storage": {
   "controls": [
@@ -848,9 +914,14 @@
   "unit": "audit events",
   "description": "Events audited for access to removable storage. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000240",
+    "WN22-AU-000250"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -861,8 +932,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_audit_policy_change": {
   "controls": [
@@ -870,14 +941,20 @@
   ],
   "kind": "required",
   "default": [
-   "Success"
+   "Success",
+   "Failure"
   ],
   "unit": "audit events",
   "description": "Events audited for changes to the audit policy. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000260",
+    "WN22-AU-000270"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -887,8 +964,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "stig",
+  "why": "The STIG asks for Success and Failure, CIS for Success. Auditing more events is stricter."
  },
  "audit_authentication_policy_change": {
   "controls": [
@@ -901,9 +978,12 @@
   "unit": "audit events",
   "description": "Events audited for changes to the authentication policy. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000280"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -913,8 +993,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_authorization_policy_change": {
   "controls": [
@@ -927,9 +1007,12 @@
   "unit": "audit events",
   "description": "Events audited for changes to the authorization policy. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000290"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -939,8 +1022,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_firewall_rule_change": {
   "controls": [
@@ -956,7 +1039,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -968,7 +1051,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_other_policy_change": {
   "controls": [
@@ -983,7 +1066,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -994,7 +1077,7 @@
    ]
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "why": "Only CIS states a value. Auditing more events is stricter."
  },
  "audit_sensitive_privilege_use": {
   "controls": [
@@ -1002,14 +1085,22 @@
   ],
   "kind": "required",
   "default": [
-   "Success"
+   "Success",
+   "Failure"
   ],
   "unit": "audit events",
   "description": "Events audited for the use of sensitive privileges. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000300",
+    "WN22-AU-000310",
+    "WN22-AU-000587",
+    "WN22-AU-000588"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -1019,8 +1110,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "stig",
+  "why": "The STIG asks for Success and Failure, CIS for Success. Auditing more events is stricter."
  },
  "audit_ipsec_driver": {
   "controls": [
@@ -1034,9 +1125,14 @@
   "unit": "audit events",
   "description": "Events audited for the IPsec driver. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000320",
+    "WN22-AU-000330"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -1047,8 +1143,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_other_system_events": {
   "controls": [
@@ -1062,9 +1158,14 @@
   "unit": "audit events",
   "description": "Events audited for other system events. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000340",
+    "WN22-AU-000350"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -1075,8 +1176,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_security_state_change": {
   "controls": [
@@ -1089,9 +1190,12 @@
   "unit": "audit events",
   "description": "Events audited for changes of the security state. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000360"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -1101,8 +1205,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_security_system_extension": {
   "controls": [
@@ -1115,9 +1219,12 @@
   "unit": "audit events",
   "description": "Events audited for extensions of the security system. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000370"
+   ],
+   "value": [
+    "Success"
+   ]
   },
   "cis": {
    "ids": [
@@ -1127,8 +1234,8 @@
     "Success"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "audit_system_integrity": {
   "controls": [
@@ -1142,9 +1249,14 @@
   "unit": "audit events",
   "description": "Events audited for integrity violations. The names are Success and Failure; with any other name the check fails.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 48 rules in NOT_COVERED of golden/windows_server_2022/au_12.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AU-000380",
+    "WN22-AU-000390"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
   },
   "cis": {
    "ids": [
@@ -1155,8 +1267,8 @@
     "Failure"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Auditing more events is stricter."
+  "stricter": "equal",
+  "why": "Both ask for the same events. Auditing more events is stricter."
  },
  "password_history": {
   "controls": [
@@ -1168,9 +1280,10 @@
   "unit": "passwords",
   "description": "Passwords Windows remembers.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AC-000040"
+   ],
+   "value": 24
   },
   "cis": {
    "ids": [
@@ -1178,22 +1291,23 @@
    ],
    "value": 24
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Remembering more is stricter."
+  "stricter": "equal",
+  "why": "Both ask for 24. Remembering more is stricter."
  },
  "password_max_age": {
   "controls": [
    "IA-5"
   ],
   "kind": "at_most",
-  "default": 365,
+  "default": 180,
   "floor": 1,
   "unit": "days",
   "description": "Longest life of a password.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AC-000050"
+   ],
+   "value": 180
   },
   "cis": {
    "ids": [
@@ -1201,8 +1315,8 @@
    ],
    "value": 365
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. A shorter life is stricter. 0 means never, so the lowest value is 1."
+  "stricter": "stig",
+  "why": "The STIG allows 180 days, CIS 365. A shorter life is stricter. 0 means never, so the lowest value is 1."
  },
  "password_min_age": {
   "controls": [
@@ -1214,9 +1328,10 @@
   "unit": "days",
   "description": "Shortest life of a password.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AC-000060"
+   ],
+   "value": 1
   },
   "cis": {
    "ids": [
@@ -1224,8 +1339,8 @@
    ],
    "value": 1
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. A user who can change it at once can run through the history and keep the old one."
+  "stricter": "equal",
+  "why": "Both ask for one day. A user who can change it at once can run through the history and keep the old one."
  },
  "password_min_length": {
   "controls": [
@@ -1237,9 +1352,10 @@
   "unit": "characters",
   "description": "Shortest password.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-AC-000070"
+   ],
+   "value": 14
   },
   "cis": {
    "ids": [
@@ -1247,8 +1363,8 @@
    ],
    "value": 14
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. A longer password is stricter."
+  "stricter": "equal",
+  "why": "Both ask for 14. A longer password is stricter."
  },
  "password_expiry_warning_min": {
   "controls": [
@@ -1262,7 +1378,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -1271,7 +1387,7 @@
    "value": 5
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. CIS accepts 5 to 14 days; this is the lower end."
+  "why": "Only CIS states a value. CIS accepts 5 to 14 days; this is the lower end."
  },
  "password_expiry_warning_max": {
   "controls": [
@@ -1285,7 +1401,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -1294,7 +1410,7 @@
    "value": 14
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. CIS accepts 5 to 14 days; this is the upper end."
+  "why": "Only CIS states a value. CIS accepts 5 to 14 days; this is the upper end."
  },
  "laps_password_length": {
   "controls": [
@@ -1308,7 +1424,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG names 14 characters inside WN22-00-000020, a rule a person decides, so the library enforces no STIG value."
   },
   "cis": {
    "ids": [
@@ -1317,7 +1433,7 @@
    "value": 15
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. A longer password is stricter."
+  "why": "CIS is the stricter. A longer password is stricter."
  },
  "laps_password_age": {
   "controls": [
@@ -1331,7 +1447,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG names 180 days inside WN22-00-000020, a rule a person decides, so the library enforces no STIG value."
   },
   "cis": {
    "ids": [
@@ -1340,7 +1456,7 @@
    "value": 30
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. A shorter life is stricter."
+  "why": "CIS is the stricter. A shorter life is stricter."
  },
  "laps_reset_delay": {
   "controls": [
@@ -1354,7 +1470,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 15 rules in NOT_COVERED of golden/windows_server_2022/ia_5.rego, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -1363,7 +1479,7 @@
    "value": 8
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. Sooner is stricter. 0 turns the replacement off, so the lowest value is 1."
+  "why": "Only CIS states a value. Sooner is stricter. 0 turns the replacement off, so the lowest value is 1."
  },
  "smb_min_dialect": {
   "controls": [
@@ -1377,7 +1493,7 @@
   "stig": {
    "ids": [],
    "value": null,
-   "note": "source not in library: the library's STIG module does not implement WN22-00-000260, so whether the STIG states a value here is not known"
+   "note": "The STIG states no value for this setting."
   },
   "cis": {
    "ids": [
@@ -1386,7 +1502,7 @@
    "value": 785
   },
   "stricter": "cis",
-  "why": "Only the CIS value is in the library. A newer version is stricter. The lowest dialect number is 514 (2.0.2)."
+  "why": "Only CIS states a value. A newer version is stricter. The lowest dialect number is 514 (2.0.2)."
  },
  "unused_functions": {
   "controls": [
@@ -1399,14 +1515,18 @@
    "ntp_server",
    "ipv6",
    "app_installer",
-   "package_manager_cli"
+   "package_manager_cli",
+   "ftp_server"
   ],
   "unit": "function names",
   "description": "Functions that must be off. Each name has a check of its own.",
   "stig": {
-   "ids": [],
-   "value": null,
-   "note": "source not in library: the library's STIG module does not implement the 11 rules in NOT_COVERED of golden/windows_server_2022/cm_7.rego, so whether the STIG states a value here is not known"
+   "ids": [
+    "WN22-00-000330"
+   ],
+   "value": [
+    "ftp_server"
+   ]
   },
   "cis": {
    "ids": [
@@ -1427,8 +1547,8 @@
     "package_manager_cli"
    ]
   },
-  "stricter": "cis",
-  "why": "Only the CIS value is in the library. Remove a name when it is the host's role, as print_spooler and print_server are on a print server.",
+  "stricter": "union",
+  "why": "CIS names six functions and the STIG the FTP server. Remove a name when it is the host's role, as print_spooler and print_server are on a print server.",
   "closed": true
  },
  "banner_text": {
@@ -1450,5 +1570,113 @@
   },
   "stricter": "stig",
   "why": "The STIG states the text. CIS 2.3.7.4 asks for a notice and leaves the text to the organisation."
+ },
+ "audit_handle_manipulation": {
+  "controls": [
+   "AU-12"
+  ],
+  "description": "The events audited for handles to audited objects",
+  "unit": "audit events",
+  "kind": "required",
+  "default": [
+   "Failure"
+  ],
+  "stig": {
+   "ids": [
+    "WN22-AU-000583"
+   ],
+   "value": [
+    "Failure"
+   ]
+  },
+  "cis": {
+   "ids": [],
+   "value": null,
+   "note": "CIS states no value for this setting."
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value. Auditing more events is stricter."
+ },
+ "audit_registry": {
+  "controls": [
+   "AU-12"
+  ],
+  "description": "The events audited for access to audited registry keys",
+  "unit": "audit events",
+  "kind": "required",
+  "default": [
+   "Success",
+   "Failure"
+  ],
+  "stig": {
+   "ids": [
+    "WN22-AU-000585",
+    "WN22-AU-000586"
+   ],
+   "value": [
+    "Success",
+    "Failure"
+   ]
+  },
+  "cis": {
+   "ids": [],
+   "value": null,
+   "note": "CIS states no value for this setting."
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value. Auditing more events is stricter."
+ },
+ "audit_log_managers": {
+  "controls": [
+   "AU-12"
+  ],
+  "kind": "allowed",
+  "default": [
+   "S-1-5-32-544"
+  ],
+  "unit": "security identifiers",
+  "description": "The accounts that may manage the audit settings and the security log (SeSecurityPrivilege)",
+  "stig": {
+   "ids": [
+    "WN22-UR-000170"
+   ],
+   "value": [
+    "S-1-5-32-544"
+   ]
+  },
+  "cis": {
+   "ids": [
+    "2.2.37",
+    "2.2.38"
+   ],
+   "value": [
+    "S-1-5-32-544"
+   ]
+  },
+  "stricter": "equal",
+  "why": "Both allow Administrators only. Fewer holders is stricter. The STIG accepts an auditors group that the organisation has: add its SID."
+ },
+ "ldap_idle_limit": {
+  "controls": [
+   "AC-12"
+  ],
+  "description": "The longest time an idle LDAP connection to a domain controller stays open (MaxConnIdleTime)",
+  "unit": "seconds",
+  "kind": "at_most",
+  "floor": 1,
+  "default": 300,
+  "stig": {
+   "ids": [
+    "WN22-DC-000160"
+   ],
+   "value": 300
+  },
+  "cis": {
+   "ids": [],
+   "value": null,
+   "note": "CIS states no value for this setting."
+  },
+  "stricter": "stig",
+  "why": "Only the STIG states a value. A shorter wait is stricter."
  }
 }

@@ -19,19 +19,26 @@ cases := [
 	{"check": "AC-17.05", "host": "dc", "why": "Everyone holds the right", "status": "fail", "set": {"/secedit/privilege_rights/SeRemoteInteractiveLogonRight": ["S-1-5-32-544", "S-1-1-0"]}},
 	{"check": "AC-17.06", "host": "member", "why": "Everyone holds the right", "status": "fail", "set": {"/secedit/privilege_rights/SeRemoteInteractiveLogonRight": ["S-1-5-32-544", "S-1-1-0"]}},
 	{"check": "AC-17.07", "host": "dc", "why": "Guests are not refused", "status": "fail", "set": {"/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-113"]}},
-	{"check": "AC-17.08", "host": "member", "why": "Guests are not refused", "status": "fail", "set": {"/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-113"]}},
+	{"check": "AC-17.08", "host": "member", "why": "Guests are not refused", "status": "fail", "set": {"/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-113", "S-1-5-21-1000000001-1000000002-1000000003-512", "S-1-5-21-1000000001-1000000002-1000000003-519"]}},
 	{"check": "AC-17.09", "host": "member", "why": "fAllowUnsolicited is 1", "status": "fail", "set": {"/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services/fAllowUnsolicited": 1}},
 	{"check": "AC-17.10", "host": "dc", "why": "fAllowToGetHelp is 1", "status": "fail", "set": {"/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services/fAllowToGetHelp": 1}},
 	{"check": "AC-17.06", "host": "member", "why": "the right was sent as text", "status": "evidence_missing", "set": {"/secedit/privilege_rights/SeRemoteInteractiveLogonRight": "S-1-5-32-544"}},
 	{"check": "AC-17.06", "host": "member", "why": "nobody may log on", "status": "pass", "remove": ["/secedit/privilege_rights/SeRemoteInteractiveLogonRight"]},
-	{"check": "AC-17.08", "host": "member", "why": "nobody is refused", "status": "fail", "remove": ["/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight"]},
+	{"check": "AC-17.08", "host": "member", "why": "nobody is refused", "status": "fail", "remove": ["/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight"], "also": {"AC-17.11": "fail"}},
 	{"check": "AC-17.05", "host": "dc", "why": "the rights were not collected", "status": "evidence_missing", "set": {"/secedit/privilege_rights": {}}, "also": {"AC-17.07": "evidence_missing"}},
 	{"check": "AC-17.05", "host": "member", "why": "a check for a domain controller", "status": "not_applicable"},
 	{"check": "AC-17.06", "host": "dc", "why": "a check for a member server", "status": "not_applicable"},
-	{"check": "AC-17.05", "host": "dc", "why": "the role is not known", "status": "evidence_missing", "remove": ["/system_info"], "also": {"AC-17.06": "evidence_missing", "AC-17.07": "evidence_missing", "AC-17.08": "evidence_missing"}},
-	{"check": "AC-17.05", "host": "dc", "why": "the two role facts disagree", "status": "evidence_missing", "set": {"/cis_profile": {"role": "member_server"}}, "also": {"AC-17.06": "evidence_missing", "AC-17.07": "evidence_missing", "AC-17.08": "evidence_missing"}},
-	{"check": "AC-17.05", "host": "dc", "why": "the role has an unknown name", "status": "evidence_missing", "set": {"/system_info/domain_role": "server"}, "also": {"AC-17.06": "evidence_missing", "AC-17.07": "evidence_missing", "AC-17.08": "evidence_missing"}},
+	{"check": "AC-17.05", "host": "dc", "why": "the role is not known", "status": "evidence_missing", "remove": ["/system_info"], "also": {"AC-17.06": "evidence_missing", "AC-17.07": "evidence_missing", "AC-17.08": "evidence_missing", "AC-17.11": "evidence_missing"}},
+	{"check": "AC-17.05", "host": "dc", "why": "the two role facts disagree", "status": "evidence_missing", "set": {"/cis_profile": {"role": "member_server"}}, "also": {"AC-17.06": "evidence_missing", "AC-17.07": "evidence_missing", "AC-17.08": "evidence_missing", "AC-17.11": "evidence_missing"}},
+	{"check": "AC-17.05", "host": "dc", "why": "the role has an unknown name", "status": "evidence_missing", "set": {"/system_info/domain_role": "server"}, "also": {"AC-17.06": "evidence_missing", "AC-17.07": "evidence_missing", "AC-17.08": "evidence_missing", "AC-17.11": "evidence_missing"}},
 	{"check": "AC-17.06", "host": "dc", "why": "a standalone server is judged as a member server", "status": "pass", "set": {"/system_info/domain_role": "standalone"}},
+	{"check": "AC-17.11", "host": "member", "why": "Enterprise Admins are not refused", "status": "fail", "set": {"/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-32-546", "S-1-5-113", "S-1-5-21-1000000001-1000000002-1000000003-512"]}},
+	{"check": "AC-17.11", "host": "member", "why": "Domain Admins are not refused", "status": "fail", "set": {"/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-32-546", "S-1-5-113", "S-1-5-21-1000000001-1000000002-1000000003-519"]}},
+	{"check": "AC-17.11", "host": "member", "why": "SIDs that only end like the groups", "status": "fail", "set": {"/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-32-546", "S-1-5-113", "S-1-5-32-512", "S-1-5-32-519"]}},
+	{"check": "AC-17.11", "host": "dc", "why": "a standalone server has no domain groups", "status": "not_applicable", "set": {"/system_info/domain_role": "standalone", "/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-32-546", "S-1-5-113"]}},
+	{"check": "AC-17.11", "host": "dc", "why": "a member of a domain has", "status": "fail", "set": {"/system_info/domain_role": "member", "/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight": ["S-1-5-32-546", "S-1-5-113"]}},
+	{"check": "AC-17.08", "host": "member", "why": "the right under another spelling refuses nobody", "status": "fail", "set": {"/secedit/privilege_rights/sedenyremoteinteractivelogonright": []}, "also": {"AC-17.11": "fail"}},
+	{"check": "AC-17.06", "host": "member", "why": "the right under another spelling is held by Everyone", "status": "fail", "remove": ["/secedit/privilege_rights/SeRemoteInteractiveLogonRight"], "set": {"/secedit/privilege_rights/seremoteinteractivelogonright": ["S-1-1-0"]}},
 ]
 
 test_ac_17_passes_on_both_hosts if {
@@ -47,7 +54,14 @@ test_ac_17_cases_0_to_19 if {
 	count(wrong) == 0
 }
 
-test_ac_17_no_case_is_left_out if count(cases) == 20
+test_ac_17_cases_20_to_26 if {
+	count(_facts(20, 26)) == 7
+	wrong := _wrong(20, 26)
+	print("wrong:", wrong)
+	count(wrong) == 0
+}
+
+test_ac_17_no_case_is_left_out if count(cases) == 27
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}
@@ -82,7 +96,7 @@ overrides := [
 	{"parameter": "rdp_logon_domain_controller", "check": "AC-17.05", "host": "dc", "stricter": null, "looser": ["S-1-5-32-544", "S-1-5-32-547"], "path": "/secedit/privilege_rights/SeRemoteInteractiveLogonRight", "fact": ["S-1-5-32-544", "S-1-5-32-547"]},
 	{"parameter": "rdp_logon_member_server", "check": "AC-17.06", "host": "member", "stricter": null, "looser": ["S-1-5-32-544", "S-1-5-32-555", "S-1-5-32-547"], "path": "/secedit/privilege_rights/SeRemoteInteractiveLogonRight", "fact": ["S-1-5-32-544", "S-1-5-32-555", "S-1-5-32-547"]},
 	{"parameter": "rdp_denied_domain_controller", "check": "AC-17.07", "host": "dc", "stricter": ["S-1-5-32-546", "S-1-5-32-547"], "looser": ["S-1-5-32-547"], "path": "/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight", "fact": ["S-1-5-32-547"]},
-	{"parameter": "rdp_denied_member_server", "check": "AC-17.08", "host": "member", "stricter": ["S-1-5-32-546", "S-1-5-113", "S-1-5-32-547"], "looser": ["S-1-5-32-547"], "path": "/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight", "fact": ["S-1-5-32-547"]},
+	{"parameter": "rdp_denied_member_server", "check": "AC-17.08", "host": "member", "stricter": ["S-1-5-32-546", "S-1-5-113", "S-1-5-32-547"], "looser": ["S-1-5-32-547"], "path": "/secedit/privilege_rights/SeDenyRemoteInteractiveLogonRight", "fact": ["S-1-5-32-547", "S-1-5-21-1000000001-1000000002-1000000003-512", "S-1-5-21-1000000001-1000000002-1000000003-519"]},
 ]
 
 test_ac_17_a_stricter_override_is_applied if {

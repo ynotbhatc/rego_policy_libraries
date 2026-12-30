@@ -52,6 +52,8 @@ _wanted(checks) := {
 	"registry": {[lower(s[0]), lower(s[1])] | some c in checks; some s in object.get(c, "registry", [])},
 	"registry_users": {[lower(s[0]), lower(s[1])] | some c in checks; some s in object.get(c, "user_registry", [])},
 	"audit_policy": {object.get(c, "audit", "") | some c in checks},
+	"windows_features": {object.get(c, "feature", "") | some c in checks},
+	"directory_service": {object.get(c, "fact", [["", ""]])[0][1] | some c in checks},
 	"secedit": {object.get(c, "policy", [object.get(c, "right", "")])[0] | some c in checks},
 }
 
@@ -60,6 +62,8 @@ _part("registry", host, wanted) := _values(host.registry, wanted)
 _part("registry_users", host, wanted) := {sid: v | some sid, hive in host.registry_users; v := _values(hive, wanted); count(v) > 0}
 
 _part("audit_policy", host, wanted) := object.filter(host.audit_policy, wanted)
+
+_part(section, host, wanted) := object.filter(host[section], wanted) if section in {"windows_features", "directory_service"}
 
 _part("secedit", host, wanted) := {name: v | some name, all in host.secedit; v := object.filter(all, wanted); count(v) > 0}
 
