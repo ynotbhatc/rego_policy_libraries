@@ -40,6 +40,10 @@ content — tooling that regenerates it from DISA's own XCCDF data.
 7. **Spot-check semantics, not just IDs**: diff titles for rules whose logic
    you didn't change — the ID gate cannot catch a rule whose meaning moved.
    This caught three rounds of drift during the 2026-09-03 build.
+8. Join every platform whose release changed to the 800-53 spine: `gen_crosswalk.py <U_CCI_List.xml> <key>` (or
+   `--add` for a STIG that has its own entry in `meta.benchmarks`), then `make oscal crosswalk`. `make
+   check-spine-releases` (part of `make check-generated`) fails while a module's release in `standards.yaml` differs
+   from the one in `meta.joined_from`.
 
 ## Scripts added 2026-10-13
 

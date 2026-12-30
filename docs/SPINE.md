@@ -39,21 +39,22 @@ RHEL-09-411075       AC-7                NIST 800-53 AC-7, FedRAMP AC-7, 800-171
 Counted from `crosswalk/` on 2026-12-30: 37 STIGs were added on 2026-12-05, and two Windows Server 2022 rules that V2R11
 no longer holds were taken out on 2026-12-30. The same day the map was re-joined with DISA's CCI list of 2026-12-14:
 17 rules lost a control and 4 PostgreSQL rules left the map, which takes CA-3 and IA-4 off the spine. These 21 rules
-still carried Rev 4 references from the first join; the change is not one DISA made to the list.
+still carried Rev 4 references from the first join; the change is not one DISA made to the list. Then seven platforms were re-joined from the STIG release their module implements:
+9 rules joined the spine and 6 left it. `make check-spine-releases` now fails when a module and the spine differ.
 
 | Measure | Value |
 |---|---|
-| STIG rules on the spine | 6,797 |
+| STIG rules on the spine | 6,800 |
 | STIG platforms | 60 (Linux, Windows, macOS, directory and DNS, databases, containers, network, virtualisation, web and application servers, browsers and office software, automation) |
 | Distinct 800-53 base controls those rules reach | 74, in 10 control families |
-| Rule-to-control pairs | 8,292: 8,287 in the main table and 5 held per benchmark, where two STIGs give one rule id different controls (893 rules map to more than one control) |
+| Rule-to-control pairs | 8,294: 8,289 in the main table and 5 held per benchmark, where two STIGs give one rule id different controls (892 rules map to more than one control) |
 | Controls checked on 20 or more of the 60 platforms | 36 |
 | Controls checked on 40 or more | 6: CM-6 (53), CM-7 (51), IA-5 (45), AU-3 (45), AU-12 (44), SC-5 (42) |
 | Controls checked on all 60 platforms | none |
-| Controls with the most rules | CM-6 (1,271), AU-12 (904), CM-7 (667), AU-3 (414), IA-5 (407), MA-4 (397) |
+| Controls with the most rules | CM-6 (1,271), AU-12 (904), CM-7 (669), AU-3 (415), IA-5 (405), MA-4 (397) |
 
 The set of controls is small, and it grows slowly. The first measurement, in September 2026, covered 2,767 rules on
-15 platforms and found 65 controls (the 2,755 of those rules still on the spine reach 63 when joined on Rev 5 references alone). Eight more platforms and 1,843 more rules, all operating systems, databases and
+15 platforms and found 65 controls (the 2,749 of those rules still on the spine reach 63 when joined on Rev 5 references alone). Eight more platforms and 1,843 more rules, all operating systems, databases and
 containers, added none. The 37 STIGs added in December 2026 brought 2,193 more rules and eleven more controls,
 because they cover technology the earlier ones did not: DNS servers (SC-20, SC-21), routers (SC-47), intrusion
 prevention (SI-4), browsers and office software (SC-18), and six controls with one to nine rules each (AC-23, AC-24,
