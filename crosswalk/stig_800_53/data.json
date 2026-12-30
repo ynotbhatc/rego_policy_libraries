@@ -2,8 +2,8 @@
 "meta": {
 "source": "DISA SRG-STIG Library Compilation, July 2026; CCI List 2025-01-23; Oracle platforms from the October 2026 compilation; Kubernetes V2R6 and RGS RKE2 V2R7 from DISA's standalone STIG zips (2026-10-21); RHEL 10 V1R3 and Ubuntu 24.04 V1R7 from the October 2026 compilation (2026-11-19); RHEL 8 V2R9 from DISA's standalone STIG zip (2026-11-21); Ubuntu 20.04 V2R4 (sunset release) from DISA's standalone STIG zip (2026-11-21)",
 "join": "stig_id -> CCI (from XCCDF <ident>) -> NIST SP 800-53 (from U_CCI_List.xml)",
-"generated": "2026-12-06",
-"rule_count": 6803,
+"generated": "2026-12-30",
+"rule_count": 6801,
 "note": "Regenerate with tools/stig_generators/parse_xccdf.py + gen_crosswalk.py (per platform) from the current SRG-STIG Library compilation.",
 "platforms": {
 "OL09": "Oracle Linux 9 Security Technical Implementation Guide V1R7 (30 Sep 2026)",
@@ -16,7 +16,8 @@
 "UBTU-24": "Canonical Ubuntu 24.04 LTS Security Technical Implementation Guide V1R7 (30 Sep 2026)",
 "RHEL-08": "Red Hat Enterprise Linux 8 Security Technical Implementation Guide V2R9 (30 Sep 2026)",
 "UBTU-20": "Canonical Ubuntu 20.04 LTS Security Technical Implementation Guide V2R4 (01 Oct 2025)",
-"RHEL-09": "Red Hat Enterprise Linux 9 Security Technical Implementation Guide V2R10 (30 Sep 2026)"
+"RHEL-09": "Red Hat Enterprise Linux 9 Security Technical Implementation Guide V2R10 (30 Sep 2026)",
+"WN22": "Microsoft Windows Server 2022 Security Technical Implementation Guide V2R11 (30 Sep 2026)"
 },
 "cci_list": "2025-01-23",
 "benchmarks": {
@@ -10259,9 +10260,6 @@
 "WN22-DC-000400": [
 "AC-3"
 ],
-"WN22-DC-000405": [
-"AC-3"
-],
 "WN22-DC-000406": [
 "AC-3"
 ],
@@ -10365,9 +10363,6 @@
 "AC-11"
 ],
 "WN22-SO-000130": [
-"AC-8"
-],
-"WN22-SO-000140": [
 "AC-8"
 ],
 "WN22-SO-000150": [

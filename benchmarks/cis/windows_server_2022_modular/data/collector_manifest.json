@@ -3,10 +3,12 @@
     "benchmark": "CIS Microsoft Windows Server 2022 Benchmark v5.1.0",
     "contract": {
       "cis_profile": "{role: member_server|domain_controller, level: 1|2, next_generation: bool}",
-      "registry": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
+      "registry": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist, and send {} for a key that was looked up and holds none of its listed values: a key that is not in the document was not read. A key or value listed in two spellings is sent under each. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
       "registry_users": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive; other HKU keys are ignored",
       "audit_policy": "{'<subcategory GUID, lower case, braces>': <auditpol /backup Setting Value as a JSON number: 0 none, 1 success, 2 failure, 3 both>}",
-      "secedit": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}} from secedit /export; omit a right nobody holds",
+      "secedit": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}, kerberos_policy: {<key>: <JSON number>} on a domain controller} from secedit /export; omit a right nobody holds",
+      "system_info": "{domain_role: domain_controller|member|standalone} for the STIG and golden modules",
+      "windows_features": "{<name>: Installed|Available|Removed, or Absent for a name Get-WindowsFeature does not know}, from ansible.windows.win_feature_info; read by the STIG and golden modules",
       "attestations": "[{control_id, attested_by, attested_on, evidence_ref}] for the Manual recommendations"
     },
     "registry": [
@@ -33,6 +35,10 @@
       [
         "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
         "ScRemoveOption"
+      ],
+      [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+        "scremoveoption"
       ],
       [
         "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
@@ -148,6 +154,10 @@
       ],
       [
         "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "EnableUIADesktopToggle"
+      ],
+      [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
         "EnableVirtualization"
       ],
       [
@@ -207,6 +217,10 @@
         "DevicePKInitEnabled"
       ],
       [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer",
+        "NoDriveTypeAutoRun"
+      ],
+      [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Biometrics\\FacialFeatures",
         "EnhancedAntiSpoofing"
       ],
@@ -219,8 +233,16 @@
         "BlockUserInputMethodsForSignIn"
       ],
       [
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography",
+        "ForceKeyProtection"
+      ],
+      [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization",
         "AllowInputPersonalization"
+      ],
+      [
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds",
+        "AllowBasicAuthInClear"
       ],
       [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds",
@@ -531,6 +553,10 @@
         "DisabledByGroupPolicy"
       ],
       [
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "DisableInventory"
+      ],
+      [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller",
         "EnableAppInstaller"
       ],
@@ -611,6 +637,10 @@
         "LimitDumpCollection"
       ],
       [
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "DODownloadMode"
+      ],
+      [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
         "PreventDeviceMetadataFromNetwork"
       ],
@@ -685,6 +715,10 @@
       [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
         "NoHeapTerminationOnCorruption"
+      ],
+      [
+        "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}",
+        "NoGPOListChanges"
       ],
       [
         "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}",
@@ -987,6 +1021,18 @@
         "EnableCertPaddingCheck"
       ],
       [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA",
+        "UseMachineId"
+      ],
+      [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\MSV1_0",
+        "allownullsessionfallback"
+      ],
+      [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\pku2u",
+        "AllowOnlineID"
+      ],
+      [
         "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
         "CrashOnAuditFail"
       ],
@@ -1024,6 +1070,10 @@
       ],
       [
         "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+        "RestrictRemoteSAM"
+      ],
+      [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
         "SCENoApplyLegacyAuditPolicy"
       ],
       [
@@ -1037,6 +1087,10 @@
       [
         "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
         "restrictremotesam"
+      ],
+      [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy",
+        "Enabled"
       ],
       [
         "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
@@ -1079,6 +1133,10 @@
         "Machine"
       ],
       [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest",
+        "UseLogonCredential"
+      ],
+      [
         "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
         "ProtectionMode"
       ],
@@ -1116,6 +1174,10 @@
       ],
       [
         "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+        "EnableSecuritySignature"
+      ],
+      [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters",
         "NullSessionPipes"
       ],
       [
@@ -1148,6 +1210,10 @@
       ],
       [
         "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+        "EnableSecuritySignature"
+      ],
+      [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
         "RequireSecuritySignature"
       ],
       [
@@ -1167,12 +1233,20 @@
         "NodeType"
       ],
       [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netbt\\Parameters",
+        "NoNameReleaseOnDemand"
+      ],
+      [
         "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters",
         "AuditNTLMInDomain"
       ],
       [
         "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters",
         "DisablePasswordChange"
+      ],
+      [
+        "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters",
+        "MaximumPasswordAge"
       ],
       [
         "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters",
@@ -1320,6 +1394,8 @@
       "{0cce9217-69ae-11d9-bed3-505054503030}",
       "{0cce921b-69ae-11d9-bed3-505054503030}",
       "{0cce921c-69ae-11d9-bed3-505054503030}",
+      "{0cce921e-69ae-11d9-bed3-505054503030}",
+      "{0cce9223-69ae-11d9-bed3-505054503030}",
       "{0cce9224-69ae-11d9-bed3-505054503030}",
       "{0cce9227-69ae-11d9-bed3-505054503030}",
       "{0cce9228-69ae-11d9-bed3-505054503030}",
@@ -1400,6 +1476,24 @@
       "SeTakeOwnershipPrivilege",
       "SeTcbPrivilege",
       "SeTrustedCredManAccessPrivilege"
+    ],
+    "secedit_kerberos_policy": [
+      "MaxClockSkew",
+      "MaxRenewAge",
+      "MaxServiceAge",
+      "MaxTicketAge",
+      "TicketValidateClient"
+    ],
+    "windows_features": [
+      "FS-SMB1",
+      "Fax",
+      "Hyper-V",
+      "PNRP",
+      "PowerShell-v2",
+      "Simple-TCPIP",
+      "TFTP-Client",
+      "Telnet-Client",
+      "Web-Ftp-Service"
     ]
   }
 }

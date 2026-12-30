@@ -577,6 +577,22 @@ def fixture_literal(fixture):
     return "{\n\t\"registry\": " + reg + ",\n" + rest + "}"
 
 
+def write_reads(cat_key, ver, derived, by_kind):
+    """What the STIG modules read, for the collector manifest the CIS generator of the platform writes (one list for one
+    collector). The registry spelling is the one the STIG rule looks up, so a value CIS spells otherwise is listed twice."""
+    reads = {
+        "source": f"DISA STIG {cat_key} {ver}; written by tools/stig_generators/gen_windows.py",
+        "registry": sorted({(d["key"], d["name"]) for _, ds in derived for d in ds if d.get("key", "").startswith("HKLM")}),
+        "audit_policy_guids": sorted({r["guid"] for r in by_kind["audit_policy"].values()}),
+        "secedit_system_access": sorted(r["key"] for r in by_kind["account_policy"].values() if r["section"] == "system_access"),
+        "secedit_kerberos_policy": sorted(r["key"] for r in by_kind["account_policy"].values() if r["section"] == "kerberos_policy"),
+        "privilege_rights": sorted({r["right"] for r in by_kind["user_rights"].values()}),
+        "windows_features": sorted({r["feature"] for r in by_kind["windows_features"].values()} | {"Hyper-V"}),
+    }
+    out = os.path.join(REPO, "..", "..", "tools", "cis_generators", f"stig_reads_{cat_key}.json")
+    open(out, "w").write(json.dumps({"stig_reads": reads}, indent=1) + "\n")
+
+
 def gen_platform(cat_key, pkg, title_prefix, existing_modules):
     cat = json.load(open(f"{CATS}/{cat_key}.json"))
     bench, ver = cat["benchmark"], cat["version"]
@@ -797,6 +813,7 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
         written += paths
         for k, v in policy_facts.items():
             fixture[k] = {**fixture.get(k, {}), **v} if isinstance(v, dict) else v
+        write_reads(cat_key, ver, derived, by_kind)
     n_review = len(by_kind.get("reviews", {}))
     n_policy = sum(len(v) for v in by_kind.values()) - n_review
 
