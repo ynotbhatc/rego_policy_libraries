@@ -58,9 +58,16 @@ _not_applicable[id] := "the FTP server role is documented" if {
 _not_applicable[id] := "SMBv1 is turned off for the server and the client (WN22-00-000390, WN22-00-000400)" if {
 	some id, r in RULES
 	object.get(r, "na_when_smb1_is_off", false)
-	input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters"].SMB1 == 0
-	input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10"].Start == 4
+	_set_to("hklm\\system\\currentcontrolset\\services\\lanmanserver\\parameters", "smb1", 0)
+	_set_to("hklm\\system\\currentcontrolset\\services\\mrxsmb10", "start", 4)
 	not _met(r)
+}
+
+# Windows ignores letter case in key and value names: every spelling in the facts must hold the value
+_set_to(key, name, want) if {
+	values := [v | some path, k in input.registry; lower(path) == key; some n, v in k; lower(n) == name]
+	count(values) > 0
+	every v in values { v == want }
 }
 
 findings := [_finding(id, RULES[id]) | some id in sort(object.keys(RULES))]

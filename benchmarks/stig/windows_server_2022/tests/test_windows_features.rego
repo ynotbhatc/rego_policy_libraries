@@ -74,6 +74,7 @@ cases := [
 	["WN22-00-000380", "member", "the state is null", [{"op": "add", "path": ["windows_features", "FS-SMB1"], "value": null}], "Open", "evidence missing"],
 	["WN22-00-000380", "member", "the feature was not asked for", [{"op": "remove", "path": ["windows_features", "FS-SMB1"]}], "Open", "evidence missing"],
 	["WN22-00-000380", "member", "SMBv1 is turned off in the registry", [{"op": "add", "path": ["windows_features", "FS-SMB1"], "value": "Installed"}, {"op": "add", "path": ["registry"], "value": {"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters": {"SMB1": 0}, "HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10": {"Start": 4}}}], "Not_Applicable", "turned off"],
+	["WN22-00-000380", "member", "another spelling holds another value", [{"op": "add", "path": ["windows_features", "FS-SMB1"], "value": "Installed"}, {"op": "add", "path": ["registry"], "value": {"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters": {"SMB1": 0}, "HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10": {"Start": 4}}}, {"op": "add", "path": ["registry", "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters"], "value": {"smb1": 1}}], "Open", "check failed"],
 	["WN22-00-000380", "member", "only the server is turned off", [{"op": "add", "path": ["windows_features", "FS-SMB1"], "value": "Installed"}, {"op": "add", "path": ["registry"], "value": {"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters": {"SMB1": 0}}}], "Open", "check failed"],
 	["WN22-00-000410", "member", "the state is \"Available\"", [{"op": "add", "path": ["windows_features", "PowerShell-v2"], "value": "Available"}], "Not_a_Finding", "Not_a_Finding"],
 	["WN22-00-000410", "member", "the state is \"Removed\"", [{"op": "add", "path": ["windows_features", "PowerShell-v2"], "value": "Removed"}], "Not_a_Finding", "Not_a_Finding"],
@@ -111,13 +112,13 @@ test_windows_features_cases_000_to_059 if {
 	count(wrong) == 0
 }
 
-test_windows_features_cases_060_to_075 if {
-	wrong := _wrong(60, 75)
+test_windows_features_cases_060_to_076 if {
+	wrong := _wrong(60, 76)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_windows_features_no_case_is_left_out if count(cases) == 76
+test_windows_features_no_case_is_left_out if count(cases) == 77
 
 test_windows_features_every_rule_has_an_open_case if {
 	object.keys(mod.RULES) == {c[0] | some c in cases; c[4] == "Open"}

@@ -324,7 +324,16 @@ _missing(r) := {"secedit.privilege_rights" | count(_rights) == 0} | {"system_inf
 	not _outside_a_domain
 }
 
-_sent(r) := object.get(_rights, r.right, [])
+# a right in other letter case is the same right: read as absent it would pass as "held by no one"
+_sent(r) := v if {
+	found := [x | some name, x in _rights; lower(name) == lower(r.right)]
+	count(found) > 0
+	v := _only(found)
+} else := []
+
+_only(found) := found[0] if {
+	count(found) == 1
+} else := "sent more than once"
 
 _readable(r) if {
 	is_array(_sent(r))
@@ -432,9 +441,16 @@ _not_applicable[id] := "the FTP server role is documented" if {
 _not_applicable[id] := "SMBv1 is turned off for the server and the client (WN22-00-000390, WN22-00-000400)" if {
 	some id, r in RULES
 	object.get(r, "na_when_smb1_is_off", false)
-	input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters"].SMB1 == 0
-	input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10"].Start == 4
+	_set_to("hklm\\system\\currentcontrolset\\services\\lanmanserver\\parameters", "smb1", 0)
+	_set_to("hklm\\system\\currentcontrolset\\services\\mrxsmb10", "start", 4)
 	not _met(r)
+}
+
+# Windows ignores letter case in key and value names: every spelling in the facts must hold the value
+_set_to(key, name, want) if {
+	values := [v | some path, k in input.registry; lower(path) == key; some n, v in k; lower(n) == name]
+	count(values) > 0
+	every v in values { v == want }
 }
 ''',
     "system_state": r'''
@@ -709,6 +725,9 @@ def cases(t):
             add([sid, "member", "no role, joined to a domain", put(["system_info"], {"windows_domain_member": True}), ok, ok])
         for v in ("S-1-5-32-546", None, [1], [""], {"S-1-5-32-546": True}):
             add([sid, role(r), f"not a list of SIDs: {json.dumps(v)}", put(at, v), "Open", bad])
+        lower = put(at, []) + drop(at) + put(at[:2] + [r["right"].lower()], ["S-1-1-0"])
+        add([sid, role(r), "the right in other letter case holds Everyone", lower, "Open", fail])
+        add([sid, role(r), "the right is sent twice", put(at, []) + put(at[:2] + [r["right"].lower()], []), "Open", bad])
         add([sid, role(r), "the rights were not exported", drop(at[:2]), "Open", miss])
         add([sid, role(r), "the export is empty", put(at[:2], {}), "Open", miss])
     for sid, r in t["windows_features"].items():
@@ -727,6 +746,7 @@ def cases(t):
                                      "HKLM\\SYSTEM\\CurrentControlSet\\Services\\mrxsmb10": {"Start": 4}})
             add([sid, "member", "SMBv1 is turned off in the registry", on + off, "Not_Applicable", "turned off"])
             half = put(["registry"], {"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters": {"SMB1": 0}})
+            add([sid, "member", "another spelling holds another value", on + off + put(["registry", "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters"], {"smb1": 1}), "Open", fail])
             add([sid, "member", "only the server is turned off", on + half, "Open", fail])
     good_account = {"name": "u", "enabled": True, "password_required": True, "smartcard_required": True}
     drive = {"name": "E:", "file_system": "FAT32", "system_partition": False}

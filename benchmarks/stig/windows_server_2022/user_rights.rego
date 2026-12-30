@@ -80,7 +80,16 @@ _missing(r) := {"secedit.privilege_rights" | count(_rights) == 0} | {"system_inf
 	not _outside_a_domain
 }
 
-_sent(r) := object.get(_rights, r.right, [])
+# a right in other letter case is the same right: read as absent it would pass as "held by no one"
+_sent(r) := v if {
+	found := [x | some name, x in _rights; lower(name) == lower(r.right)]
+	count(found) > 0
+	v := _only(found)
+} else := []
+
+_only(found) := found[0] if {
+	count(found) == 1
+} else := "sent more than once"
 
 _readable(r) if {
 	is_array(_sent(r))

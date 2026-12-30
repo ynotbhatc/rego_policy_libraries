@@ -509,10 +509,18 @@ def check_text_tests(pkg, derived, absent_ids, strict=False):
               *(["\t\t# the key is there without the value, or with none of its values",
                  "\t\tnot a[0] in open_rules(_without_value(a[1], a[2]))",
                  "\t\tnot a[0] in open_rules(_with_key(a[1], {}))", "\t}", "}", "",
+                 "# Windows ignores the letter case of a value name and of a key: a wrong value is found under any spelling",
+                 "test_a_wrong_value_in_other_letter_case_is_a_finding if {", "\tevery a in absent_allowed {",
+                 "\t\tevery name in [lower(a[2]), upper(a[2])] {",
+                 "\t\t\ta[0] in open_rules(_with_key(a[1], {name: 9999}))",
+                 "\t\t\ta[0] in open_rules(_with_key(a[1], object.union(green_fixture.registry[a[1]], {name: 9999})))",
+                 "\t\t\tnot a[0] in open_rules(_with_key(a[1], {name: green_fixture.registry[a[1]][a[2]]}))", "\t\t}",
+                 "\t\ta[0] in open_rules(_with_key(lower(a[1]), {a[2]: 9999}))", "\t}", "}", "",
                  "test_a_key_that_is_not_in_the_facts_is_a_finding if {", "\tevery a in absent_allowed {"] if strict else
                 ["\t\t# the key is there without the value, or the key itself does not exist",
                  "\t\tnot a[0] in open_rules(_without_value(a[1], a[2]))"]),
-              "\t\tfacts := object.union(_other_facts, {\"registry\": object.remove(green_fixture.registry, {a[1]})})",
+              "\t\tfacts := object.union(_other_facts, {\"registry\": object.remove(green_fixture.registry, "
+              + ("{k | some k, _ in green_fixture.registry; lower(k) == lower(a[1])}" if strict else "{a[1]}") + ")})",
               "\t\t" + ("" if strict else "not ") + "a[0] in open_rules(facts)",
               "\t}", "}", "",
               "test_a_key_that_was_not_read_is_a_finding if {",
@@ -575,6 +583,29 @@ def fixture_literal(fixture):
     rest = "".join(f"\t{json.dumps(k)}: {obj(v, 1)},\n" for k, v in fixture.items() if k != "registry")
     reg = reg.replace("\n\t", "\n\t\t").replace("\n}", "\n\t}")
     return "{\n\t\"registry\": " + reg + ",\n" + rest + "}"
+
+
+def strict_absent_rule(ident, dd, hkcu):
+    """The body of a rule whose value may be absent, for POLICY_PLATFORMS. Key and value names are matched without regard to
+    case, as Windows does, and every match must comply; the value is absent only when its key was read and no name matches."""
+    n = ident[2:]
+    key, name = json.dumps(dd["key"].lower()), json.dumps(dd["name"].lower())
+    out = []
+    if hkcu:
+        user = json.dumps(dd["key"][5:].lower())
+        out += [f"{ident} if {{", f"\tcount(_{n}_hkcu) + count(_{n}_profiles) > 0", f"\tevery keys in _{n}_hkcu {{ _{n}_met(keys) }}",
+                f"\tevery keys in _{n}_profiles {{ _{n}_met(keys) }}", f"\tnot _{n}_profiles_unreadable", "}", "",
+                f"_{n}_profiles_unreadable if {{", "\tusers := input.registry_users", "\tnot is_object(users)", "}", "",
+                "# the one HKCU hive, when it is sent",
+                f"_{n}_hkcu := {{keys |", f"\tkeys := [k | some path, k in input.registry; lower(path) == {key}]", "\tcount(keys) > 0", "}", "",
+                "# {SID: the key as the profile holds it}, an empty list when the key was not read",
+                f"_{n}_profiles[sid] := [k | some path, k in hive; lower(path) == {user}] if {{", "\tsome sid, hive in input.registry_users",
+                "\tregex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)", "}", ""]
+    else:
+        out += [f"{ident} if _{n}_met([k | some path, k in input.registry; lower(path) == {key}])", ""]
+    return out + [f"_{n}_met(keys) if {{", "\tcount(keys) > 0", "\tevery k in keys { is_object(k) }",
+                  f"\tevery v in [v | some k in keys; some name, v in k; lower(name) == {name}] {{"] + \
+        ["\t" + line for line in _condition("v", dd)] + ["\t}", "}"]
 
 
 def write_reads(cat_key, ver, derived, by_kind):
@@ -712,13 +743,15 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
             hkcu = strict and absent_ok and d[0]["key"].startswith("HKCU")
             if hkcu:
                 notes = ["# Check text: the check is made for each interactive user profile, and an absent value is not a finding.",
-                         "# The profiles are read from input.registry_users (every loaded S-1-5-21 hive must comply), or from the",
-                         "# one HKCU hive in input.registry when that is sent. Absent counts only when the key itself is in the",
-                         "# facts: a key that is not there was not read."]
+                         "# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in",
+                         "# input.registry when that is sent; at least one of them must be there. Absent counts only when the key",
+                         "# itself is in the facts: a key that is not there was not read. Windows ignores letter case in both names,",
+                         "# so every spelling in the facts is looked at."]
             elif absent_ok and strict:
                 notes += ["# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,",
                           "# an object without the value ({} when it holds none of the values asked for). A key that is not there",
-                          "# was not read, and any other value is open."]
+                          "# was not read, and any other value is open. Windows ignores letter case in both names, so every spelling",
+                          "# in the facts is looked at: one that is read as absent because of its case would hide a finding."]
             elif absent_ok:
                 notes += ["# Check text: an absent value is not a finding. Absent counts only when registry facts were",
                           "# collected and the key is either not there or an object without the value; a key sent as",
@@ -727,25 +760,13 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
             if notes:
                 lines.append("")
                 lines.extend(dict.fromkeys(notes))
+            rule_at = len(lines)
             lines.append(ident + " if {")
             lines.extend(body)
             lines.append("}")
             lines.extend(extra)
             if absent_ok and strict:
-                val = absent_ok[0].rsplit("[", 1)[1][:-1]
-                lines += ["", ident + " if {", f"\tis_object({absent_ok[1]})", f"\tnot _{ident[2:]}_value_set", "}", "",
-                          f"_{ident[2:]}_value_set if {{", f"\t_ := {absent_ok[0]}", "}"]
-                if hkcu:
-                    want = d[0]["nums"][0]
-                    lines += ["", ident + " if {", f"\tnot {absent_ok[1]}", f"\tcount(_{ident[2:]}_profiles) > 0",
-                              f"\tevery key in _{ident[2:]}_profiles {{ _{ident[2:]}_profile_met(key) }}", "}", "",
-                              "# {SID: what the profile holds at the key}; null when the key was not read, or is there twice",
-                              f"_{ident[2:]}_profiles[sid] := key if {{", "\tsome sid, hive in input.registry_users",
-                              "\tregex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)",
-                              f"\tkeys := [k | some path, k in hive; lower(path) == {json.dumps(d[0]['key'][5:].lower())}]",
-                              "\tkey := array.concat([k | some k in keys; count(keys) == 1], [null])[0]", "}", "",
-                              f"_{ident[2:]}_profile_met(key) if key[{val}] == {want}", "",
-                              f"_{ident[2:]}_profile_met(key) if {{", "\tis_object(key)", f"\tnot {val} in object.keys(key)", "}"]
+                lines = lines[:rule_at] + strict_absent_rule(ident, d[0], hkcu)
             elif absent_ok:
                 lines += ["", ident + " if {", "\tis_object(input.registry)", "\tcount(input.registry) > 0",
                           f"\tnot _{ident[2:]}_key_unreadable",

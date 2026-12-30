@@ -270,18 +270,16 @@ default r_wn22_cc_000130 := false
 
 # Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
 # an object without the value ({} when it holds none of the values asked for). A key that is not there
-# was not read, and any other value is open.
-r_wn22_cc_000130 if {
-	input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch"].DriverLoadPolicy in {1, 3, 8}
-}
+# was not read, and any other value is open. Windows ignores letter case in both names, so every spelling
+# in the facts is looked at: one that is read as absent because of its case would hide a finding.
+r_wn22_cc_000130 if _wn22_cc_000130_met([k | some path, k in input.registry; lower(path) == "hklm\\system\\currentcontrolset\\policies\\earlylaunch"])
 
-r_wn22_cc_000130 if {
-	is_object(input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch"])
-	not _wn22_cc_000130_value_set
-}
-
-_wn22_cc_000130_value_set if {
-	_ := input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch"].DriverLoadPolicy
+_wn22_cc_000130_met(keys) if {
+	count(keys) > 0
+	every k in keys { is_object(k) }
+	every v in [v | some k in keys; some name, v in k; lower(name) == "driverloadpolicy"] {
+		v in {1, 3, 8}
+	}
 }
 
 finding_r_wn22_cc_000130 := {
@@ -695,18 +693,16 @@ default r_wn22_cc_000310 := false
 
 # Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
 # an object without the value ({} when it holds none of the values asked for). A key that is not there
-# was not read, and any other value is open.
-r_wn22_cc_000310 if {
-	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"].NoDataExecutionPrevention == 0
-}
+# was not read, and any other value is open. Windows ignores letter case in both names, so every spelling
+# in the facts is looked at: one that is read as absent because of its case would hide a finding.
+r_wn22_cc_000310 if _wn22_cc_000310_met([k | some path, k in input.registry; lower(path) == "hklm\\software\\policies\\microsoft\\windows\\explorer"])
 
-r_wn22_cc_000310 if {
-	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"])
-	not _wn22_cc_000310_value_set
-}
-
-_wn22_cc_000310_value_set if {
-	_ := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"].NoDataExecutionPrevention
+_wn22_cc_000310_met(keys) if {
+	count(keys) > 0
+	every k in keys { is_object(k) }
+	every v in [v | some k in keys; some name, v in k; lower(name) == "nodataexecutionprevention"] {
+		v == 0
+	}
 }
 
 finding_r_wn22_cc_000310 := {
@@ -725,18 +721,16 @@ default r_wn22_cc_000320 := false
 
 # Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
 # an object without the value ({} when it holds none of the values asked for). A key that is not there
-# was not read, and any other value is open.
-r_wn22_cc_000320 if {
-	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"].NoHeapTerminationOnCorruption == 0
-}
+# was not read, and any other value is open. Windows ignores letter case in both names, so every spelling
+# in the facts is looked at: one that is read as absent because of its case would hide a finding.
+r_wn22_cc_000320 if _wn22_cc_000320_met([k | some path, k in input.registry; lower(path) == "hklm\\software\\policies\\microsoft\\windows\\explorer"])
 
-r_wn22_cc_000320 if {
-	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"])
-	not _wn22_cc_000320_value_set
-}
-
-_wn22_cc_000320_value_set if {
-	_ := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"].NoHeapTerminationOnCorruption
+_wn22_cc_000320_met(keys) if {
+	count(keys) > 0
+	every k in keys { is_object(k) }
+	every v in [v | some k in keys; some name, v in k; lower(name) == "noheapterminationoncorruption"] {
+		v == 0
+	}
 }
 
 finding_r_wn22_cc_000320 := {
@@ -755,18 +749,16 @@ default r_wn22_cc_000330 := false
 
 # Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
 # an object without the value ({} when it holds none of the values asked for). A key that is not there
-# was not read, and any other value is open.
-r_wn22_cc_000330 if {
-	input.registry["HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"].PreXPSP2ShellProtocolBehavior == 0
-}
+# was not read, and any other value is open. Windows ignores letter case in both names, so every spelling
+# in the facts is looked at: one that is read as absent because of its case would hide a finding.
+r_wn22_cc_000330 if _wn22_cc_000330_met([k | some path, k in input.registry; lower(path) == "hklm\\software\\microsoft\\windows\\currentversion\\policies\\explorer"])
 
-r_wn22_cc_000330 if {
-	is_object(input.registry["HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"])
-	not _wn22_cc_000330_value_set
-}
-
-_wn22_cc_000330_value_set if {
-	_ := input.registry["HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"].PreXPSP2ShellProtocolBehavior
+_wn22_cc_000330_met(keys) if {
+	count(keys) > 0
+	every k in keys { is_object(k) }
+	every v in [v | some k in keys; some name, v in k; lower(name) == "prexpsp2shellprotocolbehavior"] {
+		v == 0
+	}
 }
 
 finding_r_wn22_cc_000330 := {
@@ -893,18 +885,16 @@ default r_wn22_cc_000400 := false
 
 # Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
 # an object without the value ({} when it holds none of the values asked for). A key that is not there
-# was not read, and any other value is open.
-r_wn22_cc_000400 if {
-	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds"].AllowBasicAuthInClear == 0
-}
+# was not read, and any other value is open. Windows ignores letter case in both names, so every spelling
+# in the facts is looked at: one that is read as absent because of its case would hide a finding.
+r_wn22_cc_000400 if _wn22_cc_000400_met([k | some path, k in input.registry; lower(path) == "hklm\\software\\policies\\microsoft\\internet explorer\\feeds"])
 
-r_wn22_cc_000400 if {
-	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds"])
-	not _wn22_cc_000400_value_set
-}
-
-_wn22_cc_000400_value_set if {
-	_ := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds"].AllowBasicAuthInClear
+_wn22_cc_000400_met(keys) if {
+	count(keys) > 0
+	every k in keys { is_object(k) }
+	every v in [v | some k in keys; some name, v in k; lower(name) == "allowbasicauthinclear"] {
+		v == 0
+	}
 }
 
 finding_r_wn22_cc_000400 := {
@@ -977,18 +967,16 @@ default r_wn22_cc_000440 := false
 
 # Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
 # an object without the value ({} when it holds none of the values asked for). A key that is not there
-# was not read, and any other value is open.
-r_wn22_cc_000440 if {
-	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer"].SafeForScripting == 0
-}
+# was not read, and any other value is open. Windows ignores letter case in both names, so every spelling
+# in the facts is looked at: one that is read as absent because of its case would hide a finding.
+r_wn22_cc_000440 if _wn22_cc_000440_met([k | some path, k in input.registry; lower(path) == "hklm\\software\\policies\\microsoft\\windows\\installer"])
 
-r_wn22_cc_000440 if {
-	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer"])
-	not _wn22_cc_000440_value_set
-}
-
-_wn22_cc_000440_value_set if {
-	_ := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer"].SafeForScripting
+_wn22_cc_000440_met(keys) if {
+	count(keys) > 0
+	every k in keys { is_object(k) }
+	every v in [v | some k in keys; some name, v in k; lower(name) == "safeforscripting"] {
+		v == 0
+	}
 }
 
 finding_r_wn22_cc_000440 := {
@@ -1177,9 +1165,15 @@ _unreadable contains "device_guard.RequiredSecurityProperties[]" if {
 	not type_name(v1) in {"number"}
 }
 
+_unreadable contains "registry[]" if {
+	some v1 in input.registry
+	not type_name(v1) in {"object"}
+}
+
 # the rules that read each of those places
 _readers := {
 	"device_guard.RequiredSecurityProperties[]": {"WN22-CC-000110"},
+	"registry[]": {"WN22-CC-000130", "WN22-CC-000310", "WN22-CC-000320", "WN22-CC-000330", "WN22-CC-000400", "WN22-CC-000440"},
 }
 
 _judged(f) := object.union(f, {
