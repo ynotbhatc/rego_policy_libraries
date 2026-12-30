@@ -3,7 +3,7 @@
 Each test builds a small CCI list, catalogs and a data.json in a temp directory and runs the generator's two
 modes against them: main() (one catalog per prefix) and add() (catalogs that may share ids with another STIG).
 """
-import contextlib, io, json, os, sys, tempfile, unittest
+import contextlib, hashlib, io, json, os, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "stig_generators"))
@@ -148,6 +148,27 @@ class Case(unittest.TestCase):
         self.assertEqual(first, again)
         self.assertEqual(first["overrides"], {"stig_b": {"AD.0017": ["AU-12"]}})
         self.assertEqual(first["meta"]["benchmarks"]["stig_b"]["shared"], ["AD.0100"])
+
+    # ---- the pin: which list the map was joined from
+    def test_a_join_records_the_list_it_read(self):
+        json.dump({"meta": {"source": "DISA; CCI List 2000-01-01; more"}, "map": {}}, open(self.data, "w"))
+        xml = open(self.cci).read().replace("<version>test</version>", "<version>2001-02-03</version>")
+        open(self.cci, "w").write(xml)
+        self.catalog("a", {"AD.0017": ["CCI-1"]})
+        for d in (self.run_add("a=stig_a"), self.run_main("a")):
+            self.assertEqual(d["meta"]["cci_list"], "2001-02-03")
+            self.assertEqual(d["meta"]["source"], "DISA; CCI List 2001-02-03; more")
+            self.assertEqual(d["meta"]["cci_list_url"], g.CCI_URL)
+            self.assertEqual(d["meta"]["cci_list_sha256"], hashlib.sha256(xml.encode()).hexdigest())
+
+    def test_a_rejoin_keeps_the_platform_key_the_map_already_has(self):
+        json.dump({"meta": {"source": "test", "platforms": {"WN22": "win V0R9 (01 Jan 2025)"}}, "map": {}},
+                  open(self.data, "w"))
+        self.catalog("win", {"WN22-00-000010": ["CCI-1"], "WN22-AU-000010": ["CCI-2"]})
+        self.catalog("eleven", {"WN11-00-000010": ["CCI-1"], "WN11-AU-000010": ["CCI-2"]})
+        d = self.run_main("win", "eleven")
+        self.assertEqual(d["meta"]["platforms"], {"WN22": "win V1R1 (01 Jan 2026)",
+                                                  "WN11": "eleven V1R1 (01 Jan 2026)"})
 
 
 if __name__ == "__main__":

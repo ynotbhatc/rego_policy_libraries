@@ -7,7 +7,7 @@ implements, and `docs/SPINE.md` for the summary: what is measured, where the lib
 it does not yet.
 
 - `stig_800_53/data.json` — `stig_id → [800-53 control]` for 60 STIG
-  platforms (6,801 rules) (loads at `data.crosswalk.stig_800_53`). Provenance in `.meta`.
+  platforms (6,797 rules) (loads at `data.crosswalk.stig_800_53`). Provenance in `.meta`.
   - `map` is keyed by rule id. DISA reuses rule ids within a product family (35 ids are in both the Cisco IOS XE
     Router NDM and the NX-OS Switch NDM STIG, four with different CCIs), so `overrides[<benchmark>][<rule id>]`
     holds a STIG's own controls where they differ from the map's. `crosswalk.correlation` reads `overrides` for a
@@ -156,16 +156,16 @@ account-lockout rule `RHEL-09-411075` maps to `AC-7` (DISA). `AC-7` is the sourc
 | Open | gap | gap | gap |
 | Not_a_Finding | satisfied (AC-7 is all it maps to) | not_covered: AC-7 satisfied, 9 controls not evaluated | not_covered: AC-7 satisfied, 3 not evaluated |
 
-Measured reach (shipped maps, 2026-12-06; the spine's STIG rules, 6,803 then reach 76 base controls):
+Measured reach (shipped maps, 2026-12-30; the spine's 6,797 STIG rules reach 74 base controls):
 
 | Map | Framework ids | reached by at least one STIG rule | can read satisfied (every mapped id is a spine control) |
 |---|---|---|---|
 | `nist_csf_2_0` | 106 | 38 | 2 |
-| `nist_800_171_r3` | 97 | 46 | 27 |
-| `iso_27001_2022` | 121 | 50 | 13 |
-| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 58 | 27 |
-| `irs_1075_2021` (2026-12-16) | 376 | 62 | 62 |
-| `cms_mars_e_2_0_via_r4_r5` (2026-12-16) | 337 (of 352 rows) | 66 | 65 |
+| `nist_800_171_r3` | 97 | 44 | 26 |
+| `iso_27001_2022` | 121 | 49 | 12 |
+| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 57 | 27 |
+| `irs_1075_2021` | 376 | 60 | 60 |
+| `cms_mars_e_2_0_via_r4_r5` | 337 (of 352 rows) | 64 | 63 |
 
 Reach is not compliance: it counts framework ids a rule can speak to, not ids that are met.
 

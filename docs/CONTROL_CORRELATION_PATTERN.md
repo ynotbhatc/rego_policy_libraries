@@ -24,7 +24,7 @@ Two objective sources, no estimation:
 - **CCIs** (Control Correlation Identifiers) embedded in every DISA STIG
   rule's XCCDF (`<ident system="…/cci">`), from the **July 2026 SRG-STIG
   Library Compilation**.
-- **The DISA CCI List** (2025-01-23), which maps each CCI to a **NIST SP
+- **The DISA CCI List** (2025-01-23 when this was measured; the map is now joined with the list of 2026-12-14), which maps each CCI to a **NIST SP
   800-53** control.
 
 Joining them gives, for every STIG rule across 15 platforms:

@@ -1,9 +1,9 @@
 {
 "meta": {
-"source": "DISA SRG-STIG Library Compilation, July 2026; CCI List 2025-01-23; Oracle platforms from the October 2026 compilation; Kubernetes V2R6 and RGS RKE2 V2R7 from DISA's standalone STIG zips (2026-10-21); RHEL 10 V1R3 and Ubuntu 24.04 V1R7 from the October 2026 compilation (2026-11-19); RHEL 8 V2R9 from DISA's standalone STIG zip (2026-11-21); Ubuntu 20.04 V2R4 (sunset release) from DISA's standalone STIG zip (2026-11-21)",
+"source": "DISA SRG-STIG Library Compilation, July 2026; CCI List 2026-12-14; Oracle platforms from the October 2026 compilation; Kubernetes V2R6 and RGS RKE2 V2R7 from DISA's standalone STIG zips (2026-10-21); RHEL 10 V1R3 and Ubuntu 24.04 V1R7 from the October 2026 compilation (2026-11-19); RHEL 8 V2R9 from DISA's standalone STIG zip (2026-11-21); Ubuntu 20.04 V2R4 (sunset release) from DISA's standalone STIG zip (2026-11-21)",
 "join": "stig_id -> CCI (from XCCDF <ident>) -> NIST SP 800-53 (from U_CCI_List.xml)",
 "generated": "2026-12-30",
-"rule_count": 6801,
+"rule_count": 6797,
 "note": "Regenerate with tools/stig_generators/parse_xccdf.py + gen_crosswalk.py (per platform) from the current SRG-STIG Library compilation.",
 "platforms": {
 "OL09": "Oracle Linux 9 Security Technical Implementation Guide V1R7 (30 Sep 2026)",
@@ -17,9 +17,20 @@
 "RHEL-08": "Red Hat Enterprise Linux 8 Security Technical Implementation Guide V2R9 (30 Sep 2026)",
 "UBTU-20": "Canonical Ubuntu 20.04 LTS Security Technical Implementation Guide V2R4 (01 Oct 2025)",
 "RHEL-09": "Red Hat Enterprise Linux 9 Security Technical Implementation Guide V2R10 (30 Sep 2026)",
-"WN22": "Microsoft Windows Server 2022 Security Technical Implementation Guide V2R11 (30 Sep 2026)"
+"WN22": "Microsoft Windows Server 2022 Security Technical Implementation Guide V2R11 (30 Sep 2026)",
+"AZLX-23": "Amazon Linux 2023 Security Technical Implementation Guide V1R4 (01 Jul 2026)",
+"AS24-U1": "Apache Server 2.4 UNIX Server Security Technical Implementation Guide V3R3 (01 Jul 2026)",
+"CISC-ND": "Cisco IOS XE Router NDM Security Technical Implementation Guide V3R7 (01 Apr 2026)",
+"SQL6-D0": "MS SQL Server 2016 Instance Security Technical Implementation Guide V3R6 (05 Jan 2026)",
+"CNTR-OS": "Red Hat OpenShift Container Platform 4.x Security Technical Implementation Guide V2R6 (01 Jul 2026)",
+"CD16-00": "Crunchy Data Postgres 16 Security Technical Implementation Guide V1R3 (01 Jul 2026)",
+"SLES-15": "SUSE Linux Enterprise Server 15 Security Technical Implementation Guide V2R8 (01 Jul 2026)",
+"UBTU-22": "Canonical Ubuntu 22.04 LTS Security Technical Implementation Guide V2R9 (01 Jul 2026)",
+"ESXI-80": "VMware vSphere 8.0 ESXi Security Technical Implementation Guide V2R4 (01 Jul 2026)",
+"WN11": "Microsoft Windows 11 Security Technical Implementation Guide V2R8 (01 Jul 2026)",
+"WN25": "Microsoft Windows Server 2025 Security Technical Implementation Guide V1R2 (01 Jul 2026)"
 },
-"cci_list": "2025-01-23",
+"cci_list": "2026-12-14",
 "benchmarks": {
 "stig_active_directory_domain": {
 "title": "Active Directory Domain Security Technical Implementation Guide V3R8 (30 Sep 2026)",
@@ -2581,7 +2592,9 @@
 ],
 "shared": []
 }
-}
+},
+"cci_list_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/CCI_List.zip",
+"cci_list_sha256": "d8bc6f3f21c34bcf5b9505cc44b15bf2446a28d4ea4d29110d761cacce314dba"
 },
 "map": {
 "AS24-U1-000010": [
@@ -2622,8 +2635,7 @@
 "AU-9"
 ],
 "AS24-U1-000230": [
-"CM-14",
-"CM-5"
+"CM-14"
 ],
 "AS24-U1-000240": [
 "CM-7"
@@ -3511,9 +3523,6 @@
 "CD16-00-003600": [
 "IA-2"
 ],
-"CD16-00-003800": [
-"IA-5"
-],
 "CD16-00-003900": [
 "IA-5"
 ],
@@ -3589,9 +3598,6 @@
 "CD16-00-006900": [
 "AC-6"
 ],
-"CD16-00-007000": [
-"AU-3"
-],
 "CD16-00-007200": [
 "AU-4"
 ],
@@ -3607,13 +3613,7 @@
 "CD16-00-007600": [
 "AU-8"
 ],
-"CD16-00-007700": [
-"CM-11"
-],
 "CD16-00-007800": [
-"CM-5"
-],
-"CD16-00-007900": [
 "CM-5"
 ],
 "CD16-00-008000": [
@@ -4268,8 +4268,7 @@
 "AU-9"
 ],
 "CNTR-OS-000360": [
-"CM-14",
-"CM-5"
+"CM-14"
 ],
 "CNTR-OS-000380": [
 "CM-7"
@@ -4291,7 +4290,6 @@
 "AC-2",
 "AC-7",
 "IA-2",
-"IA-4",
 "IA-5",
 "IA-8"
 ],
@@ -4495,12 +4493,10 @@
 "AU-4"
 ],
 "ESXI-80-000124": [
-"AU-8",
 "SC-45"
 ],
 "ESXI-80-000133": [
 "CM-14",
-"CM-5",
 "CM-7"
 ],
 "ESXI-80-000145": [
@@ -7434,7 +7430,6 @@
 "CM-7"
 ],
 "SLES-15-010400": [
-"AU-8",
 "SC-45"
 ],
 "SLES-15-010410": [
@@ -7451,8 +7446,7 @@
 "SI-6"
 ],
 "SLES-15-010430": [
-"CM-14",
-"CM-5"
+"CM-14"
 ],
 "SLES-15-010450": [
 "IA-11",
@@ -7511,8 +7505,7 @@
 "IA-2"
 ],
 "SLES-15-020050": [
-"AC-2",
-"IA-4"
+"AC-2"
 ],
 "SLES-15-020060": [
 "AC-2"
@@ -8306,8 +8299,7 @@
 "SI-16"
 ],
 "UBTU-22-214010": [
-"CM-14",
-"CM-5"
+"CM-14"
 ],
 "UBTU-22-214015": [
 "SI-2"
@@ -8439,11 +8431,9 @@
 "CM-7"
 ],
 "UBTU-22-252010": [
-"AU-8",
 "SC-45"
 ],
 "UBTU-22-252015": [
-"AU-8",
 "SC-45"
 ],
 "UBTU-22-252020": [
@@ -8541,8 +8531,7 @@
 "IA-5"
 ],
 "UBTU-22-411035": [
-"AC-2",
-"IA-4"
+"AC-2"
 ],
 "UBTU-22-411040": [
 "AC-2"
@@ -8919,8 +8908,7 @@
 ],
 "WN11-00-000065": [
 "AC-2",
-"AU-12",
-"IA-4"
+"AU-12"
 ],
 "WN11-00-000070": [
 "AC-3"
@@ -9001,7 +8989,6 @@
 "CM-6"
 ],
 "WN11-00-000260": [
-"AU-8",
 "SC-45"
 ],
 "WN11-00-000395": [
@@ -9711,8 +9698,7 @@
 "AC-3"
 ],
 "WN22-00-000190": [
-"AC-2",
-"IA-4"
+"AC-2"
 ],
 "WN22-00-000200": [
 "IA-2"
@@ -9739,7 +9725,6 @@
 "CM-7"
 ],
 "WN22-00-000280": [
-"CA-3",
 "CM-6"
 ],
 "WN22-00-000300": [
@@ -9785,7 +9770,6 @@
 "CM-6"
 ],
 "WN22-00-000440": [
-"AU-8",
 "SC-45"
 ],
 "WN22-00-000450": [
