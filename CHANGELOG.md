@@ -15,9 +15,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   IA-4, IA-5, AU-3, CA-3 and CM-11. The four PostgreSQL rules (CD16-00-003800, -007000, -007700, -007900) have no
   Rev 5 control left and are no longer on the spine (6,797 rules, 74 base controls, 10 families).
 - **CA-3 and IA-4 now have no STIG rule**, so no STIG result gives them a verdict.
-- **Where the change comes from:** every one of the 21 rules was still carrying its values from the first join
-  (2026-09-03). Platforms joined later, under the 2025-01-23 list, already lacked several of these controls for the same
-  CCIs. The old list is no longer served by DISA, so the two lists were not compared entry by entry.
+- **Why they changed:** not because DISA's list did. All 21 still carried the values of the first join (2026-09-03),
+  which read a CCI's Rev 4 reference where it has no Rev 5 one: that rule reproduces all 2,767 rows of that join. The
+  generator reads Rev 5 only, and these rows had not been joined again since. WN22-00-000190 also cites other CCIs in
+  V2R11 than in V2R9. No spine rule was found whose controls differ because of the new list.
 - **Pin:** `crosswalk/stig_800_53/data.json` now records the list's date, DISA address and the sha256 of
   `U_CCI_List.xml`, written by `tools/stig_generators/gen_crosswalk.py`, which also keeps one `meta.platforms` key per
   STIG.

@@ -38,7 +38,8 @@ RHEL-09-411075       AC-7                NIST 800-53 AC-7, FedRAMP AC-7, 800-171
 
 Counted from `crosswalk/` on 2026-12-30: 37 STIGs were added on 2026-12-05, and two Windows Server 2022 rules that V2R11
 no longer holds were taken out on 2026-12-30. The same day the map was re-joined with DISA's CCI list of 2026-12-14:
-17 rules lost a control and 4 PostgreSQL rules left the map, which takes CA-3 and IA-4 off the spine.
+17 rules lost a control and 4 PostgreSQL rules left the map, which takes CA-3 and IA-4 off the spine. These 21 rules
+still carried Rev 4 references from the first join; the change is not one DISA made to the list.
 
 | Measure | Value |
 |---|---|
@@ -52,7 +53,7 @@ no longer holds were taken out on 2026-12-30. The same day the map was re-joined
 | Controls with the most rules | CM-6 (1,271), AU-12 (904), CM-7 (667), AU-3 (414), IA-5 (407), MA-4 (397) |
 
 The set of controls is small, and it grows slowly. The first measurement, in September 2026, covered 2,767 rules on
-15 platforms and found 65 controls (the same rules reach 63 under the current list). Eight more platforms and 1,843 more rules, all operating systems, databases and
+15 platforms and found 65 controls (the 2,755 of those rules still on the spine reach 63 when joined on Rev 5 references alone). Eight more platforms and 1,843 more rules, all operating systems, databases and
 containers, added none. The 37 STIGs added in December 2026 brought 2,193 more rules and eleven more controls,
 because they cover technology the earlier ones did not: DNS servers (SC-20, SC-21), routers (SC-47), intrusion
 prevention (SI-4), browsers and office software (SC-18), and six controls with one to nine rules each (AC-23, AC-24,
