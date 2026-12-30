@@ -66,6 +66,8 @@ packages, units and GNOME settings (needs `core` only). `windows` reads the regi
   the values, or that the host does not have. A key that is not in the facts was not read, and every check that reads it,
   in `registry` or in a user profile, is `evidence_missing`. `{}` answers: a required value is not set and fails, and a
   value that must be absent passes.
+- Every hive in `registry_users` is judged as a user profile, whatever the form of its SID, except `.DEFAULT`, the service
+  accounts (`S-1-5-18`, `S-1-5-19`, `S-1-5-20`), the virtual accounts (`S-1-5-80-…`, `S-1-5-82-…`) and the `*_Classes` hives.
 - List every path in the module's header.
 - `not is_string(row.x)` is undefined, not true, when `x` is missing, and the row drops out. Use `_get(row, "x")`.
 

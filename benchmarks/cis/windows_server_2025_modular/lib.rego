@@ -198,11 +198,14 @@ INPUT_PATH := {
 
 INPUT_KEY := {kind: concat(".", path) | some kind, path in INPUT_PATH}
 
-# Only real user profiles carry user policy. HKU also holds .DEFAULT, the service accounts (S-1-5-18/19/20) and
-# each user's _Classes hive; those are dropped rather than failing section 19 on every host.
+# User policy is judged in user profiles. HKU also holds .DEFAULT, the service accounts (S-1-5-18/19/20), the virtual
+# accounts of services (S-1-5-80-...) and IIS application pools (S-1-5-82-...), and each user's _Classes hive; those are
+# dropped rather than failing section 19 on every host. Every other hive is a profile, whatever the form of its SID (a
+# Microsoft Entra ID account is S-1-12-1-...): one that is not recognised is checked, not skipped.
 _user_hives := {sid: hive |
 	some sid, hive in object.get(input, "registry_users", {})
-	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+	is_string(sid)
+	regex.match(`^(\.default|s-1-5-(18|19|20)|s-1-5-(80|82)-.*|.*_classes)$`, lower(sid)) == false
 }
 
 _collected("ureg") if count(_user_hives) > 0
@@ -704,7 +707,7 @@ _fail_msg(c) := sprintf("%s -- found: %s%s", [c.msg, _found(c), _type_note(c)]) 
 
 _why_not_assessed(c) := "the server role (input.cis_profile.role) was not supplied and this recommendation applies to one role only" if _role_undecided(c.profiles)
 
-_why_not_assessed(c) := sprintf("input.%s was not collected (for registry_users: no S-1-5-21 user hive)", [INPUT_KEY[c.kind]]) if {
+_why_not_assessed(c) := sprintf("input.%s was not collected (for registry_users: no user profile hive)", [INPUT_KEY[c.kind]]) if {
 	not _role_undecided(c.profiles)
 	not _selector_undecided(c.profiles)
 }

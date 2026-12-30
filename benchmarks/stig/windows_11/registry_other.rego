@@ -302,7 +302,7 @@ status_r_wn11_ep_000310 := "Open" if not r_wn11_ep_000310
 default r_wn11_uc_000015 := false
 
 # Check text: a HKEY_CURRENT_USER value, so one per interactive user profile; an absent value is a finding.
-# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in
+# Every loaded profile in input.registry_users must comply, and so must the one HKCU hive in
 # input.registry when that is sent; at least one of them must be there. Windows ignores letter case in both
 # names, so every spelling in the facts is looked at.
 r_wn11_uc_000015 if {
@@ -323,10 +323,11 @@ _wn11_uc_000015_hkcu := {keys |
 	count(keys) > 0
 }
 
-# {SID: the key as the profile holds it}, an empty list when the key was not read
+# {SID: the key as the profile holds it}, an empty list when the key was not read. Every hive is a profile but
+# the default one, the service accounts (S-1-5-18, -19, -20, -80-..., -82-...) and the _Classes hives
 _wn11_uc_000015_profiles[sid] := [k | some path, k in hive; lower(path) == "software\\policies\\microsoft\\windows\\currentversion\\pushnotifications"] if {
 	some sid, hive in input.registry_users
-	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+	regex.match(`^(\.default|s-1-5-(18|19|20)|s-1-5-(80|82)-.*|.*_classes)$`, lower(sid)) == false
 }
 
 _wn11_uc_000015_met(keys) if {
@@ -353,7 +354,7 @@ status_r_wn11_uc_000015 := "Open" if not r_wn11_uc_000015
 default r_wn11_uc_000020 := false
 
 # Check text: a HKEY_CURRENT_USER value, so one per interactive user profile; an absent value is not a finding.
-# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in
+# Every loaded profile in input.registry_users must comply, and so must the one HKCU hive in
 # input.registry when that is sent; at least one of them must be there. Absent counts only when the key
 # itself is in the facts: a key that is not there was not read. Windows ignores letter case in both names,
 # so every spelling in the facts is looked at.
@@ -375,10 +376,11 @@ _wn11_uc_000020_hkcu := {keys |
 	count(keys) > 0
 }
 
-# {SID: the key as the profile holds it}, an empty list when the key was not read
+# {SID: the key as the profile holds it}, an empty list when the key was not read. Every hive is a profile but
+# the default one, the service accounts (S-1-5-18, -19, -20, -80-..., -82-...) and the _Classes hives
 _wn11_uc_000020_profiles[sid] := [k | some path, k in hive; lower(path) == "software\\microsoft\\windows\\currentversion\\policies\\attachments"] if {
 	some sid, hive in input.registry_users
-	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+	regex.match(`^(\.default|s-1-5-(18|19|20)|s-1-5-(80|82)-.*|.*_classes)$`, lower(sid)) == false
 }
 
 _wn11_uc_000020_met(keys) if {

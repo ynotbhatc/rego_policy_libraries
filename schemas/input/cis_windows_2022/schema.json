@@ -3763,7 +3763,7 @@
    }
   },
   "registry_users": {
-   "description": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive, {} for a key that was looked up and holds none of its listed values; other HKU keys are ignored",
+   "description": "{'<user SID>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive, whatever the form of the SID (S-1-5-21-... local and domain accounts, S-1-12-1-... Microsoft Entra ID accounts), {} for a key that was looked up and holds none of its listed values. Every hive that is sent is judged as a user profile, except .DEFAULT, the service accounts S-1-5-18, S-1-5-19 and S-1-5-20, the virtual accounts S-1-5-80-... and S-1-5-82-..., and the *_Classes hives",
    "type": "object",
    "additionalProperties": {
     "description": "One loaded user profile hive, keyed by the user's SID.",

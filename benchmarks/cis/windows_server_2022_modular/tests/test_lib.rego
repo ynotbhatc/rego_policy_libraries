@@ -139,13 +139,33 @@ test_rights_without_privilege_rights_are_not_assessed if {
 
 test_service_hives_alone_are_not_assessed if {
 	row := {"kind": "ureg", "profiles": ["L1_MS"], "path": "Software\\P", "name": "V", "op": "eq", "value": 1}
-	hives := {".DEFAULT": {}, "S-1-5-18": {}, "S-1-5-19": {}, "S-1-5-21-1-2-3-1001_Classes": {}}
-	status(row) == "not_assessed" with input as {"cis_profile": ms, "registry_users": hives}
+	status(row) == "not_assessed" with input as {"cis_profile": ms, "registry_users": {sid: {} | some sid in not_users}}
+	status(row) == "not_assessed" with input as {"cis_profile": ms, "registry_users": {sid: {"Software\\P": {"V": 1}} | some sid in not_users}}
+	status(row) == "not_assessed" with input as {"cis_profile": ms, "registry_users": [{"Software\\P": {"V": 1}}]}
+}
+
+# hives below HKEY_USERS that belong to no user
+not_users := {
+	".DEFAULT", "S-1-5-18", "S-1-5-19", "S-1-5-20", "S-1-5-80-1-2-3-4-5", "S-1-5-82-1-2-3-4-5",
+	"S-1-5-21-1-2-3-1001_Classes", "S-1-12-1-1-2-3-4_Classes",
+}
+
+# A Microsoft Entra ID account has an S-1-12-1 SID; a SID of a form nobody listed is checked too, not skipped.
+test_a_profile_of_any_kind_of_account_is_judged if {
+	row := {"kind": "ureg", "profiles": ["L1_MS"], "path": "Software\\P", "name": "V", "op": "eq", "value": 1, "msg": "CIS T"}
+	every sid in ["S-1-12-1-1-2-3-4", "S-1-99-1-1001"] {
+		inp := {"cis_profile": ms, "registry_users": {"S-1-5-21-1-2-3-1001": {"Software\\P": {"V": 1}}, sid: {"Software\\P": {"V": 0}}}}
+		status(row) == "fail" with input as inp
+		msgs := findings(row) with input as inp
+		count(msgs) == 1
+		contains(msgs[0], sid)
+		status(row) == "pass" with input as {"cis_profile": ms, "registry_users": {sid: {"Software\\P": {"V": 1}}}}
+	}
 }
 
 test_service_hives_are_ignored_beside_a_user_hive if {
 	row := {"kind": "ureg", "profiles": ["L1_MS"], "path": "Software\\P", "name": "V", "op": "eq", "value": 1}
-	hives := {"S-1-5-18": {}, "S-1-5-21-1-2-3-1001": {"Software\\P": {"V": 1}}}
+	hives := object.union({sid: {} | some sid in not_users}, {"S-1-5-21-1-2-3-1001": {"Software\\P": {"V": 1}}})
 	status(row) == "pass" with input as {"cis_profile": ms, "registry_users": hives}
 }
 
@@ -489,5 +509,5 @@ test_a_missing_value_is_reported_as_missing_evidence if {
 	smsg := findings(sec) with input as {"cis_profile": ms, "secedit": {"system_access": {"A": 1}}}
 	smsg == ["CIS T -- evidence missing — secedit.system_access.PasswordHistorySize not collected (counted as failed)"]
 	none := findings(object.union(reg("eq", 1), {"msg": "CIS T"})) with input as {"cis_profile": ms, "secedit": {"system_access": {"A": 1}}}
-	none == ["CIS T -- evidence missing — input.registry was not collected (for registry_users: no S-1-5-21 user hive) (NOT ASSESSED, counted as failed)"]
+	none == ["CIS T -- evidence missing — input.registry was not collected (for registry_users: no user profile hive) (NOT ASSESSED, counted as failed)"]
 }

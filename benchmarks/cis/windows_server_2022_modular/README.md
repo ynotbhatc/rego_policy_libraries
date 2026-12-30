@@ -50,8 +50,9 @@ every value the checks read.
 | `secedit` | `{"system_access": {<key>: <value>}, "privilege_rights": {<constant>: [<SID>]}}` | `secedit /export` |
 | `attestations` | `[{control_id, attested_by, attested_on, evidence_ref}]`, each a non-empty string | operator, for the 2 Manual recommendations |
 
-Only `S-1-5-21-*` user hives count for `registry_users` (HKU's `.DEFAULT`, service-account and `_Classes`
-keys carry no user policy). User rights need `secedit.privilege_rights` and account policy
+Every hive in `registry_users` is judged as a user profile, whatever the form of its SID (`S-1-12-1-*` is a Microsoft Entra
+ID account), except HKU's `.DEFAULT`, the service accounts (`S-1-5-18`, `S-1-5-19`, `S-1-5-20`), the virtual accounts
+(`S-1-5-80-*`, `S-1-5-82-*`) and the `*_Classes` hives, which carry no user policy. User rights need `secedit.privilege_rights` and account policy
 `secedit.system_access`; each is judged collected on its own.
 
 A recommendation whose input is missing or empty is **not assessed** (counted as failed, and the section is

@@ -58,8 +58,10 @@ What the registry rules of all five platforms need from the facts:
   them, and every match must comply. The other rules need a value and look up the exact name, so another spelling can only
   leave them Open.
 - **Every user profile counts.** A rule on `HKEY_CURRENT_USER` reads every loaded profile in
-  `input.registry_users.<SID>` (`S-1-5-21-…`, paths below the hive), and the one `HKCU` hive in `input.registry` when that is
-  sent. All of them must comply, and at least one must be there.
+  `input.registry_users.<SID>` (paths below the hive), and the one `HKCU` hive in `input.registry` when that is
+  sent. All of them must comply, and at least one must be there. A hive is a
+  profile whatever the form of its SID (`S-1-12-1-…` is a Microsoft Entra ID account), except `.DEFAULT`, `S-1-5-18`, `S-1-5-19`,
+  `S-1-5-20`, the virtual accounts `S-1-5-80-…` and `S-1-5-82-…`, and `*_Classes`.
 
 ## Oracle platforms (October 2026 library)
 
