@@ -20,6 +20,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Collector:** send the hives of all user profiles. One that keeps only `S-1-5-21-…` still leaves an Entra ID profile out,
   and the library cannot see what was not sent.
 
+### Changed — the oldest supported OPA is 1.20.2 (was 1.10.0)
+
+- CI's compatibility leg moves from OPA 1.10.0 to 1.20.2. On 1.10.0 `opa test` ran each test far slower, and the
+  runner was shut down mid-run on pushes to main, so main's runs had been failing without any policy test failing.
+  1.20.2 is the release the AAC bundle role deploys. Releases older than 1.20.2 are no longer tested; the library may
+  still load on them, but nothing checks it. `docs/ENGINE_COMPATIBILITY.md` v1.7.
+
 ### Changed — the spine is joined from the STIG release each module implements
 
 - **Seven platforms were behind** and are re-joined from DISA's October 2026 compilation: Amazon Linux 2023 V1R4 → V1R5,
