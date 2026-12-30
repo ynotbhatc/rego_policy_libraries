@@ -88,7 +88,6 @@ KNOWN_GAPS = {
     "benchmarks/stig/windows_11/stig_windows_11_complete.rego": _STIG_PARTIAL,
     "benchmarks/stig/windows_server_2016/stig_windows_server_2016_complete.rego": _STIG_PARTIAL,
     "benchmarks/stig/windows_server_2019/stig_windows_server_2019_complete.rego": _STIG_PARTIAL,
-    "benchmarks/stig/windows_server_2022/stig_windows_server_2022_complete.rego": _STIG_PARTIAL,
     "benchmarks/stig/windows_server_2025/stig_windows_server_2025_complete.rego": _STIG_PARTIAL,
     "benchmarks/cis/windows_10_modular/cis_windows_10_main.rego": _WIN_MANUAL,
     "benchmarks/cis/windows_11_modular/cis_windows_11_main.rego": _WIN_MANUAL,

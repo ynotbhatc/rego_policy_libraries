@@ -544,12 +544,14 @@ _holds("uefi", v) if v == "UEFI"
 _holds("secure_boot", v) if v == true
 
 _holds("ldap_idle", v) if {
-	_reads("ldap_idle", v)
+	is_number(v)
+	v >= 0
 	v <= 300
 }
 
 _holds("krbtgt", v) if {
-	_reads("krbtgt", v)
+	is_number(v)
+	v >= 0
 	v <= 180
 }
 
