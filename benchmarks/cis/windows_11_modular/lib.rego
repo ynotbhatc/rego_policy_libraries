@@ -537,14 +537,22 @@ _reads(c) := [[sprintf("audit_policy.%s", [c.guid]), object.get(input.audit_poli
 
 _reads(c) := [] if not c.kind in {"reg", "reg_all", "ureg", "secedit", "auditpol"}
 
-_setting_reads(at, hive, path, name, vtype, op, want) := [[sprintf("%s.%s.%s", [at, path, name]), _shown(hive, path, name), vtype, op, want]] if not op in ABSENT_OPS
+_setting_reads(at, hive, path, name, vtype, op, want) := [r |
+	some found in _found_as(hive, path, name, op)
+	r := [concat(".", [at, found[0], found[1]]), found[2], vtype, op, want]
+]
 
-_setting_reads(at, hive, path, name, vtype, op, want) := [[sprintf("%s.%s.%s", [at, p, n]), v, vtype, op, want] |
+# [key path, value name, data] of what a comparison looks at: the exact names, or every spelling in the facts
+_found_as(hive, path, name, op) := {[path, name, _shown(hive, path, name)]} if not op in ABSENT_OPS
+
+_found_as(hive, path, name, op) := {[p, n, v] |
 	some p, values in hive
 	lower(p) == lower(path)
 	some n, v in values
 	lower(n) == lower(name)
-] if op in ABSENT_OPS
+} if {
+	op in ABSENT_OPS
+}
 
 _wants_number(op, _) if op in {"ge", "ge_or_forever", "le", "le_not0", "range", "in", "bits"}
 
