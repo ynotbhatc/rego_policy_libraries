@@ -178,13 +178,13 @@ test_empty_results_fail_closed if {
 	contains(v, "FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read")
 }
 
-# Measured reach (docs/SPINE.md): of the 337 joined rows, 66 are reached by at least one STIG rule and 65 can read
+# Measured reach (docs/SPINE.md): of the 337 joined rows, 64 are reached by at least one STIG rule and 63 can read
 # satisfied (every mapped id is a control on the spine). Reach is not compliance.
 test_measured_reach if {
 	spine := {c | some _, cs in data.crosswalk.stig_800_53.map; some c in cs}
 	reached := {p | some p, cs in _entry.map; some c in cs; c in spine}
 	can_satisfy := {p | some p, cs in _entry.map; every c in cs { c in spine }}
-	count(reached) == 66
-	count(can_satisfy) == 65
-	count({c | some _, cs in _entry.map; some c in cs; c in spine}) == 62
+	count(reached) == 64
+	count(can_satisfy) == 63
+	count({c | some _, cs in _entry.map; some c in cs; c in spine}) == 60
 }

@@ -121,11 +121,11 @@ A typical report:
 
 A technical check is run once and its result is reported against every standard that asks for the same control. The join is a shared set of NIST SP 800-53 controls, the **spine**, built from DISA's own identifiers and each publisher's own mapping. The library adds no judgement of its own to it: where no machine-readable file exists (eight CMMC practices, from a NIST table), the rows are copied from the publisher's document and the document is pinned.
 
-- **6,801 STIG rules on 60 platforms reach 76 base controls** in 11 families. The set grows slowly: 23 platforms of operating systems, databases and containers reached 65 controls, and 37 more STIGs for network devices, DNS, directories, browsers and application servers added eleven.
+- **6,797 STIG rules on 60 platforms reach 74 base controls** in 10 families. The set grows slowly: 23 platforms of operating systems, databases and containers reach 63 controls, and 37 more STIGs for network devices, DNS, directories, browsers and application servers added eleven.
 - **The same controls recur across very different technology:** CM-6 is checked on 53 of the 60 platforms and CM-7 on 51, and 36 controls are checked on at least 20.
 - **Frameworks on the spine:** NIST SP 800-53 baselines, FedRAMP Rev 5, GovRAMP, TX-RAMP, NIST SP 800-171 Rev 3, NIST CSF 2.0, ISO/IEC 27001:2022, IRS Publication 1075, CMS MARS-E 2.0 and CMMC Level 2, through the maps their publishers issue. CMMC and MARS-E each chain two published documents; [docs/SPINE.md](docs/SPINE.md) says how.
 - **One rule in every module that reads it:** a failed benchmark check fails the framework control, whatever is declared; a passed check is recorded and never turns a control into a pass.
-- **It is not full coverage.** The spine addresses 60 of the 177 base controls in the NIST Moderate baseline. The rest need evidence a configuration check cannot give.
+- **It is not full coverage.** The spine addresses 58 of the 177 base controls in the NIST Moderate baseline. The rest need evidence a configuration check cannot give.
 
 ```
 RHEL-09-411075 (account lockout)  →  AC-7  →  NIST 800-53 AC-7 · FedRAMP AC-7 · 800-171 03.01.08 · CSF PR.AA-03 · ISO 27001 A.8.5

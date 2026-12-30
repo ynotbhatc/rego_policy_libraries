@@ -116,12 +116,12 @@ test_a_gap_outside_section_4_is_listed_not_failed if {
 	r.benchmark_evidence.gap_not_in_section_4 == ["SC-11"]
 }
 
-# Measured reach (docs/SPINE.md): the spine's STIG rules reach 76 base controls; Section 4.0 prints 186 base
-# controls, and 62 of them are on the spine. Reach is not compliance.
+# Measured reach (docs/SPINE.md): the spine's STIG rules reach 74 base controls; Section 4.0 prints 186 base
+# controls, and 60 of them are on the spine. Reach is not compliance.
 test_measured_reach if {
 	spine := {c | some _, cs in data.crosswalk.stig_800_53.map; some c in cs}
-	count(spine) == 76
+	count(spine) == 74
 	reached := {id | some id, _ in _entry.map; id in spine}
-	count(reached) == 62
+	count(reached) == 60
 	spine - reached == {"AC-9", "AC-10", "AC-16", "AC-24", "AU-10", "AU-14", "SC-3", "SC-5", "SC-11", "SC-24", "SC-47", "SI-6", "SI-13", "SI-17"}
 }

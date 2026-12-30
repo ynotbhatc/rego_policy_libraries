@@ -7,7 +7,7 @@ implements, and `docs/SPINE.md` for the summary: what is measured, where the lib
 it does not yet.
 
 - `stig_800_53/data.json` — `stig_id → [800-53 control]` for 60 STIG
-  platforms (6,801 rules) (loads at `data.crosswalk.stig_800_53`). Provenance in `.meta`.
+  platforms (6,797 rules) (loads at `data.crosswalk.stig_800_53`). Provenance in `.meta`.
   - `map` is keyed by rule id. DISA reuses rule ids within a product family (35 ids are in both the Cisco IOS XE
     Router NDM and the NX-OS Switch NDM STIG, four with different CCIs), so `overrides[<benchmark>][<rule id>]`
     holds a STIG's own controls where they differ from the map's. `crosswalk.correlation` reads `overrides` for a
