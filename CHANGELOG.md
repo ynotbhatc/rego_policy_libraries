@@ -8,6 +8,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — the spine is joined from the STIG release each module implements
+
+- **Seven platforms were behind** and are re-joined from DISA's October 2026 compilation: Amazon Linux 2023 V1R4 → V1R5,
+  OpenShift 4 V2R6 → V2R7, SLES 15 V2R8 → V2R9, Ubuntu 22.04 V2R9 → V2R10, vSphere 8 V2R4 → V2R5, Windows 11
+  V2R8 → V2R11, Windows Server 2025 V1R2 → V1R4. The CCI list is the same (2026-12-14).
+- **9 rules added:** AZLX-23-001260, SLES-15-010290, SLES-15-030505, UBTU-22-412040, UBTU-22-654126, UBTU-22-654240,
+  WN11-00-000400, WN11-CC-000366, WN25-00-000480.
+- **4 rules dropped** by the new release: AZLX-23-002265, WN11-SO-000080, WN25-DC-000405, WN25-SO-000140.
+- **SLES-15-020220 and -020230 leave the spine** (they were IA-5): V2R9 cites only CCI-000199, which has no Rev 5
+  reference. **WN11-00-000065 loses AU-12**: V2R11 cites other CCIs.
+- 6,797 → 6,800 rules; still 74 base controls in 10 families; CA-3 and IA-4 still have no STIG rule.
+- **New check:** `make check-spine-releases`, part of `make check-generated`, fails when the release a module implements
+  (`standards.yaml`) is not the one the spine was joined from (`meta.joined_from`, written by `gen_crosswalk.py` on a
+  join). Windows Server 2016 and 2019 have modules and no rule on the spine; the check names them.
+
 ### Fixed — Windows: a registry key nobody read, a name in other letter case and a second user profile no longer pass
 
 - **Read this first: some results that passed now report Open, a failure or missing evidence. That is correct.** The old
