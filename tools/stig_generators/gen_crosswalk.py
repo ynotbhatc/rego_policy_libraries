@@ -27,6 +27,10 @@ SOURCE_NOTES = {
     "rhel_8": "RHEL 8 V2R9 from DISA's standalone STIG zip (2026-11-21)",
     "ubuntu_20_04": "Ubuntu 20.04 V2R4 (sunset release) from DISA's standalone STIG zip (2026-11-21)",
 }
+_REJOINED = ("Amazon Linux 2023, OpenShift 4, SLES 15, Ubuntu 22.04, vSphere 8, Windows 11 and Server 2025 "
+             "re-joined from the October 2026 compilation (2026-12-30)")
+SOURCE_NOTES.update(dict.fromkeys(("amazon_linux_2023", "openshift_4", "sles_15", "ubuntu_22_04", "vmware_vsphere_8",
+                                   "windows_11", "windows_server_2025"), _REJOINED))
 
 
 def cci_map(path):
@@ -49,6 +53,13 @@ def pin(data, path, ver):
     with open(path, "rb") as f:
         meta["cci_list_sha256"] = hashlib.sha256(f.read()).hexdigest()
     meta["source"] = re.sub(r"CCI List \d{4}-\d{2}-\d{2}", f"CCI List {ver}", meta.get("source", ""))
+
+
+def joined(data, framework, cat):
+    """Record the release whose CCIs were read for this framework key. Only a join writes it (--retire reads no CCIs),
+    and scripts/check_spine_releases.py compares it with the release the module implements."""
+    data["meta"].setdefault("joined_from", {})[framework] = {"version": cat["version"],
+                                                            "release_date": cat["release_date"]}
 
 
 def platform_key(platforms, benchmark, prefixes):
@@ -132,6 +143,7 @@ def main(cci_path, keys):
         platforms = data["meta"].setdefault("platforms", {})
         name = platform_key(platforms, cat["benchmark"], prefixes)
         platforms[name] = f"{cat['benchmark']} {cat['version']} ({cat['release_date']})"
+        joined(data, f"stig_{key}", cat)
     data["meta"]["rule_count"] = len(data["map"])
     pin(data, cci_path, cci_ver)
     data["meta"]["generated"] = datetime.date.today().isoformat()
@@ -193,6 +205,7 @@ def add(cci_path, pairs):
         bench[fw] = {"title": f"{cat['benchmark']} {cat['version']} ({cat['release_date']})",
                      "rules": len(cat["rules"]), "mapped": len(fresh), "overrides": len(ov), "ids": sorted(mine),
                      "shared": sorted(shared)}
+        joined(data, fw, cat)
         print(f"{fw}: {len(fresh)} of {len(cat['rules'])} rules mapped, {len(mine)} in map, "
               f"{len(shared)} shared with another STIG, {len(ov)} overrides")
     data["meta"]["rule_count"] = len(data["map"])
@@ -208,6 +221,8 @@ def retire(pairs):
 
     For a platform whose rules were joined from an earlier release and whose controls have not changed: it needs no CCI
     list, so the map keeps the list named in meta.cci_list. A rule the map lacks stops the run: join the catalog instead.
+    It does not update meta.joined_from: the kept entries still come from the CCIs of the earlier release, so
+    scripts/check_spine_releases.py goes on reporting the platform until it is joined.
     """
     data = json.load(open(DATA))
     for pair in pairs:

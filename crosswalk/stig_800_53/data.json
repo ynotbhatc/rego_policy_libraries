@@ -1,9 +1,9 @@
 {
 "meta": {
-"source": "DISA SRG-STIG Library Compilation, July 2026; CCI List 2026-12-14; Oracle platforms from the October 2026 compilation; Kubernetes V2R6 and RGS RKE2 V2R7 from DISA's standalone STIG zips (2026-10-21); RHEL 10 V1R3 and Ubuntu 24.04 V1R7 from the October 2026 compilation (2026-11-19); RHEL 8 V2R9 from DISA's standalone STIG zip (2026-11-21); Ubuntu 20.04 V2R4 (sunset release) from DISA's standalone STIG zip (2026-11-21)",
+"source": "DISA SRG-STIG Library Compilation, July 2026; CCI List 2026-12-14; Oracle platforms from the October 2026 compilation; Kubernetes V2R6 and RGS RKE2 V2R7 from DISA's standalone STIG zips (2026-10-21); RHEL 10 V1R3 and Ubuntu 24.04 V1R7 from the October 2026 compilation (2026-11-19); RHEL 8 V2R9 from DISA's standalone STIG zip (2026-11-21); Ubuntu 20.04 V2R4 (sunset release) from DISA's standalone STIG zip (2026-11-21); Amazon Linux 2023, OpenShift 4, SLES 15, Ubuntu 22.04, vSphere 8, Windows 11 and Server 2025 re-joined from the October 2026 compilation (2026-12-30)",
 "join": "stig_id -> CCI (from XCCDF <ident>) -> NIST SP 800-53 (from U_CCI_List.xml)",
 "generated": "2026-12-30",
-"rule_count": 6797,
+"rule_count": 6800,
 "note": "Regenerate with tools/stig_generators/parse_xccdf.py + gen_crosswalk.py (per platform) from the current SRG-STIG Library compilation.",
 "platforms": {
 "OL09": "Oracle Linux 9 Security Technical Implementation Guide V1R7 (30 Sep 2026)",
@@ -18,17 +18,17 @@
 "UBTU-20": "Canonical Ubuntu 20.04 LTS Security Technical Implementation Guide V2R4 (01 Oct 2025)",
 "RHEL-09": "Red Hat Enterprise Linux 9 Security Technical Implementation Guide V2R10 (30 Sep 2026)",
 "WN22": "Microsoft Windows Server 2022 Security Technical Implementation Guide V2R11 (30 Sep 2026)",
-"AZLX-23": "Amazon Linux 2023 Security Technical Implementation Guide V1R4 (01 Jul 2026)",
+"AZLX-23": "Amazon Linux 2023 Security Technical Implementation Guide V1R5 (30 Sep 2026)",
 "AS24-U1": "Apache Server 2.4 UNIX Server Security Technical Implementation Guide V3R3 (01 Jul 2026)",
 "CISC-ND": "Cisco IOS XE Router NDM Security Technical Implementation Guide V3R7 (01 Apr 2026)",
 "SQL6-D0": "MS SQL Server 2016 Instance Security Technical Implementation Guide V3R6 (05 Jan 2026)",
-"CNTR-OS": "Red Hat OpenShift Container Platform 4.x Security Technical Implementation Guide V2R6 (01 Jul 2026)",
+"CNTR-OS": "Red Hat OpenShift Container Platform 4.x Security Technical Implementation Guide V2R7 (30 Sep 2026)",
 "CD16-00": "Crunchy Data Postgres 16 Security Technical Implementation Guide V1R3 (01 Jul 2026)",
-"SLES-15": "SUSE Linux Enterprise Server 15 Security Technical Implementation Guide V2R8 (01 Jul 2026)",
-"UBTU-22": "Canonical Ubuntu 22.04 LTS Security Technical Implementation Guide V2R9 (01 Jul 2026)",
-"ESXI-80": "VMware vSphere 8.0 ESXi Security Technical Implementation Guide V2R4 (01 Jul 2026)",
-"WN11": "Microsoft Windows 11 Security Technical Implementation Guide V2R8 (01 Jul 2026)",
-"WN25": "Microsoft Windows Server 2025 Security Technical Implementation Guide V1R2 (01 Jul 2026)"
+"SLES-15": "SUSE Linux Enterprise Server 15 Security Technical Implementation Guide V2R9 (30 Sep 2026)",
+"UBTU-22": "Canonical Ubuntu 22.04 LTS Security Technical Implementation Guide V2R10 (30 Sep 2026)",
+"ESXI-80": "VMware vSphere 8.0 ESXi Security Technical Implementation Guide V2R5 (30 Sep 2026)",
+"WN11": "Microsoft Windows 11 Security Technical Implementation Guide V2R11 (30 Sep 2026)",
+"WN25": "Microsoft Windows Server 2025 Security Technical Implementation Guide V1R4 (30 Sep 2026)"
 },
 "cci_list": "2026-12-14",
 "benchmarks": {
@@ -2594,7 +2594,249 @@
 }
 },
 "cci_list_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/CCI_List.zip",
-"cci_list_sha256": "d8bc6f3f21c34bcf5b9505cc44b15bf2446a28d4ea4d29110d761cacce314dba"
+"cci_list_sha256": "d8bc6f3f21c34bcf5b9505cc44b15bf2446a28d4ea4d29110d761cacce314dba",
+"joined_from": {
+"stig_amazon_linux_2023": {
+"version": "V1R5",
+"release_date": "30 Sep 2026"
+},
+"stig_apache_2_4_unix": {
+"version": "V3R3",
+"release_date": "01 Jul 2026"
+},
+"stig_cisco_ios_xe_router": {
+"version": "V3R7",
+"release_date": "01 Apr 2026"
+},
+"stig_kubernetes": {
+"version": "V2R6",
+"release_date": "01 Apr 2026"
+},
+"stig_ms_sql_2016": {
+"version": "V3R6",
+"release_date": "05 Jan 2026"
+},
+"stig_openshift_4": {
+"version": "V2R7",
+"release_date": "30 Sep 2026"
+},
+"stig_oracle_database_19c": {
+"version": "V1R6",
+"release_date": "30 Sep 2026"
+},
+"stig_oracle_linux_8": {
+"version": "V2R10",
+"release_date": "30 Sep 2026"
+},
+"stig_oracle_linux_9": {
+"version": "V1R7",
+"release_date": "30 Sep 2026"
+},
+"stig_oracle_mysql_8": {
+"version": "V2R3",
+"release_date": "30 Sep 2026"
+},
+"stig_postgresql_16": {
+"version": "V1R3",
+"release_date": "01 Jul 2026"
+},
+"stig_rhel_10": {
+"version": "V1R3",
+"release_date": "30 Sep 2026"
+},
+"stig_rhel_8": {
+"version": "V2R9",
+"release_date": "30 Sep 2026"
+},
+"stig_rhel_9": {
+"version": "V2R10",
+"release_date": "30 Sep 2026"
+},
+"stig_rke2": {
+"version": "V2R7",
+"release_date": "01 Jul 2026"
+},
+"stig_sles_15": {
+"version": "V2R9",
+"release_date": "30 Sep 2026"
+},
+"stig_ubuntu_20_04": {
+"version": "V2R4",
+"release_date": "01 Oct 2025"
+},
+"stig_ubuntu_22_04": {
+"version": "V2R10",
+"release_date": "30 Sep 2026"
+},
+"stig_ubuntu_24_04": {
+"version": "V1R7",
+"release_date": "30 Sep 2026"
+},
+"stig_vmware_vsphere_8": {
+"version": "V2R5",
+"release_date": "30 Sep 2026"
+},
+"stig_windows_11": {
+"version": "V2R11",
+"release_date": "30 Sep 2026"
+},
+"stig_windows_server_2022": {
+"version": "V2R11",
+"release_date": "30 Sep 2026"
+},
+"stig_windows_server_2025": {
+"version": "V1R4",
+"release_date": "30 Sep 2026"
+},
+"stig_active_directory_domain": {
+"version": "V3R8",
+"release_date": "30 Sep 2026"
+},
+"stig_active_directory_forest": {
+"version": "V3R2",
+"release_date": "02 Jul 2025"
+},
+"stig_apache_tomcat_9": {
+"version": "V3R5",
+"release_date": "30 Sep 2026"
+},
+"stig_apple_macos_26": {
+"version": "V1R4",
+"release_date": "30 Sep 2026"
+},
+"stig_cisco_asa_firewall": {
+"version": "V2R1",
+"release_date": "24 Jul 2024"
+},
+"stig_cisco_asa_ips": {
+"version": "V2R1",
+"release_date": "24 Jul 2024"
+},
+"stig_cisco_asa_ndm": {
+"version": "V2R5",
+"release_date": "01 Jul 2026"
+},
+"stig_cisco_asa_vpn": {
+"version": "V2R2",
+"release_date": "24 Oct 2024"
+},
+"stig_cisco_nx_os_switch_l2s": {
+"version": "V3R4",
+"release_date": "01 Jul 2026"
+},
+"stig_cisco_nx_os_switch_ndm": {
+"version": "V3R6",
+"release_date": "05 Jan 2026"
+},
+"stig_cisco_nx_os_switch_rtr": {
+"version": "V3R4",
+"release_date": "01 Apr 2026"
+},
+"stig_almalinux_9": {
+"version": "V1R8",
+"release_date": "30 Sep 2026"
+},
+"stig_f5_big_ip_tmos_alg": {
+"version": "V1R4",
+"release_date": "30 Sep 2026"
+},
+"stig_f5_big_ip_tmos_dns": {
+"version": "V1R2",
+"release_date": "30 Sep 2026"
+},
+"stig_f5_big_ip_tmos_fw": {
+"version": "V1R2",
+"release_date": "30 Sep 2026"
+},
+"stig_f5_big_ip_tmos_ndm": {
+"version": "V1R3",
+"release_date": "30 Sep 2026"
+},
+"stig_f5_big_ip_tmos_vpn": {
+"version": "V1R2",
+"release_date": "30 Sep 2026"
+},
+"stig_google_chrome": {
+"version": "V2R11",
+"release_date": "02 Jul 2025"
+},
+"stig_jboss_eap_6_3": {
+"version": "V2R6",
+"release_date": "02 Apr 2025"
+},
+"stig_juniper_ex_switches_l2s": {
+"version": "V2R5",
+"release_date": "01 Jul 2026"
+},
+"stig_juniper_ex_switches_ndm": {
+"version": "V2R5",
+"release_date": "01 Jul 2026"
+},
+"stig_juniper_ex_switches_rtr": {
+"version": "V2R1",
+"release_date": "24 Jul 2024"
+},
+"stig_juniper_router_ndm": {
+"version": "V3R2",
+"release_date": "30 Jan 2025"
+},
+"stig_juniper_router_rtr": {
+"version": "V3R2",
+"release_date": "30 Jan 2025"
+},
+"stig_juniper_srx_sg_alg": {
+"version": "V3R3",
+"release_date": "30 Jan 2025"
+},
+"stig_juniper_srx_sg_idps": {
+"version": "V2R1",
+"release_date": "24 Jul 2024"
+},
+"stig_juniper_srx_sg_ndm": {
+"version": "V3R3",
+"release_date": "30 Jan 2025"
+},
+"stig_juniper_srx_sg_vpn": {
+"version": "V3R2",
+"release_date": "30 Jan 2025"
+},
+"stig_mariadb_enterprise_10": {
+"version": "V2R6",
+"release_date": "30 Sep 2026"
+},
+"stig_mongodb_enterprise_7": {
+"version": "V1R2",
+"release_date": "01 Jul 2026"
+},
+"stig_microsoft_edge": {
+"version": "V2R5",
+"release_date": "01 Apr 2026"
+},
+"stig_iis_10_server": {
+"version": "V3R8",
+"release_date": "30 Sep 2026"
+},
+"stig_iis_10_site": {
+"version": "V2R17",
+"release_date": "30 Sep 2026"
+},
+"stig_office_365_proplus": {
+"version": "V3R5",
+"release_date": "01 Apr 2026"
+},
+"stig_windows_server_dns": {
+"version": "V2R6",
+"release_date": "30 Sep 2026"
+},
+"stig_ansible_automation_controller_as": {
+"version": "V2R4",
+"release_date": "30 Sep 2026"
+},
+"stig_ansible_automation_controller_ws": {
+"version": "V2R4",
+"release_date": "30 Sep 2026"
+}
+}
 },
 "map": {
 "AS24-U1-000010": [
@@ -3201,9 +3443,6 @@
 ],
 "AZLX-23-002260": [
 "AU-3"
-],
-"AZLX-23-002265": [
-"SI-11"
 ],
 "AZLX-23-002270": [
 "SI-11"
@@ -7574,12 +7813,6 @@
 "SLES-15-020210": [
 "IA-5"
 ],
-"SLES-15-020220": [
-"IA-5"
-],
-"SLES-15-020230": [
-"IA-5"
-],
 "SLES-15-020260": [
 "IA-5"
 ],
@@ -8907,8 +9140,7 @@
 "SC-4"
 ],
 "WN11-00-000065": [
-"AC-2",
-"AU-12"
+"AC-2"
 ],
 "WN11-00-000070": [
 "AC-3"
@@ -9455,9 +9687,6 @@
 ],
 "WN11-SO-000075": [
 "AC-7",
-"AC-8"
-],
-"WN11-SO-000080": [
 "AC-8"
 ],
 "WN11-SO-000085": [
@@ -11128,9 +11357,6 @@
 "WN25-DC-000400": [
 "AC-3"
 ],
-"WN25-DC-000405": [
-"AC-3"
-],
 "WN25-DC-000406": [
 "AC-3"
 ],
@@ -11272,9 +11498,6 @@
 "AC-11"
 ],
 "WN25-SO-000130": [
-"AC-8"
-],
-"WN25-SO-000140": [
 "AC-8"
 ],
 "WN25-SO-000150": [
@@ -24477,6 +24700,33 @@
 ],
 "APWS-AT-000950": [
 "CM-6"
+],
+"AZLX-23-001260": [
+"AC-17"
+],
+"SLES-15-030505": [
+"AU-3"
+],
+"SLES-15-010290": [
+"SI-6"
+],
+"UBTU-22-654126": [
+"AU-12"
+],
+"UBTU-22-654240": [
+"AU-9"
+],
+"UBTU-22-412040": [
+"SI-6"
+],
+"WN11-00-000400": [
+"CM-7"
+],
+"WN11-CC-000366": [
+"CM-7"
+],
+"WN25-00-000480": [
+"SA-22"
 ]
 },
 "overrides": {
