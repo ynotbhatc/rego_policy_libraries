@@ -67,9 +67,10 @@ Three things differ from RHEL 9.
 - **The server role must be known.** It comes from `system_info.domain_role` or `cis_profile.role`. A check for domain
   controllers or member servers has no answer without it, or when the two disagree. A standalone server is judged as a
   member server, except in AC-17.11: `domain_role` `standalone` says there are no domain groups to refuse.
-- **Some facts are new.** The CIS module's `collector_manifest.json` lists what one collection must read for the STIG, CIS
-  and golden modules together: also the installed features, two more audit subcategories, and the values only the STIG
-  reads. The LDAP idle limit is `directory_service.max_conn_idle_time`. What was not collected is reported as missing.
+- **Some facts are new.** The CIS module's `collector_manifest.json` lists the registry values, audit
+  subcategories, `secedit` keys, user rights and features for the STIG, CIS and golden modules together. Two facts of the
+  golden checks are only described in its `contract`: `system_info.domain_role` and the LDAP idle limit,
+  `directory_service.max_conn_idle_time`. What was not collected is reported as missing.
 - **Both CIS levels are checked.** `cis_profile.level` does not narrow the golden benchmark. Seven functions a server's role
   may need, such as the print spooler and IPv6, are names in the parameter `unused_functions`: take out what the host is for.
 

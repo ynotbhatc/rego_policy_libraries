@@ -22,7 +22,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   applies to every server. 13 new checks. 95 STIG rules are cited (33 before). See `docs/GOLDEN_BENCHMARK.md` v1.2.
 - **Golden benchmark, contract:** a row can name a `feature` or a `fact`; `collected_by` is gone, and the six values it marked fail when
   they are not set.
-- **Collector:** the Windows Server 2022 `collector_manifest.json` lists what the STIG and golden modules read as well.
+- **Collector:** the Windows Server 2022 `collector_manifest.json` also lists the registry values, audit subcategories, `secedit` keys, user
+  rights and features that the STIG and golden modules read. Its `contract` describes the facts that no list names, which a collector
+  must add itself: `system_info`, `device_guard`, `tpm`, `volumes`, `firmware`, `accounts`, `directory_service` and `krbtgt`.
 - **Spine:** WN22-DC-000405 and WN22-SO-000140, which V2R11 no longer holds, are gone (6,801 rules).
 
 ### Added — the golden benchmark for Windows Server 2022 (`golden/windows_server_2022/`)
