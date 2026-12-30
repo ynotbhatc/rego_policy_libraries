@@ -3763,7 +3763,7 @@
    }
   },
   "registry_users": {
-   "description": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive; other HKU keys are ignored",
+   "description": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive, {} for a key that was looked up and holds none of its listed values; other HKU keys are ignored",
    "type": "object",
    "additionalProperties": {
     "description": "One loaded user profile hive, keyed by the user's SID.",
