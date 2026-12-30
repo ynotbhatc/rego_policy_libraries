@@ -66,6 +66,9 @@ PLATFORMS = {
     "windows_server_2025": ("windows_server_2025", "Windows Server 2025"),
 }
 
+# platforms whose rules without a registry value are generated too (windows_policy_rules.py): every rule has a check
+POLICY_PLATFORMS = {"windows_server_2022"}
+
 SEV = {"high": "CAT I", "medium": "CAT II", "low": "CAT III"}   # DISA XCCDF severity -> STIG category
 
 HIVE_ALIAS = {"HKEY_LOCAL_MACHINE": "HKLM", "HKEY_CURRENT_USER": "HKCU", "HKEY_USERS": "HKU"}
@@ -363,7 +366,7 @@ def na_clauses(check):
     return [(label, conds) for rx, label, conds in NA_CLAUSES if re.search(rx, check, re.IGNORECASE)]
 
 
-def check_text_tests(pkg, derived, absent_ids):
+def check_text_tests(pkg, derived, absent_ids, strict=False):
     """tests/test_stig_<platform>_check_text.rego: the rules written from more of the check text than its
     registry block, and the absent-allowed rules, each against values that must and must not pass."""
     q = lambda v: json.dumps(v)
@@ -503,10 +506,14 @@ def check_text_tests(pkg, derived, absent_ids):
         t += ["]", "",
               "test_an_absent_value_is_not_a_finding if {",
               "\tevery a in absent_allowed {",
-              "\t\t# the key is there without the value, or the key itself does not exist",
-              "\t\tnot a[0] in open_rules(_without_value(a[1], a[2]))",
+              *(["\t\t# the key is there without the value, or with none of its values",
+                 "\t\tnot a[0] in open_rules(_without_value(a[1], a[2]))",
+                 "\t\tnot a[0] in open_rules(_with_key(a[1], {}))", "\t}", "}", "",
+                 "test_a_key_that_is_not_in_the_facts_is_a_finding if {", "\tevery a in absent_allowed {"] if strict else
+                ["\t\t# the key is there without the value, or the key itself does not exist",
+                 "\t\tnot a[0] in open_rules(_without_value(a[1], a[2]))"]),
               "\t\tfacts := object.union(_other_facts, {\"registry\": object.remove(green_fixture.registry, {a[1]})})",
-              "\t\tnot a[0] in open_rules(facts)",
+              "\t\t" + ("" if strict else "not ") + "a[0] in open_rules(facts)",
               "\t}", "}", "",
               "test_a_key_that_was_not_read_is_a_finding if {",
               "\tevery a in absent_allowed {",
@@ -556,6 +563,8 @@ def fixture_literal(fixture):
     one line, a key holding several over several lines (opa fmt keeps both)."""
     def obj(d, depth):
         tab = "\t" * depth
+        if not isinstance(d, dict):
+            return json.dumps(d)
         if len(d) == 1:
             (k, v), = d.items()
             return "{" + f"{json.dumps(k)}: {json.dumps(v)}" + "}"
@@ -683,7 +692,18 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
                 if dd.get("allow_absent"):
                     absent_ok = (ref, f'input.registry["{key}"]')
                     absent_ids.append((r["stig_id"], mod, dd["key"], dd["name"], _fixture_value(dd)))
-            if absent_ok:
+            strict = cat_key in POLICY_PLATFORMS
+            hkcu = strict and absent_ok and d[0]["key"].startswith("HKCU")
+            if hkcu:
+                notes = ["# Check text: the check is made for each interactive user profile, and an absent value is not a finding.",
+                         "# The profiles are read from input.registry_users (every loaded S-1-5-21 hive must comply), or from the",
+                         "# one HKCU hive in input.registry when that is sent. Absent counts only when the key itself is in the",
+                         "# facts: a key that is not there was not read."]
+            elif absent_ok and strict:
+                notes += ["# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,",
+                          "# an object without the value ({} when it holds none of the values asked for). A key that is not there",
+                          "# was not read, and any other value is open."]
+            elif absent_ok:
                 notes += ["# Check text: an absent value is not a finding. Absent counts only when registry facts were",
                           "# collected and the key is either not there or an object without the value; a key sent as",
                           "# null or as anything but an object was not read, and any other value is open."]
@@ -695,7 +715,22 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
             lines.extend(body)
             lines.append("}")
             lines.extend(extra)
-            if absent_ok:
+            if absent_ok and strict:
+                val = absent_ok[0].rsplit("[", 1)[1][:-1]
+                lines += ["", ident + " if {", f"\tis_object({absent_ok[1]})", f"\tnot _{ident[2:]}_value_set", "}", "",
+                          f"_{ident[2:]}_value_set if {{", f"\t_ := {absent_ok[0]}", "}"]
+                if hkcu:
+                    want = d[0]["nums"][0]
+                    lines += ["", ident + " if {", f"\tnot {absent_ok[1]}", f"\tcount(_{ident[2:]}_profiles) > 0",
+                              f"\tevery key in _{ident[2:]}_profiles {{ _{ident[2:]}_profile_met(key) }}", "}", "",
+                              "# {SID: what the profile holds at the key}; null when the key was not read, or is there twice",
+                              f"_{ident[2:]}_profiles[sid] := key if {{", "\tsome sid, hive in input.registry_users",
+                              "\tregex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)",
+                              f"\tkeys := [k | some path, k in hive; lower(path) == {json.dumps(d[0]['key'][5:].lower())}]",
+                              "\tkey := array.concat([k | some k in keys; count(keys) == 1], [null])[0]", "}", "",
+                              f"_{ident[2:]}_profile_met(key) if key[{val}] == {want}", "",
+                              f"_{ident[2:]}_profile_met(key) if {{", "\tis_object(key)", f"\tnot {val} in object.keys(key)", "}"]
+            elif absent_ok:
                 lines += ["", ident + " if {", "\tis_object(input.registry)", "\tcount(input.registry) > 0",
                           f"\tnot _{ident[2:]}_key_unreadable",
                           f"\tnot _{ident[2:]}_value_set", "}", "",
@@ -752,8 +787,21 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
         lines.append('compliant if count([f | some f in findings; f.status == "Open"]) == 0')
         written.append(write_module(os.path.join(outdir, f"{mod}.rego"), lines))
 
+    # the rules that name no registry value
+    policy, by_kind = [], {}
+    if cat_key in POLICY_PLATFORMS:
+        have = {r["stig_id"] for r, _ in derived}
+        policy, by_kind, policy_facts, paths = windows_policy_rules.emit(
+            cat, [r for r in cat["rules"] if r["stig_id"] not in have], pkg, outdir, bench, release,
+            lambda title: metadata(title, cat_key), write_module)
+        written += paths
+        for k, v in policy_facts.items():
+            fixture[k] = {**fixture.get(k, {}), **v} if isinstance(v, dict) else v
+    n_review = len(by_kind.get("reviews", {}))
+    n_policy = sum(len(v) for v in by_kind.values()) - n_review
+
     # orchestrator
-    all_mods = existing_modules + module_names
+    all_mods = existing_modules + module_names + policy
     o = metadata(f"DISA STIG — {bench} — Master Aggregator", cat_key)
     o += [f"package stig.{pkg}", "",
           f"# DISA STIG — {bench} — Master Aggregator",
@@ -761,7 +809,9 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
           f"# Coverage: {len(derived)} auto-derived registry rules across "
           f"{len(module_names)} generated modules"
           + (f" + hand-written modules: {', '.join(existing_modules)}" if existing_modules else "")
-          + f"; {skipped} rules of {len(cat['rules'])} not yet implemented (non-registry or complex).",
+          + ("." if policy else f"; {skipped} rules of {len(cat['rules'])} not yet implemented (non-registry or complex)."),
+          *([f"# {n_policy} more are decided from collected facts, and {n_review} by an attested review (reviews.rego gives the reason",
+             f"# for each): {len(derived) + n_policy + n_review} of the {len(cat['rules'])} rules of the release."] if policy else []),
           f"# Rule IDs verified against the {LIBRARY} SRG-STIG library on {VERIFIED}.",
           "", "import rego.v1", ""]
     for mname in all_mods:
@@ -816,8 +866,7 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
           '\t"standard_total": standard_total,',
           '\t"compliant": whole_standard_compliant,',
           "}", "",
-          f"# {ver} holds {len(cat['rules'])} rules ({sum(1 for r in cat['rules'] if r['severity'] == 'high')} CAT I); "
-          "the rules no module implements are not assessed",
+          f"# {ver} holds {len(cat['rules'])} rules ({sum(1 for r in cat['rules'] if r['severity'] == 'high')} CAT I); " + ("every one has a check" if policy else "the rules no module implements are not assessed"),
           f"standard_total := {len(cat['rules'])}", "",
           "# true only when every rule of the release is assessed and none is open: a pass on the registry subset is",
           "# not a STIG pass (partial coverage is reported through assessed_controls and standard_total)",
@@ -865,7 +914,7 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
           "}"]
     written.append(write_module(os.path.join(outdir, "tests", f"test_stig_{cat_key}.rego"), t))
     written.append(write_module(os.path.join(outdir, "tests", f"test_stig_{cat_key}_check_text.rego"),
-                                check_text_tests(pkg, derived, absent_ids)))
+                                check_text_tests(pkg, derived, absent_ids, cat_key in POLICY_PLATFORMS)))
     written.append(write_alias(outdir, cat_key, pkg, bench))
     opa_fmt(written)
     guard_evidence(outdir)
@@ -873,6 +922,7 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
           f"modules: {module_names}; fixture keys: {len(fixture_reg)}")
 
 
+import windows_policy_rules  # noqa: E402
 from evidence_guard import guard as guard_evidence  # noqa: E402
 from gen_k8s import ALIAS_TMPL
 

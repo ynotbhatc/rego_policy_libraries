@@ -151,10 +151,16 @@ absent_allowed := [
 
 test_an_absent_value_is_not_a_finding if {
 	every a in absent_allowed {
-		# the key is there without the value, or the key itself does not exist
+		# the key is there without the value, or with none of its values
 		not a[0] in open_rules(_without_value(a[1], a[2]))
+		not a[0] in open_rules(_with_key(a[1], {}))
+	}
+}
+
+test_a_key_that_is_not_in_the_facts_is_a_finding if {
+	every a in absent_allowed {
 		facts := object.union(_other_facts, {"registry": object.remove(green_fixture.registry, {a[1]})})
-		not a[0] in open_rules(facts)
+		a[0] in open_rules(facts)
 	}
 }
 

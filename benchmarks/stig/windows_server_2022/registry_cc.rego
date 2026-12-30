@@ -268,23 +268,16 @@ status_r_wn22_cc_000110 := "Open" if {
 # WN22-CC-000130 | V-254344 | CAT II
 default r_wn22_cc_000130 := false
 
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
+# an object without the value ({} when it holds none of the values asked for). A key that is not there
+# was not read, and any other value is open.
 r_wn22_cc_000130 if {
 	input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch"].DriverLoadPolicy in {1, 3, 8}
 }
 
 r_wn22_cc_000130 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_cc_000130_key_unreadable
+	is_object(input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch"])
 	not _wn22_cc_000130_value_set
-}
-
-_wn22_cc_000130_key_unreadable if {
-	key := input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Policies\\EarlyLaunch"]
-	not is_object(key)
 }
 
 _wn22_cc_000130_value_set if {
@@ -700,23 +693,16 @@ status_r_wn22_cc_000300 := "Open" if {
 # WN22-CC-000310 | V-254362 | CAT II
 default r_wn22_cc_000310 := false
 
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
+# an object without the value ({} when it holds none of the values asked for). A key that is not there
+# was not read, and any other value is open.
 r_wn22_cc_000310 if {
 	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"].NoDataExecutionPrevention == 0
 }
 
 r_wn22_cc_000310 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_cc_000310_key_unreadable
+	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"])
 	not _wn22_cc_000310_value_set
-}
-
-_wn22_cc_000310_key_unreadable if {
-	key := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"]
-	not is_object(key)
 }
 
 _wn22_cc_000310_value_set if {
@@ -737,23 +723,16 @@ status_r_wn22_cc_000310 := "Open" if not r_wn22_cc_000310
 # WN22-CC-000320 | V-254363 | CAT III
 default r_wn22_cc_000320 := false
 
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
+# an object without the value ({} when it holds none of the values asked for). A key that is not there
+# was not read, and any other value is open.
 r_wn22_cc_000320 if {
 	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"].NoHeapTerminationOnCorruption == 0
 }
 
 r_wn22_cc_000320 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_cc_000320_key_unreadable
+	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"])
 	not _wn22_cc_000320_value_set
-}
-
-_wn22_cc_000320_key_unreadable if {
-	key := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"]
-	not is_object(key)
 }
 
 _wn22_cc_000320_value_set if {
@@ -774,23 +753,16 @@ status_r_wn22_cc_000320 := "Open" if not r_wn22_cc_000320
 # WN22-CC-000330 | V-254364 | CAT II
 default r_wn22_cc_000330 := false
 
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
+# an object without the value ({} when it holds none of the values asked for). A key that is not there
+# was not read, and any other value is open.
 r_wn22_cc_000330 if {
 	input.registry["HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"].PreXPSP2ShellProtocolBehavior == 0
 }
 
 r_wn22_cc_000330 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_cc_000330_key_unreadable
+	is_object(input.registry["HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"])
 	not _wn22_cc_000330_value_set
-}
-
-_wn22_cc_000330_key_unreadable if {
-	key := input.registry["HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"]
-	not is_object(key)
 }
 
 _wn22_cc_000330_value_set if {
@@ -919,23 +891,16 @@ status_r_wn22_cc_000390 := "Open" if not r_wn22_cc_000390
 # WN22-CC-000400 | V-254371 | CAT II
 default r_wn22_cc_000400 := false
 
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
+# an object without the value ({} when it holds none of the values asked for). A key that is not there
+# was not read, and any other value is open.
 r_wn22_cc_000400 if {
 	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds"].AllowBasicAuthInClear == 0
 }
 
 r_wn22_cc_000400 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_cc_000400_key_unreadable
+	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds"])
 	not _wn22_cc_000400_value_set
-}
-
-_wn22_cc_000400_key_unreadable if {
-	key := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds"]
-	not is_object(key)
 }
 
 _wn22_cc_000400_value_set if {
@@ -1010,23 +975,16 @@ status_r_wn22_cc_000430 := "Open" if not r_wn22_cc_000430
 # WN22-CC-000440 | V-254375 | CAT II
 default r_wn22_cc_000440 := false
 
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: an absent value is not a finding. Absent counts only when the key itself is in the facts,
+# an object without the value ({} when it holds none of the values asked for). A key that is not there
+# was not read, and any other value is open.
 r_wn22_cc_000440 if {
 	input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer"].SafeForScripting == 0
 }
 
 r_wn22_cc_000440 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_cc_000440_key_unreadable
+	is_object(input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer"])
 	not _wn22_cc_000440_value_set
-}
-
-_wn22_cc_000440_key_unreadable if {
-	key := input.registry["HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer"]
-	not is_object(key)
 }
 
 _wn22_cc_000440_value_set if {

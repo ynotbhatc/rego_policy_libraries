@@ -21,22 +21,42 @@ package stig.windows_server_2022
 
 # DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide — Master Aggregator
 # V2R11 | Release: 11 Benchmark Date: 30 Sep 2026
-# Coverage: 103 auto-derived registry rules across 3 generated modules; 174 rules of 277 not yet implemented (non-registry or complex).
+# Coverage: 103 auto-derived registry rules across 3 generated modules.
+# 113 more are decided from collected facts, and 61 by an attested review (reviews.rego gives the reason
+# for each): 277 of the 277 rules of the release.
 # Rule IDs verified against the October 2026 SRG-STIG library on 2026-11-10.
 
 import rego.v1
 
+import data.stig.windows_server_2022.account_policy
+import data.stig.windows_server_2022.audit_policy
 import data.stig.windows_server_2022.registry_cc
 import data.stig.windows_server_2022.registry_other
 import data.stig.windows_server_2022.registry_so
+import data.stig.windows_server_2022.reviews
+import data.stig.windows_server_2022.system_state
+import data.stig.windows_server_2022.user_rights
+import data.stig.windows_server_2022.windows_features
 
 _f_0 := registry_cc.findings
 _f_1 := registry_other.findings
 _f_2 := registry_so.findings
+_f_3 := account_policy.findings
+_f_4 := audit_policy.findings
+_f_5 := user_rights.findings
+_f_6 := windows_features.findings
+_f_7 := system_state.findings
+_f_8 := reviews.findings
 
 _acc_1 := array.concat(_f_0, _f_1)
 _acc_2 := array.concat(_acc_1, _f_2)
-all_findings := _acc_2
+_acc_3 := array.concat(_acc_2, _f_3)
+_acc_4 := array.concat(_acc_3, _f_4)
+_acc_5 := array.concat(_acc_4, _f_5)
+_acc_6 := array.concat(_acc_5, _f_6)
+_acc_7 := array.concat(_acc_6, _f_7)
+_acc_8 := array.concat(_acc_7, _f_8)
+all_findings := _acc_8
 
 open_findings := [f | some f in all_findings; f.status == "Open"]
 cat_i_open := [f | some f in open_findings; f.severity == "CAT I"]
@@ -87,7 +107,7 @@ compliance_report := {
 	"compliant": whole_standard_compliant,
 }
 
-# V2R11 holds 277 rules (31 CAT I); the rules no module implements are not assessed
+# V2R11 holds 277 rules (31 CAT I); every one has a check
 standard_total := 277
 
 # true only when every rule of the release is assessed and none is open: a pass on the registry subset is

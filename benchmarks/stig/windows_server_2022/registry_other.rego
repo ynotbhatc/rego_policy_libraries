@@ -390,29 +390,42 @@ status_r_wn22_ms_000140 := "Open" if {
 # WN22-UC-000010 | V-254490 | CAT II
 default r_wn22_uc_000010 := false
 
-# Check text: the check is made for each interactive user profile. This rule reads the one
-# HKCU hive the collector sends.
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: the check is made for each interactive user profile, and an absent value is not a finding.
+# The profiles are read from input.registry_users (every loaded S-1-5-21 hive must comply), or from the
+# one HKCU hive in input.registry when that is sent. Absent counts only when the key itself is in the
+# facts: a key that is not there was not read.
 r_wn22_uc_000010 if {
 	input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"].SaveZoneInformation == 2
 }
 
 r_wn22_uc_000010 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_uc_000010_key_unreadable
+	is_object(input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"])
 	not _wn22_uc_000010_value_set
-}
-
-_wn22_uc_000010_key_unreadable if {
-	key := input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"]
-	not is_object(key)
 }
 
 _wn22_uc_000010_value_set if {
 	_ := input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"].SaveZoneInformation
+}
+
+r_wn22_uc_000010 if {
+	not input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"]
+	count(_wn22_uc_000010_profiles) > 0
+	every key in _wn22_uc_000010_profiles { _wn22_uc_000010_profile_met(key) }
+}
+
+# {SID: what the profile holds at the key}; null when the key was not read, or is there twice
+_wn22_uc_000010_profiles[sid] := key if {
+	some sid, hive in input.registry_users
+	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+	keys := [k | some path, k in hive; lower(path) == "software\\microsoft\\windows\\currentversion\\policies\\attachments"]
+	key := array.concat([k | some k in keys; count(keys) == 1], [null])[0]
+}
+
+_wn22_uc_000010_profile_met(key) if key.SaveZoneInformation == 2
+
+_wn22_uc_000010_profile_met(key) if {
+	is_object(key)
+	not "SaveZoneInformation" in object.keys(key)
 }
 
 finding_r_wn22_uc_000010 := {

@@ -127,12 +127,15 @@ test_na_without_system_info_nothing_is_not_applicable if {
 	count([f | some f in fs; f.status == "Not_Applicable"]) == 0
 }
 
-# decision 1: the registry subset passing is not a STIG pass
-test_na_subset_pass_is_not_compliant if {
+# every rule of the release has a check, so a host with nothing open is compliant; one open rule outside the registry is enough
+test_na_whole_standard_is_assessed if {
 	r := data.stig.windows_server_2022.main.compliance_report with input as data.stig.windows_server_2022_test.green_fixture
-	r.failed_controls == 0
-	r.assessed_controls < r.standard_total
-	r.compliant == false
+	r.assessed_controls == r.standard_total
+	r.compliant == true
+	one := json.remove(data.stig.windows_server_2022_test.green_fixture, ["/attest/wn22_00_000010_met"])
+	s := data.stig.windows_server_2022.main.compliance_report with input as one
+	s.compliant == false
+	{f.stig_id | some f in s.open_findings} == {"WN22-00-000010"}
 }
 
 # 2026-12-25 security review: Not_Applicable only for a classified level on the allowlist
