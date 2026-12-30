@@ -833,7 +833,7 @@ status_r_wn16_cc_000420 := "Open" if not r_wn16_cc_000420
 default r_wn16_cc_000421 := false
 
 # Check text: a HKEY_CURRENT_USER value, so one per interactive user profile; an absent value is a finding.
-# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in
+# Every loaded profile in input.registry_users must comply, and so must the one HKCU hive in
 # input.registry when that is sent; at least one of them must be there. Windows ignores letter case in both
 # names, so every spelling in the facts is looked at.
 r_wn16_cc_000421 if {
@@ -854,10 +854,11 @@ _wn16_cc_000421_hkcu := {keys |
 	count(keys) > 0
 }
 
-# {SID: the key as the profile holds it}, an empty list when the key was not read
+# {SID: the key as the profile holds it}, an empty list when the key was not read. Every hive is a profile but
+# the default one, the service accounts (S-1-5-18, -19, -20, -80-..., -82-...) and the _Classes hives
 _wn16_cc_000421_profiles[sid] := [k | some path, k in hive; lower(path) == "software\\microsoft\\windows\\currentversion\\policies\\explorer"] if {
 	some sid, hive in input.registry_users
-	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+	regex.match(`^(\.default|s-1-5-(18|19|20)|s-1-5-(80|82)-.*|.*_classes)$`, lower(sid)) == false
 }
 
 _wn16_cc_000421_met(keys) if {

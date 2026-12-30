@@ -232,6 +232,12 @@ _user_a := "S-1-5-21-1000000001-1000000002-1000000003-1001"
 
 _user_b := "S-1-5-21-1000000001-1000000002-1000000003-1002"
 
+# a Microsoft Entra ID account, and an account whose SID has a form nobody listed
+_other_users := {"S-1-12-1-1000000001-1000000002-1000000003-1000000004", "S-1-99-1-1001"}
+
+# hives below HKEY_USERS that belong to no user
+_not_users := {".DEFAULT", "S-1-5-18", "S-1-5-19", "S-1-5-20", "S-1-5-80-1-2-3-4-5", "S-1-5-82-1-2-3-4-5", concat("", [_user_a, "_Classes"]), "S-1-12-1-1-2-3-4_Classes"}
+
 # a profile that complies with every rule
 _good_profile := {key: values |
 	some key in {u[1] | some u in user_rules}
@@ -287,13 +293,24 @@ test_a_wrong_value_in_the_hkcu_hive_is_a_finding_beside_good_profiles if {
 	}
 }
 
+test_a_profile_of_any_kind_of_account_is_checked if {
+	every u in user_rules {
+		every sid in _other_users {
+			bad := _profile(u[1], {u[2]: 9999})
+			u[0] in open_rules(_with_users(_no_hkcu, {_user_a: _good_profile, sid: bad}))
+			u[0] in open_rules(_with_users(green_fixture, {sid: bad}))
+			not u[0] in open_rules(_with_users(_no_hkcu, {sid: _good_profile}))
+		}
+	}
+}
+
 # service accounts and the default profile are not interactive users, and no profile at all is no evidence
 test_only_the_profiles_of_accounts_count if {
 	every u in user_rules {
-		every users in [{}, {"S-1-5-18": _good_profile}, {".DEFAULT": _good_profile}, null, [], "S-1-5-21-1"] {
+		every users in [{}, {sid: _good_profile | some sid in _not_users}, null, [], [_good_profile], "S-1-5-21-1"] {
 			u[0] in open_rules(_with_users(_no_hkcu, users))
 		}
 		u[0] in open_rules(_no_hkcu)
-		not u[0] in open_rules(_with_users(_no_hkcu, {"S-1-5-18": {}, _user_a: _good_profile}))
+		not u[0] in open_rules(_with_users(_no_hkcu, object.union({sid: {} | some sid in _not_users}, {_user_a: _good_profile})))
 	}
 }

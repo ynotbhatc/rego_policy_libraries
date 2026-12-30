@@ -556,6 +556,10 @@ def user_profile_tests(user):
     return t + ["]", "",
                 '_user_a := "S-1-5-21-1000000001-1000000002-1000000003-1001"', "",
                 '_user_b := "S-1-5-21-1000000001-1000000002-1000000003-1002"', "",
+                "# a Microsoft Entra ID account, and an account whose SID has a form nobody listed",
+                '_other_users := {"S-1-12-1-1000000001-1000000002-1000000003-1000000004", "S-1-99-1-1001"}', "",
+                "# hives below HKEY_USERS that belong to no user",
+                '_not_users := {".DEFAULT", "S-1-5-18", "S-1-5-19", "S-1-5-20", "S-1-5-80-1-2-3-4-5", "S-1-5-82-1-2-3-4-5", concat("", [_user_a, "_Classes"]), "S-1-12-1-1-2-3-4_Classes"}', "",
                 "# a profile that complies with every rule",
                 "_good_profile := {key: values |",
                 "\tsome key in {u[1] | some u in user_rules}",
@@ -590,13 +594,20 @@ def user_profile_tests(user):
                 "\tevery u in user_rules {",
                 '\t\tfacts := _with_value(concat("\\\\", ["HKCU", u[1]]), u[2], 9999)',
                 "\t\tu[0] in open_rules(_with_users(facts, {_user_a: _good_profile}))", "\t}", "}", "",
+                "test_a_profile_of_any_kind_of_account_is_checked if {",
+                "\tevery u in user_rules {", "\t\tevery sid in _other_users {",
+                "\t\t\tbad := _profile(u[1], {u[2]: 9999})",
+                "\t\t\tu[0] in open_rules(_with_users(_no_hkcu, {_user_a: _good_profile, sid: bad}))",
+                "\t\t\tu[0] in open_rules(_with_users(green_fixture, {sid: bad}))",
+                "\t\t\tnot u[0] in open_rules(_with_users(_no_hkcu, {sid: _good_profile}))",
+                "\t\t}", "\t}", "}", "",
                 "# service accounts and the default profile are not interactive users, and no profile at all is no evidence",
                 "test_only_the_profiles_of_accounts_count if {",
                 "\tevery u in user_rules {",
-                "\t\tevery users in [{}, {\"S-1-5-18\": _good_profile}, {\".DEFAULT\": _good_profile}, null, [], \"S-1-5-21-1\"] {",
+                "\t\tevery users in [{}, {sid: _good_profile | some sid in _not_users}, null, [], [_good_profile], \"S-1-5-21-1\"] {",
                 "\t\t\tu[0] in open_rules(_with_users(_no_hkcu, users))", "\t\t}",
                 "\t\tu[0] in open_rules(_no_hkcu)",
-                "\t\tnot u[0] in open_rules(_with_users(_no_hkcu, {\"S-1-5-18\": {}, _user_a: _good_profile}))",
+                "\t\tnot u[0] in open_rules(_with_users(_no_hkcu, object.union({sid: {} | some sid in _not_users}, {_user_a: _good_profile})))",
                 "\t}", "}", ""]
 
 
@@ -642,6 +653,13 @@ def fixture_literal(fixture):
     return "{\n\t\"registry\": " + reg + ",\n" + rest + "}"
 
 
+# A hive below HKEY_USERS that is not known to be something else is a user profile, so an account whose SID has a form not
+# listed here (Microsoft Entra ID: S-1-12-1-...) is checked and not skipped. Not user profiles: .DEFAULT, the service
+# accounts S-1-5-18/19/20, the virtual accounts of services (S-1-5-80-...) and IIS application pools (S-1-5-82-...), and the
+# _Classes hive of each user. The CIS template (windows_lib.rego.tmpl) and the golden block hold the same line.
+USER_HIVE = r"regex.match(`^(\.default|s-1-5-(18|19|20)|s-1-5-(80|82)-.*|.*_classes)$`, lower(sid)) == false"
+
+
 def strict_rule(ident, dds, hkcu, absent_ok):
     """The body of a rule whose value may be absent, or that is checked for each user profile. Key and value names are
     matched without regard to case, as Windows does, and every match must comply. With absent_ok a value is absent only
@@ -658,9 +676,10 @@ def strict_rule(ident, dds, hkcu, absent_ok):
                 f"_{n}_profiles_unreadable if {{", "\tusers := input.registry_users", "\tnot is_object(users)", "}", "",
                 "# the one HKCU hive, when it is sent",
                 f"_{n}_hkcu := {{keys |", f"\tkeys := [k | some path, k in input.registry; lower(path) == {key}]", "\tcount(keys) > 0", "}", "",
-                "# {SID: the key as the profile holds it}, an empty list when the key was not read",
+                "# {SID: the key as the profile holds it}, an empty list when the key was not read. Every hive is a profile but",
+                "# the default one, the service accounts (S-1-5-18, -19, -20, -80-..., -82-...) and the _Classes hives",
                 f"_{n}_profiles[sid] := [k | some path, k in hive; lower(path) == {user}] if {{", "\tsome sid, hive in input.registry_users",
-                "\tregex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)", "}", ""]
+                f"\t{USER_HIVE}", "}", ""]
     else:
         out += [f"{ident} if _{n}_met([k | some path, k in input.registry; lower(path) == {key}])", ""]
     out += [f"_{n}_met(keys) if {{", "\tcount(keys) > 0", "\tevery k in keys { is_object(k) }"]
@@ -805,13 +824,13 @@ def gen_platform(cat_key, pkg, title_prefix, existing_modules):
             hkcu = d[0].get("key", "").startswith("HKCU")
             if hkcu and absent_ok:
                 notes = ["# Check text: a HKEY_CURRENT_USER value, so one per interactive user profile; an absent value is not a finding.",
-                         "# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in",
+                         "# Every loaded profile in input.registry_users must comply, and so must the one HKCU hive in",
                          "# input.registry when that is sent; at least one of them must be there. Absent counts only when the key",
                          "# itself is in the facts: a key that is not there was not read. Windows ignores letter case in both names,",
                          "# so every spelling in the facts is looked at."]
             elif hkcu:
                 notes = ["# Check text: a HKEY_CURRENT_USER value, so one per interactive user profile; an absent value is a finding.",
-                         "# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in",
+                         "# Every loaded profile in input.registry_users must comply, and so must the one HKCU hive in",
                          "# input.registry when that is sent; at least one of them must be there. Windows ignores letter case in both",
                          "# names, so every spelling in the facts is looked at."]
             elif absent_ok:

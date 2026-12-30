@@ -23,7 +23,7 @@ package golden.windows_server_2022.cm_7
 #
 # Input (the facts the library's STIG and CIS Windows Server 2022 modules read):
 #   registry["<HKLM key>"]["<value name>"]             REG_DWORD: number; REG_SZ: text. Keys and names: `registry` in CHECKS
-#   registry_users["<SID>"]["<key>"]["<value name>"]   the same for every loaded user profile (S-1-5-21-...)
+#   registry_users["<SID>"]["<key>"]["<value name>"]   the same for every loaded user profile
 #   cis_profile.role or system_info.domain_role        member_server or domain_controller; member, standalone or domain_controller
 #   windows_features.<name>                            Installed, Available, Removed or Absent
 #   parameters.<name>                                  optional overrides of the golden defaults
@@ -1097,11 +1097,13 @@ _digits(v) if {
 	regex.match(`^\s*[0-9]+\s*$`, v)
 }
 
-# ---- user profiles: only real accounts (S-1-5-21-...) carry user policy, and each loaded one must comply
+# ---- user profiles: each loaded one must comply. Every hive is a user's, whatever the form of its SID (a Microsoft Entra ID
+# account is S-1-12-1-...), except the default one, the service accounts (S-1-5-18, -19, -20), the virtual accounts of
+# services (S-1-5-80-...) and IIS application pools (S-1-5-82-...), and the _Classes hives.
 
 _user_hives := {sid: hive |
 	some sid, hive in input.registry_users
-	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+	regex.match(`^(\.default|s-1-5-(18|19|20)|s-1-5-(80|82)-.*|.*_classes)$`, lower(sid)) == false
 }
 
 readings contains _reading(id, "registry_users", "invalid", type_name(input.registry_users)) if {

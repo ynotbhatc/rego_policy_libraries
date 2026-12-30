@@ -393,7 +393,7 @@ status_r_wn22_ms_000140 := "Open" if {
 default r_wn22_uc_000010 := false
 
 # Check text: a HKEY_CURRENT_USER value, so one per interactive user profile; an absent value is not a finding.
-# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in
+# Every loaded profile in input.registry_users must comply, and so must the one HKCU hive in
 # input.registry when that is sent; at least one of them must be there. Absent counts only when the key
 # itself is in the facts: a key that is not there was not read. Windows ignores letter case in both names,
 # so every spelling in the facts is looked at.
@@ -415,10 +415,11 @@ _wn22_uc_000010_hkcu := {keys |
 	count(keys) > 0
 }
 
-# {SID: the key as the profile holds it}, an empty list when the key was not read
+# {SID: the key as the profile holds it}, an empty list when the key was not read. Every hive is a profile but
+# the default one, the service accounts (S-1-5-18, -19, -20, -80-..., -82-...) and the _Classes hives
 _wn22_uc_000010_profiles[sid] := [k | some path, k in hive; lower(path) == "software\\microsoft\\windows\\currentversion\\policies\\attachments"] if {
 	some sid, hive in input.registry_users
-	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+	regex.match(`^(\.default|s-1-5-(18|19|20)|s-1-5-(80|82)-.*|.*_classes)$`, lower(sid)) == false
 }
 
 _wn22_uc_000010_met(keys) if {

@@ -8,6 +8,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — Windows: the profile of a Microsoft Entra ID account is checked
+
+- **A result that passed can now report Open or a failure.** The per-user rules looked only at hives whose SID starts
+  `S-1-5-21-`. The hive of a Microsoft Entra ID account (`S-1-12-1-…`) was skipped, so one that did not comply was hidden by
+  another profile that did.
+- **Every hive in `input.registry_users` is now a user profile**, whatever the form of its SID, except `.DEFAULT`, the service
+  accounts `S-1-5-18`, `S-1-5-19` and `S-1-5-20`, the virtual accounts of services (`S-1-5-80-…`) and IIS application pools
+  (`S-1-5-82-…`), and the `*_Classes` hives. This holds in the five Windows STIG modules, the six CIS Windows modules and the
+  golden Windows block.
+- **Collector:** send the hives of all user profiles. One that keeps only `S-1-5-21-…` still leaves an Entra ID profile out,
+  and the library cannot see what was not sent.
+
 ### Fixed — Windows: a registry key nobody read, a name in other letter case and a second user profile no longer pass
 
 - **Read this first: some results that passed now report Open, a failure or missing evidence. That is correct.** The old

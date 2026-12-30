@@ -428,7 +428,7 @@ _found(c) := sprintf("%v", [sort(_key_values(c.path))]) if c.kind == "reg_key_va
 """),
     ("""_why_not_assessed(c) := "the server role (input.cis_profile.role) was not supplied and this recommendation applies to one role only" if _role_undecided(c.profiles)
 
-_why_not_assessed(c) := sprintf("input.%s was not collected (for registry_users: no S-1-5-21 user hive)", [INPUT_KEY[c.kind]]) if {
+_why_not_assessed(c) := sprintf("input.%s was not collected (for registry_users: no user profile hive)", [INPUT_KEY[c.kind]]) if {
 	not _role_undecided(c.profiles)
 	not _selector_undecided(c.profiles)
 }
@@ -437,7 +437,7 @@ _why_not_assessed(c) := sprintf("%s, so the profile cannot place this recommenda
 	not _role_undecided(c.profiles)
 	_selector_undecided(c.profiles)
 }
-""", """_why_not_assessed(c) := sprintf("input.%s was not collected (for registry_users: no S-1-5-21 user hive)", [INPUT_KEY[c.kind]]) if not _selector_undecided(c.profiles)
+""", """_why_not_assessed(c) := sprintf("input.%s was not collected (for registry_users: no user profile hive)", [INPUT_KEY[c.kind]]) if not _selector_undecided(c.profiles)
 
 _why_not_assessed(c) := sprintf("%s, so the profile cannot place this recommendation", [concat("; ", _selector_problems(c.profiles))]) if _selector_undecided(c.profiles)
 """),

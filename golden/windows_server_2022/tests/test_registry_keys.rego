@@ -86,3 +86,31 @@ test_a_profile_with_the_key_sent_empty_does_not_set_the_value if {
 		count(found) == 0
 	}
 }
+
+# hives below HKEY_USERS that belong to no user
+not_users := {
+	".DEFAULT", "S-1-5-18", "S-1-5-19", "S-1-5-20", "S-1-5-80-1-2-3-4-5", "S-1-5-82-1-2-3-4-5",
+	"S-1-5-21-1-2-3-1001_Classes", "S-1-12-1-1-2-3-4_Classes",
+}
+
+test_hives_that_belong_to_no_user_are_not_judged if {
+	every host in hosts {
+		beside := status with input as object.union(host, {"registry_users": {sid: {} | some sid in not_users}})
+		count({id | some id, _ in rows("user_registry"); beside[id] != "pass"}) == 0
+		alone := status with input as object.union(without(host, "registry_users"), {"registry_users": {sid: hive | some sid in not_users; some hive in [_a_profile(host)]}})
+		count(wrong("user_registry", alone, "evidence_missing")) == 0
+	}
+}
+
+_a_profile(host) := [hive | some hive in host.registry_users][0]
+
+# a Microsoft Entra ID account has an S-1-12-1 SID, and a SID of a form nobody listed is checked too
+test_a_profile_of_any_kind_of_account_is_judged if {
+	every host in hosts {
+		every sid in ["S-1-12-1-1-2-3-4", "S-1-99-1-1001"] {
+			empty := {key: {} | some key, _ in _a_profile(host)}
+			statuses := status with input as object.union(host, {"registry_users": {sid: empty}})
+			count(wrong("user_registry", statuses, "not set")) == 0
+		}
+	}
+}
