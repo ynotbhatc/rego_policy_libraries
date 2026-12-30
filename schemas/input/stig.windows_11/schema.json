@@ -124,33 +124,6 @@
       }
      }
     },
-    "HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments": {
-     "description": "Read in registry_other.rego.",
-     "type": "object",
-     "properties": {
-      "SaveZoneInformation": {
-       "description": "Read in registry_other.rego."
-      }
-     }
-    },
-    "HKCU\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\CloudContent": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "DisableThirdPartySuggestions": {
-       "description": "Read in registry_cc.rego."
-      }
-     }
-    },
-    "HKCU\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\PushNotifications": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "NoToastApplicationNotificationOnLockScreen": {
-       "description": "Read in registry_other.rego."
-      }
-     }
-    },
     "HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Connectivity": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -1446,16 +1419,13 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "NoAutorun": {
        "description": "Read in registry_cc.rego."
       },
       "NoWebServices": {
-       "description": "Read in registry_cc.rego."
-      },
-      "PreXPSP2ShellProtocolBehavior": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1509,12 +1479,9 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\\\\Kerberos\\\\Parameters": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "DevicePKInitEnabled": {
-       "description": "Read in registry_cc.rego."
-      },
       "SupportedEncryptionTypes": {
        "description": "Read in registry_so.rego."
       }
@@ -1539,12 +1506,9 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "AllowBasicAuthInClear": {
-       "description": "Read in registry_cc.rego."
-      },
       "DisableEnclosureDownload": {
        "description": "Read in registry_cc.rego."
       }
@@ -1704,16 +1668,10 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "NoAutoplayfornonVolume": {
-       "description": "Read in registry_cc.rego."
-      },
-      "NoDataExecutionPrevention": {
-       "description": "Read in registry_cc.rego."
-      },
-      "NoHeapTerminationOnCorruption": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1737,16 +1695,13 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "AlwaysInstallElevated": {
        "description": "Read in registry_cc.rego."
       },
       "EnableUserControl": {
-       "description": "Read in registry_cc.rego."
-      },
-      "SafeForScripting": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -1830,13 +1785,10 @@
      }
     },
     "HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WcmSvc\\\\GroupPolicy": {
-     "description": "Read in registry_cc.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "fBlockNonDomain": {
-       "description": "Read in registry_cc.rego."
-      },
-      "fMinimizeConnections": {
        "description": "Read in registry_cc.rego."
       }
      }
@@ -2101,6 +2053,9 @@
     }
    }
   },
+  "registry_users": {
+   "description": "Read in registry_cc.rego, registry_other.rego."
+  },
   "system_info": {
    "description": "Read in registry_cc.rego, registry_other.rego.",
    "type": "object",
@@ -2138,12 +2093,6 @@
   "registry[\"HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\"].DisableThirdPartySuggestions",
   "registry[\"HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"]",
   "registry[\"HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"].NoToastApplicationNotificationOnLockScreen",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments\"]",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Attachments\"].SaveZoneInformation",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\CloudContent\"]",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\CloudContent\"].DisableThirdPartySuggestions",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\PushNotifications\"]",
-  "registry[\"HKCU\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\PushNotifications\"].NoToastApplicationNotificationOnLockScreen",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Connectivity\"]",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Connectivity\"].AllowBluetooth",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"]",
@@ -2328,7 +2277,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"].NoAutorun",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"].NoWebServices",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer\"].PreXPSP2ShellProtocolBehavior",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"].ConsentPromptBehaviorAdmin",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\"].ConsentPromptBehaviorUser",
@@ -2344,14 +2292,12 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\\\\Audit\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\\\\Audit\"].ProcessCreationIncludeCmdLine_Enabled",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\\\\Kerberos\\\\Parameters\"]",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\\\\Kerberos\\\\Parameters\"].DevicePKInitEnabled",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System\\\\Kerberos\\\\Parameters\"].SupportedEncryptionTypes",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\policies\\\\Explorer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\policies\\\\Explorer\"].NoDriveTypeAutoRun",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\FVE\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\FVE\"].MinimumPIN",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"]",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"].AllowBasicAuthInClear",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Internet Explorer\\\\Feeds\"].DisableEnclosureDownload",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\MicrosoftAccount\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\MicrosoftAccount\"].DisableUserAuth",
@@ -2392,8 +2338,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\EventLog\\\\System\"].MaxSize",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoAutoplayfornonVolume",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoDataExecutionPrevention",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Explorer\"].NoHeapTerminationOnCorruption",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\GameDVR\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\GameDVR\"].AllowGameDVR",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Group Policy\\\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\"]",
@@ -2401,7 +2345,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].AlwaysInstallElevated",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].EnableUserControl",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Installer\"].SafeForScripting",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\LanmanWorkstation\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\LanmanWorkstation\"].AllowInsecureGuestAuth",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Network Connections\"]",
@@ -2423,7 +2366,6 @@
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\System\"].ShellSmartScreenLevel",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WcmSvc\\\\GroupPolicy\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WcmSvc\\\\GroupPolicy\"].fBlockNonDomain",
-  "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WcmSvc\\\\GroupPolicy\"].fMinimizeConnections",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WinRM\\\\Client\"]",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WinRM\\\\Client\"].AllowBasic",
   "registry[\"HKLM\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WinRM\\\\Client\"].AllowDigest",
@@ -2488,6 +2430,7 @@
   "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\mrxsmb10\"].Start",
   "registry[\"HKLM\\\\Software\\\\Policies\\\\Microsoft\\\\Windows\\\\Kernel DMA Protection\"]",
   "registry[\"HKLM\\\\Software\\\\Policies\\\\Microsoft\\\\Windows\\\\Kernel DMA Protection\"].DeviceEnumerationPolicy",
+  "registry_users",
   "system_info",
   "system_info.classification",
   "system_info.domain_role",

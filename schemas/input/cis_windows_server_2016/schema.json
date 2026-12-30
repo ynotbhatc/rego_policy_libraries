@@ -365,7 +365,7 @@
    }
   },
   "registry": {
-   "description": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
+   "description": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist, and send {} for a key that was looked up and holds none of its listed values: a key that is not in the document was not read. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
    "type": "object",
    "properties": {
     "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\Wintrust\\Config": {
@@ -3852,7 +3852,7 @@
    }
   },
   "registry_users": {
-   "description": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive; other HKU keys are ignored",
+   "description": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive, {} for a key that was looked up and holds none of its listed values; other HKU keys are ignored",
    "type": "object",
    "additionalProperties": {
     "description": "One loaded user profile hive, keyed by the user's SID.",

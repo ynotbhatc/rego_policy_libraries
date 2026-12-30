@@ -201,3 +201,78 @@ test_absence_counts_only_when_registry_facts_were_collected if {
 		}
 	}
 }
+
+# Rules checked for each user profile: [rule, key below the user hive, value name, value, an absent value complies]
+user_rules := [
+	["WN22-UC-000010", "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments", "SaveZoneInformation", 2, true],
+]
+
+_user_a := "S-1-5-21-1000000001-1000000002-1000000003-1001"
+
+_user_b := "S-1-5-21-1000000001-1000000002-1000000003-1002"
+
+# a profile that complies with every rule
+_good_profile := {key: values |
+	some key in {u[1] | some u in user_rules}
+	values := {u[2]: u[3] | some u in user_rules; u[1] == key}
+}
+
+# the good profile with one key replaced
+_profile(key, values) := object.union(object.remove(_good_profile, {key}), {key: values})
+
+_no_hkcu := object.union(_other_facts, {"registry": {k: v |
+	some k, v in green_fixture.registry
+	not startswith(k, "HKCU")
+}})
+
+_with_users(facts, users) := object.union(object.remove(facts, {"registry_users"}), {"registry_users": users})
+
+test_user_rules_pass_when_every_loaded_profile_complies if {
+	every facts in [green_fixture, _no_hkcu] {
+		opened := open_rules(_with_users(facts, {_user_a: _good_profile, _user_b: _good_profile}))
+		count(opened) == 0
+	}
+}
+
+# neither the HKCU hive nor another profile hides the one that does not comply
+test_a_profile_that_does_not_comply_is_a_finding if {
+	every u in user_rules {
+		every facts in [green_fixture, _no_hkcu] {
+			every name in [u[2], lower(u[2]), upper(u[2])] {
+				users := {_user_a: _good_profile, _user_b: _profile(u[1], object.union(object.remove(_good_profile[u[1]], {u[2]}), {name: 9999}))}
+				u[0] in open_rules(_with_users(facts, users))
+			}
+
+			# the profile was not read: no key, or a hive or key that is not an object
+			every bad in [object.remove(_good_profile, {u[1]}), {}, null, "not loaded", _profile(u[1], null), _profile(u[1], [])] {
+				u[0] in open_rules(_with_users(facts, {_user_a: _good_profile, _user_b: bad}))
+			}
+		}
+	}
+}
+
+test_a_value_that_a_profile_does_not_hold if {
+	every u in user_rules {
+		users := {_user_a: _good_profile, _user_b: _profile(u[1], {})}
+		opened := u[0] in open_rules(_with_users(_no_hkcu, users))
+		opened == (u[4] == false)
+	}
+}
+
+test_a_wrong_value_in_the_hkcu_hive_is_a_finding_beside_good_profiles if {
+	every u in user_rules {
+		facts := _with_value(concat("\\", ["HKCU", u[1]]), u[2], 9999)
+		u[0] in open_rules(_with_users(facts, {_user_a: _good_profile}))
+	}
+}
+
+# service accounts and the default profile are not interactive users, and no profile at all is no evidence
+test_only_the_profiles_of_accounts_count if {
+	every u in user_rules {
+		every users in [{}, {"S-1-5-18": _good_profile}, {".DEFAULT": _good_profile}, null, [], "S-1-5-21-1"] {
+			u[0] in open_rules(_with_users(_no_hkcu, users))
+		}
+		u[0] in open_rules(_no_hkcu)
+		not u[0] in open_rules(_with_users(_no_hkcu, {"S-1-5-18": {}, _user_a: _good_profile}))
+	}
+}

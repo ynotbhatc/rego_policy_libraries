@@ -54,6 +54,12 @@ A recommendation whose input is missing or empty is **not assessed** (counted as
 listed in `sections_not_assessed` with the missing input). A value missing from a collected key fails: the
 benchmark's state is a configured value, not the operating system default.
 
+A recommendation that an absent value satisfies (a value that must not exist, a service "or Not Installed") passes
+only when the key itself is in the facts. The collector sends `{}` for a key it looked up that holds none of the values,
+or that the host does not have; a key that is not in the facts was not read, and the finding says "evidence missing".
+Names of keys and values in these recommendations, and names of user rights, are matched in any letter case, and every
+match must comply.
+
 ## How each recommendation is decided
 
 - **Registry** (430 single values, 9 multi-value, 4 must-not-exist, 11 per-user, 1 numbered-values key). The value is the one
