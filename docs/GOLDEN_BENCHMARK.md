@@ -1,7 +1,7 @@
 # The Golden Benchmark
 
-**Version:** v1.1
-**Date:** 2026-12-29
+**Version:** v1.2
+**Date:** 2026-12-30
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 The golden benchmark is a set of executable checks organised by security control. A benchmark from one publisher answers
@@ -9,7 +9,6 @@ The golden benchmark is a set of executable checks organised by security control
 strictest value either benchmark sets, and where did we choose otherwise?".
 
 It lives in [`golden/`](../golden/README.md). The platforms are RHEL 9 and Windows Server 2022, on the same ten controls.
-Windows Server 2022 has [a limit of its own](#windows-server-2022): the library does not hold most of its STIG values.
 
 ## Why it exists
 
@@ -44,34 +43,50 @@ requires the `PQ` subpolicy where the host has it. The golden default follows th
 
 ## Windows Server 2022
 
-The golden checks read the facts the library's STIG and CIS modules read: registry values, the `secedit` export and the
-`auditpol` settings. Four things differ from RHEL 9.
+The golden checks read the facts the library's STIG and CIS modules read: registry values, the `secedit` export, the
+`auditpol` settings and the installed Windows features. The defaults compare DISA STIG V2R11 with CIS v5.1.0. Version 1.1
+of this page said that most STIG values were missing. The library now has a check for every rule of the release, and
+these defaults became stricter:
 
-- **Most STIG values are missing, so most defaults are the CIS value.** The library's STIG module holds 103 registry rules
-  of the 277 in the release. It has none of the 3 on AC-7, none on AC-12, 1 of the 49 on AU-12 and 3 of the 18 on IA-5. Those rules are listed in `NOT_COVERED`, and
-  [the parameters](../golden/parameters/windows_server_2022/data.json) they may concern carry the note "source not in
-  library". Until the values are added, a golden default there **may be looser than the STIG**. An organisation that
-  must meet the STIG sets its values as overrides.
+| Setting | STIG | CIS | Default before | Default now |
+|---|---|---|---|---|
+| Failed logons before an account locks | 3 | 5 | 5 | 3 |
+| Longest password life, days | 180 | 365 | 365 | 180 |
+| Directory service access audited | success and failure | failure | failure | both |
+| Audit policy changes audited | success and failure | success | success | both |
+| Sensitive privilege use audited | success and failure | success | success | both |
+| Functions a server does without | FTP server | six others | six | seven |
+
+Checks changed too. Other account management is audited on every server and no longer only on a domain controller
+(AU-12.08). A domain member must refuse Domain Admins and Enterprise Admins over Remote Desktop (AC-17.11). New are the
+idle limit of LDAP connections (AC-12.04), two audit subcategories and the holders of the audit right (AU-12.45 to
+AU-12.47), and eight features that must not be installed (CM-7.80 to CM-7.87).
+
+Three things differ from RHEL 9.
+
 - **The server role must be known.** It comes from `system_info.domain_role` or `cis_profile.role`. A check for domain
   controllers or member servers has no answer without it, or when the two disagree. A standalone server is judged as a
-  member server.
-- **Six values are not in the CIS collector list.** Only the STIG module reads them: WDigest credential caching (CM-7.02),
-  the program inventory (CM-7.06), private key protection (IA-5.10), SMB signing on request for client and server
-  (SC-8.06 and SC-8.08) and FIPS mode (SC-13.01). When a registry document lacks one, the check reports
-  `evidence_missing`. Collect them beside the values in the CIS module's `collector_manifest.json`.
-- **Both CIS levels are checked.** `cis_profile.level` does not narrow the golden benchmark. Six functions a server's role
+  member server, except in AC-17.11: `domain_role` `standalone` says there are no domain groups to refuse.
+- **Some facts are new.** The CIS module's `collector_manifest.json` lists the registry values, audit
+  subcategories, `secedit` keys, user rights and features for the STIG, CIS and golden modules together. Two facts of the
+  golden checks are only described in its `contract`: `system_info.domain_role` and the LDAP idle limit,
+  `directory_service.max_conn_idle_time`. What was not collected is reported as missing.
+- **Both CIS levels are checked.** `cis_profile.level` does not narrow the golden benchmark. Seven functions a server's role
   may need, such as the print spooler and IPv6, are names in the parameter `unused_functions`: take out what the host is for.
 
-Where the library holds both values they agree, except in these places. The golden check takes the stricter:
+In these places the two benchmarks ask for different things and the golden check takes the stricter:
 
 | Setting | STIG | CIS | Golden default |
 |---|---|---|---|
 | Text of the logon notice | the approved text | any text | the approved text |
 | SmartScreen | on | on, and blocking | on, and blocking |
 | Unencrypted passwords for news feeds | off or not set | off | off |
-| SMB version 1 | off, unless the feature is removed | off | off |
+| SMB version 1 | the feature removed, or both parts off | both parts off | the feature removed and both parts off |
 | SmartScreen on a classified system | not required | required | required |
 | Listing of local users on a standalone server | not required | off | off |
+
+The STIG rules on these controls that a person decides, such as the access lists of directory objects, are in
+`NOT_COVERED` with the reason.
 
 ## Adopting it
 

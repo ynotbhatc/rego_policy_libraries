@@ -19,6 +19,13 @@ content — tooling that regenerates it from DISA's own XCCDF data.
      blocks (exact / set / or-less / or-greater / excluding-0 / absent-allowed /
      multi-value-AND / absent). Run it with the `tools/stig_generators` directory on
      `sys.path` (it imports `gen_k8s.ALIAS_TMPL`); `python3 -I` alone cannot import it.
+     For the platforms in `POLICY_PLATFORMS` (Windows Server 2022) `windows_policy_rules.py` also writes the rules
+     without a registry block, so every rule has a check: audit, user-right and feature rules are parsed from the check
+     text, account policy values are pinned to it, and `windows_policy_tables.py` holds the reviewed rest. A wording the
+     parsers do not know stops generation. It also writes the module's README and
+     `tools/cis_generators/stig_reads_<platform>.json`; re-run the platform's CIS generator afterwards, because its
+     `collector_manifest.json` lists those values too. On a first run or a changed rule set the evidence guard needs
+     step 4 first: run step 4, then `evidence_guard.py benchmarks/stig/<platform>`.
    - `gen_linux.py`, `gen_k8s.py`, `gen_apps.py` — hand-authored logic
      tables; **catalog ID hard-gate**: a rule ID missing from the current
      XCCDF aborts generation.
@@ -66,6 +73,7 @@ content — tooling that regenerates it from DISA's own XCCDF data.
   each module's METADATA block and names the library / verification date in `LIBRARY` / `VERIFIED`.
 - `gen_crosswalk.py <U_CCI_List.xml> <key> …` — stig_id → CCI → 800-53 Rev 5
   join for the given catalogs, merged into `crosswalk/stig_800_53/data.json`.
+  `--retire <key>=<rule id prefix> …` drops a platform's ids that its current release no longer holds (no CCI list needed).
   `--add <U_CCI_List.xml> <key>=<framework key> …` is the mode for a STIG whose rule ids another STIG also uses.
   Each such benchmark records the map entries it wrote (`meta.benchmarks[*].ids`) and the ones it relies on without
   owning (`shared`). Neither mode removes or rewrites an entry another benchmark still needs: the entry is handed

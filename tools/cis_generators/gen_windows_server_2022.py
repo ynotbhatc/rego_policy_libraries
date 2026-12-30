@@ -972,14 +972,29 @@ def manifest(checks):
             secedit.add(c["key"])
         elif k == "rights":
             rights.add(c["privilege"])
+    # what only the STIG and golden modules of this platform read: one collector feeds all three
+    stig = json.loads((pathlib.Path(__file__).parent / "stig_reads_windows_server_2022.json").read_text())["stig_reads"]
+    reg.update(tuple(x) for x in stig["registry"])
+    guids.update(stig["audit_policy_guids"])
+    secedit.update(stig["secedit_system_access"])
+    rights.update(stig["privilege_rights"])
     return {
         "benchmark": f"{BENCHMARK} v{VERSION}",
         "contract": {
             "cis_profile": "{role: member_server|domain_controller, level: 1|2, next_generation: bool}",
-            "registry": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
+            "registry": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist, and send {} for a key that was looked up and holds none of its listed values: a key that is not in the document was not read. A key or value listed in two spellings is sent under each. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
             "registry_users": "{'<user SID, S-1-5-21-...>': {'<path below HKU\\\\<SID>\\\\ as listed>': {'<value name>': <value>}}} for every loaded user profile hive; other HKU keys are ignored",
             "audit_policy": "{'<subcategory GUID, lower case, braces>': <auditpol /backup Setting Value as a JSON number: 0 none, 1 success, 2 failure, 3 both>}",
-            "secedit": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}} from secedit /export; omit a right nobody holds",
+            "secedit": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}, kerberos_policy: {<key>: <JSON number>} on a domain controller} from secedit /export; omit a right nobody holds",
+            "system_info": "{domain_role: domain_controller|member|standalone; windows_domain_member, exchange_server, sharepoint_server, smb1_feature_removed, events_written_to_audit_server: boolean; classification, installation_type: text}; read by the STIG and golden modules, no list below names it",
+            "device_guard": "{RequiredSecurityProperties, SecurityServicesRunning: list of numbers; VirtualizationBasedSecurityStatus: number} from Win32_DeviceGuard; read by the STIG module, no list below names it",
+            "tpm": "{present, ready: boolean; spec_version: text} from Win32_Tpm; read by the STIG module, no list below names it",
+            "volumes": "[{name, file_system, system_partition: boolean}]; read by the STIG module, no list below names it",
+            "firmware": "{mode: UEFI|BIOS, secure_boot: boolean}; read by the STIG module, no list below names it",
+            "accounts": "[{name, enabled, password_required, smartcard_required: boolean}]: the local users, on a domain controller the domain users; read by the STIG module, no list below names it",
+            "directory_service": "{max_conn_idle_time: seconds, or null when LDAPAdminLimits does not specify it} on a domain controller; read by the STIG and golden modules, no list below names it",
+            "krbtgt": "{password_age_days: number} on a domain controller; read by the STIG module, no list below names it",
+            "windows_features": "{<name>: Installed|Available|Removed, or Absent for a name Get-WindowsFeature does not know}, from ansible.windows.win_feature_info; read by the STIG and golden modules",
             "attestations": "[{control_id, attested_by, attested_on, evidence_ref}] for the Manual recommendations",
         },
         "registry": [list(x) for x in sorted(reg)],
@@ -987,6 +1002,8 @@ def manifest(checks):
         "audit_policy_guids": sorted(guids),
         "secedit_system_access": sorted(secedit),
         "privilege_rights": sorted(rights),
+        "secedit_kerberos_policy": stig["secedit_kerberos_policy"],
+        "windows_features": stig["windows_features"],
     }
 
 

@@ -39,7 +39,7 @@ cases := [
 	{"check": "IA-5.24", "host": "member", "why": "PostAuthenticationActions is 12", "status": "fail", "set": {"/registry/HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS/PostAuthenticationActions": 12}},
 	{"check": "IA-5.02", "host": "member", "why": "0 means a password never expires", "status": "fail", "set": {"/secedit/system_access/MaximumPasswordAge": 0}},
 	{"check": "IA-5.02", "host": "dc", "why": "-1 means a password never expires", "status": "fail", "set": {"/secedit/system_access/MaximumPasswordAge": -1}},
-	{"check": "IA-5.10", "host": "member", "why": "the CIS collector list does not hold the value", "status": "evidence_missing", "remove": ["/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography/ForceKeyProtection"]},
+	{"check": "IA-5.10", "host": "member", "why": "the value is not set", "status": "fail", "remove": ["/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography/ForceKeyProtection"]},
 	{"check": "IA-5.13", "host": "member", "why": "a text value sent as a number", "status": "evidence_missing", "set": {"/registry/HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon/AutoAdminLogon": 0}},
 	{"check": "IA-5.17", "host": "dc", "why": "LAPS is judged on a member server", "status": "not_applicable"},
 ]
@@ -97,7 +97,7 @@ test_ia_5_no_facts_no_pass if {
 # parameter has no such value, or the passing host meets it.
 overrides := [
 	{"parameter": "password_history", "check": "IA-5.01", "host": "member", "stricter": 25, "looser": 23, "path": "/secedit/system_access/PasswordHistorySize", "fact": 23},
-	{"parameter": "password_max_age", "check": "IA-5.02", "host": "dc", "stricter": 364, "looser": 366, "path": "/secedit/system_access/MaximumPasswordAge", "fact": 366},
+	{"parameter": "password_max_age", "check": "IA-5.02", "host": "dc", "stricter": 179, "looser": 181, "path": "/secedit/system_access/MaximumPasswordAge", "fact": 181},
 	{"parameter": "password_min_age", "check": "IA-5.03", "host": "member", "stricter": 2, "looser": null, "path": "/secedit/system_access/MinimumPasswordAge", "fact": null},
 	{"parameter": "password_min_length", "check": "IA-5.04", "host": "dc", "stricter": 15, "looser": 13, "path": "/secedit/system_access/MinimumPasswordLength", "fact": 13},
 	{"parameter": "password_expiry_warning_min", "check": "IA-5.11", "host": "member", "stricter": 15, "looser": 4, "path": "/registry/HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon/PasswordExpiryWarning", "fact": 4},

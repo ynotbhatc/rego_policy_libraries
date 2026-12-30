@@ -178,7 +178,36 @@ def add(cci_path, pairs):
     open(DATA, "w").write(json.dumps(data, indent=0) + "\n")
 
 
+def retire(pairs):
+    """Drop the entries of a platform that its current release no longer holds, and record the release.
+
+        python3 tools/stig_generators/gen_crosswalk.py --retire <catalog key>=<rule id prefix> ...
+
+    For a platform whose rules were joined from an earlier release and whose controls have not changed: it needs no CCI
+    list, so the map keeps the list named in meta.cci_list. A rule the map lacks stops the run: join the catalog instead.
+    """
+    data = json.load(open(DATA))
+    for pair in pairs:
+        key, prefix = pair.split("=", 1)
+        cat = json.load(open(os.path.join(CATS, f"{key}.json")))
+        ids = {r["stig_id"] for r in cat["rules"]}
+        new = sorted(ids - set(data["map"]))
+        if new:
+            raise SystemExit(f"{key}: not on the spine yet: {new[:5]}; join the catalog with the CCI list")
+        gone = sorted(k for k in data["map"] if k.startswith(prefix + "-") and k not in ids and not release(data, k, None))
+        for k in gone:
+            data["map"].pop(k)
+        data["meta"].setdefault("platforms", {})[prefix] = f"{cat['benchmark']} {cat['version']} ({cat['release_date']})"
+        print(f"{key}: {len(ids)} rules on the spine, {len(gone)} retired: {', '.join(gone)}")
+    data["meta"]["rule_count"] = len(data["map"])
+    data["meta"]["generated"] = datetime.date.today().isoformat()
+    open(DATA, "w").write(json.dumps(data, indent=0) + "\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--retire":
+        retire(sys.argv[2:])
+        sys.exit()
     if sys.argv[1] == "--add":
         add(sys.argv[2], sys.argv[3:])
     else:

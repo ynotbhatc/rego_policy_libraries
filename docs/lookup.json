@@ -8365,7 +8365,7 @@
     "data.stig.windows_server_2022.main.compliance_report",
     "data.stig_windows_server_2022.main.compliance_report"
    ],
-   "policy_files": 6,
+   "policy_files": 12,
    "label": "experimental",
    "example": null,
    "gaps": [

@@ -13,7 +13,7 @@ host_dc := support.narrow(fixtures.host_dc, mod.CHECKS)
 
 cases := [
 	{"check": "SC-13.01", "host": "member", "why": "Enabled is 2", "status": "fail", "set": {"/registry/HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy/Enabled": 2}},
-	{"check": "SC-13.01", "host": "member", "why": "the CIS collector list does not hold the value", "status": "evidence_missing", "remove": ["/registry/HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy/Enabled"]},
+	{"check": "SC-13.01", "host": "member", "why": "the value is not set", "status": "fail", "remove": ["/registry/HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy/Enabled"]},
 	{"check": "SC-13.01", "host": "dc", "why": "a number sent as text", "status": "evidence_missing", "set": {"/registry/HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy/Enabled": "1"}},
 	{"check": "SC-13.01", "host": "dc", "why": "a SharePoint server", "status": "not_applicable", "set": {"/system_info/sharepoint_server": true, "/registry/HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy/Enabled": 0}},
 ]

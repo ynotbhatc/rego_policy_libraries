@@ -8,18 +8,33 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — DISA STIG for Windows Server 2022 V2R11: every rule has a check, and the golden defaults use its values
+
+- **STIG module:** 277 of 277 rules (103 before). The 103 were all the rules with a registry block. Of the other 174, 113
+  are decided from facts and 61 by an attested review (`input.attest.<rule>_met`), listed with the reason and the Ansible module that
+  reads the evidence in `benchmarks/stig/windows_server_2022/README.md`. `compliant` can now be true.
+- **Read this first:** reports open more rules than before until the new facts are collected: `secedit`, `audit_policy`, `windows_features`,
+  `system_info.domain_role`, `tpm`, `volumes`, `accounts`, `firmware`, `directory_service` and `krbtgt`.
+- **Absent values:** the seven rules that accept an absent registry value now need its key in the facts (`{}` when it holds
+  none of the values asked for). WN22-UC-000010 reads every loaded user profile. Names match in any letter case.
+- **Golden benchmark, stricter defaults:** `lockout_threshold` 5 → 3, `password_max_age` 365 → 180, `audit_directory_access`,
+  `audit_audit_policy_change` and `audit_sensitive_privilege_use` → success and failure, `unused_functions` + `ftp_server`. AU-12.08
+  applies to every server. 13 new checks. 95 STIG rules are cited (33 before). See `docs/GOLDEN_BENCHMARK.md` v1.2.
+- **Golden benchmark, contract:** a row can name a `feature` or a `fact`; `collected_by` is gone, and the six values it marked fail when
+  they are not set.
+- **Collector:** the Windows Server 2022 `collector_manifest.json` also lists the registry values, audit subcategories, `secedit` keys, user
+  rights and features that the STIG and golden modules read. Its `contract` describes the facts that no list names, which a collector
+  must add itself: `system_info`, `device_guard`, `tpm`, `volumes`, `firmware`, `accounts`, `directory_service` and `krbtgt`.
+- **Spine:** WN22-DC-000405 and WN22-SO-000140, which V2R11 no longer holds, are gone (6,801 rules).
+
 ### Added — the golden benchmark for Windows Server 2022 (`golden/windows_server_2022/`)
 
-The second platform: 184 checks on the ten controls RHEL 9 has. Entry point:
+The second platform: 184 checks (197 with the entry above) on the ten controls RHEL 9 has. Entry point:
 `golden_windows_server_2022.main.compliance_report`. It compares the library's DISA STIG (V2R11) and CIS (v5.1.0) modules
 and reads the facts they read.
 
-- **Read this first:** the library's STIG module implements 103 registry rules of 277 and holds no STIG value
-  for account lockout (AC-7), password policy (IA-5) or the audit subcategories (AU-12). Those defaults are the CIS value, are marked "source not in library"
-  in `golden/parameters/windows_server_2022/data.json`, and may be looser than the STIG.
 - **Loading:** load `golden/parameters/windows_server_2022/data.json` at `data.golden.parameters.windows_server_2022`.
-- **Input:** a server role is needed (`cis_profile.role` or `system_info.domain_role`). Six STIG-only registry values are not
-  in the CIS collector list; without them six checks report `evidence_missing` (docs/GOLDEN_BENCHMARK.md names them).
+- **Input:** a server role is needed (`cis_profile.role` or `system_info.domain_role`).
 - **Contract:** a new shared block, `windows`; `scripts/gen_golden_index.py` follows a parameter that a row hands to it.
 
 ### Added — the golden benchmark, RHEL 9 first (`golden/`)

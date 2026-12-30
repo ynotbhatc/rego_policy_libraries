@@ -18,6 +18,11 @@ cases := [
 	{"check": "AC-12.01", "host": "member", "why": "0 is no limit", "status": "fail", "set": {"/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services/MaxIdleTime": 0}},
 	{"check": "AC-12.02", "host": "dc", "why": "0 suspends at once", "status": "pass", "set": {"/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters/AutoDisconnect": 0}},
 	{"check": "AC-12.03", "host": "dc", "why": "null is not a value", "status": "evidence_missing", "set": {"/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters/enableforcedlogoff": null}},
+	{"check": "AC-12.04", "host": "dc", "why": "the limit is 301 seconds", "status": "fail", "set": {"/directory_service/max_conn_idle_time": 301}},
+	{"check": "AC-12.04", "host": "dc", "why": "the directory does not specify a limit", "status": "fail", "set": {"/directory_service/max_conn_idle_time": null}},
+	{"check": "AC-12.04", "host": "dc", "why": "a number sent as text", "status": "evidence_missing", "set": {"/directory_service/max_conn_idle_time": "300"}},
+	{"check": "AC-12.04", "host": "dc", "why": "the policy was not read", "status": "evidence_missing", "remove": ["/directory_service"]},
+	{"check": "AC-12.04", "host": "member", "why": "a check for a domain controller", "status": "not_applicable", "remove": ["/directory_service"]},
 ]
 
 test_ac_12_passes_on_both_hosts if {
@@ -26,14 +31,14 @@ test_ac_12_passes_on_both_hosts if {
 	}
 }
 
-test_ac_12_cases_0_to_5 if {
-	count(_facts(0, 5)) == 6
-	wrong := _wrong(0, 5)
+test_ac_12_cases_0_to_10 if {
+	count(_facts(0, 10)) == 11
+	wrong := _wrong(0, 10)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_ac_12_no_case_is_left_out if count(cases) == 6
+test_ac_12_no_case_is_left_out if count(cases) == 11
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}
@@ -67,6 +72,7 @@ test_ac_12_no_facts_no_pass if {
 overrides := [
 	{"parameter": "rdp_idle_limit", "check": "AC-12.01", "host": "member", "stricter": 899999, "looser": 900001, "path": "/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services/MaxIdleTime", "fact": 900001},
 	{"parameter": "smb_idle_limit", "check": "AC-12.02", "host": "dc", "stricter": 14, "looser": 16, "path": "/registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters/AutoDisconnect", "fact": 16},
+	{"parameter": "ldap_idle_limit", "check": "AC-12.04", "host": "dc", "stricter": 299, "looser": 301, "path": "/directory_service/max_conn_idle_time", "fact": 301},
 ]
 
 test_ac_12_a_stricter_override_is_applied if {

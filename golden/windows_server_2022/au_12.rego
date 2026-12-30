@@ -6,8 +6,8 @@
 #   source: aac
 #   domains: [windows]
 #   coverage:
-#     checks: 44
-#     cited: 44
+#     checks: 47
+#     cited: 47
 #     density: sized
 #     basis: size
 #     tested: true
@@ -25,6 +25,7 @@ package golden.windows_server_2022.au_12
 #   registry["<HKLM key>"]["<value name>"]             REG_DWORD: number; REG_SZ: text. Keys and names: `registry` in CHECKS
 #   audit_policy["<subcategory GUID>"]                 number from `auditpol /backup`: 0 none, 1 success, 2 failure, 3 both
 #   cis_profile.role or system_info.domain_role        member_server or domain_controller; member, standalone or domain_controller
+#   secedit.privilege_rights.<constant>                list of SIDs; a right nobody holds is left out
 #   parameters.<name>                                  optional overrides of the golden defaults
 
 import rego.v1
@@ -45,7 +46,7 @@ CHECKS := {
 	"AU-12.02": {
 		"title": "Windows audits credential validation",
 		"requirement": "the subcategory audits at least {audit_credential_validation}",
-		"stig": [],
+		"stig": ["WN22-AU-000070", "WN22-AU-000080"],
 		"cis": ["17.1.1"],
 		"origin": "benchmark",
 		"parameters": ["audit_credential_validation"],
@@ -87,7 +88,7 @@ CHECKS := {
 	"AU-12.06": {
 		"title": "Windows audits changes to computer accounts",
 		"requirement": "the subcategory audits at least {audit_computer_accounts}",
-		"stig": [],
+		"stig": ["WN22-DC-000230"],
 		"cis": ["17.2.2"],
 		"origin": "benchmark",
 		"parameters": ["audit_computer_accounts"],
@@ -109,18 +110,17 @@ CHECKS := {
 	"AU-12.08": {
 		"title": "Windows audits other account management",
 		"requirement": "the subcategory audits at least {audit_other_account_management}",
-		"stig": [],
+		"stig": ["WN22-AU-000090"],
 		"cis": ["17.2.4"],
 		"origin": "benchmark",
 		"parameters": ["audit_other_account_management"],
-		"facts": ["audit_policy[{0cce923a-69ae-11d9-bed3-505054503030}]", "cis_profile.role or system_info.domain_role"],
+		"facts": ["audit_policy[{0cce923a-69ae-11d9-bed3-505054503030}]"],
 		"audit": "{0cce923a-69ae-11d9-bed3-505054503030}",
-		"role": "domain_controller",
 	},
 	"AU-12.09": {
 		"title": "Windows audits changes to security groups",
 		"requirement": "the subcategory audits at least {audit_security_groups}",
-		"stig": [],
+		"stig": ["WN22-AU-000100"],
 		"cis": ["17.2.5"],
 		"origin": "benchmark",
 		"parameters": ["audit_security_groups"],
@@ -130,7 +130,7 @@ CHECKS := {
 	"AU-12.10": {
 		"title": "Windows audits changes to user accounts",
 		"requirement": "the subcategory audits at least {audit_user_accounts}",
-		"stig": [],
+		"stig": ["WN22-AU-000110", "WN22-AU-000120"],
 		"cis": ["17.2.6"],
 		"origin": "benchmark",
 		"parameters": ["audit_user_accounts"],
@@ -140,7 +140,7 @@ CHECKS := {
 	"AU-12.11": {
 		"title": "Windows audits connected devices",
 		"requirement": "the subcategory audits at least {audit_plug_and_play}",
-		"stig": [],
+		"stig": ["WN22-AU-000130"],
 		"cis": ["17.3.1"],
 		"origin": "benchmark",
 		"parameters": ["audit_plug_and_play"],
@@ -150,7 +150,7 @@ CHECKS := {
 	"AU-12.12": {
 		"title": "Windows audits started processes",
 		"requirement": "the subcategory audits at least {audit_process_creation}",
-		"stig": [],
+		"stig": ["WN22-AU-000140"],
 		"cis": ["17.3.2"],
 		"origin": "benchmark",
 		"parameters": ["audit_process_creation"],
@@ -160,7 +160,7 @@ CHECKS := {
 	"AU-12.13": {
 		"title": "Windows audits access to directory objects",
 		"requirement": "the subcategory audits at least {audit_directory_access}",
-		"stig": [],
+		"stig": ["WN22-DC-000240", "WN22-DC-000250"],
 		"cis": ["17.4.1"],
 		"origin": "benchmark",
 		"parameters": ["audit_directory_access"],
@@ -171,7 +171,7 @@ CHECKS := {
 	"AU-12.14": {
 		"title": "Windows audits changes to directory objects",
 		"requirement": "the subcategory audits at least {audit_directory_changes}",
-		"stig": [],
+		"stig": ["WN22-DC-000260"],
 		"cis": ["17.4.2"],
 		"origin": "benchmark",
 		"parameters": ["audit_directory_changes"],
@@ -182,7 +182,7 @@ CHECKS := {
 	"AU-12.15": {
 		"title": "Windows audits locked accounts",
 		"requirement": "the subcategory audits at least {audit_account_lockout}",
-		"stig": [],
+		"stig": ["WN22-AU-000160"],
 		"cis": ["17.5.1"],
 		"origin": "benchmark",
 		"parameters": ["audit_account_lockout"],
@@ -192,7 +192,7 @@ CHECKS := {
 	"AU-12.16": {
 		"title": "Windows audits the groups of a new logon",
 		"requirement": "the subcategory audits at least {audit_group_membership}",
-		"stig": [],
+		"stig": ["WN22-AU-000170"],
 		"cis": ["17.5.2"],
 		"origin": "benchmark",
 		"parameters": ["audit_group_membership"],
@@ -202,7 +202,7 @@ CHECKS := {
 	"AU-12.17": {
 		"title": "Windows audits logoffs",
 		"requirement": "the subcategory audits at least {audit_logoff}",
-		"stig": [],
+		"stig": ["WN22-AU-000180"],
 		"cis": ["17.5.3"],
 		"origin": "benchmark",
 		"parameters": ["audit_logoff"],
@@ -212,7 +212,7 @@ CHECKS := {
 	"AU-12.18": {
 		"title": "Windows audits logons",
 		"requirement": "the subcategory audits at least {audit_logon}",
-		"stig": [],
+		"stig": ["WN22-AU-000190", "WN22-AU-000200"],
 		"cis": ["17.5.4"],
 		"origin": "benchmark",
 		"parameters": ["audit_logon"],
@@ -232,7 +232,7 @@ CHECKS := {
 	"AU-12.20": {
 		"title": "Windows audits logons with special privileges",
 		"requirement": "the subcategory audits at least {audit_special_logon}",
-		"stig": [],
+		"stig": ["WN22-AU-000210"],
 		"cis": ["17.5.6"],
 		"origin": "benchmark",
 		"parameters": ["audit_special_logon"],
@@ -262,7 +262,7 @@ CHECKS := {
 	"AU-12.23": {
 		"title": "Windows audits other object access",
 		"requirement": "the subcategory audits at least {audit_other_object_access}",
-		"stig": [],
+		"stig": ["WN22-AU-000220", "WN22-AU-000230"],
 		"cis": ["17.6.3"],
 		"origin": "benchmark",
 		"parameters": ["audit_other_object_access"],
@@ -272,7 +272,7 @@ CHECKS := {
 	"AU-12.24": {
 		"title": "Windows audits access to removable storage",
 		"requirement": "the subcategory audits at least {audit_removable_storage}",
-		"stig": [],
+		"stig": ["WN22-AU-000240", "WN22-AU-000250"],
 		"cis": ["17.6.4"],
 		"origin": "benchmark",
 		"parameters": ["audit_removable_storage"],
@@ -282,7 +282,7 @@ CHECKS := {
 	"AU-12.25": {
 		"title": "Windows audits changes to the audit policy",
 		"requirement": "the subcategory audits at least {audit_audit_policy_change}",
-		"stig": [],
+		"stig": ["WN22-AU-000260", "WN22-AU-000270"],
 		"cis": ["17.7.1"],
 		"origin": "benchmark",
 		"parameters": ["audit_audit_policy_change"],
@@ -292,7 +292,7 @@ CHECKS := {
 	"AU-12.26": {
 		"title": "Windows audits changes to the authentication policy",
 		"requirement": "the subcategory audits at least {audit_authentication_policy_change}",
-		"stig": [],
+		"stig": ["WN22-AU-000280"],
 		"cis": ["17.7.2"],
 		"origin": "benchmark",
 		"parameters": ["audit_authentication_policy_change"],
@@ -302,7 +302,7 @@ CHECKS := {
 	"AU-12.27": {
 		"title": "Windows audits changes to the authorization policy",
 		"requirement": "the subcategory audits at least {audit_authorization_policy_change}",
-		"stig": [],
+		"stig": ["WN22-AU-000290"],
 		"cis": ["17.7.3"],
 		"origin": "benchmark",
 		"parameters": ["audit_authorization_policy_change"],
@@ -332,7 +332,7 @@ CHECKS := {
 	"AU-12.30": {
 		"title": "Windows audits the use of sensitive privileges",
 		"requirement": "the subcategory audits at least {audit_sensitive_privilege_use}",
-		"stig": [],
+		"stig": ["WN22-AU-000300", "WN22-AU-000310", "WN22-AU-000587", "WN22-AU-000588"],
 		"cis": ["17.8.1"],
 		"origin": "benchmark",
 		"parameters": ["audit_sensitive_privilege_use"],
@@ -342,7 +342,7 @@ CHECKS := {
 	"AU-12.31": {
 		"title": "Windows audits the IPsec driver",
 		"requirement": "the subcategory audits at least {audit_ipsec_driver}",
-		"stig": [],
+		"stig": ["WN22-AU-000320", "WN22-AU-000330"],
 		"cis": ["17.9.1"],
 		"origin": "benchmark",
 		"parameters": ["audit_ipsec_driver"],
@@ -352,7 +352,7 @@ CHECKS := {
 	"AU-12.32": {
 		"title": "Windows audits other system events",
 		"requirement": "the subcategory audits at least {audit_other_system_events}",
-		"stig": [],
+		"stig": ["WN22-AU-000340", "WN22-AU-000350"],
 		"cis": ["17.9.2"],
 		"origin": "benchmark",
 		"parameters": ["audit_other_system_events"],
@@ -362,7 +362,7 @@ CHECKS := {
 	"AU-12.33": {
 		"title": "Windows audits changes of the security state",
 		"requirement": "the subcategory audits at least {audit_security_state_change}",
-		"stig": [],
+		"stig": ["WN22-AU-000360"],
 		"cis": ["17.9.3"],
 		"origin": "benchmark",
 		"parameters": ["audit_security_state_change"],
@@ -372,7 +372,7 @@ CHECKS := {
 	"AU-12.34": {
 		"title": "Windows audits extensions of the security system",
 		"requirement": "the subcategory audits at least {audit_security_system_extension}",
-		"stig": [],
+		"stig": ["WN22-AU-000370"],
 		"cis": ["17.9.4"],
 		"origin": "benchmark",
 		"parameters": ["audit_security_system_extension"],
@@ -382,7 +382,7 @@ CHECKS := {
 	"AU-12.35": {
 		"title": "Windows audits integrity violations",
 		"requirement": "the subcategory audits at least {audit_system_integrity}",
-		"stig": [],
+		"stig": ["WN22-AU-000380", "WN22-AU-000390"],
 		"cis": ["17.9.5"],
 		"origin": "benchmark",
 		"parameters": ["audit_system_integrity"],
@@ -480,63 +480,47 @@ CHECKS := {
 		"facts": ["registry[HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile\\Logging].LogSuccessfulConnections"],
 		"registry": [["HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile\\Logging", "LogSuccessfulConnections", "number", 1]],
 	},
+	"AU-12.45": {
+		"title": "Windows audits refused handles to audited objects",
+		"requirement": "the subcategory audits at least {audit_handle_manipulation}",
+		"stig": ["WN22-AU-000583"],
+		"cis": [],
+		"origin": "benchmark",
+		"parameters": ["audit_handle_manipulation"],
+		"facts": ["audit_policy[{0cce9223-69ae-11d9-bed3-505054503030}]"],
+		"audit": "{0cce9223-69ae-11d9-bed3-505054503030}",
+	},
+	"AU-12.46": {
+		"title": "Windows audits access to audited registry keys",
+		"requirement": "the subcategory audits at least {audit_registry}",
+		"stig": ["WN22-AU-000585", "WN22-AU-000586"],
+		"cis": [],
+		"origin": "benchmark",
+		"parameters": ["audit_registry"],
+		"facts": ["audit_policy[{0cce921e-69ae-11d9-bed3-505054503030}]"],
+		"audit": "{0cce921e-69ae-11d9-bed3-505054503030}",
+	},
+	"AU-12.47": {
+		"title": "only the named groups manage the audit settings and the security log",
+		"requirement": "SeSecurityPrivilege is held by no one but {audit_log_managers}",
+		"stig": ["WN22-UR-000170"],
+		"cis": ["2.2.37", "2.2.38"],
+		"origin": "benchmark",
+		"parameters": ["audit_log_managers"],
+		"facts": ["secedit.privilege_rights.SeSecurityPrivilege"],
+		"right": "SeSecurityPrivilege",
+	},
 }
 
 # STIG rules the spine puts on this control that no check covers, each with its reason
-NOT_COVERED := {rule: _not_in_library | some rule in _not_implemented}
-
-_not_in_library := "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
-
-_not_implemented := [
-	"WN22-AU-000070",
-	"WN22-AU-000080",
-	"WN22-AU-000090",
-	"WN22-AU-000100",
-	"WN22-AU-000110",
-	"WN22-AU-000120",
-	"WN22-AU-000130",
-	"WN22-AU-000140",
-	"WN22-AU-000160",
-	"WN22-AU-000170",
-	"WN22-AU-000180",
-	"WN22-AU-000190",
-	"WN22-AU-000200",
-	"WN22-AU-000210",
-	"WN22-AU-000220",
-	"WN22-AU-000230",
-	"WN22-AU-000240",
-	"WN22-AU-000250",
-	"WN22-AU-000260",
-	"WN22-AU-000270",
-	"WN22-AU-000280",
-	"WN22-AU-000290",
-	"WN22-AU-000300",
-	"WN22-AU-000310",
-	"WN22-AU-000320",
-	"WN22-AU-000330",
-	"WN22-AU-000340",
-	"WN22-AU-000350",
-	"WN22-AU-000360",
-	"WN22-AU-000370",
-	"WN22-AU-000380",
-	"WN22-AU-000390",
-	"WN22-AU-000583",
-	"WN22-AU-000585",
-	"WN22-AU-000586",
-	"WN22-AU-000587",
-	"WN22-AU-000588",
-	"WN22-DC-000170",
-	"WN22-DC-000180",
-	"WN22-DC-000190",
-	"WN22-DC-000200",
-	"WN22-DC-000210",
-	"WN22-DC-000220",
-	"WN22-DC-000230",
-	"WN22-DC-000240",
-	"WN22-DC-000250",
-	"WN22-DC-000260",
-	"WN22-UR-000170",
-]
+NOT_COVERED := {
+	"WN22-DC-000170": "Decided by a person, not from facts: the audit entries of the Group Policy objects are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000170_met.",
+	"WN22-DC-000180": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000180_met.",
+	"WN22-DC-000190": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000190_met.",
+	"WN22-DC-000200": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000200_met.",
+	"WN22-DC-000210": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000210_met.",
+	"WN22-DC-000220": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000220_met.",
+}
 
 not_applicable := _windows_not_applicable
 
@@ -551,7 +535,8 @@ not_applicable := _windows_not_applicable
 #   audit           a subcategory GUID; the row's first parameter lists the events required    input.audit_policy
 #   role            domain_controller or member_server, when the check is for one role only
 #   function        a name the row's first parameter lists; the check applies while the list holds it
-#   collected_by    "stig" when only the STIG module reads the value, so the CIS collector list does not hold it
+#   feature         a Windows feature that must not be installed               input.windows_features
+#   fact            [path in the input, comparison, wanted]; null is read as "not set"
 #
 # A key or a value name is matched without regard to case, as Windows does: the two modules spell some differently.
 # Role: input.system_info.domain_role (STIG shape) or input.cis_profile.role (CIS shape). A check for one role has no
@@ -668,8 +653,6 @@ _missing_state(c, s) := "met" if {
 	lower(s[0]) in _keys_read
 } else := "invalid" if {
 	s[2] == "absent"
-} else := "invalid" if {
-	c.collected_by == "stig"
 } else := "unmet" if {
 	count(c.registry) > 1
 } else := "unset"
@@ -790,8 +773,14 @@ readings contains _reading(id, sprintf("secedit.privilege_rights.%s", [right]), 
 	_section_state(_section(["secedit", "privilege_rights"])) == "sent"
 	some id, right in _rows("right")
 	id in _judged
-	v := object.get(input.secedit.privilege_rights, right, [])
+	some v in _holders_sent(right)
 }
+
+# what the facts say of a right, under any spelling of its name; an empty list when it is not there
+_holders_sent(right) := found if {
+	found := [v | some name, v in input.secedit.privilege_rights; lower(name) == lower(right)]
+	count(found) > 0
+} else := [[]]
 
 _right_state(p, v) := "invalid" if {
 	not _sid_list(v)
@@ -827,6 +816,40 @@ _audit_events := {0: set(), 1: {"success"}, 2: {"failure"}, 3: {"success", "fail
 _audit_state(want, v) := "invalid" if {
 	not v in object.keys(_audit_events)
 } else := _state(count({lower(trim_space(e)) | some e in want} - _audit_events[v]) == 0)
+
+# ---- Windows features: "Absent" is a name the host's Windows does not know
+
+readings contains _reading(id, "windows_features", "invalid", type_name(input.windows_features)) if {
+	some id, _ in _rows("feature")
+	_section_state(_section(["windows_features"])) == "invalid"
+}
+
+readings contains _reading(id, sprintf("windows_features.%s", [name]), _feature_state(v), v) if {
+	_section_state(_section(["windows_features"])) == "sent"
+	some id, name in _rows("feature")
+	v := input.windows_features[name]
+}
+
+_feature_state(v) := "unmet" if {
+	v == "Installed"
+} else := "met" if {
+	v in {"Available", "Removed", "Absent"}
+} else := "invalid"
+
+# ---- one value at a path of its own
+
+readings contains _reading(id, concat(".", fact[0]), _fact_state(fact, v), v) if {
+	some id, fact in _rows("fact")
+	id in _judged
+	v := object.get(input, fact[0], _not_sent)
+	v != _not_sent
+}
+
+_not_sent := {"golden": "not sent"}
+
+_fact_state(_, v) := "unset" if v == null
+
+_fact_state(fact, v) := _setting_state(fact[1], fact[2], v) if v != null
 
 # END golden block: windows
 # BEGIN golden block: core (stamped by scripts/gen_golden_index.py; edit golden/blocks/core.rego.tmpl)

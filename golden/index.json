@@ -36,7 +36,7 @@
      "SC-8",
      "SC-13"
     ],
-    "parameters": 56
+    "parameters": 60
    }
   },
   "controls": {
@@ -190,7 +190,9 @@
       "AC-7.01": {
        "title": "an account locks after a few failed logons",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000020"
+       ],
        "cis": [
         "1.2.2"
        ],
@@ -201,7 +203,9 @@
       "AC-7.02": {
        "title": "a locked account stays locked",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000010"
+       ],
        "cis": [
         "1.2.1"
        ],
@@ -212,7 +216,9 @@
       "AC-7.03": {
        "title": "failed logons are counted over a long enough interval",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000030"
+       ],
        "cis": [
         "1.2.4"
        ],
@@ -221,7 +227,11 @@
        ]
       }
      },
-     "stig": [],
+     "stig": [
+      "WN22-AC-000010",
+      "WN22-AC-000020",
+      "WN22-AC-000030"
+     ],
      "cis": [
       "1.2.1",
       "1.2.2",
@@ -232,11 +242,7 @@
       "lockout_threshold",
       "lockout_window"
      ],
-     "not_covered": {
-      "WN22-AC-000010": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000020": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000030": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
-     }
+     "not_covered": {}
     }
    },
    "AC-8": {
@@ -386,9 +392,7 @@
      "parameters": [
       "banner_text"
      ],
-     "not_covered": {
-      "WN22-SO-000140": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
-     }
+     "not_covered": {}
     }
    },
    "AC-11": {
@@ -664,21 +668,33 @@
         "2.3.9.3"
        ],
        "parameters": []
+      },
+      "AC-12.04": {
+       "title": "a domain controller ends an idle LDAP connection in time",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-DC-000160"
+       ],
+       "cis": [],
+       "parameters": [
+        "ldap_idle_limit"
+       ]
       }
      },
-     "stig": [],
+     "stig": [
+      "WN22-DC-000160"
+     ],
      "cis": [
       "2.3.9.1",
       "2.3.9.3",
       "18.10.57.3.10.1"
      ],
      "parameters": [
+      "ldap_idle_limit",
       "rdp_idle_limit",
       "smb_idle_limit"
      ],
-     "not_covered": {
-      "WN22-DC-000160": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
-     }
+     "not_covered": {}
     }
    },
    "AC-17": {
@@ -999,7 +1015,9 @@
       "AC-17.07": {
        "title": "a domain controller refuses the named accounts over Remote Desktop",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-DC-000410"
+       ],
        "cis": [
         "2.2.25"
        ],
@@ -1010,7 +1028,9 @@
       "AC-17.08": {
        "title": "a member server refuses the named accounts over Remote Desktop",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-MS-000120"
+       ],
        "cis": [
         "2.2.26"
        ],
@@ -1035,11 +1055,22 @@
         "18.9.37.2"
        ],
        "parameters": []
+      },
+      "AC-17.11": {
+       "title": "a member of a domain refuses the domain's most privileged groups over Remote Desktop",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-MS-000120"
+       ],
+       "cis": [],
+       "parameters": []
       }
      },
      "stig": [
       "WN22-CC-000370",
-      "WN22-CC-000380"
+      "WN22-CC-000380",
+      "WN22-DC-000410",
+      "WN22-MS-000120"
      ],
      "cis": [
       "2.2.9",
@@ -1060,10 +1091,8 @@
       "rdp_logon_member_server"
      ],
      "not_covered": {
-      "WN22-AU-000190": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000200": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000410": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-MS-000120": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+      "WN22-AU-000190": "Checked elsewhere: AU-12.18 requires that successful logons are audited, Remote Desktop included.",
+      "WN22-AU-000200": "Checked elsewhere: AU-12.18 requires that failed logons are audited, Remote Desktop included."
      }
     }
    },
@@ -1935,7 +1964,10 @@
       "AU-12.02": {
        "title": "Windows audits credential validation",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000070",
+        "WN22-AU-000080"
+       ],
        "cis": [
         "17.1.1"
        ],
@@ -1979,7 +2011,9 @@
       "AU-12.06": {
        "title": "Windows audits changes to computer accounts",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-DC-000230"
+       ],
        "cis": [
         "17.2.2"
        ],
@@ -2001,7 +2035,9 @@
       "AU-12.08": {
        "title": "Windows audits other account management",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000090"
+       ],
        "cis": [
         "17.2.4"
        ],
@@ -2012,7 +2048,9 @@
       "AU-12.09": {
        "title": "Windows audits changes to security groups",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000100"
+       ],
        "cis": [
         "17.2.5"
        ],
@@ -2023,7 +2061,10 @@
       "AU-12.10": {
        "title": "Windows audits changes to user accounts",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000110",
+        "WN22-AU-000120"
+       ],
        "cis": [
         "17.2.6"
        ],
@@ -2034,7 +2075,9 @@
       "AU-12.11": {
        "title": "Windows audits connected devices",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000130"
+       ],
        "cis": [
         "17.3.1"
        ],
@@ -2045,7 +2088,9 @@
       "AU-12.12": {
        "title": "Windows audits started processes",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000140"
+       ],
        "cis": [
         "17.3.2"
        ],
@@ -2056,7 +2101,10 @@
       "AU-12.13": {
        "title": "Windows audits access to directory objects",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-DC-000240",
+        "WN22-DC-000250"
+       ],
        "cis": [
         "17.4.1"
        ],
@@ -2067,7 +2115,9 @@
       "AU-12.14": {
        "title": "Windows audits changes to directory objects",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-DC-000260"
+       ],
        "cis": [
         "17.4.2"
        ],
@@ -2078,7 +2128,9 @@
       "AU-12.15": {
        "title": "Windows audits locked accounts",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000160"
+       ],
        "cis": [
         "17.5.1"
        ],
@@ -2089,7 +2141,9 @@
       "AU-12.16": {
        "title": "Windows audits the groups of a new logon",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000170"
+       ],
        "cis": [
         "17.5.2"
        ],
@@ -2100,7 +2154,9 @@
       "AU-12.17": {
        "title": "Windows audits logoffs",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000180"
+       ],
        "cis": [
         "17.5.3"
        ],
@@ -2111,7 +2167,10 @@
       "AU-12.18": {
        "title": "Windows audits logons",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000190",
+        "WN22-AU-000200"
+       ],
        "cis": [
         "17.5.4"
        ],
@@ -2133,7 +2192,9 @@
       "AU-12.20": {
        "title": "Windows audits logons with special privileges",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000210"
+       ],
        "cis": [
         "17.5.6"
        ],
@@ -2166,7 +2227,10 @@
       "AU-12.23": {
        "title": "Windows audits other object access",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000220",
+        "WN22-AU-000230"
+       ],
        "cis": [
         "17.6.3"
        ],
@@ -2177,7 +2241,10 @@
       "AU-12.24": {
        "title": "Windows audits access to removable storage",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000240",
+        "WN22-AU-000250"
+       ],
        "cis": [
         "17.6.4"
        ],
@@ -2188,7 +2255,10 @@
       "AU-12.25": {
        "title": "Windows audits changes to the audit policy",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000260",
+        "WN22-AU-000270"
+       ],
        "cis": [
         "17.7.1"
        ],
@@ -2199,7 +2269,9 @@
       "AU-12.26": {
        "title": "Windows audits changes to the authentication policy",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000280"
+       ],
        "cis": [
         "17.7.2"
        ],
@@ -2210,7 +2282,9 @@
       "AU-12.27": {
        "title": "Windows audits changes to the authorization policy",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000290"
+       ],
        "cis": [
         "17.7.3"
        ],
@@ -2243,7 +2317,12 @@
       "AU-12.30": {
        "title": "Windows audits the use of sensitive privileges",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000300",
+        "WN22-AU-000310",
+        "WN22-AU-000587",
+        "WN22-AU-000588"
+       ],
        "cis": [
         "17.8.1"
        ],
@@ -2254,7 +2333,10 @@
       "AU-12.31": {
        "title": "Windows audits the IPsec driver",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000320",
+        "WN22-AU-000330"
+       ],
        "cis": [
         "17.9.1"
        ],
@@ -2265,7 +2347,10 @@
       "AU-12.32": {
        "title": "Windows audits other system events",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000340",
+        "WN22-AU-000350"
+       ],
        "cis": [
         "17.9.2"
        ],
@@ -2276,7 +2361,9 @@
       "AU-12.33": {
        "title": "Windows audits changes of the security state",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000360"
+       ],
        "cis": [
         "17.9.3"
        ],
@@ -2287,7 +2374,9 @@
       "AU-12.34": {
        "title": "Windows audits extensions of the security system",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000370"
+       ],
        "cis": [
         "17.9.4"
        ],
@@ -2298,7 +2387,10 @@
       "AU-12.35": {
        "title": "Windows audits integrity violations",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AU-000380",
+        "WN22-AU-000390"
+       ],
        "cis": [
         "17.9.5"
        ],
@@ -2386,12 +2478,93 @@
         "9.3.9"
        ],
        "parameters": []
+      },
+      "AU-12.45": {
+       "title": "Windows audits refused handles to audited objects",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-AU-000583"
+       ],
+       "cis": [],
+       "parameters": [
+        "audit_handle_manipulation"
+       ]
+      },
+      "AU-12.46": {
+       "title": "Windows audits access to audited registry keys",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-AU-000585",
+        "WN22-AU-000586"
+       ],
+       "cis": [],
+       "parameters": [
+        "audit_registry"
+       ]
+      },
+      "AU-12.47": {
+       "title": "only the named groups manage the audit settings and the security log",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-UR-000170"
+       ],
+       "cis": [
+        "2.2.37",
+        "2.2.38"
+       ],
+       "parameters": [
+        "audit_log_managers"
+       ]
       }
      },
      "stig": [
-      "WN22-SO-000050"
+      "WN22-AU-000070",
+      "WN22-AU-000080",
+      "WN22-AU-000090",
+      "WN22-AU-000100",
+      "WN22-AU-000110",
+      "WN22-AU-000120",
+      "WN22-AU-000130",
+      "WN22-AU-000140",
+      "WN22-AU-000160",
+      "WN22-AU-000170",
+      "WN22-AU-000180",
+      "WN22-AU-000190",
+      "WN22-AU-000200",
+      "WN22-AU-000210",
+      "WN22-AU-000220",
+      "WN22-AU-000230",
+      "WN22-AU-000240",
+      "WN22-AU-000250",
+      "WN22-AU-000260",
+      "WN22-AU-000270",
+      "WN22-AU-000280",
+      "WN22-AU-000290",
+      "WN22-AU-000300",
+      "WN22-AU-000310",
+      "WN22-AU-000320",
+      "WN22-AU-000330",
+      "WN22-AU-000340",
+      "WN22-AU-000350",
+      "WN22-AU-000360",
+      "WN22-AU-000370",
+      "WN22-AU-000380",
+      "WN22-AU-000390",
+      "WN22-AU-000583",
+      "WN22-AU-000585",
+      "WN22-AU-000586",
+      "WN22-AU-000587",
+      "WN22-AU-000588",
+      "WN22-DC-000230",
+      "WN22-DC-000240",
+      "WN22-DC-000250",
+      "WN22-DC-000260",
+      "WN22-SO-000050",
+      "WN22-UR-000170"
      ],
      "cis": [
+      "2.2.37",
+      "2.2.38",
       "2.3.2.1",
       "2.3.11.11",
       "2.3.11.12",
@@ -2452,9 +2625,11 @@
       "audit_file_share",
       "audit_firewall_rule_change",
       "audit_group_membership",
+      "audit_handle_manipulation",
       "audit_ipsec_driver",
       "audit_kerberos_authentication",
       "audit_kerberos_service_tickets",
+      "audit_log_managers",
       "audit_logoff",
       "audit_logon",
       "audit_other_account_management",
@@ -2464,6 +2639,7 @@
       "audit_other_system_events",
       "audit_plug_and_play",
       "audit_process_creation",
+      "audit_registry",
       "audit_removable_storage",
       "audit_security_groups",
       "audit_security_state_change",
@@ -2474,54 +2650,12 @@
       "audit_user_accounts"
      ],
      "not_covered": {
-      "WN22-AU-000070": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000080": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000090": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000100": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000110": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000120": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000130": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000140": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000160": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000170": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000180": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000190": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000200": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000210": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000220": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000230": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000240": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000250": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000260": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000270": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000280": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000290": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000300": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000310": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000320": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000330": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000340": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000350": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000360": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000370": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000380": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000390": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000583": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000585": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000586": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000587": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AU-000588": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000170": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000180": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000190": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000200": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000210": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000220": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000230": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000240": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000250": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000260": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-UR-000170": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+      "WN22-DC-000170": "Decided by a person, not from facts: the audit entries of the Group Policy objects are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000170_met.",
+      "WN22-DC-000180": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000180_met.",
+      "WN22-DC-000190": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000190_met.",
+      "WN22-DC-000200": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000200_met.",
+      "WN22-DC-000210": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000210_met.",
+      "WN22-DC-000220": "Decided by a person, not from facts: the audit entries of the object are compared with a default. The STIG module reads the result as input.attest.wn22_dc_000220_met."
      }
     }
    },
@@ -4189,11 +4323,93 @@
         "19.7.46.2.1"
        ],
        "parameters": []
+      },
+      "CM-7.80": {
+       "title": "the fax server is not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000320"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.81": {
+       "title": "the FTP server is not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000330"
+       ],
+       "cis": [],
+       "parameters": [
+        "unused_functions"
+       ]
+      },
+      "CM-7.82": {
+       "title": "the Peer Name Resolution Protocol is not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000340"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.83": {
+       "title": "the simple TCP/IP services are not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000350"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.84": {
+       "title": "the Telnet client is not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000360"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.85": {
+       "title": "the TFTP client is not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000370"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.86": {
+       "title": "the SMB version 1 feature is not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000380"
+       ],
+       "cis": [],
+       "parameters": []
+      },
+      "CM-7.87": {
+       "title": "PowerShell 2.0 is not installed",
+       "origin": "benchmark",
+       "stig": [
+        "WN22-00-000410"
+       ],
+       "cis": [],
+       "parameters": []
       }
      },
      "stig": [
+      "WN22-00-000320",
+      "WN22-00-000330",
+      "WN22-00-000340",
+      "WN22-00-000350",
+      "WN22-00-000360",
+      "WN22-00-000370",
+      "WN22-00-000380",
       "WN22-00-000390",
       "WN22-00-000400",
+      "WN22-00-000410",
       "WN22-CC-000010",
       "WN22-CC-000020",
       "WN22-CC-000150",
@@ -4292,17 +4508,9 @@
       "unused_functions"
      ],
      "not_covered": {
-      "WN22-00-000080": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000270": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000320": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000330": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000340": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000350": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000360": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000370": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000380": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000410": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000130": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+      "WN22-00-000080": "Decided by a person, not from facts: any allowlisting product may be used, and its rules are judged. The STIG module reads the result as input.attest.wn22_00_000080_met.",
+      "WN22-00-000270": "Decided by a person, not from facts: it asks for the documentation of the roles. The STIG module reads the result as input.attest.wn22_00_000270_met.",
+      "WN22-DC-000130": "Decided by a person, not from facts: which roles and applications a domain controller needs is a judgement. The STIG module reads the result as input.attest.wn22_dc_000130_met."
      }
     }
    },
@@ -4773,7 +4981,9 @@
       "IA-5.01": {
        "title": "old passwords cannot be used again",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000040"
+       ],
        "cis": [
         "1.1.1"
        ],
@@ -4784,7 +4994,9 @@
       "IA-5.02": {
        "title": "a password expires",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000050"
+       ],
        "cis": [
         "1.1.2"
        ],
@@ -4795,7 +5007,9 @@
       "IA-5.03": {
        "title": "a new password cannot be changed at once",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000060"
+       ],
        "cis": [
         "1.1.3"
        ],
@@ -4806,7 +5020,9 @@
       "IA-5.04": {
        "title": "a password has a minimum length",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000070"
+       ],
        "cis": [
         "1.1.4"
        ],
@@ -4817,7 +5033,9 @@
       "IA-5.05": {
        "title": "a password mixes kinds of characters",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000080"
+       ],
        "cis": [
         "1.1.5"
        ],
@@ -4835,7 +5053,9 @@
       "IA-5.07": {
        "title": "passwords are not stored in a form that can be decrypted",
        "origin": "benchmark",
-       "stig": [],
+       "stig": [
+        "WN22-AC-000090"
+       ],
        "cis": [
         "1.1.7"
        ],
@@ -5009,6 +5229,12 @@
       }
      },
      "stig": [
+      "WN22-AC-000040",
+      "WN22-AC-000050",
+      "WN22-AC-000060",
+      "WN22-AC-000070",
+      "WN22-AC-000080",
+      "WN22-AC-000090",
       "WN22-SO-000180",
       "WN22-SO-000300",
       "WN22-SO-000350"
@@ -5050,21 +5276,15 @@
       "password_min_length"
      ],
      "not_covered": {
-      "WN22-00-000020": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000050": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-00-000210": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000040": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000050": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000060": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000070": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000080": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-AC-000090": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000280": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000290": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-DC-000300": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-PK-000010": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-PK-000020": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it.",
-      "WN22-PK-000030": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+      "WN22-00-000020": "Decided by a person, not from facts: the built-in account's password age, the LAPS policy and the LAPS operational log are judged together. The STIG module reads the result as input.attest.wn22_00_000020_met. IA-5.17 to IA-5.24 check the LAPS policy, at values as strict or stricter.",
+      "WN22-00-000050": "Decided by a person, not from facts: it asks for a policy on the passwords of application accounts. The STIG module reads the result as input.attest.wn22_00_000050_met.",
+      "WN22-00-000210": "Decided by a person, not from facts: application accounts are left out, and the organisation knows which they are. The STIG module reads the result as input.attest.wn22_00_000210_met.",
+      "WN22-DC-000280": "Decided by a person, not from facts: whether a certificate in the store is the one for the domain controller is judged. The STIG module reads the result as input.attest.wn22_dc_000280_met.",
+      "WN22-DC-000290": "Decided by a person, not from facts: the list of approved issuers is published outside the host and changes. The STIG module reads the result as input.attest.wn22_dc_000290_met.",
+      "WN22-DC-000300": "Decided by a person, not from facts: the form of a user's certificate name differs between networks and token types. The STIG module reads the result as input.attest.wn22_dc_000300_met.",
+      "WN22-PK-000010": "Decided by a person, not from facts: the list of valid root certificates is published outside the host and changes. The STIG module reads the result as input.attest.wn22_pk_000010_met.",
+      "WN22-PK-000020": "Decided by a person, not from facts: the list of valid cross-certificates is published outside the host and changes. The STIG module reads the result as input.attest.wn22_pk_000020_met.",
+      "WN22-PK-000030": "Decided by a person, not from facts: the list of valid cross-certificates is published outside the host and changes. The STIG module reads the result as input.attest.wn22_pk_000030_met."
      }
     }
    },
@@ -5330,7 +5550,7 @@
       "smb_min_dialect"
      ],
      "not_covered": {
-      "WN22-00-000260": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+      "WN22-00-000260": "Decided by a person, not from facts: it depends on what the data owner requires. The STIG module reads the result as input.attest.wn22_00_000260_met."
      }
     }
    },
@@ -5463,7 +5683,7 @@
      "cis": [],
      "parameters": [],
      "not_covered": {
-      "WN22-DC-000140": "Source not in library: the library's STIG module (benchmarks/stig/windows_server_2022) does not implement this rule, so its setting and value are not known here and no check can cite it."
+      "WN22-DC-000140": "Decided by a person, not from facts: it compares the classification of the networks and the approval of the encryption. The STIG module reads the result as input.attest.wn22_dc_000140_met."
      }
     }
    }

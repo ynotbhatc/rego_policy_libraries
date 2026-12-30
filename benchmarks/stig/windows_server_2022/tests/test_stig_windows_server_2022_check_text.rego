@@ -151,10 +151,28 @@ absent_allowed := [
 
 test_an_absent_value_is_not_a_finding if {
 	every a in absent_allowed {
-		# the key is there without the value, or the key itself does not exist
+		# the key is there without the value, or with none of its values
 		not a[0] in open_rules(_without_value(a[1], a[2]))
-		facts := object.union(_other_facts, {"registry": object.remove(green_fixture.registry, {a[1]})})
-		not a[0] in open_rules(facts)
+		not a[0] in open_rules(_with_key(a[1], {}))
+	}
+}
+
+# Windows ignores the letter case of a value name and of a key: a wrong value is found under any spelling
+test_a_wrong_value_in_other_letter_case_is_a_finding if {
+	every a in absent_allowed {
+		every name in [lower(a[2]), upper(a[2])] {
+			a[0] in open_rules(_with_key(a[1], {name: 9999}))
+			a[0] in open_rules(_with_key(a[1], object.union(green_fixture.registry[a[1]], {name: 9999})))
+			not a[0] in open_rules(_with_key(a[1], {name: green_fixture.registry[a[1]][a[2]]}))
+		}
+		a[0] in open_rules(_with_key(lower(a[1]), {a[2]: 9999}))
+	}
+}
+
+test_a_key_that_is_not_in_the_facts_is_a_finding if {
+	every a in absent_allowed {
+		facts := object.union(_other_facts, {"registry": object.remove(green_fixture.registry, {k | some k, _ in green_fixture.registry; lower(k) == lower(a[1])})})
+		a[0] in open_rules(facts)
 	}
 }
 

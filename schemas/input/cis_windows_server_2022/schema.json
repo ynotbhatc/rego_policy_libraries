@@ -13,6 +13,9 @@
  "x-fixture": "data.cis_windows_2022.main_test._ms",
  "type": "object",
  "properties": {
+  "accounts": {
+   "description": "[{name, enabled, password_required, smartcard_required: boolean}]: the local users, on a domain controller the domain users; read by the STIG module, no list below names it"
+  },
   "attestations": {
    "description": "[{control_id, attested_by, attested_on, evidence_ref}] for the Manual recommendations",
    "type": "array",
@@ -139,6 +142,12 @@
      "examples": [
       3
      ]
+    },
+    "{0cce921e-69ae-11d9-bed3-505054503030}": {
+     "description": "Audit subcategory the checks read (collector_manifest.json)."
+    },
+    "{0cce9223-69ae-11d9-bed3-505054503030}": {
+     "description": "Audit subcategory the checks read (collector_manifest.json)."
     },
     "{0cce9224-69ae-11d9-bed3-505054503030}": {
      "description": "Audit subcategory the checks read (collector_manifest.json).",
@@ -364,8 +373,20 @@
     }
    }
   },
+  "device_guard": {
+   "description": "{RequiredSecurityProperties, SecurityServicesRunning: list of numbers; VirtualizationBasedSecurityStatus: number} from Win32_DeviceGuard; read by the STIG module, no list below names it"
+  },
+  "directory_service": {
+   "description": "{max_conn_idle_time: seconds, or null when LDAPAdminLimits does not specify it} on a domain controller; read by the STIG and golden modules, no list below names it"
+  },
+  "firmware": {
+   "description": "{mode: UEFI|BIOS, secure_boot: boolean}; read by the STIG module, no list below names it"
+  },
+  "krbtgt": {
+   "description": "{password_age_days: number} on a domain controller; read by the STIG module, no list below names it"
+  },
   "registry": {
-   "description": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
+   "description": "{'<HKLM path as listed>': {'<value name>': <REG_DWORD / REG_QWORD: JSON number | REG_SZ / REG_EXPAND_SZ: string, also when it holds a number | REG_MULTI_SZ: list of strings>}}; omit a value that does not exist, and send {} for a key that was looked up and holds none of its listed values: a key that is not in the document was not read. A key or value listed in two spellings is sent under each. The type is evidence: a number sent as a string (or a REG_SZ number sent as a number) fails the recommendation",
    "type": "object",
    "properties": {
     "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\Wintrust\\Config": {
@@ -425,6 +446,9 @@
        "examples": [
         "3"
        ]
+      },
+      "scremoveoption": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
       }
      }
     },
@@ -681,6 +705,9 @@
         1
        ]
       },
+      "EnableUIADesktopToggle": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      },
       "EnableVirtualization": {
        "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist.",
        "type": "number",
@@ -833,6 +860,15 @@
       }
      }
     },
+    "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "NoDriveTypeAutoRun": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Biometrics\\FacialFeatures": {
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
@@ -875,6 +911,15 @@
       }
      }
     },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "ForceKeyProtection": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
     "HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization": {
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
@@ -893,6 +938,9 @@
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
      "properties": {
+      "AllowBasicAuthInClear": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      },
       "DisableEnclosureDownload": {
        "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist.",
        "type": "number",
@@ -1673,6 +1721,15 @@
       }
      }
     },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "DisableInventory": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller": {
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
@@ -1881,6 +1938,15 @@
       }
      }
     },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "DODownloadMode": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
     "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata": {
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
@@ -2072,6 +2138,15 @@
        "examples": [
         0
        ]
+      }
+     }
+    },
+    "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "NoGPOListChanges": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
       }
      }
     },
@@ -2861,6 +2936,33 @@
       }
      }
     },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "UseMachineId": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\MSV1_0": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "allownullsessionfallback": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\pku2u": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "AllowOnlineID": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa": {
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
@@ -2937,6 +3039,9 @@
         1
        ]
       },
+      "RestrictRemoteSAM": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      },
       "SCENoApplyLegacyAuditPolicy": {
        "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist.",
        "type": "number",
@@ -2968,6 +3073,15 @@
        "examples": [
         "O:BAG:BAD:(A;;RC;;;BA)"
        ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "Enabled": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
       }
      }
     },
@@ -3111,6 +3225,15 @@
       }
      }
     },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "UseLogonCredential": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
     "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager": {
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
@@ -3229,6 +3352,9 @@
         15
        ]
       },
+      "EnableSecuritySignature": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      },
       "NullSessionPipes": {
        "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist.",
        "type": "array",
@@ -3312,6 +3438,9 @@
         0
        ]
       },
+      "EnableSecuritySignature": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      },
       "RequireSecuritySignature": {
        "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist.",
        "type": "number",
@@ -3366,6 +3495,15 @@
       }
      }
     },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netbt\\Parameters": {
+     "description": "Registry key the checks read (collector_manifest.json).",
+     "type": "object",
+     "properties": {
+      "NoNameReleaseOnDemand": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
+      }
+     }
+    },
     "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters": {
      "description": "Registry key the checks read (collector_manifest.json).",
      "type": "object",
@@ -3385,6 +3523,9 @@
        "examples": [
         0
        ]
+      },
+      "MaximumPasswordAge": {
+       "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist."
       },
       "RefusePasswordChange": {
        "description": "Value the benchmark's checks read (collector_manifest.json); omit a value that does not exist.",
@@ -3763,9 +3904,30 @@
    "x-variable-key": "<user SID>"
   },
   "secedit": {
-   "description": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}} from secedit /export; omit a right nobody holds",
+   "description": "{system_access: {<key>: <JSON number for a numeric key, string for NewAdministratorName / NewGuestName>}, privilege_rights: {<constant>: [<SID without '*'>]}, kerberos_policy: {<key>: <JSON number>} on a domain controller} from secedit /export; omit a right nobody holds",
    "type": "object",
    "properties": {
+    "kerberos_policy": {
+     "description": "secedit [Kerberos Policy] keys, on a domain controller.",
+     "type": "object",
+     "properties": {
+      "MaxClockSkew": {
+       "description": "secedit [Kerberos Policy] key the STIG module reads (collector_manifest.json)."
+      },
+      "MaxRenewAge": {
+       "description": "secedit [Kerberos Policy] key the STIG module reads (collector_manifest.json)."
+      },
+      "MaxServiceAge": {
+       "description": "secedit [Kerberos Policy] key the STIG module reads (collector_manifest.json)."
+      },
+      "MaxTicketAge": {
+       "description": "secedit [Kerberos Policy] key the STIG module reads (collector_manifest.json)."
+      },
+      "TicketValidateClient": {
+       "description": "secedit [Kerberos Policy] key the STIG module reads (collector_manifest.json)."
+      }
+     }
+    },
     "privilege_rights": {
      "description": "User rights, each a list of SIDs.",
      "type": "object",
@@ -4550,10 +4712,53 @@
      }
     }
    }
+  },
+  "system_info": {
+   "description": "{domain_role: domain_controller|member|standalone; windows_domain_member, exchange_server, sharepoint_server, smb1_feature_removed, events_written_to_audit_server: boolean; classification, installation_type: text}; read by the STIG and golden modules, no list below names it"
+  },
+  "tpm": {
+   "description": "{present, ready: boolean; spec_version: text} from Win32_Tpm; read by the STIG module, no list below names it"
+  },
+  "volumes": {
+   "description": "[{name, file_system, system_partition: boolean}]; read by the STIG module, no list below names it"
+  },
+  "windows_features": {
+   "description": "{<name>: Installed|Available|Removed, or Absent for a name Get-WindowsFeature does not know}, from ansible.windows.win_feature_info; read by the STIG and golden modules",
+   "type": "object",
+   "properties": {
+    "FS-SMB1": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "Fax": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "Hyper-V": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "PNRP": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "PowerShell-v2": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "Simple-TCPIP": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "TFTP-Client": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "Telnet-Client": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    },
+    "Web-Ftp-Service": {
+     "description": "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
+    }
+   }
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
+  "accounts",
   "attestations",
   "attestations[].attested_by",
   "attestations[].attested_on",
@@ -4570,6 +4775,8 @@
   "audit_policy[\"{0cce9217-69ae-11d9-bed3-505054503030}\"]",
   "audit_policy[\"{0cce921b-69ae-11d9-bed3-505054503030}\"]",
   "audit_policy[\"{0cce921c-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce921e-69ae-11d9-bed3-505054503030}\"]",
+  "audit_policy[\"{0cce9223-69ae-11d9-bed3-505054503030}\"]",
   "audit_policy[\"{0cce9224-69ae-11d9-bed3-505054503030}\"]",
   "audit_policy[\"{0cce9227-69ae-11d9-bed3-505054503030}\"]",
   "audit_policy[\"{0cce9228-69ae-11d9-bed3-505054503030}\"]",
@@ -4598,6 +4805,10 @@
   "cis_profile.level",
   "cis_profile.next_generation",
   "cis_profile.role",
+  "device_guard",
+  "directory_service",
+  "firmware",
+  "krbtgt",
   "registry",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Cryptography\\Wintrust\\Config\"]",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Cryptography\\Wintrust\\Config\"].EnableCertPaddingCheck",
@@ -4607,6 +4818,7 @@
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].ForceUnlockLogon",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].PasswordExpiryWarning",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].ScRemoveOption",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"].scremoveoption",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\"]",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\"].DisableProxyAuthenticationSchemes",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\WinHttp\"]",
@@ -4641,6 +4853,7 @@
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].EnableLUA",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].EnableMPR",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].EnableSecureUIAPaths",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].EnableUIADesktopToggle",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].EnableVirtualization",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].FilterAdministratorToken",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\"].InactivityTimeoutSecs",
@@ -4661,15 +4874,20 @@
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\kerberos\\parameters\"]",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\kerberos\\parameters\"].DevicePKInitBehavior",
   "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\kerberos\\parameters\"].DevicePKInitEnabled",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer\"]",
+  "registry[\"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer\"].NoDriveTypeAutoRun",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Biometrics\\FacialFeatures\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Biometrics\\FacialFeatures\"].EnhancedAntiSpoofing",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Camera\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Camera\"].AllowCamera",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Control Panel\\International\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Control Panel\\International\"].BlockUserInputMethodsForSignIn",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography\"].ForceKeyProtection",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization\"].AllowInputPersonalization",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds\"].AllowBasicAuthInClear",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Internet Explorer\\Feeds\"].DisableEnclosureDownload",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Messenger\\Client\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Messenger\\Client\"].CEIP",
@@ -4774,6 +4992,8 @@
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace\"].AllowWindowsInkWorkspace",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo\"].DisabledByGroupPolicy",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat\"].DisableInventory",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableAppInstaller",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppInstaller\"].EnableBypassCertificatePinningForMicrosoftStore",
@@ -4802,6 +5022,8 @@
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\"].EnableOneSettingsAuditing",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\"].LimitDiagnosticLogCollection",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\"].LimitDumpCollection",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\"].DODownloadMode",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata\"].PreventDeviceMetadataFromNetwork",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard\"]",
@@ -4828,6 +5050,8 @@
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer\"].NoAutoplayfornonVolume",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer\"].NoDataExecutionPrevention",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer\"].NoHeapTerminationOnCorruption",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\"]",
+  "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\"].NoGPOListChanges",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}\"]",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}\"].NoBackgroundPolicy",
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Group Policy\\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}\"].NoGPOListChanges",
@@ -4934,6 +5158,12 @@
   "registry[\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU\"].ScheduledInstallDay",
   "registry[\"HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Cryptography\\Wintrust\\Config\"]",
   "registry[\"HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Cryptography\\Wintrust\\Config\"].EnableCertPaddingCheck",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\"].UseMachineId",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\MSV1_0\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\MSV1_0\"].allownullsessionfallback",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\pku2u\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\LSA\\pku2u\"].AllowOnlineID",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].CrashOnAuditFail",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].DisableDomainCreds",
@@ -4944,10 +5174,13 @@
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].NoLMHash",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].RestrictAnonymous",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].RestrictAnonymousSAM",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].RestrictRemoteSAM",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].SCENoApplyLegacyAuditPolicy",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].SubmitControl",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].UseMachineId",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\"].restrictremotesam",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\FIPSAlgorithmPolicy\"].Enabled",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0\"].AllowNullSessionFallback",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0\"].AuditReceivingNTLMTraffic",
@@ -4964,6 +5197,8 @@
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurePipeServers\\Winreg\\AllowedExactPaths\"].Machine",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurePipeServers\\Winreg\\AllowedPaths\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurePipeServers\\Winreg\\AllowedPaths\"].Machine",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest\"].UseLogonCredential",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\"].ProtectionMode",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\"].SafeDllSearchMode",
@@ -4981,6 +5216,7 @@
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LDAP\"].LDAPClientIntegrity",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].AutoDisconnect",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].EnableSecuritySignature",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].NullSessionPipes",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].NullSessionShares",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\"].RequireSecuritySignature",
@@ -4991,6 +5227,7 @@
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\"].SMB1",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"].EnablePlainTextPassword",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"].EnableSecuritySignature",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\"].RequireSecuritySignature",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NTDS\\Parameters\"].LDAPServerIntegrity",
@@ -4998,9 +5235,12 @@
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\"].NoNameReleaseOnDemand",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\"].NodeType",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netbt\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netbt\\Parameters\"].NoNameReleaseOnDemand",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"]",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].AuditNTLMInDomain",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].DisablePasswordChange",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].MaximumPasswordAge",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].RefusePasswordChange",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].RequireSignOrSeal",
   "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters\"].RequireStrongKey",
@@ -5053,6 +5293,12 @@
   "registry_users[\"<user SID>\"][\"Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"]",
   "registry_users[\"<user SID>\"][\"Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\"].NoToastApplicationNotificationOnLockScreen",
   "secedit",
+  "secedit.kerberos_policy",
+  "secedit.kerberos_policy.MaxClockSkew",
+  "secedit.kerberos_policy.MaxRenewAge",
+  "secedit.kerberos_policy.MaxServiceAge",
+  "secedit.kerberos_policy.MaxTicketAge",
+  "secedit.kerberos_policy.TicketValidateClient",
   "secedit.privilege_rights",
   "secedit.privilege_rights.SeAssignPrimaryTokenPrivilege",
   "secedit.privilege_rights.SeAuditPrivilege",
@@ -5106,6 +5352,19 @@
   "secedit.system_access.NewGuestName",
   "secedit.system_access.PasswordComplexity",
   "secedit.system_access.PasswordHistorySize",
-  "secedit.system_access.ResetLockoutCount"
+  "secedit.system_access.ResetLockoutCount",
+  "system_info",
+  "tpm",
+  "volumes",
+  "windows_features",
+  "windows_features.Fax",
+  "windows_features.PNRP",
+  "windows_features[\"FS-SMB1\"]",
+  "windows_features[\"Hyper-V\"]",
+  "windows_features[\"PowerShell-v2\"]",
+  "windows_features[\"Simple-TCPIP\"]",
+  "windows_features[\"TFTP-Client\"]",
+  "windows_features[\"Telnet-Client\"]",
+  "windows_features[\"Web-Ftp-Service\"]"
  ]
 }

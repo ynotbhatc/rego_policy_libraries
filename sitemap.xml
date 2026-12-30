@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/largest-policy-library.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/largest-policy-library.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/coverage-labels.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/find.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kubescape-regolibrary.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kyverno-policies.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/gatekeeper-library.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/trivy-checks.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/checkov.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kics.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/prowler.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/steampipe-compliance.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/complianceascode.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/azure-policy.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/secure-controls-framework.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/find.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kubescape-regolibrary.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kyverno-policies.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/gatekeeper-library.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/trivy-checks.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/checkov.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kics.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/prowler.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/steampipe-compliance.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/complianceascode.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/azure-policy.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/secure-controls-framework.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-amazon-linux-2023.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-databases.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-debian-11.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -39,7 +39,7 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-11-modular.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2016-modular.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2019-modular.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2022-modular.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2022-modular.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-windows-server-2025-modular.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-sap-abap.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-scuba-m365.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -98,7 +98,7 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-11.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2016.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2019.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2022.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2022.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-2025.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-windows-server-dns.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/enforcement-aap.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -134,7 +134,7 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-regional-essential-eight.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-sovereignty-digital-sovereignty.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/golden-rhel-9.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/golden-windows-server-2022.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/golden-windows-server-2022.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/governance-ai.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/governance-eu-ai-act.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/governance-geisa.html</loc><lastmod>2026-12-26</lastmod></url>

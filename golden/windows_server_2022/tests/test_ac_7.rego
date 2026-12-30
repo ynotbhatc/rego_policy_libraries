@@ -12,7 +12,7 @@ host_member := support.narrow(fixtures.host_member, mod.CHECKS)
 host_dc := support.narrow(fixtures.host_dc, mod.CHECKS)
 
 cases := [
-	{"check": "AC-7.01", "host": "member", "why": "LockoutBadCount is 6", "status": "fail", "set": {"/secedit/system_access/LockoutBadCount": 6}},
+	{"check": "AC-7.01", "host": "member", "why": "LockoutBadCount is 4", "status": "fail", "set": {"/secedit/system_access/LockoutBadCount": 4}},
 	{"check": "AC-7.02", "host": "dc", "why": "LockoutDuration is 14", "status": "fail", "set": {"/secedit/system_access/LockoutDuration": 14}},
 	{"check": "AC-7.03", "host": "member", "why": "ResetLockoutCount is 14", "status": "fail", "set": {"/secedit/system_access/ResetLockoutCount": 14}},
 	{"check": "AC-7.01", "host": "member", "why": "0 turns the lock off", "status": "fail", "set": {"/secedit/system_access/LockoutBadCount": 0}},
@@ -70,7 +70,7 @@ test_ac_7_no_facts_no_pass if {
 # ---- parameters. `stricter` fails the passing host; `looser` is applied, so that `fact` passes, and is reported. null: the
 # parameter has no such value, or the passing host meets it.
 overrides := [
-	{"parameter": "lockout_threshold", "check": "AC-7.01", "host": "member", "stricter": 4, "looser": 6, "path": "/secedit/system_access/LockoutBadCount", "fact": 6},
+	{"parameter": "lockout_threshold", "check": "AC-7.01", "host": "member", "stricter": 2, "looser": 6, "path": "/secedit/system_access/LockoutBadCount", "fact": 6},
 	{"parameter": "lockout_duration", "check": "AC-7.02", "host": "dc", "stricter": 0, "looser": 14, "path": "/secedit/system_access/LockoutDuration", "fact": 14},
 	{"parameter": "lockout_window", "check": "AC-7.03", "host": "member", "stricter": 16, "looser": 14, "path": "/secedit/system_access/ResetLockoutCount", "fact": 14},
 ]
@@ -137,5 +137,5 @@ _decided_only_without_parameters(r) if {
 
 test_ac_7_message_names_control_check_and_sources if {
 	r := mod.compliance_report with input as object.union(host_member, {"secedit": {"system_access": {"LockoutBadCount": 9}}})
-	r.violations == ["AC-7 (golden AC-7.01; CIS 1.2.2): an account locks after a few failed logons — observed secedit.system_access.LockoutBadCount = 9; required: LockoutBadCount from 1 to 5"]
+	r.violations == ["AC-7 (golden AC-7.01; STIG WN22-AC-000020, CIS 1.2.2): an account locks after a few failed logons — observed secedit.system_access.LockoutBadCount = 9; required: LockoutBadCount from 1 to 3"]
 }

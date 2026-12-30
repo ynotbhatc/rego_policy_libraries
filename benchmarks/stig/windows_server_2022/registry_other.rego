@@ -390,29 +390,41 @@ status_r_wn22_ms_000140 := "Open" if {
 # WN22-UC-000010 | V-254490 | CAT II
 default r_wn22_uc_000010 := false
 
-# Check text: the check is made for each interactive user profile. This rule reads the one
-# HKCU hive the collector sends.
-# Check text: an absent value is not a finding. Absent counts only when registry facts were
-# collected and the key is either not there or an object without the value; a key sent as
-# null or as anything but an object was not read, and any other value is open.
+# Check text: the check is made for each interactive user profile, and an absent value is not a finding.
+# Every loaded profile in input.registry_users (S-1-5-21-...) must comply, and so must the one HKCU hive in
+# input.registry when that is sent; at least one of them must be there. Absent counts only when the key
+# itself is in the facts: a key that is not there was not read. Windows ignores letter case in both names,
+# so every spelling in the facts is looked at.
 r_wn22_uc_000010 if {
-	input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"].SaveZoneInformation == 2
+	count(_wn22_uc_000010_hkcu) + count(_wn22_uc_000010_profiles) > 0
+	every keys in _wn22_uc_000010_hkcu { _wn22_uc_000010_met(keys) }
+	every keys in _wn22_uc_000010_profiles { _wn22_uc_000010_met(keys) }
+	not _wn22_uc_000010_profiles_unreadable
 }
 
-r_wn22_uc_000010 if {
-	is_object(input.registry)
-	count(input.registry) > 0
-	not _wn22_uc_000010_key_unreadable
-	not _wn22_uc_000010_value_set
+_wn22_uc_000010_profiles_unreadable if {
+	users := input.registry_users
+	not is_object(users)
 }
 
-_wn22_uc_000010_key_unreadable if {
-	key := input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"]
-	not is_object(key)
+# the one HKCU hive, when it is sent
+_wn22_uc_000010_hkcu := {keys |
+	keys := [k | some path, k in input.registry; lower(path) == "hkcu\\software\\microsoft\\windows\\currentversion\\policies\\attachments"]
+	count(keys) > 0
 }
 
-_wn22_uc_000010_value_set if {
-	_ := input.registry["HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"].SaveZoneInformation
+# {SID: the key as the profile holds it}, an empty list when the key was not read
+_wn22_uc_000010_profiles[sid] := [k | some path, k in hive; lower(path) == "software\\microsoft\\windows\\currentversion\\policies\\attachments"] if {
+	some sid, hive in input.registry_users
+	regex.match(`^S-1-5-21-[0-9]+(-[0-9]+)*$`, sid)
+}
+
+_wn22_uc_000010_met(keys) if {
+	count(keys) > 0
+	every k in keys { is_object(k) }
+	every v in [v | some k in keys; some name, v in k; lower(name) == "savezoneinformation"] {
+		v == 2
+	}
 }
 
 finding_r_wn22_uc_000010 := {
@@ -435,9 +447,15 @@ _unreadable contains "device_guard.SecurityServicesRunning[]" if {
 	not type_name(v1) in {"number"}
 }
 
+_unreadable contains "registry[]" if {
+	some v1 in input.registry
+	not type_name(v1) in {"object"}
+}
+
 # the rules that read each of those places
 _readers := {
 	"device_guard.SecurityServicesRunning[]": {"WN22-MS-000140"},
+	"registry[]": {"WN22-UC-000010"},
 }
 
 _judged(f) := object.union(f, {

@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 241,
- "controls": 28577,
+ "controls": 28764,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -784,7 +784,7 @@
   {
    "framework": "golden_windows_server_2022",
    "file": "catalogs/golden_windows_server_2022.json",
-   "controls": 185,
+   "controls": 198,
    "modules": 11,
    "uuid": "c0755dff-7ab9-5096-ab86-5a73fd626bdd"
   },
@@ -1561,8 +1561,8 @@
   {
    "framework": "stig_windows_server_2022",
    "file": "catalogs/stig_windows_server_2022.json",
-   "controls": 105,
-   "modules": 4,
+   "controls": 279,
+   "modules": 10,
    "uuid": "d420b128-9741-5fb0-9e88-abdbf2b5a63c"
   },
   {

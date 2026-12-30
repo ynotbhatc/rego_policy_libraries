@@ -103,10 +103,22 @@ cases := [
 	{"check": "CM-7.77", "host": "member", "why": "DisableSpotlightCollectionOnDesktop is 2 in one profile", "status": "fail", "set": {"/registry_users/S-1-5-21-1000000001-1000000002-1000000003-1002/SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent/DisableSpotlightCollectionOnDesktop": 2}},
 	{"check": "CM-7.78", "host": "dc", "why": "NoInplaceSharing is 2 in one profile", "status": "fail", "set": {"/registry_users/S-1-5-21-1000000001-1000000002-1000000003-1002/Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer/NoInplaceSharing": 2}},
 	{"check": "CM-7.79", "host": "member", "why": "PreventCodecDownload is 2 in one profile", "status": "fail", "set": {"/registry_users/S-1-5-21-1000000001-1000000002-1000000003-1002/Software\\Policies\\Microsoft\\WindowsMediaPlayer/PreventCodecDownload": 2}},
-	{"check": "CM-7.02", "host": "member", "why": "the CIS collector list does not hold the value", "status": "evidence_missing", "remove": ["/registry/HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest/UseLogonCredential"]},
+	{"check": "CM-7.02", "host": "member", "why": "the value is not set", "status": "fail", "remove": ["/registry/HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\Wdigest/UseLogonCredential"]},
 	{"check": "CM-7.09", "host": "dc", "why": "the value is not set", "status": "fail", "remove": ["/registry/HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\policies\\Explorer/NoDriveTypeAutoRun"]},
 	{"check": "CM-7.10", "host": "member", "why": "SmartScreen has no level", "status": "fail", "remove": ["/registry/HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System/ShellSmartScreenLevel"]},
 	{"check": "CM-7.13", "host": "dc", "why": "a check for a member server", "status": "not_applicable"},
+	{"check": "CM-7.80", "host": "member", "why": "Fax is installed", "status": "fail", "set": {"/windows_features/Fax": "Installed"}},
+	{"check": "CM-7.81", "host": "dc", "why": "Web-Ftp-Service is installed", "status": "fail", "set": {"/windows_features/Web-Ftp-Service": "Installed"}},
+	{"check": "CM-7.82", "host": "member", "why": "PNRP is installed", "status": "fail", "set": {"/windows_features/PNRP": "Installed"}},
+	{"check": "CM-7.83", "host": "dc", "why": "Simple-TCPIP is installed", "status": "fail", "set": {"/windows_features/Simple-TCPIP": "Installed"}},
+	{"check": "CM-7.84", "host": "member", "why": "Telnet-Client is installed", "status": "fail", "set": {"/windows_features/Telnet-Client": "Installed"}},
+	{"check": "CM-7.85", "host": "dc", "why": "TFTP-Client is installed", "status": "fail", "set": {"/windows_features/TFTP-Client": "Installed"}},
+	{"check": "CM-7.86", "host": "member", "why": "FS-SMB1 is installed", "status": "fail", "set": {"/windows_features/FS-SMB1": "Installed"}},
+	{"check": "CM-7.87", "host": "dc", "why": "PowerShell-v2 is installed", "status": "fail", "set": {"/windows_features/PowerShell-v2": "Installed"}},
+	{"check": "CM-7.80", "host": "member", "why": "the feature was not asked for", "status": "evidence_missing", "remove": ["/windows_features/Fax"]},
+	{"check": "CM-7.80", "host": "dc", "why": "a state that is not known", "status": "evidence_missing", "set": {"/windows_features/Fax": "installed"}},
+	{"check": "CM-7.80", "host": "dc", "why": "the feature was removed", "status": "pass", "set": {"/windows_features/Fax": "Removed"}},
+	{"check": "CM-7.80", "host": "member", "why": "the features are not readable", "status": "evidence_missing", "set": {"/windows_features": "Fax"}, "also": {"CM-7.81": "evidence_missing", "CM-7.82": "evidence_missing", "CM-7.83": "evidence_missing", "CM-7.84": "evidence_missing", "CM-7.85": "evidence_missing", "CM-7.86": "evidence_missing", "CM-7.87": "evidence_missing"}},
 ]
 
 test_cm_7_passes_on_both_hosts if {
@@ -143,14 +155,21 @@ test_cm_7_cases_60_to_79 if {
 	count(wrong) == 0
 }
 
-test_cm_7_cases_80_to_94 if {
-	count(_facts(80, 94)) == 15
-	wrong := _wrong(80, 94)
+test_cm_7_cases_80_to_99 if {
+	count(_facts(80, 99)) == 20
+	wrong := _wrong(80, 99)
 	print("wrong:", wrong)
 	count(wrong) == 0
 }
 
-test_cm_7_no_case_is_left_out if count(cases) == 95
+test_cm_7_cases_100_to_106 if {
+	count(_facts(100, 106)) == 7
+	wrong := _wrong(100, 106)
+	print("wrong:", wrong)
+	count(wrong) == 0
+}
+
+test_cm_7_no_case_is_left_out if count(cases) == 107
 
 # the damaged facts of cases lo..hi: a case whose damage cannot be applied has no facts, and the count shows it
 _facts(lo, hi) := {i: support.facts(cases[i]) | some i in numbers.range(lo, hi)}

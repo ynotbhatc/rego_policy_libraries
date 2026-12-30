@@ -43,7 +43,7 @@ type, accepted forms, pass example and the rules that read it. Generated from th
 | `windows_11` | V2R11, 30 Sep 2026 | 117 of 257 | `tools/stig_generators/gen_windows.py`: every rule whose check is one or more registry value blocks, read as DISA writes them (exact, `in {…}` for "X, Y, or Z", `<=`/`>=` bounds, "excluding 0", "or if the Value Name does not exist" as a second rule body, numeric REG_SZ by `to_number`). The remainder are non-registry checks (audit policy, user rights, services, certificates, documentation) — tracked follow-up. |
 | `windows_server_2016` | V2R10, 15 Jan 2025 | 103 of 273 | Same generator. Returned to the DISA library (it was marked sunset against the July 2026 compilation); replaces the 5-finding hand-written stub, whose ids were Server 2022's. |
 | `windows_server_2019` | V3R9, 01 Jul 2026 | 104 of 282 | Same generator; same return and same replaced stub. |
-| `windows_server_2022` | V2R11, 30 Sep 2026 | 103 of 277 | Same generator. |
+| `windows_server_2022` | V2R11, 30 Sep 2026 | 277 of 277 | The 103 rules with a registry block from the same generator, and 174 from `windows_policy_rules.py`: 113 decided from facts (account and Kerberos policy, audit policy, user rights, features, system state) and 61 by an attested review. [What is reviewed, and why](windows_server_2022/README.md). |
 | `windows_server_2025` | V1R4, 30 Sep 2026 | 94 of 291 | Same generator. WN25-DC-000320 moved under an unchanged title: the check now reads `LDAPServerEnforceIntegrity = 1`, not `LDAPServerIntegrity = 2`. |
 
 Every generated rule's `stig_id`, `vuln_id`, severity and title come from the XCCDF; the rule

@@ -351,7 +351,7 @@ def describe_scan(root, fixture_only=FIXTURE_ONLY):
 
 
 # ---------------------------------------------------------------- manifest: the Windows CIS modules
-MANIFEST_LISTS = {"registry", "registry_keys", "registry_users", "audit_policy_guids", "secedit_system_access", "privilege_rights"}
+MANIFEST_LISTS = {"registry", "registry_keys", "registry_users", "audit_policy_guids", "secedit_system_access", "privilege_rights", "secedit_kerberos_policy", "windows_features"}
 
 
 def manifest_schema(key, mdir, fixtures):
@@ -374,6 +374,10 @@ def manifest_schema(key, mdir, fixtures):
         walk(root, ("audit_policy", g))["desc"] = "Audit subcategory the checks read (collector_manifest.json)."
     for k in m.get("secedit_system_access", []):
         walk(root, ("secedit", "system_access", k))["desc"] = "secedit [System Access] key the checks read (collector_manifest.json)."
+    for k in m.get("secedit_kerberos_policy", []):
+        walk(root, ("secedit", "kerberos_policy", k))["desc"] = "secedit [Kerberos Policy] key the STIG module reads (collector_manifest.json)."
+    for k in m.get("windows_features", []):
+        walk(root, ("windows_features", k))["desc"] = "State of a Windows feature the STIG and golden modules read (collector_manifest.json)."
     for k in m.get("privilege_rights", []):
         walk(root, ("secedit", "privilege_rights", k))["desc"] = "User right the checks read (collector_manifest.json)."
     spaths = {p: v for p, v in static_paths(mdir).items() if len(p) == 1 and p[0] not in root["props"]}
@@ -389,7 +393,8 @@ def manifest_schema(key, mdir, fixtures):
             c["desc"] = c["desc"] or text or "Registry key below the user's hive that the checks read (collector_manifest.json)."
     sec = root["props"].get("secedit")
     if sec:
-        for k, text in (("system_access", "secedit [System Access] keys."), ("privilege_rights", "User rights, each a list of SIDs.")):
+        for k, text in (("system_access", "secedit [System Access] keys."), ("privilege_rights", "User rights, each a list of SIDs."),
+                        ("kerberos_policy", "secedit [Kerberos Policy] keys, on a domain controller.")):
             if k in sec["props"]:
                 sec["props"][k]["desc"] = text
     describe_scan(root, "From a passing test fixture; not listed in the collector manifest.")

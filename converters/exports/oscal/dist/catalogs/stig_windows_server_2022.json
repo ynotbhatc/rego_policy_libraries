@@ -44,6 +44,2001 @@
   },
   "groups": [
    {
+    "id": "stig_windows_server_2022-account_policy",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_2022.account_policy"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_2022/account_policy.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000010",
+      "title": "Windows Server 2022 account lockout duration must be configured to 15 minutes or greater.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 account lockout duration must be configured to 15 minutes or greater."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000020",
+      "title": "Windows Server 2022 must have the number of allowed bad logon attempts configured to three or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000020_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the number of allowed bad logon attempts configured to three or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000030",
+      "title": "Windows Server 2022 must have the period of time before the bad logon counter is reset configured to 15 minutes or greater.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000030_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the period of time before the bad logon counter is reset configured to 15 minutes or greater."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000040",
+      "title": "Windows Server 2022 password history must be configured to 24 passwords remembered.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000040_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 password history must be configured to 24 passwords remembered."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000050",
+      "title": "Windows Server 2022 maximum password age must be configured to 180 days or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000050_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 maximum password age must be configured to 180 days or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000060",
+      "title": "Windows Server 2022 minimum password age must be configured to at least one day.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000060_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 minimum password age must be configured to at least one day."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000070",
+      "title": "Windows Server 2022 minimum password length must be configured to 14 characters.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000070_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 minimum password length must be configured to 14 characters."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000080",
+      "title": "Windows Server 2022 must have the built-in Windows password complexity policy enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000080_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the built-in Windows password complexity policy enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AC-000090",
+      "title": "Windows Server 2022 reversible password encryption must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AC-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AC-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AC-000090_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 reversible password encryption must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000020",
+      "title": "Windows Server 2022 Kerberos user logon restrictions must be enforced.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000020_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Kerberos user logon restrictions must be enforced."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000030",
+      "title": "Windows Server 2022 Kerberos service ticket maximum lifetime must be limited to 600 minutes or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000030_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Kerberos service ticket maximum lifetime must be limited to 600 minutes or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000040",
+      "title": "Windows Server 2022 Kerberos user ticket lifetime must be limited to 10 hours or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000040_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Kerberos user ticket lifetime must be limited to 10 hours or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000050",
+      "title": "Windows Server 2022 Kerberos policy user ticket renewal maximum lifetime must be limited to seven days or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000050_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Kerberos policy user ticket renewal maximum lifetime must be limited to seven days or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000060",
+      "title": "Windows Server 2022 computer clock synchronization tolerance must be limited to five minutes or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000060_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 computer clock synchronization tolerance must be limited to five minutes or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-SO-000010",
+      "title": "Windows Server 2022 must have the built-in guest account disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-SO-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-SO-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-SO-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the built-in guest account disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-SO-000030",
+      "title": "Windows Server 2022 built-in administrator account must be renamed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-SO-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-SO-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-SO-000030_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 built-in administrator account must be renamed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-SO-000040",
+      "title": "Windows Server 2022 built-in guest account must be renamed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-SO-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-SO-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-SO-000040_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 built-in guest account must be renamed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-SO-000210",
+      "title": "Windows Server 2022 must not allow anonymous SID/Name translation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-SO-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-SO-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.account_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-SO-000210_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not allow anonymous SID/Name translation."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_windows_server_2022-audit_policy",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_2022.audit_policy"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_2022/audit_policy.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000070",
+      "title": "Windows Server 2022 must be configured to audit Account Logon - Credential Validation successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000070_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Account Logon - Credential Validation successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000080",
+      "title": "Windows Server 2022 must be configured to audit Account Logon - Credential Validation failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000080_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Account Logon - Credential Validation failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000090",
+      "title": "Windows Server 2022 must be configured to audit Account Management - Other Account Management Events successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000090_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Account Management - Other Account Management Events successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000100",
+      "title": "Windows Server 2022 must be configured to audit Account Management - Security Group Management successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000100_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Account Management - Security Group Management successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000110",
+      "title": "Windows Server 2022 must be configured to audit Account Management - User Account Management successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000110_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Account Management - User Account Management successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000120",
+      "title": "Windows Server 2022 must be configured to audit Account Management - User Account Management failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000120_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Account Management - User Account Management failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000130",
+      "title": "Windows Server 2022 must be configured to audit Detailed Tracking - Plug and Play Events successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000130_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Detailed Tracking - Plug and Play Events successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000140",
+      "title": "Windows Server 2022 must be configured to audit Detailed Tracking - Process Creation successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000140_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Detailed Tracking - Process Creation successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000160",
+      "title": "Windows Server 2022 must be configured to audit Logon/Logoff - Account Lockout failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000160_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Logon/Logoff - Account Lockout failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000170",
+      "title": "Windows Server 2022 must be configured to audit Logon/Logoff - Group Membership successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000170_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Logon/Logoff - Group Membership successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000180",
+      "title": "Windows Server 2022 must be configured to audit logoff successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000180_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit logoff successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000190",
+      "title": "Windows Server 2022 must be configured to audit logon successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000190_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit logon successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000200",
+      "title": "Windows Server 2022 must be configured to audit logon failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000200_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit logon failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000210",
+      "title": "Windows Server 2022 must be configured to audit Logon/Logoff - Special Logon successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000210_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Logon/Logoff - Special Logon successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000220",
+      "title": "Windows Server 2022 must be configured to audit Object Access - Other Object Access Events successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000220_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Object Access - Other Object Access Events successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000230",
+      "title": "Windows Server 2022 must be configured to audit Object Access - Other Object Access Events failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000230_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Object Access - Other Object Access Events failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000240",
+      "title": "Windows Server 2022 must be configured to audit Object Access - Removable Storage successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000240_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Object Access - Removable Storage successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000250",
+      "title": "Windows Server 2022 must be configured to audit Object Access - Removable Storage failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000250_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Object Access - Removable Storage failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000260",
+      "title": "Windows Server 2022 must be configured to audit Policy Change - Audit Policy Change successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000260_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Policy Change - Audit Policy Change successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000270",
+      "title": "Windows Server 2022 must be configured to audit Policy Change - Audit Policy Change failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000270_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Policy Change - Audit Policy Change failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000280",
+      "title": "Windows Server 2022 must be configured to audit Policy Change - Authentication Policy Change successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000280_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Policy Change - Authentication Policy Change successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000290",
+      "title": "Windows Server 2022 must be configured to audit Policy Change - Authorization Policy Change successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000290_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Policy Change - Authorization Policy Change successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000300",
+      "title": "Windows Server 2022 must be configured to audit Privilege Use - Sensitive Privilege Use successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000300_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Privilege Use - Sensitive Privilege Use successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000310",
+      "title": "Windows Server 2022 must be configured to audit Privilege Use - Sensitive Privilege Use failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000310_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Privilege Use - Sensitive Privilege Use failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000320",
+      "title": "Windows Server 2022 must be configured to audit System - IPsec Driver successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000320"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000320"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000320_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - IPsec Driver successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000330",
+      "title": "Windows Server 2022 must be configured to audit System - IPsec Driver failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000330"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000330"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000330_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - IPsec Driver failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000340",
+      "title": "Windows Server 2022 must be configured to audit System - Other System Events successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000340"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000340"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000340_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - Other System Events successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000350",
+      "title": "Windows Server 2022 must be configured to audit System - Other System Events failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000350_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - Other System Events failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000360",
+      "title": "Windows Server 2022 must be configured to audit System - Security State Change successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000360"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000360"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000360_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - Security State Change successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000370",
+      "title": "Windows Server 2022 must be configured to audit System - Security System Extension successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000370_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - Security System Extension successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000380",
+      "title": "Windows Server 2022 must be configured to audit System - System Integrity successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000380"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000380"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000380_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - System Integrity successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000390",
+      "title": "Windows Server 2022 must be configured to audit System - System Integrity failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000390"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000390"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000390_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit System - System Integrity failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000583",
+      "title": "Windows Server 2022 must be configured to audit handle manipulation failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000583"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000583"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000583_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit handle manipulation failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000585",
+      "title": "Windows Server 2022 must be configured to audit registry failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000585"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000585"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000585_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit registry failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000586",
+      "title": "Windows Server 2022 must be configured to audit registry successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000586"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000586"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000586_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit registry successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000587",
+      "title": "Windows Server 2022 must be configured to audit sensitive privilege use successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000587"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000587"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000587_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit sensitive privilege use successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000588",
+      "title": "Windows Server 2022 must be configured to audit sensitive privilege use failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000588"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000588"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000588_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit sensitive privilege use failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000230",
+      "title": "Windows Server 2022 must be configured to audit Account Management - Computer Account Management successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000230_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit Account Management - Computer Account Management successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000240",
+      "title": "Windows Server 2022 must be configured to audit DS Access - Directory Service Access successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000240_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit DS Access - Directory Service Access successes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000250",
+      "title": "Windows Server 2022 must be configured to audit DS Access - Directory Service Access failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000250_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit DS Access - Directory Service Access failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000260",
+      "title": "Windows Server 2022 must be configured to audit DS Access - Directory Service Changes successes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.audit_policy"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000260_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured to audit DS Access - Directory Service Changes successes."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
     "id": "stig_windows_server_2022-registry_cc",
     "class": "rego-module",
     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
@@ -3515,6 +5510,2043 @@
     ]
    },
    {
+    "id": "stig_windows_server_2022-reviews",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_2022.reviews"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_2022/reviews.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_2022-WN22-00-000010",
+      "title": "Windows Server 2022 users with Administrative privileges must have separate accounts for administrative duties and normal operational tasks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 users with Administrative privileges must have separate accounts for administrative duties and normal operational tasks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000020",
+      "title": "Windows Server 2022 passwords for the built-in Administrator account must be changed at least every 180 days.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000020_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 passwords for the built-in Administrator account must be changed at least every 180 days."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000030",
+      "title": "Windows Server 2022 administrative accounts must not be used with applications that access the internet, such as web browsers, or with potential internet sources, such as email.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000030_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 administrative accounts must not be used with applications that access the internet, such as web browsers, or with potential internet sources, such as email."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000040",
+      "title": "Windows Server 2022 members of the Backup Operators group must have separate accounts for backup duties and normal operational tasks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000040_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 members of the Backup Operators group must have separate accounts for backup duties and normal operational tasks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000050",
+      "title": "Windows Server 2022 manually managed application account passwords must be at least 14 characters in length.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000050_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 manually managed application account passwords must be at least 14 characters in length."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000060",
+      "title": "Windows Server 2022 manually managed application account passwords must be changed at least annually or when a system administrator with knowledge of the password leaves the organization.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000060_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 manually managed application account passwords must be changed at least annually or when a system administrator with knowledge of the password leaves the organization."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000070",
+      "title": "Windows Server 2022 shared user accounts must not be permitted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000070_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 shared user accounts must not be permitted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000080",
+      "title": "Windows Server 2022 must employ a deny-all, permit-by-exception policy to allow the execution of authorized software programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000080_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must employ a deny-all, permit-by-exception policy to allow the execution of authorized software programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000100",
+      "title": "Windows Server 2022 must be maintained at a supported servicing level.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000100_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be maintained at a supported servicing level."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000110",
+      "title": "Windows Server 2022 must use an antivirus program.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000110_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must use an antivirus program."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000120",
+      "title": "Windows Server 2022 must have a host-based intrusion detection and prevention service installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000120_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have a host-based intrusion detection and prevention service installed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000140",
+      "title": "Windows Server 2022 permissions for the system drive root directory (usually C:\\) must conform to minimum requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000140_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 permissions for the system drive root directory (usually C:\\) must conform to minimum requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000150",
+      "title": "Windows Server 2022 permissions for program file directories must conform to minimum requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000150_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 permissions for program file directories must conform to minimum requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000160",
+      "title": "Windows Server 2022 permissions for the Windows installation directory must conform to minimum requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000160_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 permissions for the Windows installation directory must conform to minimum requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000170",
+      "title": "Windows Server 2022 default permissions for the HKEY_LOCAL_MACHINE registry hive must be maintained.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000170_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 default permissions for the HKEY_LOCAL_MACHINE registry hive must be maintained."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000180",
+      "title": "Windows Server 2022 nonadministrative accounts or groups must only have print permissions on printer shares.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000180_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 nonadministrative accounts or groups must only have print permissions on printer shares."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000190",
+      "title": "Windows Server 2022 outdated or unused accounts must be removed or disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000190_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 outdated or unused accounts must be removed or disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000210",
+      "title": "Windows Server 2022 passwords must be configured to expire.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000210_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 passwords must be configured to expire."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000220",
+      "title": "Windows Server 2022 system files must be monitored for unauthorized changes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000220_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 system files must be monitored for unauthorized changes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000230",
+      "title": "Windows Server 2022 nonsystem-created file shares must limit access to groups that require it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000230_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 nonsystem-created file shares must limit access to groups that require it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000240",
+      "title": "Windows Server 2022 must have software certificate installation files removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000240_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have software certificate installation files removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000250",
+      "title": "Windows Server 2022 systems requiring data-at-rest protections must employ cryptographic mechanisms to prevent unauthorized disclosure and modification of the information at rest.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000250_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 systems requiring data-at-rest protections must employ cryptographic mechanisms to prevent unauthorized disclosure and modification of the information at rest."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000260",
+      "title": "Windows Server 2022 must implement protection methods such as TLS, encrypted VPNs, or IPsec if the data owner has a strict requirement for ensuring data integrity and confidentiality is maintained at ",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000260_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must implement protection methods such as TLS, encrypted VPNs, or IPsec if the data owner has a strict requirement for ensuring data integrity and confidentiality is maintained at every step of the da"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000270",
+      "title": "Windows Server 2022 must have the roles and features required by the system documented.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000270_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the roles and features required by the system documented."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000280",
+      "title": "Windows Server 2022 must have a host-based firewall installed and enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000280_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have a host-based firewall installed and enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000300",
+      "title": "Windows Server 2022 must automatically remove or disable temporary user accounts after 72 hours.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000300_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must automatically remove or disable temporary user accounts after 72 hours."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000310",
+      "title": "Windows Server 2022 must automatically remove or disable emergency accounts after the crisis is resolved or within 72 hours.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000310_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must automatically remove or disable emergency accounts after the crisis is resolved or within 72 hours."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000420",
+      "title": "Windows Server 2022 FTP servers must be configured to prevent anonymous logons.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000420"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000420"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000420_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 FTP servers must be configured to prevent anonymous logons."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000430",
+      "title": "Windows Server 2022 FTP servers must be configured to prevent access to the system drive.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000430"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000430"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000430_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 FTP servers must be configured to prevent access to the system drive."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000440",
+      "title": "The Windows Server 2022 time service must synchronize with an appropriate DoW time source.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000440"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000440"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000440_stmt",
+        "name": "statement",
+        "prose": "The Windows Server 2022 time service must synchronize with an appropriate DoW time source."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000450",
+      "title": "Windows Server 2022 must have orphaned security identifiers (SIDs) removed from user rights.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000450"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000450"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000450_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have orphaned security identifiers (SIDs) removed from user rights."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000010",
+      "title": "Windows Server 2022 audit records must be backed up to a different system or media than the system being audited.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 audit records must be backed up to a different system or media than the system being audited."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000020",
+      "title": "Windows Server 2022 must, at a minimum, offload audit records of interconnected systems in real time and offload standalone or nondomain-joined systems weekly.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000020_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must, at a minimum, offload audit records of interconnected systems in real time and offload standalone or nondomain-joined systems weekly."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000030",
+      "title": "Windows Server 2022 permissions for the Application event log must prevent access by nonprivileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000030_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 permissions for the Application event log must prevent access by nonprivileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000040",
+      "title": "Windows Server 2022 permissions for the Security event log must prevent access by nonprivileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000040_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 permissions for the Security event log must prevent access by nonprivileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000050",
+      "title": "Windows Server 2022 permissions for the System event log must prevent access by nonprivileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000050_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 permissions for the System event log must prevent access by nonprivileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-AU-000060",
+      "title": "Windows Server 2022 Event Viewer must be protected from unauthorized modification and deletion.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-AU-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-AU-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-AU-000060_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Event Viewer must be protected from unauthorized modification and deletion."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000010",
+      "title": "Windows Server 2022 must only allow administrators responsible for the domain controller to have Administrator rights on the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must only allow administrators responsible for the domain controller to have Administrator rights on the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000070",
+      "title": "Windows Server 2022 permissions on the Active Directory data files must only allow System and Administrators access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000070_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 permissions on the Active Directory data files must only allow System and Administrators access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000080",
+      "title": "Windows Server 2022 Active Directory SYSVOL directory must have the proper access control permissions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000080_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory SYSVOL directory must have the proper access control permissions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000090",
+      "title": "Windows Server 2022 Active Directory Group Policy objects must have proper access control permissions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000090_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory Group Policy objects must have proper access control permissions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000100",
+      "title": "Windows Server 2022 Active Directory Domain Controllers Organizational Unit (OU) object must have the proper access control permissions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000100_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory Domain Controllers Organizational Unit (OU) object must have the proper access control permissions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000110",
+      "title": "Windows Server 2022 organization created Active Directory Organizational Unit (OU) objects must have proper access control permissions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000110_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 organization created Active Directory Organizational Unit (OU) objects must have proper access control permissions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000120",
+      "title": "Windows Server 2022 data files owned by users must be on a different logical partition from the directory server data files.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000120_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 data files owned by users must be on a different logical partition from the directory server data files."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000130",
+      "title": "Windows Server 2022 domain controllers must run on a machine dedicated to that function.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000130_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 domain controllers must run on a machine dedicated to that function."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000140",
+      "title": "Windows Server 2022 must use separate, NSA-approved (Type 1) cryptography to protect the directory data in transit for directory service implementations at a classified confidentiality level when repl",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000140_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must use separate, NSA-approved (Type 1) cryptography to protect the directory data in transit for directory service implementations at a classified confidentiality level when replication data travers"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000150",
+      "title": "Windows Server 2022 directory data (outside the root DSE) of a nonpublic directory must be configured to prevent anonymous access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000150_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 directory data (outside the root DSE) of a nonpublic directory must be configured to prevent anonymous access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000170",
+      "title": "Windows Server 2022 Active Directory Group Policy objects must be configured with proper audit settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000170_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory Group Policy objects must be configured with proper audit settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000180",
+      "title": "Windows Server 2022 Active Directory Domain object must be configured with proper audit settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000180_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory Domain object must be configured with proper audit settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000190",
+      "title": "Windows Server 2022 Active Directory Infrastructure object must be configured with proper audit settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000190_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory Infrastructure object must be configured with proper audit settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000200",
+      "title": "Windows Server 2022 Active Directory Domain Controllers Organizational Unit (OU) object must be configured with proper audit settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000200_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory Domain Controllers Organizational Unit (OU) object must be configured with proper audit settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000210",
+      "title": "Windows Server 2022 Active Directory AdminSDHolder object must be configured with proper audit settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000210_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory AdminSDHolder object must be configured with proper audit settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000220",
+      "title": "Windows Server 2022 Active Directory RID Manager$ object must be configured with proper audit settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000220_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory RID Manager$ object must be configured with proper audit settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000280",
+      "title": "Windows Server 2022 domain controllers must have a PKI server certificate.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000280_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 domain controllers must have a PKI server certificate."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000290",
+      "title": "Windows Server 2022 domain controller PKI certificates must be issued by the DoW PKI or an approved External Certificate Authority (ECA).",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000290_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 domain controller PKI certificates must be issued by the DoW PKI or an approved External Certificate Authority (ECA)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000300",
+      "title": "Windows Server 2022 PKI certificates associated with user accounts must be issued by a DoW PKI or an approved External Certificate Authority (ECA).",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000300_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 PKI certificates associated with user accounts must be issued by a DoW PKI or an approved External Certificate Authority (ECA)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000406",
+      "title": "Windows Server 2022 must be configured for name-based strong mappings for certificates.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000406"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000406"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000406_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must be configured for name-based strong mappings for certificates."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000010",
+      "title": "Windows Server 2022 must only allow administrators responsible for the member server or standalone or nondomain-joined system to have Administrator rights on the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must only allow administrators responsible for the member server or standalone or nondomain-joined system to have Administrator rights on the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-PK-000010",
+      "title": "Windows Server 2022 must have the DoW Root Certificate Authority (CA) certificates installed in the Trusted Root Store.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-PK-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-PK-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-PK-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the DoW Root Certificate Authority (CA) certificates installed in the Trusted Root Store."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-PK-000020",
+      "title": "Windows Server 2022 must have the DoW Interoperability Root Certificate Authority (CA) cross-certificates installed in the Untrusted Certificates Store on unclassified systems.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-PK-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-PK-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-PK-000020_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the DoW Interoperability Root Certificate Authority (CA) cross-certificates installed in the Untrusted Certificates Store on unclassified systems."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-PK-000030",
+      "title": "Windows Server 2022 must have the US DoW CCEB Interoperability Root CA cross-certificates in the Untrusted Certificates Store on unclassified systems.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-PK-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-PK-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.reviews"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-PK-000030_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have the US DoW CCEB Interoperability Root CA cross-certificates in the Untrusted Certificates Store on unclassified systems."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
     "id": "stig_windows_server_2022-stig_windows_server_2022_complete",
     "class": "rego-module",
     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide — Master Aggregator",
@@ -3603,10 +7635,1898 @@
       "class": "security"
      }
     ]
+   },
+   {
+    "id": "stig_windows_server_2022-system_state",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_2022.system_state"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_2022/system_state.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_2022-WN22-00-000090",
+      "title": "Windows Server 2022 systems must have a Trusted Platform Module (TPM) enabled and ready for use.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000090_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 systems must have a Trusted Platform Module (TPM) enabled and ready for use."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000130",
+      "title": "Windows Server 2022 local volumes must use a format that supports NTFS attributes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000130_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 local volumes must use a format that supports NTFS attributes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000200",
+      "title": "Windows Server 2022 accounts must require passwords.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000200_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 accounts must require passwords."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000460",
+      "title": "Windows Server 2022 systems must have Unified Extensible Firmware Interface (UEFI) firmware and be configured to run in UEFI mode, not Legacy BIOS.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000460"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000460"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000460_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 systems must have Unified Extensible Firmware Interface (UEFI) firmware and be configured to run in UEFI mode, not Legacy BIOS."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000470",
+      "title": "Windows Server 2022 must have Secure Boot enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000470_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must have Secure Boot enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000160",
+      "title": "Windows Server 2022 directory service must be configured to terminate LDAP-based network connections to the directory server after five minutes of inactivity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000160_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 directory service must be configured to terminate LDAP-based network connections to the directory server after five minutes of inactivity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000310",
+      "title": "Windows Server 2022 Active Directory user accounts, including administrators, must be configured to require the use of a Common Access Card (CAC), Personal Identity Verification (PIV)-compliant hardwa",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000310_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Active Directory user accounts, including administrators, must be configured to require the use of a Common Access Card (CAC), Personal Identity Verification (PIV)-compliant hardware token, or Alterna"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000430",
+      "title": "The password for the krbtgt account on a domain must be reset at least every 180 days.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000430"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000430"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.system_state"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c80378a6-574e-527c-9bcd-706c1e109b40",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000430_stmt",
+        "name": "statement",
+        "prose": "The password for the krbtgt account on a domain must be reset at least every 180 days."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_windows_server_2022-user_rights",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide — user rights (user_rights)",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_2022.user_rights"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_2022/user_rights.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000340",
+      "title": "Windows Server 2022 Access this computer from the network user right must only be assigned to the Administrators, Authenticated Users, and Enterprise Domain Controllers groups on domain controllers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000340"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000340"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000340_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Access this computer from the network user right must only be assigned to the Administrators, Authenticated Users, and Enterprise Domain Controllers groups on domain controllers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000350",
+      "title": "Windows Server 2022 Add workstations to domain user right must only be assigned to the Administrators group on domain controllers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000350_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Add workstations to domain user right must only be assigned to the Administrators group on domain controllers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000360",
+      "title": "Windows Server 2022 Allow log on through Remote Desktop Services user right must only be assigned to the Administrators group on domain controllers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000360"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000360"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000360_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Allow log on through Remote Desktop Services user right must only be assigned to the Administrators group on domain controllers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000370",
+      "title": "Windows Server 2022 Deny access to this computer from the network user right on domain controllers must be configured to prevent unauthenticated access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000370_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny access to this computer from the network user right on domain controllers must be configured to prevent unauthenticated access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000380",
+      "title": "Windows Server 2022 Deny log on as a batch job user right on domain controllers must be configured to prevent unauthenticated access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000380"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000380"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000380_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on as a batch job user right on domain controllers must be configured to prevent unauthenticated access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000390",
+      "title": "Windows Server 2022 Deny log on as a service user right must be configured to include no accounts or groups (blank) on domain controllers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000390"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000390"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000390_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on as a service user right must be configured to include no accounts or groups (blank) on domain controllers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000400",
+      "title": "Windows Server 2022 Deny log on locally user right on domain controllers must be configured to prevent unauthenticated access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000400_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on locally user right on domain controllers must be configured to prevent unauthenticated access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000410",
+      "title": "Windows Server 2022 Deny log on through Remote Desktop Services user right on domain controllers must be configured to prevent unauthenticated access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000410"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000410"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000410_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on through Remote Desktop Services user right on domain controllers must be configured to prevent unauthenticated access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-DC-000420",
+      "title": "Windows Server 2022 Enable computer and user accounts to be trusted for delegation user right must only be assigned to the Administrators group on domain controllers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-DC-000420"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-DC-000420"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-DC-000420_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Enable computer and user accounts to be trusted for delegation user right must only be assigned to the Administrators group on domain controllers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000070",
+      "title": "Windows Server 2022 Access this computer from the network user right must only be assigned to the Administrators and Authenticated Users groups on domain-joined member servers and standalone or nondom",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000070_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Access this computer from the network user right must only be assigned to the Administrators and Authenticated Users groups on domain-joined member servers and standalone or nondomain-joined systems."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000080",
+      "title": "Windows Server 2022 Deny access to this computer from the network user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and local accou",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000080_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny access to this computer from the network user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and local accounts and from unauthe"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000090",
+      "title": "Windows Server 2022 Deny log on as a batch job user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and from unauthenticated access on",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000090_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on as a batch job user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and from unauthenticated access on all systems."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000100",
+      "title": "Windows Server 2022 Deny log on as a service user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts. No other groups or accounts must be",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000100_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on as a service user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts. No other groups or accounts must be assigned this right"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000110",
+      "title": "Windows Server 2022 Deny log on locally user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and from unauthenticated access on all sy",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000110_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on locally user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and from unauthenticated access on all systems."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000120",
+      "title": "Windows Server 2022 Deny log on through Remote Desktop Services user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and all local acc",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000120_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Deny log on through Remote Desktop Services user right on domain-joined member servers must be configured to prevent access from highly privileged domain accounts and all local accounts and from unaut"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-MS-000130",
+      "title": "Windows Server 2022 Enable computer and user accounts to be trusted for delegation user right must not be assigned to any groups or accounts on domain-joined member servers and standalone or nondomain",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-MS-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-MS-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-MS-000130_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Enable computer and user accounts to be trusted for delegation user right must not be assigned to any groups or accounts on domain-joined member servers and standalone or nondomain-joined systems."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000010",
+      "title": "Windows Server 2022 Access Credential Manager as a trusted caller user right must not be assigned to any groups or accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000010_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Access Credential Manager as a trusted caller user right must not be assigned to any groups or accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000020",
+      "title": "Windows Server 2022 Act as part of the operating system user right must not be assigned to any groups or accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000020_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Act as part of the operating system user right must not be assigned to any groups or accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000030",
+      "title": "Windows Server 2022 Allow log on locally user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000030_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 Allow log on locally user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000040",
+      "title": "Windows Server 2022 back up files and directories user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000040_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 back up files and directories user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000050",
+      "title": "Windows Server 2022 create a pagefile user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000050_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 create a pagefile user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000060",
+      "title": "Windows Server 2022 create a token object user right must not be assigned to any groups or accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000060_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 create a token object user right must not be assigned to any groups or accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000070",
+      "title": "Windows Server 2022 create global objects user right must only be assigned to Administrators, Service, Local Service, and Network Service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000070_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 create global objects user right must only be assigned to Administrators, Service, Local Service, and Network Service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000080",
+      "title": "Windows Server 2022 create permanent shared objects user right must not be assigned to any groups or accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000080_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 create permanent shared objects user right must not be assigned to any groups or accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000090",
+      "title": "Windows Server 2022 create symbolic links user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000090_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 create symbolic links user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000100",
+      "title": "Windows Server 2022 debug programs user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000100_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 debug programs user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000110",
+      "title": "Windows Server 2022 force shutdown from a remote system user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000110_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 force shutdown from a remote system user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000120",
+      "title": "Windows Server 2022 generate security audits user right must only be assigned to Local Service and Network Service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000120_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 generate security audits user right must only be assigned to Local Service and Network Service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000130",
+      "title": "Windows Server 2022 impersonate a client after authentication user right must only be assigned to Administrators, Service, Local Service, and Network Service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000130_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 impersonate a client after authentication user right must only be assigned to Administrators, Service, Local Service, and Network Service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000140",
+      "title": "Windows Server 2022 increase scheduling priority: user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000140_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 increase scheduling priority: user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000150",
+      "title": "Windows Server 2022 load and unload device drivers user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000150_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 load and unload device drivers user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000160",
+      "title": "Windows Server 2022 lock pages in memory user right must not be assigned to any groups or accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000160_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 lock pages in memory user right must not be assigned to any groups or accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000170",
+      "title": "Windows Server 2022 manage auditing and security log user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000170_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 manage auditing and security log user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000180",
+      "title": "Windows Server 2022 modify firmware environment values user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000180_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 modify firmware environment values user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000190",
+      "title": "Windows Server 2022 perform volume maintenance tasks user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000190_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 perform volume maintenance tasks user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000200",
+      "title": "Windows Server 2022 profile single process user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000200_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 profile single process user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000210",
+      "title": "Windows Server 2022 restore files and directories user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000210_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 restore files and directories user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-UR-000220",
+      "title": "Windows Server 2022 take ownership of files or other objects user right must only be assigned to the Administrators group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-UR-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-UR-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.user_rights"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-UR-000220_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 take ownership of files or other objects user right must only be assigned to the Administrators group."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_windows_server_2022-windows_features",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_2022.windows_features"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_2022/windows_features.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_2022-WN22-00-000320",
+      "title": "Windows Server 2022 must not have the Fax Server role installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000320"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000320"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000320_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not have the Fax Server role installed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000330",
+      "title": "Windows Server 2022 must not have the Microsoft FTP service installed unless required by the organization.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000330"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000330"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000330_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not have the Microsoft FTP service installed unless required by the organization."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000340",
+      "title": "Windows Server 2022 must not have the Peer Name Resolution Protocol installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000340"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000340"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000340_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not have the Peer Name Resolution Protocol installed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000350",
+      "title": "Windows Server 2022 must not have Simple TCP/IP Services installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000350_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not have Simple TCP/IP Services installed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000360",
+      "title": "Windows Server 2022 must not have the Telnet Client installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000360"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000360"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000360_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not have the Telnet Client installed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000370",
+      "title": "Windows Server 2022 must not have the TFTP Client installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000370_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not have the TFTP Client installed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000380",
+      "title": "Windows Server 2022 must not the Server Message Block (SMB) v1 protocol installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000380"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000380"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000380_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not the Server Message Block (SMB) v1 protocol installed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_2022-WN22-00-000410",
+      "title": "Windows Server 2022 must not have Windows PowerShell 2.0 installed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WN22-00-000410"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WN22-00-000410"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_2022.windows_features"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_2022-WN22-00-000410_stmt",
+        "name": "statement",
+        "prose": "Windows Server 2022 must not have Windows PowerShell 2.0 installed."
+       }
+      ],
+      "class": "security"
+     }
+    ]
    }
   ],
   "back-matter": {
    "resources": [
+    {
+     "uuid": "97c64aca-4fb2-5205-8411-1baa3f0ee2df",
+     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_2022.account_policy"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/windows_server_2022/account_policy.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "4d151c22-16e5-521c-a84a-db3fe7fafbaf",
+     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_2022.audit_policy"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/windows_server_2022/audit_policy.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
     {
      "uuid": "384ba086-d922-5f89-8964-491bbb17a76a",
      "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
@@ -3659,6 +9579,23 @@
      ]
     },
     {
+     "uuid": "4e75fc8f-bb44-581b-9edc-1dff7a254dc1",
+     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_2022.reviews"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/windows_server_2022/reviews.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
      "uuid": "e4b95a00-245e-5761-8bfc-23b010ba73e1",
      "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide — Master Aggregator",
      "props": [
@@ -3671,6 +9608,57 @@
      "rlinks": [
       {
        "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/windows_server_2022/stig_windows_server_2022_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "c80378a6-574e-527c-9bcd-706c1e109b40",
+     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_2022.system_state"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/windows_server_2022/system_state.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "0b30f50c-9cdc-5c50-a4a4-e0ab732286eb",
+     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide — user rights (user_rights)",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_2022.user_rights"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/windows_server_2022/user_rights.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "e18fdc74-5b7f-572e-8f75-36ac4e49a092",
+     "title": "DISA STIG — Microsoft Windows Server 2022 Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_2022.windows_features"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/windows_server_2022/windows_features.rego",
        "media-type": "text/plain"
       }
      ]

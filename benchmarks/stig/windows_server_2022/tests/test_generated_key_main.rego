@@ -20,8 +20,8 @@ test_generated_key_main_empty_input_fails_closed if {
 	r.compliant == false
 	r.facts_supplied == false
 	r.framework_key == "stig_windows_server_2022"
-	r.total_controls == 103
-	r.failed_controls == 103
+	r.total_controls == 277
+	r.failed_controls == 277
 	count(r.violations) > 0
 	some v in r.violations
 	contains(json.marshal(v), "FAIL-CLOSED")
@@ -29,19 +29,16 @@ test_generated_key_main_empty_input_fails_closed if {
 
 test_generated_key_main_green_fixture if {
 	r := data.stig_windows_server_2022.main.compliance_report with input as fx.green_fixture
-	r.compliant == false
+	r.compliant == true
 	r.facts_supplied == true
-	r.total_controls == 103
+	r.total_controls == 277
 	_open(r) == set()
 	count(r.violations) == 0
-
-	# assesses part of its STIG, so never compliant
-	r.assessed_controls < r.standard_total
 }
 
 test_generated_key_main_removed_fact_opens_named_rules if {
-	r := data.stig_windows_server_2022.main.compliance_report with input as json.remove(fx.green_fixture, ["/attest"])
+	r := data.stig_windows_server_2022.main.compliance_report with input as json.remove(fx.green_fixture, ["/attest/wn22_00_000010_met"])
 	r.compliant == false
-	_open(r) == {"WN22-CC-000530"}
+	_open(r) == {"WN22-00-000010"}
 	_named(r, _open(r))
 }
